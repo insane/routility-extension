@@ -979,7 +979,6 @@
         rap: item ? item.rap || 0 : a.rap || 0,
         value: itemValue(item),
         demand: item ? item.demand || '' : '',
-        trend: item ? item.trend || '' : '',
         rare: !!(item && item.rare),
         thumb: item ? item.thumb || '' : '',
         serial: a.serial || null,

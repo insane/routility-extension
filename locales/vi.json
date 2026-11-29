@@ -3757,5 +3757,9 @@
  "Time between trades": "Thời gian giữa các giao dịch",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "Gửi chậm hơn giúp Roblox ít có khả năng gắn cờ tài khoản của bạn vì hoạt động tự động.",
  "Waiting before the next trade. It sends at {time}.": "Đang chờ trước giao dịch tiếp theo. Sẽ gửi lúc {time}.",
- "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Ẩn nút Thêm bạn tin cậy trên hồ sơ khi bạn không dùng được, như khi hai người chưa là bạn hoặc Roblox không cho phép."
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Ẩn nút Thêm bạn tin cậy trên hồ sơ khi bạn không dùng được, như khi hai người chưa là bạn hoặc Roblox không cho phép.",
+ "Hover over an item in a trade to see its value, a 30-day chart, RAP, demand and copies.": "Di chuột lên một món trong giao dịch để xem giá trị, biểu đồ 30 ngày, RAP, nhu cầu và số bản.",
+ "USD prices, demand, owners and trade values from {site}, plus a lot of small upgrades to Roblox itself.": "Giá USD, nhu cầu, chủ sở hữu và giá trị giao dịch từ {site}, cùng nhiều cải tiến nhỏ cho chính Roblox.",
+ "You don’t own any limiteds yet. Want to see the most valuable ones?": "Bạn chưa có món limited nào. Muốn xem những món giá trị nhất không?",
+ "Just type an item name, like “Dominus Frigidus”, “valk” or “sparkle time fedora”. I’ll show its value, RAP, demand and the last 30 days. You can also ask for the most valuable items or projecteds.": "Chỉ cần gõ tên món đồ, như “Dominus Frigidus”, “valk” hoặc “sparkle time fedora”. Mình sẽ cho thấy giá trị, RAP, nhu cầu và 30 ngày qua. Bạn cũng có thể hỏi các món giá trị nhất hoặc các món projected."
 }

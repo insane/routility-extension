@@ -870,7 +870,7 @@
 
   function priceTitle(price) {
     if (!price) return '';
-    return [valueTip(price), price.demand && lt('Demand: {demand}', { demand: price.demand }), price.trend && lt('Trend: {trend}', { trend: price.trend })].filter(Boolean).join(', ');
+    return [valueTip(price), price.demand && lt('Demand: {demand}', { demand: price.demand })].filter(Boolean).join(', ');
   }
 
   let priceWait = 0;

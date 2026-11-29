@@ -26,6 +26,7 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 **Improved**
 
 ```diff
+~ Trend is gone from item pages, item cards, price tooltips, the RoUtility Bot and Mass Send’s Shuffle filters, since routility.io no longer has it.
 ~ Trusted Friend Check: Add Trusted Friend is hidden on profiles when you can’t use it, like when you’re not friends yet, instead of showing a greyed-out button.
 ~ Profiles load faster with Classic Profile on, since RoUtility starts loading them as soon as the page opens instead of waiting for Roblox.
 ```
@@ -33,6 +34,7 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 **Fixed**
 
 ```diff
+- Try On: previewing a gear swaps out the one you’re wearing, instead of showing both at once.
 - Mass Send: backup codes are kept exactly as you paste them, and a code is only dropped when Roblox says it’s wrong or used, instead of every code getting thrown away when Roblox asks for your passkey.
 - Mass Send: the reason Start Sending is greyed out stays on screen after you paste backup codes, load a setup or queue an offer, instead of getting replaced.
 - Customize Thumbnail: the Full Body preview now matches the thumbnail Roblox makes, instead of showing your avatar smaller and higher.

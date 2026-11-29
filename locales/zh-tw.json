@@ -3757,5 +3757,9 @@
  "Time between trades": "交易間隔",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "送得慢一些，Roblox 就比較不會把你的帳號標記為自動化活動。",
  "Waiting before the next trade. It sends at {time}.": "正在等待下一筆交易，將在 {time} 送出。",
- "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "當你無法使用時隱藏個人檔案上的「新增信任好友」，例如你們還不是好友，或 Roblox 不允許新增此人。"
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "當你無法使用時隱藏個人檔案上的「新增信任好友」，例如你們還不是好友，或 Roblox 不允許新增此人。",
+ "Hover over an item in a trade to see its value, a 30-day chart, RAP, demand and copies.": "在交易中把滑鼠停在物品上，可查看價值、30 天圖表、RAP、需求和副本數。",
+ "USD prices, demand, owners and trade values from {site}, plus a lot of small upgrades to Roblox itself.": "來自 {site} 的美元價格、需求、擁有者和交易價值，還有許多對 Roblox 本身的小改進。",
+ "You don’t own any limiteds yet. Want to see the most valuable ones?": "你還沒有限量物品。要看看最值錢的那些嗎？",
+ "Just type an item name, like “Dominus Frigidus”, “valk” or “sparkle time fedora”. I’ll show its value, RAP, demand and the last 30 days. You can also ask for the most valuable items or projecteds.": "直接輸入物品名稱，例如「Dominus Frigidus」、「valk」或「sparkle time fedora」。我會顯示價值、RAP、需求和最近 30 天的資料。你也可以詢問最值錢的物品或 projected 物品。"
 }

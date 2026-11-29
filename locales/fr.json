@@ -3918,5 +3918,9 @@
  "Time between trades": "Temps entre les échanges",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "Envoyer plus lentement rend moins probable que Roblox signale ton compte pour activité automatisée.",
  "Waiting before the next trade. It sends at {time}.": "En attente avant le prochain échange. Il part à {time}.",
- "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Masque Ajouter un ami de confiance sur les profils quand tu ne peux pas l’utiliser, par exemple si vous n’êtes pas encore amis ou si Roblox ne te laisse pas ajouter cette personne."
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Masque Ajouter un ami de confiance sur les profils quand tu ne peux pas l’utiliser, par exemple si vous n’êtes pas encore amis ou si Roblox ne te laisse pas ajouter cette personne.",
+ "Hover over an item in a trade to see its value, a 30-day chart, RAP, demand and copies.": "Survole un objet dans un échange pour voir sa valeur, un graphique sur 30 jours, son RAP, sa demande et ses copies.",
+ "USD prices, demand, owners and trade values from {site}, plus a lot of small upgrades to Roblox itself.": "Prix en USD, demande, propriétaires et valeurs d’échange de {site}, plus plein de petites améliorations pour Roblox.",
+ "You don’t own any limiteds yet. Want to see the most valuable ones?": "Tu n’as encore aucun limited. Tu veux voir les plus précieux ?",
+ "Just type an item name, like “Dominus Frigidus”, “valk” or “sparkle time fedora”. I’ll show its value, RAP, demand and the last 30 days. You can also ask for the most valuable items or projecteds.": "Tape juste le nom d’un objet, comme « Dominus Frigidus », « valk » ou « sparkle time fedora ». Je montre sa valeur, son RAP, sa demande et les 30 derniers jours. Tu peux aussi demander les objets les plus précieux ou les projecteds."
 }

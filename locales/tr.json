@@ -3918,5 +3918,9 @@
  "Time between trades": "Takaslar arası süre",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "Daha yavaş göndermek, Roblox’un hesabını otomatik etkinlik nedeniyle işaretleme ihtimalini azaltır.",
  "Waiting before the next trade. It sends at {time}.": "Sonraki takas için bekleniyor. {time} saatinde gönderilecek.",
- "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Henüz arkadaş değilseniz ya da Roblox izin vermiyorsa, kullanamadığın durumlarda profillerdeki Güvenilir Arkadaş Ekle düğmesini gizler."
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Henüz arkadaş değilseniz ya da Roblox izin vermiyorsa, kullanamadığın durumlarda profillerdeki Güvenilir Arkadaş Ekle düğmesini gizler.",
+ "Hover over an item in a trade to see its value, a 30-day chart, RAP, demand and copies.": "Bir takastaki öğenin üzerine gelerek değerini, 30 günlük grafiğini, RAP’ini, talebini ve kopya sayısını gör.",
+ "USD prices, demand, owners and trade values from {site}, plus a lot of small upgrades to Roblox itself.": "{site} kaynaklı USD fiyatları, talep, sahipler ve takas değerleri, ayrıca Roblox için birçok küçük iyileştirme.",
+ "You don’t own any limiteds yet. Want to see the most valuable ones?": "Henüz hiç limited’in yok. En değerlileri görmek ister misin?",
+ "Just type an item name, like “Dominus Frigidus”, “valk” or “sparkle time fedora”. I’ll show its value, RAP, demand and the last 30 days. You can also ask for the most valuable items or projecteds.": "Bir öğe adı yaz, örneğin “Dominus Frigidus”, “valk” ya da “sparkle time fedora”. Değerini, RAP’ini, talebini ve son 30 günü gösteririm. En değerli öğeleri ya da projected’ları da sorabilirsin."
 }

@@ -3757,5 +3757,9 @@
  "Time between trades": "เวลาระหว่างเทรด",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "ส่งช้าลงช่วยให้ Roblox มีโอกาสตั้งค่าสถานะบัญชีของคุณว่าทำงานอัตโนมัติน้อยลง",
  "Waiting before the next trade. It sends at {time}.": "กำลังรอก่อนเทรดถัดไป จะส่งเวลา {time}",
- "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "ซ่อนปุ่มเพิ่มเพื่อนที่ไว้ใจในโปรไฟล์เมื่อใช้ไม่ได้ เช่น ยังไม่ได้เป็นเพื่อนกัน หรือ Roblox ไม่อนุญาต"
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "ซ่อนปุ่มเพิ่มเพื่อนที่ไว้ใจในโปรไฟล์เมื่อใช้ไม่ได้ เช่น ยังไม่ได้เป็นเพื่อนกัน หรือ Roblox ไม่อนุญาต",
+ "Hover over an item in a trade to see its value, a 30-day chart, RAP, demand and copies.": "ชี้ที่ไอเทมในเทรดเพื่อดูมูลค่า กราฟ 30 วัน RAP ความต้องการ และจำนวนชิ้น",
+ "USD prices, demand, owners and trade values from {site}, plus a lot of small upgrades to Roblox itself.": "ราคา USD ความต้องการ เจ้าของ และมูลค่าเทรดจาก {site} พร้อมการปรับปรุงเล็กๆ อีกมากมายสำหรับ Roblox",
+ "You don’t own any limiteds yet. Want to see the most valuable ones?": "คุณยังไม่มีไอเทมลิมิเต็ด อยากดูชิ้นที่มีมูลค่าสูงสุดไหม?",
+ "Just type an item name, like “Dominus Frigidus”, “valk” or “sparkle time fedora”. I’ll show its value, RAP, demand and the last 30 days. You can also ask for the most valuable items or projecteds.": "พิมพ์ชื่อไอเทม เช่น “Dominus Frigidus” “valk” หรือ “sparkle time fedora” ฉันจะแสดงมูลค่า RAP ความต้องการ และ 30 วันที่ผ่านมา คุณยังถามหาไอเทมที่มีมูลค่าสูงสุดหรือ projected ได้"
 }

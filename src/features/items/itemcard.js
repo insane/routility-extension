@@ -104,7 +104,6 @@
     }
     if (showing.rap) body.appendChild(row('RAP', formatNumber(item.rap || 0) + ' R$'));
     if (item.demand) body.appendChild(row(lt('Demand'), lt(item.demand)));
-    if (item.trend) body.appendChild(row(lt('Trend'), lt(item.trend)));
     if (item.copies != null) body.appendChild(row(lt('Copies'), formatNumber(item.copies)));
     return body;
   }

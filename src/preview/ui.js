@@ -4,7 +4,7 @@ import { AvatarScene, buildAvatar, Animator, loadAnimation, ANIMS, pose, setAdju
 const { lt, LT } = window.RoUtilityI18n;
 
 const ACCESSORY = new Set([8, 41, 42, 43, 44, 45, 46, 47, 57, 58, 76, 77]);
-const SINGLE = new Set([2, 11, 12, 17, 79, 18, 27, 28, 29, 30, 31]);
+const SINGLE = new Set([2, 11, 12, 17, 19, 79, 18, 27, 28, 29, 30, 31]);
 const BODY_PARTS = new Set([27, 28, 29, 30, 31]);
 const LAYERED_TRY = new Set([64, 65, 66, 67, 68, 69, 70, 71, 72]);
 const ANIM_TYPES = { 51: LT('Idle'), 55: LT('Walk'), 53: LT('Run'), 52: LT('Jump'), 50: LT('Fall'), 48: LT('Climb'), 54: LT('Swim'), 56: LT('Pose') };

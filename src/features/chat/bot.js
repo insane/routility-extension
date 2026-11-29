@@ -110,13 +110,11 @@
     { name: 'player', alias: ['p', 'user', 'who'], args: LT('username'), desc: LT('What a player’s limiteds are worth') },
     { name: 'me', alias: ['inventory', 'inv'], args: '', desc: LT('What your limiteds are worth') },
     { name: 'top', alias: ['richest'], args: '', desc: LT('The most valuable limiteds') },
-    { name: 'rising', alias: [], args: '', desc: LT('Limiteds going up') },
-    { name: 'falling', alias: [], args: '', desc: LT('Limiteds going down') },
     { name: 'projected', alias: [], args: '', desc: LT('Limiteds with a pushed-up RAP') },
     { name: 'setting', alias: ['s', 'find', 'feature'], args: LT('what you want'), desc: LT('Find a RoUtility setting') },
     { name: 'help', alias: ['commands'], args: '', desc: LT('Everything I can do') },
   ];
-  const LIST_CMD = { top: 'Most Valuable', rising: 'Rising', falling: 'Falling', projected: 'Projected' };
+  const LIST_CMD = { top: 'Most Valuable', projected: 'Projected' };
 
   function findCommand(name) {
     const n = String(name || '').toLowerCase();
@@ -353,8 +351,6 @@
   const PLAYER = /^(?:(?:lookup|look up|check|who is|whos|who's|how rich is|player|user|profile)?\s*@([a-z0-9_]{3,20})|(?:who is|whos|who's|how rich is|player|user)\s+([a-z0-9_]{3,20})|([a-z0-9_]{3,20})(?:'s|’s)\s+(?:inventory|inv|profile|account))\??$/i;
   const LISTS = [
     { re: /\b(most valuable|most expensive|richest|highest value|top items|top limiteds|best items|top \d+)\b/, title: LT('Most Valuable'), pick: all => all.filter(i => i.usd).sort((a, b) => b.usd - a.usd) },
-    { re: /\b(rising|raising|going up|trending up|gainers|on the rise)\b/, title: LT('Rising'), pick: all => all.filter(i => i.trend === LT('Raising')).sort((a, b) => b.usd - a.usd) },
-    { re: /\b(falling|lowering|going down|dropping|crashing|losers)\b/, title: LT('Falling'), pick: all => all.filter(i => i.trend === LT('Lowering')).sort((a, b) => b.usd - a.usd) },
     { re: /\b(projected|projecteds)\b/, title: LT('Projected'), pick: all => all.filter(i => i.projected).sort((a, b) => b.rap - a.rap) },
     { re: /\b(amazing demand|high demand|most demanded|in demand|hyped)\b/, title: LT('Top Demand'), pick: all => all.filter(i => i.demand === 'Amazing' || i.demand === 'High').sort((a, b) => (b.demand === 'Amazing') - (a.demand === 'Amazing') || b.usd - a.usd) },
   ];
@@ -409,9 +405,9 @@
     let text;
     if (!p) text = self ? lt('I don’t have your inventory scanned yet. Open your profile and it’ll show up soon.') : lt('I don’t have {name}’s inventory scanned yet.', { name: u.display });
     else if (c.hidden) text = self ? lt('Your inventory is private, so I can’t see your limiteds. Make it public in Privacy settings and I’ll pick it up on the next scan.') : lt('{name}’s inventory is private, so I can’t see their limiteds.', { name: u.display });
-    else if (!c.count) text = self ? lt('You don’t own any limiteds yet. Want to see what’s rising?') : lt('{name} doesn’t own any limiteds.', { name: u.display });
+    else if (!c.count) text = self ? lt('You don’t own any limiteds yet. Want to see the most valuable ones?') : lt('{name} doesn’t own any limiteds.', { name: u.display });
     else text = self ? lt('Your limiteds are worth {value}.', { value: formatUSD(c.usd) }) : lt('{name}’s limiteds are worth {value}.', { name: u.display, value: formatUSD(c.usd) });
-    return { text, cards: [c], chips: self && !c.count ? [{ label: lt('What’s Rising?'), act: 'say', value: 'what’s rising' }] : undefined };
+    return { text, cards: [c], chips: self && !c.count ? [{ label: lt('Top 5'), act: 'say', value: 'top 5 most valuable' }] : undefined };
   }
 
   const SEGMENT = /^(.*(?:\+|,|&|\band\b|\bfor\b|\bvs\.?|\bor\b|->)\s*|)(\d{1,2}\s*x?\s+)?([^+,&]*)$/i;
@@ -468,7 +464,7 @@
   }
 
   const CANNED = {
-    'how do i check a value?': () => [{ text: lt('Just type an item name, like “Dominus Frigidus”, “valk” or “sparkle time fedora”. I’ll show its value, RAP, demand and the last 30 days. You can also ask what’s rising, what’s falling, or the most valuable items.'), chips: [{ label: 'valk', act: 'say', value: 'valk' }, { label: lt('What’s Rising?'), act: 'say', value: 'what’s rising' }, { label: lt('Top 5'), act: 'say', value: 'top 5 most valuable' }] }],
+    'how do i check a value?': () => [{ text: lt('Just type an item name, like “Dominus Frigidus”, “valk” or “sparkle time fedora”. I’ll show its value, RAP, demand and the last 30 days. You can also ask for the most valuable items or projecteds.'), chips: [{ label: 'valk', act: 'say', value: 'valk' }, { label: lt('Top 5'), act: 'say', value: 'top 5 most valuable' }, { label: lt('Projected'), act: 'say', value: 'projected' }] }],
     'how do i check a trade?': () => [{ text: lt('Write what you give, then “{for}”, then what you get. Use + between items. For example:', { for: 'for' }), chips: [{ label: 'valk + 10k robux for dominus frigidus', act: 'say', value: 'valk + 10k robux for dominus frigidus' }] }],
     'what can routility do?': () => [{ text: lt('A lot! Values and demand on every limited, a trade calculator, trade ads, profile and inventory values, server regions, a forum, and dozens of small fixes to Roblox. Ask me about any of it, like “server regions” or “streamer mode”.'), chips: [{ label: lt('Open Settings'), act: 'url', value: '/my/account#!/routility' }] }],
   };
@@ -849,7 +845,7 @@
       const top = el('div', 'routility-bot-item-top');
       const names = el('div', 'routility-bot-item-names');
       names.append(el('span', 'text-label-medium content-emphasis routility-bot-item-name', i.name));
-      const tags = [i.demand && lt('{demand} demand', { demand: lt(i.demand) }), i.trend && lt(i.trend), i.projected && lt('Projected'), i.rare && lt('Rare')].filter(Boolean);
+      const tags = [i.demand && lt('{demand} demand', { demand: lt(i.demand) }), i.projected && lt('Projected'), i.rare && lt('Rare')].filter(Boolean);
       if (tags.length) names.append(el('span', 'text-caption-small content-muted', tags.join(', ')));
       top.append(thumb(i, 40), names);
       const stats = el('div', 'routility-bot-stats');

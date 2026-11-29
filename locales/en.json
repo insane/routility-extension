@@ -3914,5 +3914,9 @@
  "Time between trades": "Time between trades",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "Sending slower makes Roblox less likely to flag your account for automated activity.",
  "Waiting before the next trade. It sends at {time}.": "Waiting before the next trade. It sends at {time}.",
- "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person."
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.",
+ "Hover over an item in a trade to see its value, a 30-day chart, RAP, demand and copies.": "Hover over an item in a trade to see its value, a 30-day chart, RAP, demand and copies.",
+ "USD prices, demand, owners and trade values from {site}, plus a lot of small upgrades to Roblox itself.": "USD prices, demand, owners and trade values from {site}, plus a lot of small upgrades to Roblox itself.",
+ "You don’t own any limiteds yet. Want to see the most valuable ones?": "You don’t own any limiteds yet. Want to see the most valuable ones?",
+ "Just type an item name, like “Dominus Frigidus”, “valk” or “sparkle time fedora”. I’ll show its value, RAP, demand and the last 30 days. You can also ask for the most valuable items or projecteds.": "Just type an item name, like “Dominus Frigidus”, “valk” or “sparkle time fedora”. I’ll show its value, RAP, demand and the last 30 days. You can also ask for the most valuable items or projecteds."
 }

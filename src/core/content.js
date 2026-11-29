@@ -261,7 +261,7 @@
     window.RoUtilityUI.flash(details.querySelector('.routility-usd'), Math.abs(du) < 0.005 ? 0 : Math.sign(du));
   });
 
-  const itemExtras = { trades: true, stats: true, tags: true, calc: true, similar: true, usd: true, value: true, demand: true, trend: true, copies: true, change: true, owned: true };
+  const itemExtras = { trades: true, stats: true, tags: true, calc: true, similar: true, usd: true, value: true, demand: true, copies: true, change: true, owned: true };
   let similarItems = null;
 
   function similarList(item) {
@@ -382,7 +382,6 @@
     itemExtras.usd = set.itemUsd !== false;
     itemExtras.value = window.RoUtilityUI.shows('Item').value;
     itemExtras.demand = set.itemDemand !== false;
-    itemExtras.trend = set.itemTrend !== false;
     itemExtras.copies = set.itemCopies !== false;
     itemExtras.change = set.itemChange !== false;
     itemExtras.owned = set.itemOwnedRow !== false;
@@ -420,7 +419,6 @@
 
     const rows = [];
     if (itemExtras.demand && item.demand) rows.push(nativeRow(lt('Demand'), textValue(lt(item.demand))));
-    if (itemExtras.trend && item.trend) rows.push(nativeRow(lt('Trend'), textValue(lt(item.trend))));
     if (itemExtras.copies && item.copies != null) rows.push(nativeRow(lt('Copies'), textValue(window.RoUtilityUI.formatNumber(item.copies))));
     if (itemExtras.stats && item.premiumCopies != null && (item.copies == null || item.premiumCopies <= item.copies)) rows.push(nativeRow(lt('Premium Copies'), textValue(window.RoUtilityUI.formatNumber(item.premiumCopies))));
     if (itemExtras.stats && item.hoarded && item.hoardShare > 0) rows.push(nativeRow(lt('Hoarded'), textValue(lt('{pct}% of copies', { pct: Math.round(item.hoardShare * 100) }))));

@@ -913,7 +913,7 @@
   const SETUPS_KEY = 'routilityMassSetups';
   const DEMAND_RANK = { Terrible: 0, Low: 1, Normal: 2, High: 3, Amazing: 4 };
   const ADD_DEMAND = [['any', LT('Any demand')], ['Normal', LT('Normal demand or better')], ['High', LT('High demand or better')], ['Amazing', LT('Amazing demand')]];
-  const ADD_NEVER = [['rap', LT('Unvalued (RAP) items')], ['face', LT('Faces')], ['gear', LT('Gear')], ['trend', LT('Dropping or unstable items')]];
+  const ADD_NEVER = [['rap', LT('Unvalued (RAP) items')], ['face', LT('Faces')], ['gear', LT('Gear')]];
   const MASS_SKIPS = [['pending', LT('People I already have a trade with')], ['recent', LT('People I mass sent to this week')], ['blocked', LT('People I couldn’t send to this week')], ['traded', LT('People I’ve traded with')], ['friends', LT('My friends')], ['fresh', LT('Accounts under 30 days old')]];
 
   function wait(ms) {
@@ -944,7 +944,6 @@
       if (a.never.rap && !(itemValue(it) > 0)) return false;
       if (a.never.face && Number(it.type) === 18) return false;
       if (a.never.gear && Number(it.type) === 19) return false;
-      if (a.never.trend && /lower|unstable|fluctuat|drop/i.test(String(it.trend || ''))) return false;
       return true;
     };
     const root = el('div', 'routility-ads-post routility-mass');

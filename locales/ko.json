@@ -3757,5 +3757,9 @@
  "Time between trades": "트레이드 간격",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "천천히 보내면 Roblox가 계정을 자동화 활동으로 표시할 가능성이 줄어들어요.",
  "Waiting before the next trade. It sends at {time}.": "다음 트레이드까지 기다리는 중. {time}에 보내요.",
- "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "아직 친구가 아니거나 Roblox가 허용하지 않는 등 사용할 수 없을 때 프로필의 신뢰하는 친구 추가 버튼을 숨겨요."
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "아직 친구가 아니거나 Roblox가 허용하지 않는 등 사용할 수 없을 때 프로필의 신뢰하는 친구 추가 버튼을 숨겨요.",
+ "Hover over an item in a trade to see its value, a 30-day chart, RAP, demand and copies.": "트레이드에서 아이템에 마우스를 올리면 가치, 30일 차트, RAP, 수요, 사본 수를 볼 수 있어요.",
+ "USD prices, demand, owners and trade values from {site}, plus a lot of small upgrades to Roblox itself.": "{site}의 USD 가격, 수요, 소유자, 트레이드 가치와 함께 Roblox 자체의 작은 개선도 많아요.",
+ "You don’t own any limiteds yet. Want to see the most valuable ones?": "아직 리미티드가 없어요. 가장 가치 있는 것들을 볼래요?",
+ "Just type an item name, like “Dominus Frigidus”, “valk” or “sparkle time fedora”. I’ll show its value, RAP, demand and the last 30 days. You can also ask for the most valuable items or projecteds.": "“Dominus Frigidus”, “valk”, “sparkle time fedora”처럼 아이템 이름을 입력하세요. 가치, RAP, 수요와 최근 30일을 보여 줄게요. 가장 가치 있는 아이템이나 projected도 물어볼 수 있어요."
 }

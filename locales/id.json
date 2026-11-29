@@ -3757,5 +3757,9 @@
  "Time between trades": "Jeda antar trade",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "Mengirim lebih lambat membuat Roblox lebih kecil kemungkinannya menandai akunmu karena aktivitas otomatis.",
  "Waiting before the next trade. It sends at {time}.": "Menunggu sebelum trade berikutnya. Dikirim pukul {time}.",
- "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Menyembunyikan Tambah Teman Tepercaya di profil saat kamu tidak bisa memakainya, misalnya saat kalian belum berteman atau Roblox tidak mengizinkan."
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Menyembunyikan Tambah Teman Tepercaya di profil saat kamu tidak bisa memakainya, misalnya saat kalian belum berteman atau Roblox tidak mengizinkan.",
+ "Hover over an item in a trade to see its value, a 30-day chart, RAP, demand and copies.": "Arahkan kursor ke item di trade untuk melihat nilainya, grafik 30 hari, RAP, demand, dan jumlah salinan.",
+ "USD prices, demand, owners and trade values from {site}, plus a lot of small upgrades to Roblox itself.": "Harga USD, demand, pemilik, dan nilai trade dari {site}, plus banyak peningkatan kecil untuk Roblox.",
+ "You don’t own any limiteds yet. Want to see the most valuable ones?": "Kamu belum punya limited. Mau lihat yang paling berharga?",
+ "Just type an item name, like “Dominus Frigidus”, “valk” or “sparkle time fedora”. I’ll show its value, RAP, demand and the last 30 days. You can also ask for the most valuable items or projecteds.": "Ketik saja nama item, seperti “Dominus Frigidus”, “valk”, atau “sparkle time fedora”. Aku akan menunjukkan nilai, RAP, demand, dan 30 hari terakhir. Kamu juga bisa menanyakan item paling berharga atau projected."
 }

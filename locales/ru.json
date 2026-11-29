@@ -4240,5 +4240,9 @@
  "Time between trades": "Пауза между обменами",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "Медленная отправка снижает шанс, что Roblox отметит аккаунт за автоматическую активность.",
  "Waiting before the next trade. It sends at {time}.": "Ожидание перед следующим обменом. Отправка в {time}.",
- "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Скрывает «Добавить в доверенные друзья» в профилях, когда этим нельзя воспользоваться, например если вы ещё не друзья или Roblox не разрешает."
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Скрывает «Добавить в доверенные друзья» в профилях, когда этим нельзя воспользоваться, например если вы ещё не друзья или Roblox не разрешает.",
+ "Hover over an item in a trade to see its value, a 30-day chart, RAP, demand and copies.": "Наведите на предмет в обмене, чтобы увидеть его ценность, график за 30 дней, RAP, спрос и число копий.",
+ "USD prices, demand, owners and trade values from {site}, plus a lot of small upgrades to Roblox itself.": "Цены в USD, спрос, владельцы и ценности обменов с {site}, а также много небольших улучшений для самого Roblox.",
+ "You don’t own any limiteds yet. Want to see the most valuable ones?": "У вас пока нет лимитедов. Показать самые ценные?",
+ "Just type an item name, like “Dominus Frigidus”, “valk” or “sparkle time fedora”. I’ll show its value, RAP, demand and the last 30 days. You can also ask for the most valuable items or projecteds.": "Просто введите название предмета, например «Dominus Frigidus», «valk» или «sparkle time fedora». Я покажу ценность, RAP, спрос и последние 30 дней. Можно также спросить самые ценные предметы или projected."
 }
