@@ -898,6 +898,7 @@
   const MASS_SOURCES = [['owners', LT('Item Owners')], ['ads', LT('Trade Ads')]];
   const MASS_ACTIVE = [['1', LT('1 Day')], ['3', LT('3 Days')], ['7', LT('7 Days')], ['30', LT('30 Days')], ['any', LT('Any Time')]];
   const MASS_COUNTS = [10, 25, 50, 100];
+  const MASS_GAPS = [['4', LT('A few seconds')], ['15', LT('15 seconds')], ['30', LT('30 seconds')], ['60', LT('1 minute')], ['120', LT('2 minutes')]];
   const OWNED = [[0, ''], [1, LT('1 day')], [3, LT('3 days')], [7, LT('1 week')], [30, LT('1 month')], [90, LT('3 months')], [180, LT('6 months')], [365, LT('1 year')], [730, LT('2 years')], [1095, LT('3 years')], [1460, LT('4 years')], [1825, LT('5 years')], [Infinity, '']];
   const CIID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   let massCsrf = '';
@@ -924,7 +925,7 @@
   }
 
   function buildMass() {
-    const st = { setups: [], cancel: 0, runAt: 0, off: [], look: [], source: 'owners', active: '7', max: 25, skip: { pending: true, recent: true, blocked: true, traded: false, friends: false, fresh: false }, mine: null, job: null, meta: null, allow: null, today: null, rangeFrom: '', rangeTo: '', rangeCount: '', owned: [2, OWNED.length - 1], adds: { demand: 'any', never: {}, count: 'any' }, review: false, ownedCustom: false, backup: [], queue: [] };
+    const st = { setups: [], cancel: 0, runAt: 0, off: [], look: [], source: 'owners', active: '7', max: 25, skip: { pending: true, recent: true, blocked: true, traded: false, friends: false, fresh: false }, mine: null, job: null, meta: null, allow: null, today: null, rangeFrom: '', rangeTo: '', rangeCount: '', owned: [2, OWNED.length - 1], adds: { demand: 'any', never: {}, count: 'any' }, review: false, gap: '15', ownedCustom: false, backup: [], queue: [] };
     try {
       const saved = JSON.parse(localStorage.getItem(ADDS_KEY) || 'null');
       if (saved && typeof saved === 'object') {
@@ -932,9 +933,10 @@
         for (const [k] of ADD_NEVER) if (saved.never && saved.never[k] === true) st.adds.never[k] = true;
         if (['any', 'up', 'down', '1', '2', '3', '4'].includes(String(saved.count))) st.adds.count = String(saved.count);
         st.review = saved.review === true;
+        if (MASS_GAPS.some(([k]) => k === String(saved.gap))) st.gap = String(saved.gap);
       }
     } catch {}
-    const saveAdds = () => { try { localStorage.setItem(ADDS_KEY, JSON.stringify({ demand: st.adds.demand, never: st.adds.never, count: st.adds.count, review: st.review })); } catch {} };
+    const saveAdds = () => { try { localStorage.setItem(ADDS_KEY, JSON.stringify({ demand: st.adds.demand, never: st.adds.never, count: st.adds.count, review: st.review, gap: st.gap })); } catch {} };
     const addOk = (it) => {
       if (!it) return false;
       const a = st.adds;
@@ -1564,11 +1566,14 @@
       if (st.source === 'owners') line2.append(field(lt('Owned for'), ownedPick()));
       line2.append(field(lt('Skip'), skipMenu), field(lt('Shuffle picks'), shuffleMenu));
       line2.append(field(lt('Before sending'), choose([{ value: 'send', label: lt('Send right away') }, { value: 'review', label: lt('Let me review each trade') }], st.review ? 'review' : 'send', (v) => { st.review = v === 'review'; saveAdds(); paintOpts(); })));
+      const gap = field(lt('Time between trades'), choose(MASS_GAPS.map(([k, label]) => ({ value: k, label: lt(label) })), st.gap, (v) => { st.gap = v; saveAdds(); paintOpts(); }));
+      gap.dataset.rtTip = lt('Sending slower makes Roblox less likely to flag your account for automated activity.');
+      line2.append(gap);
       const codes = finput(st.backup.length ? ltn(st.backup.length, '{n} code left', '{n} codes left', { n: formatNumber(st.backup.length) }) : lt('Paste codes'), { max: 400 });
       codes.input.type = 'password';
       codes.classList.add('routility-mass-backup');
       codes.input.addEventListener('change', () => {
-        const list = codes.input.value.split(/[\s,;]+/).map(x => x.replace(/[^a-z0-9]/gi, '')).filter(x => x.length >= 6 && x.length <= 20);
+        const list = codes.input.value.split(/[\s,;]+/).map(x => x.replace(/[^a-z0-9-]/gi, '').replace(/^-+|-+$/g, '')).filter(x => x.replace(/-/g, '').length >= 6 && x.length <= 24);
         st.backup = [...new Set(list)].slice(0, 10);
         codes.input.value = '';
         paintOpts();
@@ -1889,12 +1894,12 @@
       let codeNote = null;
       let codeErr = '';
       done.codeError = (text) => { codeErr = text; };
-      done.code = (text, key) => new Promise((res) => {
+      done.code = (text, key, ways, typed) => new Promise((res) => {
         const job = st.job;
         info.textContent = text;
         info.classList.add('routility-mass-asking');
         const box = el('span', 'routility-mass-review routility-mass-code');
-        const field = finput(lt('6-digit code'), { inputmode: 'numeric', max: 8 });
+        const field = typed ? finput(lt('Backup code'), { max: 24 }) : finput(lt('6-digit code'), { inputmode: 'numeric', max: 8 });
         field.classList.add('routility-mass-code-field');
         field.input.autocomplete = 'one-time-code';
         const go = fbutton(lt('Verify'), 'bg-action-emphasis content-action-emphasis');
@@ -1902,6 +1907,8 @@
         codeNote = el('span', 'text-caption-medium routility-mass-code-note', codeErr);
         codeNote.hidden = !codeErr;
         codeErr = '';
+        const other = ways && ways.length ? menuButton(() => lt('Use another way'), () => [{ plain: true, items: ways.map(w => ({ label: w.label, run: () => end({ use: w.value }) })) }]) : null;
+        if (other) box.append(other);
         if (key) box.append(no, go);
         else box.append(field, no, go);
         li.append(box, codeNote);
@@ -1917,8 +1924,9 @@
           setStatus('');
           res(v);
         };
-        const submit = () => { if (key) return end('key'); const v = field.input.value.replace(/\D/g, ''); if (v.length >= 6) end(v); else field.input.focus(); };
-        field.input.addEventListener('input', () => { field.input.value = field.input.value.replace(/\D/g, ''); if (codeNote) codeNote.hidden = true; });
+        const clean = (v) => (typed ? v.replace(/[^a-z0-9-]/gi, '') : v.replace(/\D/g, ''));
+        const submit = () => { if (key) return end('key'); const v = clean(field.input.value); if (v.replace(/-/g, '').length >= 6) end(v); else field.input.focus(); };
+        field.input.addEventListener('input', () => { field.input.value = clean(field.input.value); if (codeNote) codeNote.hidden = true; });
         field.input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
         go.addEventListener('click', submit);
         no.addEventListener('click', () => end(null));
@@ -2176,6 +2184,7 @@
         skip: { ...st.skip },
         adds: { demand: st.adds.demand, never: { ...st.adds.never }, count: st.adds.count },
         review: st.review,
+        gap: st.gap,
       };
     }
 
@@ -2237,6 +2246,7 @@
         if (['any', 'up', 'down', '1', '2', '3', '4'].includes(String(x.adds.count))) st.adds.count = String(x.adds.count);
       }
       st.review = x.review === true;
+      if (MASS_GAPS.some(([k]) => k === String(x.gap))) st.gap = String(x.gap);
       saveAdds();
       rFrom.input.value = st.rangeFrom;
       rTo.input.value = st.rangeTo;
@@ -2540,26 +2550,62 @@
         if (!c.ok) return null;
         return { 'rblx-challenge-id': ch.id, 'rblx-challenge-type': ch.type, 'rblx-challenge-metadata': btoa(JSON.stringify(answer)) };
       };
+      let refused = '';
       while (st.backup.length && !job.stop) {
-        const code = st.backup.shift();
-        paintOpts();
-        const got = await finish(await tsvPost(`${base}/challenges/recovery-codes/verify`, { challengeId: meta.challengeId, actionType, code }));
-        if (got) return got;
+        const tryCode = (code) => tsvPost(`${base}/challenges/recovery-codes/verify`, { challengeId: meta.challengeId, actionType, code });
+        let v = await tryCode(st.backup[0]);
+        let err = v.data && Array.isArray(v.data.errors) && v.data.errors[0];
+        if (!v.ok && err && err.code === 10 && st.backup[0].includes('-')) {
+          v = await tryCode(st.backup[0].replace(/-/g, ''));
+          err = v.data && Array.isArray(v.data.errors) && v.data.errors[0];
+        }
+        if (v.ok || (err && err.code === 10)) {
+          st.backup.shift();
+          paintOpts();
+        }
+        if (v.ok) {
+          const got = await finish(v);
+          if (got) return got;
+          refused = 'continue';
+          break;
+        }
+        if (err && err.code === 10) {
+          refused = 'bad';
+          continue;
+        }
+        refused = String(err && err.code != null ? err.code : v.status);
+        break;
       }
       if (job.stop) return null;
+      const codeNote = !refused ? '' : refused === 'bad' ? lt('Roblox said your backup codes are wrong or already used.') : refused === 'continue' ? lt('Roblox took your backup code but then didn’t let the trade through.') : lt('Roblox wouldn’t take a backup code for this check (error {code}), so your codes were kept.', { code: refused });
+      const PATHS = { Authenticator: 'authenticator', Email: 'email', SMS: 'sms', RecoveryCode: 'recovery-codes', Passkey: 'passkey', SecurityKey: 'security-key' };
+      const NAMES = { authenticator: lt('Authenticator app'), email: lt('Email code'), sms: lt('Text message code'), 'recovery-codes': lt('Backup code'), passkey: lt('Passkey'), 'security-key': lt('Security key') };
       let media = 'Authenticator';
+      let enabled = [];
       try {
         const r = await fetch(`${base}/configuration?challengeId=${encodeURIComponent(meta.challengeId)}&actionType=${encodeURIComponent(actionType)}`, { credentials: 'include' });
         const c = r.ok ? await r.json() : null;
-        if (c && c.primaryMediaType) media = c.primaryMediaType;
+        const named = (t) => (typeof t === 'number' ? ['Email', 'SMS', 'Authenticator', 'RecoveryCode', 'SecurityKey', '', '', 'Passkey'][t] : t);
+        if (c && c.primaryMediaType != null) media = named(c.primaryMediaType) || media;
+        if (c && Array.isArray(c.methods)) enabled = c.methods.filter(m => m && m.enabled !== false && PATHS[named(m.mediaType)]).map(m => PATHS[named(m.mediaType)]);
       } catch {}
-      const path = { Authenticator: 'authenticator', Email: 'email', SMS: 'sms', RecoveryCode: 'recovery-codes', Passkey: 'passkey', SecurityKey: 'security-key' }[media] || 'authenticator';
-      const key = path === 'passkey' || path === 'security-key';
-      if (path === 'email' || path === 'sms') await tsvPost(`${base}/challenges/${path}/send-code`, { challengeId: meta.challengeId, actionType });
-      const prompt = path === 'email' ? lt('Roblox emailed you a code. Enter it to keep sending.') : path === 'sms' ? lt('Roblox texted you a code. Enter it to keep sending.') : path === 'passkey' ? lt('Press Verify, then use your passkey to keep sending.') : path === 'security-key' ? lt('Press Verify, then use your security key to keep sending.') : lt('Enter the code from your authenticator app to keep sending.');
+      let path = PATHS[media] || 'authenticator';
+      const ways = [...new Set([path, ...enabled, 'recovery-codes'])];
+      const begin = async (p) => { if (p === 'email' || p === 'sms') await tsvPost(`${base}/challenges/${p}/send-code`, { challengeId: meta.challengeId, actionType }); };
+      await begin(path);
+      let note = codeNote;
       for (;;) {
-        const code = await done.code(prompt, key);
+        const key = path === 'passkey' || path === 'security-key';
+        const ask = path === 'recovery-codes' ? lt('Type one of your Roblox backup codes to keep sending.') : path === 'email' ? lt('Roblox emailed you a code. Enter it to keep sending.') : path === 'sms' ? lt('Roblox texted you a code. Enter it to keep sending.') : path === 'passkey' ? lt('Press Verify, then use your passkey to keep sending.') : path === 'security-key' ? lt('Press Verify, then use your security key to keep sending.') : lt('Enter the code from your authenticator app to keep sending.');
+        const prompt = note ? note + ' ' + ask : ask;
+        const code = await done.code(prompt, key, ways.filter(w => w !== path).map(w => ({ value: w, label: NAMES[w] })), path === 'recovery-codes');
         if (!code || job.stop) return null;
+        if (typeof code === 'object' && code.use) {
+          path = code.use;
+          note = '';
+          await begin(path);
+          continue;
+        }
         let v;
         if (key) {
           const cred = await keyCheck(base, path, meta.challengeId, actionType);
@@ -2753,7 +2799,13 @@
         if (r && r.stopped) break;
         job.done.add(c.id);
         if (job.stop || job.sent >= job.cap) break;
-        await wait(job.posted ? 2500 + Math.random() * 1500 : 300);
+        if (job.posted) {
+          const secs = Number(st.gap) || 15;
+          const until = Date.now() + (secs <= 4 ? 2500 + Math.random() * 1500 : secs * 1000 * (0.85 + Math.random() * 0.3));
+          if (secs > 4) setStatus(lt('Waiting before the next trade. It sends at {time}.', { time: clock(until) }));
+          while (!job.stop && Date.now() < until) await wait(250);
+          if (secs > 4) setStatus('');
+        } else await wait(600);
         job.posted = false;
       }
       const summary = dry

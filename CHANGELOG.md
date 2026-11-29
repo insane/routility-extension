@@ -14,6 +14,8 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 **New**
 
 ```diff
++ Time between trades (Mass Send): choose how long Mass Send waits between trades, from a few seconds up to 2 minutes. It now waits about 15 seconds by default, so Roblox is less likely to flag your account.
++ Mass Send: when Roblox asks to check it’s you, pick Use another way to verify with your authenticator app, email, text or a backup code instead of your passkey.
 + Layer Clothing of the Same Type (Avatar): wear 2 jackets, shirts or sweaters at once instead of Roblox swapping one out. Turn it on under Wear Up to 10 Accessories.
 + See-Through Avatar Preview (Avatar): an option to hide the sparkly backdrop behind your avatar in the Avatar editor, so your theme or background shows through.
 + Price and RAP (Profile Pill Style): the old look is back, with your price on the blue RoUtility pill joined to RAP.
@@ -30,6 +32,7 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 **Fixed**
 
 ```diff
+- Mass Send: backup codes are kept exactly as you paste them, and a code is only dropped when Roblox says it’s wrong or used, instead of every code getting thrown away when Roblox asks for your passkey.
 - Mass Send: the reason Start Sending is greyed out stays on screen after you paste backup codes, load a setup or queue an offer, instead of getting replaced.
 - Customize Thumbnail: the Full Body preview now matches the thumbnail Roblox makes, instead of showing your avatar smaller and higher.
 - Fun Mode: limiteds you buy now show in your Collectibles, not just in the totals.
