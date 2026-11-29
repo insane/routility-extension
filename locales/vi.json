@@ -3756,5 +3756,6 @@
  "2 minutes": "2 phút",
  "Time between trades": "Thời gian giữa các giao dịch",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "Gửi chậm hơn giúp Roblox ít có khả năng gắn cờ tài khoản của bạn vì hoạt động tự động.",
- "Waiting before the next trade. It sends at {time}.": "Đang chờ trước giao dịch tiếp theo. Sẽ gửi lúc {time}."
+ "Waiting before the next trade. It sends at {time}.": "Đang chờ trước giao dịch tiếp theo. Sẽ gửi lúc {time}.",
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Ẩn nút Thêm bạn tin cậy trên hồ sơ khi bạn không dùng được, như khi hai người chưa là bạn hoặc Roblox không cho phép."
 }

@@ -937,7 +937,7 @@
           { key: 'exactCounts', title: LT('Exact Follower Counts'), desc: LT('Full follower and following numbers on profiles, like 16,734,201 instead of 16.7M.') },
           { key: 'gearFix', title: LT('Gear in Currently Wearing'), desc: LT('Roblox leaves equipped gear out of Currently Wearing when the player’s inventory is public. RoUtility adds it back. The classic layout already shows it.') },
           { key: 'mutualFriends', title: LT('Mutual Friends'), desc: LT('Friends you have in common, next to the friend counts on profiles. Click it for the list.') },
-          { key: 'profileTrusted', title: LT('Trusted Friend Check'), desc: LT('Greys out Add trusted friend on profiles when Roblox won’t let you add that person, so you don’t get an error. Hover it to see why.') },
+          { key: 'profileTrusted', title: LT('Trusted Friend Check'), desc: LT('Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.') },
           { key: 'placeVisits', title: LT('Place Visits'), desc: LT('Total visits across someone’s public experiences, next to their followers on profiles.') },
           { key: 'mutualGroups', title: LT('Mutual Communities'), desc: LT('Communities you’re both in, next to mutual friends on profiles. Click it for the list.') },
           { key: 'userOutfits', title: LT('Saved Outfits'), desc: LT('The outfits a player has saved, in a section under Currently Wearing. Click one to see everything in it.') },

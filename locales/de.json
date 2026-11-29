@@ -3917,5 +3917,6 @@
  "2 minutes": "2 Minuten",
  "Time between trades": "Zeit zwischen Trades",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "Langsamer senden macht es weniger wahrscheinlich, dass Roblox deinen Account wegen automatisierter Aktivität markiert.",
- "Waiting before the next trade. It sends at {time}.": "Warte vor dem nächsten Trade. Er wird um {time} gesendet."
+ "Waiting before the next trade. It sends at {time}.": "Warte vor dem nächsten Trade. Er wird um {time} gesendet.",
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Blendet Als vertrauten Freund hinzufügen auf Profilen aus, wenn du es nicht nutzen kannst, zum Beispiel wenn ihr noch keine Freunde seid oder Roblox es nicht erlaubt."
 }

@@ -26,6 +26,7 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 **Improved**
 
 ```diff
+~ Trusted Friend Check: Add Trusted Friend is hidden on profiles when you can’t use it, like when you’re not friends yet, instead of showing a greyed-out button.
 ~ Profiles load faster with Classic Profile on, since RoUtility starts loading them as soon as the page opens instead of waiting for Roblox.
 ```
 

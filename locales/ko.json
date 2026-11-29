@@ -3756,5 +3756,6 @@
  "2 minutes": "2분",
  "Time between trades": "트레이드 간격",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "천천히 보내면 Roblox가 계정을 자동화 활동으로 표시할 가능성이 줄어들어요.",
- "Waiting before the next trade. It sends at {time}.": "다음 트레이드까지 기다리는 중. {time}에 보내요."
+ "Waiting before the next trade. It sends at {time}.": "다음 트레이드까지 기다리는 중. {time}에 보내요.",
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "아직 친구가 아니거나 Roblox가 허용하지 않는 등 사용할 수 없을 때 프로필의 신뢰하는 친구 추가 버튼을 숨겨요."
 }

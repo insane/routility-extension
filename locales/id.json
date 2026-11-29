@@ -3756,5 +3756,6 @@
  "2 minutes": "2 menit",
  "Time between trades": "Jeda antar trade",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "Mengirim lebih lambat membuat Roblox lebih kecil kemungkinannya menandai akunmu karena aktivitas otomatis.",
- "Waiting before the next trade. It sends at {time}.": "Menunggu sebelum trade berikutnya. Dikirim pukul {time}."
+ "Waiting before the next trade. It sends at {time}.": "Menunggu sebelum trade berikutnya. Dikirim pukul {time}.",
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Menyembunyikan Tambah Teman Tepercaya di profil saat kamu tidak bisa memakainya, misalnya saat kalian belum berteman atau Roblox tidak mengizinkan."
 }

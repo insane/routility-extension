@@ -3756,5 +3756,6 @@
  "2 minutes": "2 分钟",
  "Time between trades": "交易间隔",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "发送得慢一些，Roblox 就不太容易把你的账户标记为自动化活动。",
- "Waiting before the next trade. It sends at {time}.": "正在等待下一笔交易，将在 {time} 发送。"
+ "Waiting before the next trade. It sends at {time}.": "正在等待下一笔交易，将在 {time} 发送。",
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "当你无法使用时隐藏个人资料上的“添加信任好友”，比如你们还不是好友，或 Roblox 不允许添加此人。"
 }

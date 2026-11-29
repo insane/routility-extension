@@ -3756,5 +3756,6 @@
  "2 minutes": "2分",
  "Time between trades": "トレードの間隔",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "ゆっくり送ると、Roblox に自動操作としてアカウントを検出されにくくなります。",
- "Waiting before the next trade. It sends at {time}.": "次のトレードまで待機中。{time} に送信します。"
+ "Waiting before the next trade. It sends at {time}.": "次のトレードまで待機中。{time} に送信します。",
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "まだフレンドでないときや Roblox が許可しないときなど、使えない場合はプロフィールの「信頼できるフレンドに追加」を隠します。"
 }

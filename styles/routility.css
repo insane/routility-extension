@@ -16473,3 +16473,7 @@ html.routility-sandbox.routility-sb-has-bg #avatar-web-app #UserAvatar { backgro
 .routility-bot-stat-v { display: inline-flex; align-items: center; gap: 4px; }
 .routility-bot-stat-ic { width: 13px; height: 13px; flex: none; }
 .routility-bot-stat-ic.routility-pill-ic-logo { color: #1a9bff; }
+
+button.routility-trusted-off {
+  display: none !important;
+}

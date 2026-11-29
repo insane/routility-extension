@@ -4239,5 +4239,6 @@
  "2 minutes": "2 минуты",
  "Time between trades": "Пауза между обменами",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "Медленная отправка снижает шанс, что Roblox отметит аккаунт за автоматическую активность.",
- "Waiting before the next trade. It sends at {time}.": "Ожидание перед следующим обменом. Отправка в {time}."
+ "Waiting before the next trade. It sends at {time}.": "Ожидание перед следующим обменом. Отправка в {time}.",
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Скрывает «Добавить в доверенные друзья» в профилях, когда этим нельзя воспользоваться, например если вы ещё не друзья или Roblox не разрешает."
 }

@@ -3756,5 +3756,6 @@
  "2 minutes": "2 นาที",
  "Time between trades": "เวลาระหว่างเทรด",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "ส่งช้าลงช่วยให้ Roblox มีโอกาสตั้งค่าสถานะบัญชีของคุณว่าทำงานอัตโนมัติน้อยลง",
- "Waiting before the next trade. It sends at {time}.": "กำลังรอก่อนเทรดถัดไป จะส่งเวลา {time}"
+ "Waiting before the next trade. It sends at {time}.": "กำลังรอก่อนเทรดถัดไป จะส่งเวลา {time}",
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "ซ่อนปุ่มเพิ่มเพื่อนที่ไว้ใจในโปรไฟล์เมื่อใช้ไม่ได้ เช่น ยังไม่ได้เป็นเพื่อนกัน หรือ Roblox ไม่อนุญาต"
 }

@@ -409,7 +409,7 @@
     const p = s.presence;
     const mine = String(s.userId) === document.querySelector('meta[name="user-data"]')?.dataset.userid;
     const follow = !mine && p && p.userPresenceType === 2 && p.placeId && p.gameId && !joins.some(Boolean);
-    const key = labels.map((l, i) => l + (off[i] ? ':off' : '') + (natives[i].dataset.rtTip ? ':' + natives[i].dataset.rtTip : '')).join('|') + (follow ? '|follow' : '');
+    const key = labels.map((l, i) => l + (off[i] ? ':off' : '') + (natives[i].classList.contains('routility-trusted-off') ? ':hide' : '') + (natives[i].dataset.rtTip ? ':' + natives[i].dataset.rtTip : '')).join('|') + (follow ? '|follow' : '');
     if (list.dataset.labels === key) return;
     list.dataset.labels = key;
     list.textContent = '';
@@ -422,6 +422,7 @@
       list.appendChild(li);
     }
     natives.forEach((nb, i) => {
+      if (nb.classList.contains('routility-trusted-off') || (/^user-profile-header-AddTrusted/.test(nb.id) && off[i] && !nb.dataset.rtTip)) return;
       const li = el('li');
       const join = joins[i];
       const b = el('button', join ? 'btn-growth-md routility-join-game' : 'btn-control-md', join ? lt('Join Game') : labels[i] === 'Add trusted friend' ? 'Add Trusted Friend' : labels[i]);
@@ -2039,6 +2040,8 @@
     document.documentElement.classList.add(ON_CLASS);
     const placeRoot = () => { if (state === s && !s.root.isConnected) mount(s.root); };
     s.observer = new MutationObserver(onFrame(() => { placeRoot(); syncActions(); placeBtrFriends(s); }));
+    s.onTrusted = () => { if (state === s) syncActions(); };
+    window.addEventListener('routility-trusted-change', s.onTrusted);
     s.observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true, characterData: true });
     placeRoot();
     s.onDoc = (e) => { if (!e.target.closest?.('.routility-classic-more-wrap')) closeMenu(); };
@@ -2158,6 +2161,7 @@
     document.removeEventListener('click', state.onDoc);
     state.root?.remove();
     state.btrFriends?.remove();
+    window.removeEventListener('routility-trusted-change', state.onTrusted);
     document.querySelectorAll('.routility-btr-friends').forEach(n => n.classList.remove('routility-btr-friends'));
     document.querySelectorAll('#content > .routility-classic, #content > .routility-modern').forEach(n => n.remove());
     closeMenu();

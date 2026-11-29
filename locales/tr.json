@@ -3917,5 +3917,6 @@
  "2 minutes": "2 dakika",
  "Time between trades": "Takaslar arası süre",
  "Sending slower makes Roblox less likely to flag your account for automated activity.": "Daha yavaş göndermek, Roblox’un hesabını otomatik etkinlik nedeniyle işaretleme ihtimalini azaltır.",
- "Waiting before the next trade. It sends at {time}.": "Sonraki takas için bekleniyor. {time} saatinde gönderilecek."
+ "Waiting before the next trade. It sends at {time}.": "Sonraki takas için bekleniyor. {time} saatinde gönderilecek.",
+ "Hides Add Trusted Friend on profiles when you can’t use it, like when you’re not friends yet or Roblox won’t let you add that person.": "Henüz arkadaş değilseniz ya da Roblox izin vermiyorsa, kullanamadığın durumlarda profillerdeki Güvenilir Arkadaş Ekle düğmesini gizler."
 }

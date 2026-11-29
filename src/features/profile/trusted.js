@@ -30,24 +30,21 @@
   }
 
   function release() {
-    for (const b of document.querySelectorAll('.routility-trusted-off')) {
-      b.classList.remove('routility-trusted-off');
-      b.disabled = false;
-      b.removeAttribute('aria-disabled');
-      delete b.dataset.rtTip;
-    }
+    const list = document.querySelectorAll('.routility-trusted-off');
+    for (const b of list) b.classList.remove('routility-trusted-off');
+    if (list.length) window.dispatchEvent(new Event('routility-trusted-change'));
   }
 
   function paint() {
     const m = location.pathname.match(PATH);
-    if (!on || !m || !current || current.userId !== m[1] || current.status !== 'NotEligible') return release();
-    const tip = lt('Roblox won’t let you add them as a Trusted Friend. Trusted Friends have to be people you know, and some accounts can’t have them at all.');
+    if (!on || !m || m[1] === me()) return release();
+    const blocked = !!(current && current.userId === m[1] && current.status === 'NotEligible');
     for (const b of buttons()) {
-      if (b.classList.contains('routility-trusted-off') && b.disabled) continue;
-      b.classList.add('routility-trusted-off');
-      b.disabled = true;
-      b.setAttribute('aria-disabled', 'true');
-      b.dataset.rtTip = tip;
+      const hide = blocked || b.disabled || b.getAttribute('aria-disabled') === 'true';
+      if (b.classList.contains('routility-trusted-off') !== hide) {
+        b.classList.toggle('routility-trusted-off', hide);
+        window.dispatchEvent(new Event('routility-trusted-change'));
+      }
     }
   }
 
