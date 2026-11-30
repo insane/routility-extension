@@ -14,6 +14,7 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 **New**
 
 ```diff
++ 2020 Roblox Theme (Classic Roblox): the 2020 Roblox look in dark mode, rebuilt from Roblox’s own 2020 styles, with the Gotham font, the 2020 top bar and sidebar icons, square game tiles with likes and players, the Avatar Shop and the 2020 Avatar Editor. It sits next to the 2017 theme, and turning one on turns the other off.
 + Time between trades (Mass Send): choose how long Mass Send waits between trades, from a few seconds up to 2 minutes. It now waits about 15 seconds by default, so Roblox is less likely to flag your account.
 + Mass Send: when Roblox asks to check it’s you, pick Use another way to verify with your authenticator app, email, text or a backup code instead of your passkey.
 + Layer Clothing of the Same Type (Avatar): wear 2 jackets, shirts or sweaters at once instead of Roblox swapping one out. Turn it on under Wear Up to 10 Accessories.

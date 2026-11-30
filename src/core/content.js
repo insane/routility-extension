@@ -596,7 +596,7 @@
     if (terminated) {
       chrome.storage.local.get('routilitySettings', (stored) => {
         const settings = { revealTerminated: true, classicProfile: false, inventoryValues: true, ...(stored.routilitySettings || {}) };
-        if (settings.classicSite) {
+        if (settings.classicSite || settings.classicSite2020) {
           settings.classicProfile = true;
           settings.classicLayout = 'tabs';
         }
@@ -786,7 +786,7 @@
     if (!profile && !inventory) return;
     chrome.storage.local.get('routilitySettings', (stored) => {
       const settings = { inventoryValues: true, classicProfile: false, mutualFriends: true, hiddenFriends: true, ...(stored.routilitySettings || {}) };
-      if (settings.classicSite) {
+      if (settings.classicSite || settings.classicSite2020) {
         settings.classicProfile = true;
         settings.classicLayout = 'tabs';
       }

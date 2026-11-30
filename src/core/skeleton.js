@@ -237,13 +237,19 @@
     chrome.storage.local.get('routilityFont', (st) => useFont(st.routilityFont));
   };
   let classicLink = null;
+  let link2020 = null;
   let bodyWatch = null;
   let bodyWait = null;
   let swapped = false;
-  const lightMode = (on) => {
+  const siteYear = () => {
+    const s = lastSettings || {};
+    if (s.classicSite2020) return '2020';
+    return s.classicSite ? '2017' : '';
+  };
+  const colorMode = (want) => {
     const body = document.body;
     if (!body) {
-      if (on && !bodyWait) {
+      if (want && !bodyWait) {
         bodyWait = new MutationObserver(() => {
           if (!document.body) return;
           bodyWait.disconnect();
@@ -254,45 +260,50 @@
       }
       return;
     }
-    const flip = () => {
-      if (body.classList.contains('dark-theme')) {
-        body.classList.replace('dark-theme', 'light-theme');
-        swapped = true;
-      }
-      if (body.classList.contains('color-mode-dark')) {
-        body.classList.replace('color-mode-dark', 'color-mode-light');
-        swapped = true;
-      }
+    const restore = () => {
+      if (!swapped) return;
+      const mine = swapped === 'dark' ? 'light' : 'dark';
+      body.classList.replace(mine + '-theme', swapped + '-theme');
+      body.classList.replace('color-mode-' + mine, 'color-mode-' + swapped);
+      swapped = false;
     };
-    if (on) {
-      flip();
-      if (!bodyWatch) {
-        bodyWatch = new MutationObserver(() => sync2017());
-        bodyWatch.observe(body, { attributes: true, attributeFilter: ['class'] });
-      }
+    const from = want === 'dark' ? 'light' : 'dark';
+    if (!want || swapped !== from) restore();
+    if (!want) {
+      bodyWatch?.disconnect();
+      bodyWatch = null;
       return;
     }
-    bodyWatch?.disconnect();
-    bodyWatch = null;
-    if (swapped) {
-      body.classList.replace('light-theme', 'dark-theme');
-      body.classList.replace('color-mode-light', 'color-mode-dark');
-      swapped = false;
+    for (const [a, b] of [[from + '-theme', want + '-theme'], ['color-mode-' + from, 'color-mode-' + want]]) {
+      if (body.classList.contains(a)) {
+        body.classList.replace(a, b);
+        swapped = from;
+      }
+    }
+    if (!bodyWatch) {
+      bodyWatch = new MutationObserver(() => sync2017());
+      bodyWatch.observe(body, { attributes: true, attributeFilter: ['class'] });
     }
   };
-  const classicSite = () => {
-    const on = !!(lastSettings || {}).classicSite;
-    root.classList.toggle('routility-2017', on);
-    if (on && !classicLink) {
-      classicLink = document.createElement('link');
-      classicLink.rel = 'stylesheet';
-      classicLink.href = chrome.runtime.getURL('styles/classic2017.css');
-      classicLink.className = 'routility-2017-css';
-      toHead(classicLink);
-    } else if (!on && classicLink) {
-      classicLink.remove();
-      classicLink = null;
+  const sheet = (node, on, file) => {
+    if (on && !node) {
+      node = document.createElement('link');
+      node.rel = 'stylesheet';
+      node.href = chrome.runtime.getURL('styles/' + file + '.css');
+      node.className = 'routility-' + file + '-css';
+      toHead(node);
+    } else if (!on && node) {
+      node.remove();
+      node = null;
     }
+    return node;
+  };
+  const classicSite = () => {
+    const year = siteYear();
+    root.classList.toggle('routility-2017', !!year);
+    root.classList.toggle('routility-2020', year === '2020');
+    classicLink = sheet(classicLink, !!year, 'classic2017');
+    link2020 = sheet(link2020, year === '2020', 'classic2020');
     sync2017();
   };
   const themed2017 = () => {
@@ -302,10 +313,10 @@
     return !!b && PLUS_THEMES.some(k => b.classList.contains('theme-' + k));
   };
   const sync2017 = () => {
-    const on = !!(lastSettings || {}).classicSite;
-    const themed = on && themed2017();
+    const year = siteYear();
+    const themed = !!year && themed2017();
     root.classList.toggle('routility-2017-themed', themed);
-    lightMode(on && !themed);
+    colorMode(year && !themed ? (year === '2020' ? 'dark' : 'light') : '');
   };
   let revealOn = true;
   const apply = (settings) => {

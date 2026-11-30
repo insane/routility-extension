@@ -10840,6 +10840,81 @@ html.routility-classic-premium .icon-regular-roblox-plus:has(+ :is(h1, h2, h3, h
   height: 28px;
   width: auto;
 }
+
+@font-face {
+  font-family: "RoUtility Gotham 2020";
+  src: url("https://css.rbxcdn.com/66d562e3299ee732a53db150038c026e-GothamSSm-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "RoUtility Gotham 2020";
+  src: url("https://css.rbxcdn.com/3c102ace52ea35b16da4383819acfa38-GothamSSm-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+.rt-m-y20 {
+  flex: none;
+  align-items: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 232px;
+  height: 92px;
+  margin: -10px -12px;
+  padding: 8px 14px;
+  background: #232527;
+  color: #ffffff;
+  font-family: "RoUtility Gotham 2020", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.rt-m-y20-tile {
+  gap: 2px;
+  width: 60px;
+  min-width: 0;
+}
+
+.rt-m-y20 .rt-m-y20-thumb {
+  border-radius: 8px;
+  background-color: rgba(57, 59, 61, 0.5);
+}
+
+.rt-m-y20-name {
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rt-m-y20-info {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 8px;
+  font-weight: 500;
+  line-height: 10px;
+}
+
+.rt-m-y20-icon {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: url("https://images.rbxcdn.com/87b4f6103befbe2c1e9c13eb9d7064db-common_sm_dark_12032018.svg") no-repeat;
+  background-size: 20px auto;
+}
+
+.rt-m-y20-votes {
+  background-position: 0 -20px;
+}
+
+.rt-m-y20-players {
+  margin-left: 5px;
+  background-position: 0 -30px;
+}
 .routility-pager { clear: both; margin-top: 12px; }
 .routility-theme-preset-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .routility-theme-slots { margin-top: 10px; }

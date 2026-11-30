@@ -1,0 +1,668 @@
+@font-face {
+  font-family: "HCo Gotham SSm";
+  src: url("https://css.rbxcdn.com/38e00f7de6f417aa3a458560a15e2b8a-GothamSSm-Light.woff2") format("woff2"), url("https://css.rbxcdn.com/5c779fadf28d7893108d5b896e092e0d-GothamSSm-Light.woff") format("woff");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HCo Gotham SSm";
+  src: url("https://css.rbxcdn.com/6eafc48312528e2515d622428b6b95cc-GothamSSm-Book.woff2") format("woff2"), url("https://css.rbxcdn.com/713e0b3a604ff4e44f55f9d1c100e8b5-GothamSSm-Book.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HCo Gotham SSm";
+  src: url("https://css.rbxcdn.com/66d562e3299ee732a53db150038c026e-GothamSSm-Medium.woff2") format("woff2"), url("https://css.rbxcdn.com/2ed7693f8cf4d79466dd604c35502f76-GothamSSm-Medium.woff") format("woff");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HCo Gotham SSm";
+  src: url("https://css.rbxcdn.com/3c102ace52ea35b16da4383819acfa38-GothamSSm-Bold.woff2") format("woff2"), url("https://css.rbxcdn.com/fe0e9885efc341b17f7e600781493f69-GothamSSm-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "HCo Gotham SSm";
+  src: url("https://css.rbxcdn.com/0acd8ff34f3a5c177d02e9011ee74eb3-GothamSSm-Black.woff2") format("woff2"), url("https://css.rbxcdn.com/3ac436cddb043616a4059aa6fe3b0c0a-GothamSSm-Black.woff") format("woff");
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+html.routility-2020:not(.routility-2017-themed),
+html.routility-2020:not(.routility-2017-themed) body,
+html.routility-2020:not(.routility-2017-themed) .light-theme,
+html.routility-2020:not(.routility-2017-themed) .dark-theme {
+  --color-surface-0: #232527 !important;
+  --color-surface-100: #393b3d !important;
+  --color-surface-200: #393b3d !important;
+  --color-surface-300: #393b3d !important;
+  --color-content-emphasis: #ffffff !important;
+  --color-content-default: #bdbebe !important;
+  --color-content-muted: #bdbebe !important;
+  --color-content-link: #ffffff !important;
+  --color-action-standard-foreground: #ffffff !important;
+  --color-shift-100: rgba(255, 255, 255, 0.04) !important;
+  --color-shift-200: rgba(255, 255, 255, 0.08) !important;
+  --color-shift-300: rgba(255, 255, 255, 0.12) !important;
+  --color-shift-400: rgba(255, 255, 255, 0.2) !important;
+  --color-stroke-muted: rgba(255, 255, 255, 0.2) !important;
+  --color-stroke-default: rgba(255, 255, 255, 0.2) !important;
+  --color-stroke-emphasis: #bdbebe !important;
+  --color-system-emphasis: #00a2ff !important;
+  --color-action-emphasis-background: #ffffff !important;
+  --color-action-emphasis-foreground: #393b3d !important;
+  --color-action-link-foreground: #ffffff !important;
+  --color-common-navigation-bar: #191b1d !important;
+}
+
+html.routility-2017.routility-2020 {
+  --c17-page: #232527;
+  --c17-card: #393b3d;
+  --c17-hover: rgba(255, 255, 255, 0.08);
+  --c17-avatar: rgba(57, 59, 61, 0.5);
+  --c17-off: #656668;
+  --c17-header: #191b1d;
+  --c17-on-header: #ffffff;
+  --c17-header-icons: none;
+  --c17-accent: #00a2ff;
+  --c17-accent-hover: #32b5ff;
+  --c17-text: #ffffff;
+  --c17-body: #bdbebe;
+  --c17-muted: #bdbebe;
+  --c17-label: #bdbebe;
+  --c17-link: #ffffff;
+  --c17-border: rgba(255, 255, 255, 0.2);
+  --c17-divider: rgba(255, 255, 255, 0.2);
+}
+
+html.routility-2020 body,
+html.routility-2020 body *:not([class*="icon"]):not(icon):not(input[type="password"]) {
+  font-family: "HCo Gotham SSm", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif !important;
+}
+
+html.routility-2017.routility-2020 #header.rbx-header {
+  height: 40px !important;
+  border: solid #111214 !important;
+  border-width: 0 0 1px !important;
+  background-color: #191b1d !important;
+}
+
+html.routility-2017.routility-2020 #header .rbx-navbar a {
+  padding: 6px 9px !important;
+  border-bottom: 2px solid transparent !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 22.4px !important;
+}
+
+html.routility-2017.routility-2020 #header .rbx-navbar a:hover {
+  border-bottom-color: #ffffff !important;
+  background-color: transparent !important;
+  text-decoration: none !important;
+}
+
+html.routility-2017.routility-2020 #header .navbar-search,
+html.routility-2017.routility-2020 #header .navbar-search .input-group {
+  height: 28px !important;
+  border-radius: 8px !important;
+  background-color: transparent !important;
+}
+
+html.routility-2017.routility-2020 #header .navbar-search {
+  width: 360px !important;
+  max-width: calc(100vw - 1000px) !important;
+  margin-top: 6px !important;
+}
+
+html.routility-2017.routility-2020 #header .navbar-search input#navbar-search-input {
+  height: 28px !important;
+  padding: 5px 12px 5px 33px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 8px !important;
+  background-color: rgba(0, 0, 0, 0.7) !important;
+  color: #bdbebe !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+}
+
+html.routility-2017.routility-2020 #header .navbar-search input#navbar-search-input:focus {
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+html.routility-2017.routility-2020 #header .navbar-search input#navbar-search-input::placeholder {
+  color: #bdbebe !important;
+  font-weight: 300 !important;
+  opacity: 0.5 !important;
+}
+
+html.routility-2017.routility-2020 #header .navbar-search .input-addon-btn {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: 2 !important;
+  height: 28px !important;
+  border: 0 !important;
+  background-color: transparent !important;
+}
+
+html.routility-2017.routility-2020 #header .navbar-search .input-addon-btn > .icon {
+  background-image: url("https://images.rbxcdn.com/53374db5b6c1b349a20d0471ea032868-navigation_dark.svg") !important;
+}
+
+html.routility-2017.routility-2020 #header :is(.icon-regular-three-bars-hori, #nav-robux, #nav-settings, #common-notification-bell) {
+  background-image: url("https://images.rbxcdn.com/53374db5b6c1b349a20d0471ea032868-navigation_dark.svg") !important;
+}
+
+html.routility-2017.routility-2020 #header .navbar-icon-item > button:hover {
+  background-color: transparent !important;
+}
+
+html.routility-2017.routility-2020 #header .navbar-icon-item > button:hover :is(#nav-robux, #nav-settings, #common-notification-bell) {
+  background-position-x: -28px !important;
+}
+
+html.routility-2017.routility-2020.routility-old-nav .left-nav,
+html.routility-2017.routility-2020.routility-old-nav .rbx-left-col {
+  background-color: #191b1d !important;
+  box-shadow: 0 0 8px 0 rgba(0, 0, 0, 0.3) !important;
+}
+
+html.routility-2017.routility-2020.routility-old-nav .left-nav a,
+html.routility-2017.routility-2020.routility-old-nav .rbx-left-col .text-nav {
+  color: #ffffff !important;
+}
+
+html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapsed) .left-nav nav > ul > li > :is(a, button),
+html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapsed) .left-nav nav > ul > li > :is(a, button) * {
+  font-weight: 500 !important;
+}
+
+html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapsed) .left-nav nav > ul > li > :is(a, button) {
+  min-height: 38px !important;
+  height: 38px !important;
+  gap: 6px !important;
+  font-size: 16px !important;
+  line-height: 22.4px !important;
+}
+
+html.routility-2017.routility-2020.routility-old-nav .left-nav nav > ul > li > :is(a, button):hover {
+  background-color: transparent !important;
+}
+
+html.routility-2017.routility-2020.routility-old-nav .left-nav :is(.icon-regular-house, .icon-regular-person, .icon-regular-speech-bubble-align-center, .icon-regular-two-people, .icon-regular-person-standing, .icon-regular-backpack, .icon-regular-hand-two-arrows-horizontal, .icon-regular-three-people, .icon-regular-fountain-pen-nib, .icon-regular-building-store, .icon-regular-gift-card) {
+  width: 28px !important;
+  height: 28px !important;
+  background-color: transparent !important;
+  background-image: url("https://images.rbxcdn.com/53374db5b6c1b349a20d0471ea032868-navigation_dark.svg") !important;
+  background-repeat: no-repeat !important;
+  background-size: auto auto !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+}
+
+html.routility-2017.routility-2020.routility-old-nav .left-nav .icon-regular-house { background-position: 0 -140px !important; }
+html.routility-2017.routility-2020.routility-old-nav .left-nav .icon-regular-person { background-position: 0 -168px !important; }
+html.routility-2017.routility-2020.routility-old-nav .left-nav .icon-regular-speech-bubble-align-center { background-position: 0 -196px !important; }
+html.routility-2017.routility-2020.routility-old-nav .left-nav .icon-regular-two-people { background-position: 0 -224px !important; }
+html.routility-2017.routility-2020.routility-old-nav .left-nav .icon-regular-person-standing { background-position: 0 -252px !important; }
+html.routility-2017.routility-2020.routility-old-nav .left-nav .icon-regular-backpack { background-position: 0 -280px !important; }
+html.routility-2017.routility-2020.routility-old-nav .left-nav .icon-regular-hand-two-arrows-horizontal { background-position: 0 -308px !important; }
+html.routility-2017.routility-2020.routility-old-nav .left-nav .icon-regular-three-people { background-position: 0 -336px !important; }
+html.routility-2017.routility-2020.routility-old-nav .left-nav .icon-regular-fountain-pen-nib { background-position: 0 -364px !important; }
+html.routility-2017.routility-2020.routility-old-nav .left-nav .icon-regular-building-store { background-position: 0 -420px !important; }
+html.routility-2017.routility-2020.routility-old-nav .left-nav .icon-regular-gift-card { background-position: 0 -504px !important; }
+
+html.routility-2017.routility-2020.routility-old-nav .left-nav nav > ul > li > :is(a, button):hover :is(.icon-regular-house, .icon-regular-person, .icon-regular-speech-bubble-align-center, .icon-regular-two-people, .icon-regular-person-standing, .icon-regular-backpack, .icon-regular-hand-two-arrows-horizontal, .icon-regular-three-people, .icon-regular-fountain-pen-nib, .icon-regular-building-store, .icon-regular-gift-card) {
+  background-position-x: -28px !important;
+}
+
+html.routility-2017.routility-2020.routility-old-nav .left-nav nav > ul > li > :is(a, button) .icon:not(:is(.icon-regular-house, .icon-regular-person, .icon-regular-speech-bubble-align-center, .icon-regular-two-people, .icon-regular-person-standing, .icon-regular-backpack, .icon-regular-hand-two-arrows-horizontal, .icon-regular-three-people, .icon-regular-fountain-pen-nib, .icon-regular-building-store, .icon-regular-gift-card, [class*="verified"])) {
+  color: #bdbebe !important;
+}
+
+html.routility-2017.routility-2020.routility-old-nav .left-nav nav > ul > li > :is(a, button):hover .icon:not([class*="verified"]) {
+  color: #ffffff !important;
+}
+
+html.routility-2017.routility-2020 :is(.btn-primary-md, .btn-primary-lg, .btn-primary-sm, .btn-primary-xs, .btn-cta-md, .btn-cta-lg) {
+  border-color: #ffffff !important;
+  border-radius: 8px !important;
+  background-color: #ffffff !important;
+  color: #393b3d !important;
+}
+
+html.routility-2017.routility-2020 :is(.btn-common-play-game-lg, .btn-growth-md, .btn-growth-lg, .btn-growth-sm, .btn-growth-xs) {
+  border-color: #00b06f !important;
+  border-radius: 8px !important;
+  background-color: #00b06f !important;
+  color: #ffffff !important;
+}
+
+html.routility-2017.routility-2020 :is(.btn-secondary-md, .btn-secondary-lg, .btn-secondary-sm, .btn-control-md, .btn-control-sm, .btn-control-xs):not(.see-all-link-icon) {
+  border: 1px solid #bdbebe !important;
+  border-radius: 8px !important;
+  background-color: transparent !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  transform: none;
+}
+
+html.routility-2017.routility-2020 :is(.btn-secondary-md, .btn-secondary-lg, .btn-secondary-sm, .btn-control-md, .btn-control-sm, .btn-control-xs):not(.see-all-link-icon):hover {
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+html.routility-2017.routility-2020 :is(.input-field, .form-control):not(#navbar-search-input) {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  border-radius: 8px !important;
+  background-color: rgba(0, 0, 0, 0.7) !important;
+  color: #bdbebe !important;
+}
+
+html.routility-2017.routility-2020 .section-content:not(.remove-panel) {
+  border-radius: 0 !important;
+  background-color: #393b3d !important;
+}
+
+html.routility-2017.routility-2020 #content .container-header > :is(h2, h3),
+html.routility-2017.routility-2020 #content .home-sort-header-container [data-testid="text-icon-row-text"] {
+  padding: 0 0 5px !important;
+  color: #ffffff !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 28px !important;
+}
+
+html.routility-2017.routility-2020 .routility-greet-title {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 44.8px;
+}
+
+html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) .game-card-container {
+  border-radius: 3px !important;
+  background-color: transparent !important;
+}
+
+html.routility-2017.routility-2020 :is(.games-list-container, .game-sort-carousel-wrapper) li.game-card:not(.routility-classic-game) .game-card-container {
+  height: 240px !important;
+}
+
+html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) .game-card-thumb-container {
+  position: relative !important;
+  z-index: 0;
+  border-radius: 8px !important;
+  background-color: rgba(57, 59, 61, 0.5) !important;
+}
+
+html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) .game-card-thumb-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 8px;
+  background: radial-gradient(transparent, rgba(0, 0, 0, 0.4));
+  opacity: 0;
+  transition: opacity 0.3s linear;
+  pointer-events: none;
+}
+
+html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) .game-card-container:hover .game-card-thumb-container::before {
+  opacity: 1;
+}
+
+html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) :is(.game-card-thumb, .game-card-thumb img, .thumbnail-2d-container, .thumbnail-2d-container img) {
+  border-radius: 8px !important;
+  background-color: transparent !important;
+}
+
+html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) .game-card-name {
+  display: -webkit-box !important;
+  max-height: 44.8px !important;
+  margin: 6px 0 4px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 22.4px !important;
+  white-space: normal !important;
+  text-overflow: clip !important;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) .game-card-info {
+  position: static !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 22.4px !important;
+}
+
+html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) .game-card-info .info-label {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 18px !important;
+}
+
+html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) .game-card-info:not(.game-card-friend-info) .playing-counts-label {
+  order: 0;
+  flex: none;
+}
+
+html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) .game-card-info:not(.game-card-friend-info) .playing-counts-label::after {
+  content: none;
+}
+
+html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) .game-card-info:not(.game-card-friend-info) .icon-playing-counts-gray {
+  display: inline-block !important;
+}
+
+html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) .game-card-info :is(.icon-votes-gray, .icon-playing-counts-gray) {
+  width: 16px !important;
+  height: 16px !important;
+  background-image: url("https://images.rbxcdn.com/87b4f6103befbe2c1e9c13eb9d7064db-common_sm_dark_12032018.svg") !important;
+  background-size: 32px auto !important;
+  filter: none !important;
+}
+
+html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) .game-card-info .icon-votes-gray {
+  background-position: 0 -32px !important;
+}
+
+html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) .game-card-info .icon-playing-counts-gray {
+  background-position: 0 -48px !important;
+}
+
+html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) .game-card-info .info-label + .info-label {
+  margin-left: 3px !important;
+}
+
+html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) .game-card-info .info-label + .icon-playing-counts-gray {
+  margin-left: 18px !important;
+}
+
+html.routility-2017.routility-2020 #content :is(:is(.btn-secondary-xs, .btn-secondary-md).see-all-link-icon, .container-header .btn-more, .routility-2017-more) {
+  position: relative !important;
+  min-width: 0 !important;
+  height: 16px !important;
+  padding: 0 20px 0 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background-color: transparent !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 16px !important;
+  text-decoration: none !important;
+}
+
+html.routility-2017.routility-2020 #content :is(:is(.btn-secondary-xs, .btn-secondary-md).see-all-link-icon, .container-header .btn-more, .routility-2017-more)::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  display: inline-block !important;
+  width: 16px !important;
+  height: 16px !important;
+  background: url("https://images.rbxcdn.com/87b4f6103befbe2c1e9c13eb9d7064db-common_sm_dark_12032018.svg") 0 -16px / 32px auto no-repeat !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+}
+
+html.routility-2017.routility-2020 #content :is(:is(.btn-secondary-xs, .btn-secondary-md).see-all-link-icon, .container-header .btn-more, .routility-2017-more):hover {
+  background-color: transparent !important;
+  text-decoration: underline !important;
+}
+
+html.routility-2017.routility-2020 #content .catalog-header h1,
+html.routility-2017.routility-2020 #content .catalog-revamp h1 {
+  color: #ffffff !important;
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  line-height: 44.8px !important;
+}
+
+html.routility-2017.routility-2020 .catalog-item-container .item-card-container {
+  border-radius: 0 !important;
+  background-color: transparent !important;
+}
+
+html.routility-2017.routility-2020 .catalog-item-container .item-card-thumb-container {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 8px !important;
+  background-color: rgba(57, 59, 61, 0.5) !important;
+}
+
+html.routility-2017.routility-2020 .catalog-item-container :is(.item-card-thumb-container-inner, .thumbnail-2d-container, .thumbnail-2d-container img) {
+  border-radius: 8px !important;
+  background-color: transparent !important;
+}
+
+html.routility-2017.routility-2020 .catalog-item-container .item-card-caption {
+  padding: 6px 0 5px !important;
+}
+
+html.routility-2017.routility-2020 .catalog-item-container .item-card-name {
+  display: -webkit-box !important;
+  max-height: 44.8px !important;
+  margin: 0 0 4px !important;
+  overflow: hidden !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 22.4px !important;
+  white-space: normal !important;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+html.routility-2017.routility-2020 .catalog-item-container :is(.item-card-secondary-info, .item-card-creator, .routility-2017-by) {
+  display: none !important;
+}
+
+html.routility-2017.routility-2020 .catalog-item-container .item-card-price,
+html.routility-2017.routility-2020 .catalog-item-container .item-card-price .text-robux-tile {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 22.4px !important;
+}
+
+html.routility-2017.routility-2020 #content .catalog-item-container .item-card-price .icon-robux-16x16 {
+  width: 20px !important;
+  height: 20px !important;
+  margin: 0 -2px 2px 0 !important;
+  background: url("https://images.rbxcdn.com/e3fed0d20e85a51518b2756e66343a5e-economy_small_dark.svg") 0 -20px / auto auto no-repeat !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+html.routility-2017.routility-2020 .catalog-item-container .restriction-icon {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+}
+
+html.routility-2017.routility-2020 .routility-2020-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 0 8px;
+  border-radius: 8px 0 8px 0;
+  background-color: #00b06f;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  pointer-events: none;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app .rbx-tabs-horizontal .nav-tabs {
+  display: flex !important;
+  border-radius: 0 !important;
+  background-color: #393b3d !important;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app .rbx-tabs-horizontal .rbx-tab .rbx-tab-heading {
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #bdbebe !important;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app .rbx-tabs-horizontal .rbx-tab .rbx-tab-heading :is(.text-lead, .text-lead *) {
+  color: inherit !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app .rbx-tabs-horizontal .rbx-tab .rbx-tab-heading:hover {
+  color: #ffffff !important;
+  box-shadow: inset 0 -4px 0 0 #656668 !important;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app .rbx-tabs-horizontal .rbx-tab.active .rbx-tab-heading {
+  color: #ffffff !important;
+  box-shadow: inset 0 -4px 0 0 #ffffff !important;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app .rbx-tabs-horizontal .rbx-tab::after,
+html.routility-2017.routility-2020 #avatar-web-app .rbx-tabs-horizontal .rbx-tab.active::after {
+  display: none !important;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app #horizontal-tabs > li:has(> #heading\.recent-dropdown) { order: 1; }
+html.routility-2017.routility-2020 #avatar-web-app #horizontal-tabs > li:has(> #heading\.clothing-dropdown) { order: 2; }
+html.routility-2017.routility-2020 #avatar-web-app #horizontal-tabs > li:has(> #heading\.accessories-dropdown) { order: 3; }
+html.routility-2017.routility-2020 #avatar-web-app #horizontal-tabs > li:has(> #heading\.body-dropdown) { order: 4; }
+html.routility-2017.routility-2020 #avatar-web-app #horizontal-tabs > li:has(> #label\.makeup-dropdown) { order: 5; }
+html.routility-2017.routility-2020 #avatar-web-app #horizontal-tabs > li:has(> [id*="animation"]) { order: 6; }
+html.routility-2017.routility-2020 #avatar-web-app #horizontal-tabs > li:has(> #label\.avatars-dropdown) { order: 7; }
+html.routility-2017.routility-2020 #avatar-web-app #horizontal-tabs > li:has(> [id*="background"]) { order: 8; }
+
+html.routility-2017.routility-2020 #avatar-web-app #horizontal-tabs > li:has(> #label\.avatars-dropdown) .text-lead {
+  display: inline-flex !important;
+  align-items: center !important;
+  font-size: 0 !important;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app #horizontal-tabs > li:has(> #label\.avatars-dropdown) .text-lead::before {
+  content: var(--c20-outfits, "Outfits");
+  position: relative;
+  top: -3px;
+  font-size: 16px;
+  line-height: 22.4px;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app .tab-horizontal-submenu {
+  background-color: #393b3d !important;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app .item-cards-stackable > .item-card > .item-card-container {
+  padding-bottom: 5px !important;
+  background-color: transparent !important;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app .item-card .item-card-container,
+html.routility-2017.routility-2020 #avatar-web-app li.item-card {
+  position: relative !important;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app .item-card :is(.item-card-thumb-container, .relative.radius-medium) {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 8px !important;
+  background-color: rgba(57, 59, 61, 0.5) !important;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app .item-card .item-card-thumb-container * {
+  border-radius: 0 !important;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app .item-card .item-card-caption {
+  padding: 0 !important;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app .item-card .item-card-name {
+  max-height: 44.8px !important;
+  margin: 6px 0 4px !important;
+  padding: 0 !important;
+  color: #ffffff !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 22.4px !important;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app .item-card .item-card-equipped {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  left: 0 !important;
+  bottom: auto !important;
+  z-index: 2 !important;
+  width: auto !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  pointer-events: none;
+}
+
+html.routility-2017.routility-2020 #avatar-web-app .item-card .item-card-equipped .icon {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  background: url("https://images.rbxcdn.com/a057a8bc94e7ab78517765ddb4e77384-generic_dark_11062018.svg") 0 -2212px / 200% auto no-repeat !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+}
+
+html.routility-2017.routility-2020 #chat-container section.react-chat-top-radius > div.react-chat-top-radius {
+  border-radius: 8px 8px 0 0 !important;
+  background-color: #191b1d !important;
+}
+
+html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapsed) .left-nav .padding-x-large {
+  padding-left: 10px !important;
+  padding-right: 4px !important;
+}
+
+html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapsed) .left-nav nav > ul > li > :is(a, button) {
+  padding: 0 !important;
+}
+
+html.routility-2017.routility-2020.routility-old-nav .left-nav nav > ul > li > :is(a, button),
+html.routility-2017.routility-2020.routility-old-nav .left-nav nav > ul > li > :is(a, button) > .absolute {
+  background-color: transparent !important;
+}
+
+html.routility-2017.routility-2020 .friend-tile-dropdown:not(.friend-tile-dropdown--iarc),
+html.routility-2017.routility-2020 .friend-tile-dropdown--iarc .in-game-friend-card--iarc {
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: #393b3d !important;
+  box-shadow: 0 1px 4px 0 rgba(25, 25, 25, 0.3) !important;
+}

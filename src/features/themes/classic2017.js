@@ -6,7 +6,11 @@
   const SEE_ALL = LT('See All');
   const PLAYING = LT('Playing');
   const CHAT = LT('Chat & Party');
+  const OUTFITS = LT('Outfits');
+  const NEW = LT('New');
+  const SHOP = LT('Avatar Shop');
   let on = false;
+  let y2020 = false;
 
   function seeAll() {
     for (const head of document.querySelectorAll(':is(.games-list-container, .game-sort-carousel-wrapper):not(#routility-2017-classics) > .home-sort-header-container')) {
@@ -272,8 +276,8 @@
 
   function label() {
     const root = document.documentElement;
-    for (const [name, text] of [['--c17-playing', ' ' + lt(PLAYING)], ['--c17-chat', lt(CHAT)]]) {
-      const want = on ? JSON.stringify(text) : '';
+    for (const [name, text, need] of [['--c17-playing', ' ' + lt(PLAYING), on], ['--c17-chat', lt(CHAT), on], ['--c20-outfits', lt(OUTFITS), y2020]]) {
+      const want = need ? JSON.stringify(text) : '';
       if (root.style.getPropertyValue(name) === want) continue;
       if (want) root.style.setProperty(name, want);
       else root.style.removeProperty(name);
@@ -292,6 +296,73 @@
     }
   }
 
+  const status = new Map();
+  const asking = new Set();
+  let statusWait = null;
+
+  function cardItem(card) {
+    const m = (card.querySelector('a.item-card-link[href], a[href]')?.getAttribute('href') || '').match(/\/(catalog|bundles)\/(\d+)/);
+    return m && { itemType: m[1] === 'bundles' ? 'Bundle' : 'Asset', id: Number(m[2]) };
+  }
+
+  async function askStatus(items) {
+    const token = () => document.querySelector('meta[name="csrf-token"]')?.dataset.token || '';
+    const send = (csrf) => fetch('https://catalog.roblox.com/v1/catalog/items/details', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json', 'x-csrf-token': csrf }, body: JSON.stringify({ items }) });
+    try {
+      let res = await send(token());
+      if (res.status === 403 && res.headers.get('x-csrf-token')) res = await send(res.headers.get('x-csrf-token'));
+      const data = res.ok ? (await res.json()).data || [] : [];
+      for (const d of data) status.set(d.itemType + d.id, (d.itemStatus || []).includes('New'));
+    } catch {}
+    for (const i of items) {
+      asking.delete(i.itemType + i.id);
+      if (!status.has(i.itemType + i.id)) status.set(i.itemType + i.id, false);
+    }
+    tick();
+  }
+
+  function newTags() {
+    const want = [];
+    for (const card of document.querySelectorAll('.catalog-item-container')) {
+      const item = cardItem(card);
+      const thumb = card.querySelector('.item-card-thumb-container');
+      const tag = card.querySelector('.routility-2020-tag');
+      if (!item || !thumb) continue;
+      const key = item.itemType + item.id;
+      if (!status.has(key)) {
+        if (!asking.has(key)) want.push(item);
+        continue;
+      }
+      if (status.get(key) && !tag) {
+        const t = document.createElement('span');
+        t.className = 'routility-2020-tag routility-injected';
+        t.textContent = lt(NEW);
+        thumb.appendChild(t);
+      } else if (!status.get(key) && tag) tag.remove();
+    }
+    if (!want.length || statusWait) return;
+    statusWait = setTimeout(() => {
+      statusWait = null;
+      const batch = [...new Map(want.map(i => [i.itemType + i.id, i])).values()];
+      for (const part of window.RoUtilityUI.chunks(batch, 100)) {
+        part.forEach(i => asking.add(i.itemType + i.id));
+        askStatus(part);
+      }
+    }, 150);
+  }
+
+  function shopLabel() {
+    for (const a of document.querySelectorAll('#header .rbx-navbar a[href="/catalog"], #header .rbx-navbar a[href$="roblox.com/catalog"]')) {
+      if (y2020) {
+        if (a.dataset.routilityText === undefined) a.dataset.routilityText = a.textContent;
+        if (a.textContent !== lt(SHOP)) a.textContent = lt(SHOP);
+      } else if (a.dataset.routilityText !== undefined) {
+        a.textContent = a.dataset.routilityText;
+        delete a.dataset.routilityText;
+      }
+    }
+  }
+
   let searchAt = 0;
   function run() {
     if (!searchLeft || Date.now() - searchAt > 1000) {
@@ -300,12 +371,17 @@
     }
     label();
     plusLabel();
+    shopLabel();
     if (!on) {
-      document.querySelectorAll('.routility-2017-more, .routility-2017-by, #routility-2017-classics').forEach(n => n.remove());
+      document.querySelectorAll('.routility-2017-more, .routility-2017-by, #routility-2017-classics, .routility-2020-tag').forEach(n => n.remove());
       return;
     }
     seeAll();
-    byRoblox();
+    if (y2020) newTags();
+    else {
+      document.querySelectorAll('.routility-2020-tag').forEach(n => n.remove());
+      byRoblox();
+    }
     classics();
   }
 
@@ -332,8 +408,10 @@
   }, true);
 
   chrome.storage.local.get('routilitySettings', (st) => {
-    on = (st.routilitySettings || {}).classicSite === true;
-    classicsOn = (st.routilitySettings || {}).classicFrontPage !== false;
+    const cur = st.routilitySettings || {};
+    y2020 = cur.classicSite2020 === true;
+    on = cur.classicSite === true || y2020;
+    classicsOn = cur.classicSite2020 !== true && cur.classicFrontPage !== false;
     classicYear = String((st.routilitySettings || {}).classicYear || '2017');
     if (on && classicsOn && GAMES_PAGE.test(location.pathname)) cachedClassics();
     new MutationObserver(() => { if (on) tick(); }).observe(document.documentElement, { childList: true, subtree: true });
@@ -341,8 +419,10 @@
   });
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local' || !changes.routilitySettings) return;
-    on = (changes.routilitySettings.newValue || {}).classicSite === true;
-    classicsOn = (changes.routilitySettings.newValue || {}).classicFrontPage !== false;
+    const next = changes.routilitySettings.newValue || {};
+    y2020 = next.classicSite2020 === true;
+    on = next.classicSite === true || y2020;
+    classicsOn = next.classicSite2020 !== true && next.classicFrontPage !== false;
     const year = String((changes.routilitySettings.newValue || {}).classicYear || '2017');
     if (year !== classicYear) {
       classicYear = year;

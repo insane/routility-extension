@@ -226,7 +226,7 @@
   if (!errorPage && !/^\/users\/\d+\/profile\/?$/i.test(location.pathname)) return;
   chrome.storage.local.get(['routilitySettings', 'routilityLastProfile'], (s) => {
     const settings = { revealTerminated: true, classicProfile: false, ...(s.routilitySettings || {}) };
-    if (settings.classicSite) {
+    if (settings.classicSite || settings.classicSite2020) {
       settings.classicProfile = true;
       settings.classicLayout = 'tabs';
     }

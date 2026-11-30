@@ -18,9 +18,9 @@
   let classic = { words: {}, re: null, titles: [], develop: false, key: '' };
 
   function withTheme(s) {
-    if (s.classicSite !== true) return s;
+    if (s.classicSite !== true && s.classicSite2020 !== true) return s;
     const on = s.classicNames === true;
-    return { ...s, classicNames: true, classicGames: true, classicCatalog: true, classicGroups: true, classicPackages: true, classicDevelop: on && s.classicDevelop !== false };
+    return { ...s, classicNames: true, classicGames: true, classicCatalog: true, classicGroups: true, classicPackages: true, classicDevelop: s.classicSite2020 !== true && on && s.classicDevelop !== false };
   }
 
   function classicConfig() {
