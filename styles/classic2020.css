@@ -749,3 +749,22 @@ html.routility-2017.routility-2020 .catalog-revamp ul.item-cards-stackable.organ
   grid-template-columns: repeat(auto-fill, 161px) !important;
   justify-content: start !important;
 }
+
+html.routility-2017.routility-2020 .rbx-tabs-horizontal .rbx-tab.active .rbx-tab-heading {
+  box-shadow: inset 0 -4px 0 0 #ffffff !important;
+}
+
+html.routility-2017.routility-2020 .rbx-tabs-horizontal .rbx-tab:not(.active) .rbx-tab-heading:hover {
+  box-shadow: inset 0 -4px 0 0 #656668 !important;
+}
+
+html.routility-2017.routility-2020 #game-detail-page .game-details-play-button-container {
+  --color-action-emphasis-background: #00b06f !important;
+  --color-action-emphasis-foreground: #ffffff !important;
+}
+
+html.routility-2017.routility-2020 #game-detail-page .game-details-play-button-container > button {
+  border-radius: 8px !important;
+  background-color: #00b06f !important;
+  color: #ffffff !important;
+}
