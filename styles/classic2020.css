@@ -107,6 +107,7 @@ html.routility-2017.routility-2020 #header .rbx-navbar a {
 
 html.routility-2017.routility-2020 #header .rbx-navbar a:hover {
   border-bottom-color: #ffffff !important;
+  border-radius: 0 !important;
   background-color: transparent !important;
   text-decoration: none !important;
 }
@@ -119,9 +120,30 @@ html.routility-2017.routility-2020 #header .navbar-search .input-group {
 }
 
 html.routility-2017.routility-2020 #header .navbar-search {
-  width: 360px !important;
-  max-width: calc(100vw - 1000px) !important;
-  margin-top: 6px !important;
+  flex: 0 1 480px !important;
+  width: auto !important;
+  min-width: 120px !important;
+  max-width: 480px !important;
+  margin: 6px auto 0 12px !important;
+  padding: 0 !important;
+}
+
+html.routility-2017.routility-2020 #header .navbar-search + .search-overlay + .navbar-right,
+html.routility-2017.routility-2020 #header .navbar-right.rbx-navbar-right {
+  flex: 0 0 auto !important;
+  margin-left: 12px !important;
+}
+
+html.routility-2017.routility-2020 #header ul.rbx-navbar.hidden-xs {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+}
+
+html.routility-2017.routility-2020 #header ul.rbx-navbar > li {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  padding: 0 clamp(2px, calc((100vw - 1100px) / 25), 30px) !important;
 }
 
 html.routility-2017.routility-2020 #header .navbar-search input#navbar-search-input {
@@ -188,8 +210,8 @@ html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapse
 }
 
 html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapsed) .left-nav nav > ul > li > :is(a, button) {
-  min-height: 38px !important;
-  height: 38px !important;
+  min-height: 33px !important;
+  height: 33px !important;
   gap: 6px !important;
   font-size: 16px !important;
   line-height: 22.4px !important;
@@ -261,11 +283,36 @@ html.routility-2017.routility-2020 :is(.btn-secondary-md, .btn-secondary-lg, .bt
   color: #ffffff !important;
 }
 
-html.routility-2017.routility-2020 :is(.input-field, .form-control):not(#navbar-search-input) {
+html.routility-2017.routility-2020 :is(.input-field, .form-control):not(#navbar-search-input),
+html.routility-2017.routility-2020 #content :is(.input-field, .form-control):not(#navbar-search-input) {
   border-color: rgba(255, 255, 255, 0.2) !important;
   border-radius: 8px !important;
   background-color: rgba(0, 0, 0, 0.7) !important;
   color: #bdbebe !important;
+}
+
+html.routility-2017.routility-2020 .catalog-header .search-container :is(.input-group, .input-addon-btn) {
+  border: 0 !important;
+  background-color: transparent !important;
+}
+
+html.routility-2017.routility-2020 .catalog-header .search-container .input-group-btn > button.input-dropdown-btn,
+html.routility-2017.routility-2020 :is(.filters-container, .catalog-search-options-top-bar) button.filter-select {
+  border: 1px solid #bdbebe !important;
+  border-radius: 8px !important;
+  background-color: transparent !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+html.routility-2017.routility-2020 .catalog-header .search-container .input-group-btn > button.input-dropdown-btn:is(:hover, :focus),
+html.routility-2017.routility-2020 :is(.filters-container, .catalog-search-options-top-bar) button.filter-select:is(:hover, :focus, .btn-primary-md) {
+  border-color: #ffffff !important;
+  background-color: transparent !important;
+  color: #ffffff !important;
+}
+
+html.routility-2017.routility-2020 :is(.filters-container, .catalog-search-options-top-bar) button.filter-select :is(.filter-display-text, .input-dropdown-btn-text) {
+  color: inherit !important;
 }
 
 html.routility-2017.routility-2020 .section-content:not(.remove-panel) {
@@ -296,6 +343,10 @@ html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game)
 
 html.routility-2017.routility-2020 :is(.games-list-container, .game-sort-carousel-wrapper) li.game-card:not(.routility-classic-game) .game-card-container {
   height: 240px !important;
+}
+
+html.routility-2017.routility-2020 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list {
+  height: 245px !important;
 }
 
 html.routility-2017.routility-2020 :is(li.game-card:not(.routility-classic-game), .games-detail .game-carousel) .game-card-thumb-container {
@@ -501,16 +552,16 @@ html.routility-2017.routility-2020 .catalog-item-container .restriction-icon {
 
 html.routility-2017.routility-2020 .routility-2020-tag {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 9px;
+  right: 6px;
   z-index: 1;
-  padding: 0 8px;
-  border-radius: 8px 0 8px 0;
-  background-color: #00b06f;
+  padding: 4px;
+  border-radius: 3px;
+  background-color: #f68802;
   color: #ffffff;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 20px;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1em;
   pointer-events: none;
 }
 
@@ -665,4 +716,36 @@ html.routility-2017.routility-2020 .friend-tile-dropdown--iarc .in-game-friend-c
   border-radius: 4px !important;
   background: #393b3d !important;
   box-shadow: 0 1px 4px 0 rgba(25, 25, 25, 0.3) !important;
+}
+
+html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapsed) .left-nav nav > ul > li:first-child {
+  margin-bottom: 6px !important;
+  padding-bottom: 6px !important;
+  border-bottom: 1px solid #393b3d !important;
+}
+
+html.routility-2017.routility-2020 .home-container.expand-max-width {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 24px 0 40px !important;
+}
+
+html.routility-2017.routility-2020 .catalog-revamp {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 24px 0 40px !important;
+}
+
+html.routility-2017.routility-2020 .shopping-cart-icon-container .cart-number-container {
+  background-color: #00b06f !important;
+  color: #ffffff !important;
+}
+
+html.routility-2017.routility-2020 .shopping-cart-icon-container .cart-number {
+  color: #ffffff !important;
+}
+
+html.routility-2017.routility-2020 .catalog-revamp ul.item-cards-stackable.organic-items-wrapper {
+  grid-template-columns: repeat(auto-fill, 161px) !important;
+  justify-content: start !important;
 }

@@ -307,6 +307,7 @@
     sync2017();
   };
   const themed2017 = () => {
+    if (siteYear() === '2020') return false;
     const s = lastSettings || {};
     if (s.customTheme || PLUS_THEMES.includes(s.plusTheme)) return true;
     const b = document.body;
@@ -712,7 +713,7 @@
     oldNav();
     plusTheme();
     watchRobloxOnly();
-    themeOn = !!lastSettings.customTheme;
+    themeOn = !!lastSettings.customTheme && siteYear() !== '2020';
     themeColors = (s.routilityTheme && s.routilityTheme.colors) || {};
     themeFx = (s.routilityTheme && typeof s.routilityTheme.fx === 'string') ? s.routilityTheme.fx : '';
     themeLook = s.routilityTheme || {};
@@ -731,7 +732,7 @@
   });
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && EARLY_KEYS.some(k => changes[k])) remember(Object.fromEntries(EARLY_KEYS.filter(k => changes[k]).map(k => [k, changes[k].newValue])));
-    if (area === 'local' && changes.routilitySettings) { lastSettings = changes.routilitySettings.newValue || {}; classicSite(); oldNav(); plusTheme(); apply(changes.routilitySettings.newValue); applyNav(navLayout); applyCollapse(); watchRobloxOnly(); themeOn = !!lastSettings.customTheme; needImage(); applyTheme(); }
+    if (area === 'local' && changes.routilitySettings) { lastSettings = changes.routilitySettings.newValue || {}; classicSite(); oldNav(); plusTheme(); apply(changes.routilitySettings.newValue); applyNav(navLayout); applyCollapse(); watchRobloxOnly(); themeOn = !!lastSettings.customTheme && siteYear() !== '2020'; needImage(); applyTheme(); }
     if (area === 'local' && changes.routilityTheme) { const t = changes.routilityTheme.newValue || {}; themeColors = t.colors || {}; themeFx = typeof t.fx === 'string' ? t.fx : ''; themeLook = t; needImage(); applyTheme(); }
     if (area === 'local' && changes.routilityFont) { fontAsked = true; useFont(changes.routilityFont.newValue); }
     if (area === 'local' && changes.routilityThemeImage) { themeImage = IMAGE.test(changes.routilityThemeImage.newValue) ? changes.routilityThemeImage.newValue : ''; imageAsked = true; applyTheme(); }
