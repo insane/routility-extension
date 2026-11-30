@@ -536,6 +536,24 @@
     return rawDetails.get(id);
   }
 
+  const pickedTrades = new Map();
+
+  function shownOffers() {
+    const offers = [...document.querySelectorAll('.trade-list-detail-offer')];
+    if (offers.length !== 2) return null;
+    const names = offers.map(o => [...o.querySelectorAll('.trade-item-card .item-card-name')].map(n => n.textContent.trim().toLowerCase()).sort().join('|'));
+    return names.some(Boolean) ? names : null;
+  }
+
+  async function sameOffers(id, shown) {
+    const d = await rawDetail(id);
+    if (!d || !d.participantAOffer || !d.participantBOffer) return false;
+    const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
+    const sides = String(d.participantBOffer.user?.id) === me ? [d.participantBOffer, d.participantAOffer] : [d.participantAOffer, d.participantBOffer];
+    const got = sides.map(o => (o.items || []).map(it => String(it.itemName || '').trim().toLowerCase()).sort().join('|'));
+    return got[0] === shown[0] && got[1] === shown[1];
+  }
+
   async function selectedTradeId() {
     const rows = [...document.querySelectorAll('.trade-row')];
     const i = rows.findIndex(r => r.classList.contains('selected'));
@@ -544,7 +562,22 @@
     const entries = await ensureList(type, i + 1);
     const entry = entries[i];
     const name = rows[i].querySelector('.text-lead')?.textContent.trim();
-    return entry && entry.names.includes(name) ? entry.id : null;
+    const shown = shownOffers();
+    if (!shown) return entry && entry.names.includes(name) ? entry.id : null;
+    const key = type + '|' + name + '|' + shown.join('#');
+    if (pickedTrades.has(key)) return pickedTrades.get(key);
+    if (entry && entry.names.includes(name) && await sameOffers(entry.id, shown)) {
+      pickedTrades.set(key, entry.id);
+      return entry.id;
+    }
+    const more = await ensureList(type, Math.max(i + 1, 300));
+    for (const e of more.filter(e => e !== entry && e.names.includes(name)).slice(0, 8)) {
+      if (await sameOffers(e.id, shown)) {
+        pickedTrades.set(key, e.id);
+        return e.id;
+      }
+    }
+    return null;
   }
 
   async function missingFor(offer) {
