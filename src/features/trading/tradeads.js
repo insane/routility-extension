@@ -1709,18 +1709,6 @@
       return { lo: Math.min(a, c), hi: Math.max(a, c), count };
     }
 
-    function balance(extra = 0) {
-      const robux = st.off.filter(e => e.kind === 'robux').reduce((n, e) => n + e.amount, 0);
-      const give = st.off.filter(e => e.kind === 'item').map(e => itemInfo(e.assetId));
-      const get = st.look.map(e => itemInfo(e.assetId));
-      const priced = !extra && [...give, ...get].every(it => it.usd > 0);
-      const worth = (it) => priced ? it.usd : (itemValue(it) || it.rap || 0);
-      const a = give.reduce((n, it) => n + worth(it), 0) + (priced ? robux * window.RoUtilityUI.robuxRate(settings) : robux);
-      const c = get.reduce((n, it) => n + worth(it), 0) + extra;
-      if (!(a > 0) || !(c > 0)) return null;
-      return Math.round(a / c * 100);
-    }
-
     function runSig() {
       return JSON.stringify([st.off, st.look, st.rangeFrom, st.rangeTo, st.rangeCount, st.source, st.active, st.max]);
     }
@@ -1739,13 +1727,6 @@
         start.classList.toggle('bg-action-standard', can && !st.job);
         start.classList.toggle('content-action-standard', can && !st.job);
       });
-    }
-
-    function offBalance() {
-      const r = range();
-      const checks = r && typeof r === 'object' ? [balance(r.lo), balance(r.hi)] : [balance()];
-      for (const p of checks) if (p !== null && (p < 50 || p > 200)) return p;
-      return null;
     }
 
     function paintStart() {
@@ -1793,11 +1774,6 @@
         return block(rangeMsg, true);
       }
       if (!items.length || !wantOk) return block(lt('Pick at least one of your items, and at least one item you want or a value range for their items. Roblox needs an item on each side of a trade.'));
-      const bad = offBalance();
-      if (bad !== null) {
-        start.disabled = true;
-        return block(lt('Your offer is worth {pct}% of what you’re asking. It has to be between 50% and 200%.', { pct: bad }), true);
-      }
       const give = sideRap(items) + (st.off.find(e => e.kind === 'robux')?.amount || 0);
       const get = sideRap(st.look);
       const ratio = Number(st.meta && st.meta.minValueRatio) || 0;
@@ -2789,8 +2765,6 @@
         if (!x) return finish(lt('You don’t have {item} anymore. Remove it and pick again.', { item: itemInfo(e.assetId).name }), true);
         if (x.onHold) return finish(lt('{item} is on hold, so it can’t be traded yet.', { item: itemInfo(e.assetId).name }), true);
       }
-      const bad = offBalance();
-      if (bad !== null) return finish(lt('Your offer is worth {pct}% of what you’re asking. It has to be between 50% and 200%.', { pct: bad }), true);
       const skip = new Set([String(myId())]);
       setStatus(lt('Checking your outbound trades'));
       const today = await countToday(job);
