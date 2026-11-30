@@ -557,7 +557,7 @@
       thumb.appendChild(img);
     }
     thumbBox.appendChild(thumb);
-    if (item.rare || item.ultra || item.projected) {
+    if (window.RoUtilityUI.hasTags(item)) {
       const tags = el('span', 'routility-calc-tags');
       tags.append(...window.RoUtilityUI.tagIcons(item));
       thumbBox.appendChild(tags);

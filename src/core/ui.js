@@ -367,10 +367,52 @@
     return node;
   }
 
+  function confWhy(reason) {
+    switch (reason) {
+      case 'outdated': return [lt('Outdated'), lt('This value hasn’t kept up with recent market movement')];
+      case 'outdated_lower': return [lt('Likely Lower'), lt('This item is likely worth less than its current value')];
+      case 'outdated_higher': return [lt('Likely Higher'), lt('This item is likely worth more than its current value')];
+      case 'manipulated': return [lt('Manipulated'), lt('Its RAP or price shows signs of manipulation, so it’s unreliable')];
+      case 'volatility': return [lt('Volatility'), lt('Its price moves around a lot, from comped copies, hoard releases or outlying proofs')];
+      case 'estimated': return [lt('Estimated'), lt('Not many completed trades, so this is a best estimate, not a firm market price')];
+      default: return null;
+    }
+  }
+
+  function imgTag(kind, file, tip) {
+    const node = el('span', 'routility-injected routility-gem routility-gem-img routility-gem-' + kind);
+    node.setAttribute('role', 'img');
+    const img = el('img');
+    img.alt = '';
+    img.src = chrome.runtime.getURL('assets/icons/tags/' + file + '.svg');
+    node.appendChild(img);
+    node.setAttribute('aria-label', tip);
+    node.dataset.rtTip = tip;
+    return node;
+  }
+
+  function confIcon(level, reason) {
+    const why = confWhy(reason);
+    const head = level === 1 ? lt('Very Low Confidence') : lt('Low Confidence');
+    const file = why ? 'conf-' + (level === 1 ? 'verylow' : 'low') + '-' + reason : level === 1 ? 'confidence-very-low' : 'confidence-low';
+    return imgTag('conf', file, why ? head + ', ' + why[0] + ': ' + why[1] : head + ': ' + lt('Take this value with care'));
+  }
+
+  function hoardIcon(share) {
+    const tip = lt('Hoarded') + ': ' + (share > 0 ? lt('A few owners hold {pct}% of the copies, so the price can swing', { pct: Math.round(share * 100) }) : lt('A few accounts hold most of the copies, so the price can swing'));
+    return imgTag('hoarded', 'hoarded', tip);
+  }
+
+  function hasTags(item) {
+    return !!(item && (item.rare || item.ultra || item.projected || item.hoarded || item.confidence === 1 || item.confidence === 2));
+  }
+
   function tagIcons(item) {
     const out = [];
     if (item && (item.rare || item.ultra)) out.push(tagIcon('rare', !!item.ultra));
     if (item && item.projected) out.push(tagIcon('projected'));
+    if (item && item.hoarded) out.push(hoardIcon(Number(item.hoardShare) || 0));
+    if (item && (item.confidence === 1 || item.confidence === 2)) out.push(confIcon(item.confidence, item.confReason));
     return out;
   }
 
@@ -380,7 +422,7 @@
   function cardTags(card, price) {
     const host = card.querySelector('.item-card-thumb-container');
     if (!host) return;
-    const want = tagsOn && price ? (price.projected ? 'p' : '') + (price.rare ? 'r' : '') + (price.ultra ? 'u' : '') : '';
+    const want = tagsOn && price ? (price.projected ? 'p' : '') + (price.rare ? 'r' : '') + (price.ultra ? 'u' : '') + (price.hoarded ? 'h' : '') + (price.confidence === 1 || price.confidence === 2 ? 'c' + price.confidence + (price.confReason || '') : '') : '';
     let box = host.querySelector(':scope > .routility-card-tags');
     if ((box ? box.dataset.tags : '') === want) return;
     box?.remove();
@@ -1306,7 +1348,7 @@
     });
   }
 
-  window.RoUtilityUI = { itemTip, stripNavBadges, gameDetails, tagIcon, tagIcons, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, priceTitle, mark, request, confirmDialog, flash };
+  window.RoUtilityUI = { itemTip, stripNavBadges, gameDetails, tagIcon, tagIcons, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, priceTitle, mark, request, confirmDialog, flash };
 })();
 
 (function () {

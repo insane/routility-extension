@@ -17,6 +17,7 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 + 2020 Roblox Theme (Classic Roblox): the 2020 Roblox look in dark mode, rebuilt from Roblox’s own 2020 styles, with the Gotham font, the 2020 top bar and sidebar icons, square game tiles with likes and players, the Avatar Shop and the 2020 Avatar Editor. It sits next to the 2017 theme, and turning one on turns the other off.
 + Check All Inbound (Trades): in Clean Up Trades, rank every inbound trade from best to worst for you with a verdict, the Value and Price difference and notes on projected or low demand items, then decline just the overpays if you want.
 + Skip people worth over (Mass Send): skip anyone whose inventory is worth more than a Value you set.
++ Confidence and Hoarded Tags (Item Tags): items now show routility.io’s Low and Very Low Confidence tags, with the reason like Outdated or Estimated, and a Hoarded tag next to the rare and projected gems in trades, the calculator, Mass Send and item pages.
 + Time between trades (Mass Send): choose how long Mass Send waits between trades, from a few seconds up to 2 minutes. It now waits about 15 seconds by default, so Roblox is less likely to flag your account.
 + Mass Send: when Roblox asks to check it’s you, pick Use another way to verify with your authenticator app, email, text or a backup code instead of your passkey.
 + Layer Clothing of the Same Type (Avatar): wear 2 jackets, shirts or sweaters at once instead of Roblox swapping one out. Turn it on under Wear Up to 10 Accessories.
@@ -32,11 +33,14 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 ~ Trend is gone from item pages, item cards, price tooltips, the RoUtility Bot and Mass Send’s Shuffle filters, since routility.io no longer has it.
 ~ Trusted Friend Check: Add Trusted Friend is hidden on profiles when you can’t use it, like when you’re not friends yet, instead of showing a greyed-out button.
 ~ Profiles load faster with Classic Profile on, since RoUtility starts loading them as soon as the page opens instead of waiting for Roblox.
+~ Mass Send: your offer no longer has to be worth 50% to 200% of what you ask for, so you can overpay or ask for more.
+~ Trades: the Value, RAP and Price difference pills sit in one row under the totals instead of being split across two lines.
 ```
 
 **Fixed**
 
 ```diff
+- Trades: the Value total now counts Robux in the offer and items routility.io has no value for, at their RAP, instead of leaving them out.
 - Try On: previewing a gear swaps out the one you’re wearing, instead of showing both at once.
 - Mass Send: backup codes are kept exactly as you paste them, and a code is only dropped when Roblox says it’s wrong or used, instead of every code getting thrown away when Roblox asks for your passkey.
 - Mass Send: the reason Start Sending is greyed out stays on screen after you paste backup codes, load a setup or queue an offer, instead of getting replaced.

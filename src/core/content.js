@@ -422,10 +422,10 @@
     if (itemExtras.copies && item.copies != null) rows.push(nativeRow(lt('Copies'), textValue(window.RoUtilityUI.formatNumber(item.copies))));
     if (itemExtras.stats && item.premiumCopies != null && (item.copies == null || item.premiumCopies <= item.copies)) rows.push(nativeRow(lt('Premium Copies'), textValue(window.RoUtilityUI.formatNumber(item.premiumCopies))));
     if (itemExtras.stats && item.hoarded && item.hoardShare > 0) rows.push(nativeRow(lt('Hoarded'), textValue(lt('{pct}% of copies', { pct: Math.round(item.hoardShare * 100) }))));
-    if (itemExtras.tags && (item.rare || item.projected)) {
+    if (itemExtras.tags && window.RoUtilityUI.hasTags(item)) {
       const tags = el('span', 'flex items-center gap-small routility-item-tags');
       for (const icon of window.RoUtilityUI.tagIcons(item)) {
-        const label = icon.classList.contains('routility-gem-projected') ? lt('Projected') : icon.classList.contains('routility-gem-ultra') ? lt('Ultra Rare') : lt('Rare');
+        const label = icon.classList.contains('routility-gem-projected') ? lt('Projected') : icon.classList.contains('routility-gem-hoarded') ? lt('Hoarded') : icon.classList.contains('routility-gem-conf') ? (item.confidence === 1 ? lt('Very Low Confidence') : lt('Low Confidence')) : icon.classList.contains('routility-gem-ultra') ? lt('Ultra Rare') : lt('Rare');
         const t = el('span', 'inline-flex items-center gap-xsmall routility-item-tag');
         t.dataset.rtTip = icon.dataset.rtTip;
         delete icon.dataset.rtTip;

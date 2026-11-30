@@ -43,6 +43,22 @@
     return lines[lines.length - 1] || null;
   }
 
+  function domNumber(node) {
+    const n = Number((node ? node.textContent : '').replace(/[^\d]/g, ''));
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function domRobux(offer) {
+    const total = totalLine(offer);
+    const line = [...offer.querySelectorAll('.robux-line:not(.routility-injected)')].find(n => n !== total && n.querySelector('.robux-line-value'));
+    return line ? domNumber(line.querySelector('.robux-line-value')) : 0;
+  }
+
+  function cardRap(card) {
+    const anchor = card && card.querySelector(PRICE_SELECTOR);
+    return anchor ? domNumber(anchor.querySelector('[class*="text-robux"]') || anchor) : 0;
+  }
+
   function nativeTotal(offer) {
     const v = totalLine(offer)?.querySelector('.robux-line-value')?.textContent || '';
     const n = Number(v.replace(/[^\d]/g, ''));
@@ -67,7 +83,7 @@
 
   function valueLine(card, anchor, price, textClass) {
     let line = card.querySelector('.routility-card-worth');
-    const v = price && show.value && card.closest('.trade-list-detail-offer, .trade-request-window-offer') ? worthOf(price) : 0;
+    const v = show.value && card.closest('.trade-list-detail-offer, .trade-request-window-offer') ? worthOf(price) || cardRap(card) : 0;
     if (!v) {
       line?.remove();
       return;
@@ -190,6 +206,13 @@
         robuxUsd[0] = robuxRaw[0] * robuxRate;
         robuxUsd[1] = robuxRaw[1] * robuxRate;
       }
+      offers.forEach((o, i) => {
+        if (robuxRaw[i]) return;
+        const seen = domRobux(o);
+        robuxRaw[i] = seen;
+        nativeRobux[i] = seen;
+        robuxUsd[i] = seen * robuxRate;
+      });
     } else if (offers.length === 2) {
       const boxes = [...document.querySelectorAll('.trade-request-window .robux-input-group input')];
       offers.forEach((o, i) => {
@@ -203,7 +226,7 @@
 
     const totals = pricesPerOffer.map((list, i) => ({
       usd: list.reduce((s, p) => s + (p ? p.usd : 0), 0),
-      value: list.reduce((s, p) => s + worthOf(p), 0) + robuxRaw[i],
+      value: list.reduce((s, p, j) => s + (worthOf(p) || cardRap(cardsPerOffer[i][j])), 0) + robuxRaw[i],
       valued: list.filter(p => itemValue(p) > 0).length,
       priced: list.filter(Boolean).length,
       missing: list.filter(p => !p).length,
@@ -268,7 +291,6 @@
     }
     if (show.price && (totals[0].priced || totals[1].priced)) {
       const icon = pillIcon('usd');
-      if (box.children.length) box.appendChild(el('span', 'routility-diff-break'));
       const tip = lt('Price: {give} vs {get}', { give: usdAmount(usdGive), get: usdAmount(usdGet) });
       box.appendChild(pill(icon, usdGive, usdGet, usdAmount, tip));
     }

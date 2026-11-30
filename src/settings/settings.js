@@ -1144,7 +1144,7 @@
         ] },
         { title: LT('Prices & Chart'), rows: [
           { key: 'usdChart', title: LT('Price Chart in Your Currency'), desc: LT('A switch between Robux and your currency on the Price Chart.') },
-          { key: 'itemTags', title: LT('Rare & Projected Tags'), desc: LT('Flags rare items and items whose RAP is pushed up by recent sales, on item pages, trades, the Marketplace and the calculator.') },
+          { key: 'itemTags', title: LT('Item Tags'), desc: LT('Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.') },
           { key: 'itemSimilar', title: LT('Similar Price'), desc: LT('A row of limiteds worth about the same, above Recommendations on item pages.') },
         ] },
         { title: LT('Try On & Explore'), rows: [
