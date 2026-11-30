@@ -1145,7 +1145,7 @@ html.routility-2017 .catalog-item-container .item-card-name {
   line-height: 1.4em !important;
 }
 
-html.routility-2017 .catalog-item-container .item-card-price .text-robux-tile {
+html.routility-2017 .catalog-item-container .item-card-price:not(.routility-injected, .routility-card-worth, .routility-card-usd) .text-robux-tile {
   color: #02b757 !important;
 }
 
@@ -1605,7 +1605,7 @@ html.routility-2017 .item-card .item-card-label {
   font-weight: 400 !important;
 }
 
-html.routility-2017 .item-card .item-card-price :is(.text-robux, .text-robux-tile) {
+html.routility-2017 .item-card .item-card-price:not(.routility-injected, .routility-card-worth, .routility-card-usd) :is(.text-robux, .text-robux-tile) {
   color: #02b757 !important;
 }
 
