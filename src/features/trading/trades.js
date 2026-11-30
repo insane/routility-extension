@@ -1426,6 +1426,7 @@
 
   const BROOM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 3.5 13 10"/><path d="M11.2 9.3l3.5 3.5c.6.6.6 1.4 0 2l-.9.9-5.5-5.5.9-.9c.6-.6 1.4-.6 2 0z"/><path d="M8.3 10.2 4 14.5c1.4 3.2 3.4 5.2 6.5 6.5l4.3-4.3"/><path d="M7.5 17.5l2-2"/></svg>';
   const CLEAN = [
+    { type: 'inbound', kind: 'check', title: LT('Check All Inbound'), desc: LT('Rank every inbound trade from best to worst for you') },
     { type: 'inbound', kind: 'overpay', title: LT('Decline Overpays'), desc: LT('Trades where you’d give more value than you get') },
     { type: 'inbound', kind: 'unowned', title: LT('Decline Unowned Items'), desc: LT('Trades with an item either of you no longer owns') },
     { type: 'inbound', kind: 'all', title: LT('Decline All'), desc: LT('Every inbound trade') },
@@ -1595,6 +1596,46 @@
     return { now, then };
   }
 
+  async function offerStats(offer, received) {
+    const items = offer.items || [];
+    const keys = items.map(offerPriceKey);
+    const got = keys.some(Boolean) ? await prices(keys) : [];
+    const robux = received ? afterFee(offer.robux) : Number(offer.robux) || 0;
+    const out = { value: robux, usd: robux * robuxRate, rap: robux, count: items.length, projected: [], weak: [] };
+    items.forEach((it, i) => {
+      const p = got[i];
+      const rap = Number(it.recentAveragePrice) || (p && Number(p.rap)) || 0;
+      out.value += (p && itemValue(p)) || rap;
+      out.usd += p && Number.isFinite(p.usd) ? p.usd : rap * robuxRate;
+      out.rap += rap;
+      const name = it.name || (p && p.name) || '';
+      if (p && p.projected) out.projected.push(name);
+      if (p && /^(Low|Terrible)$/i.test(String(p.demand || ''))) out.weak.push(name);
+    });
+    return out;
+  }
+
+  const VERDICTS = [
+    [0.1, 'great', LT('Great, you win by a lot')],
+    [0.03, 'good', LT('Good, you come out ahead')],
+    [-0.03, 'fair', LT('Fair, the values are close')],
+    [-0.1, 'meh', LT('Slight loss')],
+    [-Infinity, 'bad', LT('Overpay, you’d lose value')],
+  ];
+
+  function verdict(give, get) {
+    const big = Math.max(give.value, get.value, 1);
+    let rel = (get.value - give.value) / big;
+    if (get.projected.length) rel -= 0.05;
+    const v = VERDICTS.find(([min]) => rel >= min);
+    const notes = [];
+    if (get.projected.length) notes.push(lt('You’d get a projected item: {items}', { items: get.projected.join(', ') }));
+    if (get.weak.length) notes.push(lt('Low demand, harder to trade later: {items}', { items: get.weak.join(', ') }));
+    if (get.count && give.count && get.count < give.count && get.value >= give.value * 0.97) notes.push(lt('Upgrade, fewer items for the same value or more'));
+    if (get.count > give.count && give.count && get.value <= give.value * 1.03) notes.push(lt('Downgrade, more items for the same value or less'));
+    return { score: rel, tier: v[1], text: lt(v[2]), notes };
+  }
+
   async function judge(entry, kind) {
     if (kind === 'all') return { hit: true };
     if (kind === 'old') return { hit: entry.created > 0 && Date.now() - entry.created > 86400000, age: entry.created };
@@ -1608,6 +1649,10 @@
       const [give, get] = await Promise.all([offerThenNow(mine, at), offerThenNow(theirs, at, true)]);
       const drop = (get.then - give.then) - (get.now - give.now);
       return { hit: drop >= 0.5 && drop >= 0.03 * Math.max(give.now, get.now), drop };
+    }
+    if (kind === 'check') {
+      const [give, get] = await Promise.all([offerStats(mine), offerStats(theirs, true)]);
+      return { hit: true, give, get, ...verdict(give, get) };
     }
     if (kind === 'overpay') {
       const [give, get] = await Promise.all([offerValue(mine), offerValue(theirs, true)]);
@@ -1704,7 +1749,8 @@
           row.type = 'button';
           const tile = el('span', 'routility-clean-tile' + (a.kind === 'all' ? ' routility-clean-tile-alert' : ''));
           const glyph = el('span', 'routility-clean-glyph');
-          glyph.innerHTML = CLEAN_ICONS[a.kind];
+          if (CLEAN_ICONS[a.kind]) glyph.innerHTML = CLEAN_ICONS[a.kind];
+          else glyph.appendChild(el('span', 'icon icon-regular-magnifying-glass size-500'));
           tile.appendChild(glyph);
           const txt = el('span', 'routility-clean-row-text');
           txt.append(el('span', 'text-label-medium content-emphasis', lt(a.title)), el('span', 'text-caption-medium content-muted', lt(a.desc)));
@@ -1787,20 +1833,49 @@
         const inbound = a.type === 'inbound';
         const total = { n: formatNumber(list.length) };
         const skipped = failed ? ' ' + ltn(failed, '{n} couldn’t be checked.', '{n} couldn’t be checked.', { n: formatNumber(failed) }) : '';
-        status.textContent = a.kind === 'all'
+        status.textContent = a.kind === 'all' || a.kind === 'check'
           ? (inbound ? lt('You have no inbound trades.') : lt('You have no outbound trades.'))
           : (list.length === 1
             ? (inbound ? lt('Your inbound trade doesn’t match.') : lt('Your outbound trade doesn’t match.'))
             : (inbound ? ltn(list.length, 'None of your {n} inbound trades match.', 'None of your {n} inbound trades match.', total) : ltn(list.length, 'None of your {n} outbound trades match.', 'None of your {n} outbound trades match.', total))) + skipped;
         return;
       }
+      let checkUl = null;
+      if (a.kind === 'check') {
+        hits.sort((x, y) => y.score - x.score);
+        const signed = (n, fmt) => (n < 0 ? '− ' : '+ ') + fmt(Math.abs(n));
+        const best = hits[0];
+        const bad = hits.filter(h => h.tier === 'bad');
+        const good = hits.filter(h => h.tier === 'great' || h.tier === 'good');
+        const skipped = failed ? ' ' + ltn(failed, '{n} couldn’t be checked.', '{n} couldn’t be checked.', { n: formatNumber(failed) }) : '';
+        status.textContent = (good.length
+          ? lt('Best trade: {name}, {gain} Value.', { name: best.name || '@' + best.user, gain: signed(Math.round(best.get.value - best.give.value), formatNumber) })
+          : lt('None of these trades come out ahead for you.'))
+          + ' ' + ltn(hits.length, '{good} good, {bad} overpay, out of {n} trade.', '{good} good, {bad} overpays, out of {n} trades.', { good: formatNumber(good.length), bad: formatNumber(bad.length), n: formatNumber(hits.length) })
+          + skipped;
+        checkUl = el('ul', 'routility-clean-list routility-check-list');
+        for (const h of hits) {
+          const li = el('li', 'routility-clean-item routility-check-item routility-check-' + h.tier);
+          li.dataset.id = h.id;
+          const names = el('span', 'routility-clean-item-names');
+          names.append(el('span', 'text-label-medium content-emphasis text-truncate-end', h.name), el('span', 'text-caption-medium content-muted text-truncate-end', h.user ? '@' + h.user : ''));
+          const right = el('span', 'routility-check-right');
+          right.append(el('span', 'text-label-medium routility-check-verdict', h.text), el('span', 'text-caption-medium content-muted', lt('{value} Value, {price}', { value: signed(Math.round(h.get.value - h.give.value), formatNumber), price: signed(h.get.usd - h.give.usd, formatUSD) })));
+          li.append(names, right);
+          if (h.notes.length) li.appendChild(el('div', 'text-caption-medium content-muted routility-check-notes', h.notes.join('. ') + '.'));
+          checkUl.appendChild(li);
+        }
+        body.appendChild(checkUl);
+        hits.splice(0, hits.length, ...bad);
+        if (!hits.length) return;
+      }
       const matchVars = { hits: formatNumber(hits.length), n: formatNumber(list.length) };
-      status.textContent = (a.type === 'inbound'
+      if (!checkUl) status.textContent = (a.type === 'inbound'
         ? ltn(list.length, '{hits} of {n} inbound trade matches.', '{hits} of {n} inbound trades match.', matchVars)
         : ltn(list.length, '{hits} of {n} outbound trade matches.', '{hits} of {n} outbound trades match.', matchVars))
         + (failed ? ' ' + ltn(failed, '{n} couldn’t be checked.', '{n} couldn’t be checked.', { n: formatNumber(failed) }) : '');
-      const ul = el('ul', 'routility-clean-list');
-      for (const h of hits) {
+      const ul = checkUl || el('ul', 'routility-clean-list');
+      for (const h of checkUl ? [] : hits) {
         const li = el('li', 'routility-clean-item');
         li.dataset.id = h.id;
         const names = el('span', 'routility-clean-item-names');
@@ -1813,9 +1888,9 @@
         li.append(names, el('span', 'text-caption-medium content-default routility-clean-item-info' + (a.kind === 'overpay' || a.kind === 'dropped' ? ' routility-clean-loss' : ''), info));
         ul.appendChild(li);
       }
-      body.appendChild(ul);
+      if (!checkUl) body.appendChild(ul);
       const hitCount = { n: formatNumber(hits.length) };
-      const go = btn(verb === 'Decline' ? ltn(hits.length, 'Decline {n} Trade', 'Decline {n} Trades', hitCount) : ltn(hits.length, 'Cancel {n} Trade', 'Cancel {n} Trades', hitCount), 'btn-alert-md btn-min-width routility-clean-go', async () => {
+      const go = btn(a.kind === 'check' ? ltn(hits.length, 'Decline {n} Overpay', 'Decline {n} Overpays', hitCount) : verb === 'Decline' ? ltn(hits.length, 'Decline {n} Trade', 'Decline {n} Trades', hitCount) : ltn(hits.length, 'Cancel {n} Trade', 'Cancel {n} Trades', hitCount), 'btn-alert-md btn-min-width routility-clean-go', async () => {
         const run = { stop: false };
         job = run;
         declining = true;

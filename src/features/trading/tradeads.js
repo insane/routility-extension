@@ -925,7 +925,7 @@
   }
 
   function buildMass() {
-    const st = { setups: [], cancel: 0, runAt: 0, off: [], look: [], source: 'owners', active: '7', max: 25, skip: { pending: true, recent: true, blocked: true, traded: false, friends: false, fresh: false }, mine: null, job: null, meta: null, allow: null, today: null, rangeFrom: '', rangeTo: '', rangeCount: '', owned: [2, OWNED.length - 1], adds: { demand: 'any', never: {}, count: 'any' }, review: false, gap: '15', ownedCustom: false, backup: [], queue: [] };
+    const st = { setups: [], cancel: 0, runAt: 0, off: [], look: [], source: 'owners', active: '7', max: 25, skip: { pending: true, recent: true, blocked: true, traded: false, friends: false, fresh: false }, mine: null, job: null, meta: null, allow: null, today: null, rangeFrom: '', rangeTo: '', rangeCount: '', owned: [2, OWNED.length - 1], adds: { demand: 'any', never: {}, count: 'any' }, review: false, gap: '15', skipWorth: '', ownedCustom: false, backup: [], queue: [] };
     try {
       const saved = JSON.parse(localStorage.getItem(ADDS_KEY) || 'null');
       if (saved && typeof saved === 'object') {
@@ -934,9 +934,10 @@
         if (['any', 'up', 'down', '1', '2', '3', '4'].includes(String(saved.count))) st.adds.count = String(saved.count);
         st.review = saved.review === true;
         if (MASS_GAPS.some(([k]) => k === String(saved.gap))) st.gap = String(saved.gap);
+        if (typeof saved.skipWorth === 'string') st.skipWorth = saved.skipWorth.slice(0, 14);
       }
     } catch {}
-    const saveAdds = () => { try { localStorage.setItem(ADDS_KEY, JSON.stringify({ demand: st.adds.demand, never: st.adds.never, count: st.adds.count, review: st.review, gap: st.gap })); } catch {} };
+    const saveAdds = () => { try { localStorage.setItem(ADDS_KEY, JSON.stringify({ demand: st.adds.demand, never: st.adds.never, count: st.adds.count, review: st.review, gap: st.gap, skipWorth: st.skipWorth })); } catch {} };
     const addOk = (it) => {
       if (!it) return false;
       const a = st.adds;
@@ -1563,7 +1564,22 @@
       line1.append(field(lt('Send up to'), choose(MASS_COUNTS.map(n => ({ value: n, label: ltn(n, '{n} trade', '{n} trades', { n: formatNumber(n) }) })), st.max, (v) => { st.max = v; paintOpts(); })));
       const line2 = el('div', 'routility-mass-line');
       if (st.source === 'owners') line2.append(field(lt('Owned for'), ownedPick()));
-      line2.append(field(lt('Skip'), skipMenu), field(lt('Shuffle picks'), shuffleMenu));
+      line2.append(field(lt('Skip'), skipMenu));
+      const worth = finput(lt('Anyone'), { max: 14 });
+      worth.classList.add('routility-mass-range-val');
+      const worthLogo = el('img', 'routility-val-logo routility-mass-range-logo');
+      worthLogo.alt = '';
+      worthLogo.src = chrome.runtime.getURL('assets/icons/logo.png');
+      worth.insertBefore(worthLogo, worth.input);
+      worth.input.value = st.skipWorth;
+      worth.input.addEventListener('input', () => {
+        worth.input.value = worth.input.value.replace(/[^\d.,kmbKMB]/g, '');
+        st.skipWorth = worth.input.value.trim();
+        saveAdds();
+      });
+      const worthField = field(lt('Skip people worth over'), worth);
+      worthField.dataset.rtTip = lt('Skips anyone whose inventory is worth more than this Value on routility.io. People with a private inventory are still sent to.');
+      line2.append(worthField, field(lt('Shuffle picks'), shuffleMenu));
       line2.append(field(lt('Before sending'), choose([{ value: 'send', label: lt('Send right away') }, { value: 'review', label: lt('Let me review each trade') }], st.review ? 'review' : 'send', (v) => { st.review = v === 'review'; saveAdds(); paintOpts(); })));
       const gap = field(lt('Time between trades'), choose(MASS_GAPS.map(([k, label]) => ({ value: k, label: lt(label) })), st.gap, (v) => { st.gap = v; saveAdds(); paintOpts(); }));
       gap.dataset.rtTip = lt('Sending slower makes Roblox less likely to flag your account for automated activity.');
@@ -2184,6 +2200,7 @@
         adds: { demand: st.adds.demand, never: { ...st.adds.never }, count: st.adds.count },
         review: st.review,
         gap: st.gap,
+        skipWorth: st.skipWorth,
       };
     }
 
@@ -2246,6 +2263,7 @@
       }
       st.review = x.review === true;
       if (MASS_GAPS.some(([k]) => k === String(x.gap))) st.gap = String(x.gap);
+      st.skipWorth = typeof x.skipWorth === 'string' ? x.skipWorth.slice(0, 14) : '';
       saveAdds();
       rFrom.input.value = st.rangeFrom;
       rTo.input.value = st.rangeTo;
@@ -2637,6 +2655,14 @@
         const made = u.body && new Date(u.body.created).getTime();
         if (u.body && u.body.isBanned) { job.skipped++; rememberBlocked(c.id); return done('skipped', lt('Can’t trade with them')); }
         if (made && Date.now() - made < 30 * DAY) { job.skipped++; return done('skipped', lt('Account is under 30 days old')); }
+      }
+      const maxWorth = st.skipWorth ? window.RoUtilityUI.parseAmount(st.skipWorth, true) : 0;
+      if (maxWorth > 0) {
+        const found = await request({ type: 'playerLookup', ids: [c.id] }, r => r !== undefined);
+        if (job.stop) return halt();
+        const p = found && found[c.id];
+        const worth = p ? Number(p.value) || 0 : 0;
+        if (worth > maxWorth) { job.skipped++; return done('skipped', lt('Worth {value}, over your limit', { value: compact(worth) })); }
       }
       const ct = await robloxGet(`https://trades.roblox.com/v1/users/${c.id}/can-trade-with`, job);
       if (job.stop) return halt();

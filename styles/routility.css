@@ -16552,3 +16552,28 @@ html.routility-sandbox.routility-sb-has-bg #avatar-web-app #UserAvatar { backgro
 button.routility-trusted-off {
   display: none !important;
 }
+
+.routility-check-item {
+  flex-wrap: wrap;
+}
+
+.routility-check-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+  flex: none;
+}
+
+.routility-check-notes {
+  flex: 1 1 100%;
+}
+
+:is(.routility-check-great, .routility-check-good) .routility-check-verdict {
+  color: var(--color-system-success, #39c582);
+}
+
+:is(.routility-check-meh, .routility-check-bad) .routility-check-verdict {
+  color: var(--color-system-alert, #df281f);
+}
