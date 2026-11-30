@@ -783,3 +783,10 @@ html.routility-2017.routility-2020 #game-detail-page .game-details-play-button-c
   background-color: #00b06f !important;
   color: #ffffff !important;
 }
+
+html.routility-2017.routility-2020 .item-details-info-content .item-info-row-container > .row-label {
+  flex: 0 0 180px !important;
+  width: 180px !important;
+  min-width: 180px !important;
+  max-width: 180px !important;
+}

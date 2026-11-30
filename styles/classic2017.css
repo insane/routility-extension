@@ -2197,15 +2197,13 @@ html.routility-2017 .item-details-info-header .item-details-creator-container > 
 }
 
 html.routility-2017 .item-details-info-content .item-info-row-container > .row-label {
-  overflow: hidden !important;
+  overflow: visible !important;
   white-space: nowrap !important;
-  text-overflow: ellipsis !important;
 }
 
 html.routility-2017 .item-details-info-content .item-info-row-container > .row-label > .item-details-info-tooltip-container {
   display: inline-flex !important;
-  max-width: 100% !important;
-  overflow: hidden !important;
+  overflow: visible !important;
 }
 
 html.routility-2017 .routility-classic .profile-header .routility-classic-pills + .header-details {

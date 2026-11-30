@@ -21,6 +21,67 @@
     b.dataset.rtTip = lt('Opens Avatar Sandbox with this on your avatar');
     b.addEventListener('click', () => window.RoUtilityTryOn.launch(gameJoin(s)));
     box.appendChild(b);
+    combine(box, b);
+  }
+
+  function combine(box, game) {
+    const native = [...box.querySelectorAll(':scope > button:not(.routility-injected)')];
+    if (native.length < 2 || box.querySelector('.routility-try-wrap')) return;
+    const tryOn = native[0];
+    const wrap = document.createElement('div');
+    wrap.className = 'routility-injected routility-try-wrap';
+    const main = document.createElement('button');
+    main.type = 'button';
+    main.className = tryOn.className + ' routility-try-btn';
+    main.setAttribute('aria-haspopup', 'menu');
+    main.setAttribute('aria-expanded', 'false');
+    const label = document.createElement('span');
+    const caret = document.createElement('span');
+    caret.className = 'icon-down-16x16 routility-try-caret';
+    main.append(label, caret);
+    const menu = document.createElement('ul');
+    menu.className = 'dropdown-menu routility-try-menu';
+    menu.setAttribute('role', 'menu');
+    menu.hidden = true;
+    const option = (text, run) => {
+      const li = document.createElement('li');
+      const o = document.createElement('button');
+      o.type = 'button';
+      o.setAttribute('role', 'menuitem');
+      o.textContent = text;
+      o.addEventListener('click', () => { close(); run(); });
+      li.appendChild(o);
+      menu.appendChild(li);
+      return o;
+    };
+    const onOpt = option('', () => tryOn.click());
+    option(lt('Try In-Game'), () => game.click());
+    const sync = () => {
+      label.textContent = tryOn.textContent.trim();
+      onOpt.textContent = tryOn.textContent.trim();
+    };
+    sync();
+    new MutationObserver(sync).observe(tryOn, { childList: true, characterData: true, subtree: true });
+    const outside = (e) => { if (!wrap.contains(e.target)) close(); };
+    const keys = (e) => { if (e.key === 'Escape') { close(); main.focus({ preventScroll: true }); } };
+    function close() {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      main.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('click', outside, true);
+      document.removeEventListener('keydown', keys, true);
+    }
+    main.addEventListener('click', () => {
+      if (!menu.hidden) return close();
+      menu.hidden = false;
+      main.setAttribute('aria-expanded', 'true');
+      document.addEventListener('click', outside, true);
+      document.addEventListener('keydown', keys, true);
+    });
+    wrap.append(main, menu);
+    tryOn.classList.add('routility-try-hidden');
+    game.classList.add('routility-try-hidden');
+    tryOn.before(wrap);
   }
 
   function place() {
@@ -33,7 +94,7 @@
     if (!s.opts.preview || s.noFile || box.querySelector('.routility-pv-btn')) return;
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = (model ? model.className : 'btn-control btn-control-md') + ' routility-injected routility-pv-btn';
+    b.className = (model ? model.className.replace(/\s*routility-try-hidden/g, '') : 'btn-control btn-control-md') + ' routility-injected routility-pv-btn';
     b.textContent = lt('Preview');
     let warmed = false;
     b.addEventListener('pointerenter', () => {
@@ -123,7 +184,8 @@
     st.observer?.disconnect();
     st = null;
     if (document.querySelector('.routility-pv')) import(chrome.runtime.getURL('src/preview/ui.js')).then(ui => ui.close()).catch(() => {});
-    document.querySelectorAll('.routility-pv-btn, .routility-pv, .routility-ig-btn').forEach(n => n.remove());
+    document.querySelectorAll('.routility-pv-btn, .routility-pv, .routility-ig-btn, .routility-try-wrap').forEach(n => n.remove());
+    document.querySelectorAll('.routility-try-hidden').forEach(n => n.classList.remove('routility-try-hidden'));
   }
 
   const keepAsked = new Set();

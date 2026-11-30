@@ -35,12 +35,14 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 ~ Profiles load faster with Classic Profile on, since RoUtility starts loading them as soon as the page opens instead of waiting for Roblox.
 ~ Mass Send: your offer no longer has to be worth 50% to 200% of what you ask for, so you can overpay or ask for more.
 ~ Trades: the Value, RAP and Price difference pills sit in one row under the totals instead of being split across two lines.
+~ Try In-Game: it’s now in a menu on the Try On button, so item pages have fewer buttons under the preview.
 ```
 
 **Fixed**
 
 ```diff
-- Trades: the Value total now counts Robux in the offer and items routility.io has no value for, at their RAP, instead of leaving them out.
+- Trades: the Value total now counts Robux in the offer every time, and items routility.io has no value for at their RAP, instead of sometimes leaving them out.
+- 2017 and 2020 Roblox Themes: item page labels like Holding Period no longer run into their value, and their info tooltip isn’t cut off.
 - Try On: previewing a gear swaps out the one you’re wearing, instead of showing both at once.
 - Mass Send: backup codes are kept exactly as you paste them, and a code is only dropped when Roblox says it’s wrong or used, instead of every code getting thrown away when Roblox asks for your passkey.
 - Mass Send: the reason Start Sending is greyed out stays on screen after you paste backup codes, load a setup or queue an offer, instead of getting replaced.

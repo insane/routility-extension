@@ -16588,3 +16588,75 @@ button.routility-trusted-off {
 :is(.routility-check-meh, .routility-check-bad) .routility-check-verdict {
   color: var(--color-system-alert, #df281f);
 }
+
+.routility-try-hidden {
+  display: none !important;
+}
+
+.routility-try-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.routility-try-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+.routility-try-caret {
+  flex: none;
+  filter: brightness(0) invert(0.85);
+}
+
+.light-theme .routility-try-caret {
+  filter: none;
+}
+
+.routility-try-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1060;
+  display: block;
+  width: max-content !important;
+  min-width: 100%;
+  max-width: none !important;
+  overflow: visible !important;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.routility-try-wrap > .routility-try-menu {
+  display: block !important;
+}
+
+.routility-try-wrap > .routility-try-menu[hidden] {
+  display: none !important;
+}
+
+.routility-try-wrap > .routility-try-menu > li {
+  padding: 0 !important;
+}
+
+.routility-try-wrap > .routility-try-menu > li > button {
+  width: auto !important;
+  min-width: 100%;
+  padding: 8px 14px !important;
+  white-space: nowrap;
+}
+
+.routility-try-menu > li > button {
+  display: block;
+  width: 100%;
+  padding: 8px 14px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
