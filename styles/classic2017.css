@@ -1145,7 +1145,7 @@ html.routility-2017 .catalog-item-container .item-card-name {
   line-height: 1.4em !important;
 }
 
-html.routility-2017 .catalog-item-container .item-card-price:not(.routility-injected, .routility-card-worth, .routility-card-usd) .text-robux-tile {
+html.routility-2017 .catalog-item-container .item-card-price:not(.routility-injected, .routility-card-worth, .routility-card-usd, :has(.routility-val, .routility-usd-ic)) .text-robux-tile {
   color: #02b757 !important;
 }
 
@@ -1605,7 +1605,7 @@ html.routility-2017 .item-card .item-card-label {
   font-weight: 400 !important;
 }
 
-html.routility-2017 .item-card .item-card-price:not(.routility-injected, .routility-card-worth, .routility-card-usd) :is(.text-robux, .text-robux-tile) {
+html.routility-2017 .item-card .item-card-price:not(.routility-injected, .routility-card-worth, .routility-card-usd, :has(.routility-val, .routility-usd-ic)) :is(.text-robux, .text-robux-tile) {
   color: #02b757 !important;
 }
 
@@ -2692,6 +2692,7 @@ html.routility-2017 #avatar-web-app .avatar-item-list .hlist.item-cards-stackabl
 
 html.routility-2017 .routility-card-worth,
 html.routility-2017 .routility-card-worth :is(.text-robux-tile, .text-robux, .routility-val-r, span:not(.routility-logo)),
+html.routility-2017 .item-card-price > .routility-val .text-robux-tile,
 html.routility-2017 #content .item-card .item-card-price.routility-card-worth.routility-card-worth :is(.text-robux-tile, .text-robux, .routility-val-r, span:not(.routility-logo)),
 html.routility-2017 #content .item-card .item-card-price.routility-card-worth.routility-card-worth {
   color: #0f9fff !important;
