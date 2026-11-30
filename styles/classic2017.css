@@ -755,8 +755,8 @@ html.routility-2017 :is(.filters-container, .catalog-search-options-top-bar) .fi
   left: 0 !important;
   z-index: 1000 !important;
   box-sizing: border-box !important;
-  width: 100% !important;
-  min-width: 105px !important;
+  width: max-content !important;
+  min-width: max(100%, 105px) !important;
   max-height: 266px !important;
   margin: 0 !important;
   padding: 0 !important;
