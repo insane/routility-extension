@@ -696,9 +696,24 @@ html.routility-2017.routility-2020 #chat-container section.react-chat-top-radius
   background-color: #191b1d !important;
 }
 
+html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapsed) .left-nav,
+html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapsed) .left-nav > div.flex {
+  width: 200px !important;
+}
+
+html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapsed) .left-nav > div.flex > div:first-child {
+  width: 199px !important;
+}
+
+@media (min-width: 1141px) {
+  html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapsed) #wrap.logged-in #container-main {
+    margin-left: 200px !important;
+  }
+}
+
 html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapsed) .left-nav .padding-x-large {
   padding-left: 10px !important;
-  padding-right: 4px !important;
+  padding-right: 10px !important;
 }
 
 html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapsed) .left-nav nav > ul > li > :is(a, button) {
