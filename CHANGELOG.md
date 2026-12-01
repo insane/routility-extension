@@ -37,6 +37,7 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 ~ Mass Send: your offer no longer has to be worth 50% to 200% of what you ask for, so you can overpay or ask for more.
 ~ Trades: the Value, RAP and Price difference pills sit in one row under the totals instead of being split across two lines.
 ~ Try In-Game: it’s now in a menu on the Try On button, so item pages have fewer buttons under the preview.
+~ Trade Calculator: My inventory sits next to Player all the time, so you can load your own items in one click instead of searching your username.
 ~ Trade List Pills: your trade list now shows the Value and Price difference next to each trade by default, instead of RAP and Price. You can switch back under Trade Values.
 ```
 

@@ -815,9 +815,16 @@
     bar.appendChild(seg);
     if (s.mode === 'player') bar.appendChild(fbutton(lt('Search'), 'bg-action-emphasis content-action-emphasis', () => { closeSuggest(); loadPlayer(field.input.value.trim()); }, 'shrink-0'));
     const meta = document.querySelector('meta[name="user-data"]');
-    if (s.mode === 'player' && meta?.dataset.userid) bar.appendChild(fbutton(lt('My inventory'), 'bg-action-standard content-action-standard', () => {
+    if (meta?.dataset.userid) bar.appendChild(fbutton(lt('My inventory'), 'bg-action-standard content-action-standard', () => {
       closeSuggest();
-      field.input.value = meta.dataset.name || '';
+      if (s.mode !== 'player') {
+        s.mode = 'player';
+        s.page = 0;
+        renderToolbar();
+      }
+      const input = s.browser.querySelector('.routility-calc-search input');
+      if (input) input.value = meta.dataset.name || '';
+      s.player.query = meta.dataset.name || '';
       loadPlayer(meta.dataset.userid, meta.dataset.name || lt('You'));
     }, 'shrink-0'));
     bar.appendChild(fbutton(s.mode === 'player' ? lt('Catalog') : lt('Player'), 'bg-action-standard content-action-standard', () => {
