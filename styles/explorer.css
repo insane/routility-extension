@@ -666,7 +666,7 @@ html.routility-modal-open body {
 
 .routility-it-trade {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(72px, auto) minmax(0, 1fr);
   gap: 12px;
   padding: 16px 20px;
 }
