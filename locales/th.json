@@ -3803,5 +3803,9 @@
  "A few owners hold {pct}% of the copies, so the price can swing": "เจ้าของไม่กี่คนถือ {pct}% ของสำเนา ราคาจึงแกว่งได้",
  "A few accounts hold most of the copies, so the price can swing": "บัญชีไม่กี่บัญชีถือสำเนาส่วนใหญ่ ราคาจึงแกว่งได้",
  "Item Tags": "แท็กไอเทม",
- "Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.": "ติดป้ายไอเทมหายาก ถูกปั่น และถูกกักตุน รวมถึงมูลค่าที่ความมั่นใจต่ำ บนหน้าไอเทม การเทรด Marketplace และเครื่องคำนวณ"
+ "Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.": "ติดป้ายไอเทมหายาก ถูกปั่น และถูกกักตุน รวมถึงมูลค่าที่ความมั่นใจต่ำ บนหน้าไอเทม การเทรด Marketplace และเครื่องคำนวณ",
+ "Enter all 6 digits of the code.": "ใส่รหัสให้ครบ 6 หลัก",
+ "Enter your whole backup code.": "ใส่รหัสสำรองให้ครบ",
+ "Ask Robux": "ขอ Robux",
+ "Robux each person adds to their side. Roblox takes 30% of it.": "Robux ที่แต่ละคนใส่ในฝั่งของเขา Roblox หัก 30%"
 }

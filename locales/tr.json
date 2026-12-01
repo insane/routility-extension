@@ -3964,5 +3964,9 @@
  "A few owners hold {pct}% of the copies, so the price can swing": "Birkaç sahip kopyaların %{pct} kadarını tutuyor, bu yüzden fiyat çok oynayabilir",
  "A few accounts hold most of the copies, so the price can swing": "Birkaç hesap kopyaların çoğunu tutuyor, bu yüzden fiyat çok oynayabilir",
  "Item Tags": "Eşya etiketleri",
- "Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.": "Nadir, şişirilmiş ve istiflenmiş eşyaları ve güveni düşük değerleri eşya sayfalarında, takaslarda, Pazar Yeri’nde ve hesaplayıcıda işaretler."
+ "Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.": "Nadir, şişirilmiş ve istiflenmiş eşyaları ve güveni düşük değerleri eşya sayfalarında, takaslarda, Pazar Yeri’nde ve hesaplayıcıda işaretler.",
+ "Enter all 6 digits of the code.": "Kodun 6 hanesinin hepsini gir.",
+ "Enter your whole backup code.": "Yedek kodunun tamamını gir.",
+ "Ask Robux": "Robux iste",
+ "Robux each person adds to their side. Roblox takes 30% of it.": "Her kişinin kendi tarafına eklediği Robux. Roblox bunun %30'unu alır."
 }

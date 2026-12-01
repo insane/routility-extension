@@ -925,7 +925,7 @@
   }
 
   function buildMass() {
-    const st = { setups: [], cancel: 0, runAt: 0, off: [], look: [], source: 'owners', active: '7', max: 25, skip: { pending: true, recent: true, blocked: true, traded: false, friends: false, fresh: false }, mine: null, job: null, meta: null, allow: null, today: null, rangeFrom: '', rangeTo: '', rangeCount: '', owned: [2, OWNED.length - 1], adds: { demand: 'any', never: {}, count: 'any' }, review: false, gap: '15', skipWorth: '', ownedCustom: false, backup: [], queue: [] };
+    const st = { setups: [], cancel: 0, runAt: 0, off: [], look: [], source: 'owners', active: '7', max: 25, skip: { pending: true, recent: true, blocked: true, traded: false, friends: false, fresh: false }, mine: null, job: null, meta: null, allow: null, today: null, rangeFrom: '', rangeTo: '', rangeCount: '', owned: [2, OWNED.length - 1], adds: { demand: 'any', never: {}, count: 'any' }, review: false, gap: '15', skipWorth: '', ownedCustom: false, backup: [], queue: [], ask: 0 };
     try {
       const saved = JSON.parse(localStorage.getItem(ADDS_KEY) || 'null');
       if (saved && typeof saved === 'object') {
@@ -985,7 +985,23 @@
           try { localStorage.setItem('routilityShufflePct', pct.input.value); } catch {}
         });
         pct.input.addEventListener('keydown', (e) => { if (e.key === 'Enter') shuffle(); });
-        row.append(pct, mix);
+        const ask = finput(lt('Ask Robux'), { inputmode: 'numeric', max: 13 });
+        ask.classList.add('routility-mass-robux');
+        ask.insertBefore(robuxIcon(), ask.input);
+        ask.dataset.rtTip = lt('Robux each person adds to their side. Roblox takes 30% of it.');
+        ask.input.addEventListener('input', () => {
+          ask.input.value = ask.input.value.replace(/[^\d.,kKmM]/g, '').replace(/([kKmM]).+$/, '$1');
+          if (st.job) return;
+          const raw = ask.input.value.trim();
+          const unit = /[kK]$/.test(raw) ? 1e3 : /[mM]$/.test(raw) ? 1e6 : 1;
+          const v = unit > 1 ? Math.round(window.RoUtilityUI.parseAmount(raw.slice(0, -1)) * unit) : window.RoUtilityUI.parseAmount(raw, true);
+          st.ask = v > 0 ? v : 0;
+          picks();
+        });
+        ask.input.addEventListener('blur', () => { if (!st.job) picks(); });
+        row.classList.add('routility-mass-inputs-look');
+        row.append(ask, pct, mix);
+        side.amount = ask;
         side.shuffle = mix;
         side.pct = pct;
       }
@@ -1152,9 +1168,10 @@
         const worthOf = (list) => list.reduce((n, e) => n + (e.kind === 'robux' ? Number(e.amount) || 0 : e.kind === 'item' ? (itemValue(itemInfo(e.assetId)) || itemInfo(e.assetId).rap || 0) : 0), 0);
         const cashOf = (list) => list.reduce((n, e) => n + entryUsd(e), 0);
         const give = worthOf(q.snap.off);
-        const get = q.range ? 0 : worthOf(q.snap.look);
+        const getList = q.snap.ask > 0 ? [...q.snap.look, { kind: 'robux', amount: q.snap.ask }] : q.snap.look;
+        const get = q.range ? (q.snap.ask > 0 ? q.snap.ask : 0) : worthOf(getList);
         const giveUsd = cashOf(q.snap.off);
-        const getUsd = q.range ? 0 : cashOf(q.snap.look);
+        const getUsd = q.range ? (q.snap.ask > 0 ? cashOf([{ kind: 'robux', amount: q.snap.ask }]) : 0) : cashOf(getList);
         const cashTag = (v) => el('span', 'routility-mass-q-usd', window.RoUtilityUI.shortUSD(v));
         const side = (label, list, worth, cash, extra) => {
           const row = el('div', 'routility-mass-q-side');
@@ -1168,7 +1185,7 @@
           return row;
         };
         const swap = el('div', 'routility-mass-q-swap');
-        swap.append(side(lt('You Give'), q.snap.off, give, giveUsd), side(lt('You Get'), q.snap.look, get, getUsd, q.range ? el('span', 'text-label-small content-default routility-mass-q-range', q.range) : null));
+        swap.append(side(lt('You Give'), q.snap.off, give, giveUsd), side(lt('You Get'), getList, get, getUsd, q.range ? el('span', 'text-label-small content-default routility-mass-q-range', q.range) : null));
         const foot = el('div', 'routility-mass-q-foot');
         const info = el('span', 'text-caption-medium routility-mass-q-status', queueText(q));
         foot.appendChild(info);
@@ -1209,6 +1226,7 @@
       st.queue.push({ snap, state: 'waiting', range: r && typeof r === 'object' ? lt('{from} to {to}', { from: st.rangeFrom, to: st.rangeTo }) : '' });
       st.off = [];
       st.look = [];
+      st.ask = 0;
       st.rangeFrom = '';
       st.rangeTo = '';
       st.rangeCount = '';
@@ -1350,6 +1368,7 @@
       const keys = (e) => { if (e.key === 'Escape') { close(); btn.focus(); } };
       const close = () => {
         if (!menu) return;
+        if (menu.unpin) menu.unpin();
         menu.remove();
         menu = null;
         btn.setAttribute('aria-expanded', 'false');
@@ -1425,6 +1444,27 @@
           menu.appendChild(f);
         }
         wrap.appendChild(menu);
+        let clip = wrap.parentElement;
+        while (clip && clip !== document.body && getComputedStyle(clip).overflowY === 'visible') clip = clip.parentElement;
+        if (clip && clip !== document.body) {
+          const box = clip.getBoundingClientRect();
+          const m = menu.getBoundingClientRect();
+          if (m.bottom > box.bottom || m.top < box.top) {
+            const b = btn.getBoundingClientRect();
+            const below = window.innerHeight - b.bottom - 12;
+            const up = m.height > below && b.top > below;
+            Object.assign(menu.style, { position: 'fixed', right: 'auto', zIndex: '1000', left: Math.max(8, Math.min(m.left, window.innerWidth - m.width - 8)) + 'px' });
+            if (up) {
+              menu.style.top = 'auto';
+              menu.style.bottom = (window.innerHeight - b.top + 4) + 'px';
+              menu.style.maxHeight = Math.max(160, b.top - 16) + 'px';
+              menu.style.overflowY = 'auto';
+            } else menu.style.top = (b.bottom + 4) + 'px';
+            const moved = (e) => { if (menu && !menu.contains(e.target)) close(); };
+            window.addEventListener('scroll', moved, true);
+            menu.unpin = () => window.removeEventListener('scroll', moved, true);
+          }
+        }
         const room = window.innerHeight - menu.getBoundingClientRect().top - 12;
         if (menu.scrollHeight > room) {
           menu.style.maxHeight = Math.max(200, room) + 'px';
@@ -1585,13 +1625,22 @@
       gap.dataset.rtTip = lt('Sending slower makes Roblox less likely to flag your account for automated activity.');
       line2.append(gap);
       const codes = finput(st.backup.length ? ltn(st.backup.length, '{n} code left', '{n} codes left', { n: formatNumber(st.backup.length) }) : lt('Paste codes'), { max: 400 });
-      codes.input.type = 'password';
+      codes.input.autocomplete = 'one-time-code';
+      codes.input.name = 'routility-backup-codes';
+      codes.input.setAttribute('data-lpignore', 'true');
+      codes.input.setAttribute('data-1p-ignore', 'true');
+      codes.input.setAttribute('data-form-type', 'other');
       codes.classList.add('routility-mass-backup');
+      let byHand = false;
+      for (const ev of ['keydown', 'paste', 'drop']) codes.input.addEventListener(ev, () => { byHand = true; });
       codes.input.addEventListener('change', () => {
+        if (!byHand) { codes.input.value = ''; return; }
+        byHand = false;
         const list = codes.input.value.split(/[\s,;]+/).map(x => x.replace(/[^a-z0-9-]/gi, '').replace(/^-+|-+$/g, '')).filter(x => x.replace(/-/g, '').length >= 6 && x.length <= 24);
         st.backup = [...new Set(list)].slice(0, 10);
         codes.input.value = '';
-        paintOpts();
+        codes.input.placeholder = st.backup.length ? ltn(st.backup.length, '{n} code left', '{n} codes left', { n: formatNumber(st.backup.length) }) : lt('Paste codes');
+        codes.input.setAttribute('aria-label', codes.input.placeholder);
         hint(st.backup.length ? ltn(st.backup.length, 'Mass Send will use your {n} backup code when Roblox asks to check it’s you. It forgets it when you close this tab.', 'Mass Send will use your {n} backup codes when Roblox asks to check it’s you. It forgets them when you close this tab.', { n: formatNumber(st.backup.length) }) : lt('No backup codes found. Paste the codes from Roblox’s 2-Step settings.'), !st.backup.length);
       });
       const backup = field(lt('Backup codes'), codes);
@@ -1615,6 +1664,7 @@
         if (side.amount && document.activeElement !== side.amount.input) side.amount.input.value = robux ? formatNumber(robux.amount) : '';
         side.count.textContent = lt('{count} of {max}', { count: n, max: 4 });
       } else {
+        if (side.amount && document.activeElement !== side.amount.input) side.amount.input.value = st.ask > 0 ? formatNumber(st.ask) : '';
         side.count.textContent = lt('{count} of {max}', { count: list.length, max: 4 });
         side.slots.style.gridTemplateColumns = '';
         side.slots.replaceChildren(...Array.from({ length: 4 }, (_, i) => {
@@ -1634,10 +1684,10 @@
         rangeFields.classList.toggle('routility-mass-range-off', full);
       }
       const items = list.filter(e => e.kind === 'item').map(e => itemInfo(e.assetId));
-      const robux = list.filter(e => e.kind === 'robux').reduce((n, e) => n + e.amount, 0);
+      const robux = side.key === 'look' ? st.ask || 0 : list.filter(e => e.kind === 'robux').reduce((n, e) => n + e.amount, 0);
       const usdSum = items.reduce((n, it) => n + (it.usd || 0), 0) + robux * window.RoUtilityUI.robuxRate(settings);
       const rapSum = items.reduce((n, it) => n + (it.rap || 0), 0) + robux;
-      const valSum = items.reduce((n, it) => n + (itemValue(it) || it.rap || 0), 0);
+      const valSum = items.reduce((n, it) => n + (itemValue(it) || it.rap || 0), 0) + robux;
       const r = side.key === 'look' ? range() : null;
       let extra = null;
       if (r && typeof r === 'object') {
@@ -1710,7 +1760,7 @@
     }
 
     function runSig() {
-      return JSON.stringify([st.off, st.look, st.rangeFrom, st.rangeTo, st.rangeCount, st.source, st.active, st.max]);
+      return JSON.stringify([st.off, st.look, st.ask, st.rangeFrom, st.rangeTo, st.rangeCount, st.source, st.active, st.max]);
     }
 
     function paintTest() {
@@ -1775,15 +1825,21 @@
       }
       if (!items.length || !wantOk) return block(lt('Pick at least one of your items, and at least one item you want or a value range for their items. Roblox needs an item on each side of a trade.'));
       const give = sideRap(items) + (st.off.find(e => e.kind === 'robux')?.amount || 0);
-      const get = sideRap(st.look);
+      const get = sideRap(st.look) + (st.ask || 0);
       const ratio = Number(st.meta && st.meta.minValueRatio) || 0;
       if (ratio > 0 && give > 0 && get > 0 && (give < get * ratio || get < give * ratio)) return hint(lt('Roblox only sends trades where each side’s RAP is at least {pct}% of the other’s, so this offer would be refused.', { pct: Math.round(ratio * 100) }), true);
       if (st.today !== null && st.today >= DAILY) {
         start.disabled = true;
         return block(lt('You’ve sent about {max} trades in the last 24 hours, which is Roblox’s limit. Try again later.', { max: DAILY }), true);
       }
+      paintLeft();
+    }
+
+    function paintLeft() {
+      const free = st.allow && st.allow.freeTradesAllowance;
+      const limited = free && Number(free.limit) > 0 && Number(free.remaining) >= 0;
       const notes = [];
-      if (st.today !== null) notes.push(lt('{left} of {max} trades left today', { left: formatNumber(DAILY - st.today), max: DAILY }) + '.');
+      if (st.today !== null) notes.push(lt('{left} of {max} trades left today', { left: formatNumber(Math.max(0, DAILY - st.today)), max: DAILY }) + '.');
       if (limited) notes.push(lt('{left} of {limit} free trades left this month', { left: Number(free.remaining), limit: free.limit }) + '.');
       hint(notes.length ? notes.join(' ') + ' ' + defaultHint() : '');
     }
@@ -1916,7 +1972,7 @@
           res(v);
         };
         const clean = (v) => (typed ? v.replace(/[^a-z0-9-]/gi, '') : v.replace(/\D/g, ''));
-        const submit = () => { if (key) return end('key'); const v = clean(field.input.value); if (v.replace(/-/g, '').length >= 6) end(v); else field.input.focus(); };
+        const submit = () => { if (key) return end('key'); const v = clean(field.input.value); if (v.replace(/-/g, '').length >= 6) return end(v); if (codeNote) { codeNote.textContent = typed ? lt('Enter your whole backup code.') : lt('Enter all 6 digits of the code.'); codeNote.hidden = false; } field.input.focus(); };
         field.input.addEventListener('input', () => { field.input.value = clean(field.input.value); if (codeNote) codeNote.hidden = true; });
         field.input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
         go.addEventListener('click', submit);
@@ -2042,6 +2098,7 @@
         if (!run.ids.includes(id)) run.ids.push(id);
         all[myId()] = mine;
         await chrome.storage.local.set({ [RUNS_KEY]: all });
+        if (st.job) paintResults(true);
       }).catch(() => {});
     }
 
@@ -2081,7 +2138,7 @@
     }
 
     let resultsAt = 0;
-    async function paintResults() {
+    async function paintResults(light) {
       const ticket = ++resultsAt;
       const { mine } = await runStore();
       st.cancel = mine.cancel;
@@ -2090,7 +2147,7 @@
         results.hidden = true;
         return;
       }
-      const [open, done, gone] = await Promise.all([tradesSince('outbound', run.at), tradesSince('completed', run.at), tradesSince('inactive', run.at)]);
+      const [open, done, gone] = light ? [null, null, null] : await Promise.all([tradesSince('outbound', run.at), tradesSince('completed', run.at), tradesSince('inactive', run.at)]);
       if (ticket !== resultsAt) return;
       const n = { sent: run.ids.length, accepted: 0, countered: 0, declined: 0, waiting: 0 };
       const waiting = [];
@@ -2169,6 +2226,7 @@
       return {
         off: st.off.map(e => ({ ...e })),
         look: st.look.map(e => ({ ...e })),
+        ask: st.ask || 0,
         rangeFrom: st.rangeFrom, rangeTo: st.rangeTo, rangeCount: st.rangeCount,
         source: st.source, active: st.active, max: st.max,
         owned: [...st.owned], ownedCustom: st.ownedCustom,
@@ -2221,6 +2279,7 @@
       const missing = have ? off.filter(e => e.kind === 'item' && !have.has(String(e.uaid))) : [];
       st.off = off.filter(e => !missing.includes(e)).map(e => e.kind === 'robux' ? { kind: 'robux', amount: Number(e.amount) } : { kind: 'item', assetId: String(e.assetId), uaid: String(e.uaid) });
       st.look = (Array.isArray(x.look) ? x.look : []).filter(e => e && ((e.kind === 'item' && e.assetId) || (e.kind === 'tag' && TAGS.includes(e.tag)))).slice(0, 4).map(e => e.kind === 'tag' ? { kind: 'tag', tag: e.tag } : { kind: 'item', assetId: String(e.assetId) });
+      st.ask = Number.isFinite(Number(x.ask)) && Number(x.ask) > 0 ? Math.floor(Number(x.ask)) : 0;
       const text = (v) => (typeof v === 'string' ? v.replace(/[^\d.,kmbKMB]/g, '').slice(0, 14) : '');
       st.rangeFrom = text(x.rangeFrom);
       st.rangeTo = text(x.rangeTo);
@@ -2246,6 +2305,7 @@
       rCount.input.value = st.rangeCount;
       const robux = st.off.find(e => e.kind === 'robux');
       sides.off.amount.input.value = robux ? formatNumber(robux.amount) : '';
+      sides.look.amount.input.value = st.ask > 0 ? formatNumber(st.ask) : '';
       paint();
       hint(missing.length ? lt('Loaded {name}. {items} isn’t in your inventory anymore, so it was left out.', { name: x.name, items: missing.map(e => itemInfo(e.assetId).name).join(', ') }) : lt('Loaded {name}.', { name: x.name }), missing.length > 0);
     }
@@ -2654,6 +2714,7 @@
       if (found.status !== 'ok') {
         job.skipped++;
         if (found.status === 'private') rememberBlocked(c.id);
+        if (found.status === 'missing' && found.assetId) rememberBlocked(c.id + ':' + found.assetId);
         const name = found.assetId ? itemInfo(found.assetId).name : '';
         return done('skipped', found.status === 'norange' ? lt('Nothing of theirs fits the range') : found.status === 'held' ? lt('{item} is on hold', { item: name }) : found.status === 'missing' ? lt('Doesn’t have {item} anymore', { item: name }) : found.status === 'private' ? lt('Their inventory is private') : lt('Couldn’t load their items'));
       }
@@ -2671,7 +2732,7 @@
       const me = myId();
       const body = {
         senderOffer: { userId: Number(me), robux: st.off.find(e => e.kind === 'robux')?.amount || 0, collectibleItemInstanceIds: st.off.filter(e => e.kind === 'item').map(e => e.uaid) },
-        recipientOffer: { userId: Number(c.id), robux: 0, collectibleItemInstanceIds: found.ids },
+        recipientOffer: { userId: Number(c.id), robux: st.ask || 0, collectibleItemInstanceIds: found.ids },
       };
       job.posted = true;
       let res = await sendTrade(body, job);
@@ -2699,6 +2760,9 @@
         if (d.tradeId || d.id) rememberRun(String(d.tradeId || d.id));
         rememberTo(c.id);
         if (st.today !== null) st.today++;
+        const free = st.allow && st.allow.freeTradesAllowance;
+        if (free && Number(free.remaining) > 0) free.remaining = Number(free.remaining) - 1;
+        if (!hintEl.classList.contains('routility-ads-hint-alert')) paintLeft();
         if (asks) return done('sent', lt('Sent, asking for {items}', { items: asks }));
         return done('sent', lt('Sent'));
       }
@@ -2782,7 +2846,11 @@
         st.skip.friends ? window.RoUtilityUI.friendIds(myId()).then(ids => (ids || []).map(String)) : null,
       ]);
       if (job.stop) return finish(lt('Stopped. Nothing was sent.'));
-      for (const l of lists) if (l) for (const id of l) skip.add(String(id));
+      const wanted = new Set(st.look.map(e => String(e.assetId)));
+      for (const l of lists) if (l) for (const id of l) {
+        const [who, asset] = String(id).split(':');
+        if (!asset || wanted.has(asset)) skip.add(who);
+      }
       for (const id of job.done) skip.add(id);
       setStatus(lt('Finding people'));
       let seen = 0;

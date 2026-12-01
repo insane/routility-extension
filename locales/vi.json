@@ -3803,5 +3803,9 @@
  "A few owners hold {pct}% of the copies, so the price can swing": "Vài chủ sở hữu giữ {pct}% số bản, nên giá có thể dao động mạnh",
  "A few accounts hold most of the copies, so the price can swing": "Vài tài khoản giữ phần lớn số bản, nên giá có thể dao động mạnh",
  "Item Tags": "Nhãn vật phẩm",
- "Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.": "Gắn nhãn vật phẩm hiếm, bị đẩy giá và bị găm, cùng giá trị có độ tin cậy thấp, trên trang vật phẩm, giao dịch, Marketplace và máy tính."
+ "Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.": "Gắn nhãn vật phẩm hiếm, bị đẩy giá và bị găm, cùng giá trị có độ tin cậy thấp, trên trang vật phẩm, giao dịch, Marketplace và máy tính.",
+ "Enter all 6 digits of the code.": "Nhập đủ 6 chữ số của mã.",
+ "Enter your whole backup code.": "Nhập đầy đủ mã dự phòng.",
+ "Ask Robux": "Đòi Robux",
+ "Robux each person adds to their side. Roblox takes 30% of it.": "Robux mỗi người thêm vào phía họ. Roblox lấy 30%."
 }

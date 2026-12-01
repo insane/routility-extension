@@ -15936,6 +15936,9 @@ html.routility-with-foreign-filter .routility-av-filter-btn {
 .routility-mass-inputs > .routility-mass-pct { flex: 0 0 120px; width: 120px; }
 .routility-mass-pct-sign { flex: none; }
 .routility-mass-inputs > .routility-mass-shuffle { flex: none; height: 40px; padding-left: 16px; padding-right: 16px; }
+.routility-mass-inputs-look { flex-wrap: wrap; }
+.routility-mass-inputs-look > .foundation-web-input:first-child { flex-basis: 100%; }
+.routility-mass-inputs-look > .routility-mass-robux { flex: 1 1 0; width: auto; min-width: 0; }
 @media (max-width: 480px) {
   .routility-mass-inputs { flex-wrap: wrap; }
   .routility-mass-inputs > .foundation-web-input:first-child { flex-basis: 100%; }
@@ -16474,6 +16477,7 @@ html.routility-av-lim-on #avatar-web-app .tab-horizontal-submenu li.active:not(.
 .routility-mass-mid .icon { width: 20px; height: 20px; background-color: currentColor; }
 @media (max-width: 900px) { .routility-mass-mid { display: none; } }
 .routility-mass-backup { width: 170px; flex: none; }
+.routility-mass-backup input { -webkit-text-security: disc; }
 .routility-mass-pick { position: relative; display: inline-flex; }
 .routility-mass-pick > .routility-mass-pick-menu { left: 0; right: auto; z-index: 40; }
 .routility-mass-opts { gap: 16px; }

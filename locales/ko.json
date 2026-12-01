@@ -3803,5 +3803,9 @@
  "A few owners hold {pct}% of the copies, so the price can swing": "소수의 주인이 사본의 {pct}%를 가지고 있어서 가격이 크게 움직일 수 있어요",
  "A few accounts hold most of the copies, so the price can swing": "소수의 계정이 사본 대부분을 가지고 있어서 가격이 크게 움직일 수 있어요",
  "Item Tags": "아이템 태그",
- "Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.": "레어, 부풀려짐, 사재기된 아이템과 신뢰도가 낮은 가치를 아이템 페이지, 거래, 마켓플레이스, 계산기에 표시해요."
+ "Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.": "레어, 부풀려짐, 사재기된 아이템과 신뢰도가 낮은 가치를 아이템 페이지, 거래, 마켓플레이스, 계산기에 표시해요.",
+ "Enter all 6 digits of the code.": "코드 6자리를 모두 입력하세요.",
+ "Enter your whole backup code.": "백업 코드를 전부 입력하세요.",
+ "Ask Robux": "Robux 요청",
+ "Robux each person adds to their side. Roblox takes 30% of it.": "각 상대가 자기 쪽에 추가하는 Robux입니다. Roblox가 30%를 가져갑니다."
 }

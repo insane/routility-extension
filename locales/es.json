@@ -3964,5 +3964,9 @@
  "A few owners hold {pct}% of the copies, so the price can swing": "Unos pocos dueños tienen el {pct}% de las copias, así que el precio puede variar mucho",
  "A few accounts hold most of the copies, so the price can swing": "Unas pocas cuentas tienen la mayoría de las copias, así que el precio puede variar mucho",
  "Item Tags": "Etiquetas de objetos",
- "Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.": "Marca objetos raros, proyectados y acaparados, y valores con poca confianza, en páginas de objetos, intercambios, el Marketplace y la calculadora."
+ "Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.": "Marca objetos raros, proyectados y acaparados, y valores con poca confianza, en páginas de objetos, intercambios, el Marketplace y la calculadora.",
+ "Enter all 6 digits of the code.": "Escribe los 6 dígitos del código.",
+ "Enter your whole backup code.": "Escribe tu código de respaldo completo.",
+ "Ask Robux": "Pedir Robux",
+ "Robux each person adds to their side. Roblox takes 30% of it.": "Robux que cada persona añade a su lado. Roblox se queda con el 30 %."
 }

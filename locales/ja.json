@@ -3803,5 +3803,9 @@
  "A few owners hold {pct}% of the copies, so the price can swing": "少数のオーナーがコピーの {pct}% を持っているため、価格が大きく動くことがあります",
  "A few accounts hold most of the copies, so the price can swing": "少数のアカウントがほとんどのコピーを持っているため、価格が大きく動くことがあります",
  "Item Tags": "アイテムタグ",
- "Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.": "レア、釣り上げ、買い占めのアイテムと信頼度の低い価値を、アイテムページ、トレード、マーケットプレイス、計算機で表示します。"
+ "Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.": "レア、釣り上げ、買い占めのアイテムと信頼度の低い価値を、アイテムページ、トレード、マーケットプレイス、計算機で表示します。",
+ "Enter all 6 digits of the code.": "コードの6桁をすべて入力してください。",
+ "Enter your whole backup code.": "バックアップコードをすべて入力してください。",
+ "Ask Robux": "Robuxを要求",
+ "Robux each person adds to their side. Roblox takes 30% of it.": "相手が自分側に追加するRobux。Robloxが30%を差し引きます。"
 }

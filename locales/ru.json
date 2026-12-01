@@ -4286,5 +4286,9 @@
  "A few owners hold {pct}% of the copies, so the price can swing": "Несколько владельцев держат {pct}% копий, поэтому цена может сильно меняться",
  "A few accounts hold most of the copies, so the price can swing": "Несколько аккаунтов держат большую часть копий, поэтому цена может сильно меняться",
  "Item Tags": "Метки предметов",
- "Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.": "Отмечает редкие, прогнозные и скупленные предметы и ценности с низкой уверенностью на страницах предметов, в обменах, на Маркетплейсе и в калькуляторе."
+ "Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.": "Отмечает редкие, прогнозные и скупленные предметы и ценности с низкой уверенностью на страницах предметов, в обменах, на Маркетплейсе и в калькуляторе.",
+ "Enter all 6 digits of the code.": "Введи все 6 цифр кода.",
+ "Enter your whole backup code.": "Введи резервный код полностью.",
+ "Ask Robux": "Попросить Robux",
+ "Robux each person adds to their side. Roblox takes 30% of it.": "Robux, которые каждый добавляет на свою сторону. Roblox забирает 30%."
 }

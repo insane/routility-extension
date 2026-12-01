@@ -18,6 +18,7 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 + Check All Inbound (Trades): in Clean Up Trades, rank every inbound trade from best to worst for you with a verdict, the Value and Price difference and notes on projected or low demand items, then decline just the overpays if you want.
 + Skip people worth over (Mass Send): skip anyone whose inventory is worth more than a Value you set.
 + Confidence and Hoarded Tags (Item Tags): items now show routility.io’s Low and Very Low Confidence tags, with the reason like Outdated or Estimated, and a Hoarded tag next to the rare and projected gems in trades, the calculator, Mass Send and item pages.
++ Ask Robux (Mass Send): ask everyone to add Robux to their side of the trade, in the box next to Shuffle. It’s saved with your setups and the queue.
 + Time between trades (Mass Send): choose how long Mass Send waits between trades, from a few seconds up to 2 minutes. It now waits about 15 seconds by default, so Roblox is less likely to flag your account.
 + Mass Send: when Roblox asks to check it’s you, pick Use another way to verify with your authenticator app, email, text or a backup code instead of your passkey.
 + Layer Clothing of the Same Type (Avatar): wear 2 jackets, shirts or sweaters at once instead of Roblox swapping one out. Turn it on under Wear Up to 10 Accessories.
@@ -46,6 +47,10 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 - 2017 and 2020 Roblox Themes: item page labels like Holding Period no longer run into their value, and their info tooltip isn’t cut off.
 - Recent Trades: the time under the swap icon no longer runs into the item next to it.
 - Try On: previewing a gear swaps out the one you’re wearing, instead of showing both at once.
+- Mass Send: people who turn out not to have an item you want anymore are skipped for a week when you ask for that item again, under People I couldn’t send to this week, instead of being tried every run.
+- Mass Send: the sent count under Last run and the trades left today update with each trade while it’s sending, instead of staying stuck until the run ends.
+- Mass Send: Chrome no longer fills your saved Roblox password into Backup codes, which made the options keep reloading so none of the menus would open, and could count your password as a backup code.
+- Mass Send: the Use another way menu on the verify check isn’t cut off anymore, and Verify tells you when the code is too short instead of doing nothing.
 - Mass Send: backup codes are kept exactly as you paste them, and a code is only dropped when Roblox says it’s wrong or used, instead of every code getting thrown away when Roblox asks for your passkey.
 - Mass Send: the reason Start Sending is greyed out stays on screen after you paste backup codes, load a setup or queue an offer, instead of getting replaced.
 - Customize Thumbnail: the Full Body preview now matches the thumbnail Roblox makes, instead of showing your avatar smaller and higher.

@@ -3803,5 +3803,9 @@
  "A few owners hold {pct}% of the copies, so the price can swing": "少数持有者拥有 {pct}% 的副本，所以价格可能大幅波动",
  "A few accounts hold most of the copies, so the price can swing": "少数账号拥有大部分副本，所以价格可能大幅波动",
  "Item Tags": "物品标签",
- "Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.": "在物品页面、交易、市场和计算器中标出稀有、预测和囤积的物品，以及可信度低的价值。"
+ "Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.": "在物品页面、交易、市场和计算器中标出稀有、预测和囤积的物品，以及可信度低的价值。",
+ "Enter all 6 digits of the code.": "请输入完整的 6 位验证码。",
+ "Enter your whole backup code.": "请输入完整的备用码。",
+ "Ask Robux": "索要 Robux",
+ "Robux each person adds to their side. Roblox takes 30% of it.": "每个人在自己一方加入的 Robux。Roblox 会抽取 30%。"
 }
