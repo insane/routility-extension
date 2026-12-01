@@ -2,3 +2,4 @@
 *.png binary
 *.wasm binary
 *.woff2 binary
+tools export-ignore

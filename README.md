@@ -86,7 +86,18 @@ To run it from this repo instead:
 3. Click **Load unpacked** and pick the folder with `manifest.json` in it
 4. Open [roblox.com](https://www.roblox.com) and you're set
 
-It works in Chrome, Edge, Brave, Opera and other Chromium browsers. There is no build step. The files here are exactly what the browser runs.
+It works in Chrome, Edge, Brave, Opera and other Chromium browsers. There is no build step for them. The files here are exactly what the browser runs.
+
+### Firefox
+
+RoUtility also runs in Firefox 128 or newer. Firefox needs a slightly different manifest, so it gets its own copy built from the same files:
+
+1. Download or clone this repository
+2. Run `node tools/firefox.mjs` to build it into `dist/firefox`
+3. Open `about:debugging#/runtime/this-firefox` and click **Load Temporary Add-on**
+4. Pick `dist/firefox/manifest.json`
+
+Firefox removes temporary add-ons when it closes, so load it again after a restart. `node tools/firefox.mjs --release --zip` builds the last commit into `dist/RoUtility-<version>-firefox.zip` for addons.mozilla.org.
 
 ## How it works
 

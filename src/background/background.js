@@ -1,4 +1,5 @@
-importScripts('../core/net.js');
+if (typeof importScripts === 'function') importScripts('../core/net.js');
+const FIREFOX = typeof browser !== 'undefined' && typeof browser.runtime?.getBrowserInfo === 'function';
 const API_BASE = 'https://routility.io/api/public';
 const FORUM_API = 'https://routility.io/api/forum';
 const SITE_API = 'https://routility.io/api';
@@ -1570,6 +1571,14 @@ function serial(name, fn) {
   return job;
 }
 
+function notifyOpts(opts) {
+  if (!FIREFOX) return opts;
+  const { buttons, requireInteraction, contextMessage, imageUrl, ...rest } = opts;
+  if (contextMessage) rest.message = rest.message + '\n' + contextMessage;
+  if (rest.type !== 'basic') rest.type = 'basic';
+  return rest;
+}
+
 async function showNotification(id, title, message, iconUrl, link, context, extra) {
   await serial('notifyLinks', async () => {
     const links = (await chrome.storage.session.get(NOTIFY_LINKS))[NOTIFY_LINKS] || {};
@@ -1582,7 +1591,7 @@ async function showNotification(id, title, message, iconUrl, link, context, extr
   if (context) opts.contextMessage = context;
   if (extra && extra.imageUrl) opts.imageUrl = extra.imageUrl;
   if (extra && extra.buttons && extra.buttons.length) opts.buttons = extra.buttons.slice(0, 2).map(b => ({ title: b.title }));
-  await new Promise(resolve => chrome.notifications.create(id, opts, () => { void chrome.runtime.lastError; resolve(); }));
+  await new Promise(resolve => chrome.notifications.create(id, notifyOpts(opts), () => { void chrome.runtime.lastError; resolve(); }));
 }
 
 async function tradeSides(tradeId, partnerId) {
@@ -2709,7 +2718,7 @@ function syncRulesets(s) {
   const disableRulesetIds = Object.keys(want).filter(k => !want[k]);
   chrome.declarativeNetRequest.updateEnabledRulesets({ enableRulesetIds, disableRulesetIds }).catch(() => {});
   const pages = Object.entries(PAGE_RULES);
-  chrome.declarativeNetRequest.updateStaticRules({ rulesetId: 'pages', enableRuleIds: pages.filter(([k]) => !s || s[k] !== false).map(([, id]) => id), disableRuleIds: pages.filter(([k]) => s && s[k] === false).map(([, id]) => id) }).catch(() => {});
+  if (chrome.declarativeNetRequest.updateStaticRules) chrome.declarativeNetRequest.updateStaticRules({ rulesetId: 'pages', enableRuleIds: pages.filter(([k]) => !s || s[k] !== false).map(([, id]) => id), disableRuleIds: pages.filter(([k]) => s && s[k] === false).map(([, id]) => id) }).catch(() => {});
 }
 
 chrome.runtime.onInstalled.addListener(() => { syncNotifyAlarm(); syncPlayAlarm(); syncRotatorAlarm(); syncBadgeAuto(); syncMassAlarm(); syncWarAlarm(); });
@@ -2740,7 +2749,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === 'massAlert') {
     const tab = sender.tab && sender.tab.id;
     if (typeof tab !== 'number') return;
-    chrome.notifications.create(`mass:${tab}:${Date.now()}`, { type: 'basic', iconUrl: chrome.runtime.getURL('assets/icons/icon128.png'), title: String(msg.title || '').slice(0, 80), message: String(msg.message || '').slice(0, 200), priority: 2, requireInteraction: true }, () => void chrome.runtime.lastError);
+    chrome.notifications.create(`mass:${tab}:${Date.now()}`, notifyOpts({ type: 'basic', iconUrl: chrome.runtime.getURL('assets/icons/icon128.png'), title: String(msg.title || '').slice(0, 80), message: String(msg.message || '').slice(0, 200), priority: 2, requireInteraction: true }), () => void chrome.runtime.lastError);
     return;
   }
   if (msg.type === 'notifyTest') {
