@@ -314,6 +314,11 @@
       likely.dataset.rtTip = lt('Matched from item movements, not confirmed');
       when.appendChild(likely);
     }
+    if (t.lopsided) {
+      const odd = el('span', 'text-caption-medium content-muted routility-tp-likely', lt('Lopsided'));
+      odd.dataset.rtTip = lt('One side is worth far more than the other, likely from Robux or USD added on the side');
+      when.appendChild(odd);
+    }
     if (!compact) who.appendChild(face);
     who.appendChild(text);
     const swap = el('span', 'routility-tp-swap');

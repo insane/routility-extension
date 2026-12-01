@@ -938,7 +938,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const id = String(msg.id || '');
     const page = Number(msg.page);
     if (!/^\d{1,20}$/.test(id) || !Number.isInteger(page) || page < 1 || page > 1000) { sendResponse(null); return; }
-    const url = `https://routility.io/web/player-trades/${id}?range=all&limit=20&page=${page}`;
+    const url = `https://routility.io/web/player-trades/${id}?range=all&limit=20&page=${page}&lopsided=show`;
     const hit = playerTradesCache.get(url);
     if (hit && Date.now() - hit.at < 180000) { sendResponse(hit.data); return; }
     getJson(url)

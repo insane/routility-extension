@@ -47,6 +47,8 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 ```diff
 - Trades: the Value total now counts Robux in the offer every time, and items routility.io has no value for at their RAP, instead of sometimes leaving them out.
 - 2017 and 2020 Roblox Themes: item page labels like Holding Period no longer run into their value, and their info tooltip isn’t cut off.
+- Their trades (Trades and Profiles): item pictures sit inside their boxes instead of being cut off at the edges.
+- Their trades (Trades and Profiles): a player whose only tracked trades are lopsided now shows them, marked Lopsided, instead of saying 1 tracked and then that routility.io hasn’t tracked any trades for them.
 - Recent Trades: the time under the swap icon no longer runs into the item next to it.
 - Try On: previewing a gear swaps out the one you’re wearing, instead of showing both at once.
 - Mass Send: people who turn out not to have an item you want anymore are skipped for a week when you ask for that item again, under People I couldn’t send to this week, instead of being tried every run.
