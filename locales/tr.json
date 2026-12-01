@@ -3971,5 +3971,15 @@
  "Robux each person adds to their side. Roblox takes 30% of it.": "Her kişinin kendi tarafına eklediği Robux. Roblox bunun %30'unu alır.",
  "Confirmed": "Onaylı",
  "Lopsided": "Dengesiz",
- "One side is worth far more than the other, likely from Robux or USD added on the side": "Bir taraf diğerinden çok daha değerli, muhtemelen ayrıca eklenen Robux veya USD yüzünden"
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "Bir taraf diğerinden çok daha değerli, muhtemelen ayrıca eklenen Robux veya USD yüzünden",
+ "Unlimited": "Sınırsız",
+ "Decline": "Reddet",
+ "Are you sure?": "Emin misin?",
+ "Your trade with {name} will be declined. You can’t undo this.": "{name} ile takasın reddedilecek. Bu geri alınamaz.",
+ "Your trade with {name} will be cancelled. You can’t undo this.": "{name} ile takasın iptal edilecek. Bu geri alınamaz.",
+ "Decline Trade": "Takası reddet",
+ "Cancel Trade": "Takası iptal et",
+ "Keep Trade": "Takası tut",
+ "Couldn’t decline it. Try again.": "Reddedilemedi. Tekrar dene.",
+ "Couldn’t cancel it. Try again.": "İptal edilemedi. Tekrar dene."
 }

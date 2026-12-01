@@ -3810,5 +3810,15 @@
  "Robux each person adds to their side. Roblox takes 30% of it.": "Robux ที่แต่ละคนใส่ในฝั่งของเขา Roblox หัก 30%",
  "Confirmed": "ยืนยันแล้ว",
  "Lopsided": "ไม่สมดุล",
- "One side is worth far more than the other, likely from Robux or USD added on the side": "ฝั่งหนึ่งมีมูลค่าสูงกว่าอีกฝั่งมาก อาจมี Robux หรือ USD เพิ่มแยกต่างหาก"
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "ฝั่งหนึ่งมีมูลค่าสูงกว่าอีกฝั่งมาก อาจมี Robux หรือ USD เพิ่มแยกต่างหาก",
+ "Unlimited": "ไม่จำกัด",
+ "Decline": "ปฏิเสธ",
+ "Are you sure?": "แน่ใจไหม?",
+ "Your trade with {name} will be declined. You can’t undo this.": "เทรดของคุณกับ {name} จะถูกปฏิเสธ ย้อนกลับไม่ได้",
+ "Your trade with {name} will be cancelled. You can’t undo this.": "เทรดของคุณกับ {name} จะถูกยกเลิก ย้อนกลับไม่ได้",
+ "Decline Trade": "ปฏิเสธเทรด",
+ "Cancel Trade": "ยกเลิกเทรด",
+ "Keep Trade": "เก็บเทรดไว้",
+ "Couldn’t decline it. Try again.": "ปฏิเสธไม่สำเร็จ ลองอีกครั้ง",
+ "Couldn’t cancel it. Try again.": "ยกเลิกไม่สำเร็จ ลองอีกครั้ง"
 }

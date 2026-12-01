@@ -3810,5 +3810,15 @@
  "Robux each person adds to their side. Roblox takes 30% of it.": "Robux mỗi người thêm vào phía họ. Roblox lấy 30%.",
  "Confirmed": "Đã xác nhận",
  "Lopsided": "Lệch",
- "One side is worth far more than the other, likely from Robux or USD added on the side": "Một bên đáng giá hơn bên kia rất nhiều, có thể do Robux hoặc USD được thêm riêng"
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "Một bên đáng giá hơn bên kia rất nhiều, có thể do Robux hoặc USD được thêm riêng",
+ "Unlimited": "Không giới hạn",
+ "Decline": "Từ chối",
+ "Are you sure?": "Bạn chắc chứ?",
+ "Your trade with {name} will be declined. You can’t undo this.": "Giao dịch của bạn với {name} sẽ bị từ chối. Không thể hoàn tác.",
+ "Your trade with {name} will be cancelled. You can’t undo this.": "Giao dịch của bạn với {name} sẽ bị hủy. Không thể hoàn tác.",
+ "Decline Trade": "Từ chối giao dịch",
+ "Cancel Trade": "Hủy giao dịch",
+ "Keep Trade": "Giữ giao dịch",
+ "Couldn’t decline it. Try again.": "Không thể từ chối. Hãy thử lại.",
+ "Couldn’t cancel it. Try again.": "Không thể hủy. Hãy thử lại."
 }

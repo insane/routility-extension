@@ -703,6 +703,47 @@
     node.dataset.rtTip = parts.join(', ');
   }
 
+  function declineRow(row, entry, type) {
+    const status = row.querySelector('.trade-row-details .text-date-hint:not(.trade-sent-date)');
+    let btn = row.querySelector('.routility-row-decline');
+    if (!status || (type !== 'Inbound' && type !== 'Outbound') || row.dataset.routilityDeclined === entry.id) {
+      btn?.remove();
+      return;
+    }
+    if (btn && btn.dataset.tradeId === entry.id) return;
+    btn?.remove();
+    const out = type === 'Outbound';
+    btn = el('button', 'routility-injected routility-row-decline', out ? lt('Cancel') : lt('Decline'));
+    btn.type = 'button';
+    btn.dataset.tradeId = entry.id;
+    for (const ev of ['pointerdown', 'mousedown', 'keydown']) btn.addEventListener(ev, e => e.stopPropagation());
+    btn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (btn.disabled) return;
+      const name = row.querySelector('.text-lead')?.textContent.trim() || '';
+      const ok = await window.RoUtilityUI.confirmDialog({
+        title: lt('Are you sure?'),
+        text: out ? lt('Your trade with {name} will be cancelled. You can’t undo this.', { name }) : lt('Your trade with {name} will be declined. You can’t undo this.', { name }),
+        confirm: out ? lt('Cancel Trade') : lt('Decline Trade'),
+        cancel: lt('Keep Trade'),
+      });
+      if (!ok || !row.isConnected) return;
+      btn.disabled = true;
+      if (await declineTrade(entry.id)) {
+        row.dataset.routilityDeclined = entry.id;
+        row.classList.add('routility-row-gone');
+        status.textContent = out ? lt('Cancelled') : lt('Declined');
+        btn.remove();
+        return;
+      }
+      btn.disabled = false;
+      btn.textContent = lt('Try again');
+      btn.dataset.rtTip = out ? lt('Couldn’t cancel it. Try again.') : lt('Couldn’t decline it. Try again.');
+    });
+    status.after(btn);
+  }
+
   const FILTER_LAYER = 'absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)] group-disabled/interactable:bg-none pointer-events-none';
   let filterQuery = '';
   let filterOn = true;
@@ -1189,10 +1230,11 @@
     });
     for (const { row, entry, known, done, rect } of plan) {
       if (!known) {
-        row.querySelectorAll('.routility-row-pills').forEach(n => n.remove());
+        row.querySelectorAll('.routility-row-pills, .routility-row-decline').forEach(n => n.remove());
         continue;
       }
       dateRow(row, entry);
+      declineRow(row, entry, type);
       if (!valuesOn) {
         row.querySelectorAll('.routility-row-pills').forEach(n => n.remove());
         continue;
@@ -2047,7 +2089,7 @@
     if (a.canTrade === false) return { text: lt('You can’t trade right now'), tip: lt('Roblox says your account can’t trade: {reason}', { reason: String(a.tradeEligibility || '').replace(/([a-z])([A-Z])/g, '$1 $2') }), tone: 'alert' };
     const f = a.freeTradesAllowance;
     if (!f || !(Number(f.limit) > 0)) return null;
-    if (Number(f.remaining) < 0) return { text: lt('Unlimited trades'), tip: lt('Included with Roblox Plus or Premium'), tone: 'plus' };
+    if (Number(f.remaining) < 0) return { text: lt('Unlimited'), tip: lt('Unlimited trades') + '. ' + lt('Included with Roblox Plus or Premium'), tone: 'plus' };
     const now = new Date();
     const reset = new Date(now.getFullYear(), now.getMonth() + 1, 1).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
     return { text: lt('{left} of {limit} free trades left this month', { left: Math.max(0, Number(f.remaining)), limit: f.limit }), tip: lt('Resets {date}', { date: reset }), tone: Number(f.remaining) > 0 ? '' : 'alert' };

@@ -3810,5 +3810,15 @@
  "Robux each person adds to their side. Roblox takes 30% of it.": "Robux yang ditambahkan setiap orang di sisinya. Roblox mengambil 30%.",
  "Confirmed": "Terkonfirmasi",
  "Lopsided": "Timpang",
- "One side is worth far more than the other, likely from Robux or USD added on the side": "Satu sisi bernilai jauh lebih tinggi dari sisi lain, kemungkinan karena Robux atau USD yang ditambahkan terpisah"
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "Satu sisi bernilai jauh lebih tinggi dari sisi lain, kemungkinan karena Robux atau USD yang ditambahkan terpisah",
+ "Unlimited": "Tanpa batas",
+ "Decline": "Tolak",
+ "Are you sure?": "Yakin?",
+ "Your trade with {name} will be declined. You can’t undo this.": "Trade kamu dengan {name} akan ditolak. Ini tidak bisa dibatalkan.",
+ "Your trade with {name} will be cancelled. You can’t undo this.": "Trade kamu dengan {name} akan dibatalkan. Ini tidak bisa dikembalikan.",
+ "Decline Trade": "Tolak Trade",
+ "Cancel Trade": "Batalkan Trade",
+ "Keep Trade": "Simpan Trade",
+ "Couldn’t decline it. Try again.": "Gagal menolak. Coba lagi.",
+ "Couldn’t cancel it. Try again.": "Gagal membatalkan. Coba lagi."
 }

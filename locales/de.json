@@ -3971,5 +3971,15 @@
  "Robux each person adds to their side. Roblox takes 30% of it.": "Robux, die jede Person auf ihre Seite legt. Roblox behält 30 % davon ein.",
  "Confirmed": "Bestätigt",
  "Lopsided": "Einseitig",
- "One side is worth far more than the other, likely from Robux or USD added on the side": "Eine Seite ist viel mehr wert als die andere, wahrscheinlich wegen Robux oder USD, die nebenbei dazukamen"
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "Eine Seite ist viel mehr wert als die andere, wahrscheinlich wegen Robux oder USD, die nebenbei dazukamen",
+ "Unlimited": "Unbegrenzt",
+ "Decline": "Ablehnen",
+ "Are you sure?": "Bist du sicher?",
+ "Your trade with {name} will be declined. You can’t undo this.": "Dein Trade mit {name} wird abgelehnt. Das kannst du nicht rückgängig machen.",
+ "Your trade with {name} will be cancelled. You can’t undo this.": "Dein Trade mit {name} wird abgebrochen. Das kannst du nicht rückgängig machen.",
+ "Decline Trade": "Trade ablehnen",
+ "Cancel Trade": "Trade abbrechen",
+ "Keep Trade": "Trade behalten",
+ "Couldn’t decline it. Try again.": "Konnte nicht abgelehnt werden. Versuch es erneut.",
+ "Couldn’t cancel it. Try again.": "Konnte nicht abgebrochen werden. Versuch es erneut."
 }

@@ -3810,5 +3810,15 @@
  "Robux each person adds to their side. Roblox takes 30% of it.": "每个人在自己一方加入的 Robux。Roblox 会抽取 30%。",
  "Confirmed": "已确认",
  "Lopsided": "不对等",
- "One side is worth far more than the other, likely from Robux or USD added on the side": "一方的价值远高于另一方,可能另外加了 Robux 或美元"
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "一方的价值远高于另一方,可能另外加了 Robux 或美元",
+ "Unlimited": "无限制",
+ "Decline": "拒绝",
+ "Are you sure?": "确定吗?",
+ "Your trade with {name} will be declined. You can’t undo this.": "你与 {name} 的交易将被拒绝,无法撤销。",
+ "Your trade with {name} will be cancelled. You can’t undo this.": "你与 {name} 的交易将被取消,无法撤销。",
+ "Decline Trade": "拒绝交易",
+ "Cancel Trade": "取消交易",
+ "Keep Trade": "保留交易",
+ "Couldn’t decline it. Try again.": "拒绝失败,请重试。",
+ "Couldn’t cancel it. Try again.": "取消失败,请重试。"
 }

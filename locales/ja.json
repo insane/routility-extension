@@ -3810,5 +3810,15 @@
  "Robux each person adds to their side. Roblox takes 30% of it.": "相手が自分側に追加するRobux。Robloxが30%を差し引きます。",
  "Confirmed": "確定",
  "Lopsided": "偏り",
- "One side is worth far more than the other, likely from Robux or USD added on the side": "片方の価値がもう片方よりずっと高い取引です。別途RobuxやUSDが追加された可能性があります"
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "片方の価値がもう片方よりずっと高い取引です。別途RobuxやUSDが追加された可能性があります",
+ "Unlimited": "無制限",
+ "Decline": "拒否",
+ "Are you sure?": "本当によろしいですか?",
+ "Your trade with {name} will be declined. You can’t undo this.": "{name} とのトレードを拒否します。元に戻せません。",
+ "Your trade with {name} will be cancelled. You can’t undo this.": "{name} とのトレードをキャンセルします。元に戻せません。",
+ "Decline Trade": "トレードを拒否",
+ "Cancel Trade": "トレードをキャンセル",
+ "Keep Trade": "トレードを残す",
+ "Couldn’t decline it. Try again.": "拒否できませんでした。もう一度お試しください。",
+ "Couldn’t cancel it. Try again.": "キャンセルできませんでした。もう一度お試しください。"
 }

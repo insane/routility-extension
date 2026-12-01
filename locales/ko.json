@@ -3810,5 +3810,15 @@
  "Robux each person adds to their side. Roblox takes 30% of it.": "각 상대가 자기 쪽에 추가하는 Robux입니다. Roblox가 30%를 가져갑니다.",
  "Confirmed": "확인됨",
  "Lopsided": "불균형",
- "One side is worth far more than the other, likely from Robux or USD added on the side": "한쪽이 다른 쪽보다 훨씬 가치가 높아요. 별도로 Robux나 USD가 추가됐을 가능성이 있어요"
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "한쪽이 다른 쪽보다 훨씬 가치가 높아요. 별도로 Robux나 USD가 추가됐을 가능성이 있어요",
+ "Unlimited": "무제한",
+ "Decline": "거절",
+ "Are you sure?": "정말 할까요?",
+ "Your trade with {name} will be declined. You can’t undo this.": "{name} 님과의 거래가 거절돼요. 되돌릴 수 없어요.",
+ "Your trade with {name} will be cancelled. You can’t undo this.": "{name} 님과의 거래가 취소돼요. 되돌릴 수 없어요.",
+ "Decline Trade": "거래 거절",
+ "Cancel Trade": "거래 취소",
+ "Keep Trade": "거래 유지",
+ "Couldn’t decline it. Try again.": "거절하지 못했어요. 다시 시도해 주세요.",
+ "Couldn’t cancel it. Try again.": "취소하지 못했어요. 다시 시도해 주세요."
 }

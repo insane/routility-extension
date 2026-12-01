@@ -19,6 +19,7 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 + Skip people worth over (Mass Send): skip anyone whose inventory is worth more than a Value you set.
 + Confidence and Hoarded Tags (Item Tags): items now show routility.io’s Low and Very Low Confidence tags, with the reason like Outdated or Estimated, and a Hoarded tag next to the rare and projected gems in trades, the calculator, Mass Send and item pages.
 + Recent Trades (Item Pages): switch between Confirmed, Likely and Lopsided trades like on routility.io, so you can also see trades matched from item movements and ones with Robux or USD likely added on the side.
++ Decline from the list (Trades): each open trade has a red Decline button next to Open, or Cancel on outbound trades, that asks if you’re sure first, so you don’t have to open the trade to turn it down.
 + Ask Robux (Mass Send): ask everyone to add Robux to their side of the trade, in the box next to Shuffle. It’s saved with your setups and the queue.
 + Time between trades (Mass Send): choose how long Mass Send waits between trades, from a few seconds up to 2 minutes. It now waits about 15 seconds by default, so Roblox is less likely to flag your account.
 + Mass Send: when Roblox asks to check it’s you, pick Use another way to verify with your authenticator app, email, text or a backup code instead of your passkey.
@@ -39,6 +40,7 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 ~ Trades: the Value, RAP and Price difference pills sit in one row under the totals instead of being split across two lines.
 ~ Try In-Game: it’s now in a menu on the Try On button, so item pages have fewer buttons under the preview.
 ~ Trade Calculator: My inventory sits next to Player all the time, so you can load your own items in one click instead of searching your username.
+~ Trades: your free trades left, or Unlimited with Roblox Plus, is a pill next to Filter and From instead of a line of text on its own.
 ~ Trade List Pills: your trade list now shows the Value and Price difference next to each trade by default, instead of RAP and Price. You can switch back under Trade Values.
 ```
 

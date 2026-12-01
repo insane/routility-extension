@@ -4293,5 +4293,15 @@
  "Robux each person adds to their side. Roblox takes 30% of it.": "Robux, которые каждый добавляет на свою сторону. Roblox забирает 30%.",
  "Confirmed": "Подтверждённые",
  "Lopsided": "Неравные",
- "One side is worth far more than the other, likely from Robux or USD added on the side": "Одна сторона стоит намного больше другой, скорее всего из-за Robux или USD, добавленных отдельно"
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "Одна сторона стоит намного больше другой, скорее всего из-за Robux или USD, добавленных отдельно",
+ "Unlimited": "Без ограничений",
+ "Decline": "Отклонить",
+ "Are you sure?": "Точно?",
+ "Your trade with {name} will be declined. You can’t undo this.": "Твой трейд с {name} будет отклонён. Это нельзя отменить.",
+ "Your trade with {name} will be cancelled. You can’t undo this.": "Твой трейд с {name} будет отменён. Это нельзя вернуть.",
+ "Decline Trade": "Отклонить трейд",
+ "Cancel Trade": "Отменить трейд",
+ "Keep Trade": "Оставить трейд",
+ "Couldn’t decline it. Try again.": "Не удалось отклонить. Попробуй ещё раз.",
+ "Couldn’t cancel it. Try again.": "Не удалось отменить. Попробуй ещё раз."
 }

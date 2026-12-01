@@ -3967,5 +3967,15 @@
  "Robux each person adds to their side. Roblox takes 30% of it.": "Robux each person adds to their side. Roblox takes 30% of it.",
  "Confirmed": "Confirmed",
  "Lopsided": "Lopsided",
- "One side is worth far more than the other, likely from Robux or USD added on the side": "One side is worth far more than the other, likely from Robux or USD added on the side"
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "One side is worth far more than the other, likely from Robux or USD added on the side",
+ "Unlimited": "Unlimited",
+ "Decline": "Decline",
+ "Are you sure?": "Are you sure?",
+ "Your trade with {name} will be declined. You can’t undo this.": "Your trade with {name} will be declined. You can’t undo this.",
+ "Your trade with {name} will be cancelled. You can’t undo this.": "Your trade with {name} will be cancelled. You can’t undo this.",
+ "Decline Trade": "Decline Trade",
+ "Cancel Trade": "Cancel Trade",
+ "Keep Trade": "Keep Trade",
+ "Couldn’t decline it. Try again.": "Couldn’t decline it. Try again.",
+ "Couldn’t cancel it. Try again.": "Couldn’t cancel it. Try again."
 }
