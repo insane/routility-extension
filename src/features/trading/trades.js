@@ -497,10 +497,10 @@
   let ownOn = true;
   let ageOn = true;
   let valuesOn = true;
-  let listPair = 'rap-usd';
+  let listPair = 'value-usd';
   chrome.storage.local.get('routilitySettings', (s) => {
     valuesOn = (s.routilitySettings || {}).tradeValues !== false;
-    if (/^(rap-usd|value-usd|rap-value)$/.test((s.routilitySettings || {}).tradeListPills)) listPair = s.routilitySettings.tradeListPills;
+    if (/^(rap-usd|value-usd|rap-value)$/.test((s.routilitySettings || {}).tradePills)) listPair = s.routilitySettings.tradePills;
     ownOn = (s.routilitySettings || {}).tradeOwnership !== false;
     ageOn = (s.routilitySettings || {}).tradeAge !== false;
   });
