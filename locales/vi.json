@@ -3807,5 +3807,8 @@
  "Enter all 6 digits of the code.": "Nhập đủ 6 chữ số của mã.",
  "Enter your whole backup code.": "Nhập đầy đủ mã dự phòng.",
  "Ask Robux": "Đòi Robux",
- "Robux each person adds to their side. Roblox takes 30% of it.": "Robux mỗi người thêm vào phía họ. Roblox lấy 30%."
+ "Robux each person adds to their side. Roblox takes 30% of it.": "Robux mỗi người thêm vào phía họ. Roblox lấy 30%.",
+ "Confirmed": "Đã xác nhận",
+ "Lopsided": "Lệch",
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "Một bên đáng giá hơn bên kia rất nhiều, có thể do Robux hoặc USD được thêm riêng"
 }

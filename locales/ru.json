@@ -4290,5 +4290,8 @@
  "Enter all 6 digits of the code.": "Введи все 6 цифр кода.",
  "Enter your whole backup code.": "Введи резервный код полностью.",
  "Ask Robux": "Попросить Robux",
- "Robux each person adds to their side. Roblox takes 30% of it.": "Robux, которые каждый добавляет на свою сторону. Roblox забирает 30%."
+ "Robux each person adds to their side. Roblox takes 30% of it.": "Robux, которые каждый добавляет на свою сторону. Roblox забирает 30%.",
+ "Confirmed": "Подтверждённые",
+ "Lopsided": "Неравные",
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "Одна сторона стоит намного больше другой, скорее всего из-за Robux или USD, добавленных отдельно"
 }

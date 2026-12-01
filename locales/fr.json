@@ -3968,5 +3968,8 @@
  "Enter all 6 digits of the code.": "Saisis les 6 chiffres du code.",
  "Enter your whole backup code.": "Saisis ton code de secours en entier.",
  "Ask Robux": "Demander des Robux",
- "Robux each person adds to their side. Roblox takes 30% of it.": "Les Robux que chaque personne ajoute de son côté. Roblox en garde 30 %."
+ "Robux each person adds to their side. Roblox takes 30% of it.": "Les Robux que chaque personne ajoute de son côté. Roblox en garde 30 %.",
+ "Confirmed": "Confirmés",
+ "Lopsided": "Déséquilibrés",
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "Un côté vaut bien plus que l’autre, sans doute à cause de Robux ou d’USD ajoutés à part"
 }

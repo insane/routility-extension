@@ -5,11 +5,36 @@
   const { el, formatNumber, formatUSD, request, json, valueTag } = window.RoUtilityUI;
   const { lt, ltn } = window.RoUtilityI18n;
   const RANGES = [['7d', 'Past 7 Days'], ['30d', 'Past 30 Days'], ['all', 'All Time']];
+  const KINDS = [['confirmed', 'Confirmed', ''], ['likely', 'Likely', 'Matched from item movements, not confirmed'], ['lopsided', 'Lopsided', 'One side is worth far more than the other, likely from Robux or USD added on the side']];
   const PER_PAGE = 20;
   const counts = new Map();
 
-  function fetchTrades(id, range, page, limit) {
-    return request({ type: 'itemTrades', id: String(id), range, page, limit }, r => r && Array.isArray(r.trades));
+  function fetchTrades(id, range, page, limit, kind) {
+    return request({ type: 'itemTrades', id: String(id), range, page, limit, kind: kind || 'confirmed' }, r => r && Array.isArray(r.trades));
+  }
+
+  function buildTabs(tabs, s, onPick) {
+    const group = (cls, rows, key) => {
+      const box = el('div', 'routility-it-tab-group ' + cls);
+      for (const [value, label, tip] of rows) {
+        const b = el('button', 'routility-it-tab', lt(label));
+        b.type = 'button';
+        b.dataset[key] = value;
+        if (tip) b.dataset.rtTip = lt(tip);
+        b.addEventListener('click', () => {
+          s[key] = value;
+          onPick();
+        });
+        box.appendChild(b);
+      }
+      tabs.appendChild(box);
+    };
+    group('routility-it-tab-range', RANGES, 'range');
+    group('routility-it-tab-kind', KINDS, 'kind');
+  }
+
+  function markTabs(tabs, s) {
+    tabs.querySelectorAll('button').forEach(b => b.classList.toggle('routility-it-tab-on', b.dataset.range ? b.dataset.range === s.range : b.dataset.kind === s.kind));
   }
 
   function ago(ts) {
@@ -110,15 +135,15 @@
     all.type = 'button';
     box.append(head, sideNote(), list, note, all);
     const heads = new Map();
-    const s = { range: startRange, token: 0 };
-    all.addEventListener('click', () => open([item], s.range));
+    const s = { range: startRange, kind: 'confirmed', token: 0 };
+    all.addEventListener('click', () => open([item], s.range, 0, s.kind));
     const load = async () => {
       const token = ++s.token;
-      tabs.querySelectorAll('button').forEach(b => b.classList.toggle('routility-it-tab-on', b.dataset.range === s.range));
+      markTabs(tabs, s);
       list.textContent = '';
       note.textContent = '';
       for (let i = 0; i < 5; i++) list.appendChild(skeletonRow());
-      const r = await fetchTrades(assetId, s.range, 1, 5);
+      const r = await fetchTrades(assetId, s.range, 1, 5, s.kind);
       if (token !== s.token) return;
       if (!r) {
         list.textContent = '';
@@ -133,16 +158,7 @@
       note.textContent = r.trades.length ? '' : lt('No trades in this time.');
       all.hidden = (r.total || 0) <= r.trades.length;
     };
-    for (const [value, label] of RANGES) {
-      const b = el('button', 'routility-it-tab', lt(label));
-      b.type = 'button';
-      b.dataset.range = value;
-      b.addEventListener('click', () => {
-        s.range = value;
-        load();
-      });
-      tabs.appendChild(b);
-    }
+    buildTabs(tabs, s, load);
     load();
     return box;
   }
@@ -252,7 +268,7 @@
     return card;
   }
 
-  function open(source, startRange, startIndex = 0) {
+  function open(source, startRange, startIndex = 0, startKind = 'confirmed') {
     document.querySelector('.routility-it-backdrop')?.remove();
     const backdrop = el('div', 'routility-modal-backdrop routility-injected routility-it-backdrop');
     const modal = el('div', 'routility-modal routility-it-modal');
@@ -290,7 +306,7 @@
 
     const heads = new Map();
     let items = [];
-    const s = { index: 0, range: startRange, page: 0, pages: 1, token: 0 };
+    const s = { index: 0, range: startRange, kind: startKind, page: 0, pages: 1, token: 0 };
 
     const shut = () => {
       backdrop.remove();
@@ -308,7 +324,7 @@
       more.disabled = true;
       note.textContent = '';
       if (!s.page) for (let i = 0; i < 4; i++) list.appendChild(skeletonRow());
-      const r = await fetchTrades(assetId, s.range, s.page + 1, PER_PAGE);
+      const r = await fetchTrades(assetId, s.range, s.page + 1, PER_PAGE, s.kind);
       if (token !== s.token || !backdrop.isConnected) return;
       more.disabled = false;
       if (!r) {
@@ -335,7 +351,7 @@
       s.token++;
       list.textContent = '';
       body.scrollTop = 0;
-      tabs.querySelectorAll('button').forEach(b => b.classList.toggle('routility-it-tab-on', b.dataset.range === s.range));
+      markTabs(tabs, s);
       picker.querySelectorAll('button').forEach((b, i) => b.classList.toggle('routility-it-pick-on', i === s.index));
       load();
     };
@@ -378,16 +394,7 @@
           if (!c.all) b.classList.add('routility-it-pick-none');
         });
       });
-      for (const [value, label] of RANGES) {
-        const b = el('button', 'routility-it-tab', lt(label));
-        b.type = 'button';
-        b.dataset.range = value;
-        b.addEventListener('click', () => {
-          s.range = value;
-          show();
-        });
-        tabs.appendChild(b);
-      }
+      buildTabs(tabs, s, show);
       more.addEventListener('click', load);
       show();
     };

@@ -3807,5 +3807,8 @@
  "Enter all 6 digits of the code.": "コードの6桁をすべて入力してください。",
  "Enter your whole backup code.": "バックアップコードをすべて入力してください。",
  "Ask Robux": "Robuxを要求",
- "Robux each person adds to their side. Roblox takes 30% of it.": "相手が自分側に追加するRobux。Robloxが30%を差し引きます。"
+ "Robux each person adds to their side. Roblox takes 30% of it.": "相手が自分側に追加するRobux。Robloxが30%を差し引きます。",
+ "Confirmed": "確定",
+ "Lopsided": "偏り",
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "片方の価値がもう片方よりずっと高い取引です。別途RobuxやUSDが追加された可能性があります"
 }

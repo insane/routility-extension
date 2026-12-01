@@ -3807,5 +3807,8 @@
  "Enter all 6 digits of the code.": "코드 6자리를 모두 입력하세요.",
  "Enter your whole backup code.": "백업 코드를 전부 입력하세요.",
  "Ask Robux": "Robux 요청",
- "Robux each person adds to their side. Roblox takes 30% of it.": "각 상대가 자기 쪽에 추가하는 Robux입니다. Roblox가 30%를 가져갑니다."
+ "Robux each person adds to their side. Roblox takes 30% of it.": "각 상대가 자기 쪽에 추가하는 Robux입니다. Roblox가 30%를 가져갑니다.",
+ "Confirmed": "확인됨",
+ "Lopsided": "불균형",
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "한쪽이 다른 쪽보다 훨씬 가치가 높아요. 별도로 Robux나 USD가 추가됐을 가능성이 있어요"
 }

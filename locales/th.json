@@ -3807,5 +3807,8 @@
  "Enter all 6 digits of the code.": "ใส่รหัสให้ครบ 6 หลัก",
  "Enter your whole backup code.": "ใส่รหัสสำรองให้ครบ",
  "Ask Robux": "ขอ Robux",
- "Robux each person adds to their side. Roblox takes 30% of it.": "Robux ที่แต่ละคนใส่ในฝั่งของเขา Roblox หัก 30%"
+ "Robux each person adds to their side. Roblox takes 30% of it.": "Robux ที่แต่ละคนใส่ในฝั่งของเขา Roblox หัก 30%",
+ "Confirmed": "ยืนยันแล้ว",
+ "Lopsided": "ไม่สมดุล",
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "ฝั่งหนึ่งมีมูลค่าสูงกว่าอีกฝั่งมาก อาจมี Robux หรือ USD เพิ่มแยกต่างหาก"
 }

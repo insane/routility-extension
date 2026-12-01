@@ -3807,5 +3807,8 @@
  "Enter all 6 digits of the code.": "请输入完整的 6 位验证码。",
  "Enter your whole backup code.": "请输入完整的备用码。",
  "Ask Robux": "索要 Robux",
- "Robux each person adds to their side. Roblox takes 30% of it.": "每个人在自己一方加入的 Robux。Roblox 会抽取 30%。"
+ "Robux each person adds to their side. Roblox takes 30% of it.": "每个人在自己一方加入的 Robux。Roblox 会抽取 30%。",
+ "Confirmed": "已确认",
+ "Lopsided": "不对等",
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "一方的价值远高于另一方,可能另外加了 Robux 或美元"
 }

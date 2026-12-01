@@ -3968,5 +3968,8 @@
  "Enter all 6 digits of the code.": "Kodun 6 hanesinin hepsini gir.",
  "Enter your whole backup code.": "Yedek kodunun tamamını gir.",
  "Ask Robux": "Robux iste",
- "Robux each person adds to their side. Roblox takes 30% of it.": "Her kişinin kendi tarafına eklediği Robux. Roblox bunun %30'unu alır."
+ "Robux each person adds to their side. Roblox takes 30% of it.": "Her kişinin kendi tarafına eklediği Robux. Roblox bunun %30'unu alır.",
+ "Confirmed": "Onaylı",
+ "Lopsided": "Dengesiz",
+ "One side is worth far more than the other, likely from Robux or USD added on the side": "Bir taraf diğerinden çok daha değerli, muhtemelen ayrıca eklenen Robux veya USD yüzünden"
 }

@@ -843,8 +843,9 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const range = ['7d', '30d', 'all'].includes(msg.range) ? msg.range : 'all';
     const page = Math.max(1, Math.floor(Number(msg.page) || 1));
     const limit = Math.min(50, Math.max(1, Math.floor(Number(msg.limit) || 20)));
+    const kind = msg.kind === 'likely' ? '&kind=likely&lopsided=show' : msg.kind === 'lopsided' ? '&lopsided=only' : '';
     if (!/^\d+$/.test(id)) { sendResponse(null); return; }
-    fetch(`https://routility.io/web/item-trades/${id}?range=${range}&page=${page}&limit=${limit}`)
+    fetch(`https://routility.io/web/item-trades/${id}?range=${range}&page=${page}&limit=${limit}${kind}`)
       .then(r => (r.ok ? r.json() : null))
       .then(d => sendResponse(d && Array.isArray(d.trades) ? d : null))
       .catch(() => sendResponse(null));

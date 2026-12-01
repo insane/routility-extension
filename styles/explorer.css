@@ -629,8 +629,14 @@ html.routility-modal-open body {
 
 .routility-it-tabs {
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 8px 20px;
   margin: 16px 0 12px;
+}
+
+.routility-it-tab-group {
+  display: flex;
+  gap: 8px;
 }
 
 .routility-it-tab {
