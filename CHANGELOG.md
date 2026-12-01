@@ -7,6 +7,38 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.3.6 (December 1, 2026)
+
+Recent Trades on item pages shows Likely and Lopsided trades, you can decline a trade straight from your trade list, and Mass Send can ask everyone for Robux.
+
+**New**
+
+```diff
++ Recent Trades (Item Pages): switch between Confirmed, Likely and Lopsided trades like on routility.io, so you can also see trades matched from item movements and ones with Robux or USD likely added on the side.
++ Decline from the list (Trades): each open trade has a red Decline button next to Open, or Cancel on outbound trades, that asks if you’re sure first, so you don’t have to open the trade to turn it down.
++ Ask Robux (Mass Send): ask everyone to add Robux to their side of the trade, in the box next to Shuffle. It’s saved with your setups and the queue.
+```
+
+**Improved**
+
+```diff
+~ Trade Calculator: My inventory sits next to Player all the time, so you can load your own items in one click instead of searching your username.
+~ Trades: your free trades left, or Unlimited with Roblox Plus, is a pill next to Filter and From instead of a line of text on its own.
+~ Trade List Pills: your trade list now shows the Value and Price difference next to each trade by default, instead of RAP and Price. You can switch back under Trade Values.
+```
+
+**Fixed**
+
+```diff
+- Their trades (Trades and Profiles): item pictures sit inside their boxes instead of being cut off at the edges.
+- Their trades (Trades and Profiles): a player whose only tracked trades are lopsided now shows them, marked Lopsided, instead of saying 1 tracked and then that routility.io hasn’t tracked any trades for them.
+- Recent Trades: the time under the swap icon no longer runs into the item next to it.
+- Mass Send: people who turn out not to have an item you want anymore are skipped for a week when you ask for that item again, under People I couldn’t send to this week, instead of being tried every run.
+- Mass Send: the sent count under Last run and the trades left today update with each trade while it’s sending, instead of staying stuck until the run ends.
+- Mass Send: Chrome no longer fills your saved Roblox password into Backup codes, which made the options keep reloading so none of the menus would open, and could count your password as a backup code.
+- Mass Send: the Use another way menu on the verify check isn’t cut off anymore, and Verify tells you when the code is too short instead of doing nothing.
+```
+
 ## 1.3.5 (November 27, 2026)
 
 Price War keeps your listings the cheapest, a Manage button deletes classic clothing you don’t want, and Inventory Search and Manage Badges are back on Roblox’s new inventory page.
@@ -18,9 +50,6 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 + Check All Inbound (Trades): in Clean Up Trades, rank every inbound trade from best to worst for you with a verdict, the Value and Price difference and notes on projected or low demand items, then decline just the overpays if you want.
 + Skip people worth over (Mass Send): skip anyone whose inventory is worth more than a Value you set.
 + Confidence and Hoarded Tags (Item Tags): items now show routility.io’s Low and Very Low Confidence tags, with the reason like Outdated or Estimated, and a Hoarded tag next to the rare and projected gems in trades, the calculator, Mass Send and item pages.
-+ Recent Trades (Item Pages): switch between Confirmed, Likely and Lopsided trades like on routility.io, so you can also see trades matched from item movements and ones with Robux or USD likely added on the side.
-+ Decline from the list (Trades): each open trade has a red Decline button next to Open, or Cancel on outbound trades, that asks if you’re sure first, so you don’t have to open the trade to turn it down.
-+ Ask Robux (Mass Send): ask everyone to add Robux to their side of the trade, in the box next to Shuffle. It’s saved with your setups and the queue.
 + Time between trades (Mass Send): choose how long Mass Send waits between trades, from a few seconds up to 2 minutes. It now waits about 15 seconds by default, so Roblox is less likely to flag your account.
 + Mass Send: when Roblox asks to check it’s you, pick Use another way to verify with your authenticator app, email, text or a backup code instead of your passkey.
 + Layer Clothing of the Same Type (Avatar): wear 2 jackets, shirts or sweaters at once instead of Roblox swapping one out. Turn it on under Wear Up to 10 Accessories.
@@ -39,9 +68,6 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 ~ Mass Send: your offer no longer has to be worth 50% to 200% of what you ask for, so you can overpay or ask for more.
 ~ Trades: the Value, RAP and Price difference pills sit in one row under the totals instead of being split across two lines.
 ~ Try In-Game: it’s now in a menu on the Try On button, so item pages have fewer buttons under the preview.
-~ Trade Calculator: My inventory sits next to Player all the time, so you can load your own items in one click instead of searching your username.
-~ Trades: your free trades left, or Unlimited with Roblox Plus, is a pill next to Filter and From instead of a line of text on its own.
-~ Trade List Pills: your trade list now shows the Value and Price difference next to each trade by default, instead of RAP and Price. You can switch back under Trade Values.
 ```
 
 **Fixed**
@@ -49,14 +75,7 @@ Price War keeps your listings the cheapest, a Manage button deletes classic clot
 ```diff
 - Trades: the Value total now counts Robux in the offer every time, and items routility.io has no value for at their RAP, instead of sometimes leaving them out.
 - 2017 and 2020 Roblox Themes: item page labels like Holding Period no longer run into their value, and their info tooltip isn’t cut off.
-- Their trades (Trades and Profiles): item pictures sit inside their boxes instead of being cut off at the edges.
-- Their trades (Trades and Profiles): a player whose only tracked trades are lopsided now shows them, marked Lopsided, instead of saying 1 tracked and then that routility.io hasn’t tracked any trades for them.
-- Recent Trades: the time under the swap icon no longer runs into the item next to it.
 - Try On: previewing a gear swaps out the one you’re wearing, instead of showing both at once.
-- Mass Send: people who turn out not to have an item you want anymore are skipped for a week when you ask for that item again, under People I couldn’t send to this week, instead of being tried every run.
-- Mass Send: the sent count under Last run and the trades left today update with each trade while it’s sending, instead of staying stuck until the run ends.
-- Mass Send: Chrome no longer fills your saved Roblox password into Backup codes, which made the options keep reloading so none of the menus would open, and could count your password as a backup code.
-- Mass Send: the Use another way menu on the verify check isn’t cut off anymore, and Verify tells you when the code is too short instead of doing nothing.
 - Mass Send: backup codes are kept exactly as you paste them, and a code is only dropped when Roblox says it’s wrong or used, instead of every code getting thrown away when Roblox asks for your passkey.
 - Mass Send: the reason Start Sending is greyed out stays on screen after you paste backup codes, load a setup or queue an offer, instead of getting replaced.
 - Customize Thumbnail: the Full Body preview now matches the thumbnail Roblox makes, instead of showing your avatar smaller and higher.
