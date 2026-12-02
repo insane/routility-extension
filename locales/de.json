@@ -2885,9 +2885,7 @@
  "Try On": "Anprobieren",
  "Try On & Explore": "Anprobieren & Erkunden",
  "Try other words, or check the spelling.": "Versuch andere Wörter oder prüf die Schreibweise.",
- "Try Their Fit": "Outfit anprobieren",
  "Try this on in Sandbox": "Im Sandbox-Modus anprobieren",
- "Try this outfit on in Sandbox": "Dieses Outfit im Sandbox-Modus anprobieren",
  "Trying on": "Anprobe",
  "Turkish Lira": "Türkische Lira",
  "Turn Off": "Ausschalten",
@@ -4009,5 +4007,13 @@
  "Sale Price": "Verkaufspreis",
  "Lowest Price": "Niedrigster Preis",
  "Your Alert": "Dein Alarm",
- "Serial": "Seriennummer"
+ "Serial": "Seriennummer",
+ "Market Cap": "Marktkapitalisierung",
+ "Existing": "Existierend",
+ "Sentiment": "Stimmung",
+ "Good": "Gut",
+ "Bad": "Schlecht",
+ "Notes": "Notizen",
+ "Market Cap, Existing & Sentiment": "Marktkapitalisierung, Existierend & Stimmung",
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "Mehr Zeilen von routility.io: was alle Exemplare zusammen wert sind, wie viele Exemplare noch existieren, die Stimmung des Value-Teams bei Rares und seine Notizen zum Wert."
 }

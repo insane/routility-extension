@@ -2749,9 +2749,7 @@
  "Try On": "Coba",
  "Try On & Explore": "Coba & Jelajahi",
  "Try other words, or check the spelling.": "Coba kata lain, atau cek ejaannya.",
- "Try Their Fit": "Coba Outfit Mereka",
  "Try this on in Sandbox": "Coba di Sandbox",
- "Try this outfit on in Sandbox": "Coba outfit ini di Sandbox",
  "Trying on": "Sedang mencoba",
  "Turkish Lira": "Lira Turki",
  "Turn Off": "Matikan",
@@ -3848,5 +3846,13 @@
  "Sale Price": "Harga jual",
  "Lowest Price": "Harga terendah",
  "Your Alert": "Peringatanmu",
- "Serial": "Nomor seri"
+ "Serial": "Nomor seri",
+ "Market Cap": "Kapitalisasi pasar",
+ "Existing": "Yang ada",
+ "Sentiment": "Sentimen",
+ "Good": "Bagus",
+ "Bad": "Buruk",
+ "Notes": "Catatan",
+ "Market Cap, Existing & Sentiment": "Kapitalisasi pasar, yang ada & sentimen",
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "Baris tambahan dari routility.io: nilai semua salinan jika digabung, berapa salinan yang masih ada, sentimen tim nilai untuk item langka, dan catatan mereka tentang nilainya."
 }

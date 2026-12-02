@@ -2749,9 +2749,7 @@
  "Try On": "试穿",
  "Try On & Explore": "试穿和探索",
  "Try other words, or check the spelling.": "试试其他关键词，或检查拼写。",
- "Try Their Fit": "试穿 TA 的搭配",
  "Try this on in Sandbox": "在沙盒中试穿",
- "Try this outfit on in Sandbox": "在沙盒中试穿这套搭配",
  "Trying on": "试穿中",
  "Turkish Lira": "土耳其里拉",
  "Turn Off": "关闭",
@@ -3848,5 +3846,13 @@
  "Sale Price": "售价",
  "Lowest Price": "最低价",
  "Your Alert": "你的提醒",
- "Serial": "序列号"
+ "Serial": "序列号",
+ "Market Cap": "市值",
+ "Existing": "现存",
+ "Sentiment": "市场情绪",
+ "Good": "好",
+ "Bad": "差",
+ "Notes": "备注",
+ "Market Cap, Existing & Sentiment": "市值、现存与市场情绪",
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "来自 routility.io 的更多信息：所有副本加起来值多少、还存在多少副本、估值团队对稀有物品的看法，以及他们关于价值的备注。"
 }

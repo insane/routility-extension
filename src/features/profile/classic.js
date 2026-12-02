@@ -442,6 +442,7 @@
         b.classList.add('disabled');
         b.disabled = true;
       } else {
+        if (nb.classList.contains('routility-trade-muted')) b.classList.add('routility-trade-muted');
         b.addEventListener('click', () => {
           const live = nativeButtons().find(x => x.textContent.trim() === labels[i]) || nativeButtons()[i];
           live?.click();

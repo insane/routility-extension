@@ -2885,9 +2885,7 @@
  "Try On": "Dene",
  "Try On & Explore": "Dene ve keşfet",
  "Try other words, or check the spelling.": "Başka kelimeler dene veya yazımı kontrol et.",
- "Try Their Fit": "Kombinini Dene",
  "Try this on in Sandbox": "Sandbox’ta dene",
- "Try this outfit on in Sandbox": "Bu kombini Sandbox’ta dene",
  "Trying on": "Deneniyor",
  "Turkish Lira": "Türk Lirası",
  "Turn Off": "Kapat",
@@ -4009,5 +4007,13 @@
  "Sale Price": "Satış fiyatı",
  "Lowest Price": "En düşük fiyat",
  "Your Alert": "Alarmın",
- "Serial": "Seri numarası"
+ "Serial": "Seri numarası",
+ "Market Cap": "Piyasa değeri",
+ "Existing": "Mevcut",
+ "Sentiment": "Görüş",
+ "Good": "İyi",
+ "Bad": "Kötü",
+ "Notes": "Notlar",
+ "Market Cap, Existing & Sentiment": "Piyasa değeri, mevcut ve görüş",
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "routility.io’dan daha fazla satır: tüm kopyaların toplam değeri, kaç kopyanın hâlâ var olduğu, değer ekibinin nadir eşyalar hakkındaki görüşü ve değer hakkındaki notları."
 }

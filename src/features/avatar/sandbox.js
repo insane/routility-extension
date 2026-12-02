@@ -727,35 +727,6 @@
     placeTools();
   }
 
-  function profileButtons() {
-    const m = location.pathname.match(/^\/users\/(\d+)\/profile/i);
-    if (!m || m[1] === document.querySelector('meta[name="user-data"]')?.dataset.userid) return;
-    const heads = new Set(document.querySelectorAll('.routility-classic-wearing > .container-header, .routility-modern-wearing .routility-modern-section-head'));
-    const names = new Set([lt('Currently Wearing').toLowerCase(), 'currently wearing']);
-    for (const h of document.querySelectorAll('#content h2, #content h3')) {
-      if (!names.has(h.textContent.trim().toLowerCase()) || h.closest('.routility-injected')) continue;
-      const parent = h.parentElement;
-      const shared = [...parent.children].some(c => c !== h && !c.classList.contains('routility-sb-fit-link'));
-      if (!shared) {
-        heads.add(parent);
-        continue;
-      }
-      if (h.nextElementSibling && h.nextElementSibling.classList.contains('routility-sb-fit-link')) continue;
-      const a = el('a', 'btn-secondary-xs btn-more routility-injected routility-sb-fit-link routility-sb-fit-inline', lt('Try Their Fit'));
-      a.href = 'https://www.roblox.com/my/avatar?sandbox&user=' + m[1];
-      a.dataset.rtTip = lt('Try this outfit on in Sandbox');
-      h.after(a);
-    }
-    for (const head of heads) {
-      if (!head || head.querySelector('.routility-sb-fit-link')) continue;
-      const a = el('a', 'btn-secondary-xs btn-more routility-injected routility-sb-fit-link', lt('Try Their Fit'));
-      a.href = 'https://www.roblox.com/my/avatar?sandbox&user=' + m[1];
-      a.dataset.rtTip = lt('Try this outfit on in Sandbox');
-      head.classList.add('routility-sb-fit-head');
-      head.appendChild(a);
-    }
-  }
-
   function ensureNav() {
     const off = settings.avatarSandbox === false;
     const avatar = document.querySelector('.left-nav nav a[href*="/my/avatar"]:not(.routility-sb-nav-link)');
@@ -823,14 +794,9 @@
     queued = false;
     ensureNav();
     place();
-    if (settings.avatarSandbox === false) {
-      document.querySelectorAll('.routility-sb-fit-link').forEach(n => n.remove());
-      return;
-    }
-    profileButtons();
   };
   const observer = new MutationObserver((records) => {
-    if (queued || records.every(r => r.target.closest?.('.routility-sb, .routility-sb-chips, .routility-sb-sort, .routility-sb-fit-link'))) return;
+    if (queued || records.every(r => r.target.closest?.('.routility-sb, .routility-sb-chips, .routility-sb-sort'))) return;
     queued = true;
     requestAnimationFrame(tick);
   });

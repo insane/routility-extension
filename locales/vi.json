@@ -2749,9 +2749,7 @@
  "Try On": "Mặc thử",
  "Try On & Explore": "Mặc thử & Khám phá",
  "Try other words, or check the spelling.": "Thử từ khác, hoặc kiểm tra chính tả.",
- "Try Their Fit": "Thử trang phục của họ",
  "Try this on in Sandbox": "Thử trong Sandbox",
- "Try this outfit on in Sandbox": "Thử trang phục này trong Sandbox",
  "Trying on": "Đang mặc thử",
  "Turkish Lira": "Lira Thổ Nhĩ Kỳ",
  "Turn Off": "Tắt",
@@ -3848,5 +3846,13 @@
  "Sale Price": "Giá bán",
  "Lowest Price": "Giá thấp nhất",
  "Your Alert": "Cảnh báo của bạn",
- "Serial": "Số sê-ri"
+ "Serial": "Số sê-ri",
+ "Market Cap": "Vốn hóa",
+ "Existing": "Còn tồn tại",
+ "Sentiment": "Đánh giá",
+ "Good": "Tốt",
+ "Bad": "Kém",
+ "Notes": "Ghi chú",
+ "Market Cap, Existing & Sentiment": "Vốn hóa, còn tồn tại và đánh giá",
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "Thêm thông tin từ routility.io: tổng giá trị của mọi bản, số bản còn tồn tại, đánh giá của đội định giá về món hiếm và ghi chú của họ về giá trị."
 }

@@ -3157,9 +3157,7 @@
  "Try On": "Примерить",
  "Try On & Explore": "Примерка и обзор",
  "Try other words, or check the spelling.": "Попробуй другие слова или проверь написание.",
- "Try Their Fit": "Примерить их образ",
  "Try this on in Sandbox": "Примерить в песочнице",
- "Try this outfit on in Sandbox": "Примерить этот образ в песочнице",
  "Trying on": "Примерка",
  "Turkish Lira": "Турецкая лира",
  "Turn Off": "Выключить",
@@ -4331,5 +4329,13 @@
  "Sale Price": "Цена продажи",
  "Lowest Price": "Самая низкая цена",
  "Your Alert": "Ваше оповещение",
- "Serial": "Серийный номер"
+ "Serial": "Серийный номер",
+ "Market Cap": "Капитализация",
+ "Existing": "Существует",
+ "Sentiment": "Настроение",
+ "Good": "Хорошо",
+ "Bad": "Плохо",
+ "Notes": "Заметки",
+ "Market Cap, Existing & Sentiment": "Капитализация, существует и настроение",
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "Больше строк с routility.io: сколько стоят все копии вместе, сколько копий ещё существует, мнение команды оценщиков о редких предметах и их заметки о стоимости."
 }

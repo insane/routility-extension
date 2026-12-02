@@ -2749,9 +2749,7 @@
  "Try On": "ลองสวม",
  "Try On & Explore": "ลองสวมและสำรวจ",
  "Try other words, or check the spelling.": "ลองคำอื่น หรือตรวจการสะกด",
- "Try Their Fit": "ลองชุดของเขา",
  "Try this on in Sandbox": "ลองใน Sandbox",
- "Try this outfit on in Sandbox": "ลองชุดนี้ใน Sandbox",
  "Trying on": "กำลังลองสวม",
  "Turkish Lira": "ลีราตุรกี",
  "Turn Off": "ปิด",
@@ -3848,5 +3846,13 @@
  "Sale Price": "ราคาขาย",
  "Lowest Price": "ราคาต่ำสุด",
  "Your Alert": "การแจ้งเตือนของคุณ",
- "Serial": "หมายเลขซีเรียล"
+ "Serial": "หมายเลขซีเรียล",
+ "Market Cap": "มูลค่าตลาด",
+ "Existing": "ที่มีอยู่",
+ "Sentiment": "ความเห็น",
+ "Good": "ดี",
+ "Bad": "ไม่ดี",
+ "Notes": "บันทึก",
+ "Market Cap, Existing & Sentiment": "มูลค่าตลาด ที่มีอยู่ และความเห็น",
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "ข้อมูลเพิ่มเติมจาก routility.io: มูลค่ารวมของทุกชิ้น จำนวนชิ้นที่ยังมีอยู่ ความเห็นของทีมประเมินราคาต่อไอเท็มหายาก และบันทึกเกี่ยวกับมูลค่า"
 }

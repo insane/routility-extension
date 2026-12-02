@@ -376,6 +376,7 @@
   chrome.storage.local.get('routilitySettings', (st) => {
     const set = st.routilitySettings || {};
     itemExtras.stats = set.itemHoardStats !== false;
+    itemExtras.market = set.itemMarketStats !== false;
     itemExtras.tags = set.itemTags !== false;
     itemExtras.calc = set.tradeCalculator !== false && set.calcLinks !== false;
     itemExtras.similar = set.itemSimilar !== false;
@@ -422,6 +423,11 @@
     if (itemExtras.copies && item.copies != null) rows.push(nativeRow(lt('Copies'), textValue(window.RoUtilityUI.formatNumber(item.copies))));
     if (itemExtras.stats && item.premiumCopies != null && (item.copies == null || item.premiumCopies <= item.copies)) rows.push(nativeRow(lt('Premium Copies'), textValue(window.RoUtilityUI.formatNumber(item.premiumCopies))));
     if (itemExtras.stats && item.hoarded && item.hoardShare > 0) rows.push(nativeRow(lt('Hoarded'), textValue(lt('{pct}% of copies', { pct: Math.round(item.hoardShare * 100) }))));
+    if (itemExtras.market && item.usd > 0 && item.copies > 0) rows.push(nativeRow(lt('Market Cap'), textValue(formatUSD(item.usd * item.copies))));
+    if (itemExtras.market && item.existing > 0) rows.push(nativeRow(lt('Existing'), textValue(window.RoUtilityUI.formatNumber(item.existing))));
+    const grade = item.rareGrade === 'good' ? lt('Good') : item.rareGrade === 'ok' ? lt('OK') : item.rareGrade === 'bad' ? lt('Bad') : '';
+    if (itemExtras.market && grade) rows.push(nativeRow(lt('Sentiment'), textValue(grade)));
+    if (itemExtras.market && item.note) rows.push(nativeRow(lt('Notes'), el('span', 'font-body text routility-item-note', String(item.note))));
     if (itemExtras.tags && window.RoUtilityUI.hasTags(item)) {
       const tags = el('span', 'flex items-center gap-small routility-item-tags');
       for (const icon of window.RoUtilityUI.tagIcons(item)) {

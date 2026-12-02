@@ -2749,9 +2749,7 @@
  "Try On": "試着",
  "Try On & Explore": "試着と探索",
  "Try other words, or check the spelling.": "別の言葉で試すか、つづりを確認してください。",
- "Try Their Fit": "このコーデを試着",
  "Try this on in Sandbox": "サンドボックスで試着",
- "Try this outfit on in Sandbox": "このコーデをサンドボックスで試着",
  "Trying on": "試着中",
  "Turkish Lira": "トルコリラ",
  "Turn Off": "オフにする",
@@ -3848,5 +3846,13 @@
  "Sale Price": "販売価格",
  "Lowest Price": "最安値",
  "Your Alert": "設定した価格",
- "Serial": "シリアル"
+ "Serial": "シリアル",
+ "Market Cap": "時価総額",
+ "Existing": "現存数",
+ "Sentiment": "評価",
+ "Good": "良い",
+ "Bad": "悪い",
+ "Notes": "メモ",
+ "Market Cap, Existing & Sentiment": "時価総額・現存数・評価",
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "routility.ioの追加情報：全コピーを合わせた価値、現存するコピー数、レア品に対するバリューチームの評価、価値についてのメモ。"
 }

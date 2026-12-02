@@ -280,7 +280,7 @@ html.routility-classic-on:not(.routility-with-btr-profile) #content > .profile-p
 }
 
 .routility-classic .details-actions .routility-tip-disabled {
-  pointer-events: auto;
+  pointer-events: auto !important;
 }
 
 .routility-classic .details-actions .btn-control-md,

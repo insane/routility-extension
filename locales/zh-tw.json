@@ -2749,9 +2749,7 @@
  "Try On": "試穿",
  "Try On & Explore": "試穿和探索",
  "Try other words, or check the spelling.": "試試其他關鍵字，或檢查拼字。",
- "Try Their Fit": "試穿 TA 的搭配",
  "Try this on in Sandbox": "在沙盒中試穿",
- "Try this outfit on in Sandbox": "在沙盒中試穿這套搭配",
  "Trying on": "試穿中",
  "Turkish Lira": "土耳其里拉",
  "Turn Off": "關閉",
@@ -3848,5 +3846,13 @@
  "Sale Price": "售價",
  "Lowest Price": "最低價",
  "Your Alert": "你的提醒",
- "Serial": "序號"
+ "Serial": "序號",
+ "Market Cap": "市值",
+ "Existing": "現存",
+ "Sentiment": "市場情緒",
+ "Good": "好",
+ "Bad": "差",
+ "Notes": "備註",
+ "Market Cap, Existing & Sentiment": "市值、現存與市場情緒",
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "來自 routility.io 的更多資訊：所有副本加起來值多少、還存在多少副本、估值團隊對稀有物品的看法，以及他們關於價值的備註。"
 }

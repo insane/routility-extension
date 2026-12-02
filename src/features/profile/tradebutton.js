@@ -15,9 +15,9 @@
 
   function view(status, userId) {
     if (status === 'CanTrade') return { text: lt('Trade'), href: `/users/${userId}/trade`, tip: lt('Start a trade with this person') };
-    if (status === 'ReceiverPrivacyTooStrict') return { text: lt('Can’t Trade'), off: true, tip: lt('Not accepting trades from you. Their trade settings may only allow friends or people they follow.') };
-    if (status === 'ReceiverCannotTrade') return { text: lt('Can’t Trade'), off: true, tip: lt('This account can’t trade.') };
-    if (status === 'SenderPrivacyTooStrict') return { text: lt('Can’t Trade'), href: '/my/account#!/privacy', tip: lt('Your “Who can trade with me?” setting doesn’t include this person. Click to change it.') };
+    if (status === 'ReceiverPrivacyTooStrict') return { text: lt('Can’t Trade'), off: true, muted: true, tip: lt('Not accepting trades from you. Their trade settings may only allow friends or people they follow.') };
+    if (status === 'ReceiverCannotTrade') return { text: lt('Can’t Trade'), off: true, muted: true, tip: lt('This account can’t trade.') };
+    if (status === 'SenderPrivacyTooStrict') return { text: lt('Can’t Trade'), muted: true, href: '/my/account#!/privacy', tip: lt('Your “Who can trade with me?” setting doesn’t include this person. Click to change it.') };
     return null;
   }
 
@@ -46,8 +46,9 @@
     b.querySelectorAll('span').forEach(x => { if (x !== label && !x.children.length && x.textContent.trim()) x.remove(); });
     if (label) label.textContent = v.text;
     if (v.tip) b.dataset.rtTip = v.tip;
+    if (v.muted) b.classList.add('routility-trade-muted');
     if (v.off) {
-      b.disabled = true;
+      b.classList.add('routility-trade-off');
       b.setAttribute('aria-disabled', 'true');
     } else {
       b.addEventListener('click', () => { location.href = v.href; });

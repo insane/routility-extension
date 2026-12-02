@@ -15432,17 +15432,6 @@ html.routility-sandbox .routility-av-crumb-row {
   display: none !important;
 }
 
-.routility-sb-fit-head {
-  display: flex !important;
-  align-items: center;
-  gap: 12px;
-}
-
-.routility-sb-fit-head > .routility-sb-fit-link {
-  margin-left: auto;
-  float: none !important;
-}
-
 .routility-av-worth-part .routility-logo {
   width: 14px;
   height: 14px;
@@ -15743,18 +15732,6 @@ html.routility-sandbox #avatar-web-app :is(li, .rbx-tab):has(> :is([id="heading.
 html:not(.routility-counters-blue) .left-nav nav .foundation-web-status-indicator {
   background-color: var(--color-content-emphasis, #f7f7f8) !important;
   color: var(--color-surface-0, #121215) !important;
-}
-
-*:has(> .routility-sb-fit-inline) {
-  position: relative;
-}
-
-.routility-sb-fit-link.routility-sb-fit-inline {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: auto !important;
-  margin: 0 !important;
 }
 
 .user-profile-header-info .button-container:has(> .routility-trade-btn) > button {
@@ -16761,4 +16738,30 @@ button.routility-trusted-off {
 
 .routility-hook-bad {
   color: var(--color-system-alert, #e5243b) !important;
+}
+
+.routility-trade-muted {
+  opacity: 0.5;
+}
+
+.routility-trade-muted:hover {
+  opacity: 0.7;
+}
+
+.routility-trade-btn.routility-trade-off {
+  cursor: default !important;
+}
+
+.routility-trade-btn.routility-trade-off > [class*="group-hover"],
+.routility-trade-btn.routility-trade-off > div[aria-hidden="true"] {
+  background: none !important;
+}
+
+.routility-original-off > .icon-robux-20x20 {
+  display: none !important;
+}
+
+.routility-item-note {
+  white-space: normal !important;
+  line-height: 1.45;
 }

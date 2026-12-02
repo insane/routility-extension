@@ -2749,9 +2749,7 @@
  "Try On": "착용해 보기",
  "Try On & Explore": "착용해 보기 및 탐색",
  "Try other words, or check the spelling.": "다른 단어로 시도하거나 철자를 확인하세요.",
- "Try Their Fit": "이 코디 입어 보기",
  "Try this on in Sandbox": "샌드박스에서 입어 보기",
- "Try this outfit on in Sandbox": "이 코디를 샌드박스에서 입어 보기",
  "Trying on": "착용해 보는 중",
  "Turkish Lira": "튀르키예 리라",
  "Turn Off": "끄기",
@@ -3848,5 +3846,13 @@
  "Sale Price": "판매가",
  "Lowest Price": "최저가",
  "Your Alert": "내 알림 가격",
- "Serial": "시리얼"
+ "Serial": "시리얼",
+ "Market Cap": "시가총액",
+ "Existing": "현존 수",
+ "Sentiment": "평가",
+ "Good": "좋음",
+ "Bad": "나쁨",
+ "Notes": "메모",
+ "Market Cap, Existing & Sentiment": "시가총액, 현존 수, 평가",
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "routility.io의 추가 정보: 모든 사본을 합친 가치, 아직 남아 있는 사본 수, 레어 아이템에 대한 가치 팀의 평가와 가치에 대한 메모."
 }

@@ -346,8 +346,17 @@
     if (usd || custom) draw();
   }
 
+  function fixOriginalPrice() {
+    const cell = document.querySelector('#item-original-price');
+    const text = cell && cell.querySelector('.text-robux');
+    if (!text || /\d/.test(text.textContent) || text.textContent === lt('Off Sale')) return;
+    text.textContent = lt('Off Sale');
+    cell.classList.add('routility-original-off');
+  }
+
   function ensureInjected() {
     if (!state) return;
+    fixOriginalPrice();
     const container = document.querySelector('#price-chart .price-volume-charts-container');
     if (!container) return;
     if (!container.querySelector('.price-chart-range-dropdown')) {
