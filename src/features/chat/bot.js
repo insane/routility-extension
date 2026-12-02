@@ -13,6 +13,7 @@
   const state = { msgs: [], onboarded: false, open: false, collapsed: false, unread: false, told: [] };
   let others = [];
   let telling = false;
+  let onboarding = false;
   let settings = {};
   let items = null;
   let features = null;
@@ -1049,12 +1050,19 @@
     const tick = onFrame(() => {
       if (!document.getElementById('chat-container')) return;
       render();
-      if (!state.onboarded && document.querySelector('#chat-container .react-chat-root')) {
-        state.onboarded = true;
-        state.open = true;
-        save();
-        render();
-        botSay(onboard());
+      if (!state.onboarded && !onboarding && document.querySelector('#chat-container .react-chat-root')) {
+        onboarding = true;
+        chrome.storage.local.get(KEY, (fresh) => {
+          if (state.onboarded || (fresh[KEY] || {}).onboarded) {
+            state.onboarded = true;
+            return;
+          }
+          state.onboarded = true;
+          state.open = true;
+          save();
+          render();
+          botSay(onboard());
+        });
       }
       if (state.onboarded) tellOthers();
     });
@@ -1066,6 +1074,7 @@
       if (ch[KEY] && ch[KEY].newValue) {
         const v = ch[KEY].newValue;
         if (Array.isArray(v.told)) state.told = [...new Set([...state.told, ...v.told])];
+        if (v.onboarded) state.onboarded = true;
         const theirs = v.msgs && v.msgs.length ? v.msgs[v.msgs.length - 1].t : 0;
         const ours = state.msgs.length ? state.msgs[state.msgs.length - 1].t : 0;
         if (v.msgs && theirs !== ours && !typing) {

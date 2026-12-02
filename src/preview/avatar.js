@@ -36,13 +36,19 @@ export function assetIdOf(value) {
 const CACHE_NAME = 'routility-avatar-v1';
 const CACHE_DAYS = 14;
 
+function ownBytes(buffer) {
+  const out = new Uint8Array(buffer.byteLength);
+  out.set(new Uint8Array(buffer));
+  return out.buffer;
+}
+
 async function fromCache(key) {
   try {
     const cache = await caches.open(CACHE_NAME);
     const hit = await cache.match(key);
     if (!hit) return null;
     if (Date.now() - Number(hit.headers.get('x-at') || 0) > CACHE_DAYS * 86400000) return null;
-    return { buffer: await hit.arrayBuffer(), type: Number(hit.headers.get('x-type')) || 0 };
+    return { buffer: ownBytes(await hit.arrayBuffer()), type: Number(hit.headers.get('x-type')) || 0 };
   } catch {
     return null;
   }
@@ -69,7 +75,7 @@ export async function fetchAsset(id, format) {
         r = await fetch(res.location).catch(() => null);
       }
       if (!r || !r.ok) throw new Error('download ' + id);
-      const value = { buffer: await r.arrayBuffer(), type: res.assetTypeId };
+      const value = { buffer: ownBytes(await r.arrayBuffer()), type: res.assetTypeId };
       toCache(cacheKey, value);
       return value;
     })());
@@ -88,7 +94,7 @@ async function draco() {
     dracoReady = (async () => {
       if (!window.DracoDecoderModule) await send({ type: 'loadDraco' });
       if (!window.DracoDecoderModule) throw new Error('draco unavailable');
-      const wasmBinary = await (await fetch(chrome.runtime.getURL('vendor/draco_decoder.wasm'))).arrayBuffer();
+      const wasmBinary = ownBytes(await (await fetch(chrome.runtime.getURL('vendor/draco_decoder.wasm'))).arrayBuffer());
       return window.DracoDecoderModule({ wasmBinary });
     })();
     dracoReady.catch(() => { dracoReady = null; });

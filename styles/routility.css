@@ -13006,6 +13006,7 @@ html.routility-menu-bar .rt-m-tab-on::before {
   display: flex;
   align-items: center;
   gap: 12px;
+  padding-right: 24px;
 }
 
 .trades-list-detail > div > h2 > .paired-name {

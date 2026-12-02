@@ -1539,7 +1539,7 @@
     let row = sliders.querySelector(':scope > .routility-av-rig');
     if (!row) {
       row = el('div', 'routility-injected routility-av-rig');
-      row.appendChild(el('div', 'text-label content-default', lt('Avatar type')));
+      row.appendChild(el('div', 'text-label content-default', lt('Avatar Type')));
       const wrap = src.closest('.avatar-type-toggle-scale').cloneNode(true);
       const spans = wrap.querySelectorAll(':scope > span');
       spans.forEach((sp, i) => {

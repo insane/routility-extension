@@ -9,13 +9,16 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 
 ## 1.3.7 (December 2, 2026)
 
-The avatar sliders drag again, and wearing a costume brings back its own accessory positions.
+The avatar sliders drag again, wearing a costume brings back its own accessory positions, and Adjust Accessories and 3D previews work in Firefox.
 
 **Fixed**
 
 ```diff
 - Avatar sliders: the sliders in Adjust Accessories, Customize Thumbnail and the Brightness bar under the skin tone color wheel drag again instead of only moving when you click.
 - Adjust Accessories: wearing a costume uses its own accessory positions instead of keeping the ones you set before.
+- Firefox: Adjust Accessories shows on the Avatar page, and its 3D preview, Avatar Preview and Try On load instead of saying they couldn’t load your avatar.
+- RoUtility Bot: it only greets you once when several Roblox tabs open at the same time.
+- Trades: Analyze and Proof on finished trades no longer touch the edge of the screen.
 ```
 
 ## 1.3.6 (December 1, 2026)

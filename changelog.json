@@ -9,10 +9,13 @@
     {
       "version": "1.3.7",
       "date": "2026-12-02",
-      "summary": "The avatar sliders drag again, and wearing a costume brings back its own accessory positions.",
+      "summary": "The avatar sliders drag again, wearing a costume brings back its own accessory positions, and Adjust Accessories and 3D previews work in Firefox.",
       "changes": [
         { "type": "fixed", "text": "Avatar sliders: the sliders in Adjust Accessories, Customize Thumbnail and the Brightness bar under the skin tone color wheel drag again instead of only moving when you click." },
-        { "type": "fixed", "text": "Adjust Accessories: wearing a costume uses its own accessory positions instead of keeping the ones you set before." }
+        { "type": "fixed", "text": "Adjust Accessories: wearing a costume uses its own accessory positions instead of keeping the ones you set before." },
+        { "type": "fixed", "text": "Firefox: Adjust Accessories shows on the Avatar page, and its 3D preview, Avatar Preview and Try On load instead of saying they couldn’t load your avatar." },
+        { "type": "fixed", "text": "RoUtility Bot: it only greets you once when several Roblox tabs open at the same time." },
+        { "type": "fixed", "text": "Trades: Analyze and Proof on finished trades no longer touch the edge of the screen." }
       ]
     },
     {

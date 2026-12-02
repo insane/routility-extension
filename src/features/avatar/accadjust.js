@@ -438,7 +438,9 @@
     b.addEventListener('pointerenter', warm);
     b.addEventListener('focus', warm);
     state.trigger = b;
-    (window.requestIdleCallback || setTimeout)(() => { if (state) loadModules().catch(() => {}); });
+    const preload = () => { if (state) loadModules().catch(() => {}); };
+    if (window.requestIdleCallback) window.requestIdleCallback(preload);
+    else setTimeout(preload);
     const after = redraw.parentElement.querySelector(':scope > .routility-tc-open') || redraw;
     after.after(b);
   }
