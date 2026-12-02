@@ -3841,5 +3841,7 @@
  "Discord says this webhook doesn’t exist anymore.": "Discord แจ้งว่าเว็บฮุกนี้ไม่มีอยู่แล้ว",
  "Discord answered {status}.": "Discord ตอบกลับ {status}",
  "Discord kept saying slow down. Try again in a minute.": "Discord ยังขอให้ช้าลง ลองอีกครั้งในอีกหนึ่งนาที",
- "That isn’t a Discord webhook link. It should start with https://discord.com/api/webhooks/": "นี่ไม่ใช่ลิงก์เว็บฮุก Discord ต้องขึ้นต้นด้วย https://discord.com/api/webhooks/"
+ "That isn’t a Discord webhook link. It should start with https://discord.com/api/webhooks/": "นี่ไม่ใช่ลิงก์เว็บฮุก Discord ต้องขึ้นต้นด้วย https://discord.com/api/webhooks/",
+ "Test a Message": "ทดสอบข้อความ",
+ "Sends a sample of the message you pick to your webhook.": "ส่งตัวอย่างข้อความที่เลือกไปที่เว็บฮุกของคุณ"
 }

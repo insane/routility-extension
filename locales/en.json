@@ -3998,5 +3998,7 @@
  "Discord says this webhook doesn’t exist anymore.": "Discord says this webhook doesn’t exist anymore.",
  "Discord answered {status}.": "Discord answered {status}.",
  "Discord kept saying slow down. Try again in a minute.": "Discord kept saying slow down. Try again in a minute.",
- "That isn’t a Discord webhook link. It should start with https://discord.com/api/webhooks/": "That isn’t a Discord webhook link. It should start with https://discord.com/api/webhooks/"
+ "That isn’t a Discord webhook link. It should start with https://discord.com/api/webhooks/": "That isn’t a Discord webhook link. It should start with https://discord.com/api/webhooks/",
+ "Test a Message": "Test a Message",
+ "Sends a sample of the message you pick to your webhook.": "Sends a sample of the message you pick to your webhook."
 }

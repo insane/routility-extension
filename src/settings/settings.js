@@ -237,6 +237,7 @@
     card.appendChild(box);
     let note = '';
     let bad = false;
+    let testKind = 'inbound';
     const field = (placeholder, type) => {
       const wrap = el('label', 'foundation-web-input flex items-center relative clip stroke-standard bg-none height-1000 radius-medium padding-x-medium gap-x-small stroke-contrast-alpha focus-within:stroke-system-emphasis routility-hook-field');
       const input = el('input', 'width-full min-width-0 padding-none bg-none stroke-none outline-none content-emphasis text-body-medium');
@@ -283,23 +284,13 @@
       if (!h) return;
       const controls = el('div', 'routility-hook-controls');
       if (h.saved) {
-        const test = button(lt('Send Test'), async (btn, text) => {
-          btn.disabled = true;
-          text.textContent = lt('Sending…');
-          const r = await ask({ type: 'hookTest' });
-          text.textContent = r && r.ok ? lt('Sent') : lt('Send Test');
-          btn.disabled = false;
-          note = r && r.ok ? '' : ((r && r.error) || lt('Couldn’t send it. Try again.'));
-          bad = !!note;
-          if (bad) draw();
-          else setTimeout(() => { if (text.isConnected) text.textContent = lt('Send Test'); }, 2000);
-        });
         const remove = button(lt('Remove'), async () => {
           await ask({ type: 'hookSet', patch: { url: '' } });
           note = '';
+          bad = false;
           draw();
         });
-        controls.append(test, remove);
+        controls.append(remove);
       } else {
         const input = field('https://discord.com/api/webhooks/…', 'password');
         const save = button(lt('Save'), async (btn, text) => {
@@ -320,6 +311,21 @@
       box.appendChild(main);
       if (!h.saved) return;
       box.appendChild(line(lt('Send to Discord'), lt('Pick which notifications post to Discord.'), chips(h.on, (k, v) => ask({ type: 'hookSet', patch: { on: { [k]: v } } }))));
+      const tester = el('div', 'routility-hook-controls');
+      const test = button(lt('Send Test'), async (btn, text) => {
+        btn.disabled = true;
+        text.textContent = lt('Sending…');
+        const r = await ask({ type: 'hookTest', kind: testKind });
+        btn.disabled = false;
+        const err = r && r.ok ? '' : ((r && r.error) || lt('Couldn’t send it. Try again.'));
+        text.textContent = err ? lt('Send Test') : lt('Sent');
+        testRow.description.textContent = err || lt('Sends a sample of the message you pick to your webhook.');
+        testRow.description.classList.toggle('routility-hook-bad', !!err);
+        if (!err) setTimeout(() => { if (text.isConnected) text.textContent = lt('Send Test'); }, 2000);
+      });
+      tester.append(select(lt('Test a Message'), KINDS.map(([k, label]) => ({ value: k, label: lt(label) })), testKind, (v) => { testKind = v; }), test);
+      const testRow = line(lt('Test a Message'), lt('Sends a sample of the message you pick to your webhook.'), tester);
+      box.appendChild(testRow);
       const who = el('div', 'routility-hook-controls');
       const id = field(h.ping === 'role' ? lt('Role ID') : lt('Your Discord user ID'));
       id.input.inputMode = 'numeric';

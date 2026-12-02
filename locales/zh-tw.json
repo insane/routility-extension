@@ -3841,5 +3841,7 @@
  "Discord says this webhook doesn’t exist anymore.": "Discord 表示這個 Webhook 已不存在。",
  "Discord answered {status}.": "Discord 回應了 {status}。",
  "Discord kept saying slow down. Try again in a minute.": "Discord 一直要求放慢速度，請一分鐘後再試。",
- "That isn’t a Discord webhook link. It should start with https://discord.com/api/webhooks/": "這不是 Discord Webhook 連結。它應以 https://discord.com/api/webhooks/ 開頭"
+ "That isn’t a Discord webhook link. It should start with https://discord.com/api/webhooks/": "這不是 Discord Webhook 連結。它應以 https://discord.com/api/webhooks/ 開頭",
+ "Test a Message": "測試訊息",
+ "Sends a sample of the message you pick to your webhook.": "把你選擇的訊息範例傳送到你的 Webhook。"
 }

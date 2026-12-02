@@ -1697,16 +1697,32 @@ function sendHook(cfg, kind, embed, image) {
 const hookText = (v) => String(v || '').replace(/[\\`*_~|>#[\]()]/g, '\\$&');
 
 function hookSide(side, useUsd) {
-  const worth = (v) => (v > 0 ? wholeUsd(v) : v < 0 ? `R$ ${(-v).toLocaleString('en-US')}` : '');
-  const lines = side.names.slice(0, 8).map((n, i) => {
-    const w = worth((side.vals || [])[i] || 0);
-    return w ? `${hookText(n)} \`${w}\`` : hookText(n);
+  const n = (v) => Math.round(v).toLocaleString('en-US');
+  const many = side.names.length > 1;
+  const lines = side.names.slice(0, 8).map((name, i) => {
+    const v = (side.vals || [])[i] || 0;
+    return many && v > 0 ? `${hookText(name)} \`${n(v)}\`` : hookText(name);
   });
   if (side.names.length > 8) lines.push(`+${side.names.length - 8}`);
-  if (side.robux) lines.push(`R$ ${side.robux.toLocaleString('en-US')}`);
+  if (side.robux) lines.push(`R$ ${n(side.robux)}`);
   if (!lines.length) lines.push(lt('nothing'));
-  lines.push(`**${sideTotal(side, useUsd)}**`);
+  lines.push('');
+  if (side.value > 0) lines.push(`${lt('Value')}: **${n(side.value)}**`);
+  if (side.rap > 0) lines.push(`${lt('RAP')}: ${n(side.rap)}`);
+  if (useUsd && side.usd > 0) lines.push(`USD: **${wholeUsd(side.usd)}**`);
   return lines.join('\n').slice(0, 1024);
+}
+
+function limitedEmbed(ev, kind, title, parts, pic) {
+  const embed = { title: ev.name || lt('Unnamed item'), url: `https://www.roblox.com/catalog/${ev.id}`, color: HOOK_COLORS[kind], description: [`**${title}**`, hookText(parts.join(', '))].filter(Boolean).join('\n') };
+  if (pic) embed.thumbnail = { url: pic };
+  return embed;
+}
+
+function alertEmbed(id, name, priceLine, pic) {
+  const embed = { title: name, url: `https://www.roblox.com/catalog/${id}#resellers`, color: HOOK_COLORS.alerts, description: `**${lt('Price Alert')}**\n${hookText(priceLine)}` };
+  if (pic) embed.thumbnail = { url: pic };
+  return embed;
 }
 
 function tradeEmbed(kind, user, sides, face, card) {
@@ -1737,6 +1753,7 @@ async function tradeSides(tradeId, partnerId) {
   const side = (offer) => {
     let usd = 0;
     let rap = 0;
+    let value = 0;
     let priced = true;
     const ids = [];
     const names = [];
@@ -1746,15 +1763,19 @@ async function tradeSides(tradeId, partnerId) {
       const bundle = it.itemTarget && it.itemTarget.itemType === 'Bundle';
       if (target) ids.push((bundle ? 'b' : '') + target);
       const v = bundle ? bundleIndex(items).get(target) : items[target];
+      const itemRap = Number(it.recentAveragePrice) || 0;
+      const itemValue = v && v.value > 0 ? v.value : itemRap;
       if (it.itemName) {
         names.push(it.itemName);
-        vals.push(v && v.usd > 0 ? v.usd : Number(it.recentAveragePrice) > 0 ? -Number(it.recentAveragePrice) : 0);
+        vals.push(itemValue);
       }
       if (v && v.usd > 0) usd += v.usd;
       else priced = false;
-      rap += Number(it.recentAveragePrice) || 0;
+      rap += itemRap;
+      value += itemValue;
     }
-    return { usd, rap, priced, ids, names, vals, robux: Number(offer.robux) || 0 };
+    const robux = Number(offer.robux) || 0;
+    return { usd, rap, value: value + robux, priced, ids, names, vals, robux };
   };
   const give = side(mine);
   const get = side(theirs);
@@ -2073,10 +2094,7 @@ async function handleLimitedNow(events, s) {
     const hookKind = ev.isRoblox ? 'limiteds' : 'ugc';
     const hook = s.hook && limitedWanted({ notifyLimiteds: !!s.hook.on.limiteds, notifyUgc: !!s.hook.on.ugc }, ev) ? s.hook : null;
     if (hook) {
-      const pic = await thumbUrl('asset', ev.id);
-      const embed = { title: ev.name || lt('Unnamed item'), url: `https://www.roblox.com/catalog/${ev.id}`, color: HOOK_COLORS[hookKind], description: [`**${title}**`, parts.join(', ')].filter(Boolean).join('\n') };
-      if (pic) embed.thumbnail = { url: pic };
-      await sendHook(hook, hookKind, embed);
+      await sendHook(hook, hookKind, limitedEmbed(ev, hookKind, title, parts, await thumbUrl('asset', ev.id)));
     }
   }
 }
@@ -2195,10 +2213,7 @@ async function checkPriceAlerts(s) {
     }
     const hook = hookFor(s, 'alerts');
     if (hook) {
-      const pic = await thumbUrl('asset', id);
-      const embed = { title: a.name, url: `https://www.roblox.com/catalog/${id}#resellers`, color: HOOK_COLORS.alerts, description: `**${lt('Price Alert')}**\n${priceLine}` };
-      if (pic) embed.thumbnail = { url: pic };
-      await sendHook(hook, 'alerts', embed);
+      await sendHook(hook, 'alerts', alertEmbed(id, a.name, priceLine, await thumbUrl('asset', id)));
     }
   }
   if (changed) {
@@ -3036,15 +3051,24 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       const cfg = await hookConfig();
       if (!HOOK_RE.test(cfg.url)) return { error: lt('Save a Discord webhook first.') };
       if (!cfg.branded && await hookBrand(cfg.url)) await chrome.storage.local.set({ [HOOK_KEY]: { ...cfg, branded: true } });
+      const kind = Object.keys(HOOK_DEFAULTS.on).includes(msg.kind) ? msg.kind : 'inbound';
       const items = await getItems();
-      const usd = id => (items[id] && items[id].usd) || 0;
-      const sides = {
-        give: { ids: ['48545806'], names: ['Dominus Frigidus'], vals: [usd('48545806')], usd: usd('48545806'), rap: 0, priced: true, robux: 0 },
-        get: { ids: ['21070012'], names: ['Dominus Empyreus'], vals: [usd('21070012')], usd: usd('21070012'), rap: 0, priced: true, robux: 0 },
-        useUsd: true,
-      };
+      const it = (id) => items[id] || {};
+      if (kind === 'limiteds' || kind === 'ugc') {
+        const id = kind === 'ugc' ? '1365767' : '21070012';
+        const ev = { id, name: it(id).name || 'Dominus Empyreus', isRoblox: kind === 'limiteds' };
+        const parts = kind === 'ugc' ? ['R$ 500', ltn(1000, '{n} copy', '{n} copies', { n: '1,000' }), lt('by {creator}', { creator: 'Builderman' })] : ['R$ 50,000', ltn(26, '{n} copy', '{n} copies', { n: 26 })];
+        return sendHook(cfg, kind, limitedEmbed(ev, kind, kind === 'ugc' ? lt('New UGC Limited') : lt('New Limited'), parts, await thumbUrl('asset', id)));
+      }
+      if (kind === 'alerts') {
+        const id = '1365767';
+        const line = `${lt('R$ {price} (your alert: R$ {target})', { price: '309,666', target: '310,000' })}, ${lt('by {creator}', { creator: 'Builderman' })}`;
+        return sendHook(cfg, 'alerts', alertEmbed(id, it(id).name || 'Valkyrie Helm', line, await thumbUrl('asset', id)));
+      }
+      const side = (ids) => ({ ids, names: ids.map(id => it(id).name || id), vals: ids.map(id => it(id).value || 0), value: ids.reduce((a, id) => a + (it(id).value || 0), 0), rap: ids.reduce((a, id) => a + (it(id).rap || 0), 0), usd: ids.reduce((a, id) => a + (it(id).usd || 0), 0), priced: true, robux: 0 });
+      const sides = { give: side(['48545806']), get: side(['21070012', '1365767']), useUsd: true };
       const [face, pic] = await Promise.all([thumbUrl('user', 156), hookCard(sides)]);
-      return sendHook(cfg, 'inbound', tradeEmbed('inbound', { id: 156, name: 'builderman', displayName: 'Builderman' }, sides, face, pic), pic);
+      return sendHook(cfg, kind, tradeEmbed(kind, { id: 156, name: 'builderman', displayName: 'Builderman' }, sides, face, pic), pic);
     })().then(sendResponse, () => sendResponse({ error: lt('Couldn’t send it. Try again.') }));
     return true;
   }
