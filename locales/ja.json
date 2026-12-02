@@ -3843,5 +3843,10 @@
  "Discord kept saying slow down. Try again in a minute.": "Discordが速度制限を続けています。1分後にもう一度お試しください。",
  "That isn’t a Discord webhook link. It should start with https://discord.com/api/webhooks/": "Discordのウェブフックのリンクではありません。https://discord.com/api/webhooks/ で始まる必要があります",
  "Test a Message": "メッセージをテスト",
- "Sends a sample of the message you pick to your webhook.": "選んだメッセージのサンプルをウェブフックに送ります。"
+ "Sends a sample of the message you pick to your webhook.": "選んだメッセージのサンプルをウェブフックに送ります。",
+ "Went Limited": "リミテッド化",
+ "Sale Price": "販売価格",
+ "Lowest Price": "最安値",
+ "Your Alert": "設定した価格",
+ "Serial": "シリアル"
 }

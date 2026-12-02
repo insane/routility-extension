@@ -1713,16 +1713,86 @@ function hookSide(side, useUsd) {
   return lines.join('\n').slice(0, 1024);
 }
 
-function limitedEmbed(ev, kind, title, parts, pic) {
-  const embed = { title: ev.name || lt('Unnamed item'), url: `https://www.roblox.com/catalog/${ev.id}`, color: HOOK_COLORS[kind], description: [`**${title}**`, hookText(parts.join(', '))].filter(Boolean).join('\n') };
+const hookRobux = (v) => `${Math.round(Number(v)).toLocaleString('en-US')} R$`;
+
+function limitedEmbed(ev, kind, pic, rap, tint) {
+  const went = ev.type === 'became_limited';
+  const title = went ? lt('Went Limited') : ev.isRoblox ? lt('New Limited') : lt('New UGC Limited');
+  const embed = { title, url: `https://www.roblox.com/catalog/${ev.id}`, color: tint == null ? HOOK_COLORS[kind] : tint, description: `**${hookText(ev.name || lt('Unnamed item'))}**`, fields: [] };
+  const add = (name, value) => embed.fields.push({ name, value: String(value), inline: true });
+  const qty = Number(ev.totalQuantity) || 0;
+  if (went) {
+    if (rap > 0) add(lt('RAP'), hookRobux(rap));
+    if (Number(ev.lowestResalePrice) > 0) add(lt('Lowest Price'), hookRobux(ev.lowestResalePrice));
+  } else if (ev.priceKind === 'sale' && ev.price != null) {
+    add(lt('Sale Price'), Number(ev.price) > 0 ? hookRobux(ev.price) : lt('Free'));
+  }
+  if (qty > 0) add(lt('Copies'), qty.toLocaleString('en-US'));
+  if (!ev.isRoblox && ev.creatorName) {
+    const link = ev.creatorId ? (ev.creatorType === 'Group' ? `https://www.roblox.com/communities/${ev.creatorId}` : `https://www.roblox.com/users/${ev.creatorId}/profile`) : '';
+    add(lt('Creator'), link ? `[${hookText(ev.creatorName)}](${link})` : hookText(ev.creatorName));
+  }
+  if (!embed.fields.length) delete embed.fields;
   if (pic) embed.thumbnail = { url: pic };
   return embed;
 }
 
-function alertEmbed(id, name, priceLine, pic) {
-  const embed = { title: name, url: `https://www.roblox.com/catalog/${id}#resellers`, color: HOOK_COLORS.alerts, description: `**${lt('Price Alert')}**\n${hookText(priceLine)}` };
+function alertEmbed(id, name, top, target, pic, tint) {
+  const embed = { title: lt('Price Alert'), url: `https://www.roblox.com/catalog/${id}#resellers`, color: tint == null ? HOOK_COLORS.alerts : tint, description: `**${hookText(name)}**`, fields: [] };
+  const add = (label, value) => embed.fields.push({ name: label, value: String(value), inline: true });
+  add(lt('Price'), hookRobux(top.price));
+  add(lt('Your Alert'), hookRobux(target));
+  if (top.serialNumber) add(lt('Serial'), '#' + Number(top.serialNumber).toLocaleString('en-US'));
+  if (top.seller && top.seller.name) {
+    const sid = top.seller.sellerId;
+    const link = sid ? (top.seller.sellerType === 'Group' ? `https://www.roblox.com/communities/${sid}` : `https://www.roblox.com/users/${sid}/profile`) : '';
+    add(lt('Seller'), link ? `[${hookText(top.seller.name)}](${link})` : hookText(top.seller.name));
+  }
   if (pic) embed.thumbnail = { url: pic };
   return embed;
+}
+
+async function picColor(url) {
+  if (!url) return null;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const bmp = await createImageBitmap(await res.blob());
+    const c = new OffscreenCanvas(40, 40);
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(bmp, 0, 0, 40, 40);
+    const px = g.getImageData(0, 0, 40, 40).data;
+    const bins = new Array(24).fill(null).map(() => ({ w: 0, r: 0, g: 0, b: 0 }));
+    const all = { w: 0, r: 0, g: 0, b: 0 };
+    for (let i = 0; i < px.length; i += 4) {
+      if (px[i + 3] < 160) continue;
+      const r = px[i], gr = px[i + 1], bl = px[i + 2];
+      const max = Math.max(r, gr, bl);
+      const min = Math.min(r, gr, bl);
+      all.w++; all.r += r; all.g += gr; all.b += bl;
+      const sat = max ? (max - min) / max : 0;
+      if (sat < 0.25 || max < 50) continue;
+      let h = 0;
+      const d = max - min;
+      if (max === r) h = ((gr - bl) / d + 6) % 6;
+      else if (max === gr) h = (bl - r) / d + 2;
+      else h = (r - gr) / d + 4;
+      const bin = bins[Math.floor(h * 4) % 24];
+      const w = sat * max;
+      bin.w += w; bin.r += r * w; bin.g += gr * w; bin.b += bl * w;
+    }
+    if (!all.w) return null;
+    const best = bins.reduce((a, b) => (b.w > a.w ? b : a));
+    const pick = best.w > all.w * 20 ? [best.r / best.w, best.g / best.w, best.b / best.w] : [all.r / all.w, all.g / all.w, all.b / all.w];
+    return pick.reduce((n, v) => n * 256 + Math.max(0, Math.min(255, Math.round(v))), 0);
+  } catch {
+    return null;
+  }
+}
+
+async function resaleRap(id) {
+  const r = await authJson(`https://economy.roblox.com/v1/assets/${id}/resale-data`);
+  return Number(r.data && r.data.recentAveragePrice) || 0;
 }
 
 function tradeEmbed(kind, user, sides, face, card) {
@@ -2094,7 +2164,8 @@ async function handleLimitedNow(events, s) {
     const hookKind = ev.isRoblox ? 'limiteds' : 'ugc';
     const hook = s.hook && limitedWanted({ notifyLimiteds: !!s.hook.on.limiteds, notifyUgc: !!s.hook.on.ugc }, ev) ? s.hook : null;
     if (hook) {
-      await sendHook(hook, hookKind, limitedEmbed(ev, hookKind, title, parts, await thumbUrl('asset', ev.id)));
+      const [pic, rap] = await Promise.all([thumbUrl('asset', ev.id), ev.type === 'became_limited' ? resaleRap(ev.id) : 0]);
+      await sendHook(hook, hookKind, limitedEmbed(ev, hookKind, pic, rap, await picColor(pic)));
     }
   }
 }
@@ -2213,7 +2284,8 @@ async function checkPriceAlerts(s) {
     }
     const hook = hookFor(s, 'alerts');
     if (hook) {
-      await sendHook(hook, 'alerts', alertEmbed(id, a.name, priceLine, await thumbUrl('asset', id)));
+      const pic = await thumbUrl('asset', id);
+      await sendHook(hook, 'alerts', alertEmbed(id, a.name, top, a.target, pic, await picColor(pic)));
     }
   }
   if (changed) {
@@ -3054,16 +3126,32 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       const kind = Object.keys(HOOK_DEFAULTS.on).includes(msg.kind) ? msg.kind : 'inbound';
       const items = await getItems();
       const it = (id) => items[id] || {};
-      if (kind === 'limiteds' || kind === 'ugc') {
-        const id = kind === 'ugc' ? '1365767' : '21070012';
-        const ev = { id, name: it(id).name || 'Dominus Empyreus', isRoblox: kind === 'limiteds' };
-        const parts = kind === 'ugc' ? ['R$ 500', ltn(1000, '{n} copy', '{n} copies', { n: '1,000' }), lt('by {creator}', { creator: 'Builderman' })] : ['R$ 50,000', ltn(26, '{n} copy', '{n} copies', { n: 26 })];
-        return sendHook(cfg, kind, limitedEmbed(ev, kind, kind === 'ugc' ? lt('New UGC Limited') : lt('New Limited'), parts, await thumbUrl('asset', id)));
+      if (kind === 'limiteds') {
+        const x = msg.sample && /^\d+$/.test(String(msg.sample.id)) ? msg.sample : null;
+        if (!x) return { error: lt('Couldn’t send it. Try again.') };
+        const ev = { type: 'release', id: String(x.id), name: String(x.name || ''), isRoblox: true, price: Number(x.price) || 0, priceKind: 'sale', totalQuantity: Number(x.totalQuantity) || 0 };
+        const pic = await thumbUrl('asset', x.id);
+        return sendHook(cfg, kind, limitedEmbed(ev, kind, pic, 0, await picColor(pic)));
+      }
+      if (kind === 'ugc') {
+        const feed = await getJson(`${API_BASE}/limiteds/events?since=${Date.now() - 3 * 86400000}&limit=50`);
+        const list = (feed && Array.isArray(feed.events) ? feed.events : []).filter(e => !e.isRoblox && e.priceKind === 'sale' && Number(e.price) > 0 && Number(e.totalQuantity) > 5);
+        const ev = list.sort((p, q) => eventTime(q) - eventTime(p))[0];
+        if (!ev) return { error: lt('Couldn’t send it. Try again.') };
+        const pic = await thumbUrl('asset', ev.id);
+        return sendHook(cfg, kind, limitedEmbed(ev, kind, pic, 0, await picColor(pic)));
       }
       if (kind === 'alerts') {
-        const id = '1365767';
-        const line = `${lt('R$ {price} (your alert: R$ {target})', { price: '309,666', target: '310,000' })}, ${lt('by {creator}', { creator: 'Builderman' })}`;
-        return sendHook(cfg, 'alerts', alertEmbed(id, it(id).name || 'Valkyrie Helm', line, await thumbUrl('asset', id)));
+        const alerts = (await chrome.storage.local.get(ALERTS_KEY))[ALERTS_KEY] || {};
+        const id = Object.keys(alerts)[0] || '1365767';
+        const d = await authJson(`https://economy.roblox.com/v2/assets/${id}/details`);
+        const cid = d.data && d.data.CollectibleItemId;
+        const r = cid ? await authJson(`https://apis.roblox.com/marketplace-sales/v1/item/${cid}/resellers?limit=1`) : null;
+        const top = r && r.data && Array.isArray(r.data.data) ? r.data.data[0] : null;
+        if (!top || !(top.price > 0)) return { error: lt('Couldn’t send it. Try again.') };
+        const target = alerts[id] && alerts[id].target > 0 ? alerts[id].target : Math.ceil(top.price / 1000) * 1000;
+        const pic = await thumbUrl('asset', id);
+        return sendHook(cfg, 'alerts', alertEmbed(id, (alerts[id] && alerts[id].name) || d.data.Name || it(id).name || 'Valkyrie Helm', top, target, pic, await picColor(pic)));
       }
       const side = (ids) => ({ ids, names: ids.map(id => it(id).name || id), vals: ids.map(id => it(id).value || 0), value: ids.reduce((a, id) => a + (it(id).value || 0), 0), rap: ids.reduce((a, id) => a + (it(id).rap || 0), 0), usd: ids.reduce((a, id) => a + (it(id).usd || 0), 0), priced: true, robux: 0 });
       const sides = { give: side(['48545806']), get: side(['21070012', '1365767']), useUsd: true };

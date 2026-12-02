@@ -4004,5 +4004,10 @@
  "Discord kept saying slow down. Try again in a minute.": "Discord demande toujours de ralentir. Réessaie dans une minute.",
  "That isn’t a Discord webhook link. It should start with https://discord.com/api/webhooks/": "Ce n’est pas un lien de webhook Discord. Il doit commencer par https://discord.com/api/webhooks/",
  "Test a Message": "Tester un message",
- "Sends a sample of the message you pick to your webhook.": "Envoie un exemple du message choisi à ton webhook."
+ "Sends a sample of the message you pick to your webhook.": "Envoie un exemple du message choisi à ton webhook.",
+ "Went Limited": "Devenu limité",
+ "Sale Price": "Prix de vente",
+ "Lowest Price": "Prix le plus bas",
+ "Your Alert": "Ton alerte",
+ "Serial": "Numéro de série"
 }

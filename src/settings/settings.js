@@ -315,7 +315,15 @@
       const test = button(lt('Send Test'), async (btn, text) => {
         btn.disabled = true;
         text.textContent = lt('Sending…');
-        const r = await ask({ type: 'hookTest', kind: testKind });
+        let sample = null;
+        if (testKind === 'limiteds') {
+          try {
+            const res = await fetch('https://catalog.roblox.com/v2/search/items/details?Category=1&CreatorName=Roblox&CreatorType=User&SalesTypeFilter=2&SortType=3&Limit=10&IncludeNotForSale=true', { credentials: 'include' });
+            const x = res.ok ? ((await res.json()).data || [])[0] : null;
+            if (x) sample = { id: x.id, name: x.name, price: x.price, totalQuantity: x.totalQuantity };
+          } catch {}
+        }
+        const r = await ask({ type: 'hookTest', kind: testKind, sample });
         btn.disabled = false;
         const err = r && r.ok ? '' : ((r && r.error) || lt('Couldn’t send it. Try again.'));
         text.textContent = err ? lt('Send Test') : lt('Sent');

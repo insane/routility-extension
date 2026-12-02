@@ -3843,5 +3843,10 @@
  "Discord kept saying slow down. Try again in a minute.": "Discord가 계속 속도를 줄이라고 해요. 1분 뒤에 다시 시도하세요.",
  "That isn’t a Discord webhook link. It should start with https://discord.com/api/webhooks/": "Discord 웹후크 링크가 아니에요. https://discord.com/api/webhooks/ 로 시작해야 해요",
  "Test a Message": "메시지 테스트",
- "Sends a sample of the message you pick to your webhook.": "고른 메시지의 예시를 웹후크로 보내요."
+ "Sends a sample of the message you pick to your webhook.": "고른 메시지의 예시를 웹후크로 보내요.",
+ "Went Limited": "리미티드 전환",
+ "Sale Price": "판매가",
+ "Lowest Price": "최저가",
+ "Your Alert": "내 알림 가격",
+ "Serial": "시리얼"
 }
