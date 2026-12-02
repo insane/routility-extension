@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { el, onFrame } = window.RoUtilityUI;
+  const { el, onFrame, dragRange } = window.RoUtilityUI;
   const { lt, LT } = window.RoUtilityI18n;
   const API = 'https://avatar.roblox.com/';
   const TABS = [['position', LT('Move')], ['rotation', LT('Rotate')], ['scale', LT('Scale')]];
@@ -229,6 +229,7 @@
           sync();
         });
         paint();
+        dragRange(input);
         row.append(head, input);
         sliders.appendChild(row);
       }

@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { el, onFrame } = window.RoUtilityUI;
+  const { el, onFrame, dragRange } = window.RoUtilityUI;
   const { lt } = window.RoUtilityI18n;
   const SIZE = 128;
   const INPUT = 'input[placeholder^="#FFF000"]';
@@ -116,6 +116,7 @@
     range.min = '0';
     range.max = '100';
     range.setAttribute('aria-label', lt('Brightness'));
+    dragRange(range);
     const now = el('div', 'routility-skin-wheel-now');
     const swatch = el('span', 'routility-skin-wheel-swatch');
     const hex = el('span', 'text-body-small content-emphasis routility-skin-wheel-hex');

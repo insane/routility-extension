@@ -89,6 +89,35 @@
     .then(t => learnMeta('https://avatar.roblox.com/v2/avatar/avatar', t))
     .catch(() => {});
 
+  const outfits = new Set();
+  const assetKey = list => list.map(a => Number(a && a.id)).filter(Boolean).sort((x, y) => x - y).join(',');
+
+  function learnOutfit(text) {
+    try {
+      const d = JSON.parse(text);
+      const list = d && (d.outfitModel || d).assets;
+      if (!Array.isArray(list) || !list.length) return;
+      const key = assetKey(list);
+      outfits.delete(key);
+      outfits.add(key);
+      if (outfits.size > 300) outfits.delete(outfits.values().next().value);
+    } catch {}
+  }
+
+  function wearOutfit(data) {
+    const list = data && data.avatarDefinition && data.avatarDefinition.updateAvatarModel && data.avatarDefinition.updateAvatarModel.assets;
+    if (!Array.isArray(list) || !outfits.has(assetKey(list))) return false;
+    for (const a of list) {
+      const id = Number(a && a.id);
+      if (!id) continue;
+      ours.delete(id);
+      if (refined(a.meta)) adjusted.set(id, a.meta);
+      else adjusted.delete(id);
+      if (refined(worn.get(id))) worn.delete(id);
+    }
+    return true;
+  }
+
   function keepWorn(data) {
     const list = data && data.avatarDefinition && data.avatarDefinition.updateAvatarModel && data.avatarDefinition.updateAvatarModel.assets;
     if (!Array.isArray(list)) return false;
@@ -112,6 +141,7 @@
     if (typeof body !== 'string' || !SAVE_URL.test(String(url))) return body;
     try {
       const data = JSON.parse(body);
+      wearOutfit(data);
       let hit = keepWorn(data);
       if (!adjusted.size) return hit ? JSON.stringify(data) : body;
       const walk = (o, depth) => {
@@ -189,7 +219,15 @@
   XMLHttpRequest.prototype.open = function (method, url, ...rest) {
     this.__routilityUrl = url;
     this.__routilyMethod = String(method || 'GET').toUpperCase();
-    if (this.__routilyMethod === 'GET' && OUTFIT_URL.test(String(url))) watchOutfit(this);
+    if (this.__routilyMethod === 'GET' && OUTFIT_URL.test(String(url))) {
+      watchOutfit(this);
+      this.addEventListener('load', () => {
+        try {
+          const r = respDesc.get.call(this);
+          learnOutfit(typeof r === 'string' ? r : JSON.stringify(r));
+        } catch {}
+      });
+    }
     return xhrOpen.call(this, method, url, ...rest);
   };
   XMLHttpRequest.prototype.send = function (body) {
@@ -219,6 +257,7 @@
     if (method === 'GET' && READ_URL.test(String(url))) job.then(res => res.clone().text().then((t) => { learn(url, t); learnMeta(url, t); })).catch(() => {});
     if (method === 'GET' && OUTFIT_URL.test(String(url))) {
       return job.then(res => res.clone().text().then((t) => {
+        learnOutfit(t);
         const out = keepOutfit(t);
         return out === t ? res : new Response(out, { status: res.status, statusText: res.statusText, headers: res.headers });
       }).catch(() => res));

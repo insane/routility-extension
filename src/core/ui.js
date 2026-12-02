@@ -534,6 +534,44 @@
     };
   }
 
+  function dragRange(input) {
+    let id = null;
+    const fire = (type) => input.dispatchEvent(new Event(type, { bubbles: true }));
+    const moveTo = (e) => {
+      const r = input.getBoundingClientRect();
+      const min = Number(input.min || 0);
+      const max = Number(input.max || 100);
+      const step = Number(input.step) || 1;
+      const ratio = Math.min(1, Math.max(0, (e.clientX - r.left - 9) / Math.max(1, r.width - 18)));
+      const places = (String(input.step).split('.')[1] || '').length;
+      const next = String(Number((min + Math.round(ratio * (max - min) / step) * step).toFixed(places)));
+      if (next === input.value) return;
+      input.value = next;
+      fire('input');
+    };
+    const stop = (e) => {
+      if (id !== e.pointerId) return;
+      id = null;
+      if (input.hasPointerCapture(e.pointerId)) input.releasePointerCapture(e.pointerId);
+      fire('change');
+    };
+    input.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || input.disabled) return;
+      e.preventDefault();
+      e.stopPropagation();
+      id = e.pointerId;
+      input.setPointerCapture(e.pointerId);
+      input.focus({ preventScroll: true });
+      moveTo(e);
+    });
+    input.addEventListener('pointermove', (e) => { if (id === e.pointerId) moveTo(e); });
+    input.addEventListener('pointerup', stop);
+    input.addEventListener('pointercancel', stop);
+    input.addEventListener('mousedown', (e) => e.stopPropagation());
+    input.style.touchAction = 'none';
+    return input;
+  }
+
   function formatNumber(value) {
     return WHOLE.format(Math.round(Number(value) || 0));
   }
@@ -1348,7 +1386,7 @@
     });
   }
 
-  window.RoUtilityUI = { itemTip, stripNavBadges, gameDetails, tagIcon, tagIcons, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, priceTitle, mark, request, confirmDialog, flash };
+  window.RoUtilityUI = { itemTip, stripNavBadges, gameDetails, tagIcon, tagIcons, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, priceTitle, mark, request, confirmDialog, flash };
 })();
 
 (function () {

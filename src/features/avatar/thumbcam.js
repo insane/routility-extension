@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { el } = window.RoUtilityUI;
+  const { el, dragRange } = window.RoUtilityUI;
   const { lt, LT } = window.RoUtilityI18n;
   const API = 'https://avatar.roblox.com/v1/avatar/';
   const TYPES = [
@@ -124,6 +124,7 @@
       value.textContent = fmt(Number(input.value), input);
     };
     input.addEventListener('input', paint);
+    dragRange(input);
     row.append(head, input);
     return { row, input, paint };
   }
