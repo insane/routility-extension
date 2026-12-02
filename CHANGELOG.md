@@ -15,6 +15,14 @@ RoUtility can post your trades, new limiteds and price alerts to Discord, the av
 
 ```diff
 + Discord Webhooks (Notifications): paste a Discord webhook and RoUtility posts your trades, new limiteds and price alerts to that channel, even with desktop notifications off. Pick which ones post, who gets pinged, and send a test of any message. Trade posts show each side’s Value, RAP and USD with the item pictures.
++ Item Stats (Item Pages): Market Cap, Existing, Sentiment and the value team’s notes from routility.io show under Copies. Turn them off with Market Cap, Existing & Sentiment under Item Prices.
+```
+
+**Improved**
+
+```diff
++ Can’t Trade (Profiles): greyed out with the reason on hover, in both profile layouts.
++ Profiles: removed Try Their Fit.
 ```
 
 **Fixed**
@@ -25,6 +33,7 @@ RoUtility can post your trades, new limiteds and price alerts to Discord, the av
 - Firefox: Adjust Accessories shows on the Avatar page, and its 3D preview, Avatar Preview and Try On load instead of saying they couldn’t load your avatar.
 - RoUtility Bot: it only greets you once when several Roblox tabs open at the same time.
 - Trades: Analyze and Proof on finished trades no longer touch the edge of the screen.
+- Item Pages: old limiteds say Off Sale under Original Price instead of “This item is not available at this time”.
 ```
 
 ## 1.3.6 (December 1, 2026)
