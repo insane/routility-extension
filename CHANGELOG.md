@@ -7,6 +7,17 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.3.7 (December 2, 2026)
+
+The avatar sliders drag again, and wearing a costume brings back its own accessory positions.
+
+**Fixed**
+
+```diff
+- Avatar sliders: the sliders in Adjust Accessories, Customize Thumbnail and the Brightness bar under the skin tone color wheel drag again instead of only moving when you click.
+- Adjust Accessories: wearing a costume uses its own accessory positions instead of keeping the ones you set before.
+```
+
 ## 1.3.6 (December 1, 2026)
 
 Recent Trades on item pages shows Likely and Lopsided trades, you can decline a trade straight from your trade list, and Mass Send can ask everyone for Robux.
