@@ -1367,12 +1367,45 @@ const TRADE_KINDS = [['inbound', 'notifyInbound'], ['outbound', 'notifyOutbound'
 let notifyRunning = null;
 let meCache = { id: null, at: 0 };
 
+const HOOK_KEY = 'routilityDiscord';
+const HOOK_RE = /^https:\/\/(?:(?:ptb|canary)\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/;
+const HOOK_SETTING = { inbound: 'notifyInbound', outbound: 'notifyOutbound', completed: 'notifyCompleted', declined: 'notifyDeclined', limiteds: 'notifyLimiteds', ugc: 'notifyUgc', alerts: 'priceAlerts' };
+const HOOK_DEFAULTS = {
+  url: '',
+  on: { inbound: true, outbound: false, completed: true, declined: true, limiteds: true, ugc: false, alerts: true },
+  pingFor: { inbound: false, outbound: false, completed: false, declined: false, limiteds: true, ugc: false, alerts: true },
+  ping: 'none',
+  pingId: '',
+  branded: false,
+};
+const HOOK_FOOTER = { text: 'RoUtility', icon_url: 'https://routility.io/apple-touch-icon.png' };
+const HOOK_COLORS = { inbound: 0x335fff, outbound: 0x8a8f98, completed: 0x2fb35e, declined: 0xe5243b, limiteds: 0xf1c40f, ugc: 0x9b59b6, alerts: 0x3b9cff };
+
+function hookFrom(raw) {
+  const st = raw && typeof raw === 'object' ? raw : {};
+  return { ...HOOK_DEFAULTS, ...st, on: { ...HOOK_DEFAULTS.on, ...(st.on || {}) }, pingFor: { ...HOOK_DEFAULTS.pingFor, ...(st.pingFor || {}) } };
+}
+
+async function hookConfig() {
+  return hookFrom((await chrome.storage.local.get(HOOK_KEY))[HOOK_KEY]);
+}
+
 async function notifySettings() {
-  const s = (await chrome.storage.local.get('routilitySettings')).routilitySettings || {};
+  const st = await chrome.storage.local.get(['routilitySettings', HOOK_KEY]);
+  const s = st.routilitySettings || {};
+  const desk = {};
+  for (const [k, d] of Object.entries(NOTIFY_DEFAULTS)) desk[k] = s[k] === undefined ? d : s[k] !== false;
+  const hook = hookFrom(st[HOOK_KEY]);
+  const live = HOOK_RE.test(hook.url);
   const out = {};
-  for (const [k, d] of Object.entries(NOTIFY_DEFAULTS)) out[k] = s[k] === undefined ? d : s[k] !== false;
+  for (const [kind, key] of Object.entries(HOOK_SETTING)) out[key] = desk[key] || (live && !!hook.on[kind]);
+  Object.defineProperty(out, 'desk', { value: desk });
+  Object.defineProperty(out, 'hook', { value: live ? hook : null });
   return out;
 }
+
+const deskOf = (s) => s.desk || s;
+const hookFor = (s, kind) => (s.hook && s.hook.on[kind] ? s.hook : null);
 
 async function syncNotifyAlarm() {
   const s = await notifySettings();
@@ -1513,12 +1546,16 @@ async function dataUrl(url) {
   }
 }
 
-async function thumbData(kind, id) {
+async function thumbUrl(kind, id) {
   const url = kind === 'user'
     ? `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${id}&size=150x150&format=Png&isCircular=false`
-    : `https://thumbnails.roblox.com/v1/assets?assetIds=${id}&size=150x150&format=Png&isCircular=false`;
+    : `https://thumbnails.roblox.com/v1/assets?assetIds=${id}&size=420x420&format=Png&isCircular=false`;
   const r = await authJson(url);
-  const img = r.data && r.data.data && r.data.data[0] && r.data.data[0].imageUrl;
+  return (r.data && r.data.data && r.data.data[0] && r.data.data[0].imageUrl) || '';
+}
+
+async function thumbData(kind, id) {
+  const img = await thumbUrl(kind, id);
   return (img && await dataUrl(img)) || chrome.runtime.getURL('assets/icons/icon128.png');
 }
 
@@ -1594,6 +1631,102 @@ async function showNotification(id, title, message, iconUrl, link, context, extr
   await new Promise(resolve => chrome.notifications.create(id, notifyOpts(opts), () => { void chrome.runtime.lastError; resolve(); }));
 }
 
+function hookPing(cfg) {
+  const id = String(cfg.pingId || '').replace(/\D/g, '');
+  if (cfg.ping === 'everyone') return { content: '@everyone', allowed: { parse: ['everyone'] } };
+  if (cfg.ping === 'here') return { content: '@here', allowed: { parse: ['everyone'] } };
+  if (cfg.ping === 'me' && id) return { content: `<@${id}>`, allowed: { users: [id] } };
+  if (cfg.ping === 'role' && id) return { content: `<@&${id}>`, allowed: { roles: [id] } };
+  return { content: '', allowed: { parse: [] } };
+}
+
+async function hookBrand(url) {
+  try {
+    const bytes = new Uint8Array(await (await fetch(chrome.runtime.getURL('assets/icons/icon128.png'))).arrayBuffer());
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    const r = await fetch(url, { method: 'PATCH', credentials: 'omit', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'RoUtility', avatar: 'data:image/png;base64,' + btoa(bin) }) });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
+let hookChain = Promise.resolve();
+
+function sendHook(cfg, kind, embed, image) {
+  const job = hookChain.then(async () => {
+    if (!cfg || !HOOK_RE.test(cfg.url)) return { error: lt('Save a Discord webhook first.') };
+    const ping = cfg.pingFor[kind] ? hookPing(cfg) : { content: '', allowed: { parse: [] } };
+    const payload = { username: 'RoUtility', content: ping.content, allowed_mentions: ping.allowed, embeds: [{ ...embed, footer: HOOK_FOOTER, timestamp: new Date().toISOString() }] };
+    let blob = null;
+    if (image) {
+      try { blob = await (await fetch(image)).blob(); } catch {}
+    }
+    if (!blob && payload.embeds[0].image) delete payload.embeds[0].image;
+    for (let i = 0; i < 3; i++) {
+      let body = JSON.stringify(payload);
+      let headers = { 'content-type': 'application/json' };
+      if (blob) {
+        body = new FormData();
+        body.append('payload_json', JSON.stringify(payload));
+        body.append('files[0]', blob, 'trade.png');
+        headers = {};
+      }
+      let r;
+      try {
+        r = await fetch(cfg.url + '?wait=true', { method: 'POST', credentials: 'omit', headers, body });
+      } catch {
+        return { error: lt('Couldn’t reach Discord.') };
+      }
+      if (r.status === 429) {
+        const d = await r.json().catch(() => ({}));
+        await new Promise(res => setTimeout(res, Math.min(10000, (Number(d.retry_after) || 1) * 1000)));
+        continue;
+      }
+      if (r.ok) return { ok: true };
+      if (r.status === 401 || r.status === 404) return { error: lt('Discord says this webhook doesn’t exist anymore.') };
+      return { error: lt('Discord answered {status}.', { status: r.status }) };
+    }
+    return { error: lt('Discord kept saying slow down. Try again in a minute.') };
+  }).catch(() => ({ error: lt('Couldn’t send it. Try again.') }));
+  hookChain = job;
+  return job;
+}
+
+const hookText = (v) => String(v || '').replace(/[\\`*_~|>#[\]()]/g, '\\$&');
+
+function hookSide(side, useUsd) {
+  const worth = (v) => (v > 0 ? wholeUsd(v) : v < 0 ? `R$ ${(-v).toLocaleString('en-US')}` : '');
+  const lines = side.names.slice(0, 8).map((n, i) => {
+    const w = worth((side.vals || [])[i] || 0);
+    return w ? `${hookText(n)} \`${w}\`` : hookText(n);
+  });
+  if (side.names.length > 8) lines.push(`+${side.names.length - 8}`);
+  if (side.robux) lines.push(`R$ ${side.robux.toLocaleString('en-US')}`);
+  if (!lines.length) lines.push(lt('nothing'));
+  lines.push(`**${sideTotal(side, useUsd)}**`);
+  return lines.join('\n').slice(0, 1024);
+}
+
+function tradeEmbed(kind, user, sides, face, card) {
+  const name = user.displayName && user.displayName !== user.name ? `${user.displayName} (@${user.name})` : (user.name ? '@' + user.name : lt('someone'));
+  const embed = { title: TRADE_TEXT[kind === 'declined' ? 'inactive' : kind][0](), url: 'https://www.roblox.com/trades', color: HOOK_COLORS[kind] };
+  if (sides) {
+    const a = sides.useUsd ? sides.give.usd : sides.give.rap;
+    const b = sides.useUsd ? sides.get.usd : sides.get.rap;
+    embed.color = b > a ? 0x2fb35e : b < a ? 0xe5243b : 0x8a8f98;
+  }
+  embed.author = { name, url: `https://www.roblox.com/users/${user.id}/profile` };
+  if (face) embed.author.icon_url = face;
+  if (sides) {
+    embed.description = `**${diffLine(sides)}**`;
+    embed.fields = [{ name: lt('You Give'), value: hookSide(sides.give, sides.useUsd), inline: true }, { name: lt('You Get'), value: hookSide(sides.get, sides.useUsd), inline: true }];
+    if (card) embed.image = { url: 'attachment://trade.png' };
+  }
+  return embed;
+}
+
 async function tradeSides(tradeId, partnerId) {
   const r = await authJson(`https://trades.roblox.com/v2/trades/${tradeId}`);
   const d = r.data;
@@ -1607,17 +1740,21 @@ async function tradeSides(tradeId, partnerId) {
     let priced = true;
     const ids = [];
     const names = [];
+    const vals = [];
     for (const it of offer.items || []) {
       const target = String(it.itemTarget && it.itemTarget.targetId || '');
       const bundle = it.itemTarget && it.itemTarget.itemType === 'Bundle';
       if (target) ids.push((bundle ? 'b' : '') + target);
-      if (it.itemName) names.push(it.itemName);
       const v = bundle ? bundleIndex(items).get(target) : items[target];
+      if (it.itemName) {
+        names.push(it.itemName);
+        vals.push(v && v.usd > 0 ? v.usd : Number(it.recentAveragePrice) > 0 ? -Number(it.recentAveragePrice) : 0);
+      }
       if (v && v.usd > 0) usd += v.usd;
       else priced = false;
       rap += Number(it.recentAveragePrice) || 0;
     }
-    return { usd, rap, priced, ids, names, robux: Number(offer.robux) || 0 };
+    return { usd, rap, priced, ids, names, vals, robux: Number(offer.robux) || 0 };
   };
   const give = side(mine);
   const get = side(theirs);
@@ -1681,6 +1818,65 @@ function roundRect(g, x, y, w, h, r) {
   g.arcTo(x, y + h, x, y, r);
   g.arcTo(x, y, x + w, y, r);
   g.closePath();
+}
+
+async function hookCard(t) {
+  try {
+    const bitmaps = await assetBitmaps([...t.give.ids, ...t.get.ids]);
+    const count = (side) => Math.max(1, Math.min(4, side.ids.length));
+    const gap = 12;
+    const size = Math.min(120, Math.floor((340 - gap * (Math.max(count(t.give), count(t.get)) - 1)) / Math.max(count(t.give), count(t.get))));
+    const W = 800;
+    const H = size + 24;
+    const c = new OffscreenCanvas(W, H);
+    const g = c.getContext('2d');
+    const group = (side, cx) => {
+      const many = side.ids.length > 4;
+      const shown = many ? 3 : side.ids.length;
+      const tiles = Math.max(1, shown + (many ? 1 : 0));
+      let x = cx - (tiles * size + (tiles - 1) * gap) / 2;
+      const y = (H - size) / 2;
+      for (let i = 0; i < tiles; i++) {
+        g.fillStyle = 'rgba(128, 132, 142, 0.16)';
+        roundRect(g, x, y, size, size, Math.round(size * 0.16));
+        g.fill();
+        if (i < shown) {
+          const bmp = bitmaps.get(side.ids[i]);
+          if (bmp) g.drawImage(bmp, x + size * 0.08, y + size * 0.08, size * 0.84, size * 0.84);
+        } else if (many) {
+          g.fillStyle = 'rgba(148, 155, 164, 1)';
+          g.font = `700 ${Math.round(size * 0.28)}px "gg sans", "Segoe UI", system-ui, sans-serif`;
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          g.fillText(`+${side.ids.length - shown}`, x + size / 2, y + size / 2);
+        }
+        x += size + gap;
+      }
+    };
+    group(t.give, 200);
+    group(t.get, 600);
+    const mx = W / 2;
+    const my = H / 2;
+    g.fillStyle = 'rgba(128, 132, 142, 0.16)';
+    g.beginPath();
+    g.arc(mx, my, 26, 0, Math.PI * 2);
+    g.fill();
+    g.strokeStyle = 'rgba(148, 155, 164, 1)';
+    g.lineWidth = 3;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.beginPath();
+    g.moveTo(mx - 10, my - 5); g.lineTo(mx + 10, my - 5); g.moveTo(mx + 5, my - 10); g.lineTo(mx + 10, my - 5); g.lineTo(mx + 5, my);
+    g.moveTo(mx + 10, my + 6); g.lineTo(mx - 10, my + 6); g.moveTo(mx - 5, my + 1); g.lineTo(mx - 10, my + 6); g.lineTo(mx - 5, my + 11);
+    g.stroke();
+    const blob = await c.convertToBlob({ type: 'image/png' });
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return `data:image/png;base64,${btoa(bin)}`;
+  } catch {
+    return null;
+  }
 }
 
 async function tradeCard(t) {
@@ -1800,17 +1996,26 @@ async function checkTrades(s, seen, me) {
     if (!prev || stale) continue;
     const fresh = list.filter(t => !prev.includes(String(t.id)) && (kind !== 'inactive' || t.status === 'Declined')).slice(0, 3);
     if (fresh.length) await chrome.storage.local.set({ [NOTIFY_SEEN]: seen });
+    const hookKind = kind === 'inactive' ? 'declined' : kind;
+    const desk = !!deskOf(s)[key];
+    const hook = hookFor(s, hookKind);
     for (const t of fresh) {
       const user = t.user || {};
       const name = user.displayName && user.displayName !== user.name ? `${user.displayName} (@${user.name})` : (user.name || lt('someone'));
-      const [sides, icon] = await Promise.all([tradeSides(t.id, user.id), thumbData('user', user.id)]);
+      const [sides, icon, face] = await Promise.all([tradeSides(t.id, user.id), desk ? thumbData('user', user.id) : null, hook ? thumbUrl('user', user.id) : '']);
       const [title, line] = TRADE_TEXT[kind];
-      const card = sides ? await tradeCard(sides) : null;
+      const card = sides && desk ? await tradeCard(sides) : null;
       const body = sides ? `${line(name)}\n${itemsLine(sides)}` : line(name);
-      await showNotification(`trade:${kind}:${t.id}`, title(), body, icon, 'https://www.roblox.com/trades', null, {
-        imageUrl: card,
-        buttons: [{ title: lt('View Trades'), url: 'https://www.roblox.com/trades' }, { title: lt('View Profile'), url: `https://www.roblox.com/users/${user.id}/profile` }],
-      });
+      if (desk) {
+        await showNotification(`trade:${kind}:${t.id}`, title(), body, icon, 'https://www.roblox.com/trades', null, {
+          imageUrl: card,
+          buttons: [{ title: lt('View Trades'), url: 'https://www.roblox.com/trades' }, { title: lt('View Profile'), url: `https://www.roblox.com/users/${user.id}/profile` }],
+        });
+      }
+      if (hook) {
+        const pic = sides ? await hookCard(sides) : null;
+        await sendHook(hook, hookKind, tradeEmbed(hookKind, user, sides, face, pic), pic);
+      }
     }
   }
 }
@@ -1850,6 +2055,7 @@ async function handleLimitedNow(events, s) {
     seen.add(key);
     if (limitedWanted(s, ev)) fresh.push(ev);
   }
+  const desk = deskOf(s);
   await chrome.storage.local.set({ [LIMITED_STATE]: { last, seen: [...seen].slice(-400) } });
   for (const ev of fresh.slice(-4)) {
     const resale = ev.type === 'became_limited' || ev.priceKind === 'resale_only' || ev.price == null;
@@ -1858,10 +2064,20 @@ async function handleLimitedNow(events, s) {
     const qty = Number(ev.totalQuantity) || 0;
     const parts = [price ? `R$ ${price.toLocaleString('en-US')}` : free ? lt('Free') : '', qty ? ltn(qty, '{n} copy', '{n} copies', { n: qty.toLocaleString('en-US') }) : '', ev.creatorName && !ev.isRoblox ? lt('by {creator}', { creator: ev.creatorName }) : ''].filter(Boolean);
     const title = ev.type === 'became_limited' ? lt('Now Limited') : ev.isRoblox ? lt('New Limited') : lt('New UGC Limited');
-    const icon = await thumbData('asset', ev.id);
-    await showNotification(`limited:${ev.type}:${ev.id}`, title, [ev.name || lt('Unnamed item'), parts.join(', ')].filter(Boolean).join('\n'), icon, `https://www.roblox.com/catalog/${ev.id}`, null, {
-      buttons: [{ title: lt('View Item'), url: `https://www.roblox.com/catalog/${ev.id}` }],
-    });
+    if (limitedWanted(desk, ev)) {
+      const icon = await thumbData('asset', ev.id);
+      await showNotification(`limited:${ev.type}:${ev.id}`, title, [ev.name || lt('Unnamed item'), parts.join(', ')].filter(Boolean).join('\n'), icon, `https://www.roblox.com/catalog/${ev.id}`, null, {
+        buttons: [{ title: lt('View Item'), url: `https://www.roblox.com/catalog/${ev.id}` }],
+      });
+    }
+    const hookKind = ev.isRoblox ? 'limiteds' : 'ugc';
+    const hook = s.hook && limitedWanted({ notifyLimiteds: !!s.hook.on.limiteds, notifyUgc: !!s.hook.on.ugc }, ev) ? s.hook : null;
+    if (hook) {
+      const pic = await thumbUrl('asset', ev.id);
+      const embed = { title: ev.name || lt('Unnamed item'), url: `https://www.roblox.com/catalog/${ev.id}`, color: HOOK_COLORS[hookKind], description: [`**${title}**`, parts.join(', ')].filter(Boolean).join('\n') };
+      if (pic) embed.thumbnail = { url: pic };
+      await sendHook(hook, hookKind, embed);
+    }
   }
 }
 
@@ -1936,7 +2152,7 @@ async function ensureLiveNow() {
   ws.onerror = () => {};
 }
 
-async function checkPriceAlerts() {
+async function checkPriceAlerts(s) {
   const all = (await chrome.storage.local.get(ALERTS_KEY))[ALERTS_KEY] || {};
   const keys = Object.keys(all);
   if (!keys.length) return;
@@ -1968,12 +2184,22 @@ async function checkPriceAlerts() {
     changed = true;
     const saved = (await chrome.storage.local.get(ALERTS_KEY))[ALERTS_KEY] || {};
     if (saved[id]) await chrome.storage.local.set({ [ALERTS_KEY]: { ...saved, [id]: { ...saved[id], cid: a.cid, lastListing: listing } } });
-    const icon = await thumbData('asset', id);
     const seller = top.seller && top.seller.name ? `, ${lt('by {creator}', { creator: top.seller.name })}` : '';
     const serial = top.serialNumber ? `, #${Number(top.serialNumber).toLocaleString('en-US')}` : '';
-    await showNotification(`alert:${id}:${listing}`, lt('Price Alert'), `${a.name}\n${lt('R$ {price} (your alert: R$ {target})', { price: Number(top.price).toLocaleString('en-US'), target: Number(a.target).toLocaleString('en-US') })}${serial}${seller}`, icon, `https://www.roblox.com/catalog/${id}#resellers`, null, {
-      buttons: [{ title: lt('View Resellers'), url: `https://www.roblox.com/catalog/${id}#resellers` }],
-    });
+    const priceLine = `${lt('R$ {price} (your alert: R$ {target})', { price: Number(top.price).toLocaleString('en-US'), target: Number(a.target).toLocaleString('en-US') })}${serial}${seller}`;
+    if (deskOf(s).priceAlerts) {
+      const icon = await thumbData('asset', id);
+      await showNotification(`alert:${id}:${listing}`, lt('Price Alert'), `${a.name}\n${priceLine}`, icon, `https://www.roblox.com/catalog/${id}#resellers`, null, {
+        buttons: [{ title: lt('View Resellers'), url: `https://www.roblox.com/catalog/${id}#resellers` }],
+      });
+    }
+    const hook = hookFor(s, 'alerts');
+    if (hook) {
+      const pic = await thumbUrl('asset', id);
+      const embed = { title: a.name, url: `https://www.roblox.com/catalog/${id}#resellers`, color: HOOK_COLORS.alerts, description: `**${lt('Price Alert')}**\n${priceLine}` };
+      if (pic) embed.thumbnail = { url: pic };
+      await sendHook(hook, 'alerts', embed);
+    }
   }
   if (changed) {
     const latest = (await chrome.storage.local.get(ALERTS_KEY))[ALERTS_KEY] || {};
@@ -1998,7 +2224,7 @@ function runNotifyCheck() {
       if (!live || live.readyState !== WebSocket.OPEN) await catchUpLimiteds(s);
       ensureLive();
     }
-    if (s.priceAlerts) await checkPriceAlerts();
+    if (s.priceAlerts) await checkPriceAlerts(s);
   })().catch(() => {}).finally(() => { notifyRunning = null; });
   return notifyRunning;
 }
@@ -2733,6 +2959,10 @@ chrome.storage.onChanged.addListener((changes, area) => {
     ensureLive();
     syncRulesets(changes.routilitySettings.newValue);
   }
+  if (area === 'local' && changes[HOOK_KEY]) {
+    syncNotifyAlarm();
+    ensureLive();
+  }
   if (area === 'local' && changes.routilityMassRuns) syncMassAlarm();
   if (area === 'local' && changes.routilityPriceWar) syncWarAlarm();
 });
@@ -2770,6 +3000,52 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       });
       return msg.returnCard ? card : true;
     })().then((r) => sendResponse(r), () => sendResponse(false));
+    return true;
+  }
+  if (msg.type === 'hookGet') {
+    hookConfig().then((cfg) => {
+      const saved = HOOK_RE.test(cfg.url);
+      sendResponse({ saved, tail: saved ? cfg.url.slice(-6) : '', on: cfg.on, pingFor: cfg.pingFor, ping: cfg.ping, pingId: cfg.pingId });
+    });
+    return true;
+  }
+  if (msg.type === 'hookSet') {
+    (async () => {
+      const cur = await hookConfig();
+      const patch = msg.patch || {};
+      const next = { ...cur };
+      if ('url' in patch) {
+        const url = String(patch.url || '').trim().replace(/\?.*$/, '');
+        if (url && !HOOK_RE.test(url)) return { error: lt('That isn’t a Discord webhook link. It should start with https://discord.com/api/webhooks/') };
+        next.url = url;
+        if (url !== cur.url) next.branded = false;
+      }
+      const pick = (obj, base) => Object.fromEntries(Object.entries(obj || {}).filter(([k]) => k in base).map(([k, v]) => [k, !!v]));
+      if (patch.on) next.on = { ...cur.on, ...pick(patch.on, HOOK_DEFAULTS.on) };
+      if (patch.pingFor) next.pingFor = { ...cur.pingFor, ...pick(patch.pingFor, HOOK_DEFAULTS.pingFor) };
+      if (['none', 'me', 'role', 'here', 'everyone'].includes(patch.ping)) next.ping = patch.ping;
+      if ('pingId' in patch) next.pingId = String(patch.pingId || '').replace(/\D/g, '').slice(0, 22);
+      if (next.url && !next.branded) next.branded = await hookBrand(next.url);
+      await chrome.storage.local.set({ [HOOK_KEY]: next });
+      return { ok: true };
+    })().then(sendResponse, () => sendResponse({ error: lt('Couldn’t save it. Try again.') }));
+    return true;
+  }
+  if (msg.type === 'hookTest') {
+    (async () => {
+      const cfg = await hookConfig();
+      if (!HOOK_RE.test(cfg.url)) return { error: lt('Save a Discord webhook first.') };
+      if (!cfg.branded && await hookBrand(cfg.url)) await chrome.storage.local.set({ [HOOK_KEY]: { ...cfg, branded: true } });
+      const items = await getItems();
+      const usd = id => (items[id] && items[id].usd) || 0;
+      const sides = {
+        give: { ids: ['48545806'], names: ['Dominus Frigidus'], vals: [usd('48545806')], usd: usd('48545806'), rap: 0, priced: true, robux: 0 },
+        get: { ids: ['21070012'], names: ['Dominus Empyreus'], vals: [usd('21070012')], usd: usd('21070012'), rap: 0, priced: true, robux: 0 },
+        useUsd: true,
+      };
+      const [face, pic] = await Promise.all([thumbUrl('user', 156), hookCard(sides)]);
+      return sendHook(cfg, 'inbound', tradeEmbed('inbound', { id: 156, name: 'builderman', displayName: 'Builderman' }, sides, face, pic), pic);
+    })().then(sendResponse, () => sendResponse({ error: lt('Couldn’t send it. Try again.') }));
     return true;
   }
   if (msg.type === 'notifyLimitedTest') {

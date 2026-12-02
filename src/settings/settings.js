@@ -229,6 +229,113 @@
     return btn;
   }
 
+  function discordRows(def, card) {
+    const KINDS = [['inbound', LT('Trade Received')], ['outbound', LT('Trade Sent')], ['completed', LT('Trade Completed')], ['declined', LT('Trade Declined')], ['limiteds', LT('New Roblox Limiteds')], ['ugc', LT('New UGC Limiteds')], ['alerts', LT('Price Alerts')]];
+    const ask = (msg) => new Promise(r => chrome.runtime.sendMessage(msg, (res) => { void chrome.runtime.lastError; r(res || null); }));
+    const box = el('div', 'routility-hook');
+    box.dataset.key = 'discordHook';
+    card.appendChild(box);
+    let note = '';
+    let bad = false;
+    const field = (placeholder, type) => {
+      const wrap = el('label', 'foundation-web-input flex items-center relative clip stroke-standard bg-none height-1000 radius-medium padding-x-medium gap-x-small stroke-contrast-alpha focus-within:stroke-system-emphasis routility-hook-field');
+      const input = el('input', 'width-full min-width-0 padding-none bg-none stroke-none outline-none content-emphasis text-body-medium');
+      input.type = type || 'text';
+      input.placeholder = placeholder;
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      wrap.appendChild(input);
+      wrap.input = input;
+      return wrap;
+    };
+    const chips = (state, onFlip) => {
+      const list = el('div', 'routility-hook-chips');
+      for (const [k, label] of KINDS) {
+        const b = button(lt(label), () => {
+          const on = !b.classList.contains('routility-hook-on');
+          b.classList.toggle('routility-hook-on', on);
+          b.classList.toggle('bg-action-emphasis', on);
+          b.classList.toggle('content-action-emphasis', on);
+          b.classList.toggle('bg-action-standard', !on);
+          b.classList.toggle('content-action-standard', !on);
+          b.setAttribute('aria-pressed', String(on));
+          onFlip(k, on);
+        });
+        const on = !!state[k];
+        b.classList.toggle('routility-hook-on', on);
+        b.classList.toggle('bg-action-emphasis', on);
+        b.classList.toggle('content-action-emphasis', on);
+        b.classList.toggle('bg-action-standard', !on);
+        b.classList.toggle('content-action-standard', !on);
+        b.setAttribute('aria-pressed', String(on));
+        list.appendChild(b);
+      }
+      return list;
+    };
+    const line = (title, desc, control, compact) => {
+      const r = row(title, desc, control, compact);
+      r.classList.add('routility-set-row');
+      return r;
+    };
+    const draw = async () => {
+      const h = await ask({ type: 'hookGet' });
+      box.textContent = '';
+      if (!h) return;
+      const controls = el('div', 'routility-hook-controls');
+      if (h.saved) {
+        const test = button(lt('Send Test'), async (btn, text) => {
+          btn.disabled = true;
+          text.textContent = lt('Sending…');
+          const r = await ask({ type: 'hookTest' });
+          text.textContent = r && r.ok ? lt('Sent') : lt('Send Test');
+          btn.disabled = false;
+          note = r && r.ok ? '' : ((r && r.error) || lt('Couldn’t send it. Try again.'));
+          bad = !!note;
+          if (bad) draw();
+          else setTimeout(() => { if (text.isConnected) text.textContent = lt('Send Test'); }, 2000);
+        });
+        const remove = button(lt('Remove'), async () => {
+          await ask({ type: 'hookSet', patch: { url: '' } });
+          note = '';
+          draw();
+        });
+        controls.append(test, remove);
+      } else {
+        const input = field('https://discord.com/api/webhooks/…', 'password');
+        const save = button(lt('Save'), async (btn, text) => {
+          const url = input.input.value.trim();
+          if (!url) return;
+          btn.disabled = true;
+          text.textContent = lt('Saving…');
+          const r = await ask({ type: 'hookSet', patch: { url } });
+          note = r && r.ok ? '' : ((r && r.error) || lt('Couldn’t save it. Try again.'));
+          bad = !!note;
+          draw();
+        });
+        input.input.addEventListener('keydown', (e) => { if (e.key === 'Enter') save.click(); });
+        controls.append(input, save);
+      }
+      const main = line(lt(def.title), bad && note ? note : h.saved ? lt('Saved, ending in {tail}', { tail: h.tail }) : lt(def.desc), controls);
+      if (bad && note) main.description.classList.add('routility-hook-bad');
+      box.appendChild(main);
+      if (!h.saved) return;
+      box.appendChild(line(lt('Send to Discord'), lt('Pick which notifications post to Discord.'), chips(h.on, (k, v) => ask({ type: 'hookSet', patch: { on: { [k]: v } } }))));
+      const who = el('div', 'routility-hook-controls');
+      const id = field(h.ping === 'role' ? lt('Role ID') : lt('Your Discord user ID'));
+      id.input.inputMode = 'numeric';
+      id.input.value = h.pingId || '';
+      id.hidden = h.ping !== 'me' && h.ping !== 'role';
+      id.input.addEventListener('change', () => ask({ type: 'hookSet', patch: { pingId: id.input.value } }));
+      who.append(select(lt('Ping in Discord'), [{ value: 'none', label: lt('Nobody') }, { value: 'me', label: lt('You') }, { value: 'role', label: lt('A Role') }, { value: 'here', label: '@here' }, { value: 'everyone', label: '@everyone' }], h.ping, async (v) => {
+        await ask({ type: 'hookSet', patch: { ping: v } });
+        draw();
+      }), id);
+      box.appendChild(line(lt('Ping in Discord'), lt('Who gets pinged when a message posts. For yourself or a role, paste the ID from Discord with Developer Mode on.'), who));
+      if (h.ping !== 'none') box.appendChild(line(lt('Ping For'), lt('Which messages ping. The rest post quietly.'), chips(h.pingFor, (k, v) => ask({ type: 'hookSet', patch: { pingFor: { [k]: v } } }))));
+    };
+    draw();
+  }
+
   function twin(btn, other) {
     const outer = btn.querySelector(':scope > span.flex');
     if (!outer) return btn;
@@ -1295,6 +1402,9 @@
         { title: LT('Price Alerts'), rows: [
           { key: 'priceAlerts', title: LT('Price Alerts'), desc: LT('A Price Alert link under Best Price on limited items. Set a Robux price and get a notification when someone lists it at or below that. RoUtility never buys anything.') },
           { custom: 'priceAlertList', title: LT('Your Alerts'), desc: LT('Items you’re watching.') },
+        ] },
+        { title: LT('Discord'), rows: [
+          { custom: 'discordHook', title: LT('Discord Webhook'), desc: LT('Posts notifications to a Discord channel, even when the desktop ones are off. In Discord: Server Settings, Integrations, Webhooks, New Webhook, then Copy Webhook URL. Paste it here. Saving gives the webhook the RoUtility name and logo.') },
         ] },
         { title: LT('Check'), rows: [
           { custom: 'notifyTest', title: LT('Test Notification'), desc: LT('Sends a sample notification. If nothing shows up, notifications for Chrome are turned off in your computer’s settings.') },
@@ -3919,6 +4029,10 @@
             };
             draw();
             place(def, vRow);
+            continue;
+          }
+          if (def.custom === 'discordHook') {
+            discordRows(def, wrap.card);
             continue;
           }
           if (def.custom === 'notifyTest') {
