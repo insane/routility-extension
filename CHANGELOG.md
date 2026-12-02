@@ -9,7 +9,13 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 
 ## 1.3.7 (December 2, 2026)
 
-The avatar sliders drag again, wearing a costume brings back its own accessory positions, and Adjust Accessories and 3D previews work in Firefox.
+RoUtility can post your trades, new limiteds and price alerts to Discord, the avatar sliders drag again, and Adjust Accessories and 3D previews work in Firefox.
+
+**New**
+
+```diff
++ Discord Webhooks (Notifications): paste a Discord webhook and RoUtility posts your trades, new limiteds and price alerts to that channel, even with desktop notifications off. Pick which ones post, who gets pinged, and send a test of any message. Trade posts show each side’s Value, RAP and USD with the item pictures.
+```
 
 **Fixed**
 
