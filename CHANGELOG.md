@@ -16,6 +16,9 @@ RoUtility can post your trades, new limiteds and price alerts to Discord, the av
 ```diff
 + Discord Webhooks (Notifications): paste a Discord webhook and RoUtility posts your trades, new limiteds and price alerts to that channel, even with desktop notifications off. Pick which ones post, who gets pinged, and send a test of any message. Trade posts show each side’s Value, RAP and USD with the item pictures.
 + Item Stats (Item Pages): Market Cap, Existing, Sentiment and the value team’s notes from routility.io show under Copies. Turn them off with Market Cap, Existing & Sentiment under Item Prices.
++ Avatar Filters: Filter Items on the avatar page can show only items you can still buy, only offsale ones (sold-out limiteds included) or only items made by Roblox, and they mix with Limiteds only.
++ Christmas Theme (Themes): a Christmas preset for Custom Theme, and a Snow background with softly falling snow you can use with any colors.
++ Friend History Backup: once you verify with Roblox, your Friend History is saved to your RoUtility account so it comes back on other browsers, and rows you remove stay removed everywhere.
 ```
 
 **Improved**

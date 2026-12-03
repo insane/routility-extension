@@ -13,6 +13,9 @@
       "changes": [
         { "type": "new", "text": "Discord Webhooks (Notifications): paste a Discord webhook and RoUtility posts your trades, new limiteds and price alerts to that channel, even with desktop notifications off. Pick which ones post, who gets pinged, and send a test of any message. Trade posts show each side’s Value, RAP and USD with the item pictures." },
         { "type": "new", "text": "Item Stats (Item Pages): Market Cap, Existing, Sentiment and the value team’s notes from routility.io show under Copies. Turn them off with Market Cap, Existing & Sentiment under Item Prices." },
+        { "type": "new", "text": "Avatar Filters: Filter Items on the avatar page can show only items you can still buy, only offsale ones (sold-out limiteds included) or only items made by Roblox, and they mix with Limiteds only." },
+        { "type": "new", "text": "Christmas Theme (Themes): a Christmas preset for Custom Theme, and a Snow background with softly falling snow you can use with any colors." },
+        { "type": "new", "text": "Friend History Backup: once you verify with Roblox, your Friend History is saved to your RoUtility account so it comes back on other browsers, and rows you remove stay removed everywhere." },
         { "type": "improved", "text": "Can’t Trade (Profiles): greyed out with the reason on hover, in both profile layouts." },
         { "type": "improved", "text": "Profiles: removed Try Their Fit." },
         { "type": "fixed", "text": "Avatar sliders: the sliders in Adjust Accessories, Customize Thumbnail and the Brightness bar under the skin tone color wheel drag again instead of only moving when you click." },
