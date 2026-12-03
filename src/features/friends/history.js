@@ -64,8 +64,12 @@
     s.log = s.log.filter(x => !same(x));
     render();
     const key = window.RoUtilityFriends.friendLogKey(s.me);
-    const st = await chrome.storage.local.get(key);
-    if (Array.isArray(st[key])) await chrome.storage.local.set({ [key]: st[key].filter(x => !same(x)) });
+    const goneKey = 'routilityFriendLogGone:' + s.me;
+    const st = await chrome.storage.local.get([key, goneKey]);
+    const gone = Array.isArray(st[goneKey]) ? st[goneKey] : [];
+    const patch = { [goneKey]: [...gone, e.id + ':' + e.type + ':' + e.at].slice(-2000) };
+    if (Array.isArray(st[key])) patch[key] = st[key].filter(x => !same(x));
+    await chrome.storage.local.set(patch);
   }
 
   function skeleton() {
@@ -182,6 +186,15 @@
     s.at = at;
     render();
     setInterval(paintChecked, 1000);
+    if (mine.me) chrome.runtime.sendMessage({ type: 'friendLogSync' }, async (r) => {
+      void chrome.runtime.lastError;
+      if (!r || !r.ok || s !== mine) return;
+      const key = window.RoUtilityFriends.friendLogKey(mine.me);
+      const fresh = (await chrome.storage.local.get(key))[key];
+      if (s !== mine || !Array.isArray(fresh) || fresh.length === s.log.length && fresh.every((x, i) => x.at === s.log[i].at && x.id === s.log[i].id)) return;
+      s.log = fresh;
+      render();
+    });
   }
 
   function setup() {

@@ -118,7 +118,7 @@
   }
 
   function filterCount(s) {
-    return (s.filter.show !== 'all' ? 1 : 0) + (s.filter.limited ? 1 : 0) + (s.filter.sale ? 1 : 0);
+    return (s.filter.show !== 'all' ? 1 : 0) + (s.filter.limited ? 1 : 0) + (s.filter.sale ? 1 : 0) + (s.filter.roblox ? 1 : 0);
   }
 
   function isActive(s) {
@@ -136,14 +136,18 @@
       const own = tradable();
       if (own && !own.has(cardId(li))) return false;
     }
-    if (f.sale) {
-      const off = offSale(li);
-      if (off != null && off !== (f.sale === 'off')) return false;
+    if (f.sale || f.roblox) {
+      if (!saleKey(li)) return false;
+      const info = itemInfo(li);
+      if (info && f.sale && info.off !== (f.sale === 'off')) return false;
+      if (info && f.roblox && !info.roblox) return false;
     }
     return true;
   }
 
   const SALE = { known: new Map(), pending: new Set(), failed: new Set(), timer: null };
+  const SHOP_SALE = new Set(['NotApplicable', 'ShopOnly', 'ShopAndMyExperiences', 'ShopAndAllExperiences', 'ShopAndExperiencesById']);
+  const LIMITED_KINDS = new Set(['Collectible', 'LimitedUnique', 'Limited']);
 
   function saleKey(li) {
     const href = li.querySelector('a[href*="/catalog/"], a[href*="/bundles/"]')?.getAttribute('href') || '';
@@ -151,7 +155,7 @@
     return m ? (m[1] === 'bundles' ? 'Bundle:' : 'Asset:') + m[2] : '';
   }
 
-  function offSale(li) {
+  function itemInfo(li) {
     const key = saleKey(li);
     if (!key || SALE.failed.has(key)) return null;
     if (SALE.known.has(key)) return SALE.known.get(key);
@@ -167,16 +171,22 @@
     for (let i = 0; i < keys.length; i += 100) {
       const chunk = keys.slice(i, i + 100);
       const d = await catalogPost({ items: chunk.map(k => { const [itemType, id] = k.split(':'); return { itemType, id: Number(id) }; }) });
+      if (!d || !Array.isArray(d.data)) {
+        for (const k of chunk) SALE.failed.add(k);
+        continue;
+      }
       const got = new Set();
-      for (const it of (d && d.data) || []) {
+      for (const it of d.data) {
         const key = (it.itemType === 'Bundle' ? 'Bundle:' : 'Asset:') + it.id;
         const free = it.priceStatus === 'Free' || it.price === 0;
-        const soldOut = Number(it.totalQuantity) > 0 && Number(it.unitsAvailableForConsumption) === 0;
-        const buyable = !it.isOffSale && !soldOut && (free || Number(it.price) > 0) && it.priceStatus !== 'Off Sale';
-        SALE.known.set(key, !buyable);
+        const limited = (it.itemRestrictions || []).some(r => LIMITED_KINDS.has(r));
+        const soldOut = (Number(it.totalQuantity) > 0 || limited) && (Number(it.unitsAvailableForConsumption) === 0 || it.quantityLimitPerUser === 0);
+        const shop = !it.saleLocationType || SHOP_SALE.has(it.saleLocationType);
+        const buyable = !it.isOffSale && !soldOut && shop && (free || Number(it.price) > 0) && it.priceStatus !== 'Off Sale';
+        SALE.known.set(key, { off: !buyable, roblox: Number(it.creatorTargetId) === 1 && it.creatorType !== 'Group' });
         got.add(key);
       }
-      for (const k of chunk) if (!got.has(k)) SALE.failed.add(k);
+      for (const k of chunk) if (!got.has(k)) SALE.known.set(k, { off: true, roblox: false });
     }
     if (state) {
       state.lastGrowth = Date.now();
@@ -235,11 +245,12 @@
     menu.appendChild(menuItem(lt('Limiteds only'), s.filter.limited, () => setFilter({ limited: !s.filter.limited })));
     menu.appendChild(menuItem(lt('On sale only'), s.filter.sale === 'on', () => setFilter({ sale: s.filter.sale === 'on' ? '' : 'on' })));
     menu.appendChild(menuItem(lt('Offsale only'), s.filter.sale === 'off', () => setFilter({ sale: s.filter.sale === 'off' ? '' : 'off' })));
+    menu.appendChild(menuItem(lt('Made by Roblox'), !!s.filter.roblox, () => setFilter({ roblox: !s.filter.roblox })));
     if (filterCount(s)) {
       menu.appendChild(el('div', 'routility-av-filter-sep'));
       const reset = el('button', 'foundation-web-link bg-none stroke-none appearance-none inline-flex items-center content-emphasis no-underline hover:underline cursor-pointer text-body-medium routility-av-filter-clear', lt('Clear filters'));
       reset.type = 'button';
-      reset.addEventListener('click', () => setFilter({ show: 'all', limited: false, sale: '' }));
+      reset.addEventListener('click', () => setFilter({ show: 'all', limited: false, sale: '', roblox: false }));
       menu.appendChild(reset);
     }
   }
@@ -656,7 +667,7 @@
 
   function setup() {
     if (state) return;
-    state = { raw: '', query: '', filter: { show: 'all', limited: false, sale: '' }, menu: null, lastCount: 0, lastGrowth: 0, settle: null };
+    state = { raw: '', query: '', filter: { show: 'all', limited: false, sale: '', roblox: false }, menu: null, lastCount: 0, lastGrowth: 0, settle: null };
     state.observer = new MutationObserver(schedule);
     state.observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true, characterData: true });
     schedule();

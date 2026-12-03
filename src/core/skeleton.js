@@ -483,6 +483,15 @@
     aurora: (c, k) => `radial-gradient(${900 * k}px ${600 * k}px at 0% 0%, color-mix(in srgb, ${c.accent} 34%, transparent), transparent 70%), radial-gradient(${800 * k}px ${560 * k}px at 100% 10%, color-mix(in srgb, ${c.link} 26%, transparent), transparent 70%), radial-gradient(${1000 * k}px ${700 * k}px at 50% 110%, color-mix(in srgb, ${c.play} 24%, transparent), transparent 70%)`,
     grid: (c, k) => `radial-gradient(${1000 * k}px ${620 * k}px at 50% -12%, color-mix(in srgb, ${c.accent} 32%, transparent), transparent 70%)`,
     dots: (c, k) => `radial-gradient(color-mix(in srgb, ${c.accent} 30%, transparent) ${1.2 * Math.max(k, 0.6)}px, transparent ${1.6 * Math.max(k, 0.6)}px) 0 0 / ${22 * Math.max(k, 0.5)}px ${22 * Math.max(k, 0.5)}px`,
+    snow: (c, k) => `${k < 1 ? snowLayers(c, Math.max(k, 0.3)).join(', ') + ', ' : ''}radial-gradient(${900 * k}px ${520 * k}px at 10% -8%, color-mix(in srgb, ${c.accent} 30%, transparent), transparent 70%), radial-gradient(${900 * k}px ${620 * k}px at 95% 105%, color-mix(in srgb, ${c.play} 26%, transparent), transparent 70%)`,
+  };
+  const SNOW = [[170, 1.1, 0.45, 1020, [[12, 18], [47, 63], [78, 27], [31, 88], [88, 79]]], [260, 1.7, 0.38, 520, [[22, 41], [64, 12], [83, 58], [41, 84]]], [390, 2.4, 0.3, 390, [[9, 72], [56, 35], [91, 9]]]];
+  const snowLayers = (c, k) => {
+    const flake = lightColor(c.bg) ? '148, 163, 184' : '255, 255, 255';
+    return SNOW.flatMap(([size, r, a, , spots]) => spots.map(([x, y], i) => {
+      const rr = r * (0.8 + (i % 3) * 0.2) * k;
+      return `radial-gradient(circle at ${x}% ${y}%, rgba(${flake}, ${a}) ${rr.toFixed(2)}px, transparent ${(rr + 1.2 * k).toFixed(2)}px) 0 0 / ${size * k}px ${size * k}px`;
+    }));
   };
   for (const [name, draw] of Object.entries(PATTERNS)) FX[name] = (c, k) => `${svgUrl(draw(c.accent, c.link))} 0 0 / ${120 * Math.max(k, 0.4)}px auto repeat`;
   const palette = (colors) => {
@@ -506,6 +515,12 @@
     else return '';
     const blur = clamp(look.blur, 0, 20, 2);
     let css = `html.routility-themed body::before { content: ''; position: fixed; inset: ${blur ? -blur * 2 : 0}px; z-index: -1; pointer-events: none; background: ${layer};${blur ? ` filter: blur(${blur}px);` : ''} } html.routility-themed #footer-container { background: transparent !important; }`;
+    if (themeFx === 'snow') {
+      const layers = snowLayers(c, 1);
+      const from = SNOW.flatMap(([, , , , spots]) => spots.map(() => '0 0')).join(', ');
+      const to = SNOW.flatMap(([, , , drop, spots]) => spots.map(() => `0 ${drop}px`)).join(', ');
+      css += ` html.routility-themed body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: ${layers.join(', ')}; animation: routility-snow 40s linear infinite; } @keyframes routility-snow { from { background-position: ${from}; } to { background-position: ${to}; } } @media (prefers-reduced-motion: reduce) { html.routility-themed body::after { animation: none; } }`;
+    }
     if (themeFx === 'grid') css += ` html.routility-themed body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(color-mix(in srgb, ${c.accent} 22%, transparent) 1px, transparent 1.3px); background-size: 28px 28px; mask-image: radial-gradient(1200px 800px at 50% 30%, #000 20%, transparent 80%); -webkit-mask-image: radial-gradient(1200px 800px at 50% 30%, #000 20%, transparent 80%); }`;
     return css;
   };

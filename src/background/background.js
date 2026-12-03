@@ -723,6 +723,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     playtimeSync('full').then(sendResponse, () => sendResponse({ ok: false }));
     return true;
   }
+  if (msg.type === 'friendLogSync') {
+    friendLogSync(!!msg.force).then(sendResponse, () => sendResponse({ ok: false }));
+    return true;
+  }
   if (msg.type === 'notesSync') {
     notesSync(!!msg.force).then(sendResponse, () => sendResponse({ ok: false }));
     return true;
@@ -1144,6 +1148,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           sendResponse({ status: 200, user: forumUser(auth) });
           playtimeSync('full').catch(() => {});
           notesSync(true);
+          friendLogSync(true);
         });
         return;
       }
@@ -2926,8 +2931,8 @@ function sameNotes(a, b) {
   return keys.length === Object.keys(b).length && keys.every(id => b[id] && b[id].at === a[id].at && b[id].text === a[id].text);
 }
 
-async function notesCall(auth, method, body) {
-  const res = await fetch(NOTES_API, { method, credentials: 'omit', cache: 'no-store', headers: Object.assign({ authorization: 'Bearer ' + auth.token }, body ? { 'content-type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined });
+async function notesCall(auth, method, body, url) {
+  const res = await fetch(url || NOTES_API, { method, credentials: 'omit', cache: 'no-store', headers: Object.assign({ authorization: 'Bearer ' + auth.token }, body ? { 'content-type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined });
   const data = res.status === 204 ? null : await res.json().catch(() => null);
   return { status: res.status, data, retry: Number(res.headers.get('retry-after')) };
 }
@@ -2983,6 +2988,123 @@ function notesDelete() {
     await chrome.storage.local.set({ [NOTES_SYNC_KEY]: all });
   }).catch(() => {});
 }
+
+const FRIEND_LOG_API = SITE_API + '/friend-history';
+const FRIEND_LOG_SYNC_KEY = 'routilityFriendLogSync';
+const FRIEND_LOG_CAP = 1000;
+const FRIEND_GONE_CAP = 2000;
+let friendLogTimer = 0;
+
+function friendEntryKey(e) {
+  return e.id + ':' + e.type + ':' + e.at;
+}
+
+function cleanFriendLog(list) {
+  const out = [];
+  for (const e of Array.isArray(list) ? list : []) {
+    if (!e || !/^\d+$/.test(String(e.id)) || (e.type !== 'added' && e.type !== 'removed') || !Number.isFinite(e.at)) continue;
+    out.push({ id: String(e.id), name: String(e.name || '').slice(0, 40), displayName: String(e.displayName || e.name || '').slice(0, 40), type: e.type, at: e.at });
+  }
+  return out;
+}
+
+function cleanFriendGone(list) {
+  return [...new Set((Array.isArray(list) ? list : []).filter(k => typeof k === 'string' && /^\d+:(added|removed):\d+$/.test(k)))].slice(-FRIEND_GONE_CAP);
+}
+
+function mergeFriendLog(a, b, gone) {
+  const skip = new Set(gone);
+  const byKey = new Map();
+  for (const e of [...a, ...b]) {
+    const k = friendEntryKey(e);
+    if (skip.has(k)) continue;
+    const had = byKey.get(k);
+    if (!had || (!had.name && e.name)) byKey.set(k, e);
+  }
+  return [...byKey.values()].sort((x, y) => y.at - x.at).slice(0, FRIEND_LOG_CAP);
+}
+
+function sameFriendLog(a, b) {
+  return a.length === b.length && a.every((e, i) => friendEntryKey(e) === friendEntryKey(b[i]) && e.name === b[i].name);
+}
+
+function friendLogSync(force) {
+  return serial('friendLog', async () => {
+    const s = (await chrome.storage.local.get('routilitySettings')).routilitySettings || {};
+    if (s.friendHistory === false || s.friendHistoryBackup === false) return { ok: false, reason: 'off' };
+    const auth = await forumAuth();
+    if (!auth) return { ok: false, reason: 'signedOut' };
+    const me = await signedInUser();
+    if (!me || String(me) !== String(auth.userId)) return { ok: false, reason: 'otherAccount' };
+    const logKey = 'routilityFriendLog:' + me;
+    const goneKey = 'routilityFriendLogGone:' + me;
+    const all = (await chrome.storage.local.get(FRIEND_LOG_SYNC_KEY))[FRIEND_LOG_SYNC_KEY] || {};
+    const sync = all[me] || {};
+    const save = (patch) => chrome.storage.local.set({ [FRIEND_LOG_SYNC_KEY]: { ...all, [me]: { ...sync, ...patch, at: Date.now() } } });
+    const wait = (r) => save({ wait: Date.now() + (r.retry > 0 ? r.retry * 1000 : 60000) }).then(() => ({ ok: false, reason: 'wait' }));
+    if (sync.wait && Date.now() < sync.wait) return { ok: false, reason: 'wait' };
+    const read = async () => {
+      const st = await chrome.storage.local.get([logKey, goneKey]);
+      return { log: cleanFriendLog(st[logKey]), gone: cleanFriendGone(st[goneKey]) };
+    };
+    const first = await read();
+    if (!force && sync.keys === first.log.map(friendEntryKey).join(',') && (sync.gone || 0) === first.gone.length && Date.now() - (sync.at || 0) < NOTES_PULL_EVERY) return { ok: true };
+    for (let tries = 0; tries < 3; tries++) {
+      const got = await notesCall(auth, 'GET', null, FRIEND_LOG_API);
+      if (got.status === 429) return wait(got);
+      if (got.status !== 200 && got.status !== 404) return { ok: false, reason: 'http' };
+      const remoteLog = got.status === 200 ? cleanFriendLog(got.data && got.data.log) : [];
+      const remoteGone = got.status === 200 ? cleanFriendGone(got.data && got.data.gone) : [];
+      const rev = got.status === 200 ? Number(got.data && got.data.rev) || 0 : 0;
+      const cur = await read();
+      const gone = cleanFriendGone([...remoteGone, ...cur.gone]);
+      const merged = mergeFriendLog(cur.log, remoteLog, gone);
+      const patch = {};
+      if (!sameFriendLog(merged, cur.log)) patch[logKey] = merged;
+      if (gone.length !== cur.gone.length) patch[goneKey] = gone;
+      if (Object.keys(patch).length) await chrome.storage.local.set(patch);
+      const done = { rev, keys: merged.map(friendEntryKey).join(','), gone: gone.length, wait: 0 };
+      if (sameFriendLog(merged, remoteLog) && gone.length === remoteGone.length) {
+        await save(done);
+        return { ok: true };
+      }
+      const put = await notesCall(auth, 'PUT', { log: merged, gone, rev }, FRIEND_LOG_API);
+      if (put.status === 409) continue;
+      if (put.status === 429) return wait(put);
+      if (put.status !== 200) return { ok: false, reason: put.status === 413 ? 'tooBig' : 'http' };
+      await save({ ...done, rev: Number(put.data && put.data.rev) || rev + 1 });
+      return { ok: true };
+    }
+    return { ok: false, reason: 'stale' };
+  }).catch(() => ({ ok: false, reason: 'error' }));
+}
+
+function friendLogDelete() {
+  return serial('friendLog', async () => {
+    const auth = await forumAuth();
+    if (!auth) return;
+    const res = await notesCall(auth, 'DELETE', null, FRIEND_LOG_API);
+    if (res.status !== 204 && res.status !== 404) return;
+    const all = (await chrome.storage.local.get(FRIEND_LOG_SYNC_KEY))[FRIEND_LOG_SYNC_KEY] || {};
+    delete all[auth.userId];
+    await chrome.storage.local.set({ [FRIEND_LOG_SYNC_KEY]: all });
+  }).catch(() => {});
+}
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local') return;
+  if (Object.keys(changes).some(k => k.startsWith('routilityFriendLog:') || k.startsWith('routilityFriendLogGone:'))) {
+    clearTimeout(friendLogTimer);
+    friendLogTimer = setTimeout(() => friendLogSync(false), 3000);
+  }
+  const st = changes.routilitySettings;
+  if (!st) return;
+  const on = (v) => (v || {}).friendHistory !== false && (v || {}).friendHistoryBackup !== false;
+  const was = on(st.oldValue);
+  const now = on(st.newValue);
+  if (was && !now && (st.newValue || {}).friendHistoryBackup === false) friendLogDelete();
+  if (!was && now) friendLogSync(true);
+});
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
