@@ -34,6 +34,9 @@ RoUtility can post your trades, new limiteds and price alerts to Discord, the av
 - RoUtility Bot: it only greets you once when several Roblox tabs open at the same time.
 - Trades: Analyze and Proof on finished trades no longer touch the edge of the screen.
 - Item Pages: old limiteds say Off Sale under Original Price instead of “This item is not available at this time”.
+- Avatar: equipping an item on Roblox’s new avatar page no longer flashes the item list unstyled for a second.
+- Tooltips: RoUtility’s tooltips keep their background on Roblox’s new pages.
+- Trades: Value no longer doubles when another extension adds its own rows under a trade.
 ```
 
 ## 1.3.6 (December 1, 2026)

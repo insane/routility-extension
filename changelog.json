@@ -20,7 +20,10 @@
         { "type": "fixed", "text": "Firefox: Adjust Accessories shows on the Avatar page, and its 3D preview, Avatar Preview and Try On load instead of saying they couldn’t load your avatar." },
         { "type": "fixed", "text": "RoUtility Bot: it only greets you once when several Roblox tabs open at the same time." },
         { "type": "fixed", "text": "Trades: Analyze and Proof on finished trades no longer touch the edge of the screen." },
-        { "type": "fixed", "text": "Item Pages: old limiteds say Off Sale under Original Price instead of “This item is not available at this time”." }
+        { "type": "fixed", "text": "Item Pages: old limiteds say Off Sale under Original Price instead of “This item is not available at this time”." },
+        { "type": "fixed", "text": "Avatar: equipping an item on Roblox’s new avatar page no longer flashes the item list unstyled for a second." },
+        { "type": "fixed", "text": "Tooltips: RoUtility’s tooltips keep their background on Roblox’s new pages." },
+        { "type": "fixed", "text": "Trades: Value no longer doubles when another extension adds its own rows under a trade." }
       ]
     },
     {
