@@ -720,11 +720,10 @@
     const shot = panel.cloneNode(true);
     shot.classList.add('routility-av-snapshot');
     shot.removeAttribute('id');
-    shot.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
     shot.setAttribute('aria-hidden', 'true');
     Object.assign(shot.style, { position: 'absolute', left: (r.left - hr.left + host.scrollLeft) + 'px', top: (r.top - hr.top + host.scrollTop) + 'px', width: r.width + 'px', height: r.height + 'px', margin: '0', zIndex: '5', pointerEvents: 'none', overflow: 'hidden' });
     if (getComputedStyle(host).position === 'static') host.classList.add('routility-av-snapshot-host');
-    host.appendChild(shot);
+    panel.after(shot);
     panel.classList.add('routility-av-frozen');
     return () => {
       shot.remove();

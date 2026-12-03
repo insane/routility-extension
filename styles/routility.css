@@ -662,6 +662,11 @@ html.routility-settings-mode .settings-left-navigation .tab-content > .tab-pane:
   border-width: 0 5px 5px;
 }
 
+:where(.routility-tip) .tooltip-inner {
+  background-color: var(--color-surface-200, #2a2d2f);
+  color: var(--color-content-emphasis, #fff);
+}
+
 .routility-tip .tooltip-inner {
   max-width: 260px;
   padding: 6px 10px;
