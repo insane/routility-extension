@@ -1488,6 +1488,8 @@
  "Limiteds going down": "ลิมิเต็ดที่กำลังลง",
  "Limiteds going up": "ลิมิเต็ดที่กำลังขึ้น",
  "Limiteds only": "เฉพาะลิมิเต็ด",
+ "On sale only": "เฉพาะที่วางขาย",
+ "Offsale only": "เฉพาะที่หยุดขาย",
  "Limiteds with a pushed-up RAP": "ลิมิเต็ดที่ RAP ถูกดันขึ้น",
  "Line {n}": "บรรทัด {n}",
  "Lines {lines}": {

@@ -1608,6 +1608,8 @@
  "Limiteds going down": "Düşen limited'ler",
  "Limiteds going up": "Yükselen limited'ler",
  "Limiteds only": "Sadece limited'ler",
+ "On sale only": "Sadece satışta",
+ "Offsale only": "Sadece satışta olmayanlar",
  "Limiteds with a pushed-up RAP": "RAP'i şişirilmiş limited'ler",
  "Line {n}": "Satır {n}",
  "Lines {lines}": {

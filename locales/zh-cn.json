@@ -1488,6 +1488,8 @@
  "Limiteds going down": "正在下跌的限量物品",
  "Limiteds going up": "正在上涨的限量物品",
  "Limiteds only": "仅限量物品",
+ "On sale only": "仅在售",
+ "Offsale only": "仅已下架",
  "Limiteds with a pushed-up RAP": "RAP 被抬高的限量物品",
  "Line {n}": "第 {n} 行",
  "Lines {lines}": {

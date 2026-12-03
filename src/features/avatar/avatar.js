@@ -118,7 +118,7 @@
   }
 
   function filterCount(s) {
-    return (s.filter.show !== 'all' ? 1 : 0) + (s.filter.limited ? 1 : 0);
+    return (s.filter.show !== 'all' ? 1 : 0) + (s.filter.limited ? 1 : 0) + (s.filter.sale ? 1 : 0);
   }
 
   function isActive(s) {
@@ -136,7 +136,52 @@
       const own = tradable();
       if (own && !own.has(cardId(li))) return false;
     }
+    if (f.sale) {
+      const off = offSale(li);
+      if (off != null && off !== (f.sale === 'off')) return false;
+    }
     return true;
+  }
+
+  const SALE = { known: new Map(), pending: new Set(), failed: new Set(), timer: null };
+
+  function saleKey(li) {
+    const href = li.querySelector('a[href*="/catalog/"], a[href*="/bundles/"]')?.getAttribute('href') || '';
+    const m = href.match(/\/(catalog|bundles)\/(\d+)/);
+    return m ? (m[1] === 'bundles' ? 'Bundle:' : 'Asset:') + m[2] : '';
+  }
+
+  function offSale(li) {
+    const key = saleKey(li);
+    if (!key || SALE.failed.has(key)) return null;
+    if (SALE.known.has(key)) return SALE.known.get(key);
+    SALE.pending.add(key);
+    if (!SALE.timer) SALE.timer = setTimeout(loadSale, 60);
+    return null;
+  }
+
+  async function loadSale() {
+    SALE.timer = null;
+    const keys = [...SALE.pending].filter(k => !SALE.known.has(k));
+    SALE.pending.clear();
+    for (let i = 0; i < keys.length; i += 100) {
+      const chunk = keys.slice(i, i + 100);
+      const d = await catalogPost({ items: chunk.map(k => { const [itemType, id] = k.split(':'); return { itemType, id: Number(id) }; }) });
+      const got = new Set();
+      for (const it of (d && d.data) || []) {
+        const key = (it.itemType === 'Bundle' ? 'Bundle:' : 'Asset:') + it.id;
+        const free = it.priceStatus === 'Free' || it.price === 0;
+        const soldOut = Number(it.totalQuantity) > 0 && Number(it.unitsAvailableForConsumption) === 0;
+        const buyable = !it.isOffSale && !soldOut && (free || Number(it.price) > 0) && it.priceStatus !== 'Off Sale';
+        SALE.known.set(key, !buyable);
+        got.add(key);
+      }
+      for (const k of chunk) if (!got.has(k)) SALE.failed.add(k);
+    }
+    if (state) {
+      state.lastGrowth = Date.now();
+      schedule();
+    }
   }
 
   function tradable() {
@@ -188,11 +233,13 @@
     }
     menu.appendChild(el('div', 'routility-av-filter-sep'));
     menu.appendChild(menuItem(lt('Limiteds only'), s.filter.limited, () => setFilter({ limited: !s.filter.limited })));
+    menu.appendChild(menuItem(lt('On sale only'), s.filter.sale === 'on', () => setFilter({ sale: s.filter.sale === 'on' ? '' : 'on' })));
+    menu.appendChild(menuItem(lt('Offsale only'), s.filter.sale === 'off', () => setFilter({ sale: s.filter.sale === 'off' ? '' : 'off' })));
     if (filterCount(s)) {
       menu.appendChild(el('div', 'routility-av-filter-sep'));
       const reset = el('button', 'foundation-web-link bg-none stroke-none appearance-none inline-flex items-center content-emphasis no-underline hover:underline cursor-pointer text-body-medium routility-av-filter-clear', lt('Clear filters'));
       reset.type = 'button';
-      reset.addEventListener('click', () => setFilter({ show: 'all', limited: false }));
+      reset.addEventListener('click', () => setFilter({ show: 'all', limited: false, sale: '' }));
       menu.appendChild(reset);
     }
   }
@@ -609,7 +656,7 @@
 
   function setup() {
     if (state) return;
-    state = { raw: '', query: '', filter: { show: 'all', limited: false }, menu: null, lastCount: 0, lastGrowth: 0, settle: null };
+    state = { raw: '', query: '', filter: { show: 'all', limited: false, sale: '' }, menu: null, lastCount: 0, lastGrowth: 0, settle: null };
     state.observer = new MutationObserver(schedule);
     state.observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true, characterData: true });
     schedule();

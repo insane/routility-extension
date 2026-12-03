@@ -1488,6 +1488,8 @@
  "Limiteds going down": "値下がり中のリミテッド",
  "Limiteds going up": "値上がり中のリミテッド",
  "Limiteds only": "リミテッドのみ",
+ "On sale only": "販売中のみ",
+ "Offsale only": "販売停止のみ",
  "Limiteds with a pushed-up RAP": "RAP が釣り上げられたリミテッド",
  "Line {n}": "{n}行目",
  "Lines {lines}": {
