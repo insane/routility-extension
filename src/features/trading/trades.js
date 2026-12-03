@@ -38,8 +38,12 @@
     return tag;
   }
 
+  function nativeLines(offer) {
+    return [...offer.querySelectorAll('.robux-line:not(.routility-injected)')].filter(n => n.querySelector('.robux-line-value') && n.querySelector('.robux-line-amount > .icon-robux-16x16'));
+  }
+
   function totalLine(offer) {
-    const lines = [...offer.querySelectorAll('.robux-line:not(.routility-injected)')].filter(n => n.querySelector('.robux-line-value'));
+    const lines = nativeLines(offer);
     return lines[lines.length - 1] || null;
   }
 
@@ -50,7 +54,7 @@
 
   function domRobux(offer) {
     const total = totalLine(offer);
-    const line = [...offer.querySelectorAll('.robux-line:not(.routility-injected)')].find(n => n !== total && n.querySelector('.robux-line-value'));
+    const line = nativeLines(offer).find(n => n !== total);
     return line ? domNumber(line.querySelector('.robux-line-value')) : 0;
   }
 
