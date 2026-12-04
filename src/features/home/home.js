@@ -916,10 +916,15 @@
       return [...sec.node.querySelectorAll('a.game-card-link[id]')].map(a => a.id).filter(id => /^\d+$/.test(id));
     };
 
+    const ruCache = () => {
+      let c = null;
+      try { c = JSON.parse(localStorage.getItem(RU_CACHE) || 'null'); } catch {}
+      return c && c.me === me && Date.now() - c.at <= 10 * 60 * 1000 ? c : null;
+    };
+
     const load = async () => {
-      let cached = null;
-      try { cached = JSON.parse(sessionStorage.getItem(RU_CACHE) || 'null'); } catch {}
-      if (!cached || cached.me !== me || Date.now() - cached.at > 10 * 60 * 1000) {
+      let cached = ruCache();
+      if (!cached) {
         const fav = await json(`https://games.roblox.com/v2/users/${me}/favorite/games?accessFilter=2&limit=100&sortOrder=Desc`);
         if (p !== page) return;
         const ids = [...new Set([...((fav && fav.data) || []).map(g => String(g.id)), ...continueIds()])].slice(0, 150);
@@ -933,16 +938,23 @@
         }
         if (p !== page) return;
         cached = { at: Date.now(), me, games: list };
-        try { sessionStorage.setItem(RU_CACHE, JSON.stringify(cached)); } catch {}
+        try { localStorage.setItem(RU_CACHE, JSON.stringify(cached)); } catch {}
       }
       if (!chrome.runtime?.id) return;
-      seen = await new Promise(r => chrome.storage.local.get(GAME_SEEN, st => r(st[GAME_SEEN] || {})));
       const cutoff = Date.now() - RU_DAYS * 86400000;
       games = cached.games.filter(g => g.updated >= cutoff).sort((a, b) => b.updated - a.updated).slice(0, 30);
+      for (const [id, url] of Object.entries(cached.icons || {})) if (!icons.has(id)) icons.set(id, url);
       const need = games.map(g => g.universeId).filter(id => !icons.has(id));
+      const [st] = await Promise.all([
+        new Promise(r => chrome.storage.local.get(GAME_SEEN, v => r(v[GAME_SEEN] || {}))),
+        need.length ? json(`https://thumbnails.roblox.com/v1/games/icons?universeIds=${need.join(',')}&returnPolicy=PlaceHolder&size=256x256&format=Webp&isCircular=false`).then((r) => {
+          for (const t of (r && r.data) || []) if (t.imageUrl) icons.set(String(t.targetId), t.imageUrl);
+        }) : null,
+      ]);
+      seen = st;
       if (need.length) {
-        const r = await json(`https://thumbnails.roblox.com/v1/games/icons?universeIds=${need.join(',')}&returnPolicy=PlaceHolder&size=256x256&format=Webp&isCircular=false`);
-        for (const t of (r && r.data) || []) if (t.imageUrl) icons.set(String(t.targetId), t.imageUrl);
+        cached.icons = Object.fromEntries(games.filter(g => icons.has(g.universeId)).map(g => [g.universeId, icons.get(g.universeId)]));
+        try { localStorage.setItem(RU_CACHE, JSON.stringify(cached)); } catch {}
       }
       if (p !== page) return;
       loaded = true;
@@ -1045,7 +1057,8 @@
       if (!games.length && (loaded || !expect)) return;
       if (!row || !row.isConnected) render();
     };
-    setTimeout(() => { if (p === page) load(); }, 1500);
+    if (ruCache()) load();
+    else setTimeout(() => { if (p === page) load(); }, 1500);
   }
 
   const GENRE_KEY = 'routilityGenres';

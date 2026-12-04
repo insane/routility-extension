@@ -93,8 +93,10 @@
     for (let round = 0; round < 4 && want.length; round++) {
       if (round) await new Promise(r => setTimeout(r, 2000));
       const pending = [];
-      for (let i = 0; i < want.length; i += 50) {
-        const d = await getJson(`https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=${want.slice(i, i + 50).join(',')}&size=150x150&format=Webp&isCircular=false`);
+      const parts = [];
+      for (let i = 0; i < want.length; i += 50) parts.push(want.slice(i, i + 50));
+      const pages = await Promise.all(parts.map(part => getJson(`https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=${part.join(',')}&size=150x150&format=Webp&isCircular=false`)));
+      for (const d of pages) {
         for (const t of (d && d.data) || []) {
           if (t.state === 'Completed' && t.imageUrl) onThumb(String(t.targetId), t.imageUrl);
           else if (t.state === 'Pending') pending.push(String(t.targetId));

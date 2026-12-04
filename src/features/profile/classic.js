@@ -1593,6 +1593,15 @@
     list.appendChild(stat(lt('Join Date'), joinDate(s.data.user.created)));
     list.appendChild(stat(lt('Place Visits'), formatNumber(s.data.visits)));
     if (s.data.forumPosts != null) list.appendChild(stat(lt('Forum Posts'), formatNumber(s.data.forumPosts)));
+    else if (s.data.forumLate) {
+      s.data.forumLate.then((n) => {
+        if (n != null && list.isConnected && !list.querySelector('.routility-forum-stat')) {
+          const li = stat(lt('Forum Posts'), formatNumber(n));
+          li.classList.add('routility-forum-stat');
+          list.appendChild(li);
+        }
+      });
+    }
     body.appendChild(list);
     sec.appendChild(body);
     return sec;
@@ -1853,8 +1862,9 @@
 
   async function loadData(userId, columns) {
     const base = 'https://';
+    const forumJob = forumPosts(userId).catch(() => null);
     const [forum, user, history, friendsCount, followers, followings, premium, wearing, robloxBadges, badges, favs, games, find, groups, socials] = await Promise.all([
-      forumPosts(userId).catch(() => null),
+      Promise.race([forumJob, new Promise(r => setTimeout(() => r(undefined), 500))]),
       json(`${base}users.roblox.com/v1/users/${userId}`),
       quick(`${base}users.roblox.com/v1/users/${userId}/username-history?limit=50&sortOrder=Desc`),
       quick(`${base}friends.roblox.com/v1/users/${userId}/friends/count`),
@@ -1875,7 +1885,7 @@
     const friendsHidden = find.status === 403 && (friendsCount?.count || 0) > 0;
     const hiddenSlots = Math.max(0, Math.min(9 - friendIds.length, ((find.body && find.body.PageItems) || []).filter(f => !(Number(f.id) > 0)).length));
     const favorites = ((favs && favs.data) || []).slice(0, columns ? 50 : 6).map(x => ({ universeId: x.id, placeId: x.rootPlace?.id, name: x.name }));
-    return {
+    const out = {
       user,
       history: (history && history.data) || [],
       premium: premium === true,
@@ -1892,8 +1902,13 @@
       hiddenSlots,
       groups: ((groups && groups.data) || []).filter(g => g.group).sort((a, b) => (!!b.isPrimaryGroup - !!a.isPrimaryGroup) || ((Number(b.group.owner?.userId) === Number(userId)) - (Number(a.group.owner?.userId) === Number(userId)))).slice(0, 100),
       socials: socials || {},
-      forumPosts: forum,
+      forumPosts: forum === undefined ? null : forum,
     };
+    if (forum === undefined) {
+      Object.defineProperty(out, 'forumLate', { value: forumJob, enumerable: false });
+      forumJob.then((n) => { if (n != null) out.forumPosts = n; });
+    }
+    return out;
   }
 
   async function linkTerminatedFriends(s) {

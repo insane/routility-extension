@@ -1302,11 +1302,11 @@
         finish(e.data);
       };
       const ask = () => {
-        if (++tries > 40) return finish(null);
+        if (++tries > 130) return finish(null);
         window.postMessage(Object.assign({ type, id }, payload), ORIGIN);
       };
       window.addEventListener('message', onReply);
-      timer = setInterval(ask, 500);
+      timer = setInterval(ask, 150);
       ask();
     });
   }
@@ -1331,6 +1331,7 @@
     const u = new URL(url);
     u.searchParams.delete('search');
     u.searchParams.delete('cursor');
+    u.searchParams.set('limit', '100');
     return u.href;
   }
 
@@ -1364,9 +1365,8 @@
     const hit = tradeSorts.get(url);
     if (hit && Date.now() - hit.at < 120000) return hit.job;
     const job = (async () => {
-      const gate = await askIso('routility-trade-worth', { items: [] });
+      const [gate, all] = await Promise.all([askIso('routility-trade-worth', { items: [] }), allTradable(url)]);
       if (!gate || !gate.on) return null;
-      const all = await allTradable(url);
       if (!all) return null;
       const { userId, items } = all;
       const res = await askIso('routility-trade-worth', { items: items.map(it => ({ itemTarget: it.itemTarget, itemName: it.itemName, recentAveragePrice: it.recentAveragePrice })) });
@@ -1531,27 +1531,34 @@
   }]);
 
   let verifiedToken = '';
-  async function verifiedKeys(items) {
-    const keys = new Set();
-    for (let i = 0; i < items.length; i += 100) {
-      const body = JSON.stringify({ items: items.slice(i, i + 100).map(x => ({ itemType: x.type, id: x.id })) });
-      for (let t = 0; t < 2; t++) {
-        let res;
-        try {
-          res = await oFetch.call(window, 'https://catalog.roblox.com/v1/catalog/items/details', { method: 'POST', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, verifiedToken ? { 'x-csrf-token': verifiedToken } : {}), body });
-        } catch {
-          return null;
-        }
-        if (res.status === 403 && res.headers.get('x-csrf-token')) {
-          verifiedToken = res.headers.get('x-csrf-token');
-          continue;
-        }
-        const d = res.ok ? await res.json().catch(() => null) : null;
-        if (!d || !Array.isArray(d.data)) return null;
-        for (const x of d.data) if (x.creatorHasVerifiedBadge) keys.add(x.itemType + '_' + x.id);
-        break;
+  async function verifiedChunk(chunk) {
+    const body = JSON.stringify({ items: chunk.map(x => ({ itemType: x.type, id: x.id })) });
+    for (let t = 0; t < 2; t++) {
+      let res;
+      try {
+        res = await oFetch.call(window, 'https://catalog.roblox.com/v1/catalog/items/details', { method: 'POST', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, verifiedToken ? { 'x-csrf-token': verifiedToken } : {}), body });
+      } catch {
+        return null;
       }
+      if (res.status === 403 && res.headers.get('x-csrf-token')) {
+        verifiedToken = res.headers.get('x-csrf-token');
+        continue;
+      }
+      const d = res.ok ? await res.json().catch(() => null) : null;
+      return d && Array.isArray(d.data) ? d.data : null;
     }
+    return null;
+  }
+
+  async function verifiedKeys(items) {
+    const chunks = [];
+    for (let i = 0; i < items.length; i += 100) chunks.push(items.slice(i, i + 100));
+    const first = await verifiedChunk(chunks[0]);
+    if (!first) return null;
+    const rest = await Promise.all(chunks.slice(1).map(verifiedChunk));
+    if (rest.some(x => !x)) return null;
+    const keys = new Set();
+    for (const x of first.concat(...rest)) if (x.creatorHasVerifiedBadge) keys.add(x.itemType + '_' + x.id);
     return keys;
   }
 
@@ -1642,7 +1649,7 @@
     const def = body && body.avatarDefinition;
     const id = Number(body && body.thumbnailConfig && body.thumbnailConfig.thumbnailId);
     if (!def || !Array.isArray(def.assets) || !def.assets.some(a => a && Number(a.id) === id)) return null;
-    const p = {};
+    const p = { hold: true };
     p.wait = Promise.all([askIso('routility-tryon-keep', {}), wornNow()]).then(([gate, worn]) => {
       if (!gate || !gate.on || !worn) return;
       const add = keepWorn(def, worn, Number(gate.itemType) || 0);
@@ -2365,9 +2372,30 @@
     });
   }
 
+  const GATED = ['readystatechange', 'load', 'loadend'];
+  function gateXhr(xhr) {
+    const gate = { shut: false, queued: [] };
+    const hold = (e) => {
+      if (!gate.shut || e.__routilityReplay) return;
+      if (e.type === 'readystatechange' && getState.call(xhr) !== 4) return;
+      e.stopImmediatePropagation();
+      gate.queued.push(e.type === 'readystatechange' ? new Event(e.type) : new ProgressEvent(e.type, { lengthComputable: e.lengthComputable, loaded: e.loaded, total: e.total }));
+    };
+    for (const t of GATED) xhr.addEventListener(t, hold);
+    gate.open = () => {
+      gate.shut = false;
+      for (const e of gate.queued.splice(0)) {
+        e.__routilityReplay = true;
+        xhr.dispatchEvent(e);
+      }
+    };
+    return gate;
+  }
+
   XHR.open = function (method, url) {
     try {
       this.__routilityFun = { method: String(method || 'GET').toUpperCase(), url: new URL(String(url), location.href).href };
+      if (pick(this.__routilityFun.method, this.__routilityFun.url)) this.__routilityFun.gate = gateXhr(this);
     } catch {
       this.__routilityFun = null;
     }
@@ -2397,6 +2425,11 @@
         if (p && p.rescue) rescueXhr(this, p.rescue);
         return xSend.apply(this, p && typeof p.body === 'string' ? [p.body] : args);
       };
+      if (p && p.wait && !p.hold && req.gate) {
+        req.gate.shut = true;
+        p.wait.then(req.gate.open, req.gate.open);
+        return fire();
+      }
       if (p && p.wait) {
         p.wait.then(fire, fire);
         return undefined;
@@ -2434,6 +2467,8 @@
         try { if (p.fake.done) p.fake.done(); } catch {}
         return new Response(JSON.stringify(p.fake.body), { status: p.fake.status || 200, headers: { 'content-type': 'application/json; charset=utf-8' } });
       }
+      const early = p && p.wait && !p.hold && typeof p.body !== 'string' ? oFetch.apply(self, args) : null;
+      if (early) early.catch(() => {});
       if (p && p.wait) await p.wait.catch(() => {});
       const saved = () => {
         const text = p && p.rescue ? p.rescue() : null;
@@ -2444,7 +2479,7 @@
         if (p && typeof p.body === 'string') {
           res = input instanceof Request ? await oFetch.call(self, new Request(input, Object.assign({}, init || {}, { body: p.body }))) : await oFetch.call(self, input, Object.assign({}, init || {}, { body: p.body }));
         } else {
-          res = await oFetch.apply(self, args);
+          res = await (early || oFetch.apply(self, args));
         }
       } catch (e) {
         const back = saved();

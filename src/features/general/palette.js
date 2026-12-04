@@ -73,10 +73,10 @@
       } catch {}
       const ids = (await window.RoUtilityUI.friendIds(id).catch(() => null)) || [];
       const list = [];
-      for (let i = 0; i < ids.length; i += 100) {
-        const r = await json('https://users.roblox.com/v1/users', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ userIds: ids.slice(i, i + 100).map(Number), excludeBannedUsers: false }) });
-        for (const u of (r && r.data) || []) list.push({ id: String(u.id), name: u.name || '', display: u.displayName || u.name || '' });
-      }
+      const parts = [];
+      for (let i = 0; i < ids.length; i += 100) parts.push(ids.slice(i, i + 100));
+      const pages = await Promise.all(parts.map(part => json('https://users.roblox.com/v1/users', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ userIds: part.map(Number), excludeBannedUsers: false }) })));
+      for (const r of pages) for (const u of (r && r.data) || []) list.push({ id: String(u.id), name: u.name || '', display: u.displayName || u.name || '' });
       try { sessionStorage.setItem(FRIENDS_KEY, JSON.stringify({ me: id, at: Date.now(), list })); } catch {}
       return (friends = list);
     })().finally(() => { friendsJob = null; });

@@ -766,7 +766,15 @@
       setTimeout(() => { if (li.dataset.routilityRevealed !== 'pending') li.classList.remove('routility-deleted-wait'); }, 8000);
     }
   };
-  new MutationObserver(markDeleted).observe(root, { childList: true, subtree: true, characterData: true });
+  let markQueued = false;
+  new MutationObserver(() => {
+    if (markQueued) return;
+    markQueued = true;
+    requestAnimationFrame(() => {
+      markQueued = false;
+      markDeleted();
+    });
+  }).observe(root, { childList: true, subtree: true, characterData: true });
 
   const LIST = /friends\.roblox\.com\/v1\/(users\/\d+\/(friends|followers|followings)\b|my\/friends\/requests)/;
   const TITLE = /friends\.roblox\.com\/v1\/metadata\b/;

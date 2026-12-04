@@ -113,21 +113,35 @@
     return friends;
   }
 
+  async function headshotPass(out, pending) {
+    const retry = [];
+    const batches = await Promise.all(chunks(pending, 100).map(part => post('https://thumbnails.roblox.com/v1/batch', part.map(id => ({ requestId: String(id), targetId: id, type: 'AvatarHeadShot', size: '150x150', format: 'Webp', isCircular: false })))));
+    for (const res of batches) {
+      for (const t of (res && res.data) || []) {
+        if (t.state === 'Completed' && t.imageUrl) out.set(Number(t.requestId), t.imageUrl);
+        else if (t.state === 'Blocked') out.set(Number(t.requestId), window.RoUtilityUI.blockedThumb(t));
+        else retry.push(Number(t.requestId));
+      }
+    }
+    return retry;
+  }
+
   async function headshots(ids) {
     const out = new Map();
-    let pending = ids;
-    for (let attempt = 0; attempt < 4 && pending.length; attempt++) {
-      if (attempt) await new Promise(r => setTimeout(r, 1200));
-      const retry = [];
-      const batches = await Promise.all(chunks(pending, 100).map(part => post('https://thumbnails.roblox.com/v1/batch', part.map(id => ({ requestId: String(id), targetId: id, type: 'AvatarHeadShot', size: '150x150', format: 'Webp', isCircular: false })))));
-      for (const res of batches) {
-        for (const t of (res && res.data) || []) {
-          if (t.state === 'Completed' && t.imageUrl) out.set(Number(t.requestId), t.imageUrl);
-          else if (t.state === 'Blocked') out.set(Number(t.requestId), window.RoUtilityUI.blockedThumb(t));
-          else retry.push(Number(t.requestId));
+    let pending = await headshotPass(out, ids);
+    if (pending.length) {
+      (async () => {
+        for (let attempt = 1; attempt < 4 && pending.length; attempt++) {
+          await new Promise(r => setTimeout(r, 1200));
+          pending = await headshotPass(out, pending);
+          document.querySelectorAll('img[data-routility-head]').forEach((img) => {
+            const src = out.get(Number(img.dataset.routilityHead));
+            if (!src || src === 'blocked') return;
+            img.src = src;
+            delete img.dataset.routilityHead;
+          });
         }
-      }
-      pending = retry;
+      })().catch(() => {});
     }
     return out;
   }
@@ -150,6 +164,7 @@
     const img = el('img');
     img.alt = '';
     if (thumb && thumb !== 'blocked') img.src = thumb;
+    else if (!thumb) img.dataset.routilityHead = String(f.id);
     holder.appendChild(img);
     link.appendChild(holder);
     avatar.appendChild(link);
@@ -1050,9 +1065,22 @@
     last.after(label);
   }
 
+  const SINCE_KEY = 'routilityFriendSince:';
+  const SINCE_TTL = 30 * 86400000;
+
+  function sinceSave(s) {
+    const now = Date.now();
+    const out = {};
+    for (const [id, iso] of s.dates) if (iso) out[id] = [iso, (s.savedAt.get(id) || now)];
+    if (s.owner !== myId()) return;
+    try { chrome.storage.local.set({ [SINCE_KEY + s.owner]: out }); } catch {}
+  }
+
   async function placeDates() {
     const s = fd;
     if (!s || (location.hash && !/^#!\/friends\b/.test(location.hash))) return;
+    if (s.loading) await s.loading;
+    if (fd !== s) return;
     const cards = [...document.querySelectorAll('li.avatar-card:not(.routility-friend-card-loading)')].filter(c => /^\d+$/.test(c.id) && !c.closest('.tab-pane:not(.active)'));
     cards.forEach(sinceLabel);
     if (s.busy) return;
@@ -1069,6 +1097,7 @@
       }
     };
     await Promise.all([worker(), worker(), worker()]);
+    if (fd === s) sinceSave(s);
     s.busy = false;
     if (fd === s) placeDates();
   }
@@ -1076,7 +1105,24 @@
   function friendDates(owner) {
     if (fd && fd.owner === String(owner)) return;
     stopFriendDates();
-    fd = { owner: String(owner), dates: new Map(), spots: new Map(), cursor: null, pages: 0, done: false, busy: false };
+    fd = { owner: String(owner), dates: new Map(), savedAt: new Map(), spots: new Map(), cursor: null, pages: 0, done: false, busy: false };
+    const s = fd;
+    s.loading = new Promise((done) => {
+      try {
+        chrome.storage.local.get(SINCE_KEY + s.owner, (st) => {
+          const saved = (st && st[SINCE_KEY + s.owner]) || {};
+          const now = Date.now();
+          for (const [id, v] of Object.entries(saved)) {
+            if (!Array.isArray(v) || now - v[1] > SINCE_TTL) continue;
+            s.dates.set(id, v[0]);
+            s.savedAt.set(id, v[1]);
+          }
+          done();
+        });
+      } catch {
+        done();
+      }
+    }).then(() => { s.loading = null; });
     const again = onFrame(placeDates);
     fd.observer = new MutationObserver(again);
     fd.observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['id'] });
@@ -1784,11 +1830,12 @@
   async function stillFriends(me, ids) {
     const out = new Set();
     try {
-      for (let i = 0; i < ids.length; i += 50) {
-        const res = await fetch(`https://friends.roblox.com/v1/users/${me}/friends/statuses?userIds=${ids.slice(i, i + 50).join(',')}`, { credentials: 'include', cache: 'no-store' });
-        if (!res.ok) return null;
-        for (const x of (await res.json()).data || []) if (x.status === 'Friends') out.add(String(x.id));
-      }
+      const pages = await Promise.all(chunks(ids, 50).map(async (part) => {
+        const res = await fetch(`https://friends.roblox.com/v1/users/${me}/friends/statuses?userIds=${part.join(',')}`, { credentials: 'include', cache: 'no-store' });
+        return res.ok ? (await res.json()).data || [] : null;
+      }));
+      if (pages.some(p => !p)) return null;
+      for (const page of pages) for (const x of page) if (x.status === 'Friends') out.add(String(x.id));
     } catch {
       return null;
     }

@@ -121,16 +121,18 @@
           return map;
         }
         const list = friends.slice(0, 60);
-        for (let i = 0; i < list.length; i += 6) {
-          await Promise.all(list.slice(i, i + 6).map(async (f) => {
+        let next = 0;
+        const worker = async () => {
+          while (next < list.length && state === s) {
+            const f = list[next++];
             try {
               const res = await fetch(`https://inventory.roblox.com/v1/users/${f.id}/items/Asset/${s.itemId}`, { credentials: 'include' });
               const d = res.ok ? await res.json() : null;
               for (const x of (d && d.data) || []) if (x.instanceId) map.set(String(x.instanceId), f);
             } catch {}
-          }));
-          if (state !== s) break;
-        }
+          }
+        };
+        await Promise.all(Array.from({ length: 6 }, worker));
         return map;
       })();
     }
@@ -150,6 +152,7 @@
     s.empty.hidden = true;
     s.more.hidden = true;
     s.spinner.hidden = false;
+    if (s.page === 0 && !s.friendJob) friendCopies(s).catch(() => {});
     const data = await send({ type: 'getOwners', id: s.itemId, filter: s.filter, page: s.page });
     if (data && data.uaids.some(row => row.owner_id == null)) {
       const copies = await friendCopies(s);

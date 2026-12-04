@@ -2716,8 +2716,10 @@
       for (let round = 0; round < 6 && want.length && p === page; round++) {
         if (round) await new Promise(r => setTimeout(r, 1500 + round * 1000));
         const pending = [];
-        for (let i = 0; i < want.length; i += 50) {
-          const t = await bigJson(`https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=${want.slice(i, i + 50).join(',')}&size=150x150&format=Webp`);
+        const parts = [];
+        for (let i = 0; i < want.length; i += 50) parts.push(want.slice(i, i + 50));
+        const pages = await Promise.all(parts.map(part => bigJson(`https://thumbnails.roblox.com/v1/users/outfits?userOutfitIds=${part.join(',')}&size=150x150&format=Webp`)));
+        for (const t of pages) {
           for (const x of (t && t.data) || []) {
             const o = byId.get(String(x.targetId));
             if (!o) continue;
