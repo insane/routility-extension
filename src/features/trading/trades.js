@@ -2246,13 +2246,19 @@
       if (s.robux > 0) parts.push(`R$ ${s.robux.toLocaleString('en-US')}`);
       return parts.join(' + ') || 'Nothing';
     };
-    const d = p.receiver.usd - p.sender.usd;
-    const tag = Math.abs(d) < 1 ? 'even' : `${money(Math.abs(d))} ${d > 0 ? 'op' : 'LB'}`;
+    const short = (n) => {
+      const a = Math.abs(n);
+      const fmt = (v, u) => (Math.round(v * 10) / 10).toString() + u;
+      return a >= 1e6 ? fmt(n / 1e6, 'm') : a >= 1e3 ? fmt(n / 1e3, 'k') : String(Math.round(n));
+    };
+    const d = p.sender.worth - p.receiver.worth;
+    const tag = Math.abs(d) < 1 ? 'even' : `${short(Math.abs(d))} op`;
+    const side = (s) => `${short(s.worth)} (${money(s.usd)}${s.missing ? '+' : ''})`;
     const at = new Date(p.created);
     const date = isNaN(at) ? '' : `${at.getMonth() + 1}/${at.getDate()}/${String(at.getFullYear()).slice(-2)}`;
     const lines = [
       `${label(p.sender)} / ${label(p.receiver)}`,
-      `${money(p.sender.usd)}${p.sender.missing ? '+' : ''} vs ${money(p.receiver.usd)}${p.receiver.missing ? '+' : ''} (${tag})`,
+      `${side(p.sender)} v ${side(p.receiver)} (${tag})`,
       `S: ${p.sender.user.name || ''}`,
       `R: ${p.receiver.user.name || ''}`,
       `D: ${date}`,
