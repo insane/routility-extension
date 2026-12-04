@@ -7,6 +7,17 @@
   },
   "releases": [
     {
+      "version": "1.3.9",
+      "date": "2026-12-04",
+      "summary": "Marketplace search can show only verified creators, Old Sidebar works again, and the Plus Days banner is hidden with the Plus promo.",
+      "changes": [
+        { "type": "new", "text": "Verified Creators Filter (Marketplace): a Verified button next to the Marketplace filters shows only items from verified creators, and fills each page from the next ones so results don’t come up short." },
+        { "type": "improved", "text": "Plus Promo Banner (Sidebar): the new Check out Plus Days banner is hidden with it by default, and you can show it again in the nav layout." },
+        { "type": "fixed", "text": "Old Sidebar: works again now that Roblox removed the old left menu, with your counters, Trade Calculator, Trade Ads, Forum, your arranged order, Collapse and Quick Settings." },
+        { "type": "fixed", "text": "Sidebar: image banners keep their shape instead of getting squashed." }
+      ]
+    },
+    {
       "version": "1.3.8",
       "date": "2026-12-04",
       "summary": "The Friend History counter stays in line after an update.",

@@ -7,6 +7,29 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.3.9 (December 4, 2026)
+
+Marketplace search can show only verified creators, Old Sidebar works again, and the Plus Days banner is hidden with the Plus promo.
+
+**New**
+
+```diff
++ Verified Creators Filter (Marketplace): a Verified button next to the Marketplace filters shows only items from verified creators, and fills each page from the next ones so results don’t come up short.
+```
+
+**Improved**
+
+```diff
++ Plus Promo Banner (Sidebar): the new Check out Plus Days banner is hidden with it by default, and you can show it again in the nav layout.
+```
+
+**Fixed**
+
+```diff
+- Old Sidebar: works again now that Roblox removed the old left menu, with your counters, Trade Calculator, Trade Ads, Forum, your arranged order, Collapse and Quick Settings.
+- Sidebar: image banners keep their shape instead of getting squashed.
+```
+
 ## 1.3.8 (December 4, 2026)
 
 The Friend History counter stays in line after an update.
