@@ -12504,7 +12504,8 @@ body:has(.routility-ug) #game-details-unavailable-container, .routility-ug-nativ
 .routility-oldnav-hidden { display: none !important; }
 #navigation.routility-old-left { display: none; position: fixed; top: 40px; left: 0; bottom: 0; width: 175px; height: auto; z-index: 1001; overflow: hidden; }
 #navigation.routility-old-left > ul { padding-bottom: 0; }
-#navigation.routility-old-left .rbx-scrollbar { height: calc(100% - 52px); overflow-x: hidden; overflow-y: auto; scrollbar-width: none; }
+#navigation.routility-old-left .rbx-scrollbar { clear: both; width: 100%; height: calc(100% - 52px); overflow-x: hidden; overflow-y: auto; scrollbar-width: none; }
+#navigation.routility-old-left .rbx-divider { float: none; }
 #navigation.routility-old-left .text-nav { align-items: center; gap: 6px; min-height: 32px; padding: 2px 0; text-decoration: none; }
 #navigation.routility-old-left .text-lead .text-nav { gap: 8px; }
 #navigation.routility-old-left .font-header-2 { font-size: 16px; font-weight: 500; line-height: 1.4; }
