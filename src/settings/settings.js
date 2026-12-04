@@ -2609,7 +2609,7 @@
     const OLD_ICONS = { home: 'icon-nav-home', profile: 'icon-nav-profile', messages: 'icon-nav-message', friends: 'icon-nav-friends', avatar: 'icon-nav-charactercustomizer', inventory: 'icon-nav-inventory', trade: 'icon-nav-trade', communities: 'icon-nav-group', newsroom: 'icon-nav-blog', store: 'icon-nav-shop', giftcards: 'icon-nav-giftcards' };
     const fillIcon = (box) => {
       if (box.firstChild) return true;
-      const li = document.querySelector(`.left-nav nav ul > ${rules.get(box.dataset.nav)}`);
+      const li = !document.querySelector('ul.left-col-list') && document.querySelector(`.left-nav nav ul > ${rules.get(box.dataset.nav)}`);
       const src = li && li.querySelector(':scope > a > span, :scope > button > span');
       if (src) box.appendChild(src.cloneNode(true));
       else if ((box.dataset.nav === 'promo' || box.dataset.nav === 'plus') && document.querySelector('ul.left-col-list')) {

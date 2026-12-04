@@ -27,6 +27,8 @@
     const it = OURS[key];
     const li = template.cloneNode(true);
     li.dataset.rtNav = key;
+    delete li.dataset.rtCore;
+    li.classList.remove('routility-old-core');
     li.classList.add('routility-injected', 'routility-oldnav-item');
     const a = li.querySelector(':scope > a');
     a.id = 'nav-routility-' + key;
@@ -43,7 +45,141 @@
     return li;
   }
 
+  const CORE = [
+    ['home', 'icon-nav-home', () => '/home', LT('Home'), 'a:is([href$="roblox.com/home"], [href="/home"])'],
+    ['profile', 'icon-nav-profile', (id) => '/users/' + id + '/profile', LT('Profile'), 'li:not(:first-child) > a:is([href$="/profile"], [data-rt-profile$="/profile"])'],
+    ['messages', 'icon-nav-message', () => '/my/messages/#!/inbox', LT('Messages'), 'a[href*="/my/messages"]'],
+    ['friends', 'icon-nav-friends', () => '/users/friends#!/friend-requests', LT('Friends'), 'a[href*="/users/friends"]'],
+    ['avatar', 'icon-nav-charactercustomizer', () => '/my/avatar', LT('Avatar'), 'li:not(.routility-sb-nav) > a[href*="/my/avatar"]'],
+    ['inventory', 'icon-nav-inventory', (id) => '/users/' + id + '/inventory', LT('Inventory'), 'a:is([href$="/inventory"], [data-rt-profile$="/inventory"])'],
+    ['trade', 'icon-nav-trade', () => '/trades', LT('Trade'), 'a:is([href$="roblox.com/trades"], [href="/trades"])'],
+    ['communities', 'icon-nav-group', () => '/communities', LT('Communities'), 'a[href$="/communities"]'],
+    ['newsroom', 'icon-nav-blog', () => 'https://blog.roblox.com', LT('Newsroom'), 'a[href*="blog.roblox.com"]'],
+    ['store', 'icon-nav-shop', () => 'https://www.amazon.com/roblox', LT('Official Store'), 'button:has(.icon-regular-building-store)'],
+    ['giftcards', 'icon-nav-giftcards', () => '/giftcards', LT('Buy Gift Cards'), 'a[href*="/giftcards"]'],
+  ];
+  const PROMO = 'li > :is(a[href*="/plus?referrals"], a[href*="/plus?days"], a[href="/plus"]:not(.text-title-large))';
+
+  const node = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+
+  function me() {
+    const m = document.querySelector('meta[name="user-data"]');
+    return m && m.dataset.userid ? { id: m.dataset.userid, name: m.dataset.name || '' } : null;
+  }
+
+  function badgeOf(a) {
+    const b = a && a.querySelector(':is(.foundation-web-badge, .foundation-web-status-indicator):not(.routility-fh-badge)');
+    return b ? b.textContent.trim() : '';
+  }
+
+  function setText(n, text) {
+    if (n.textContent !== text) n.textContent = text;
+  }
+
+  function shell(user) {
+    const host = document.getElementById('navigation-container');
+    if (!host) return null;
+    let box = document.getElementById('navigation');
+    if (box && !box.classList.contains('routility-old-left')) return null;
+    if (!box) {
+      box = node('div', 'rbx-left-col routility-injected routility-old-left');
+      box.id = 'navigation';
+      const top = node('ul');
+      const head = node('li', 'text-lead');
+      const a = node('a', 'text-overflow dynamic-overflow-container text-nav routility-old-me');
+      a.href = 'https://www.roblox.com/users/' + user.id + '/profile';
+      const pic = node('span', 'avatar avatar-headshot-xs');
+      pic.appendChild(node('span', 'thumbnail-2d-container avatar-card-image')).appendChild(node('img'));
+      a.append(pic, node('span', 'font-header-2 dynamic-ellipsis-item', user.name));
+      head.appendChild(a);
+      top.append(head, node('li', 'rbx-divider'));
+      const scroll = node('div', 'rbx-scrollbar');
+      scroll.appendChild(node('ul', 'left-col-list'));
+      box.append(top, scroll);
+      const anchor = document.getElementById('left-navigation-container');
+      if (anchor) anchor.after(box);
+      else host.appendChild(box);
+    }
+    return box;
+  }
+
+  function coreItem(key, icon, href, label) {
+    const li = node('li', 'routility-old-core');
+    li.dataset.rtCore = key;
+    const a = node('a', 'dynamic-overflow-container text-nav');
+    a.id = IDS[key];
+    a.href = /^https?:/.test(href) ? href : 'https://www.roblox.com' + href;
+    a.target = /^https?:/.test(href) ? '_blank' : '_self';
+    const holder = node('div');
+    holder.appendChild(node('span', icon));
+    a.append(holder, node('span', 'font-header-2 dynamic-ellipsis-item', label));
+    li.appendChild(a);
+    return li;
+  }
+
+  function build() {
+    const user = me();
+    const box = user && shell(user);
+    if (!box) return;
+    const ul = box.querySelector('ul.left-col-list');
+    const fresh = document.querySelector('.left-nav nav');
+    const img = box.querySelector('.routility-old-me img');
+    const src = fresh && fresh.querySelector(':scope > ul > li:first-child img');
+    if (src && src.src && img.src !== src.src) {
+      img.src = src.src;
+      img.alt = user.name;
+    }
+    for (const [key, icon, href, label, pick] of CORE) {
+      let li = ul.querySelector(`:scope > li[data-rt-core="${key}"]`);
+      if (!li) {
+        li = coreItem(key, icon, href(user.id), lt(label));
+        const prev = [...ul.children].reverse().find(n => n.dataset.rtCore);
+        if (prev) prev.after(li);
+        else ul.prepend(li);
+      }
+      const a = li.firstElementChild;
+      a.classList.toggle('active', key === 'home' ? /^\/home\/?$/i.test(location.pathname) : false);
+      const count = badgeOf(fresh && fresh.querySelector(pick));
+      let slot = a.querySelector(':scope > .dynamic-width-item');
+      if (!count) {
+        slot?.remove();
+        continue;
+      }
+      if (!slot) {
+        slot = node('div', 'dynamic-width-item align-right');
+        slot.appendChild(node('span', 'notification-blue notification'));
+        a.appendChild(slot);
+      }
+      const pill = slot.firstElementChild;
+      setText(pill, count);
+      if (pill.title !== count) pill.title = count;
+    }
+    const promo = fresh && fresh.querySelector(PROMO);
+    let up = ul.querySelector(':scope > li.rbx-upgrade-now');
+    if (!promo) {
+      up?.remove();
+      return;
+    }
+    if (!up) {
+      up = node('li', 'rbx-upgrade-now');
+      const a = node('a', 'btn-growth-md btn-secondary-md');
+      a.id = 'upgrade-now-button';
+      up.appendChild(a);
+      ul.appendChild(up);
+    }
+    const a = up.firstElementChild;
+    if (a.getAttribute('href') !== promo.getAttribute('href')) a.setAttribute('href', promo.getAttribute('href'));
+    setText(a, ((promo.querySelector('.text-truncate-end') || promo).textContent || '').trim() || 'Roblox Plus');
+  }
+
   function run() {
+    if (settings.oldLeftNav === true) build();
+    else document.querySelector('#navigation.routility-old-left')?.remove();
     const ul = document.querySelector('ul.left-col-list');
     if (!ul) return;
     const mine = [...ul.querySelectorAll(':scope > li.routility-oldnav-item')];

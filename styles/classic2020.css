@@ -711,6 +711,10 @@ html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapse
   }
 }
 
+html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapsed) #navigation.routility-old-left {
+  width: 200px !important;
+}
+
 html.routility-2017.routility-2020.routility-old-nav:not(.routility-nav-collapsed) .left-nav .padding-x-large {
   padding-left: 10px !important;
   padding-right: 10px !important;

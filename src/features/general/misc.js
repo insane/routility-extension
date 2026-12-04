@@ -199,9 +199,9 @@
   }
 
   function placeCollapse() {
-    const fresh = document.querySelector('.left-nav nav > ul');
-    const old = !fresh && document.querySelector('ul.left-col-list');
-    const list = fresh || old;
+    const old = document.querySelector('ul.left-col-list');
+    const fresh = !old && document.querySelector('.left-nav nav > ul');
+    const list = old || fresh;
     if (!list) return;
     const collapsed = document.documentElement.classList.contains('routility-nav-collapsed');
     let li = list.querySelector(':scope > li.routility-nav-collapse');
@@ -255,7 +255,7 @@
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     const watch = () => {
       if (collapseObserver !== obs) return;
-      const nav = document.querySelector('.left-nav') || document.querySelector('ul.left-col-list');
+      const nav = document.getElementById('navigation-container') || document.querySelector('.left-nav');
       if (!nav) { setTimeout(watch, 500); return; }
       obs.observe(nav, { childList: true, subtree: true });
       run();
@@ -839,8 +839,9 @@
 
   function qsPlace() {
     if (settings.quickSettings === false) return;
-    const nav = [...document.querySelectorAll('.left-nav nav')].find(n => n.querySelector('a[href$="/my/avatar"]'));
-    const host = nav ? nav.parentElement : document.querySelector('ul.left-col-list')?.parentElement;
+    const old = document.querySelector('ul.left-col-list');
+    const nav = !old && [...document.querySelectorAll('.left-nav nav')].find(n => n.querySelector('a[href$="/my/avatar"]'));
+    const host = nav ? nav.parentElement : old?.parentElement;
     if (!host || host.querySelector('.routility-quick')) return;
     const wantPrivacy = QS_ROWS.some(([, , k]) => settings[k] !== false);
     if (wantPrivacy && !qsData && !qsTried) {
