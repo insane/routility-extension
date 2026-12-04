@@ -1530,6 +1530,51 @@
     } };
   }]);
 
+  let verifiedToken = '';
+  async function verifiedKeys(items) {
+    const keys = new Set();
+    for (let i = 0; i < items.length; i += 100) {
+      const body = JSON.stringify({ items: items.slice(i, i + 100).map(x => ({ itemType: x.type, id: x.id })) });
+      for (let t = 0; t < 2; t++) {
+        let res;
+        try {
+          res = await oFetch.call(window, 'https://catalog.roblox.com/v1/catalog/items/details', { method: 'POST', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, verifiedToken ? { 'x-csrf-token': verifiedToken } : {}), body });
+        } catch {
+          return null;
+        }
+        if (res.status === 403 && res.headers.get('x-csrf-token')) {
+          verifiedToken = res.headers.get('x-csrf-token');
+          continue;
+        }
+        const d = res.ok ? await res.json().catch(() => null) : null;
+        if (!d || !Array.isArray(d.data)) return null;
+        for (const x of d.data) if (x.creatorHasVerifiedBadge) keys.add(x.itemType + '_' + x.id);
+        break;
+      }
+    }
+    return keys;
+  }
+
+  ROUTES.push(['GET', /^https:\/\/apis\.roblox\.com\/marketplace-widgets\/v1\/widgets\/web/i, (m, req) => {
+    if (!verifiedOnly()) return null;
+    const fake = { now: true, status: 500, body: {} };
+    const wait = (async () => {
+      const r = await oFetch.call(window, req.url, { credentials: 'include' }).catch(() => null);
+      const d = r && r.ok ? await r.json().catch(() => null) : null;
+      if (!d) return;
+      fake.status = 200;
+      fake.body = d;
+      const items = [];
+      for (const w of Object.values(d.widgets || {})) for (const x of (w && w.content) || []) if (x && x.type && x.id) items.push(x);
+      const keys = items.length ? await verifiedKeys(items) : null;
+      if (!keys) return;
+      for (const w of Object.values(d.widgets || {})) {
+        if (w && Array.isArray(w.content)) w.content = w.content.filter(x => !x || !x.type || !x.id || keys.has(x.type + '_' + x.id));
+      }
+    })().catch(() => {});
+    return { wait, fake };
+  }]);
+
   ROUTES.push(['POST', /^https:\/\/apis\.roblox\.com\/product-experimentation-platform\/v1\/projects\/1\/values/i, (m, req, body) => {
     if (!document.documentElement.classList.contains('routility-old-nav')) return null;
     if (!body || !body.layers || !body.layers['Website.Navigation']) return null;
