@@ -297,8 +297,7 @@
       }
       if (!b) {
         if (a === modern) {
-          const tpl = document.querySelector('.left-nav nav li:not(.routility-fh-nav):not(.routility-injected) > a :is(.foundation-web-status-indicator, .foundation-web-badge)');
-          b = tpl ? cleanClone(badgeBox(tpl, tpl.closest('a'))) : el('span', 'routility-fh-badge routility-fh-badge-own foundation-web-badge inline-flex items-center radius-circle height-600 padding-x-small bg-system-alert content-inverse-emphasis text-label-small');
+          b = el('span', 'routility-fh-badge routility-fh-badge-own foundation-web-badge inline-flex items-center radius-circle height-600 padding-x-small bg-system-alert content-inverse-emphasis text-label-small');
         } else {
           const tpl = document.querySelector('ul.left-col-list > li:not([data-rt-nav]) > a .notification-blue');
           b = tpl ? cleanClone(tpl.closest('.dynamic-width-item') || tpl) : el('span', 'routility-fh-badge notification-blue notification');
