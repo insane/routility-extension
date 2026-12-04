@@ -7,6 +7,16 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.3.8 (December 4, 2026)
+
+The Friend History counter stays in line after an update.
+
+**Fixed**
+
+```diff
+- Friend History: its counter in the sidebar stays in line with the others after RoUtility updates, instead of moving until you refresh.
+```
+
 ## 1.3.7 (December 2, 2026)
 
 RoUtility can post your trades, new limiteds and price alerts to Discord, the avatar sliders drag again, and Adjust Accessories and 3D previews work in Firefox.
