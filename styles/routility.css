@@ -16770,3 +16770,12 @@ button.routility-trusted-off {
   white-space: normal !important;
   line-height: 1.45;
 }
+
+.left-nav nav ul > li:has(> a > img) {
+  flex-shrink: 0;
+}
+
+.left-nav nav ul > li > a > img {
+  height: auto;
+  object-fit: contain;
+}

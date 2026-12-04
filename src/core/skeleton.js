@@ -402,7 +402,7 @@
   const serversPage = /^\/private-servers\/?$/i.test(location.pathname);
   if (serversPage) root.classList.add('routility-ps-page');
   const NAV = [
-    ['promo', 'li:has(> a[href*="/plus?referrals"], > a[href="/plus"]:not(.text-title-large), > button > .icon-regular-roblox-plus)'],
+    ['promo', 'li:has(> a:is([href*="/plus?referrals"], [href*="/plus?days"]), > a[href="/plus"]:not(.text-title-large), > button > .icon-regular-roblox-plus)'],
     ['home', 'li:has(> a:is([href$="roblox.com/home"], [href="/home"]))'],
     ['profile', 'li:not(:first-child):has(> a:is([href$="roblox.com/users/profile"], [data-rt-profile$="roblox.com/users/profile"], [href="/users/profile"], [data-rt-profile="/users/profile"]))'],
     ['plus', 'li:has(> a:is([href$="roblox.com/plus"], [href="/plus"].text-title-large))'],
