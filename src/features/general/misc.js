@@ -962,7 +962,7 @@
         }
         row.classList.remove('routility-quick-busy');
         paintSum();
-      }, 'routility-quick-dd');
+      }, 'routility-quick-dd routility-dropdown-down');
       control.dd = dd;
       controls.push(control);
       dd.querySelector('.input-dropdown-btn').classList.add('bg-shift-300', 'content-emphasis', 'text-label-small');
@@ -1003,7 +1003,7 @@
           if (chrome.runtime.lastError) return;
           chrome.storage.local.set({ routilitySettings: { ...(st.routilitySettings || {}), streamerMode: value === 'on' } });
         });
-      }, 'routility-quick-dd');
+      }, 'routility-quick-dd routility-dropdown-down');
       dd.querySelector('.input-dropdown-btn').classList.add('bg-shift-300', 'content-emphasis', 'text-label-small');
       row.dd = dd;
       row.append(qsIcon('lock-closed'), qsLabelEl(lt('Streamer Mode')), dd);
@@ -1050,7 +1050,7 @@
             row.classList.add('routility-quick-bad');
             qsToast(lt('Couldn’t change the Outfit Rotator. Try again.'), true);
           } else qsToast(value === 'on' ? lt('Outfit Rotator is on again.') : lt('Outfit Rotator stopped. Turn it back on here or in the avatar editor.'));
-        }, 'routility-quick-dd');
+        }, 'routility-quick-dd routility-dropdown-down');
         dd.querySelector('.input-dropdown-btn').classList.add('bg-shift-300', 'content-emphasis', 'text-label-small');
         row.dd = dd;
         row.append(qsIcon('clock'), qsLabelEl(lt('Outfit Rotator')), dd);

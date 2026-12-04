@@ -50,16 +50,20 @@
       menu.style.overflowY = '';
       menu.style.display = 'block';
       btn.setAttribute('aria-expanded', 'true');
-      const r = menu.getBoundingClientRect();
-      const w = wrap.getBoundingClientRect();
-      const below = window.innerHeight - r.top - 8;
-      const above = w.top - 12;
-      if (r.height > below) {
-        const up = above > below;
-        if (up) wrap.classList.add('routility-dropdown-up');
-        if (r.height > (up ? above : below)) {
-          menu.style.maxHeight = Math.max(120, Math.floor(up ? above : below)) + 'px';
-          menu.style.overflowY = 'auto';
+      if (wrap.classList.contains('routility-dropdown-down')) {
+        menu.scrollIntoView({ block: 'nearest' });
+      } else {
+        const r = menu.getBoundingClientRect();
+        const w = wrap.getBoundingClientRect();
+        const below = window.innerHeight - r.top - 8;
+        const above = w.top - 12;
+        if (r.height > below) {
+          const up = above > below;
+          if (up) wrap.classList.add('routility-dropdown-up');
+          if (r.height > (up ? above : below)) {
+            menu.style.maxHeight = Math.max(120, Math.floor(up ? above : below)) + 'px';
+            menu.style.overflowY = 'auto';
+          }
         }
       }
       const outside = (e) => { if (!wrap.contains(e.target)) close(); };
