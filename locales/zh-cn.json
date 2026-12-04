@@ -3863,5 +3863,11 @@
  "Market Cap, Existing & Sentiment": "市值、现存与市场情绪",
  "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "来自 routility.io 的更多信息：所有副本加起来值多少、还存在多少副本、估值团队对稀有物品的看法，以及他们关于价值的备注。",
  "Verified Creators Filter": "认证创作者筛选",
- "A Verified button next to the Marketplace filters. Turn it on and searches only show items from verified creators, so copies and low-effort uploads are left out. It stays on until you turn it off.": "在市场筛选旁添加“已验证”按钮。开启后，搜索只显示认证创作者的物品，过滤掉仿品和粗制滥造的上传。关闭之前会一直保持开启。"
+ "A Verified button next to the Marketplace filters. Turn it on and searches only show items from verified creators, so copies and low-effort uploads are left out. It stays on until you turn it off.": "在市场筛选旁添加“已验证”按钮。开启后，搜索只显示认证创作者的物品，过滤掉仿品和粗制滥造的上传。关闭之前会一直保持开启。",
+ "Sync": "同步",
+ "Synced": "已同步",
+ "Sync your Friend History, playtime and profile notes to your RoUtility account, show your RoUtility badge to other RoUtility users and use friend request messages. Signs in with Roblox in a popup, the same as the RoUtility Forum.": "将你的好友历史、游戏时长和个人资料备注同步到 RoUtility 账户，向其他 RoUtility 用户展示你的 RoUtility 徽章，并使用好友请求留言。和 RoUtility 论坛一样，在弹出窗口中用 Roblox 登录。",
+ "Sync your Friend History, playtime and profile notes to your RoUtility account so they come back if you reinstall or switch computers. Signs in with Roblox in a popup, the same as the RoUtility Forum.": "将你的好友历史、游戏时长和个人资料备注同步到 RoUtility 账户，重装或换电脑后也能找回。和 RoUtility 论坛一样，在弹出窗口中用 Roblox 登录。",
+ "Your Friend History, playtime and profile notes are synced to your RoUtility account. Last synced {ago}. Click to sync now.": "你的好友历史、游戏时长和个人资料备注已同步到 RoUtility 账户。上次同步 {ago}。点击立即同步。",
+ "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "你的好友历史、游戏时长和个人资料备注已同步到 RoUtility 账户。每隔几分钟同步一次。点击立即同步。"
 }

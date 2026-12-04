@@ -3863,5 +3863,11 @@
  "Market Cap, Existing & Sentiment": "時価総額・現存数・評価",
  "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "routility.ioの追加情報：全コピーを合わせた価値、現存するコピー数、レア品に対するバリューチームの評価、価値についてのメモ。",
  "Verified Creators Filter": "認証済みクリエイターフィルター",
- "A Verified button next to the Marketplace filters. Turn it on and searches only show items from verified creators, so copies and low-effort uploads are left out. It stays on until you turn it off.": "マーケットプレイスのフィルターの横に「認証済み」ボタンを追加します。オンにすると検索結果は認証済みクリエイターのアイテムだけになり、コピー品や手抜きのアップロードが表示されなくなります。オフにするまでオンのままです。"
+ "A Verified button next to the Marketplace filters. Turn it on and searches only show items from verified creators, so copies and low-effort uploads are left out. It stays on until you turn it off.": "マーケットプレイスのフィルターの横に「認証済み」ボタンを追加します。オンにすると検索結果は認証済みクリエイターのアイテムだけになり、コピー品や手抜きのアップロードが表示されなくなります。オフにするまでオンのままです。",
+ "Sync": "同期",
+ "Synced": "同期済み",
+ "Sync your Friend History, playtime and profile notes to your RoUtility account, show your RoUtility badge to other RoUtility users and use friend request messages. Signs in with Roblox in a popup, the same as the RoUtility Forum.": "フレンド履歴、プレイ時間、プロフィールメモをRoUtilityアカウントに同期し、ほかのRoUtilityユーザーにRoUtilityバッジを表示して、フレンドリクエストのメッセージを使えます。RoUtilityフォーラムと同じく、ポップアップでRobloxにサインインします。",
+ "Sync your Friend History, playtime and profile notes to your RoUtility account so they come back if you reinstall or switch computers. Signs in with Roblox in a popup, the same as the RoUtility Forum.": "フレンド履歴、プレイ時間、プロフィールメモをRoUtilityアカウントに同期して、再インストールやパソコンの変更後も元に戻せます。RoUtilityフォーラムと同じく、ポップアップでRobloxにサインインします。",
+ "Your Friend History, playtime and profile notes are synced to your RoUtility account. Last synced {ago}. Click to sync now.": "フレンド履歴、プレイ時間、プロフィールメモはRoUtilityアカウントに同期されています。最終同期: {ago}。クリックして今すぐ同期します。",
+ "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "フレンド履歴、プレイ時間、プロフィールメモはRoUtilityアカウントに同期されています。数分ごとに同期されます。クリックして今すぐ同期します。"
 }

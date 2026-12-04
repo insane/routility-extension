@@ -1764,13 +1764,21 @@
       if (!st.signedIn || String(st.userId) !== String(id)) {
         const [soc, saved] = await Promise.all([askBg({ type: 'socialState', me: id }), new Promise(r => chrome.storage.local.get('routilitySettings', x => r((x && x.routilitySettings) || {})))]);
         if (pairing) return;
-        if (saved.socialBadge !== false && soc && soc.me && soc.minor === false && !soc.verified) return set('in', lt('Verify'), lt('Verify with Roblox to show your RoUtility badge to other RoUtility users, use friend request messages and back up your playtime. Signs in with Roblox in a popup, the same as the RoUtility Forum.'), true);
+        if (saved.socialBadge !== false && soc && soc.me && soc.minor === false && !soc.verified) return set('in', lt('Sync'), lt('Sync your Friend History, playtime and profile notes to your RoUtility account, show your RoUtility badge to other RoUtility users and use friend request messages. Signs in with Roblox in a popup, the same as the RoUtility Forum.'), true);
       }
-      if (!st.signedIn) return set('in', lt('Back Up'), lt('Keep your playtime if you reinstall or switch computers. Signs in with Roblox in a popup, the same as the RoUtility Forum.'));
+      if (!st.signedIn) return set('in', lt('Sync'), lt('Sync your Friend History, playtime and profile notes to your RoUtility account so they come back if you reinstall or switch computers. Signs in with Roblox in a popup, the same as the RoUtility Forum.'));
       if (String(st.userId) !== String(id)) return set('off');
-      const synced = st.sync && st.sync.syncedAt ? Date.parse(st.sync.syncedAt) : 0;
-      set('done', lt('Backed Up'), synced ? lt('Backed up to your RoUtility account. Last synced {ago}. Click to sync now.', { ago: ago(synced) }) : lt('Backed up to your RoUtility account. It syncs every few minutes while you play. Click to sync now.'));
+      const other = await new Promise(r => chrome.storage.local.get(['routilityFriendLogSync', 'routilityNotesSync'], x => r(x || {})));
+      const at = (k) => Number((((other[k] || {})[String(id)]) || {}).at) || 0;
+      const synced = Math.max(st.sync && st.sync.syncedAt ? Date.parse(st.sync.syncedAt) || 0 : 0, at('routilityFriendLogSync'), at('routilityNotesSync'));
+      set('done', lt('Synced'), synced ? lt('Your Friend History, playtime and profile notes are synced to your RoUtility account. Last synced {ago}. Click to sync now.', { ago: ago(synced) }) : lt('Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.'));
     };
+    const syncAll = () => Promise.all([
+      askBg({ type: 'playtimeSyncNow' }),
+      askBg({ type: 'friendLogSync', force: true }),
+      askBg({ type: 'notesSync', force: true }),
+      askBg({ type: 'socialSync', force: true }),
+    ]);
     const stop = () => {
       clearTimeout(pollTimer);
       if (pairing) askBg({ type: 'forumSignInClose', pairing });
@@ -1788,7 +1796,7 @@
       }
       if (mode === 'done') {
         set('busy', lt('Syncing…'));
-        await askBg({ type: 'playtimeSyncNow' });
+        await syncAll();
         return paint();
       }
       set('busy', lt('Waiting for Roblox…'), lt('Finish signing in with Roblox in the popup. Click here to cancel.'));
@@ -1804,8 +1812,8 @@
           const done = pairing;
           pairing = null;
           askBg({ type: 'forumSignInClose', pairing: done });
-          set('busy', lt('Backing Up…'));
-          await askBg({ type: 'playtimeSyncNow' });
+          set('busy', lt('Syncing…'));
+          await syncAll();
           return paint();
         }
         if (r && r.status && r.status !== 404) return fail(lt('Didn’t Work, Try Again'));
@@ -1819,7 +1827,7 @@
         chrome.storage.onChanged.removeListener(onStore);
         return;
       }
-      if (area === 'local' && (changes.routilityForumAuth || changes.routilityPlaytimeSync || changes.routilitySocialAccounts || changes.routilitySettings)) paint();
+      if (area === 'local' && (changes.routilityForumAuth || changes.routilityPlaytimeSync || changes.routilityFriendLogSync || changes.routilityNotesSync || changes.routilitySocialAccounts || changes.routilitySettings)) paint();
     };
     chrome.storage.onChanged.addListener(onStore);
     paint();

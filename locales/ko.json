@@ -3863,5 +3863,11 @@
  "Market Cap, Existing & Sentiment": "시가총액, 현존 수, 평가",
  "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "routility.io의 추가 정보: 모든 사본을 합친 가치, 아직 남아 있는 사본 수, 레어 아이템에 대한 가치 팀의 평가와 가치에 대한 메모.",
  "Verified Creators Filter": "인증된 크리에이터 필터",
- "A Verified button next to the Marketplace filters. Turn it on and searches only show items from verified creators, so copies and low-effort uploads are left out. It stays on until you turn it off.": "마켓플레이스 필터 옆에 인증됨 버튼이 생겨요. 켜면 검색 결과에 인증된 크리에이터의 아이템만 나와서 복제품과 대충 만든 업로드가 빠져요. 끌 때까지 켜진 상태로 유지돼요."
+ "A Verified button next to the Marketplace filters. Turn it on and searches only show items from verified creators, so copies and low-effort uploads are left out. It stays on until you turn it off.": "마켓플레이스 필터 옆에 인증됨 버튼이 생겨요. 켜면 검색 결과에 인증된 크리에이터의 아이템만 나와서 복제품과 대충 만든 업로드가 빠져요. 끌 때까지 켜진 상태로 유지돼요.",
+ "Sync": "동기화",
+ "Synced": "동기화됨",
+ "Sync your Friend History, playtime and profile notes to your RoUtility account, show your RoUtility badge to other RoUtility users and use friend request messages. Signs in with Roblox in a popup, the same as the RoUtility Forum.": "친구 기록, 플레이 시간, 프로필 메모를 RoUtility 계정에 동기화하고, 다른 RoUtility 사용자에게 RoUtility 배지를 보여 주고, 친구 요청 메시지를 사용할 수 있어요. RoUtility 포럼과 같이 팝업에서 Roblox로 로그인해요.",
+ "Sync your Friend History, playtime and profile notes to your RoUtility account so they come back if you reinstall or switch computers. Signs in with Roblox in a popup, the same as the RoUtility Forum.": "친구 기록, 플레이 시간, 프로필 메모를 RoUtility 계정에 동기화해서 다시 설치하거나 컴퓨터를 바꿔도 되돌릴 수 있어요. RoUtility 포럼과 같이 팝업에서 Roblox로 로그인해요.",
+ "Your Friend History, playtime and profile notes are synced to your RoUtility account. Last synced {ago}. Click to sync now.": "친구 기록, 플레이 시간, 프로필 메모가 RoUtility 계정에 동기화되어 있어요. 마지막 동기화 {ago}. 클릭하면 지금 동기화해요.",
+ "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "친구 기록, 플레이 시간, 프로필 메모가 RoUtility 계정에 동기화되어 있어요. 몇 분마다 동기화돼요. 클릭하면 지금 동기화해요."
 }
