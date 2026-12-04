@@ -3861,5 +3861,7 @@
  "Bad": "差",
  "Notes": "备注",
  "Market Cap, Existing & Sentiment": "市值、现存与市场情绪",
- "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "来自 routility.io 的更多信息：所有副本加起来值多少、还存在多少副本、估值团队对稀有物品的看法，以及他们关于价值的备注。"
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "来自 routility.io 的更多信息：所有副本加起来值多少、还存在多少副本、估值团队对稀有物品的看法，以及他们关于价值的备注。",
+ "Verified Creators Filter": "认证创作者筛选",
+ "A Verified button next to the Marketplace filters. Turn it on and searches only show items from verified creators, so copies and low-effort uploads are left out. It stays on until you turn it off.": "在市场筛选旁添加“已验证”按钮。开启后，搜索只显示认证创作者的物品，过滤掉仿品和粗制滥造的上传。关闭之前会一直保持开启。"
 }

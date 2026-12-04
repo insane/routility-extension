@@ -3861,5 +3861,7 @@
  "Bad": "悪い",
  "Notes": "メモ",
  "Market Cap, Existing & Sentiment": "時価総額・現存数・評価",
- "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "routility.ioの追加情報：全コピーを合わせた価値、現存するコピー数、レア品に対するバリューチームの評価、価値についてのメモ。"
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "routility.ioの追加情報：全コピーを合わせた価値、現存するコピー数、レア品に対するバリューチームの評価、価値についてのメモ。",
+ "Verified Creators Filter": "認証済みクリエイターフィルター",
+ "A Verified button next to the Marketplace filters. Turn it on and searches only show items from verified creators, so copies and low-effort uploads are left out. It stays on until you turn it off.": "マーケットプレイスのフィルターの横に「認証済み」ボタンを追加します。オンにすると検索結果は認証済みクリエイターのアイテムだけになり、コピー品や手抜きのアップロードが表示されなくなります。オフにするまでオンのままです。"
 }

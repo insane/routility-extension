@@ -4022,5 +4022,7 @@
  "Bad": "Kötü",
  "Notes": "Notlar",
  "Market Cap, Existing & Sentiment": "Piyasa değeri, mevcut ve görüş",
- "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "routility.io’dan daha fazla satır: tüm kopyaların toplam değeri, kaç kopyanın hâlâ var olduğu, değer ekibinin nadir eşyalar hakkındaki görüşü ve değer hakkındaki notları."
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "routility.io’dan daha fazla satır: tüm kopyaların toplam değeri, kaç kopyanın hâlâ var olduğu, değer ekibinin nadir eşyalar hakkındaki görüşü ve değer hakkındaki notları.",
+ "Verified Creators Filter": "Doğrulanmış Yaratıcı Filtresi",
+ "A Verified button next to the Marketplace filters. Turn it on and searches only show items from verified creators, so copies and low-effort uploads are left out. It stays on until you turn it off.": "Pazar Yeri filtrelerinin yanında bir Doğrulanmış düğmesi. Açtığında aramalar yalnızca doğrulanmış yaratıcıların eşyalarını gösterir, kopyalar ve özensiz yüklemeler çıkmaz. Kapatana kadar açık kalır."
 }

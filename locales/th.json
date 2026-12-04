@@ -3861,5 +3861,7 @@
  "Bad": "ไม่ดี",
  "Notes": "บันทึก",
  "Market Cap, Existing & Sentiment": "มูลค่าตลาด ที่มีอยู่ และความเห็น",
- "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "ข้อมูลเพิ่มเติมจาก routility.io: มูลค่ารวมของทุกชิ้น จำนวนชิ้นที่ยังมีอยู่ ความเห็นของทีมประเมินราคาต่อไอเท็มหายาก และบันทึกเกี่ยวกับมูลค่า"
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "ข้อมูลเพิ่มเติมจาก routility.io: มูลค่ารวมของทุกชิ้น จำนวนชิ้นที่ยังมีอยู่ ความเห็นของทีมประเมินราคาต่อไอเท็มหายาก และบันทึกเกี่ยวกับมูลค่า",
+ "Verified Creators Filter": "ตัวกรองครีเอเตอร์ที่ยืนยันแล้ว",
+ "A Verified button next to the Marketplace filters. Turn it on and searches only show items from verified creators, so copies and low-effort uploads are left out. It stays on until you turn it off.": "ปุ่มยืนยันแล้วข้างตัวกรองของมาร์เก็ตเพลส เปิดแล้วผลการค้นหาจะแสดงเฉพาะไอเทมจากครีเอเตอร์ที่ยืนยันแล้ว ไม่มีของก๊อปหรือของที่ทำลวก ๆ และจะเปิดอยู่จนกว่าคุณจะปิด"
 }

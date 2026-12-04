@@ -4022,5 +4022,7 @@
  "Bad": "Malo",
  "Notes": "Notas",
  "Market Cap, Existing & Sentiment": "Capitalización, existentes y sentimiento",
- "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "Más filas de routility.io: cuánto valen todas las copias juntas, cuántas copias siguen existiendo, el sentimiento del equipo de valores sobre los raros y sus notas sobre el valor."
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "Más filas de routility.io: cuánto valen todas las copias juntas, cuántas copias siguen existiendo, el sentimiento del equipo de valores sobre los raros y sus notas sobre el valor.",
+ "Verified Creators Filter": "Filtro de creadores verificados",
+ "A Verified button next to the Marketplace filters. Turn it on and searches only show items from verified creators, so copies and low-effort uploads are left out. It stays on until you turn it off.": "Un botón Verificado junto a los filtros del Marketplace. Actívalo y las búsquedas solo muestran objetos de creadores verificados, sin copias ni subidas de poco esfuerzo. Sigue activo hasta que lo desactives."
 }

@@ -3861,5 +3861,7 @@
  "Bad": "Kém",
  "Notes": "Ghi chú",
  "Market Cap, Existing & Sentiment": "Vốn hóa, còn tồn tại và đánh giá",
- "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "Thêm thông tin từ routility.io: tổng giá trị của mọi bản, số bản còn tồn tại, đánh giá của đội định giá về món hiếm và ghi chú của họ về giá trị."
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "Thêm thông tin từ routility.io: tổng giá trị của mọi bản, số bản còn tồn tại, đánh giá của đội định giá về món hiếm và ghi chú của họ về giá trị.",
+ "Verified Creators Filter": "Bộ lọc nhà sáng tạo đã xác minh",
+ "A Verified button next to the Marketplace filters. Turn it on and searches only show items from verified creators, so copies and low-effort uploads are left out. It stays on until you turn it off.": "Nút Đã xác minh cạnh bộ lọc của Marketplace. Bật lên thì kết quả tìm kiếm chỉ có vật phẩm của nhà sáng tạo đã xác minh, không còn hàng nhái hay đồ làm qua loa. Nút vẫn bật cho đến khi bạn tắt."
 }

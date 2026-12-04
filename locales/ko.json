@@ -3861,5 +3861,7 @@
  "Bad": "나쁨",
  "Notes": "메모",
  "Market Cap, Existing & Sentiment": "시가총액, 현존 수, 평가",
- "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "routility.io의 추가 정보: 모든 사본을 합친 가치, 아직 남아 있는 사본 수, 레어 아이템에 대한 가치 팀의 평가와 가치에 대한 메모."
+ "More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.": "routility.io의 추가 정보: 모든 사본을 합친 가치, 아직 남아 있는 사본 수, 레어 아이템에 대한 가치 팀의 평가와 가치에 대한 메모.",
+ "Verified Creators Filter": "인증된 크리에이터 필터",
+ "A Verified button next to the Marketplace filters. Turn it on and searches only show items from verified creators, so copies and low-effort uploads are left out. It stays on until you turn it off.": "마켓플레이스 필터 옆에 인증됨 버튼이 생겨요. 켜면 검색 결과에 인증된 크리에이터의 아이템만 나와서 복제품과 대충 만든 업로드가 빠져요. 끌 때까지 켜진 상태로 유지돼요."
 }

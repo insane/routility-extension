@@ -1486,6 +1486,50 @@
     } };
   }]);
 
+  const verifiedOnly = () => {
+    try { return /^\/catalog\/?$/i.test(location.pathname) && localStorage.getItem('routilityVerifiedOnly') === '1'; } catch { return false; }
+  };
+
+  async function catalogPage(href) {
+    let r = null;
+    try { r = await oFetch.call(window, href, { credentials: 'include' }); } catch {}
+    if (!r || !r.ok) return null;
+    const d = await r.json().catch(() => null);
+    return d && Array.isArray(d.data) ? d : null;
+  }
+
+  ROUTES.push(['GET', /^https:\/\/catalog\.roblox\.com\/v2\/search\/items\/details\?/i, (m, req) => {
+    if (!verifiedOnly()) return null;
+    const want = Math.min(120, Number(new URL(req.url).searchParams.get('limit')) || 30);
+    const box = { extra: [], cursor: undefined };
+    const fill = (async () => {
+      const first = await catalogPage(req.url);
+      if (!first) return;
+      let next = first.nextPageCursor;
+      let got = first.data.filter(x => x.creatorHasVerifiedBadge).length;
+      for (let i = 0; i < 4 && next && got < want; i++) {
+        const u = new URL(req.url);
+        u.searchParams.set('cursor', next);
+        const d = await catalogPage(u.href);
+        if (!d) break;
+        const mine = d.data.filter(x => x.creatorHasVerifiedBadge);
+        box.extra.push(...mine);
+        got += mine.length;
+        next = d.nextPageCursor;
+        box.cursor = next || null;
+      }
+    })().catch(() => {});
+    const wait = Promise.race([fill, new Promise(r => setTimeout(r, 6000))]);
+    return { wait, edit: (t) => {
+      const d = parse(t);
+      if (!d || !Array.isArray(d.data)) return t;
+      const seen = new Set();
+      d.data = d.data.concat(box.extra).filter(x => x.creatorHasVerifiedBadge && !seen.has(catalogItemKey(x)) && seen.add(catalogItemKey(x)));
+      if (box.cursor !== undefined) d.nextPageCursor = box.cursor;
+      return JSON.stringify(d);
+    } };
+  }]);
+
   ROUTES.push(['POST', /^https:\/\/apis\.roblox\.com\/product-experimentation-platform\/v1\/projects\/1\/values/i, (m, req, body) => {
     if (!document.documentElement.classList.contains('routility-old-nav')) return null;
     if (!body || !body.layers || !body.layers['Website.Navigation']) return null;
