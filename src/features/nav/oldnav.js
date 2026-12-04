@@ -94,7 +94,14 @@
       const a = node('a', 'text-overflow dynamic-overflow-container text-nav routility-old-me');
       a.href = 'https://www.roblox.com/users/' + user.id + '/profile';
       const pic = node('span', 'avatar avatar-headshot-xs');
-      pic.appendChild(node('span', 'thumbnail-2d-container avatar-card-image')).appendChild(node('img'));
+      const img = pic.appendChild(node('span', 'thumbnail-2d-container avatar-card-image')).appendChild(node('img'));
+      try {
+        const saved = localStorage.getItem('routilityOldNavHead:' + user.id);
+        if (saved) {
+          img.src = saved;
+          img.alt = user.name;
+        }
+      } catch {}
       a.append(pic, node('span', 'font-header-2 dynamic-ellipsis-item', user.name));
       head.appendChild(a);
       top.append(head, node('li', 'rbx-divider'));
@@ -133,6 +140,7 @@
     if (src && src.src && img.src !== src.src) {
       img.src = src.src;
       img.alt = user.name;
+      try { localStorage.setItem('routilityOldNavHead:' + user.id, src.src); } catch {}
     }
     for (const [key, icon, href, label, pick] of CORE) {
       let li = ul.querySelector(`:scope > li[data-rt-core="${key}"]`);
