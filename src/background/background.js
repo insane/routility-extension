@@ -147,11 +147,33 @@ const ADMIN_KEY = 'routilityAdminCache';
 const ADMIN_TTL = 7 * 24 * 60 * 60 * 1000;
 const adminInFlight = new Map();
 
+let adminToken = '';
+let adminPauseUntil = 0;
+async function robloxAdminAsk(id) {
+  const body = JSON.stringify({ profileId: String(id), profileType: 'User', components: [{ component: 'UserProfileHeader' }] });
+  for (let t = 0; t < 8; t++) {
+    const wait = adminPauseUntil - Date.now();
+    if (wait > 0) await new Promise(r => setTimeout(r, wait));
+    const r = await fetch('https://apis.roblox.com/profile-platform-api/v1/profiles/get', { method: 'POST', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, adminToken ? { 'x-csrf-token': adminToken } : {}), body });
+    if (r.status === 403 && r.headers.get('x-csrf-token')) {
+      adminToken = r.headers.get('x-csrf-token');
+      continue;
+    }
+    if (r.status === 429) {
+      adminPauseUntil = Math.max(adminPauseUntil, Date.now() + (Number(r.headers.get('retry-after')) || 2) * 1000);
+      continue;
+    }
+    if (!r.ok) return null;
+    const d = await r.json().catch(() => null);
+    const head = d && d.components && d.components.UserProfileHeader;
+    return head && typeof head.isRobloxAdmin === 'boolean' ? head.isRobloxAdmin : null;
+  }
+  return null;
+}
+
 async function robloxAdmin(id) {
   if (adminInFlight.has(id)) return adminInFlight.get(id);
-  const job = fetch(`https://accountinformation.roblox.com/v1/users/${id}/roblox-badges`, { credentials: 'omit' })
-    .then(r => (r.ok ? r.json() : null))
-    .then(list => (Array.isArray(list) ? list.some(b => b && b.id === 1) : null))
+  const job = robloxAdminAsk(id)
     .catch(() => null)
     .finally(() => adminInFlight.delete(id));
   adminInFlight.set(id, job);
