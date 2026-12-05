@@ -56,11 +56,24 @@
     const online = [];
     let checked = 0;
     let unknown = 0;
-    let cursor = '';
-    do {
-      const url = `https://groups.roblox.com/v1/groups/${gid}/users?limit=100&sortOrder=Asc&cursor=${encodeURIComponent(cursor)}`;
-      const members = await json(url, null, signal, onWait);
+    let gap = 0;
+    const page = (cursor) => {
+      const job = json(`https://groups.roblox.com/v1/groups/${gid}/users?limit=100&sortOrder=Asc&cursor=${encodeURIComponent(cursor)}`, null, signal, onWait);
+      job.catch(() => {});
+      return job;
+    };
+    let next = page('');
+    while (next) {
+      const members = await next;
+      next = null;
       if (!Array.isArray(members?.data)) throw new Error('Invalid member list');
+      const cursor = members.nextPageCursor;
+      if (cursor != null && typeof cursor !== 'string') throw new Error('Invalid member cursor');
+      if (cursor) {
+        if (cursors.has(cursor)) throw new Error('Repeated member cursor');
+        cursors.add(cursor);
+        next = page(cursor);
+      }
       const batch = members.data.filter(member => {
         const id = member.user?.userId;
         if (!Number.isSafeInteger(id) || id <= 0) throw new Error('Invalid member');
@@ -70,10 +83,13 @@
       });
       for (let i = 0; i < batch.length; i += 50) {
         const part = batch.slice(i, i + 50);
+        const wait = gap - Date.now();
+        if (wait > 0) await pause(wait, signal);
         const data = await json('https://presence.roblox.com/v1/presence/users', {
           method: 'POST', headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ userIds: part.map(member => member.user.userId) }),
         }, signal, onWait);
+        gap = Date.now() + 750;
         if (!Array.isArray(data?.userPresences)) throw new Error('Invalid presence list');
         const presence = new Map(data.userPresences.map(p => [p.userId, p]));
         for (const member of part) {
@@ -84,16 +100,8 @@
         checked += part.length;
         signal.throwIfAborted();
         onProgress({ checked, unknown, online });
-        if (i + 50 < batch.length) await pause(750, signal);
       }
-      cursor = members.nextPageCursor;
-      if (cursor != null && typeof cursor !== 'string') throw new Error('Invalid member cursor');
-      if (cursor) {
-        if (cursors.has(cursor)) throw new Error('Repeated member cursor');
-        cursors.add(cursor);
-        await pause(750, signal);
-      }
-    } while (cursor);
+    }
     signal.throwIfAborted();
     return { checked, unknown, online };
   }
