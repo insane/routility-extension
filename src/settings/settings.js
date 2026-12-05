@@ -2495,9 +2495,11 @@
         chrome.storage.local.set({ routilityThemeSlots: slots });
         paintPresets();
       };
+      const free = slots.findIndex(x => !x);
       for (let i = 0; i < SLOT_COUNT; i++) {
         const slot = slots[i];
         const name = lt('Slot {n}', { n: i + 1 });
+        if (!slot && i !== free) continue;
         if (!slot) {
           const empty = el('button', 'routility-theme-preset routility-theme-slot-empty relative clip group/interactable cursor-pointer radius-medium text-label-medium content-muted');
           empty.type = 'button';
@@ -2527,7 +2529,7 @@
       presetBar.append(el('span', 'text-label-medium content-emphasis', lt('Presets')), main, mine);
     };
 
-    const SLOT_COUNT = 5;
+    const SLOT_COUNT = 20;
     let slots = Array(SLOT_COUNT).fill(null);
     const syncOn = (s) => section.classList.toggle('routility-theme-off', !(s || {}).customTheme);
     syncOn(settings);
@@ -3614,7 +3616,7 @@
     const PREFS = {
       routilityNavLayout: (v) => isObj(v) && (!v.order || Array.isArray(v.order)) && (!v.hidden || Array.isArray(v.hidden)),
       routilityServerLayout: (v) => isObj(v) && (!v.order || Array.isArray(v.order)) && (!v.hidden || Array.isArray(v.hidden)),
-      routilityThemeSlots: (v) => Array.isArray(v) && v.length <= 5 && v.every(x => x === null || (isObj(x) && isObj(x.colors) && Object.values(x.colors).every(c => typeof c === 'string' && c.length <= 40) && (x.fx === undefined || (typeof x.fx === 'string' && x.fx.length <= 20)) && ['blur', 'tint', 'see', 'round'].every(k => x[k] === undefined || Number.isFinite(x[k])))),
+      routilityThemeSlots: (v) => Array.isArray(v) && v.length <= 20 && v.every(x => x === null || (isObj(x) && isObj(x.colors) && Object.values(x.colors).every(c => typeof c === 'string' && c.length <= 40) && (x.fx === undefined || (typeof x.fx === 'string' && x.fx.length <= 20)) && ['blur', 'tint', 'see', 'round'].every(k => x[k] === undefined || Number.isFinite(x[k])))),
       routilityNavCollapsed: (v) => typeof v === 'boolean',
       routilityLayouts: isObj,
       routilityHomeLayout: (v) => isObj(v) || Array.isArray(v),
