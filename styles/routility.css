@@ -16797,3 +16797,35 @@ button.routility-trusted-off {
   height: auto;
   object-fit: contain;
 }
+
+.stacked-play-buttons-container:has(> .playtest-play-button) {
+  position: relative;
+  height: auto !important;
+}
+
+.stacked-play-buttons-container:has(> .playtest-play-button) [data-testid="play-button"] {
+  background: linear-gradient(110deg, var(--rt-play-bg, rgb(15, 143, 230)) 50%, var(--rt-test-bg, rgba(208, 217, 251, .12)) 50%) !important;
+}
+
+.stacked-play-buttons-container > .playtest-play-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(50% + 11px) !important;
+  height: 60px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0 12px 12px 0;
+  background: transparent !important;
+  font-size: 0;
+  clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.stacked-play-buttons-container > .playtest-play-button:hover {
+  background: var(--color-state-hover, rgba(255, 255, 255, .06)) !important;
+}
+
+.stacked-play-buttons-container:has(> .playtest-play-button) [data-testid="play-button"] > [data-testid="foundation-web-state-layer"] {
+  clip-path: polygon(0 0, calc(50% + 11px) 0, calc(50% - 11px) 100%, 0 100%);
+}

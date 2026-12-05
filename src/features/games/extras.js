@@ -1959,6 +1959,25 @@
     const label = () => {
       const btn = document.querySelector('[data-testid="play-button"]');
       const host = btn?.parentElement;
+      const anchor = host?.closest('.stacked-play-buttons-container') || host;
+      const test = anchor?.querySelector(':scope > .playtest-play-button');
+      if (test && !test.classList.contains('routility-playtest')) {
+        const probe = (cls) => {
+          const n = document.body.appendChild(el('button', cls));
+          n.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none';
+          const c = getComputedStyle(n).backgroundColor;
+          n.remove();
+          return c;
+        };
+        anchor.style.setProperty('--rt-play-bg', probe('bg-action-emphasis'));
+        anchor.style.setProperty('--rt-test-bg', probe('btn-control-lg'));
+        test.classList.add('routility-playtest');
+        test.dataset.rtTip = lt('Preview');
+        test.setAttribute('aria-label', lt('Preview'));
+        btn.dataset.rtTip = lt('Play');
+        btn.rtTipRect = (r) => ({ left: r.left, width: r.width / 2, top: r.top, bottom: r.bottom });
+        test.rtTipRect = (r) => ({ left: r.left + 11, width: r.width - 11, top: r.top, bottom: r.bottom });
+      }
       let tag = document.querySelector('.routility-play-region');
       const want = wanted();
       const avoid = avoiding();
@@ -1970,7 +1989,10 @@
       const groups = regionGroups();
       const g = !want || want === 'auto' ? null : groups.get(want);
       const key = [want, avoid ? 1 : 0, p.centers && p.centers.size ? 1 : 0, g ? g.servers : -1].join('|');
-      if (tag && tag.dataset.key === key && tag.isConnected) return;
+      if (tag && tag.dataset.key === key && tag.isConnected) {
+        if (tag.previousElementSibling !== anchor) anchor.after(tag);
+        return;
+      }
       tag?.remove();
       tag = el('button', 'routility-injected routility-play-region relative clip group/interactable flex items-center radius-circle stroke-none bg-shift-300 content-action-utility text-label-small');
       tag.type = 'button';
@@ -1998,7 +2020,7 @@
       tag.appendChild(caret);
       tag.setAttribute('aria-label', lt('Server region for Play'));
       tag.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openMenu(tag); });
-      host.after(tag);
+      anchor.after(tag);
     };
     p.playLabel = label;
     const PRESS = ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'];

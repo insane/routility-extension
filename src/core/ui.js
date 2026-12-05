@@ -291,11 +291,12 @@
     document.body.appendChild(tipEl);
     arrow.style[above ? 'borderTopColor' : 'borderBottomColor'] = getComputedStyle(inner).backgroundColor;
     const r = target.getBoundingClientRect();
+    const at = typeof target.rtTipRect === 'function' ? target.rtTipRect(r) : r;
     const w = tipEl.offsetWidth;
-    const left = Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, r.left + r.width / 2 - w / 2));
+    const left = Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, at.left + at.width / 2 - w / 2));
     tipEl.style.left = Math.round(left) + 'px';
-    tipEl.style.top = Math.round(above ? r.top - tipEl.offsetHeight - 2 : r.bottom + 2) + 'px';
-    arrow.style.left = Math.round(r.left + r.width / 2 - left - 5) + 'px';
+    tipEl.style.top = Math.round(above ? at.top - tipEl.offsetHeight - 2 : at.bottom + 2) + 'px';
+    arrow.style.left = Math.round(at.left + at.width / 2 - left - 5) + 'px';
     tipWatch = setInterval(() => {
       const t = tipFor;
       const now = t && t.isConnected ? t.getBoundingClientRect() : null;
