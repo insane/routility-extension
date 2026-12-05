@@ -1,34 +1,34 @@
 RoUtility includes the following third-party software.
 
 three.js
-  Files: lib/three.module.js, lib/three.core.js
+  Files: vendor/three.module.js, vendor/three.core.js
   Source: https://github.com/mrdoob/three.js (r186)
-  License: MIT, full text in lib/three.LICENSE
+  License: MIT, full text in vendor/three.LICENSE
   Copyright © 2010-2026 three.js authors
 
 Draco 3D geometry decoder
-  Files: lib/draco_wasm_wrapper.js, lib/draco_decoder.wasm
+  Files: vendor/draco_wasm_wrapper.js, vendor/draco_decoder.wasm
   Source: https://github.com/google/draco (as distributed with three.js, examples/jsm/libs/draco)
-  License: Apache License 2.0, full text in lib/draco.LICENSE
+  License: Apache License 2.0, full text in vendor/draco.LICENSE
   Copyright 2017 The Draco Authors
   The files are redistributed unmodified.
 
 flag-icons
-  Files: flags/*.svg
+  Files: assets/flags/*.svg
   Source: https://github.com/lipis/flag-icons
-  License: MIT, full text in flags/LICENSE
+  License: MIT, full text in assets/flags/LICENSE
 
 Source Sans 3
-  Files: fonts/SourceSans3-Light.woff2, fonts/SourceSans3-Regular.woff2, fonts/SourceSans3-Semibold.woff2
+  Files: assets/fonts/SourceSans3-Light.woff2, assets/fonts/SourceSans3-Regular.woff2, assets/fonts/SourceSans3-Semibold.woff2
   Source: https://github.com/adobe-fonts/source-sans (3.052R)
-  License: SIL Open Font License 1.1, full text in fonts/LICENSE.md
+  License: SIL Open Font License 1.1, full text in assets/fonts/LICENSE.md
   Copyright 2010-2024 Adobe, with Reserved Font Name 'Source'
   The files are redistributed unmodified.
 
 Material Icons
   Files: the dollar sign icon in styles/routility.css and src/features/trading/trades.js ("attach_money")
   Source: https://github.com/google/material-design-icons
-  License: Apache License 2.0, full text in vendor/draco.LICENSE
+  License: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0 (the same text is in vendor/draco.LICENSE)
   Copyright Google LLC
 
 Roblox badge images
