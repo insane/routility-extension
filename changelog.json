@@ -7,11 +7,12 @@
   },
   "releases": [
     {
-      "version": "1.3.9",
-      "date": "2026-12-04",
-      "summary": "Pages load faster, Verify is now Sync, trade proofs include RoUtility’s Value, Marketplace search can show only verified creators, and Old Sidebar works again.",
+      "version": "1.4.0",
+      "date": "2026-12-05",
+      "summary": "Pages load faster, RoUtility is about 40% smaller, Verify is now Sync, trade proofs include RoUtility’s Value, Marketplace search can show only verified creators, and Old Sidebar works again.",
       "changes": [
         { "type": "new", "text": "Verified Creators Filter (Marketplace): a Verified button next to the Marketplace filters shows only items from verified creators, on searches and the Marketplace front page, and fills each page from the next ones so results don’t come up short." },
+        { "type": "improved", "text": "Smaller download: RoUtility is about 40% smaller to download and install, with the same features." },
         { "type": "improved", "text": "Faster pages: Roblox’s own requests no longer wait for RoUtility’s extra lookups, the trade window inventory loads sooner, and Recently Updated and Friends since show without waiting. Friend lists, item owners and the classic profile also show sooner, and Online Members scans in communities go faster." },
         { "type": "improved", "text": "Sync (Home): Verify and Back Up are now one Sync button. Once you’re signed in it says Synced, and clicking it syncs your Friend History, playtime, profile notes and RoUtility badge together." },
         { "type": "improved", "text": "Trade Proof: the values line now shows RoUtility’s Value next to the USD, like 91.2k ($312) v 86k ($269) (5.2k op), the format value-requests asks for." },

@@ -7,9 +7,9 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
-## 1.3.9 (December 4, 2026)
+## 1.4.0 (December 5, 2026)
 
-Pages load faster, Verify is now Sync, trade proofs include RoUtility’s Value, Marketplace search can show only verified creators, and Old Sidebar works again.
+Pages load faster, RoUtility is about 40% smaller, Verify is now Sync, trade proofs include RoUtility’s Value, Marketplace search can show only verified creators, and Old Sidebar works again.
 
 **New**
 
@@ -20,6 +20,7 @@ Pages load faster, Verify is now Sync, trade proofs include RoUtility’s Value,
 **Improved**
 
 ```diff
++ Smaller download: RoUtility is about 40% smaller to download and install, with the same features.
 + Faster pages: Roblox’s own requests no longer wait for RoUtility’s extra lookups, the trade window inventory loads sooner, and Recently Updated and Friends since show without waiting. Friend lists, item owners and the classic profile also show sooner, and Online Members scans in communities go faster.
 + Sync (Home): Verify and Back Up are now one Sync button. Once you’re signed in it says Synced, and clicking it syncs your Friend History, playtime, profile notes and RoUtility badge together.
 + Trade Proof: the values line now shows RoUtility’s Value next to the USD, like 91.2k ($312) v 86k ($269) (5.2k op), the format value-requests asks for.
