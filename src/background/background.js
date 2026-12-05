@@ -149,6 +149,17 @@ const adminInFlight = new Map();
 
 let adminToken = '';
 let adminPauseUntil = 0;
+async function localeDict(lang) {
+  const get = (file) => fetch(chrome.runtime.getURL(file)).then(r => (r.ok ? r.json() : null));
+  const data = await get(`locales/${lang}.json`);
+  if (!Array.isArray(data)) return data;
+  const keys = await get('locales/keys.json');
+  if (!Array.isArray(keys)) return null;
+  const dict = {};
+  keys.forEach((k, i) => { if (data[i] != null) dict[k] = data[i]; });
+  return dict;
+}
+
 async function robloxAdminAsk(id) {
   const body = JSON.stringify({ profileId: String(id), profileType: 'User', components: [{ component: 'UserProfileHeader' }] });
   for (let t = 0; t < 8; t++) {
@@ -832,7 +843,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       sendResponse(null);
       return false;
     }
-    fetch(chrome.runtime.getURL(`locales/${lang}.json`)).then(r => (r.ok ? r.json() : null)).then(sendResponse, () => sendResponse(null));
+    localeDict(lang).then(sendResponse, () => sendResponse(null));
     return true;
   }
   if (msg.type === 'botFeatures') {

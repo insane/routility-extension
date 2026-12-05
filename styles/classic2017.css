@@ -1,20 +1,20 @@
 @font-face {
-  font-family: "RoUtility Source Sans";
-  src: url("../assets/fonts/SourceSans3-Light.woff2") format("woff2");
+  font-family: "RoUtility Classic Sans";
+  src: url("../assets/fonts/RoUtilityClassicSans-Light.woff2") format("woff2");
   font-weight: 100 300;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "RoUtility Source Sans";
-  src: url("../assets/fonts/SourceSans3-Regular.woff2") format("woff2");
+  font-family: "RoUtility Classic Sans";
+  src: url("../assets/fonts/RoUtilityClassicSans-Regular.woff2") format("woff2");
   font-weight: 400 500;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "RoUtility Source Sans";
-  src: url("../assets/fonts/SourceSans3-Semibold.woff2") format("woff2");
+  font-family: "RoUtility Classic Sans";
+  src: url("../assets/fonts/RoUtilityClassicSans-Semibold.woff2") format("woff2");
   font-weight: 600 900;
   font-display: swap;
 }
@@ -97,7 +97,7 @@ html.routility-2017.routility-2017-themed :is(body, .light-theme, .dark-theme) {
 
 html.routility-2017 body,
 html.routility-2017 body *:not([class*="icon"]):not(icon):not(input[type="password"]) {
-  font-family: "RoUtility Source Sans", "Source Sans Pro", Arial, Helvetica, sans-serif !important;
+  font-family: "RoUtility Classic Sans", "Source Sans Pro", Arial, Helvetica, sans-serif !important;
 }
 
 html.routility-2017 body {

@@ -1,4 +1,4 @@
-import * as THREE from '../../vendor/three.module.js';
+import * as THREE from '../../vendor/three.js';
 
 const ACCESSORY = new Set([8, 41, 42, 43, 44, 45, 46, 47, 57, 58, 76, 77]);
 const LAYERED = new Set([64, 65, 66, 67, 68, 69, 70, 71, 72]);

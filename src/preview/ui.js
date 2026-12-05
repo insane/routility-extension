@@ -1,4 +1,4 @@
-import * as THREE from '../../vendor/three.module.js';
+import * as THREE from '../../vendor/three.js';
 import { AvatarScene, buildAvatar, Animator, loadAnimation, ANIMS, pose, setAdjust, warm as warmAssets } from './avatar.js';
 
 const { lt, LT } = window.RoUtilityI18n;

@@ -436,7 +436,7 @@
   }
 
   const LOGO = chrome.runtime.getURL('assets/icons/logo.png');
-  const BOT_PIC = chrome.runtime.getURL('assets/icons/bot.png');
+  const BOT_PIC = chrome.runtime.getURL('assets/icons/bot.webp');
   const botFace = () => { const i = el('img', 'rt-m-botface'); i.src = BOT_PIC; i.alt = ''; return i; };
   const line = (w, cls) => h('span', 'rt-m-line' + (cls ? ' ' + cls : ''), null, { width: w + 'px' });
   const logoImg = () => {
@@ -3474,7 +3474,7 @@
 
     const discord = el('div', 'routility-set-discord');
     const bot = el('img', 'routility-set-discord-bot');
-    bot.src = chrome.runtime.getURL('assets/icons/bot.png');
+    bot.src = chrome.runtime.getURL('assets/icons/bot.webp');
     bot.alt = '';
     discord.appendChild(bot);
     const dText = el('div', 'routility-set-discord-text');

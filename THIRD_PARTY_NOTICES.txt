@@ -1,8 +1,9 @@
 RoUtility includes the following third-party software.
 
 three.js
-  Files: vendor/three.module.js, vendor/three.core.js
-  Source: https://github.com/mrdoob/three.js (r186)
+  Files: vendor/three.js
+  Source: https://github.com/mrdoob/three.js (r186, the three npm package 0.186.0)
+  Built with esbuild from tools/three-entry.js by running npm ci, then npm run three. It keeps only the parts the 3D preview uses and is not minified.
   License: MIT, full text in vendor/three.LICENSE
   Copyright © 2010-2026 three.js authors
 
@@ -18,12 +19,12 @@ flag-icons
   Source: https://github.com/lipis/flag-icons
   License: MIT, full text in assets/flags/LICENSE
 
-Source Sans 3
-  Files: assets/fonts/SourceSans3-Light.woff2, assets/fonts/SourceSans3-Regular.woff2, assets/fonts/SourceSans3-Semibold.woff2
+RoUtility Classic Sans (a modified version of Source Sans 3)
+  Files: assets/fonts/RoUtilityClassicSans-Light.woff2, assets/fonts/RoUtilityClassicSans-Regular.woff2, assets/fonts/RoUtilityClassicSans-Semibold.woff2
   Source: https://github.com/adobe-fonts/source-sans (3.052R)
   License: SIL Open Font License 1.1, full text in assets/fonts/LICENSE.md
   Copyright 2010-2024 Adobe, with Reserved Font Name 'Source'
-  The files are redistributed unmodified.
+  Modified: cut down to Latin, Vietnamese and Cyrillic characters and renamed, since the license reserves the name 'Source' for unmodified copies.
 
 Material Icons
   Files: the dollar sign icon in styles/routility.css and src/features/trading/trades.js ("attach_money")
@@ -33,7 +34,7 @@ Material Icons
 
 Roblox badge images
   Files: assets/icons/roblox-badges/*.svg (except 905bd722ee0a6ceda3caacde54c0b081.svg, drawn for RoUtility)
-  Also: assets/icons/classic/admin-badge.png (Administrator Badge 2015) and assets/icons/classic/admin-r.png (the R cut out of it)
+  Also: assets/icons/classic/admin-badge.webp (Administrator Badge 2015) and assets/icons/classic/admin-r.webp (the R cut out of it)
   Source: the Roblox Wiki, https://roblox.fandom.com/wiki/Roblox_badge
   License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
   The badge designs belong to Roblox Corporation. The files were minified (comments and line breaks removed, size attributes dropped).

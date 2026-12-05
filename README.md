@@ -93,11 +93,17 @@ It works in Chrome, Edge, Brave, Opera and other Chromium browsers. There is no 
 RoUtility also runs in Firefox 128 or newer. Firefox needs a slightly different manifest, so it gets its own copy built from the same files:
 
 1. Download or clone this repository
-2. Run `node tools/firefox.mjs` to build it into `dist/firefox`
+2. Run `node tools/build.mjs --firefox` to build it into `dist/firefox`
 3. Open `about:debugging#/runtime/this-firefox` and click **Load Temporary Add-on**
 4. Pick `dist/firefox/manifest.json`
 
-Firefox removes temporary add-ons when it closes, so load it again after a restart. `node tools/firefox.mjs --release --zip` builds the last commit into `dist/RoUtility-<version>-firefox.zip` for addons.mozilla.org.
+Firefox removes temporary add-ons when it closes, so load it again after a restart.
+
+### Release zips
+
+`node tools/build.mjs --release --zip` builds the last commit into `dist/RoUtility-<version>.zip` for the Chrome Web Store and `dist/RoUtility-<version>-firefox.zip` for addons.mozilla.org. It leaves out files the extension doesn't use and packs each translation into a plain list that shares one key file.
+
+`vendor/three.js` holds only the parts of three.js the 3D preview uses. To rebuild it, run `npm ci`, then `npm run three`.
 
 ## How it works
 

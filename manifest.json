@@ -306,7 +306,7 @@
         "assets/icons/calc/*",
         "assets/icons/icon48.png",
         "assets/icons/icon128.png",
-        "assets/icons/bot.png"
+        "assets/icons/bot.webp"
       ],
       "matches": [
         "https://www.roblox.com/*"

@@ -5,7 +5,7 @@
   const { lt, ltn, LT } = window.RoUtilityI18n;
   const KEY = 'routilityBot';
   const NAME = 'RoUtility';
-  const AVATAR = chrome.runtime.getURL('assets/icons/bot.png');
+  const AVATAR = chrome.runtime.getURL('assets/icons/bot.webp');
   const STATE_LAYER = 'absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)] group-disabled/interactable:bg-none';
   const MAX = 60;
 

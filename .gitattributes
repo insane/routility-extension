@@ -9,3 +9,5 @@ tools export-ignore
 README.md export-ignore
 CHANGELOG.md export-ignore
 locales/en.json export-ignore
+package.json export-ignore
+package-lock.json export-ignore
