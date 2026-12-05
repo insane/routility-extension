@@ -9,6 +9,8 @@
   <br>
   <a href="https://chromewebstore.google.com/detail/routility/ecnkdocplhnoclmeenflmcempkmlmpia"><b>Chrome Web Store</b></a>
   &nbsp;&nbsp;&nbsp;
+  <a href="https://addons.mozilla.org/firefox/addon/routility/"><b>Firefox Add-ons</b></a>
+  &nbsp;&nbsp;&nbsp;
   <a href="https://routility.io"><b>routility.io</b></a>
 </p>
 
@@ -77,7 +79,7 @@ RoUtility adds the things Roblox doesn't show you to Roblox's own pages. There a
 
 ## Install
 
-The easiest way is the [Chrome Web Store](https://chromewebstore.google.com/detail/routility/ecnkdocplhnoclmeenflmcempkmlmpia). It updates on its own.
+The easiest way is the [Chrome Web Store](https://chromewebstore.google.com/detail/routility/ecnkdocplhnoclmeenflmcempkmlmpia), or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/routility/) on Firefox. Both update on their own.
 
 To run it from this repo instead:
 
@@ -90,7 +92,7 @@ It works in Chrome, Edge, Brave, Opera and other Chromium browsers. There is no 
 
 ### Firefox
 
-RoUtility also runs in Firefox 128 or newer. Firefox needs a slightly different manifest, so it gets its own copy built from the same files:
+RoUtility also runs in Firefox 128 or newer. The easiest way is [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/routility/). To run it from this repo instead, build a Firefox copy from the same files, since Firefox needs a slightly different manifest:
 
 1. Download or clone this repository
 2. Run `node tools/build.mjs --firefox` to build it into `dist/firefox`
