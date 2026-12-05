@@ -10,12 +10,20 @@ const release = args.includes('--release');
 const only = args.includes('--chrome') ? ['chrome'] : args.includes('--firefox') ? ['firefox'] : ['chrome', 'firefox'];
 const skip = /^(tools|_metadata|dist|node_modules)\/|^(README\.md|CHANGELOG\.md|locales\/en\.json|package\.json|package-lock\.json)$/;
 
-const list = release
-  ? execFileSync('git', ['ls-tree', '-r', '--name-only', 'HEAD'], { cwd: root, encoding: 'utf8' })
-  : execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8' });
+const inGit = fs.existsSync(path.join(root, '.git'));
+const walk = (dir) => fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap(e => {
+  const f = dir ? dir + '/' + e.name : e.name;
+  if (e.name.startsWith('.') || /^(dist|node_modules)$/.test(f)) return [];
+  return e.isDirectory() ? walk(f) : [f];
+});
+const list = !inGit
+  ? walk('').join('\n')
+  : release
+    ? execFileSync('git', ['ls-tree', '-r', '--name-only', 'HEAD'], { cwd: root, encoding: 'utf8' })
+    : execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8' });
 const all = list.split('\n').filter(f => f && !f.startsWith('.'));
-const read = (f) => (release ? execFileSync('git', ['show', 'HEAD:' + f], { cwd: root, maxBuffer: 64 * 1024 * 1024 }) : fs.readFileSync(path.join(root, f)));
-const files = all.filter(f => !skip.test(f) && (release || fs.existsSync(path.join(root, f))));
+const read = (f) => (release && inGit ? execFileSync('git', ['show', 'HEAD:' + f], { cwd: root, maxBuffer: 64 * 1024 * 1024 }) : fs.readFileSync(path.join(root, f)));
+const files = all.filter(f => !skip.test(f) && ((release && inGit) || fs.existsSync(path.join(root, f))));
 
 const keys = Object.keys(JSON.parse(read('locales/en.json')));
 const at = new Map(keys.map((k, i) => [k, i]));
