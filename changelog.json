@@ -12,13 +12,14 @@
       "summary": "Pages load faster, Verify is now Sync, trade proofs include RoUtility’s Value, Marketplace search can show only verified creators, and Old Sidebar works again.",
       "changes": [
         { "type": "new", "text": "Verified Creators Filter (Marketplace): a Verified button next to the Marketplace filters shows only items from verified creators, on searches and the Marketplace front page, and fills each page from the next ones so results don’t come up short." },
-        { "type": "improved", "text": "Faster pages: Roblox’s own requests no longer wait for RoUtility’s extra lookups, the trade window inventory loads sooner, and Recently Updated and Friends since show without waiting. Friend lists, item owners and the classic profile also show sooner." },
+        { "type": "improved", "text": "Faster pages: Roblox’s own requests no longer wait for RoUtility’s extra lookups, the trade window inventory loads sooner, and Recently Updated and Friends since show without waiting. Friend lists, item owners and the classic profile also show sooner, and Online Members scans in communities go faster." },
         { "type": "improved", "text": "Sync (Home): Verify and Back Up are now one Sync button. Once you’re signed in it says Synced, and clicking it syncs your Friend History, playtime, profile notes and RoUtility badge together." },
         { "type": "improved", "text": "Trade Proof: the values line now shows RoUtility’s Value next to the USD, like 91.2k ($312) v 86k ($269) (5.2k op), the format value-requests asks for." },
+        { "type": "improved", "text": "Play Button (Experiences): on experiences with Roblox’s Preview, Play and Preview are one button split by a slash, blue to play and grey to preview, with the region button under it." },
         { "type": "improved", "text": "Quick Settings: dropdowns always open below the setting instead of flipping up over the others." },
         { "type": "improved", "text": "Plus Promo Banner (Sidebar): the new Check out Plus Days banner is hidden with it by default, and you can show it again in the nav layout." },
         { "type": "fixed", "text": "Old Sidebar: works again now that Roblox removed the old left menu, with your counters, Trade Calculator, Trade Ads, Forum, your arranged order, Collapse and Quick Settings. Your headshot shows right away and the menu shows on profiles." },
-        { "type": "fixed", "text": "Admin friend filter: finds Roblox admins again after Roblox removed the badge lookup it used." },
+        { "type": "fixed", "text": "Admin friend filter: finds Roblox admins again after Roblox removed the badge lookup it used, and shows admins as it finds them instead of waiting for every friend to be checked." },
         { "type": "fixed", "text": "Sidebar: image banners keep their shape instead of getting squashed." }
       ]
     },

@@ -20,9 +20,10 @@ Pages load faster, Verify is now Sync, trade proofs include RoUtility’s Value,
 **Improved**
 
 ```diff
-+ Faster pages: Roblox’s own requests no longer wait for RoUtility’s extra lookups, the trade window inventory loads sooner, and Recently Updated and Friends since show without waiting. Friend lists, item owners and the classic profile also show sooner.
++ Faster pages: Roblox’s own requests no longer wait for RoUtility’s extra lookups, the trade window inventory loads sooner, and Recently Updated and Friends since show without waiting. Friend lists, item owners and the classic profile also show sooner, and Online Members scans in communities go faster.
 + Sync (Home): Verify and Back Up are now one Sync button. Once you’re signed in it says Synced, and clicking it syncs your Friend History, playtime, profile notes and RoUtility badge together.
 + Trade Proof: the values line now shows RoUtility’s Value next to the USD, like 91.2k ($312) v 86k ($269) (5.2k op), the format value-requests asks for.
++ Play Button (Experiences): on experiences with Roblox’s Preview, Play and Preview are one button split by a slash, blue to play and grey to preview, with the region button under it.
 + Quick Settings: dropdowns always open below the setting instead of flipping up over the others.
 + Plus Promo Banner (Sidebar): the new Check out Plus Days banner is hidden with it by default, and you can show it again in the nav layout.
 ```
@@ -31,7 +32,7 @@ Pages load faster, Verify is now Sync, trade proofs include RoUtility’s Value,
 
 ```diff
 - Old Sidebar: works again now that Roblox removed the old left menu, with your counters, Trade Calculator, Trade Ads, Forum, your arranged order, Collapse and Quick Settings. Your headshot shows right away and the menu shows on profiles.
-- Admin friend filter: finds Roblox admins again after Roblox removed the badge lookup it used.
+- Admin friend filter: finds Roblox admins again after Roblox removed the badge lookup it used, and shows admins as it finds them instead of waiting for every friend to be checked.
 - Sidebar: image banners keep their shape instead of getting squashed.
 ```
 
