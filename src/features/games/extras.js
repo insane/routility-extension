@@ -385,6 +385,7 @@
         st.servers.push(...res.servers.filter(x => !have.has(x.id) && have.add(x.id)));
         st.cursor = res.nextCursor || '';
         st.done = !res.nextCursor;
+        huntFaces();
         st.scanning = false;
         st.error = '';
       } else if (res && res.scanning) {
@@ -397,6 +398,34 @@
       p.tick();
     };
     const sample = new Map();
+    const faceHunt = { cursor: '', pages: 0, busy: false, gen: 0 };
+    const huntFaces = async () => {
+      const want = () => [...lists.values()].flatMap(st => st.servers).filter(x => !(x.playerTokens && x.playerTokens.length) && x.playing > 0 && !sample.has(x.id)).map(x => x.id);
+      if (faceHunt.busy || faceHunt.cursor === null || faceHunt.pages >= 12 || !want().length) return;
+      faceHunt.busy = true;
+      const g = faceHunt.gen;
+      const at = placeId;
+      while (faceHunt.cursor !== null && faceHunt.pages < 12 && want().length) {
+        const d = await json(`https://games.roblox.com/v1/games/${at}/servers/Public?sortOrder=Desc&excludeFullGames=false&limit=100${faceHunt.cursor ? `&cursor=${encodeURIComponent(faceHunt.cursor)}` : ''}`);
+        if (p !== page || at !== placeId || g !== faceHunt.gen) return;
+        if (!d) break;
+        faceHunt.pages++;
+        let hit = false;
+        const need = new Set(want());
+        for (const sv of d.data || []) {
+          if (!sv || typeof sv.id !== 'string') continue;
+          if (need.has(sv.id)) hit = true;
+          sample.set(sv.id, sv);
+        }
+        faceHunt.cursor = d.nextPageCursor || null;
+        if (hit) {
+          mapKey = '';
+          p.tick();
+        }
+        await new Promise(r => setTimeout(r, 1500));
+      }
+      faceHunt.busy = false;
+    };
     let sampled = false;
     let sampleDone = false;
     const loadSample = async () => {
@@ -505,6 +534,7 @@
       countsTries = 0;
       lists.clear();
       sample.clear();
+      Object.assign(faceHunt, { cursor: '', pages: 0, busy: false, gen: faceHunt.gen + 1 });
       sampled = false;
       sampleDone = false;
       servers.clear();
