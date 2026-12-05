@@ -8,7 +8,7 @@ const args = process.argv.slice(2);
 const zip = args.includes('--zip');
 const release = args.includes('--release');
 const out = path.join(root, 'dist', 'firefox');
-const skip = /^(tools|_metadata|dist)\//;
+const skip = /^(tools|_metadata|dist)\/|^(README\.md|CHANGELOG\.md|locales\/en\.json)$/;
 
 const list = release
   ? execFileSync('git', ['ls-tree', '-r', '--name-only', 'HEAD'], { cwd: root, encoding: 'utf8' })

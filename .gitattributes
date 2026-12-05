@@ -3,3 +3,9 @@
 *.wasm binary
 *.woff2 binary
 tools export-ignore
+.github export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore
+README.md export-ignore
+CHANGELOG.md export-ignore
+locales/en.json export-ignore
