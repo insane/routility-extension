@@ -3869,5 +3869,6 @@
  "Sync your Friend History, playtime and profile notes to your RoUtility account, show your RoUtility badge to other RoUtility users and use friend request messages. Signs in with Roblox in a popup, the same as the RoUtility Forum.": "친구 기록, 플레이 시간, 프로필 메모를 RoUtility 계정에 동기화하고, 다른 RoUtility 사용자에게 RoUtility 배지를 보여 주고, 친구 요청 메시지를 사용할 수 있어요. RoUtility 포럼과 같이 팝업에서 Roblox로 로그인해요.",
  "Sync your Friend History, playtime and profile notes to your RoUtility account so they come back if you reinstall or switch computers. Signs in with Roblox in a popup, the same as the RoUtility Forum.": "친구 기록, 플레이 시간, 프로필 메모를 RoUtility 계정에 동기화해서 다시 설치하거나 컴퓨터를 바꿔도 되돌릴 수 있어요. RoUtility 포럼과 같이 팝업에서 Roblox로 로그인해요.",
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. Last synced {ago}. Click to sync now.": "친구 기록, 플레이 시간, 프로필 메모가 RoUtility 계정에 동기화되어 있어요. 마지막 동기화 {ago}. 클릭하면 지금 동기화해요.",
- "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "친구 기록, 플레이 시간, 프로필 메모가 RoUtility 계정에 동기화되어 있어요. 몇 분마다 동기화돼요. 클릭하면 지금 동기화해요."
+ "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "친구 기록, 플레이 시간, 프로필 메모가 RoUtility 계정에 동기화되어 있어요. 몇 분마다 동기화돼요. 클릭하면 지금 동기화해요.",
+ "Checking friends, {done} of {total}": "친구 확인하는 중, {done} / {total}"
 }

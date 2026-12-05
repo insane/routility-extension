@@ -3869,5 +3869,6 @@
  "Sync your Friend History, playtime and profile notes to your RoUtility account, show your RoUtility badge to other RoUtility users and use friend request messages. Signs in with Roblox in a popup, the same as the RoUtility Forum.": "将你的好友历史、游戏时长和个人资料备注同步到 RoUtility 账户，向其他 RoUtility 用户展示你的 RoUtility 徽章，并使用好友请求留言。和 RoUtility 论坛一样，在弹出窗口中用 Roblox 登录。",
  "Sync your Friend History, playtime and profile notes to your RoUtility account so they come back if you reinstall or switch computers. Signs in with Roblox in a popup, the same as the RoUtility Forum.": "将你的好友历史、游戏时长和个人资料备注同步到 RoUtility 账户，重装或换电脑后也能找回。和 RoUtility 论坛一样，在弹出窗口中用 Roblox 登录。",
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. Last synced {ago}. Click to sync now.": "你的好友历史、游戏时长和个人资料备注已同步到 RoUtility 账户。上次同步 {ago}。点击立即同步。",
- "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "你的好友历史、游戏时长和个人资料备注已同步到 RoUtility 账户。每隔几分钟同步一次。点击立即同步。"
+ "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "你的好友历史、游戏时长和个人资料备注已同步到 RoUtility 账户。每隔几分钟同步一次。点击立即同步。",
+ "Checking friends, {done} of {total}": "正在检查好友，{done}/{total}"
 }

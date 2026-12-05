@@ -6008,6 +6008,11 @@ html.routility-ff-on #friends-web-app .chip-filters-container > button[aria-pres
   text-align: center;
 }
 
+.routility-ff-list .routility-ff-checking {
+  grid-column: 1 / -1;
+  padding: 16px 0;
+}
+
 .settings-left-navigation .menu-vertical {
   display: flex;
   flex-direction: column;

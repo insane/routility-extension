@@ -1276,13 +1276,18 @@
     return out;
   }
 
-  async function adminSet(ids) {
+  async function adminSet(ids, onPart) {
     const out = new Set();
-    for (let i = 0; i < ids.length; i += 200) {
-      const res = await window.RoUtilityUI.request({ type: 'robloxAdmins', ids: ids.slice(i, i + 200).map(String) }, r => r && Array.isArray(r.admins));
+    for (let i = 0; i < ids.length; i += 24) {
+      const res = await window.RoUtilityUI.request({ type: 'robloxAdmins', ids: ids.slice(i, i + 24).map(String) }, r => r && Array.isArray(r.admins));
       for (const id of (res && res.admins) || []) out.add(Number(id));
+      if (onPart) onPart(new Set(out), Math.min(ids.length, i + 24), ids.length);
     }
     return out;
+  }
+
+  function adminStatus(f) {
+    return f.adminLeft ? lt('Checking friends, {done} of {total}', { done: formatNumber(f.adminLeft.done), total: formatNumber(f.adminLeft.total) }) : '';
   }
 
   function myId() {
@@ -1332,7 +1337,7 @@
       holder = el('div', 'pager-holder routility-injected routility-ff-pager');
       pane.append(list, holder);
     }
-    const key = [f.active, f.query, f.page, ffReady(), !!f.loadFailed].join('|');
+    const key = [f.active, f.query, f.page, ffReady(), !!f.loadFailed, f.active === 'admin' && f.admin ? f.admin.size : '', f.active === 'admin' ? adminStatus(f) : ''].join('|');
     if (list.dataset.key === key) return;
     list.dataset.key = key;
     list.textContent = '';
@@ -1354,6 +1359,11 @@
       return;
     }
     const all = ffMatches();
+    const checking = f.active === 'admin' ? adminStatus(f) : '';
+    if (!all.length && checking) {
+      list.appendChild(el('li', 'routility-injected routility-ff-empty text-secondary', checking));
+      return;
+    }
     if (!all.length) {
       const empty = el('li', 'routility-injected routility-ff-empty text-secondary', f.query ? lt('No friends match your search.') : lt('None of your friends match this filter.'));
       list.appendChild(empty);
@@ -1366,6 +1376,7 @@
       if (f.plus && f.plus.has(fr.id)) li.querySelector('.avatar-name-container').appendChild(plusIcon());
       list.appendChild(li);
     }
+    if (checking) list.appendChild(el('li', 'routility-injected routility-ff-empty routility-ff-checking text-secondary', checking));
     if (!document.hidden) list.classList.add('routility-reveal');
     if (pages <= 1) return;
     const go = (d) => { f.page += d; ffRender(); list.scrollIntoView({ block: 'nearest' }); };
@@ -1405,7 +1416,19 @@
     }
     const ids = f.friends.map(x => x.id);
     if (key === 'plus' && !f.plusJob) f.plusJob = plusSet(ids).then(s => { if (ff === f) f.plus = s; });
-    if (key === 'admin' && !f.adminJob) f.adminJob = adminSet(ids).then(s => { if (ff === f) f.admin = s; });
+    if (key === 'admin' && !f.adminJob) {
+      f.adminJob = adminSet(ids, (part, done, total) => {
+        if (ff !== f) return;
+        f.admin = part;
+        f.adminLeft = done < total ? { done, total } : null;
+        ffRender();
+        f.onAdmin?.();
+      }).then(s => {
+        if (ff !== f) return;
+        f.admin = s;
+        f.adminLeft = null;
+      });
+    }
     if (key === 'plus') await f.plusJob;
     if (key === 'admin') await f.adminJob;
     if (ff === f) ffRender();
@@ -1628,7 +1651,10 @@
       b.addEventListener('click', () => {
         filter = key;
         paint();
-        if (key === 'admin' && !f.admin) ffLoad('admin').then(() => { if (backdrop.isConnected && filter === 'admin') paint(); });
+        if (key === 'admin' && (!f.admin || f.adminLeft)) {
+          f.onAdmin = () => { if (backdrop.isConnected && filter === 'admin') paint(); };
+          ffLoad('admin').then(() => { if (backdrop.isConnected && filter === 'admin') paint(); });
+        }
       });
       filters.appendChild(b);
     }
@@ -1722,7 +1748,9 @@
         paintFoot();
         return;
       }
-      if (!shown.length) list.appendChild(el('li', 'routility-cm-empty text-body-medium content-muted', following && !people().length ? lt('You don’t follow anyone yet.') : q ? (following ? lt('No one matches your search.') : lt('No friends match your search.')) : (following ? lt('No one matches this filter.') : lt('No friends match this filter.'))));
+      const checking = filter === 'admin' && !following ? adminStatus(f) : '';
+      if (!shown.length && checking) list.appendChild(el('li', 'routility-cm-empty text-body-medium content-muted', checking));
+      else if (!shown.length) list.appendChild(el('li', 'routility-cm-empty text-body-medium content-muted', following && !people().length ? lt('You don’t follow anyone yet.') : q ? (following ? lt('No one matches your search.') : lt('No friends match your search.')) : (following ? lt('No one matches this filter.') : lt('No friends match this filter.'))));
       for (const x of shown) {
         const li = el('li', 'routility-cm-row' + (selected.has(x.id) ? ' routility-cm-picked' : '') + (failed.has(x.id) ? ' routility-cm-failed' : ''));
         const box = el('input', 'routility-cm-check');
@@ -1765,6 +1793,7 @@
         });
         list.appendChild(li);
       }
+      if (shown.length && checking) list.appendChild(el('li', 'routility-cm-empty text-body-medium content-muted', checking));
       paintFoot();
     };
 
