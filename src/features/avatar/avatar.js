@@ -1056,6 +1056,12 @@
     RightLeg: ['heading.body-dropdown', 'Right Legs'],
   };
 
+  const SWAP_SECTION = {
+    Head: SECTION_FOR.Head,
+    DynamicHead: SECTION_FOR.DynamicHead,
+    Face: ['heading.body-dropdown', 'Heads'],
+  };
+
   function searchBox() {
     return [...document.querySelectorAll('#avatar-web-app .right-panel input[type="search"]')].find(i => !i.closest('.routility-av-snapshot')) || null;
   }
@@ -1497,6 +1503,12 @@
           if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
           e.preventDefault();
           unequip(a.id);
+        });
+      } else if (SWAP_SECTION[a.type]) {
+        link.addEventListener('click', (e) => {
+          if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+          e.preventDefault();
+          openSection(...SWAP_SECTION[a.type]);
         });
       }
       li.appendChild(link);
