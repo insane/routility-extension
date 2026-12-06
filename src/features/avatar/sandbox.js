@@ -702,6 +702,7 @@
     const on = settings.avatarSandbox !== false && AVATAR.test(location.pathname) && sandboxOn();
     document.documentElement.classList.toggle('routility-sandbox', on);
     if (!on) {
+      document.documentElement.classList.remove('routility-sb-wait');
       if (grow) shrink();
       banner?.remove();
       banner = null;

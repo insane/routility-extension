@@ -67,6 +67,8 @@
     });
     if (cards.length) window.RoUtilityUI.mark('cards-dom');
     if (!cards.length) return;
+    const shown = () => cards.forEach((c) => { if (!c.dataset.rtPriced) c.dataset.rtPriced = '1'; });
+    const fallback = setTimeout(shown, 400);
     const keys = cards.map(cardKey);
     if (keys.some(Boolean)) window.RoUtilityUI.mark('cards-keyed');
     const found = await prices(keys);
@@ -88,18 +90,23 @@
         else card.querySelector('.routility-card-usd')?.remove();
       }
     }
+    clearTimeout(fallback);
+    shown();
   }
 
   const schedule = window.RoUtilityUI.onFrame(() => scan());
 
   function setup() {
     if (observer) return;
+    const avatar = /^\/my\/avatar\/?$/i.test(location.pathname);
+    document.documentElement.classList.toggle('routility-avlist-hold', avatar);
     observer = new MutationObserver((records) => { if (window.RoUtilityUI.foreign(records)) schedule(); });
-    observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+    observer.observe((!avatar && document.querySelector('#content')) || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
     schedule();
   }
 
   function teardown() {
+    document.documentElement.classList.remove('routility-avlist-hold');
     observer?.disconnect();
     observer = null;
   }

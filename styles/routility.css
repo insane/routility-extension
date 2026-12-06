@@ -2665,6 +2665,7 @@ html.routility-av-rig-on #avatar-web-app .left-wrapper .section-sliders:not(:has
 
 html.routility-av-rig-on #avatar-web-app .left-wrapper .section-content:has(.routility-av-rig) > .scaling-info,
 html.routility-av-rig-on #avatar-web-app .left-wrapper .section-content:has(.routility-av-rig) > .avatar-type-container,
+html.routility-av-rig-on #avatar-web-app .left-wrapper .section-content:not(:has(.section-sliders)) > :is(.scaling-info, .avatar-type-container),
 html.routility-av-rig-on #avatar-web-app .left-wrapper .section-content > div:has(> .foundation-web-progress-circle) {
   display: none !important;
 }
@@ -13079,8 +13080,8 @@ html.routility-menu-bar .rt-m-tab-on::before {
   display: flex;
   align-items: flex-start;
   justify-content: center;
+  height: 72vh;
   min-height: 320px;
-  max-height: 72vh;
   overflow: auto;
   border-radius: calc(12px * var(--routility-round, 1));
   background: rgba(127, 127, 127, 0.08);
@@ -13090,13 +13091,14 @@ html.routility-menu-bar .rt-m-tab-on::before {
   display: block;
   width: 100%;
   height: auto;
+  margin: auto 0;
   border-radius: calc(12px * var(--routility-round, 1));
 }
 
 .routility-proof-sk {
   display: block;
   width: 100%;
-  height: 420px;
+  height: 100%;
   border-radius: calc(12px * var(--routility-round, 1));
 }
 
@@ -16833,4 +16835,36 @@ button.routility-trusted-off {
 
 .stacked-play-buttons-container:has(> .playtest-play-button) [data-testid="play-button"] > [data-testid="foundation-web-state-layer"] {
   clip-path: polygon(0 0, calc(50% + 11px) 0, calc(50% - 11px) 100%, 0 100%);
+}
+
+html.routility-rows-hold #item-details-container .page-content > div > .clearfix ~ * {
+  visibility: hidden;
+}
+
+html.routility-avlist-hold #avatar-web-app .avatar-item-list li.item-card:not([data-rt-priced]) {
+  visibility: hidden;
+}
+
+html.routility-sb-wait #avatar-web-app:not(:has(> .routility-sb)) {
+  padding-top: 68px;
+}
+
+.player-search-card-caption .player-search-card-name.shimmer {
+  height: 22px !important;
+}
+
+.player-search-card-caption .player-search-label-shimmer {
+  height: 18px !important;
+}
+
+html.routility-trade-hold .trades-list-detail .trade-list-detail-offer:not([data-rt-done]) {
+  visibility: hidden;
+}
+
+html.routility-trade-filter-wait .trade-row-list > .trade-filter-chips {
+  margin-bottom: 68px !important;
+}
+
+html.routility-trade-allow-wait .trade-row-list > .trades-header {
+  margin-bottom: 54px !important;
 }

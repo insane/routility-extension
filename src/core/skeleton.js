@@ -63,6 +63,14 @@
     else stand();
   }
   if (location.hostname === 'www.roblox.com' && /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:catalog|bundles)\/\d+/i.test(location.pathname)) root.classList.add('routility-hi-path');
+  if (location.hostname === 'www.roblox.com' && /^\/trades\/?$/i.test(location.pathname)) {
+    root.classList.add('routility-trade-hold', 'routility-trade-filter-wait', 'routility-trade-allow-wait');
+    setTimeout(() => root.classList.remove('routility-trade-filter-wait', 'routility-trade-allow-wait'), 5000);
+  }
+  if (location.hostname === 'www.roblox.com' && /^\/my\/avatar\/?$/i.test(location.pathname) && new URLSearchParams(location.search).has('sandbox')) {
+    root.classList.add('routility-sb-wait');
+    setTimeout(() => root.classList.remove('routility-sb-wait'), 5000);
+  }
   if (location.hostname === 'www.roblox.com' && location.pathname === '/request-error' && !/routility-user=/.test(location.hash)) {
     try {
       const c = JSON.parse(localStorage.getItem('routilityLastItem') || 'null');

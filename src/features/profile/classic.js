@@ -1724,6 +1724,10 @@
       panel.replaceChildren(el('p', 'text-secondary routility-classic-empty', lt('No favorites yet.')));
     }
     right.append(buildFriends(s), favorites);
+    if (s.columns) {
+      grid.classList.add('routility-columns-games', 'routility-columns-wait');
+      setTimeout(() => grid.classList.remove('routility-columns-wait'), 5000);
+    }
     grid.append(buildColumnsAbout(s), s.panes.creations, left, right);
     root.appendChild(grid);
     if (!data.user.isBanned) root.appendChild(buildCollections(s));
@@ -1805,6 +1809,7 @@
     }
     if (s.columns) s.root.querySelector('.routility-columns')?.classList.add('routility-columns-games');
     else if (!games.length && !models.length && !items.length) pane.appendChild(el('p', 'section-content-off routility-classic-empty', lt('No creations yet.')));
+    s.root.querySelector('.routility-columns')?.classList.remove('routility-columns-wait');
     applyThumbs(s, pane);
   }
 

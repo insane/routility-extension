@@ -188,6 +188,13 @@
     const offers = [...document.querySelectorAll('.trade-list-detail-offer, .trade-request-window-offer')];
     if (!offers.length) return;
     const cardsPerOffer = offers.map(offerCards);
+    offers.forEach((o, i) => {
+      const sig = cardsPerOffer[i].map(c => c.querySelector('.item-card-name')?.textContent.trim() || '').join('|');
+      if (o.dataset.rtSig === sig) return;
+      o.dataset.rtSig = sig;
+      delete o.dataset.rtDone;
+      setTimeout(() => { if (o.dataset.rtSig === sig) o.dataset.rtDone = '1'; }, 400);
+    });
     cardsPerOffer.forEach(cards => cards.forEach(openButton));
     const keysPerOffer = cardsPerOffer.map(cards => cards.map(cardKey));
     const pricesPerOffer = await Promise.all(keysPerOffer.map(keys => prices(keys)));
@@ -196,22 +203,9 @@
     const robuxUsd = [0, 0];
     const robuxRaw = [0, 0];
     const nativeRobux = [0, 0];
-    if (offers.length === 2 && !offers[0].matches('.trade-request-window-offer')) {
-      const id = await selectedTradeId();
-      const d = id ? await rawDetail(id) : null;
-      if (token !== offersToken) return;
-      if (d && d.participantAOffer && d.participantBOffer) {
-        const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
-        const [mine, theirs] = String(d.participantBOffer.user?.id) === me ? [d.participantBOffer, d.participantAOffer] : [d.participantAOffer, d.participantBOffer];
-        robuxRaw[0] = Number(mine.robux) || 0;
-        robuxRaw[1] = afterFee(theirs.robux);
-        nativeRobux[0] = robuxRaw[0];
-        nativeRobux[1] = Number(theirs.robux) || 0;
-        robuxUsd[0] = robuxRaw[0] * robuxRate;
-        robuxUsd[1] = robuxRaw[1] * robuxRate;
-      }
+    const detail = offers.length === 2 && !offers[0].matches('.trade-request-window-offer');
+    if (detail) {
       offers.forEach((o, i) => {
-        if (robuxRaw[i]) return;
         const seen = domRobux(o);
         robuxRaw[i] = seen;
         nativeRobux[i] = seen;
@@ -228,47 +222,67 @@
       });
     }
 
-    const totals = pricesPerOffer.map((list, i) => ({
-      usd: list.reduce((s, p) => s + (p ? p.usd : 0), 0),
-      value: list.reduce((s, p, j) => s + (worthOf(p) || cardRap(cardsPerOffer[i][j])), 0) + robuxRaw[i],
-      valued: list.filter(p => itemValue(p) > 0).length,
-      priced: list.filter(Boolean).length,
-      missing: list.filter(p => !p).length,
-    }));
+    const paint = () => {
+      const totals = pricesPerOffer.map((list, i) => ({
+        usd: list.reduce((s, p) => s + (p ? p.usd : 0), 0),
+        value: list.reduce((s, p, j) => s + (worthOf(p) || cardRap(cardsPerOffer[i][j])), 0) + robuxRaw[i],
+        valued: list.filter(p => itemValue(p) > 0).length,
+        priced: list.filter(Boolean).length,
+        missing: list.filter(p => !p).length,
+      }));
 
-    if (!totals.some(t => t.priced > 0)) {
-      offers.forEach(o => o.querySelectorAll('.routility-injected:not(.routility-open-item)').forEach(n => n.remove()));
-      return;
-    }
-
-    offers.forEach((offer, i) => {
-      cardsPerOffer[i].forEach((card, j) => {
-        if (valuesOn && card.isConnected && cardKey(card) === keysPerOffer[i][j]) {
-          cardLine(card, keysPerOffer[i][j], pricesPerOffer[i][j]);
-          window.RoUtilityUI.cardTags(card, pricesPerOffer[i][j]);
-        }
-      });
-      if (!valuesOn) {
-        offer.querySelectorAll('.routility-trade-usd, .routility-trade-val, .routility-card-usd, .routility-card-worth, .routility-card-tags, .routility-trade-diffs').forEach(n => n.remove());
+      if (!totals.some(t => t.priced > 0)) {
+        offers.forEach(o => o.querySelectorAll('.routility-injected:not(.routility-open-item)').forEach(n => n.remove()));
         return;
       }
-      const t = totals[i];
-      const sideUsd = t.usd + robuxUsd[i];
-      const text = t.priced || robuxUsd[i] ? formatUSD(sideUsd) + (t.missing ? '+' : '') : (t.missing ? lt('N/A') : formatCash(0));
-      const usdNode = el('span', 'routility-usd-total');
-      if (usdNode) usdNode.append(usdMark(), el('span', 'text-robux-lg robux-line-value', text));
-      if (show.price) summaryRow(offer, 'routility-trade-usd', usdNode ? '' : lt('Price:'), text, { withLogo: !usdNode, node: usdNode, title: t.missing ? ltn(t.missing, '{n} unpriced', '{n} unpriced') : '' });
-      else offer.querySelector('.routility-trade-usd')?.remove();
-      if (show.value && totals.some(x => x.valued > 0)) summaryRow(offer, 'routility-trade-val', '', String(t.value), { node: valueMark(t.value, 'text-robux-lg robux-line-value') });
-      else offer.querySelector('.routility-trade-val')?.remove();
-    });
 
-    if (offers.length === 2 && offers[0].matches('.trade-request-window-offer')) {
-      const withRobux = totals.map((t, i) => ({ ...t, usd: t.usd + robuxUsd[i] }));
-      tradeWarning(offers, withRobux);
-      lastRequest = { totals: withRobux, rap: [nativeTotal(offers[0]), nativeTotal(offers[1])], items: cardsPerOffer.map(list => list.length) };
-    }
-    if (offers.length === 2 && valuesOn) diffPills(offers, totals, robuxUsd, [robuxRaw[0] - nativeRobux[0], robuxRaw[1] - nativeRobux[1]]);
+      offers.forEach((offer, i) => {
+        cardsPerOffer[i].forEach((card, j) => {
+          if (valuesOn && card.isConnected && cardKey(card) === keysPerOffer[i][j]) {
+            cardLine(card, keysPerOffer[i][j], pricesPerOffer[i][j]);
+            window.RoUtilityUI.cardTags(card, pricesPerOffer[i][j]);
+          }
+        });
+        if (!valuesOn) {
+          offer.querySelectorAll('.routility-trade-usd, .routility-trade-val, .routility-card-usd, .routility-card-worth, .routility-card-tags, .routility-trade-diffs').forEach(n => n.remove());
+          return;
+        }
+        const t = totals[i];
+        const sideUsd = t.usd + robuxUsd[i];
+        const text = t.priced || robuxUsd[i] ? formatUSD(sideUsd) + (t.missing ? '+' : '') : (t.missing ? lt('N/A') : formatCash(0));
+        const usdNode = el('span', 'routility-usd-total');
+        if (usdNode) usdNode.append(usdMark(), el('span', 'text-robux-lg robux-line-value', text));
+        if (show.price) summaryRow(offer, 'routility-trade-usd', usdNode ? '' : lt('Price:'), text, { withLogo: !usdNode, node: usdNode, title: t.missing ? ltn(t.missing, '{n} unpriced', '{n} unpriced') : '' });
+        else offer.querySelector('.routility-trade-usd')?.remove();
+        if (show.value && totals.some(x => x.valued > 0)) summaryRow(offer, 'routility-trade-val', '', String(t.value), { node: valueMark(t.value, 'text-robux-lg robux-line-value') });
+        else offer.querySelector('.routility-trade-val')?.remove();
+      });
+
+      if (offers.length === 2 && offers[0].matches('.trade-request-window-offer')) {
+        const withRobux = totals.map((t, i) => ({ ...t, usd: t.usd + robuxUsd[i] }));
+        tradeWarning(offers, withRobux);
+        lastRequest = { totals: withRobux, rap: [nativeTotal(offers[0]), nativeTotal(offers[1])], items: cardsPerOffer.map(list => list.length) };
+      }
+      if (offers.length === 2 && valuesOn) diffPills(offers, totals, robuxUsd, [robuxRaw[0] - nativeRobux[0], robuxRaw[1] - nativeRobux[1]]);
+    };
+    paint();
+    offers.forEach(o => { o.dataset.rtDone = '1'; });
+    if (!detail) return;
+    const id = await selectedTradeId();
+    const d = id ? await rawDetail(id) : null;
+    if (token !== offersToken || !d || !d.participantAOffer || !d.participantBOffer) return;
+    const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
+    const [mine, theirs] = String(d.participantBOffer.user?.id) === me ? [d.participantBOffer, d.participantAOffer] : [d.participantAOffer, d.participantBOffer];
+    const exact = [Number(mine.robux) || 0, afterFee(theirs.robux)];
+    const native = [Number(mine.robux) || 0, Number(theirs.robux) || 0];
+    if (exact.every((v, i) => !v || v === robuxRaw[i])) return;
+    exact.forEach((v, i) => {
+      if (!v) return;
+      robuxRaw[i] = v;
+      nativeRobux[i] = native[i];
+      robuxUsd[i] = v * robuxRate;
+    });
+    paint();
   }
 
   function diffPills(offers, totals, robuxUsd = [0, 0], feeAdjust = [0, 0]) {
@@ -502,8 +516,10 @@
   let ageOn = true;
   let valuesOn = true;
   let listPair = 'value-usd';
+  if (/^\/trades\/?$/i.test(location.pathname)) document.documentElement.classList.add('routility-trade-hold');
   chrome.storage.local.get('routilitySettings', (s) => {
     valuesOn = (s.routilitySettings || {}).tradeValues !== false;
+    if (!valuesOn) document.documentElement.classList.remove('routility-trade-hold');
     if (/^(rap-usd|value-usd|rap-value)$/.test((s.routilitySettings || {}).tradePills)) listPair = s.routilitySettings.tradePills;
     ownOn = (s.routilitySettings || {}).tradeOwnership !== false;
     ageOn = (s.routilitySettings || {}).tradeAge !== false;
@@ -767,11 +783,13 @@
   }
 
   function ensureFilter() {
+    if (!filterOn) document.documentElement.classList.remove('routility-trade-filter-wait');
     if (!filterOn) return;
     const chips = document.querySelector('.trade-row-list > .trade-filter-chips');
     if (!chips) return;
     if (chips.nextElementSibling?.classList.contains('routility-trade-filter')) return;
     document.querySelectorAll('.routility-trade-filter').forEach(n => n.remove());
+    document.documentElement.classList.remove('routility-trade-filter-wait');
     const box = el('div', 'routility-injected routility-trade-filter');
     const field = el('div', 'foundation-web-input flex items-center width-full relative clip group/interactable stroke-standard bg-none height-1000 radius-medium padding-x-medium gap-x-small stroke-contrast-alpha focus-within:stroke-system-emphasis');
     field.appendChild(el('div', FILTER_LAYER));
@@ -2101,12 +2119,14 @@
 
   async function ensureAllowance() {
     const header = document.querySelector('.trades-header');
+    if (!allowanceOn) document.documentElement.classList.remove('routility-trade-allow-wait');
     if (!allowanceOn || !header) return;
     if (!allowance || Date.now() - allowanceAt > 60000) {
       allowanceAt = Date.now();
       allowance = robloxJson('https://trades.roblox.com/v2/users/me/can-trade');
     }
     const v = allowanceText(await allowance);
+    document.documentElement.classList.remove('routility-trade-allow-wait');
     let line = document.querySelector('.routility-trade-allowance');
     if (!v) {
       line?.remove();
@@ -2176,26 +2196,6 @@
     else h2.appendChild(b);
   }
 
-  function proofButtonEl(label, primary) {
-    const b = el('button', 'foundation-web-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center justify-center stroke-none select-none radius-medium text-label-medium height-1000 padding-x-medium ' + (primary ? 'bg-action-emphasis content-action-emphasis' : 'bg-action-standard content-action-standard'));
-    b.type = 'button';
-    const layer = el('div', 'absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)]');
-    layer.setAttribute('aria-hidden', 'true');
-    b.label = el('span', 'text-no-wrap', label);
-    b.append(layer, b.label);
-    return b;
-  }
-
-  function ensureProof() {
-    const h2 = document.querySelector('.trades-list-detail > div > h2');
-    if (!proofOn || !h2 || !document.querySelector('.trade-list-detail-offer')) {
-      document.querySelectorAll('.routility-proof-btn').forEach(n => n.remove());
-      return;
-    }
-    const row = document.querySelector('.trades-list-detail .trade-buttons');
-    const ref = row && [...row.querySelectorAll(':scope > button')].filter(x => !x.classList.contains('routility-injected')).pop();
-    const home = ref ? row : h2;
-    const existing = document.querySelector('.routility-proof-btn');
   const DEMAND_SCORE = { 'Very High': 1, Amazing: 1, High: 0.8, Normal: 0.6, Low: 0.3, 'Very Low': 0.1, Terrible: 0.1 };
 
   function change30(points) {
@@ -2409,6 +2409,26 @@
     });
   }
 
+  function proofButtonEl(label, primary) {
+    const b = el('button', 'foundation-web-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center justify-center stroke-none select-none radius-medium text-label-medium height-1000 padding-x-medium ' + (primary ? 'bg-action-emphasis content-action-emphasis' : 'bg-action-standard content-action-standard'));
+    b.type = 'button';
+    const layer = el('div', 'absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)]');
+    layer.setAttribute('aria-hidden', 'true');
+    b.label = el('span', 'text-no-wrap', label);
+    b.append(layer, b.label);
+    return b;
+  }
+
+  function ensureProof() {
+    const h2 = document.querySelector('.trades-list-detail > div > h2');
+    if (!proofOn || !h2 || !document.querySelector('.trade-list-detail-offer')) {
+      document.querySelectorAll('.routility-proof-btn').forEach(n => n.remove());
+      return;
+    }
+    const row = document.querySelector('.trades-list-detail .trade-buttons');
+    const ref = row && [...row.querySelectorAll(':scope > button')].filter(x => !x.classList.contains('routility-injected')).pop();
+    const home = ref ? row : h2;
+    const existing = document.querySelector('.routility-proof-btn');
     if (existing && existing.parentElement === home) return;
     existing?.remove();
     const b = ref ? actionClone(ref, lt('Proof')) : proofButtonEl(lt('Proof'));

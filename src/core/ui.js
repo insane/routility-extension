@@ -492,24 +492,47 @@
 
   let rowGateState = null;
 
+  function gateState() {
+    if (!rowGateState || rowGateState.path !== location.pathname) rowGateState = { path: location.pathname, queue: [], open: false, timer: 0, waits: 0, start: 0 };
+    return rowGateState;
+  }
+
+  function gateArm(g) {
+    if (g.timer || g.open) return;
+    g.start = Date.now();
+    const tryOpen = () => {
+      if (rowGateState !== g) return;
+      if (g.waits > 0 && Date.now() - g.start < 1500) {
+        g.timer = setTimeout(tryOpen, 40);
+        return;
+      }
+      g.open = true;
+      const q = g.queue;
+      g.queue = [];
+      requestAnimationFrame(() => {
+        for (const f of q) {
+          try { f(); } catch {}
+        }
+        document.documentElement.classList.remove('routility-rows-hold');
+      });
+    };
+    g.timer = setTimeout(tryOpen, 350);
+  }
+
   function rowGate(fn) {
-    if (!rowGateState || rowGateState.path !== location.pathname) rowGateState = { path: location.pathname, queue: [], open: false, timer: 0 };
-    const g = rowGateState;
+    const g = gateState();
     if (g.open) return fn();
     g.queue.push(fn);
-    if (!g.timer) {
-      g.timer = setTimeout(() => {
-        g.open = true;
-        const q = g.queue;
-        g.queue = [];
-        requestAnimationFrame(() => {
-          for (const f of q) {
-            try { f(); } catch {}
-          }
-        });
-      }, 350);
-    }
+    gateArm(g);
   }
+
+  rowGate.wait = (job) => {
+    const g = gateState();
+    if (g.open) return;
+    g.waits++;
+    gateArm(g);
+    Promise.resolve(job).catch(() => {}).then(() => { g.waits--; });
+  };
 
   function ownNode(n) {
     if (!n) return false;

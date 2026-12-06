@@ -615,22 +615,25 @@
     s.ownersReady = new Promise((resolve) => { s.ownersDone = resolve; });
     s.observer = new MutationObserver(onFrame(place));
     s.observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true });
-    if (opts.acquired) acquired(s).then(a => { if (st !== s) return; s.acquired = a; place(); });
-    if (opts.lastSale && !opts.bundle) lastSale(s.itemId).then(l => { if (st !== s) return; s.lastSale = l; place(); });
-    if (opts.saleInfo || opts.resale) saleInfo(s).catch(() => null).then(i => { if (st !== s) return; s.saleInfo = i; place(); });
-    if (opts.uploader && !opts.bundle) uploader(s).catch(() => null).then(async u => {
+    const gate = window.RoUtilityUI.rowGate.wait;
+    if (opts.acquired) gate(acquired(s).then(a => { if (st !== s) return; s.acquired = a; place(); }));
+    if (opts.lastSale && !opts.bundle) gate(lastSale(s.itemId).then(l => { if (st !== s) return; s.lastSale = l; place(); }));
+    if (opts.saleInfo || opts.resale) gate(saleInfo(s).catch(() => null).then(i => { if (st !== s) return; s.saleInfo = i; place(); }));
+    if (opts.uploader && !opts.bundle) gate(uploader(s).catch(() => null).then(async u => {
       if (st !== s || !u) return;
       const pics = await window.RoUtilityUI.request({ type: 'getHeadshots', ids: [String(u.id)] }, r => r && typeof r === 'object');
       if (st !== s) return;
       s.uploader = Object.assign({}, u, { pic: (pics || {})[u.id] || '' });
       place();
-    });
+    }));
     const faceId = opts.bundle ? pendingFace.get(String(itemId)) : itemId;
     if (opts.classicFace && faceId) applyFace(s, faceId);
     if (opts.size) {
-      const go = () => measure(s).catch(() => null).then(size => { if (st !== s) return; s.size = size; place(); });
-      if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 });
-      else setTimeout(go, 1500);
+      gate(new Promise((done) => {
+        const go = () => measure(s).catch(() => null).then(size => { if (st === s) { s.size = size; place(); } done(); });
+        if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 600 });
+        else setTimeout(go, 300);
+      }));
     }
     if (opts.friends) {
       s.ownKey = (opts.bundle ? 'b' : 'a') + s.itemId;

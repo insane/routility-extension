@@ -213,7 +213,9 @@
     if (!details) return;
     window.RoUtilityUI.mark('item-dom');
 
-    loadItemData(itemId).then(({ settings, item, ready }) => {
+    const data = loadItemData(itemId);
+    window.RoUtilityUI.rowGate.wait(data);
+    data.then(({ settings, item, ready }) => {
       if (getItemIdFromURL(window.location.href) !== itemId) return;
       if (!ready) {
         if (itemRetries++ < 6) setTimeout(() => { lastItemId = null; injectItemPage(); }, 5000);
@@ -419,6 +421,7 @@
     placePriceBlock(details, item);
 
     const rows = [];
+    const fills = [];
     if (itemExtras.demand && item.demand) rows.push(nativeRow(lt('Demand'), textValue(lt(item.demand))));
     if (itemExtras.copies && item.copies != null) rows.push(nativeRow(lt('Copies'), textValue(window.RoUtilityUI.formatNumber(item.copies))));
     if (itemExtras.stats && item.premiumCopies != null && (item.copies == null || item.premiumCopies <= item.copies)) rows.push(nativeRow(lt('Premium Copies'), textValue(window.RoUtilityUI.formatNumber(item.premiumCopies))));
@@ -444,7 +447,7 @@
       const holder = el('span', 'flex items-center gap-xsmall routility-it-row', lt('Loading…'));
       const row = nativeRow(lt('Recent Trades'), holder);
       rows.push(row);
-      window.RoUtilityItemTrades.fill(holder, row, item);
+      fills.push(() => window.RoUtilityItemTrades.fill(holder, row, item));
     }
     if (itemExtras.calc) {
       const a = el('a', 'text-link font-body routility-calc-link', lt('Value it in the Trade Calculator'));
@@ -452,11 +455,15 @@
       rows.push(nativeRow(lt('Trade'), a));
     }
 
-    const anchor = details.querySelector('.toggle-target.item-info-row-container');
-    for (const row of rows) {
-      if (anchor) details.insertBefore(row, anchor);
-      else details.appendChild(row);
-    }
+    window.RoUtilityUI.rowGate(() => {
+      if (!details.isConnected) return;
+      const anchor = details.querySelector('.toggle-target.item-info-row-container');
+      for (const row of rows) {
+        if (anchor) details.insertBefore(row, anchor);
+        else details.appendChild(row);
+      }
+      fills.forEach(f => f());
+    });
     placeChangeRow(details, itemChanges.get(String(item.id)) || itemChanges.get(getItemIdFromURL(window.location.href)));
     placeOwnedRow(details, String(item.id));
   }
@@ -616,6 +623,8 @@
       return;
     }
     if (/^\/catalog\/\d+/i.test(path)) {
+      document.documentElement.classList.add('routility-rows-hold');
+      setTimeout(() => document.documentElement.classList.remove('routility-rows-hold'), 6000);
       waitForElement('.item-details-section .price-info', injectItemPage);
       waitForElement('#item-details', () => {
         chrome.storage.local.get('routilitySettings', (stored) => {

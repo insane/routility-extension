@@ -2565,3 +2565,7 @@ html.routility-classic-on:not(.routility-with-btr-profile) #content:has(> .routi
   background-position: center;
   background-size: cover;
 }
+
+.routility-columns-wait > .routility-column-right {
+  visibility: hidden;
+}
