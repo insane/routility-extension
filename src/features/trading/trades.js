@@ -2138,14 +2138,18 @@
     existing?.remove();
     const b = ref ? actionClone(ref, lt('Analyze')) : proofButtonEl(lt('Analyze'));
     b.classList.add('routility-injected', 'routility-analyze-btn');
-    b.dataset.rtTip = lt('See how each item in this trade has been traded lately');
+    b.dataset.rtTip = lt('See how this trade stacks up, and how each item has been traded lately');
     b.addEventListener('click', async (e) => {
       e.preventDefault();
       e.stopPropagation();
-      window.RoUtilityItemTrades.open((async () => {
+      const job = (async () => {
         const id = await selectedTradeId();
         const [d, map] = id ? await Promise.all([rawDetail(id), catalogMap()]) : [];
-        if (!d || !d.participantAOffer || !d.participantBOffer) return [];
+        return d && d.participantAOffer && d.participantBOffer ? { d, map } : null;
+      })();
+      window.RoUtilityItemTrades.open(job.then((x) => {
+        if (!x) return [];
+        const { d, map } = x;
         const seen = new Set();
         const items = [];
         for (const offer of [d.participantAOffer, d.participantBOffer]) {
@@ -2158,7 +2162,7 @@
           }
         }
         return items;
-      })(), '7d', 0);
+      }), '7d', 0, 'confirmed', { title: lt('Trade Analysis'), overview: box => analysisView(box, job.then(analysisData)) });
     });
     if (ref) {
       b.classList.add('routility-action-inline');
@@ -2192,6 +2196,219 @@
     const ref = row && [...row.querySelectorAll(':scope > button')].filter(x => !x.classList.contains('routility-injected')).pop();
     const home = ref ? row : h2;
     const existing = document.querySelector('.routility-proof-btn');
+  const DEMAND_SCORE = { 'Very High': 1, Amazing: 1, High: 0.8, Normal: 0.6, Low: 0.3, 'Very Low': 0.1, Terrible: 0.1 };
+
+  function change30(points) {
+    const pts = (points || []).filter(p => p.usd > 0).sort((a, b) => a.ts - b.ts);
+    if (pts.length < 2) return null;
+    const last = pts[pts.length - 1];
+    const cut = last.ts - 30 * 86400;
+    let from = pts[0];
+    for (const p of pts) {
+      if (p.ts <= cut) from = p;
+      else break;
+    }
+    return from.ts <= cut + 3 * 86400 ? (last.usd - from.usd) / from.usd * 100 : null;
+  }
+
+  async function analysisData(job) {
+    if (!job) return null;
+    const { d, map } = job;
+    const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
+    const [mine, theirs] = String(d.participantBOffer.user?.id) === me ? [d.participantBOffer, d.participantAOffer] : [d.participantAOffer, d.participantBOffer];
+    const side = (offer, received) => {
+      const items = (offer.items || []).map((it) => {
+        const k = offerItemKey(it);
+        const c = map && (map.lookup ? map.lookup(k) : map.get(k.targetId));
+        const rap = Number(it.recentAveragePrice) || (c && Number(c.rap)) || 0;
+        const valued = c ? itemValue(c) : 0;
+        return {
+          id: k.bundle ? '' : k.targetId,
+          bundle: k.bundle ? k.targetId : '',
+          name: it.itemName || (c && c.name) || '',
+          thumb: (c && c.thumb) || '',
+          value: valued || rap,
+          valued: valued > 0,
+          usd: c && c.usd > 0 ? c.usd : rap * robuxRate,
+          rap,
+          demand: (c && c.demand) || '',
+          projected: !!(c && c.projected),
+          hoarded: !!(c && c.hoarded),
+          change: null,
+        };
+      });
+      const robux = Number(offer.robux) || 0;
+      const net = received ? afterFee(robux) : robux;
+      const sum = key => items.reduce((n, i) => n + (i[key] || 0), 0);
+      return { items, robux, value: sum('value') + net, usd: sum('usd') + net * robuxRate, rap: sum('rap') + net };
+    };
+    const give = side(mine);
+    const get = side(theirs, true);
+    await Promise.all([...give.items, ...get.items].filter(i => i.id).map(async (i) => { i.change = change30(await history(i.id)); }));
+    return { give, get };
+  }
+
+  function demandOf(items) {
+    const rated = items.filter(i => DEMAND_SCORE[i.demand] !== undefined);
+    if (!rated.length) return null;
+    const weight = rated.reduce((n, i) => n + Math.max(i.value, 1), 0);
+    const score = rated.reduce((n, i) => n + DEMAND_SCORE[i.demand] * Math.max(i.value, 1), 0) / weight;
+    return { score, word: score >= 0.9 ? 'Very High' : score >= 0.7 ? 'High' : score >= 0.45 ? 'Normal' : score >= 0.2 ? 'Low' : 'Very Low' };
+  }
+
+  function tradeReasons(give, get) {
+    const out = [];
+    const pct = n => (Math.round(Math.abs(n) * 10) / 10) + '%';
+    const gap = get.value - give.value;
+    const big = Math.max(give.value, get.value, 1);
+    if (give.items.length && get.items.length) {
+      if (get.items.length < give.items.length && get.value >= give.value * 0.97) out.push(['good', lt('Upgrade, fewer items for the same value or more')]);
+      if (get.items.length > give.items.length && get.value <= give.value * 1.03) out.push(['watch', lt('Downgrade, more items for the same value or less')]);
+    }
+    const rapGap = get.rap - give.rap;
+    if (Math.abs(gap) >= 1 && rapGap && Math.sign(rapGap) !== Math.sign(gap) && Math.abs(rapGap) / Math.max(give.rap, get.rap, 1) >= 0.1) {
+      out.push(['watch', rapGap > 0 ? lt('RAP points the other way: you get {n} more RAP.', { n: formatNumber(Math.abs(rapGap)) }) : lt('RAP points the other way: you give {n} more RAP.', { n: formatNumber(Math.abs(rapGap)) })]);
+    }
+    const dg = demandOf(give.items);
+    const dt = demandOf(get.items);
+    if (dg && dt && Math.abs(dt.score - dg.score) >= 0.2) {
+      out.push(dt.score > dg.score
+        ? ['good', lt('What you get is easier to trade later ({get} demand vs {give}).', { get: lt(dt.word), give: lt(dg.word) })]
+        : ['bad', lt('What you get is harder to trade later ({get} demand vs {give}).', { get: lt(dt.word), give: lt(dg.word) })]);
+    } else if (dt && dt.score < 0.2) {
+      out.push(['watch', lt('What you get has {demand} demand, so it can be slow to trade away.', { demand: lt(dt.word) })]);
+    } else if (dt && dt.score >= 0.7) {
+      out.push(['good', lt('What you get has {demand} demand, so it should be easy to trade later.', { demand: lt(dt.word) })]);
+    }
+    const seen = new Set();
+    for (const i of get.items) {
+      if (seen.has('g' + i.name)) continue;
+      seen.add('g' + i.name);
+      if (i.projected) out.push(['bad', lt('{name} is projected: its RAP looks inflated and the price can fall.', { name: i.name })]);
+      if (i.hoarded) out.push(['watch', lt('{name} is hoarded: a few owners hold most copies, so its price can swing.', { name: i.name })]);
+      if (i.change !== null && Math.abs(i.change) >= 8) out.push(i.change > 0 ? ['good', lt('{name} is up {pct} over 30 days.', { name: i.name, pct: pct(i.change) })] : ['bad', lt('{name} is down {pct} over 30 days.', { name: i.name, pct: pct(i.change) })]);
+    }
+    for (const i of give.items) {
+      if (seen.has('y' + i.name)) continue;
+      seen.add('y' + i.name);
+      if (i.projected) out.push(['watch', lt('{name} is projected on your side. Its RAP looks inflated, so they may push back.', { name: i.name })]);
+      if (i.change !== null && Math.abs(i.change) >= 8) out.push(i.change > 0 ? ['watch', lt('Your {name} is up {pct} over 30 days, so make sure you aren’t selling it cheap.', { name: i.name, pct: pct(i.change) })] : ['good', lt('Your {name} is down {pct} over 30 days.', { name: i.name, pct: pct(i.change) })]);
+    }
+    if (get.robux > 0) out.push(['watch', lt('Roblox keeps 30% of Robux in trades: their {robux} reaches you as {after}.', { robux: formatNumber(get.robux), after: formatNumber(afterFee(get.robux)) })]);
+    if (give.robux > 0) out.push(['watch', lt('Roblox keeps 30% of the {robux} Robux you add, so they get {after}.', { robux: formatNumber(give.robux), after: formatNumber(afterFee(give.robux)) })]);
+    const order = { bad: 0, watch: 1, good: 2 };
+    return { rel: gap / big, reasons: out.sort((a, b) => order[a[0]] - order[b[0]]) };
+  }
+
+  function analysisView(box, job) {
+    const sk = cls => el('span', 'routility-it-sk ' + cls);
+    const skSide = () => {
+      const s = el('div', 'routility-ta-side');
+      s.appendChild(sk('routility-ta-sk-label'));
+      for (let i = 0; i < 3; i++) {
+        const r = el('div', 'routility-ta-row');
+        r.append(sk('routility-ta-thumb'), sk('routility-ta-sk-line'));
+        s.appendChild(r);
+      }
+      return s;
+    };
+    const verdictRow = el('div', 'routility-ta-verdict');
+    verdictRow.appendChild(sk('routility-ta-sk-verdict'));
+    const stats = el('div', 'routility-ta-stats');
+    for (let i = 0; i < 3; i++) {
+      const c = el('div', 'routility-ta-stat');
+      c.append(sk('routility-ta-sk-label'), sk('routility-ta-sk-big'));
+      stats.appendChild(c);
+    }
+    const sides = el('div', 'routility-ta-sides');
+    sides.append(skSide(), skSide());
+    const why = el('div', 'routility-ta-why');
+    why.appendChild(el('h3', 'routility-ta-h', lt('Why')));
+    for (let i = 0; i < 3; i++) why.appendChild(sk('routility-ta-sk-reason'));
+    box.replaceChildren(verdictRow, stats, sides, why);
+
+    job.then((data) => {
+      if (!box.isConnected) return;
+      if (!data) {
+        box.replaceChildren(el('p', 'routility-modal-note', lt('Couldn’t load trades. Try again in a moment.')));
+        return;
+      }
+      const { give, get } = data;
+      const { rel, reasons } = tradeReasons(give, get);
+      const score = rel - (get.items.some(i => i.projected) ? 0.05 : 0);
+      const v = VERDICTS.find(([min]) => score >= min);
+      verdictRow.replaceChildren(el('span', 'routility-ta-badge routility-ta-' + v[1], lt(v[2])));
+
+      const signed = (n, fmt) => (n < 0 ? '−' : n > 0 ? '+' : '') + fmt(Math.abs(n));
+      const stat = (label, a, b, fmt, round) => {
+        const diff = round ? Math.round(b - a) : b - a;
+        const c = el('div', 'routility-ta-stat');
+        const big = el('span', 'routility-ta-big' + (Math.abs(diff) < 0.005 ? '' : diff > 0 ? ' routility-ta-up' : ' routility-ta-down'), signed(diff, fmt));
+        const base = Math.max(a, 1);
+        if (Math.abs(diff) >= 0.005) big.appendChild(el('span', 'routility-ta-pct', ' ' + (diff > 0 ? '+' : '−') + Math.min(999, Math.round(Math.abs(diff) / base * 100)) + '%'));
+        c.append(el('span', 'routility-ta-label', label), big, el('span', 'routility-ta-small', fmt(a) + ' → ' + fmt(b)));
+        return c;
+      };
+      stats.replaceChildren(
+        stat(lt('Value difference'), give.value, get.value, n => formatNumber(Math.round(n)), true),
+        stat(lt('Price difference'), give.usd, get.usd, formatUSD),
+        stat(lt('RAP difference'), give.rap, get.rap, n => formatNumber(Math.round(n)), true),
+      );
+
+      const sideBox = (label, s) => {
+        const wrap = el('div', 'routility-ta-side');
+        const head = el('div', 'routility-ta-side-head');
+        head.append(el('span', 'routility-ta-label', label), valueTag(Math.round(s.value), { short: true }));
+        wrap.appendChild(head);
+        for (const i of s.items) {
+          const row = el(i.id || i.bundle ? 'a' : 'div', 'routility-ta-row');
+          if (i.id) row.href = `https://www.roblox.com/catalog/${i.id}`;
+          else if (i.bundle) row.href = `https://www.roblox.com/bundles/${i.bundle}`;
+          const thumb = el('span', 'routility-ta-thumb');
+          if (i.thumb) {
+            const img = el('img');
+            img.alt = '';
+            img.src = i.thumb;
+            thumb.appendChild(img);
+          }
+          const text = el('span', 'routility-ta-text');
+          const name = el('span', 'routility-ta-name', i.name);
+          const meta = el('span', 'routility-ta-meta');
+          meta.appendChild(i.valued ? valueTag(i.value, { short: true }) : el('span', null, 'RAP ' + formatNumber(i.rap)));
+          meta.appendChild(el('span', null, formatUSD(i.usd)));
+          if (i.demand) meta.appendChild(el('span', null, lt('{demand} demand', { demand: lt(i.demand) })));
+          text.append(name, meta);
+          row.append(thumb, text);
+          const tags = el('span', 'routility-ta-tags');
+          if (i.projected) tags.appendChild(el('span', 'routility-ta-tag routility-ta-tag-bad', lt('Projected')));
+          if (i.hoarded) tags.appendChild(el('span', 'routility-ta-tag', lt('Hoarded')));
+          if (i.change !== null && Math.abs(i.change) >= 0.5) {
+            const chip = el('span', 'routility-ta-tag ' + (i.change > 0 ? 'routility-ta-up' : 'routility-ta-down'), (i.change > 0 ? '+' : '−') + (Math.round(Math.abs(i.change) * 10) / 10) + '%');
+            chip.dataset.rtTip = lt('Past 30 Days');
+            tags.appendChild(chip);
+          }
+          row.appendChild(tags);
+          wrap.appendChild(row);
+        }
+        if (s.robux > 0) {
+          const row = el('div', 'routility-ta-row routility-ta-robux');
+          const icon = el('span', 'icon icon-regular-robux');
+          icon.setAttribute('aria-hidden', 'true');
+          row.append(icon, el('span', 'routility-ta-name', formatNumber(s.robux)));
+          wrap.appendChild(row);
+        }
+        if (!s.items.length && !(s.robux > 0)) wrap.appendChild(el('p', 'routility-ta-small', lt('Nothing')));
+        return wrap;
+      };
+      sides.replaceChildren(sideBox(lt('You Give'), give), sideBox(lt('You Get'), get));
+
+      const list = el('ul', 'routility-ta-reasons');
+      for (const [tone, text] of reasons) list.appendChild(el('li', 'routility-ta-reason routility-ta-' + tone, text));
+      if (!reasons.length) list.appendChild(el('li', 'routility-ta-reason', lt('Nothing stands out in this trade.')));
+      why.replaceChildren(el('h3', 'routility-ta-h', lt('Why')), list);
+    });
+  }
+
     if (existing && existing.parentElement === home) return;
     existing?.remove();
     const b = ref ? actionClone(ref, lt('Proof')) : proofButtonEl(lt('Proof'));

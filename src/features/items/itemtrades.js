@@ -268,14 +268,14 @@
     return card;
   }
 
-  function open(source, startRange, startIndex = 0, startKind = 'confirmed') {
+  function open(source, startRange, startIndex = 0, startKind = 'confirmed', opts = {}) {
     document.querySelector('.routility-it-backdrop')?.remove();
     const backdrop = el('div', 'routility-modal-backdrop routility-injected routility-it-backdrop');
     const modal = el('div', 'routility-modal routility-it-modal');
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
     const head = el('div', 'routility-modal-head');
-    const title = el('h2', 'routility-modal-title', lt('Recent Trades'));
+    const title = el('h2', 'routility-modal-title', opts.title || lt('Recent Trades'));
     const sub = el('span', 'routility-modal-count');
     title.appendChild(sub);
     const ext = el('a', 'routility-modal-icon');
@@ -297,8 +297,12 @@
     more.type = 'button';
     more.hidden = true;
     body.append(list, note, more);
-    modal.append(head, picker, tabs, sideNote(), body);
-    picker.hidden = true;
+    const views = el('div', 'routility-it-views');
+    const overview = el('div', 'routility-modal-body routility-it-overview');
+    modal.append(head, views, overview, picker, tabs, sideNote(), body);
+    views.hidden = !opts.overview;
+    picker.hidden = Array.isArray(source);
+    if (!picker.hidden) for (let i = 0; i < 3; i++) picker.appendChild(el('span', 'routility-it-pick routility-it-pick-sk'));
     for (let i = 0; i < 4; i++) list.appendChild(skeletonRow());
     backdrop.appendChild(modal);
     document.body.appendChild(backdrop);
@@ -345,7 +349,7 @@
 
     const show = () => {
       const it = items[s.index];
-      sub.textContent = it.name || '';
+      sub.textContent = modal.classList.contains('routility-it-ov') ? '' : it.name || '';
       ext.href = `https://routility.io/items/${it.id}`;
       s.page = 0;
       s.token++;
@@ -360,11 +364,13 @@
       items = (list0 || []).filter(i => i && /^\d+$/.test(String(i.id)));
       if (!backdrop.isConnected) return;
       if (!items.length) {
+        picker.hidden = true;
         list.textContent = '';
         note.textContent = lt('No trades in this time.');
         return;
       }
       s.index = Math.min(startIndex, items.length - 1);
+      picker.textContent = '';
       picker.hidden = items.length < 2;
       build();
     };
@@ -381,7 +387,9 @@
         }
         const name = el('span', 'routility-it-pick-name', it.name || '');
         const n = el('span', 'routility-it-pick-count', '');
-        b.append(name, n);
+        const text = el('span', 'routility-it-pick-text');
+        text.append(name, n);
+        b.appendChild(text);
         b.title = it.name || '';
         b.addEventListener('click', () => {
           s.index = i;
@@ -389,6 +397,7 @@
         });
         picker.appendChild(b);
         if (items.length > 1) count(String(it.id)).then((c) => {
+          n.classList.add('routility-it-pick-count-done');
           if (!c) return;
           n.textContent = c.week ? ltn(c.week, '{n} this week', '{n} this week', { n: formatNumber(c.week) }) : c.all ? '' : lt('No trades');
           if (!c.all) b.classList.add('routility-it-pick-none');
@@ -398,6 +407,23 @@
       more.addEventListener('click', load);
       show();
     };
+
+    if (opts.overview) {
+      const pick = (on) => {
+        modal.classList.toggle('routility-it-ov', on);
+        views.querySelectorAll('button').forEach(b => b.classList.toggle('routility-it-tab-on', (b.dataset.view === 'ov') === on));
+        sub.textContent = on || !items[s.index] ? '' : items[s.index].name || '';
+      };
+      for (const [key, label] of [['ov', lt('Overview')], ['trades', lt('Recent Trades')]]) {
+        const b = el('button', 'routility-it-tab', label);
+        b.type = 'button';
+        b.dataset.view = key;
+        b.addEventListener('click', () => pick(key === 'ov'));
+        views.appendChild(b);
+      }
+      pick(true);
+      opts.overview(overview);
+    }
 
     Promise.resolve(source).then(start, () => start([]));
   }
