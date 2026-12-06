@@ -1589,6 +1589,10 @@ html.routility-2017 .item-card .item-card-thumb-container {
   background-color: var(--c17-card) !important;
 }
 
+html.routility-2017 .item-card .item-card-thumb-container :is(.item-card-thumb-container-inner, .thumbnail-2d-container) {
+  background-color: transparent !important;
+}
+
 html.routility-2017 .item-card :is(.item-card-name, .item-card-creator, .item-card-label, .item-card-price) {
   padding: 0 5px !important;
 }
