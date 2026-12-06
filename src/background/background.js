@@ -450,14 +450,14 @@ async function getItems() {
 }
 
 async function getHistory(id) {
-  const key = 'history:' + id;
+  const key = 'history2:' + id;
   const stored = (await chrome.storage.session.get(key))[key];
   if (stored && Date.now() - stored.fetchedAt < REFRESH_INTERVAL) return stored.points;
   const data = await getJson(`${API_BASE}/item-usd-history/${encodeURIComponent(id)}`);
   if (!data) return stored ? stored.points : null;
   const points = (data.datapoints || [])
     .filter(p => Number.isFinite(p.usd) && Number.isFinite(p.ts))
-    .map(p => ({ ts: p.ts, usd: p.usd }));
+    .map(p => ({ ts: p.ts, usd: p.usd, value: Number(p.value) > 0 ? Number(p.value) : 0 }));
   await chrome.storage.session.set({ [key]: { points, fetchedAt: Date.now() } });
   return points;
 }

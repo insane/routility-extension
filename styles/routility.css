@@ -3625,6 +3625,33 @@ html.routility-calc-page:not(.routility-calc-ready) #content::after {
   margin: 2px 0;
 }
 
+.routility-ic-chart-two .routility-ic-line-usd {
+  color: #3fc679;
+}
+
+.routility-ic-chart-two .routility-ic-line-value {
+  color: #335fff;
+}
+
+.light-theme .routility-ic-chart-two .routility-ic-line-usd {
+  color: #178d4b;
+}
+
+.routility-ic-key {
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+.routility-ic-key-usd {
+  color: #3fc679;
+}
+
+.light-theme .routility-ic-key-usd {
+  color: #178d4b;
+}
+
 .routility-ic-chart svg {
   display: block;
   width: 100%;

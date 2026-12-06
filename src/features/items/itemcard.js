@@ -78,26 +78,35 @@
     return uaids.get(inst);
   }
 
-  function spark(points) {
+  function spark(points, withValue) {
     const cutoff = Date.now() - 30 * 86400000;
     const recent = points.filter(p => p.ts * (p.ts < 1e12 ? 1000 : 1) >= cutoff);
     const list = recent.length >= 2 ? recent : points.slice(-30);
     if (list.length < 2) return null;
-    const vals = list.map(p => p.usd);
-    const min = Math.min(...vals);
-    const max = Math.max(...vals);
     const W = 240;
     const H = 48;
-    const span = max - min || 1;
-    const flat = max === min;
-    const d = list.map((p, i) => `${i ? 'L' : 'M'}${(i / (list.length - 1) * W).toFixed(1)} ${(flat ? H / 2 : H - 4 - (p.usd - min) / span * (H - 8)).toFixed(1)}`).join(' ');
-    const first = vals[0];
-    const last = vals[vals.length - 1];
-    const up = last >= first;
-    const wrap = el('div', 'routility-ic-chart ' + (flat ? 'content-muted' : up ? 'content-system-success' : 'content-system-alert'));
-    wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
-    const change = first > 0 ? (last - first) / first * 100 : 0;
-    return { node: wrap, change, up, diff: last - first };
+    const line = (vals) => {
+      const min = Math.min(...vals);
+      const max = Math.max(...vals);
+      const span = max - min || 1;
+      const flat = max === min;
+      return vals.map((v, i) => `${i ? 'L' : 'M'}${(i / (vals.length - 1) * W).toFixed(1)} ${(flat ? H / 2 : H - 4 - (v - min) / span * (H - 8)).toFixed(1)}`).join(' ');
+    };
+    const change = (vals) => {
+      const first = vals[0];
+      const last = vals[vals.length - 1];
+      return { diff: last - first, pct: first > 0 ? (last - first) / first * 100 : 0, flat: Math.max(...vals) === Math.min(...vals) };
+    };
+    const usd = list.map(p => p.usd);
+    const vals = withValue ? list.map(p => Number(p.value) || 0) : [];
+    const hasValue = withValue && vals.some(v => v > 0);
+    const u = change(usd);
+    const wrap = el('div', 'routility-ic-chart' + (hasValue ? ' routility-ic-chart-two' : ' ' + (u.flat ? 'content-muted' : u.diff >= 0 ? 'content-system-success' : 'content-system-alert')));
+    const paths = [];
+    if (hasValue) paths.push(`<path class="routility-ic-line-value" d="${line(vals)}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`);
+    paths.push(`<path class="routility-ic-line-usd" d="${line(usd)}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`);
+    wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${paths.join('')}</svg>`;
+    return { node: wrap, usd: u, value: hasValue ? change(vals) : null };
   }
 
   function row(label, value, cls) {
@@ -141,12 +150,23 @@
       usdRow.appendChild(part);
     }
     body.appendChild(usdRow);
-    const chart = spark(data.points);
+    const chart = spark(data.points, showing.value);
     if (chart) {
       body.appendChild(chart.node);
-      const sign = chart.diff > 0 ? '+' : '-';
-      const text = Math.abs(chart.diff) < 0.005 ? lt('No change') : `${sign}${formatUSD(Math.abs(chart.diff))} (${Math.round(Math.abs(chart.change))}%)`;
-      body.appendChild(row(lt('30-day change'), text, chart.diff > 0.005 ? 'content-system-success' : chart.diff < -0.005 ? 'content-system-alert' : 'content-emphasis'));
+      const tone = (d, eps) => (d > eps ? 'content-system-success' : d < -eps ? 'content-system-alert' : 'content-emphasis');
+      const pct = c => ` (${Math.round(Math.abs(c.pct))}%)`;
+      const usdText = Math.abs(chart.usd.diff) < 0.005 ? lt('No change') : `${chart.usd.diff > 0 ? '+' : '-'}${formatUSD(Math.abs(chart.usd.diff))}${pct(chart.usd)}`;
+      const usdRow = row(lt('30-day change'), usdText, tone(chart.usd.diff, 0.005));
+      if (chart.value) {
+        usdRow.firstChild.prepend(window.RoUtilityUI.usdIcon('routility-ic-key routility-ic-key-usd'));
+        const v = chart.value;
+        const valueRow = row(lt('30-day change'), v.diff === 0 ? lt('No change') : `${v.diff > 0 ? '+' : '-'}${formatNumber(Math.abs(v.diff))}${pct(v)}`, tone(v.diff, 0));
+        const key = el('img', 'routility-ic-key routility-ic-key-value');
+        key.src = LOGO;
+        key.alt = '';
+        valueRow.firstChild.prepend(key);
+        body.append(valueRow, usdRow);
+      } else body.appendChild(usdRow);
     }
     if (showing.rap) body.appendChild(row('RAP', formatNumber(item.rap || 0) + ' R$'));
     if (item.demand) body.appendChild(row(lt('Demand'), lt(item.demand)));
