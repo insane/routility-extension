@@ -32,6 +32,52 @@
     return job;
   }
 
+  const uaids = new Map();
+  const found = new Map();
+  const typeOf = new Map();
+
+  async function getJson(url) {
+    try {
+      const r = await fetch(url, { credentials: 'include' });
+      return r.ok ? await r.json() : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function findUaid(owner, asset, inst) {
+    const list = await getJson(`https://inventory.roblox.com/v1/users/${owner}/items/Asset/${asset}`);
+    const copies = (list && list.data) || [];
+    if (copies.length === 1) return String(copies[0].instanceId);
+    if (!copies.length) return null;
+    if (found.has(inst)) return found.get(inst);
+    if (!typeOf.has(asset)) typeOf.set(asset, getJson(`https://economy.roblox.com/v2/assets/${asset}/details`).then(d => d && d.AssetTypeId));
+    const type = await typeOf.get(asset);
+    if (!type) return null;
+    let cursor = '';
+    for (let page = 0; page < 30; page++) {
+      const r = await getJson(`https://inventory.roblox.com/v2/users/${owner}/inventory/${type}?limit=100&sortOrder=Desc${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);
+      if (!r || !Array.isArray(r.data)) return null;
+      for (const x of r.data) if (x.collectibleItemInstanceId && x.userAssetId) found.set(x.collectibleItemInstanceId, String(x.userAssetId));
+      if (found.has(inst)) return found.get(inst);
+      cursor = r.nextPageCursor;
+      if (!cursor) return null;
+    }
+    return null;
+  }
+
+  function uaidOf(card) {
+    const tag = card.closest('[data-rt-inst]') || card.querySelector('[data-rt-inst]');
+    const inst = tag && tag.dataset.rtInst;
+    if (!inst) return null;
+    if (!uaids.has(inst)) {
+      const job = findUaid(tag.dataset.rtOwner, tag.dataset.rtAsset, inst);
+      uaids.set(inst, job);
+      job.then(v => { if (!v && uaids.get(inst) === job) uaids.delete(inst); });
+    }
+    return uaids.get(inst);
+  }
+
   function spark(points) {
     const cutoff = Date.now() - 30 * 86400000;
     const recent = points.filter(p => p.ts * (p.ts < 1e12 ? 1000 : 1) >= cutoff);
@@ -105,6 +151,26 @@
     if (showing.rap) body.appendChild(row('RAP', formatNumber(item.rap || 0) + ' R$'));
     if (item.demand) body.appendChild(row(lt('Demand'), lt(item.demand)));
     if (item.copies != null) body.appendChild(row(lt('Copies'), formatNumber(item.copies)));
+    const uaid = uaidOf(card);
+    if (uaid) {
+      const line = row('UAID', '');
+      const value = line.lastChild;
+      value.appendChild(el('span', 'routility-sk routility-ic-sk-uaid'));
+      body.appendChild(line);
+      uaid.then((v) => {
+        if (!v) line.remove();
+        else {
+          value.textContent = '';
+          const a = el('a', 'routility-ic-link content-emphasis', v);
+          a.href = `https://routility.io/uaid/${v}`;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          value.appendChild(a);
+          if (pop && pop.contains(line)) pop.classList.add('routility-ic-live');
+        }
+        if (pop && pop.contains(line)) place(card);
+      });
+    }
     return body;
   }
 
@@ -148,7 +214,10 @@
     place(card);
   }
 
+  let leave = null;
+
   function close() {
+    clearTimeout(leave);
     pop?.remove();
     pop = null;
     popFor = null;
@@ -167,8 +236,13 @@
 
   document.addEventListener('mouseover', (e) => {
     if (!on) return;
+    if (pop && pop.contains(e.target)) {
+      clearTimeout(leave);
+      return;
+    }
     const card = cardFrom(e.target);
     if (!card) return;
+    if (card === popFor) clearTimeout(leave);
     if (card === popFor || card === pending) return;
     clearTimeout(timer);
     pending = card;
@@ -191,12 +265,22 @@
     }
     if (card === popFor) {
       lastClose = Date.now();
-      close();
+      if (!pop.querySelector('.routility-ic-link')) return close();
+      clearTimeout(leave);
+      leave = setTimeout(close, 300);
     }
   });
 
+  document.addEventListener('mouseout', (e) => {
+    if (!pop || !pop.contains(e.target)) return;
+    const to = e.relatedTarget;
+    if (to && (pop.contains(to) || (popFor && popFor.contains(to)))) return;
+    clearTimeout(leave);
+    leave = setTimeout(close, 300);
+  });
+
   window.addEventListener('scroll', () => { if (pop) close(); }, true);
-  document.addEventListener('mousedown', () => { if (pop) close(); }, true);
+  document.addEventListener('mousedown', (e) => { if (pop && !pop.contains(e.target)) close(); }, true);
 
   window.RoUtilityItemCard = { close };
 })();

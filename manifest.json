@@ -184,6 +184,17 @@
     },
     {
       "matches": [
+        "https://www.roblox.com/trades*",
+        "https://www.roblox.com/users/*/trade*"
+      ],
+      "js": [
+        "src/features/trading/trades-main.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
         "https://www.roblox.com/*"
       ],
       "js": [

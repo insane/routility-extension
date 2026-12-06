@@ -3642,6 +3642,25 @@ html.routility-calc-page:not(.routility-calc-ready) #content::after {
   height: 12px;
 }
 
+.routility-item-card.routility-ic-live {
+  pointer-events: auto;
+}
+
+.routility-ic-link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.routility-ic-link:hover {
+  color: var(--color-content-link, #3d8cff);
+}
+
+.routility-ic-sk-uaid {
+  display: block;
+  width: 80px;
+  height: 12px;
+}
+
 .routility-ic-sk-chart {
   width: 100%;
   height: 48px;
