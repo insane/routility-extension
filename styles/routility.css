@@ -10181,6 +10181,14 @@ html.routility-scrollbar-floating {
   transition: width 0.2s ease;
 }
 
+.left-nav > .scroll-y {
+  scrollbar-width: none;
+}
+
+.left-nav > .scroll-y::-webkit-scrollbar {
+  display: none;
+}
+
 html.routility-nav-collapsed .left-nav {
   width: 72px !important;
 }
