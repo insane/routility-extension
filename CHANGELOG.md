@@ -7,6 +7,25 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.4.1 (December 6, 2026)
+
+Analyze shows a full trade analysis, pages no longer jump around while RoUtility loads, and Sandbox search finds offsale limiteds.
+
+**Improved**
+
+```diff
++ Analyze (Trades): opens a Trade Analysis with the verdict, the Value, Price and RAP differences, each side’s items with their demand and 30-day change, and the reasons behind the verdict. Recent Trades is the second tab, and it no longer jumps while it loads.
++ Smoother loading: item pages, the classic profile, Avatar, Sandbox, Trades and user search no longer jump around while RoUtility’s extras load, and trade details show with their values already in.
+```
+
+**Fixed**
+
+```diff
+- Sandbox search: searching with a price sort finds offsale limiteds like CW Ultimate: Ruby Rapture, and results no longer get hidden when their names don’t contain every word you typed.
+- Avatar: item cards that load after the page opens get their values and prices too.
+- 2017 theme: Recommendations and Similar Price items no longer show a grey square behind their thumbnails.
+```
+
 ## 1.4.0 (December 5, 2026)
 
 Pages load faster, RoUtility is about 40% smaller, Verify is now Sync, trade proofs include RoUtility’s Value, Marketplace search can show only verified creators, and Old Sidebar works again.
