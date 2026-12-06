@@ -1688,6 +1688,7 @@
     ['dBM565GC3YYTdi9UKvr87Z', [76, 77, 88, 89, 90]],
   ];
   const SB_SORTS = { relevance: '', favorites: '1', bestselling: '2', updated: '3', low: '4', high: '5' };
+  const SB_PRICE = { low: 1, high: -1 };
   const SB_COLOR3 = { headColor: 'headColor3', torsoColor: 'torsoColor3', rightArmColor: 'rightArmColor3', leftArmColor: 'leftArmColor3', rightLegColor: 'rightLegColor3', leftLegColor: 'leftLegColor3' };
   const sbInfo = new Map();
   let sb = null;
@@ -1969,7 +1970,7 @@
       if (f.mode === 'limited' || f.mode === 'classic') u.searchParams.set('salesTypeFilter', '2');
       if (f.mode === 'classic') u.searchParams.set('creatorName', 'Roblox');
       if (f.q) u.searchParams.set('keyword', String(f.q).slice(0, 50));
-      if (SB_SORTS[f.sort]) u.searchParams.set('SortType', SB_SORTS[f.sort]);
+      if (SB_SORTS[f.sort] && !(f.q && SB_PRICE[f.sort])) u.searchParams.set('SortType', SB_SORTS[f.sort]);
       if (next) u.searchParams.set('cursor', next);
       let d = null;
       try {
@@ -2004,6 +2005,10 @@
       }
       next = d.nextPageCursor || '';
       if (!next || out.length >= 24) break;
+    }
+    if (f.q && SB_PRICE[f.sort]) {
+      const cost = x => Number(x.lowestPrice || x.price) || 0;
+      out.sort((a, b) => (!cost(a) - !cost(b)) || (cost(a) - cost(b)) * SB_PRICE[f.sort]);
     }
     return { items: out, next };
   }

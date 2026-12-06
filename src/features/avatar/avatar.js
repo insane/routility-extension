@@ -39,7 +39,8 @@
     limTab();
     if (!LIM.on && !LIM.paused) document.querySelectorAll('.routility-av-lim-list, .routility-av-lim-crumb').forEach(n => n.remove());
     limEnsure();
-    const q = s.query;
+    const root = document.documentElement;
+    const q = root.classList.contains('routility-sandbox') && root.dataset.routilitySbSrc === 'market' ? '' : s.query;
     if (q && acronyms === null) loadAcronyms();
     const cards = [...document.querySelectorAll(LIM.on ? '.tab-pane.active .avatar-item-list .routility-av-lim-list > li.item-card' : CARD)];
     let shown = 0;
