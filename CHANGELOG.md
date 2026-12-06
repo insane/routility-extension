@@ -7,6 +7,30 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.4.2 (December 6, 2026)
+
+The trade item popup shows each copy’s UAID and value history, Roblox’s community windows follow your theme, and a few small fixes.
+
+**New**
+
+```diff
++ UAID (Trades): hovering an item in the trade window or a trade’s details shows that copy’s UAID, so you can tell copies apart even without a serial number. Click it to open the copy’s history on routility.io.
+```
+
+**Improved**
+
+```diff
++ Item popup (Trades): the chart shows the value line alongside USD, with a 30-day change for each.
++ Custom theme: Roblox’s community windows, like Add members on the Roles page, and their dropdowns and buttons now follow your theme instead of staying white.
+```
+
+**Fixed**
+
+```diff
+- Avatar: clicking your head or face in the Wearing list opens Heads so you can swap it, instead of leaving the page.
+- Sidebar: no longer shows a scrollbar on short windows, it still scrolls.
+```
+
 ## 1.4.1 (December 6, 2026)
 
 Analyze shows a full trade analysis, pages no longer jump around while RoUtility loads, and Sandbox search finds offsale limiteds.
