@@ -6073,6 +6073,54 @@ html.routility-ff-on #friends-web-app .chip-filters-container > button[aria-pres
   color: var(--color-content-emphasis);
 }
 
+html.routility-themed :is(.MuiDialog-paper, .MuiAutocomplete-popper > .MuiPaper-root, .MuiPopover-paper, .MuiMenu-paper) {
+  background-color: var(--color-surface-200) !important;
+  background-image: none !important;
+  color: var(--color-content-emphasis) !important;
+}
+
+html.routility-themed :is(.MuiAutocomplete-popper > .MuiPaper-root, .MuiPopover-paper, .MuiMenu-paper) {
+  background-color: var(--color-surface-300) !important;
+  color: var(--color-content-default) !important;
+}
+
+html.routility-themed :is(.MuiDialog-paper, .MuiAutocomplete-popper) :is(.MuiTypography-root, .MuiInputBase-input, .MuiSvgIcon-root) {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor;
+}
+
+html.routility-themed .MuiDialog-paper .MuiInputBase-input::placeholder {
+  color: var(--color-content-muted);
+  -webkit-text-fill-color: var(--color-content-muted);
+  opacity: 1;
+}
+
+html.routility-themed .MuiDialog-paper .MuiOutlinedInput-notchedOutline {
+  border-color: var(--color-shift-400) !important;
+}
+
+html.routility-themed .MuiDialog-paper .Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--color-system-emphasis) !important;
+}
+
+html.routility-themed :is(.MuiAutocomplete-option, .MuiAutocomplete-noOptions, .MuiAutocomplete-loading, .MuiMenuItem-root) {
+  color: var(--color-content-default) !important;
+}
+
+html.routility-themed :is(.MuiAutocomplete-option.Mui-focused, .MuiAutocomplete-option[aria-selected="true"], .MuiMenuItem-root:hover) {
+  background-color: var(--color-shift-200) !important;
+}
+
+html.routility-themed .MuiButton-contained.Mui-disabled {
+  background-color: var(--color-shift-200) !important;
+  color: var(--color-content-muted) !important;
+}
+
+html.routility-themed .MuiButton-containedSecondary:not(.Mui-disabled) {
+  background-color: var(--color-shift-300) !important;
+  color: var(--color-content-emphasis) !important;
+}
+
 html.routility-themed .menu-vertical:not(.settings-left-navigation .menu-vertical) {
   padding: 6px;
   border-radius: var(--radius-large, 12px);
