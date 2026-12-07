@@ -7,6 +7,18 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.4.3 (December 7, 2026)
+
+The old sidebar works on Roblox’s new pages, and two fixes for trade notifications and Friend History.
+
+**Fixed**
+
+```diff
+- Trades: declining a trade yourself no longer shows a “they declined your trade” notification.
+- Old sidebar: now shows on Roblox’s newer pages, like Messages, that it was missing from.
+- Friend History: no longer lists the same friend twice when RoUtility is used in more than one browser.
+```
+
 ## 1.4.2 (December 6, 2026)
 
 The trade item popup shows each copy’s UAID and value history, Roblox’s community windows follow your theme, and a few small fixes.

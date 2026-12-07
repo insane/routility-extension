@@ -7,6 +7,16 @@
   },
   "releases": [
     {
+      "version": "1.4.3",
+      "date": "2026-12-07",
+      "summary": "The old sidebar works on Roblox’s new pages, and two fixes for trade notifications and Friend History.",
+      "changes": [
+        { "type": "fixed", "text": "Trades: declining a trade yourself no longer shows a “they declined your trade” notification." },
+        { "type": "fixed", "text": "Old sidebar: now shows on Roblox’s newer pages, like Messages, that it was missing from." },
+        { "type": "fixed", "text": "Friend History: no longer lists the same friend twice when RoUtility is used in more than one browser." }
+      ]
+    },
+    {
       "version": "1.4.2",
       "date": "2026-12-06",
       "summary": "The trade item popup shows each copy’s UAID and value history, Roblox’s community windows follow your theme, and a few small fixes.",
