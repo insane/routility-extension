@@ -3080,11 +3080,21 @@ function mergeFriendLog(a, b, gone) {
   const byKey = new Map();
   for (const e of [...a, ...b]) {
     const k = friendEntryKey(e);
-    if (skip.has(k)) continue;
     const had = byKey.get(k);
     if (!had || (!had.name && e.name)) byKey.set(k, e);
   }
-  return [...byKey.values()].sort((x, y) => y.at - x.at).slice(0, FRIEND_LOG_CAP);
+  for (const k of skip) {
+    const [id, type, at] = k.split(':');
+    if (!byKey.has(k)) byKey.set(k, { id, type, at: Number(at) });
+  }
+  const last = new Map();
+  const kept = [];
+  for (const e of [...byKey.values()].sort((x, y) => x.at - y.at)) {
+    if (last.get(e.id) === e.type) continue;
+    last.set(e.id, e.type);
+    if (!skip.has(friendEntryKey(e))) kept.push(e);
+  }
+  return kept.reverse().slice(0, FRIEND_LOG_CAP);
 }
 
 function sameFriendLog(a, b) {
