@@ -9,7 +9,7 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 
 ## 1.4.3 (December 7, 2026)
 
-The old sidebar works on Roblox’s new pages, and two fixes for trade notifications and Friend History.
+The old sidebar works on Roblox’s new pages, plus fixes for trade notifications, Friend History and the Collapse button.
 
 **Fixed**
 
@@ -17,6 +17,7 @@ The old sidebar works on Roblox’s new pages, and two fixes for trade notificat
 - Trades: declining a trade yourself no longer shows a “they declined your trade” notification.
 - Old sidebar: now shows on Roblox’s newer pages, like Messages, that it was missing from.
 - Friend History: no longer lists the same friend twice when RoUtility is used in more than one browser.
+- Sidebar: Collapse sits right under your last item again, above Roblox’s Plus banner.
 ```
 
 ## 1.4.2 (December 6, 2026)
