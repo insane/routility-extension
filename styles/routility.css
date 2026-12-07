@@ -10352,6 +10352,10 @@ html.routility-nav-collapsed .left-nav nav > ul > li {
   display: list-item !important;
 }
 
+.left-nav nav > ul > li:not(:first-child):has(> a img):not(:has(.icon)) {
+  order: 1000 !important;
+}
+
 .left-nav .routility-nav-collapse-btn {
   text-align: left;
 }
