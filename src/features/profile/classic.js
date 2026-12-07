@@ -310,7 +310,6 @@
       menu.appendChild(li);
     }
     button.parentElement.appendChild(menu);
-    if (menu.getBoundingClientRect().right > document.documentElement.clientWidth - 8) menu.classList.add('routility-menu-flip');
   }
 
   function adoptForeign(s) {
