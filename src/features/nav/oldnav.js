@@ -82,7 +82,7 @@
   }
 
   function shell(user) {
-    const host = document.getElementById('navigation-container');
+    const host = document.getElementById('navigation-container') || (document.querySelector('main > .left-nav') ? document.body : null);
     if (!host) return null;
     let box = document.getElementById('navigation');
     if (box && !box.classList.contains('routility-old-left')) return null;
@@ -108,6 +108,7 @@
       const scroll = node('div', 'rbx-scrollbar');
       scroll.appendChild(node('ul', 'left-col-list'));
       box.append(top, scroll);
+      if (host === document.body) box.classList.add('routility-old-next');
       const anchor = document.getElementById('left-navigation-container');
       if (anchor) anchor.after(box);
       else host.appendChild(box);
