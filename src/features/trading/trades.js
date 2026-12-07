@@ -798,12 +798,13 @@
     field.appendChild(glass);
     const input = el('input', 'width-full min-width-0 padding-none bg-none stroke-none outline-none content-emphasis placeholder:content-muted text-body-medium placeholder:text-body-medium routility-trade-filter-input');
     input.type = 'search';
-    input.placeholder = lt('Filter by item');
-    input.setAttribute('aria-label', lt('Filter trades by item'));
+    input.placeholder = lt('Search by item or player');
+    input.setAttribute('aria-label', lt('Search trades by item or player'));
     input.autocomplete = 'off';
     input.spellcheck = false;
     input.value = filterQuery;
     let timer = null;
+    input.addEventListener('focus', warmFilter);
     input.addEventListener('input', () => {
       clearTimeout(timer);
       timer = setTimeout(() => {
@@ -828,6 +829,14 @@
   let filterToken = 0;
   let filterBusy = false;
 
+  async function warmFilter() {
+    const count = document.querySelectorAll('.trade-row').length;
+    if (!count) return;
+    itemNames();
+    const entries = await ensureList(currentTradeType(), count);
+    for (const e of entries.slice(0, count + 10)) loadDetail(e.id);
+  }
+
   async function loadOlderRows(token, type) {
     const list = tradeLists.get(type);
     const before = document.querySelectorAll('.trade-row').length;
@@ -838,8 +847,8 @@
     scroller.scrollTop = scroller.scrollHeight;
     scroller.dispatchEvent(new Event('scroll'));
     let grew = false;
-    for (let i = 0; i < 20; i++) {
-      await new Promise(r => setTimeout(r, 250));
+    for (let i = 0; i < 50; i++) {
+      await new Promise(r => setTimeout(r, 100));
       if (token !== filterToken) break;
       if (document.querySelectorAll('.trade-row').length > before) {
         grew = true;
@@ -850,19 +859,63 @@
     return grew && token === filterToken;
   }
 
+  const BACKGROUND_MAX = 500;
+  let backgroundTimer = 0;
+  let backgroundOn = false;
+
+  function backgroundDetails(wait) {
+    clearTimeout(backgroundTimer);
+    if (!backgroundOn || !filterOn) return;
+    backgroundTimer = setTimeout(async () => {
+      if (!backgroundOn) return;
+      const busy = document.hidden || !document.querySelector('.trade-row-list') || Date.now() < robloxCooldown || active || queue.length || filterBusy;
+      if (busy) return backgroundDetails(5000);
+      await loadStoredDetails();
+      const type = currentTradeType();
+      const known = tradeLists.get(type);
+      const fresh = e => !tradeDetails.has(e.id) && !pendingDetails.has(e.id);
+      let entries = await ensureList(type, Math.min(BACKGROUND_MAX, (known ? known.entries.length : 0) || 100));
+      let next = entries.slice(0, BACKGROUND_MAX).find(fresh);
+      for (let size = entries.length; !next && backgroundOn && size < BACKGROUND_MAX; size = entries.length) {
+        const list = tradeLists.get(type);
+        if (!list || list.done) break;
+        entries = await ensureList(type, size + 100);
+        if (entries.length <= size) break;
+        next = entries.slice(0, BACKGROUND_MAX).find(fresh);
+      }
+      if (!backgroundOn) return;
+      if (!next) return backgroundDetails(60000);
+      await loadDetail(next.id);
+      backgroundDetails(3000);
+    }, wait);
+  }
+
+  async function tradeMatches(entry, map, words) {
+    const players = entry.names.join(' | ').toLowerCase();
+    if (words.every(w => players.includes(w))) return true;
+    const detail = tradeDetails.has(entry.id) ? tradeDetails.get(entry.id) : await loadDetail(entry.id);
+    if (detail === undefined) return null;
+    const keys = detail ? [...detail.give, ...detail.get] : [];
+    const hay = players + ' | ' + keys.map(k => (k.startsWith('name:') ? k.slice(5) : map.get(k) || '')).join(' | ');
+    return words.every(w => hay.includes(w));
+  }
+
   async function applyFilter() {
     const token = ++filterToken;
     const note = document.querySelector('.routility-trade-filter-note');
+    const root = document.documentElement;
     if (!filterQuery) {
       filterBusy = false;
-      document.querySelectorAll('.trade-row').forEach(r => delete r.dataset.routilityHidden);
+      root.classList.remove('routility-trade-filtering');
+      document.querySelectorAll('.trade-row').forEach(r => { delete r.dataset.routilityHidden; delete r.dataset.routilityMatch; });
       if (note) note.textContent = '';
       return;
     }
+    root.classList.add('routility-trade-filtering');
     const words = filterQuery.split(/\s+/);
     const type = currentTradeType();
-    const label = (shown, rows, more) => {
-      const vars = { n: formatNumber(shown), query: filterQuery, count: formatNumber(rows) };
+    const label = (shown, count, more) => {
+      const vars = { n: formatNumber(shown), query: filterQuery, count: formatNumber(count) };
       if (more) {
         return shown
           ? ltn(shown, '{n} trade with "{query}", checked {count} trades, loading older ones…', '{n} trades with "{query}", checked {count} trades, loading older ones…', vars)
@@ -870,57 +923,104 @@
       }
       return shown ? ltn(shown, '{n} trade with "{query}"', '{n} trades with "{query}"', vars) : lt('No trades with "{query}"', vars);
     };
-    let shown = 0;
-    let rows = [];
+    const rowName = row => row.querySelector('.text-lead')?.textContent.trim();
+    const hits = new Set();
+    let entries = [];
+    let checked = 0;
     let refetched = false;
-    filterBusy = true;
-    try {
-    for (;;) {
-      rows = [...document.querySelectorAll('.trade-row')];
-      const rowName = row => row.querySelector('.text-lead')?.textContent.trim();
-      const lined = list => rows.every((row, i) => list[i] && list[i].names.includes(rowName(row)));
-      let [entries, map] = await Promise.all([ensureList(type, rows.length), itemNames()]);
-      if (token !== filterToken) return;
-      if (!lined(entries) && !refetched) {
-        refetched = true;
-        tradeLists.delete(type);
-        entries = await ensureList(type, rows.length + 10);
-        if (token !== filterToken) return;
-      }
-      const matched = [];
+    const paint = () => {
+      const rows = [...document.querySelectorAll('.trade-row')];
       let next = 0;
+      let reach = -1;
       for (const row of rows) {
         const name = rowName(row);
         let k = next;
         while (k < entries.length && k < next + 10 && !entries[k].names.includes(name)) k++;
-        if (k < entries.length && entries[k].names.includes(name)) {
-          matched.push(entries[k]);
+        const entry = k < entries.length && entries[k].names.includes(name) ? entries[k] : null;
+        if (entry) {
           next = k + 1;
+          reach = k;
+        }
+        if (entry && hits.has(entry.id)) {
+          delete row.dataset.routilityHidden;
+          row.dataset.routilityMatch = '1';
         } else {
-          matched.push(null);
+          row.dataset.routilityHidden = '1';
+          delete row.dataset.routilityMatch;
         }
       }
-      shown = 0;
-      await Promise.all(rows.map(async (row, i) => {
-        const entry = matched[i];
-        if (!entry) {
-          row.dataset.routilityHidden = '1';
-          return;
-        }
-        const detail = tradeDetails.has(entry.id) ? tradeDetails.get(entry.id) : await loadDetail(entry.id);
-        if (token !== filterToken || !row.isConnected) return;
-        const keys = detail ? [...detail.give, ...detail.get] : [];
-        const hay = keys.map(k => (k.startsWith('name:') ? k.slice(5) : map.get(k) || '')).join(' | ');
-        const match = words.every(w => hay.includes(w));
-        if (match) delete row.dataset.routilityHidden;
-        else row.dataset.routilityHidden = '1';
-        if (match) shown++;
-        if (note) note.textContent = label(shown, rows.length, true);
-      }));
+      return entries.slice(reach + 1, checked).some(e => hits.has(e.id));
+    };
+    let painting = 0;
+    const repaint = () => {
+      if (painting) return;
+      painting = requestAnimationFrame(() => {
+        painting = 0;
+        if (token === filterToken) paint();
+      });
+    };
+    filterBusy = true;
+    try {
+      const map = await itemNames();
+      await loadStoredDetails();
       if (token !== filterToken) return;
-      if (note) note.textContent = label(shown, rows.length, true);
-      if (!(await loadOlderRows(token, type))) break;
-    }
+      const pause = () => new Promise(r => setTimeout(r, Math.max(2000, robloxCooldown - Date.now() + 500)));
+      let stalls = 0;
+      for (;;) {
+        entries = await ensureList(type, checked + 100);
+        if (token !== filterToken) return;
+        if (!refetched) {
+          refetched = true;
+          const rows = [...document.querySelectorAll('.trade-row')].slice(0, 20);
+          if (!rows.every((row, i) => entries[i] && entries[i].names.includes(rowName(row)))) {
+            tradeLists.delete(type);
+            entries = await ensureList(type, 100);
+            if (token !== filterToken) return;
+          }
+        }
+        const batch = entries.slice(checked, checked + 100);
+        if (!batch.length) {
+          const list = tradeLists.get(type);
+          if (!list || list.done || ++stalls > 30) break;
+          await pause();
+          if (token !== filterToken) return;
+          continue;
+        }
+        stalls = 0;
+        let done = 0;
+        let todo = batch;
+        for (let round = 0; todo.length && round < 30; round++) {
+          if (round) {
+            await pause();
+            if (token !== filterToken) return;
+          }
+          const missed = [];
+          await Promise.all(todo.map(async (entry) => {
+            const hit = await tradeMatches(entry, map, words);
+            if (token !== filterToken) return;
+            if (hit === null) {
+              missed.push(entry);
+              return;
+            }
+            done++;
+            if (hit) {
+              hits.add(entry.id);
+              repaint();
+            }
+            if (note) note.textContent = label(hits.size, checked + done, true);
+          }));
+          if (token !== filterToken) return;
+          todo = missed;
+        }
+        checked += batch.length;
+        while (paint()) {
+          if (!(await loadOlderRows(token, type))) break;
+        }
+        if (token !== filterToken) return;
+        const list = tradeLists.get(type);
+        if (!list || (list.done && checked >= list.entries.length)) break;
+      }
+      paint();
     } finally {
       if (token === filterToken) {
         filterBusy = false;
@@ -928,7 +1028,7 @@
       }
     }
     if (token !== filterToken) return;
-    if (note) note.textContent = label(shown, rows.length, false);
+    if (note) note.textContent = label(hits.size, checked, false);
   }
 
   function onTradeKeys(e) {
@@ -2933,6 +3033,8 @@
     });
     dialogWatch.observe(document.body, { childList: true });
     schedule();
+    backgroundOn = true;
+    backgroundDetails(5000);
     let counter = null;
     try {
       counter = sessionStorage.getItem('routilityCounter');
@@ -3002,7 +3104,12 @@
     closePreview();
     document.querySelectorAll('.routility-trade-filter, .routility-proof-btn, .routility-trade-allowance').forEach(n => n.remove());
     document.querySelectorAll('.routility-proof-backdrop').forEach(n => (n.routilityShut ? n.routilityShut() : n.remove()));
-    document.querySelectorAll('[data-routility-hidden]').forEach(n => delete n.dataset.routilityHidden);
+    filterToken++;
+    filterBusy = false;
+    backgroundOn = false;
+    clearTimeout(backgroundTimer);
+    document.documentElement.classList.remove('routility-trade-filtering');
+    document.querySelectorAll('[data-routility-hidden], [data-routility-match]').forEach(n => { delete n.dataset.routilityHidden; delete n.dataset.routilityMatch; });
   }
 
   window.RoUtilityTrades = { setup, teardown };

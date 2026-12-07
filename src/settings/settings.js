@@ -1318,7 +1318,7 @@
           { key: 'tradePreview', title: LT('Trade Previews'), desc: LT('Pause on a trade in the list to see both sides’ items, their value and the difference without opening it.') },
           { key: 'tradeAnalyze', title: LT('Analyze Button'), desc: LT('An Analyze button on trades that shows how each item in the trade has been traded lately, with who traded and what everything was worth.') },
           { key: 'tradeProof', title: LT('Proof Button'), desc: LT('A Proof button on trades: a clean picture of the trade plus the text for a value request on the RoUtility Discord, filled in and ready to copy. Hide prices or RAP in the picture if you want.') },
-          { key: 'tradeFilter', title: LT('Search Trades by Item'), desc: LT('A search box above the trade list that finds every trade with the item you type, loading older trades as it goes.') },
+          { key: 'tradeFilter', title: LT('Search Trades by Item or Player'), desc: LT('A search box above the trade list that finds every trade with the item or player you type, loading older trades as it goes.') },
           { key: 'tradeAge', title: LT('Trade Age'), desc: LT('How long ago each trade was sent on the trade list. Hover it for the exact time and when it expires.') },
           { key: 'tradeAllowance', title: LT('Free Trades Left'), desc: LT('Under Trades, how many of your free trades are left this month, or Unlimited trades if you have Roblox Plus.') },
           { key: 'tradeFilterInfo', title: LT('Your Trade Settings'), desc: LT('Under Trades, your trade quality filter and who can send you trades, so you know why some trades never arrive. Click either one to change it.') },

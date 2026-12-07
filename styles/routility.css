@@ -3584,6 +3584,10 @@ html.routility-calc-page:not(.routility-calc-ready) #content::after {
   display: none !important;
 }
 
+html.routility-trade-filtering .trade-row:not([data-routility-match]) {
+  display: none !important;
+}
+
 .games-list-header.routility-games-header {
   display: flex;
   align-items: center;
