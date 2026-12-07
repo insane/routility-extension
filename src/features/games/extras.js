@@ -328,7 +328,7 @@
   function serverStats(p, placeId) {
     const rootPlaceId = placeId;
     const PICKS = 'routilitySubplacePicks';
-    const subplaces = { list: [] };
+    const subplaces = { list: [], servers: {} };
     const servers = new Map();
     p.hasServer = (id) => {
       const parts = String(id).split('-');
@@ -577,10 +577,26 @@
       if (!out.length) return;
       if (!out.some(x => x.id === rootPlaceId)) out.unshift({ id: rootPlaceId, name: lt('Main place') });
       subplaces.list = out;
+      placeServers(out.slice(0, 20).map(x => x.id));
       const saved = await new Promise(r => chrome.storage.local.get(PICKS, st => r((st[PICKS] || {})[rootPlaceId])));
       if (p !== page) return;
       if (saved && saved !== placeId && settings.subplacePicker !== false && settings.serverRegions !== false && out.some(x => x.id === saved)) switchPlace(saved);
       p.tick();
+    };
+    const placeServers = async (ids) => {
+      const tries = {};
+      while (ids.length && p === page) {
+        const id = ids.shift();
+        const res = await window.RoUtilityUI.request({ type: 'serverCounts', placeId: id }, r => r !== undefined);
+        if (p !== page) return;
+        if (res && Number.isFinite(res.total) && !res.scanning) {
+          subplaces.servers[id] = res.total;
+          p.tick();
+        } else if ((tries[id] = (tries[id] || 0) + 1) < 8) {
+          ids.push(id);
+        }
+        await new Promise(r => setTimeout(r, res && res.retryAfter ? Math.min(res.retryAfter, 30) * 1000 : ids.every(x => tries[x]) ? 5000 : 400));
+      }
     };
     const rememberPlace = (id) => {
       chrome.storage.local.get(PICKS, (st) => {
@@ -722,8 +738,12 @@
         note?.remove();
         return;
       }
-      const key = subplaces.list.map(x => `${x.id}:${x.name}`).join('|');
-      const options = () => subplaces.list.map(x => ({ value: x.id, label: subplaces.list.some(y => y !== x && y.name === x.name) ? `${x.name} (${x.id})` : x.name }));
+      const key = subplaces.list.map(x => `${x.id}:${x.name}:${subplaces.servers[x.id] ?? ''}`).join('|');
+      const options = () => subplaces.list.map(x => {
+        const name = subplaces.list.some(y => y !== x && y.name === x.name) ? `${x.name} (${x.id})` : x.name;
+        const n = subplaces.servers[x.id];
+        return { value: x.id, label: Number.isFinite(n) ? `${name}, ${ltn(n, '{n} server', '{n} servers', { n: formatNumber(n) })}` : name };
+      });
       if (!sel) {
         sel = window.RoUtilityUI.dropdown(options(), placeId, (id) => switchPlace(id), 'routility-subplace-dropdown');
         sel.dataset.key = key;
