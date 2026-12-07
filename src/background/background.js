@@ -2115,11 +2115,31 @@ const TRADE_TEXT = {
   inactive: [() => lt('Trade Declined'), (n) => lt('{name} declined your trade', { name: n })],
 };
 
+const SELF_DECLINED = 'routilitySelfDeclined';
+
+function markSelfDeclined(id) {
+  if (!id) return Promise.resolve();
+  return serial('selfDeclined', async () => {
+    const all = (await chrome.storage.local.get(SELF_DECLINED))[SELF_DECLINED] || {};
+    const cutoff = Date.now() - 7 * 864e5;
+    all[String(id)] = Date.now();
+    const kept = Object.entries(all).filter(([, at]) => at > cutoff).sort((a, b) => b[1] - a[1]).slice(0, 1000);
+    await chrome.storage.local.set({ [SELF_DECLINED]: Object.fromEntries(kept) });
+  }).catch(() => {});
+}
+
+chrome.webRequest.onBeforeRequest.addListener((d) => {
+  if (d.method !== 'POST') return;
+  const m = d.url.match(/^https:\/\/trades\.roblox\.com\/v\d+\/trades\/(\d+)\/decline/i);
+  if (m) markSelfDeclined(m[1]);
+}, { urls: ['https://trades.roblox.com/*/decline*'] });
+
 async function checkTrades(s, seen, me) {
   const stamps = seen._at && typeof seen._at === 'object' ? seen._at : (seen._at = {});
   for (const [kind, key] of TRADE_KINDS) {
-    if (!s[key]) continue;
-    const r = await authJson(`https://trades.roblox.com/v1/trades/${kind}?limit=10&sortOrder=Desc`);
+    const tracking = kind === 'outbound' && s.notifyDeclined;
+    if (!s[key] && !tracking) continue;
+    const r = await authJson(`https://trades.roblox.com/v1/trades/${kind}?limit=${tracking ? 25 : 10}&sortOrder=Desc`);
     if (r.status === 401) return;
     if (!r.data || !Array.isArray(r.data.data)) continue;
     const list = r.data.data;
@@ -2127,10 +2147,12 @@ async function checkTrades(s, seen, me) {
     const slot = `${me}:${kind}`;
     const prev = seen[slot];
     const stale = !stamps[slot] || Date.now() - stamps[slot] > 30 * 60 * 1000;
-    seen[slot] = [...new Set([...ids, ...(prev || [])])].slice(0, 60);
+    seen[slot] = [...new Set([...ids, ...(prev || [])])].slice(0, kind === 'outbound' ? 300 : 60);
     stamps[slot] = Date.now();
-    if (!prev || stale) continue;
-    const fresh = list.filter(t => !prev.includes(String(t.id)) && (kind !== 'inactive' || t.status === 'Declined')).slice(0, 3);
+    if (!prev || stale || !s[key]) continue;
+    const sent = kind === 'inactive' ? new Set(seen[`${me}:outbound`] || []) : null;
+    const self = kind === 'inactive' ? (await chrome.storage.local.get(SELF_DECLINED))[SELF_DECLINED] || {} : null;
+    const fresh = list.filter(t => !prev.includes(String(t.id)) && (kind !== 'inactive' || (t.status === 'Declined' && sent.has(String(t.id)) && !self[String(t.id)]))).slice(0, 3);
     if (fresh.length) await chrome.storage.local.set({ [NOTIFY_SEEN]: seen });
     const hookKind = kind === 'inactive' ? 'declined' : kind;
     const desk = !!deskOf(s)[key];
@@ -2383,6 +2405,7 @@ async function syncMassAlarm() {
 }
 
 async function massDecline(id, token) {
+  await markSelfDeclined(id);
   for (let i = 0; i < 4; i++) {
     try {
       const r = await fetch(`https://trades.roblox.com/v1/trades/${id}/decline`, { method: 'POST', credentials: 'include', headers: token.value ? { 'x-csrf-token': token.value } : {} });
