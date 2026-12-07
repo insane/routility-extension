@@ -129,11 +129,12 @@
 
   const OPEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 
-  function openButton(card) {
+  function openButton(card, price) {
     const thumb = card.querySelector('.item-card-thumb-container');
     const link = card.querySelector('a[href*="/catalog/"], a[href*="/bundles/"]');
     if (!thumb || !link) return;
-    const href = link.href;
+    const id = link.getAttribute('href').match(/\/catalog\/(\d+)/)?.[1] || (price && price.id);
+    const href = id ? `https://routility.io/items/${id}` : link.href;
     let b = thumb.querySelector(':scope > .routility-open-item');
     if (b && b.dataset.href === href) return;
     b?.remove();
@@ -195,11 +196,12 @@
       delete o.dataset.rtDone;
       setTimeout(() => { if (o.dataset.rtSig === sig) o.dataset.rtDone = '1'; }, 400);
     });
-    cardsPerOffer.forEach(cards => cards.forEach(openButton));
+    cardsPerOffer.forEach(cards => cards.forEach(card => openButton(card)));
     const keysPerOffer = cardsPerOffer.map(cards => cards.map(cardKey));
     const pricesPerOffer = await Promise.all(keysPerOffer.map(keys => prices(keys)));
     if (pricesPerOffer.some(list => list.some(p => p === undefined))) { setTimeout(schedule, 2500); return; }
     if (token !== offersToken) return;
+    cardsPerOffer.forEach((cards, i) => cards.forEach((card, j) => { if (cardKey(card) === keysPerOffer[i][j]) openButton(card, pricesPerOffer[i][j]); }));
     const robuxUsd = [0, 0];
     const robuxRaw = [0, 0];
     const nativeRobux = [0, 0];
