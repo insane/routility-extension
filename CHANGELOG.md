@@ -9,7 +9,13 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 
 ## 1.4.3 (December 7, 2026)
 
-The old sidebar works on Roblox’s new pages, plus fixes for trade notifications, Friend History and the Collapse button.
+Trade search finds players and is much faster, the old sidebar works on Roblox’s new pages, and fixes for trade notifications, Friend History and the sidebar.
+
+**Improved**
+
+```diff
++ Trade search: also finds trades by player name, shows only matching trades, and no longer misses trades when Roblox slows down requests. Trades load in the background while the page is open, so searches get faster.
+```
 
 **Fixed**
 
@@ -18,6 +24,7 @@ The old sidebar works on Roblox’s new pages, plus fixes for trade notification
 - Old sidebar: now shows on Roblox’s newer pages, like Messages, that it was missing from.
 - Friend History: no longer lists the same friend twice when RoUtility is used in more than one browser.
 - Sidebar: Collapse sits right under your last item again, above Roblox’s Plus banner.
+- Sidebar: no longer jumps around while RoUtility adds its items when a page loads.
 ```
 
 ## 1.4.2 (December 6, 2026)
