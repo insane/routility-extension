@@ -747,7 +747,47 @@
     applyNav(s.routilityNavLayout);
     applyCollapse();
     forumLink();
+    navWait();
   };
+  let navWaiting = false;
+  function navWait() {
+    if (navWaiting) return;
+    navWaiting = true;
+    const s = lastSettings || {};
+    const on = (...keys) => keys.every(k => s[k] !== false);
+    const want = [
+      on('friendHistory', 'friendHistoryNav') && 'li.routility-fh-nav',
+      on('avatarSandbox') && 'li.routility-sb-nav',
+      on('privateServers') && 'li.routility-ps-nav',
+      on('tradeCalculator', 'calcNav') && 'li.routility-calc-nav',
+      on('tradeAds', 'tradeAdsNav') && 'li.routility-ads-nav',
+      on('forum', 'forumNav') && 'li.routility-forum-nav',
+      on('navCollapse') && 'li.routility-nav-collapse',
+    ].filter(Boolean);
+    if (s.oldLeftNav || !want.length) return;
+    root.classList.add('routility-nav-wait');
+    let seen = false;
+    let obs = null;
+    const done = () => {
+      obs?.disconnect();
+      clearTimeout(cap);
+      root.classList.remove('routility-nav-wait');
+    };
+    const cap = setTimeout(done, 5000);
+    const check = () => {
+      const ul = document.querySelector('.left-nav nav > ul');
+      if (!ul) return;
+      if (!seen) {
+        seen = true;
+        setTimeout(done, 1500);
+      }
+      if (want.every(sel => ul.querySelector(':scope > ' + sel))) done();
+    };
+    obs = new MutationObserver(check);
+    obs.observe(root, { childList: true, subtree: true });
+    check();
+  }
+
   if (early && typeof early === 'object') boot(early);
   chrome.storage.local.get(EARLY_KEYS, (s) => {
     remember(Object.fromEntries(EARLY_KEYS.map(k => [k, s[k]])));

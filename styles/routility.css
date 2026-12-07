@@ -10347,6 +10347,10 @@ html.routility-nav-collapsed .left-nav nav > ul > li {
   height: 16px;
 }
 
+html.routility-nav-wait .left-nav nav > ul {
+  visibility: hidden;
+}
+
 .left-nav nav > ul > li.routility-nav-collapse {
   order: 999 !important;
   display: list-item !important;
