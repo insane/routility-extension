@@ -149,6 +149,11 @@ const adminInFlight = new Map();
 
 let adminToken = '';
 let adminPauseUntil = 0;
+let classicFaceMap = null;
+function classicFaces() {
+  classicFaceMap = classicFaceMap || fetch(chrome.runtime.getURL('assets/data/classic-faces.json')).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+  return classicFaceMap;
+}
 async function localeDict(lang) {
   const get = (file) => fetch(chrome.runtime.getURL(file)).then(r => (r.ok ? r.json() : null));
   const data = await get(`locales/${lang}.json`);
@@ -810,6 +815,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
   if (msg.type === 'fiatRates') {
     fiatRates().then(sendResponse, () => sendResponse(null));
+    return true;
+  }
+  if (msg.type === 'classicFace') {
+    classicFaces().then(map => sendResponse({ face: map[String(msg.bundle)] || null }), () => sendResponse({ face: null }));
     return true;
   }
   if (msg.type === 'changelog') {

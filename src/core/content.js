@@ -646,6 +646,9 @@
     }
     const bundlePage = path.match(/^\/bundles\/(\d+)/i);
     if (bundlePage) {
+      window.RoUtilityUI.request({ type: 'classicFace', bundle: bundlePage[1] }).then(res => {
+        if (window.location.pathname === path && res && res.face) window.RoUtilityItemExtras.classicFace(bundlePage[1], String(res.face));
+      });
       window.RoUtilityUI.request({ type: 'getItem', bundle: bundlePage[1] }, res => !!(res && res.ready)).then(res => {
         if (window.location.pathname !== path || !res || !res.item) return;
         bundleAssets.set(bundlePage[1], String(res.item.id));
