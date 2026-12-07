@@ -815,7 +815,7 @@
     const out = [];
     let cursor = '';
     let page = 0;
-    for (; page < pages; page++) {
+    for (; !opts.inventory && page < pages; page++) {
       const r = await getJsonStatus(`https://trades.roblox.com/v2/users/${userId}/tradableItems?sortBy=CreationTime&sortOrder=Desc&limit=100${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);
       if (!r.body || !Array.isArray(r.body.items)) break;
       for (const it of r.body.items) {

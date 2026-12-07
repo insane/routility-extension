@@ -403,13 +403,14 @@
   const CLASSIC = new Set(['Limited', 'LimitedUnique']);
 
   async function catalogPost(body) {
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < 5; i++) {
       try {
         const r = await fetch('https://catalog.roblox.com/v1/catalog/items/details', { method: 'POST', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, LIM.csrf ? { 'x-csrf-token': LIM.csrf } : {}), body: JSON.stringify(body) });
         if (r.status === 403 && r.headers.get('x-csrf-token')) { LIM.csrf = r.headers.get('x-csrf-token'); continue; }
+        if (r.status === 429 || r.status >= 500) { await new Promise(res => setTimeout(res, 1500 * (i + 1))); continue; }
         return r.ok ? await r.json() : null;
       } catch {
-        return null;
+        await new Promise(res => setTimeout(res, 1000));
       }
     }
     return null;
@@ -421,9 +422,10 @@
       LIM.job = (async () => {
         const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
         if (!me || !window.RoUtilityUI.collectibles) return [];
-        const r = await window.RoUtilityUI.collectibles(me, { pages: 30 });
+        const lists = await Promise.all([window.RoUtilityUI.collectibles(me, { pages: 30 }), window.RoUtilityUI.collectibles(me, { pages: 30, inventory: true })]);
+        let failed = lists.every(r => !r || r.status !== 'ok');
         const owned = new Map();
-        for (const x of (r && r.items) || []) {
+        for (const x of lists.flatMap(r => (r && r.items) || [])) {
           if (x.bundle) continue;
           const had = owned.get(x.targetId);
           if (!had || x.rap > had.rap) owned.set(x.targetId, { id: x.targetId, name: x.name, rap: x.rap });
@@ -432,6 +434,7 @@
         const out = [];
         for (let i = 0; i < ids.length; i += 100) {
           const d = await catalogPost({ items: ids.slice(i, i + 100).map(id => ({ itemType: 'Asset', id: Number(id) })) });
+          if (!d) failed = true;
           for (const it of (d && d.data) || []) {
             const restr = it.itemRestrictions || [];
             if (!restr.some(x => CLASSIC.has(x))) continue;
@@ -442,6 +445,11 @@
           }
         }
         out.sort((a, b) => b.rap - a.rap);
+        if (failed) {
+          LIM.job = null;
+          out.failed = true;
+          return out;
+        }
         LIM.items = out;
         LIM.ids = new Set(out.map(x => x.id));
         return out;
@@ -567,11 +575,15 @@
     const started = Date.now();
     document.querySelectorAll('.routility-av-lim-list').forEach(n => n.replaceChildren(...Array.from({ length: 14 }, limSkeleton)));
     limEnsure();
-    const items = await limitedsData();
+    let items = await limitedsData();
+    if (items.failed && !items.length && LIM.on) {
+      await new Promise(r => setTimeout(r, 3000));
+      if (LIM.on) items = await limitedsData();
+    }
     const wait = 350 - (Date.now() - started);
     if (wait > 0) await new Promise(r => setTimeout(r, wait));
     if (!LIM.on) return;
-    LIM.cards = items.length ? items.map(it => limCard(it)) : [el('li', 'text-secondary routility-av-lim-empty', lt('No classic limiteds you can wear.'))];
+    LIM.cards = items.length ? items.map(it => limCard(it)) : [el('li', 'text-secondary routility-av-lim-empty', items.failed ? lt('Couldn’t load limiteds. Try again.') : lt('No classic limiteds you can wear.'))];
     LIM.shown = true;
     document.querySelectorAll('.routility-av-lim-list').forEach(n => n.replaceChildren(...LIM.cards));
     limEnsure();
@@ -1078,7 +1090,7 @@
     let shown = 0;
     let count = -1;
     let still = 0;
-    for (let i = 0; i < 60 && !card; i++) {
+    for (let i = 0; i < 250 && !card; i++) {
       await wait(100);
       card = cardFor(id) || (worn && currentSection()?.sub === worn ? equippedCard() : null);
       if (card) break;
@@ -1093,7 +1105,8 @@
         count = cards;
         still = 0;
         list.scrollIntoView({ block: 'end' });
-      } else if (++still > 15) break;
+      } else if (++still > 50) break;
+      else if (still % 10 === 0) list.scrollIntoView({ block: 'end' });
     }
     for (let i = 0; card && i < 25 && !card.querySelector(NATIVE_WORN); i++) {
       await wait(80);
