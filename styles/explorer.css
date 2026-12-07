@@ -17,13 +17,13 @@ html.routility-modal-open body {
   max-height: 88vh;
   padding: 24px 24px 0;
   border-radius: 12px;
-  background: #1b1c20;
-  color: #f7f7f8;
+  background: var(--color-surface-100, #1b1c20);
+  color: var(--color-content-emphasis, #f7f7f8);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
 }
 .light-theme .routility-modal {
-  background: #ffffff;
-  color: #202227;
+  background: var(--color-surface-100, #ffffff);
+  color: var(--color-content-emphasis, #202227);
 }
 .routility-modal-head {
   display: flex;
