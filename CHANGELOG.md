@@ -7,6 +7,28 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.4.4 (December 7, 2026)
+
+RoUtility works with Roblox in other languages, trade items open on RoUtility, classic faces show on Roblox’s new face bundles, and fixes for avatar Limiteds, popups and the classic profile menu.
+
+**Improved**
+
+```diff
++ Trades: the open button on trade items now opens the item’s RoUtility page instead of Roblox’s.
++ Server Regions: the place picker shows how many servers each of a game’s places has, so you can see where everyone is playing.
+```
+
+**Fixed**
+
+```diff
+- Other languages: RoUtility works when Roblox puts your language in the address, like roblox.com/es/home. Trade Ads, Trade Calculator, Forum, Friend History and Private Servers no longer show “Page Not Found”, and Sandbox, Home, Settings and Server Regions load again.
+- Classic Face Thumbnails: now works on faces Roblox turned into dynamic heads, like Chill, not just limiteds.
+- Popups: RoUtility’s popups, like Collectibles and a player’s trades, follow your Roblox theme instead of turning white with unreadable text.
+- Classic profile: the three dots menu no longer gets cut off at the edge of the profile.
+- Avatar Limiteds: also checks your inventory, so it no longer says you have none when Roblox’s trade list comes back empty, and shows a retry message if loading fails.
+- Avatar Limiteds: wearing an older limited from the Limiteds tab no longer fails with “Couldn’t change” when you own a lot of accessories.
+```
+
 ## 1.4.3 (December 7, 2026)
 
 Trade search finds players and is much faster, the old sidebar works on Roblox’s new pages, and fixes for trade notifications, Friend History and the sidebar.
