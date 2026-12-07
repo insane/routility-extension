@@ -1,6 +1,8 @@
 (function () {
   'use strict';
 
+  const rtPath = () => location.pathname.replace(/^\/(?:ar|de|es|fr|hi|id|it|ja|ko|nl|pl|pt|th|tr|vi)(?=\/|$)/i, '') || '/';
+
   const ORIGIN = location.origin;
   const waiters = [];
   const known = { item: new Map(), product: new Map(), cproduct: new Map(), pass: new Map(), listings: new Map() };
@@ -580,7 +582,7 @@
   }
 
   function pageItem() {
-    const m = location.pathname.match(/^\/(catalog|bundles|game-pass)\/(\d+)/i);
+    const m = rtPath().match(/^\/(catalog|bundles|game-pass)\/(\d+)/i);
     if (!m) return null;
     const kind = { catalog: 'asset', bundles: 'bundle', 'game-pass': 'pass' }[m[1].toLowerCase()];
     return (kind === 'pass' ? known.pass.get(m[2]) : known.item.get(kind + ':' + m[2])) || { kind, id: Number(m[2]), name: pageName() };
@@ -1393,7 +1395,7 @@
   }
 
   ROUTES.push(['GET', /^https:\/\/trades\.roblox\.com\/v2\/users\/\d+\/tradableItems\?/i, (m, req) => {
-    if (!/^\/(?:users\/\d+\/trade|trades\/\d+\/counter)\/?$/i.test(location.pathname)) return null;
+    if (!/^\/(?:users\/\d+\/trade|trades\/\d+\/counter)\/?$/i.test(rtPath())) return null;
     const sp = new URL(req.url).searchParams;
     if (sp.get('cursor')) return null;
     const box = { text: null };
@@ -1487,7 +1489,7 @@
   }]);
 
   const verifiedOnly = () => {
-    try { return /^\/catalog\/?$/i.test(location.pathname) && localStorage.getItem('routilityVerifiedOnly') === '1'; } catch { return false; }
+    try { return /^\/catalog\/?$/i.test(rtPath()) && localStorage.getItem('routilityVerifiedOnly') === '1'; } catch { return false; }
   };
 
   async function catalogPage(href) {
@@ -1645,7 +1647,7 @@
   }
 
   ROUTES.push(['POST', /^https:\/\/avatar\.roblox\.com\/v1\/avatar\/render(?:[?#]|$)/i, (m, req, body) => {
-    if (!/^\/catalog\/\d+/i.test(location.pathname)) return null;
+    if (!/^\/catalog\/\d+/i.test(rtPath())) return null;
     const def = body && body.avatarDefinition;
     const id = Number(body && body.thumbnailConfig && body.thumbnailConfig.thumbnailId);
     if (!def || !Array.isArray(def.assets) || !def.assets.some(a => a && Number(a.id) === id)) return null;
@@ -1693,7 +1695,7 @@
   const sbInfo = new Map();
   let sb = null;
   try { sb = JSON.parse(sessionStorage.getItem(SB_KEY) || 'null'); } catch {}
-  const SB_PAGE = /^\/my\/avatar\/?$/i.test(location.pathname) && new URLSearchParams(location.search).has('sandbox');
+  const SB_PAGE = /^\/my\/avatar\/?$/i.test(rtPath()) && new URLSearchParams(location.search).has('sandbox');
   if (SB_PAGE && !(sb && sb.on)) {
     sb = { on: true, filter: { mode: 'classic', q: '', sort: 'high' } };
     try { sessionStorage.setItem(SB_KEY, JSON.stringify(sb)); } catch {}

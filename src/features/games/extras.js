@@ -1484,7 +1484,7 @@
   }
 
   async function peekJoin(dialog) {
-    const placeId = (location.pathname.match(/^\/games\/(\d+)/) || [])[1];
+    const placeId = (RoUtilityPath().match(/^\/games\/(\d+)/) || [])[1];
     if (!placeId || settings.serverRegions === false) return;
     const run = {};
     peekRun = run;
@@ -1649,7 +1649,7 @@
   function watchJoinedServer(dialog) {
     if (joinWatch) clearTimeout(joinWatch.timer);
     const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
-    const placeId = (location.pathname.match(/^\/games\/(\d+)/) || [])[1];
+    const placeId = (RoUtilityPath().match(/^\/games\/(\d+)/) || [])[1];
     if (!me || !placeId || settings.serverRegions === false) return;
     const watch = { timer: null, tries: 0 };
     joinWatch = watch;
@@ -1727,7 +1727,7 @@
         if (!plainTop) return;
         plainDialog.dataset.routilityLauncher = '1';
         plainTop.after(plainLaunch(plainDialog, plainTop));
-        const target = (location.pathname.match(/^\/users\/(\d+)\/profile/i) || [])[1];
+        const target = (RoUtilityPath().match(/^\/users\/(\d+)\/profile/i) || [])[1];
         if (target) {
           followJoin(plainDialog, target);
           return;
@@ -3090,7 +3090,7 @@
   function setup() {
     teardown();
     watchLaunchDialog();
-    const path = location.pathname;
+    const path = RoUtilityPath();
     const game = path.match(/^\/games\/(\d+)/);
     const profile = path.match(/^\/users\/(\d+)\/profile/i);
     if (!game && !profile) return;

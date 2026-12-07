@@ -1300,8 +1300,8 @@
 
   function layoutKind() {
     if (settings.homeLayout === false) return null;
-    if (/^\/home\/?$/i.test(location.pathname)) return 'home';
-    if (/^\/charts\/?$/i.test(location.pathname)) return 'charts';
+    if (/^\/home\/?$/i.test(RoUtilityPath())) return 'home';
+    if (/^\/charts\/?$/i.test(RoUtilityPath())) return 'charts';
     return null;
   }
 
@@ -1947,7 +1947,7 @@
     const head = document.querySelector('#HomeContainer .container-header:has(> h1), .home-container .container-header:has(> h1)');
     let box = document.querySelector('.routility-home-greeting');
     const meta = document.querySelector('meta[name="user-data"]');
-    const on = settings.homeGreeting !== false && /^\/home\/?$/i.test(location.pathname) && head && meta && /^\d+$/.test(meta.dataset.userid || '');
+    const on = settings.homeGreeting !== false && /^\/home\/?$/i.test(RoUtilityPath()) && head && meta && /^\d+$/.test(meta.dataset.userid || '');
     if (!on) {
       box?.remove();
       root.classList.remove('routility-greeting-on');
@@ -2002,7 +2002,7 @@
       wantSetup = true;
       return;
     }
-    const path = location.pathname;
+    const path = RoUtilityPath();
     const home = /^\/home\/?$/i.test(path);
     const lists = home || /^\/(charts|discover)(\/|$)/i.test(path);
     document.documentElement.classList.toggle('routility-lists-page', lists);

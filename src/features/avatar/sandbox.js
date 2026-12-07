@@ -26,7 +26,7 @@
   const TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/></svg>';
   const DOWNLOAD_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>';
 
-  const PAGE = /^\/my\/avatar\/?$/i.test(location.pathname) && new URLSearchParams(location.search).has('sandbox');
+  const PAGE = /^\/my\/avatar\/?$/i.test(RoUtilityPath()) && new URLSearchParams(location.search).has('sandbox');
   const sandboxOn = () => PAGE;
   const filter = () => (state && state.filter) || (() => { try { return (JSON.parse(sessionStorage.getItem(KEY) || 'null') || {}).filter; } catch { return null; } })() || { mode: 'classic', q: '', sort: 'high' };
   const view = (() => {
@@ -699,7 +699,7 @@
   }
 
   function place() {
-    const on = settings.avatarSandbox !== false && AVATAR.test(location.pathname) && sandboxOn();
+    const on = settings.avatarSandbox !== false && AVATAR.test(RoUtilityPath()) && sandboxOn();
     document.documentElement.classList.toggle('routility-sandbox', on);
     if (!on) {
       document.documentElement.classList.remove('routility-sb-wait');
@@ -754,7 +754,7 @@
     }
     if (!mine.isConnected || mine.previousElementSibling !== li) li.after(mine);
     window.RoUtilityUI.stripNavBadges(mine);
-    const here = AVATAR.test(location.pathname) && sandboxOn();
+    const here = AVATAR.test(RoUtilityPath()) && sandboxOn();
     mine.querySelector('a').classList.toggle('bg-shift-200', here);
     if (here) avatar.classList.remove('bg-shift-200');
   }

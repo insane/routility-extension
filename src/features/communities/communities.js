@@ -45,7 +45,7 @@
   }
 
   function groupId() {
-    const m = location.pathname.match(/^\/communities\/(\d+)/i);
+    const m = RoUtilityPath().match(/^\/communities\/(\d+)/i);
     if (m) return m[1];
     const q = new URLSearchParams(location.search).get('id');
     return /^\d+$/.test(q || '') ? q : null;
@@ -158,7 +158,7 @@
     s.untrack = window.RoUtilityUI.trackPopover(pop, anchor, place, closePop);
   }
 
-  const onCommunity = (gid) => (location.pathname.match(/^\/communities\/(\d+)/i) || [])[1] === String(gid);
+  const onCommunity = (gid) => (RoUtilityPath().match(/^\/communities\/(\d+)/i) || [])[1] === String(gid);
 
   function communityPage(gid) {
     const s = { gid, info: null, role: null, friends: null, pics: {}, funds: null, created: null, joined: null, asked: false };
@@ -836,14 +836,14 @@
   }
 
   function route() {
-    if (!/^\/communities/i.test(location.pathname)) {
+    if (!/^\/communities/i.test(RoUtilityPath())) {
       window.RoUtilityGroupOnline.close();
       document.querySelectorAll('.routility-cm-online').forEach(n => n.remove());
       if (page) { closePop(); page = null; }
-      lastUrl = location.pathname + location.search;
+      lastUrl = RoUtilityPath() + location.search;
       return;
     }
-    const key = location.pathname + location.search;
+    const key = RoUtilityPath() + location.search;
     if (key !== lastUrl) {
       lastUrl = key;
       window.RoUtilityGroupOnline.close();
@@ -851,15 +851,15 @@
       document.querySelectorAll('.routility-cm-friends, .routility-cm-funds, .routility-cm-created, .routility-cm-joined, .routility-cm-online').forEach(n => n.remove());
       document.querySelectorAll('[data-rt-rank]').forEach(n => { delete n.dataset.rtRank; });
       const gid = groupId();
-      if (/^\/communities\/configure/i.test(location.pathname) && gid) page = configurePage(gid);
-      else if (gid && /^\/communities\/\d+/i.test(location.pathname)) page = communityPage(gid);
+      if (/^\/communities\/configure/i.test(RoUtilityPath()) && gid) page = configurePage(gid);
+      else if (gid && /^\/communities\/\d+/i.test(RoUtilityPath())) page = communityPage(gid);
       else page = null;
     }
     sidebar();
     if (page) page.run();
-    if (page && page.gid && settings.groupFind && !/^\/communities\/configure/i.test(location.pathname)) placeFinder(page.gid);
+    if (page && page.gid && settings.groupFind && !/^\/communities\/configure/i.test(RoUtilityPath())) placeFinder(page.gid);
     const homeTab = !location.hash || /^#!?\/?(about|home)?\/?$/i.test(location.hash);
-    if (page && page.gid && settings.groupHiddenGames && homeTab && /^\/communities\/\d+/i.test(location.pathname)) placeHiddenGames(page.gid);
+    if (page && page.gid && settings.groupHiddenGames && homeTab && /^\/communities\/\d+/i.test(RoUtilityPath())) placeHiddenGames(page.gid);
     else document.querySelectorAll('.routility-hg').forEach(n => n.remove());
   }
 
@@ -868,7 +868,7 @@
     if (!Object.values(settings).some(Boolean)) return;
     const tick = onFrame(route);
     new MutationObserver(tick).observe(document.body || document.documentElement, { childList: true, subtree: true });
-    setInterval(() => { if (!document.hidden && (location.pathname + location.search !== lastUrl || /^\/communities/i.test(location.pathname))) tick(); }, 600);
+    setInterval(() => { if (!document.hidden && (RoUtilityPath() + location.search !== lastUrl || /^\/communities/i.test(RoUtilityPath()))) tick(); }, 600);
     tick();
   });
 })();

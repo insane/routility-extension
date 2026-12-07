@@ -26,7 +26,7 @@
   }
 
   function start() {
-    if (observer || !/^\/games\/\d+/i.test(location.pathname)) return;
+    if (observer || !/^\/games\/\d+/i.test(RoUtilityPath())) return;
     let queued = false;
     observer = new MutationObserver(() => {
       if (queued) return;

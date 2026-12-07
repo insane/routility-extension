@@ -126,7 +126,7 @@
   }
 
   function route() {
-    const path = location.pathname;
+    const path = RoUtilityPath();
     if (settings.storePlusPrice && /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?games\/\d+/i.test(path)) plusPrices();
     if (settings.tradeFilterInfo && /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?trades\/?$/i.test(path)) tradeFilter();
     if (settings.usernamePrice && /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?my\/account/i.test(path) && /^#!\/info/.test(location.hash || '#!/info')) usernamePrice();

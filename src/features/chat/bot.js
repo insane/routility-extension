@@ -238,7 +238,7 @@
     }
 
     await loadItems();
-    const pageId = (location.pathname.match(/^\/catalog\/(\d+)/) || [])[1];
+    const pageId = (RoUtilityPath().match(/^\/catalog\/(\d+)/) || [])[1];
     if (pageId && /\b(this|it|this item|this one)\b/.test(t)) {
       const here = itemById(pageId);
       if (here) return [{ text: valueLine(here), cards: [{ type: 'item', id: here.id }] }];
@@ -801,7 +801,7 @@
     if (c.act === 'say') userSay(c.value);
     else if (c.act === 'url') {
       const u = new URL(c.value, location.origin);
-      if (u.pathname === location.pathname && u.hash) { location.href = u.href; location.reload(); }
+      if (u.pathname === RoUtilityPath() && u.hash) { location.href = u.href; location.reload(); }
       else location.href = u.href;
     }
   }
@@ -987,7 +987,7 @@
       const next = { ...(st.routilitySettings || {}), [f.key]: on };
       chrome.storage.local.set({ routilitySettings: next }, () => {
         settings = next;
-        botSay([{ text: on ? lt('Done, {feature} is on. Reload the page to see it everywhere.', { feature: lt(f.title) }) : lt('Done, {feature} is off. Reload the page to see it everywhere.', { feature: lt(f.title) }), chips: [{ label: lt('Reload'), act: 'url', value: location.pathname + location.search + location.hash }] }]);
+        botSay([{ text: on ? lt('Done, {feature} is on. Reload the page to see it everywhere.', { feature: lt(f.title) }) : lt('Done, {feature} is off. Reload the page to see it everywhere.', { feature: lt(f.title) }), chips: [{ label: lt('Reload'), act: 'url', value: RoUtilityPath() + location.search + location.hash }] }]);
       });
     });
   }

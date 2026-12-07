@@ -493,7 +493,7 @@
   let rowGateState = null;
 
   function gateState() {
-    if (!rowGateState || rowGateState.path !== location.pathname) rowGateState = { path: location.pathname, queue: [], open: false, timer: 0, waits: 0, start: 0 };
+    if (!rowGateState || rowGateState.path !== RoUtilityPath()) rowGateState = { path: RoUtilityPath(), queue: [], open: false, timer: 0, waits: 0, start: 0 };
     return rowGateState;
   }
 

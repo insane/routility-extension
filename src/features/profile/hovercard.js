@@ -239,7 +239,7 @@
     if (!a || a === pending) return;
     const id = userId(a);
     if (!id || id === me() || a.closest(SKIP)) return;
-    const here = location.pathname.match(/^\/users\/(\d+)\/profile/i);
+    const here = RoUtilityPath().match(/^\/users\/(\d+)\/profile/i);
     if (here && here[1] === id && !a.closest('.routility-mutual-pop')) return;
     clearTimeout(timer);
     pending = a;
@@ -351,7 +351,7 @@
   }
 
   function check() {
-    if (!on || !tileId || !/^\/(home)?\/?$/i.test(location.pathname)) return;
+    if (!on || !tileId || !/^\/(home)?\/?$/i.test(RoUtilityPath())) return;
     for (const menu of document.querySelectorAll('.friend-tile-dropdown')) {
       const id = menuOwner(menu);
       if (id && menu.dataset.routilityHcFail !== id && (menu.dataset.routilityHc !== id || !menu.querySelector('.routility-hc-embed'))) {

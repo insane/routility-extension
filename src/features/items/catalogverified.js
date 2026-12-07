@@ -8,7 +8,7 @@
   let on = false;
   let observer = null;
 
-  const onCatalog = () => /^\/catalog\/?$/i.test(location.pathname);
+  const onCatalog = () => /^\/catalog\/?$/i.test(RoUtilityPath());
   const active = () => {
     try { return localStorage.getItem(FLAG) === '1'; } catch { return false; }
   };

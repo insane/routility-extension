@@ -15,7 +15,7 @@
   const KEY = 'routilityNotes:' + (myId() || '0');
 
   function profileId() {
-    const m = location.pathname.match(/^\/users\/(\d+)\/profile\/?$/i);
+    const m = RoUtilityPath().match(/^\/users\/(\d+)\/profile\/?$/i);
     return m ? m[1] : '';
   }
 

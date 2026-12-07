@@ -36,7 +36,7 @@
   }
 
   function paint() {
-    const m = location.pathname.match(PATH);
+    const m = RoUtilityPath().match(PATH);
     if (!on || !m || m[1] === me()) return release();
     const blocked = !!(current && current.userId === m[1] && current.status === 'NotEligible');
     for (const b of buttons()) {
@@ -49,7 +49,7 @@
   }
 
   async function load() {
-    const m = location.pathname.match(PATH);
+    const m = RoUtilityPath().match(PATH);
     if (!on || !m || m[1] === me()) {
       current = null;
       return paint();

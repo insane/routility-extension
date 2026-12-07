@@ -196,7 +196,7 @@
   }
 
   function run() {
-    if (location.pathname !== '/my/account') return;
+    if (RoUtilityPath() !== '/my/account') return;
     if (/^#!\/security/.test(location.hash)) {
       if (settings.sessionIps) {
         deviceIps();
@@ -211,7 +211,7 @@
 
   chrome.storage.local.get('routilitySettings', (st) => {
     Object.assign(settings, st.routilitySettings || {});
-    if (location.pathname !== '/my/account' || (!settings.sessionIps && !settings.backupCodeDate && !settings.voiceStatus && !settings.betaPrograms)) return;
+    if (RoUtilityPath() !== '/my/account' || (!settings.sessionIps && !settings.backupCodeDate && !settings.voiceStatus && !settings.betaPrograms)) return;
     const tick = onFrame(run);
     document.addEventListener('click', (e) => {
       const li = e.target.closest && e.target.closest('.routility-devices-list > li');

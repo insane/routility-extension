@@ -198,7 +198,7 @@
   }
 
   function setup() {
-    if (!PATH.test(location.pathname) || s || settings.friendHistory === false) return;
+    if (!PATH.test(RoUtilityPath()) || s || settings.friendHistory === false) return;
     const content = document.querySelector('#content');
     if (!content) return;
     s = { me: myId(), log: null, at: 0, q: '', shown: { added: PAGE, removed: PAGE }, pics: new Map(), asked: new Set(), cols: null, root: null, checked: null };
@@ -218,7 +218,7 @@
     const li = friends && friends.closest('li');
     if (!li || !li.parentElement) return paintBadges();
     let mine = li.parentElement.querySelector(':scope > .routility-fh-nav');
-    const here = PATH.test(location.pathname);
+    const here = PATH.test(RoUtilityPath());
     if (!mine) {
       mine = li.cloneNode(true);
       mine.classList.add('routility-injected', 'routility-fh-nav');
@@ -251,7 +251,7 @@
     const seen = Number(st[SEEN_KEY(me)]) || 0;
     const log = Array.isArray(st[key]) ? st[key] : [];
     let n = log.filter(e => e.at > seen).length;
-    if (!seen || (n && PATH.test(location.pathname))) {
+    if (!seen || (n && PATH.test(RoUtilityPath()))) {
       n = 0;
       await chrome.storage.local.set({ [SEEN_KEY(me)]: Date.now() });
     }
@@ -319,7 +319,7 @@
       requestAnimationFrame(() => {
         queued = false;
         ensureNav();
-        if (PATH.test(location.pathname) && !s) setup();
+        if (PATH.test(RoUtilityPath()) && !s) setup();
         if (unseenFor !== myId()) countUnseen();
       });
     });

@@ -439,12 +439,12 @@
 
   function setup(itemId) {
     teardown();
-    const startPath = location.pathname;
+    const startPath = RoUtilityPath();
     window.RoUtilityUI.request({ type: 'getHistory', id: itemId }).then((response) => {
       const points = (response && response.points) || [];
-      if (location.pathname !== startPath) return;
+      if (RoUtilityPath() !== startPath) return;
       chrome.storage.local.get('routilityChartMode', (stored) => {
-        if (location.pathname !== startPath) return;
+        if (RoUtilityPath() !== startPath) return;
         teardown();
         state = {
           itemId,

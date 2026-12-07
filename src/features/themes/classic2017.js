@@ -173,7 +173,7 @@
 
   function classics() {
     const existing = document.getElementById('routility-2017-classics');
-    if (!on || !classicsOn || !GAMES_PAGE.test(location.pathname)) {
+    if (!on || !classicsOn || !GAMES_PAGE.test(RoUtilityPath())) {
       existing?.remove();
       return;
     }
@@ -413,7 +413,7 @@
     on = cur.classicSite === true || y2020;
     classicsOn = cur.classicSite2020 !== true && cur.classicFrontPage !== false;
     classicYear = String((st.routilitySettings || {}).classicYear || '2017');
-    if (on && classicsOn && GAMES_PAGE.test(location.pathname)) cachedClassics();
+    if (on && classicsOn && GAMES_PAGE.test(RoUtilityPath())) cachedClassics();
     new MutationObserver(() => { if (on) tick(); }).observe(document.documentElement, { childList: true, subtree: true });
     tick();
   });

@@ -1,3 +1,8 @@
+if (!window.RoUtilityPath) {
+  const ROBLOX_LOCALE = /^\/(?:ar|de|es|fr|hi|id|it|ja|ko|nl|pl|pt|th|tr|vi)(?=\/|$)/i;
+  window.RoUtilityPath = () => location.pathname.replace(ROBLOX_LOCALE, '') || '/';
+}
+
 (function () {
   'use strict';
 

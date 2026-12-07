@@ -448,7 +448,7 @@
         const r = pop.getBoundingClientRect();
         menuPin = { pop, btn, dx: r.left + r.width / 2 - (b.left + b.width / 2), dy: r.top - b.bottom };
       };
-      menuCard = /^\d+$/.test(id) && (deleted || /^\/users\/friends\/?$/i.test(location.pathname)) ? { card, btn, id: Number(id) } : null;
+      menuCard = /^\d+$/.test(id) && (deleted || /^\/users\/friends\/?$/i.test(RoUtilityPath())) ? { card, btn, id: Number(id) } : null;
       setTimeout(look, 30);
     }, true);
     document.addEventListener('click', async (e) => {
@@ -2191,7 +2191,7 @@
   let reqWatch = null;
 
   function startCancelRequests() {
-    const m = location.pathname.match(/^\/users\/(\d+)\/profile\/?$/i);
+    const m = RoUtilityPath().match(/^\/users\/(\d+)\/profile\/?$/i);
     if (!m || m[1] === myId() || (reqWatch && reqWatch.target === m[1])) return;
     if (reqWatch) reqWatch.obs.disconnect();
     document.querySelector('.routility-cancel-req')?.remove();
@@ -2207,9 +2207,9 @@
 
   function placeCancel() {
     const w = reqWatch;
-    if (w && (w.target === null || !location.pathname.startsWith(`/users/${w.target}/`))) {
+    if (w && (w.target === null || !RoUtilityPath().startsWith(`/users/${w.target}/`))) {
       if (w.target !== null) document.querySelector('.routility-cancel-req')?.remove();
-      const m = location.pathname.match(/^\/users\/(\d+)\/profile\/?$/i);
+      const m = RoUtilityPath().match(/^\/users\/(\d+)\/profile\/?$/i);
       if (m && m[1] !== myId()) startCancelRequests();
       else w.target = null;
       return;

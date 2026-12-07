@@ -337,7 +337,7 @@
 
   async function placeSimilar(item) {
     if (!itemExtras.similar || document.querySelector('#routility-similar')) return;
-    const key = location.pathname + '|' + item.id;
+    const key = RoUtilityPath() + '|' + item.id;
     if (similarTried === key) return;
     const recs = document.querySelector('#item-list-container-recommendations');
     const resale = document.querySelector('#asset-resale-data-container');
@@ -470,7 +470,7 @@
 
   let currentURL = window.location.href;
 
-  let currentPath = window.location.pathname;
+  let currentPath = window.RoUtilityPath();
 
   function teardownAll() {
     stopWaiting();
@@ -526,8 +526,8 @@
     }
     if (window.location.href === currentURL) return;
     currentURL = window.location.href;
-    if (window.location.pathname === currentPath) return;
-    currentPath = window.location.pathname;
+    if (window.RoUtilityPath() === currentPath) return;
+    currentPath = window.RoUtilityPath();
     lastItemId = null;
     teardownAll();
     handlePage();
@@ -536,13 +536,13 @@
   const ITEM_ID_HOST = '#item-info-container-frontend[data-target-id], #item-thumbnail-container-frontend[data-target-id]';
 
   function restoreItemId() {
-    const slug = window.location.pathname.match(/^\/catalog\/([^/\d][^/]*)\/?$/i);
+    const slug = window.RoUtilityPath().match(/^\/catalog\/([^/\d][^/]*)\/?$/i);
     if (!slug) return false;
     const id = document.querySelector(ITEM_ID_HOST)?.dataset.targetId;
     if (!/^\d+$/.test(id || '')) {
-      const path = window.location.pathname;
+      const path = window.RoUtilityPath();
       waitForElement(ITEM_ID_HOST, () => {
-        if (window.location.pathname !== path || !restoreItemId()) return;
+        if (window.RoUtilityPath() !== path || !restoreItemId()) return;
         teardownAll();
         handlePage();
       }, 15000);
@@ -550,13 +550,13 @@
     }
     history.replaceState(history.state, '', `/catalog/${id}/${slug[1]}${window.location.search}${window.location.hash}`);
     currentURL = window.location.href;
-    currentPath = window.location.pathname;
+    currentPath = window.RoUtilityPath();
     return true;
   }
 
   function counterGone(id) {
     const nav = performance.getEntriesByType('navigation')[0];
-    if (!nav || nav.responseStatus !== 404 || new URL(nav.name).pathname !== window.location.pathname) return false;
+    if (!nav || nav.responseStatus !== 404 || new URL(nav.name).pathname !== window.RoUtilityPath()) return false;
     try {
       sessionStorage.setItem('routilityCounter', id);
     } catch {
@@ -568,7 +568,7 @@
 
   function handlePage() {
     restoreItemId();
-    const path = window.location.pathname;
+    const path = window.RoUtilityPath();
     window.RoUtilityMisc.setup();
     window.RoUtilityHome.setup();
     window.RoUtilityExtras.setup();
@@ -581,10 +581,10 @@
         const clear = () => {
           document.documentElement.classList.remove('routility-classic-on');
           document.querySelectorAll('#content > .routility-classic-loading').forEach(n => n.remove());
-          if (checking && window.location.pathname === path) {
+          if (checking && window.RoUtilityPath() === path) {
             history.replaceState(history.state, '', '/request-error?code=404');
             currentURL = window.location.href;
-            currentPath = window.location.pathname;
+            currentPath = window.RoUtilityPath();
           }
         };
         const nav = performance.getEntriesByType('navigation')[0]?.type;
@@ -598,7 +598,7 @@
           const res = await fetch(`https://users.roblox.com/v1/users/${candidate}`, { credentials: 'include' });
           banned = res.ok && (await res.json()).isBanned === true;
         } catch {}
-        if (!banned || window.location.pathname !== path) return clear();
+        if (!banned || window.RoUtilityPath() !== path) return clear();
         history.replaceState(history.state, '', `/request-error?code=404#routility-user=${candidate}`);
         currentURL = window.location.href;
         handlePage();
@@ -613,11 +613,11 @@
           settings.classicProfile = true;
           settings.classicLayout = 'tabs';
         }
-        if (!settings.revealTerminated || window.location.pathname !== path) return;
+        if (!settings.revealTerminated || window.RoUtilityPath() !== path) return;
         history.replaceState(history.state, '', `/users/${terminated}/profile`);
         try { sessionStorage.setItem('routilityTerminated', terminated); } catch {}
         currentURL = window.location.href;
-        currentPath = window.location.pathname;
+        currentPath = window.RoUtilityPath();
         window.RoUtilityClassic.setup(terminated, { terminated: true, modern: !settings.classicProfile, reveal: true, layout: settings.classicLayout });
       });
       return;
@@ -630,27 +630,27 @@
         chrome.storage.local.get('routilitySettings', (stored) => {
           const s = stored.routilitySettings || {};
           const id = getItemIdFromURL(window.location.href);
-          if (window.location.pathname !== path || !id || (s.itemAcquired === false && s.friendsOwn === false && s.itemSize === false && s.classicFaceThumbs === false && s.lastOnSale === false && s.itemSaleDetails === false && s.itemResale === false && s.itemUploader === false)) return;
+          if (window.RoUtilityPath() !== path || !id || (s.itemAcquired === false && s.friendsOwn === false && s.itemSize === false && s.classicFaceThumbs === false && s.lastOnSale === false && s.itemSaleDetails === false && s.itemResale === false && s.itemUploader === false)) return;
           window.RoUtilityItemExtras.setup(id, { acquired: s.itemAcquired !== false, friends: s.friendsOwn !== false, size: s.itemSize !== false, classicFace: s.classicFaceThumbs !== false, lastSale: s.lastOnSale !== false, saleInfo: s.itemSaleDetails !== false, resale: s.itemResale !== false, uploader: s.itemUploader !== false });
         });
       });
       chrome.storage.local.get('routilitySettings', (stored) => {
         const id = getItemIdFromURL(window.location.href);
-        if (window.location.pathname === path && id && (stored.routilitySettings || {}).itemExplorer !== false) window.RoUtilityExplorer.setup(id);
+        if (window.RoUtilityPath() === path && id && (stored.routilitySettings || {}).itemExplorer !== false) window.RoUtilityExplorer.setup(id);
         const tryOpts = { preview: (stored.routilitySettings || {}).avatarPreview !== false, game: (stored.routilitySettings || {}).tryInGame !== false};
-        if (window.location.pathname === path && id && (tryOpts.preview || tryOpts.game)) window.RoUtilityTryOn.setup(id, tryOpts);
-        if (window.location.pathname === path && id && (stored.routilitySettings || {}).priceAlerts !== false) window.RoUtilityPriceAlert.setup(id);
-        if (window.location.pathname === path && id && (stored.routilitySettings || {}).priceWar !== false) window.RoUtilityPriceWar.setup(id);
+        if (window.RoUtilityPath() === path && id && (tryOpts.preview || tryOpts.game)) window.RoUtilityTryOn.setup(id, tryOpts);
+        if (window.RoUtilityPath() === path && id && (stored.routilitySettings || {}).priceAlerts !== false) window.RoUtilityPriceAlert.setup(id);
+        if (window.RoUtilityPath() === path && id && (stored.routilitySettings || {}).priceWar !== false) window.RoUtilityPriceWar.setup(id);
       });
       return;
     }
     const bundlePage = path.match(/^\/bundles\/(\d+)/i);
     if (bundlePage) {
       window.RoUtilityUI.request({ type: 'classicFace', bundle: bundlePage[1] }).then(res => {
-        if (window.location.pathname === path && res && res.face) window.RoUtilityItemExtras.classicFace(bundlePage[1], String(res.face));
+        if (window.RoUtilityPath() === path && res && res.face) window.RoUtilityItemExtras.classicFace(bundlePage[1], String(res.face));
       });
       window.RoUtilityUI.request({ type: 'getItem', bundle: bundlePage[1] }, res => !!(res && res.ready)).then(res => {
-        if (window.location.pathname !== path || !res || !res.item) return;
+        if (window.RoUtilityPath() !== path || !res || !res.item) return;
         bundleAssets.set(bundlePage[1], String(res.item.id));
         window.RoUtilityItemExtras.classicFace(bundlePage[1], String(res.item.id));
         waitForElement('.item-details-section .price-info', injectItemPage);
@@ -658,7 +658,7 @@
       waitForElement('#item-details', () => {
         chrome.storage.local.get('routilitySettings', (stored) => {
           const s = stored.routilitySettings || {};
-          if (window.location.pathname !== path) return;
+          if (window.RoUtilityPath() !== path) return;
           if (s.friendsOwn !== false || s.classicFaceThumbs !== false) window.RoUtilityItemExtras.setup(bundlePage[1], { acquired: false, friends: s.friendsOwn !== false, bundle: true, classicFace: s.classicFaceThumbs !== false });
           if (s.itemExplorer !== false) window.RoUtilityExplorer.setup(bundlePage[1], { bundle: true });
           if (s.avatarPreview !== false || s.tryInGame !== false) window.RoUtilityTryOn.setupBundle(bundlePage[1], { preview: s.avatarPreview !== false, game: s.tryInGame !== false });
@@ -669,7 +669,7 @@
     if (/^\/catalog\/?$/i.test(path)) {
       chrome.storage.local.get('routilitySettings', (stored) => {
         const settings = { marketplaceValues: true, ...(stored.routilitySettings || {}) };
-        if (settings.marketplaceValues && window.location.pathname === path) window.RoUtilityInventory.setup();
+        if (settings.marketplaceValues && window.RoUtilityPath() === path) window.RoUtilityInventory.setup();
       });
       return;
     }
@@ -679,7 +679,7 @@
     if (tradeBuilder || /^\/trades\/?$/i.test(path)) {
       chrome.storage.local.get('routilitySettings', (stored) => {
         const settings = { tradeValues: true, ...(stored.routilitySettings || {}) };
-        if (window.location.pathname !== path) return;
+        if (window.RoUtilityPath() !== path) return;
         window.RoUtilityTrades.setup();
         if (!tradeBuilder || !settings.tradeValues) return;
         window.RoUtilityInventory.setup();
@@ -691,7 +691,7 @@
         fetch(`https://trades.roblox.com/v2/trades/${counter[1]}`, { credentials: 'include' })
           .then(r => (r.ok ? r.text() : null))
           .then((text) => {
-            if (!text || window.location.pathname !== path) return;
+            if (!text || window.RoUtilityPath() !== path) return;
             const ids = [...text.matchAll(/"user":\{"id":(\d+)/g)].map(m => m[1]);
             const partner = ids.find(id => id !== me);
             if (partner) window.RoUtilityProfile.setupTrade(partner);
@@ -702,14 +702,14 @@
     }
     if (/^\/(home|search\/users)\/?$/i.test(path)) {
       chrome.storage.local.get('routilitySettings', (stored) => {
-        if ((stored.routilitySettings || {}).adminBadge !== false && window.location.pathname === path) window.RoUtilityFriends.adminBadges();
-        if (/^\/search\/users/i.test(path) && (stored.routilitySettings || {}).searchTerminated !== false && window.location.pathname === path) window.RoUtilityFriends.termedSearch();
-        if (/^\/search\/users/i.test(path) && window.location.pathname === path) window.RoUtilityFriends.searchCardLinks();
+        if ((stored.routilitySettings || {}).adminBadge !== false && window.RoUtilityPath() === path) window.RoUtilityFriends.adminBadges();
+        if (/^\/search\/users/i.test(path) && (stored.routilitySettings || {}).searchTerminated !== false && window.RoUtilityPath() === path) window.RoUtilityFriends.termedSearch();
+        if (/^\/search\/users/i.test(path) && window.RoUtilityPath() === path) window.RoUtilityFriends.searchCardLinks();
       });
     }
     if (/^\/transactions\/?$/i.test(path)) {
       chrome.storage.local.get('routilitySettings', (stored) => {
-        if (window.location.pathname !== path) return;
+        if (window.RoUtilityPath() !== path) return;
         window.RoUtilityTransactions.setup(stored.routilitySettings || {});
         if ((stored.routilitySettings || {}).txSpending !== false) window.RoUtilitySpending.setup(stored.routilitySettings || {});
       });
@@ -719,7 +719,7 @@
     if (friendsPage) {
       chrome.storage.local.get('routilitySettings', (stored) => {
         const settings = { hiddenFriends: true, revealTerminated: true, friendCardMenu: true, adminBadge: true, friendFilters: true, friendManage: true, unfriendDetector: true, requestFilters: true, ...(stored.routilitySettings || {}) };
-        if (window.location.pathname !== path) return;
+        if (window.RoUtilityPath() !== path) return;
         const owner = friendsPage[1] || document.querySelector('meta[name="user-data"]')?.dataset.userid;
         if (settings.friendsSince !== false && owner) window.RoUtilityFriends.friendDates(owner);
         if (settings.adminBadge) window.RoUtilityFriends.adminBadges();
@@ -738,9 +738,9 @@
     const badgePage = path.match(/^\/badges\/(\d+)/i);
     if (badgePage) {
       chrome.storage.local.get('routilitySettings', (stored) => {
-        if ((stored.routilitySettings || {}).badgeProgress === false || window.location.pathname !== path) return;
+        if ((stored.routilitySettings || {}).badgeProgress === false || window.RoUtilityPath() !== path) return;
         waitForElement('#item-container[data-item-type="Badge"] .item-name-container', () => {
-          if (window.location.pathname === path) window.RoUtilityBadges.setupBadgePage(badgePage[1]);
+          if (window.RoUtilityPath() === path) window.RoUtilityBadges.setupBadgePage(badgePage[1]);
         }, 15000);
       });
       return;
@@ -748,20 +748,20 @@
     if (/^\/games\/\d+/i.test(path)) {
       chrome.storage.local.get('routilitySettings', (stored) => {
         const settings = { badgeProgress: true, badgeTools: true, gameStats: true, gameAvatarType: true, ...(stored.routilitySettings || {}) };
-        if (settings.stopTrailers !== false && window.location.pathname === path) window.RoUtilityGames.stopTrailers();
-        if (settings.playtime !== false && window.location.pathname === path) {
+        if (settings.stopTrailers !== false && window.RoUtilityPath() === path) window.RoUtilityGames.stopTrailers();
+        if (settings.playtime !== false && window.RoUtilityPath() === path) {
           waitForElement('#game-detail-meta-data[data-universe-id]', () => {
-            if (window.location.pathname === path) window.RoUtilityGames.setupPlaytime(document.querySelector('#game-detail-meta-data').dataset.universeId);
+            if (window.RoUtilityPath() === path) window.RoUtilityGames.setupPlaytime(document.querySelector('#game-detail-meta-data').dataset.universeId);
           }, 15000);
         }
-        if (settings.gameSpent !== false && window.location.pathname === path) {
+        if (settings.gameSpent !== false && window.RoUtilityPath() === path) {
           waitForElement('#game-detail-meta-data[data-universe-id]', () => {
-            if (window.location.pathname === path) window.RoUtilitySpending.gameStat(document.querySelector('#game-detail-meta-data').dataset.universeId);
+            if (window.RoUtilityPath() === path) window.RoUtilitySpending.gameStat(document.querySelector('#game-detail-meta-data').dataset.universeId);
           }, 15000);
         }
-        if (!(settings.badgeProgress || settings.badgeTools || settings.gameStats || settings.gameAvatarType || settings.gameGear !== false || settings.gameMaturity !== false) || window.location.pathname !== path) return;
+        if (!(settings.badgeProgress || settings.badgeTools || settings.gameStats || settings.gameAvatarType || settings.gameGear !== false || settings.gameMaturity !== false) || window.RoUtilityPath() !== path) return;
         waitForElement('#game-detail-meta-data[data-universe-id]', () => {
-          if (window.location.pathname !== path) return;
+          if (window.RoUtilityPath() !== path) return;
           const universeId = document.querySelector('#game-detail-meta-data').dataset.universeId;
           if (settings.badgeProgress || settings.badgeTools) window.RoUtilityBadges.setup(universeId, { progress: settings.badgeProgress, tools: settings.badgeTools });
           if (settings.gameStats || settings.gameAvatarType || settings.gameGear !== false || settings.gameMaturity !== false) window.RoUtilityGames.setup(universeId, { stats: !!settings.gameStats, avatar: !!settings.gameAvatarType, extra: settings.gameGear !== false, maturity: settings.gameMaturity !== false });
@@ -773,7 +773,7 @@
     if (/^\/my\/avatar\/?$/i.test(path)) {
       chrome.storage.local.get('routilitySettings', (stored) => {
         const settings = { avatarSearch: true, avatarWearing: true, avatarMoreAccessories: true, avatarRig: true, avatarRemember: true, thumbCustomize: true, accessoryAdjust: true, outfitRotator: true, skinWheel: true, marketplaceValues: true, ...(stored.routilitySettings || {}) };
-        if (window.location.pathname !== path) return;
+        if (window.RoUtilityPath() !== path) return;
         const safe = (fn) => { try { fn(); } catch {} };
         if (settings.avatarSearch) safe(() => window.RoUtilityAvatar.setup());
         if (settings.avatarWearing || settings.avatarMoreAccessories) safe(() => window.RoUtilityAvatar.setupWearing({ panel: settings.avatarWearing, values: settings.avatarWearingValues !== false, more: settings.avatarMoreAccessories }));
@@ -793,13 +793,13 @@
     const favorites = path.match(/^\/users\/(?:(\d+)\/)?favorites\/?$/i);
     const listOwner = (inventory || favorites) && ((inventory || favorites)[1] || document.querySelector('meta[name="user-data"]')?.dataset.userid);
     if (listOwner) chrome.storage.local.get('routilitySettings', (stored) => {
-      if (window.location.pathname === path && (stored.routilitySettings || {}).listOrder !== false) window.RoUtilityListOrder.setup(listOwner);
+      if (window.RoUtilityPath() === path && (stored.routilitySettings || {}).listOrder !== false) window.RoUtilityListOrder.setup(listOwner);
     });
     if (favorites && listOwner) chrome.storage.local.get('routilitySettings', (stored) => {
-      if (window.location.pathname === path && (stored.routilitySettings || {}).inventorySearch !== false) window.RoUtilityInvSearch.setup(listOwner, { favorites: true });
+      if (window.RoUtilityPath() === path && (stored.routilitySettings || {}).inventorySearch !== false) window.RoUtilityInvSearch.setup(listOwner, { favorites: true });
     });
     if (profile) chrome.storage.local.get('routilitySettings', (stored) => {
-      if (window.location.pathname === path && (stored.routilitySettings || {}).adminBadge !== false) window.RoUtilityFriends.adminBadges();
+      if (window.RoUtilityPath() === path && (stored.routilitySettings || {}).adminBadge !== false) window.RoUtilityFriends.adminBadges();
     });
     if (!profile && !inventory) return;
     chrome.storage.local.get('routilitySettings', (stored) => {
@@ -808,7 +808,7 @@
         settings.classicProfile = true;
         settings.classicLayout = 'tabs';
       }
-      if (window.location.pathname !== path) return;
+      if (window.RoUtilityPath() !== path) return;
       if (profile && settings.mutualFriends) window.RoUtilityMutual.setup(profile[1], { hidden: settings.hiddenFriends });
       if (profile && settings.badgeDates !== false) window.RoUtilityOwned.setup(profile[1], { items: false, badges: true });
       if (inventory && settings.inventorySearch !== false) {
@@ -878,7 +878,7 @@
     window.addEventListener('popstate', () => setTimeout(onPageChange, 100));
     pageTimer = setInterval(onPageChange, 1000);
 
-    const startItem = /^\/catalog\/\d+/i.test(window.location.pathname) && getItemIdFromURL(window.location.href);
+    const startItem = /^\/catalog\/\d+/i.test(window.RoUtilityPath()) && getItemIdFromURL(window.location.href);
     if (startItem) loadItemData(startItem);
     else chrome.runtime.sendMessage({ type: 'warm' }, () => void chrome.runtime.lastError);
 

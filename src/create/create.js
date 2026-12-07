@@ -439,7 +439,7 @@
   }
 
   function usdPass() {
-    if (!settings.createUsd || /\/dashboard\/devex/.test(location.pathname)) return;
+    if (!settings.createUsd || /\/dashboard\/devex/.test(RoUtilityPath())) return;
     for (const ic of document.querySelectorAll('main .icon-filled-robux, main .icon-regular-robux, [role="main"] .icon-filled-robux, table .icon-filled-robux')) {
       const holder = ic.parentElement;
       if (!holder || holder.dataset.rtUsd === holder.textContent) continue;
@@ -705,7 +705,7 @@
       lastUrl = url;
       document.querySelectorAll('.routility-cr-card, .routility-cr-explorer, .routility-cr-ids, .routility-cr-servers, .routility-cr-version').forEach(n => n.remove());
       document.querySelectorAll('.routility-cr-hidden').forEach(n => n.classList.remove('routility-cr-hidden'));
-      const path = location.pathname;
+      const path = RoUtilityPath();
       let m;
       if ((settings.createScanner || settings.createVersion) && (m = path.match(/^\/store\/asset\/(\d+)/))) page = storePage(m[1]);
       else if (settings.createIds && (m = path.match(/^\/dashboard\/creations\/experiences\/(\d+)\/overview/))) page = experiencePage(m[1]);
@@ -715,11 +715,11 @@
     }
     if (page) page.run();
     usdPass();
-    const creations = /^\/dashboard\/creations\/?$/.test(location.pathname);
+    const creations = /^\/dashboard\/creations\/?$/.test(RoUtilityPath());
     if (settings.createSafety && creations) safetyPass();
     if (settings.createSelect && creations) selectPass();
     if (settings.createTier && creations) tierPass();
-    if (settings.createStoreDates && /^\/store(\/|$)/.test(location.pathname) && !/^\/store\/asset\//.test(location.pathname)) storeCardsPass();
+    if (settings.createStoreDates && /^\/store(\/|$)/.test(RoUtilityPath()) && !/^\/store\/asset\//.test(RoUtilityPath())) storeCardsPass();
   }
 
   chrome.storage.local.get('routilitySettings', (st) => {

@@ -3166,8 +3166,8 @@
   }
 
   function setup() {
-    const mass = MASS_PATH.test(location.pathname);
-    if (s || !(mass ? settings.massSend !== false : PATH.test(location.pathname) && settings.tradeAds !== false)) return;
+    const mass = MASS_PATH.test(RoUtilityPath());
+    if (s || !(mass ? settings.massSend !== false : PATH.test(RoUtilityPath()) && settings.tradeAds !== false)) return;
     const content = document.querySelector('#content');
     if (!content) return;
     s = { view: 'browse', tier: 'all', sort: 'newest', q: '', total: null, page: 0, pageSize: 0, counts: null, items: [], byId: new Map() };
@@ -3201,7 +3201,7 @@
     if (!li || !li.parentElement) return;
     const after = li.parentElement.querySelector(':scope > .routility-calc-nav') || li;
     let mine = li.parentElement.querySelector(':scope > .routility-ads-nav');
-    const here = PATH.test(location.pathname);
+    const here = PATH.test(RoUtilityPath());
     if (!mine) {
       mine = li.cloneNode(true);
       mine.classList.remove('routility-calc-nav');
@@ -3232,7 +3232,7 @@
       requestAnimationFrame(() => {
         queued = false;
         ensureNav();
-        if ((PATH.test(location.pathname) || MASS_PATH.test(location.pathname)) && !s) setup();
+        if ((PATH.test(RoUtilityPath()) || MASS_PATH.test(RoUtilityPath())) && !s) setup();
       });
     });
     navObserver.observe(document.body, { childList: true, subtree: true });

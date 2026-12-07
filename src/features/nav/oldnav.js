@@ -152,7 +152,7 @@
         else ul.prepend(li);
       }
       const a = li.firstElementChild;
-      a.classList.toggle('active', key === 'home' ? /^\/home\/?$/i.test(location.pathname) : false);
+      a.classList.toggle('active', key === 'home' ? /^\/home\/?$/i.test(RoUtilityPath()) : false);
       const count = badgeOf(fresh && fresh.querySelector(pick));
       let slot = a.querySelector(':scope > .dynamic-width-item');
       if (!count) {
@@ -211,7 +211,7 @@
         const anchor = [...ul.children].find(n => keyOf(n) === it.after) || template;
         anchor.after(li);
       }
-      li.querySelector(':scope > a').classList.toggle('active', it.page.test(location.pathname));
+      li.querySelector(':scope > a').classList.toggle('active', it.page.test(RoUtilityPath()));
     }
     const lay = layout || DEFAULT_LAYOUT;
     const order = Array.isArray(lay.order) ? lay.order.map(String) : [];

@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  if (location.pathname !== '/my/account') return;
+  if (RoUtilityPath() !== '/my/account') return;
   const { lt, ltn, LT } = window.RoUtilityI18n;
   let langReady = false;
 
@@ -4119,7 +4119,7 @@
   }
 
   function goTo(hash) {
-    if (location.hash !== hash) history.pushState(history.state, '', location.pathname + location.search + hash);
+    if (location.hash !== hash) history.pushState(history.state, '', RoUtilityPath() + location.search + hash);
     setOpen(hash);
   }
 
@@ -4134,7 +4134,7 @@
       e.preventDefault();
       e.stopPropagation();
       if (!chrome.runtime?.id) {
-        history.replaceState(null, '', location.pathname + location.search + href);
+        history.replaceState(null, '', RoUtilityPath() + location.search + href);
         location.reload();
         return;
       }
@@ -4371,7 +4371,7 @@
   }, true);
 
   function keepOurHash() {
-    if (open && location.hash !== open) history.replaceState(history.state, '', location.pathname + location.search + open);
+    if (open && location.hash !== open) history.replaceState(history.state, '', RoUtilityPath() + location.search + open);
   }
 
   function settleSoon() {

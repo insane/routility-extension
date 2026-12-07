@@ -221,7 +221,7 @@
   }
 
   function run() {
-    const m = location.pathname.match(/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?games\/(\d+)/i);
+    const m = RoUtilityPath().match(/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?games\/(\d+)/i);
     const native = document.getElementById('game-details-unavailable-container');
     if (busy || !m || m[1] === failed || !native || native.classList.contains('routility-ug-native') || document.querySelector('.routility-ug:not(.routility-ug-loading)')) return;
     busy = true;
@@ -237,7 +237,7 @@
   chrome.storage.local.get('routilitySettings', (st) => {
     Object.assign(settings, st.routilitySettings || {});
     if (!settings.gameUnavailable) document.documentElement.classList.add('routility-ug-off');
-    if (!settings.gameUnavailable || !/\/games\/\d+/.test(location.pathname)) return;
+    if (!settings.gameUnavailable || !/\/games\/\d+/.test(RoUtilityPath())) return;
     const tick = onFrame(run);
     new MutationObserver(tick).observe(document.documentElement, { childList: true, subtree: true });
     tick();

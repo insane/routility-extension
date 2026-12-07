@@ -392,7 +392,7 @@
 
   function profileClick(e) {
     if (settings.sendRobux === false) return;
-    const m = location.pathname.match(/^\/users\/(\d+)\/profile/i);
+    const m = RoUtilityPath().match(/^\/users\/(\d+)\/profile/i);
     if (!m || m[1] === me() || !profileItem(e.target)) return;
     e.preventDefault();
     e.stopImmediatePropagation();

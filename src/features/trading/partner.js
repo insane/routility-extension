@@ -59,7 +59,7 @@
   const partners = new Map();
 
   async function partnerOf() {
-    const path = location.pathname;
+    const path = RoUtilityPath();
     const known = partners.get(path);
     if (known && (known.pid || Date.now() - known.at < 30000)) return known.pid;
     const pid = await lookupPartner(path);
@@ -520,7 +520,7 @@
     const h1 = document.querySelector('.trade-request-window h1.trades-header-nowrap');
     const have = document.querySelector('.routility-tp-row');
     if (!on || !h1) { have?.remove(); return; }
-    const key = location.pathname;
+    const key = RoUtilityPath();
     if (have && have.dataset.key === key && have.previousElementSibling === h1) return;
     if (busy) return;
     busy = true;
@@ -530,7 +530,7 @@
     } finally {
       busy = false;
     }
-    if (!pid || pid === me() || location.pathname !== key || !h1.isConnected) return;
+    if (!pid || pid === me() || RoUtilityPath() !== key || !h1.isConnected) return;
     document.querySelector('.routility-tp-row')?.remove();
     const row = el('div', 'routility-injected routility-tp-row');
     row.dataset.key = key;
@@ -581,7 +581,7 @@
   let profileEmpty = '';
   let profileRetry = null;
   async function ensureProfile() {
-    const m = location.pathname.match(/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?users\/(\d+)\/profile\/?$/i);
+    const m = RoUtilityPath().match(/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?users\/(\d+)\/profile\/?$/i);
     const at = spot();
     const have = document.querySelector('.routility-tp-section');
     if (!on || !m || !at) {
@@ -608,7 +608,7 @@
     const early = total ? null : await youP;
     profileBusy = '';
     const live = spot();
-    if (!on || !live || !location.pathname.includes('/users/' + pid + '/')) return;
+    if (!on || !live || !RoUtilityPath().includes('/users/' + pid + '/')) return;
     document.querySelectorAll('.routility-tp-section').forEach(x => x.remove());
     if (!total && !early.length) {
       if (d) profileEmpty = pid;

@@ -239,8 +239,8 @@
       lastUrl = location.href;
       transferJob = null;
     }
-    if (location.pathname === '/plus' || location.pathname.startsWith('/plus/')) plusPage();
-    else if (location.pathname.startsWith('/my/account')) robuxPage();
+    if (RoUtilityPath() === '/plus' || RoUtilityPath().startsWith('/plus/')) plusPage();
+    else if (RoUtilityPath().startsWith('/my/account')) robuxPage();
   }
 
   chrome.storage.local.get('routilitySettings', (st) => {

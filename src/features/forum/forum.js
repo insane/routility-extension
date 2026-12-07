@@ -138,7 +138,7 @@
   }
 
   function route() {
-    const parts = location.pathname.replace(/\/+$/, '').split('/').slice(2).map(p => decodeURIComponent(p));
+    const parts = RoUtilityPath().replace(/\/+$/, '').split('/').slice(2).map(p => decodeURIComponent(p));
     const params = new URLSearchParams(location.search);
     const page = Math.max(1, parseInt(params.get('page'), 10) || 1);
     const days = DAYS.some(d => String(d[0]) === params.get('days')) ? Number(params.get('days')) : 0;
@@ -1797,7 +1797,7 @@
   }
 
   function setup() {
-    if (!ROOT.test(location.pathname) || s) return;
+    if (!ROOT.test(RoUtilityPath()) || s) return;
     const content = document.querySelector('#content');
     if (!content) return;
     s = { token: null, user: undefined, signin: null, sending: false };
@@ -1815,7 +1815,7 @@
     document.documentElement.classList.add('routility-forum-ready');
     setInterval(tickClock, 15000);
     window.addEventListener('popstate', () => {
-      if (ROOT.test(location.pathname)) render();
+      if (ROOT.test(RoUtilityPath())) render();
     });
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area === 'local' && changes[AUTH_KEY] && s && !s.signin) loadMe();
@@ -1855,7 +1855,7 @@
     if (!communities) return;
     const li = communities.closest('li');
     let mine = li.parentElement.querySelector(':scope > .routility-forum-nav');
-    const here = ROOT.test(location.pathname);
+    const here = ROOT.test(RoUtilityPath());
     if (!mine) {
       mine = li.cloneNode(true);
       mine.classList.add('routility-injected', 'routility-forum-nav');
@@ -1905,7 +1905,7 @@
     applyPrefs();
     paintCustomize();
     if (s && before !== null && before !== pref('forumAvatars') && pref('forumAvatars') !== 'off') swapAvatars();
-    if (was !== now && ROOT.test(location.pathname)) {
+    if (was !== now && ROOT.test(RoUtilityPath())) {
       if (now) setup();
       else location.reload();
     }

@@ -279,7 +279,7 @@
       lastUrl = location.href;
       clear();
     }
-    const path = location.pathname;
+    const path = RoUtilityPath();
     const exp = path.match(/^\/dashboard\/creations\/experiences\/(\d+)\/overview/);
     if (exp) {
       if (settings.createO18) o18Line(exp[1]);

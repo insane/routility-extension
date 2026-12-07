@@ -57,7 +57,7 @@
   }
 
   function paint() {
-    const m = location.pathname.match(PATH);
+    const m = RoUtilityPath().match(PATH);
     const h = header();
     const existing = document.querySelector('.routility-trade-btn');
     if (!on || !m || !current || current.userId !== m[1] || (!current.view && !current.pending) || !h) {
@@ -79,7 +79,7 @@
   }
 
   async function load() {
-    const m = location.pathname.match(PATH);
+    const m = RoUtilityPath().match(PATH);
     if (!on || !m || m[1] === me()) {
       current = null;
       paint();

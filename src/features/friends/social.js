@@ -61,7 +61,7 @@
   }
 
   function profileTarget() {
-    const m = location.pathname.match(/^\/users\/(\d+)\/profile\/?$/i);
+    const m = RoUtilityPath().match(/^\/users\/(\d+)\/profile\/?$/i);
     return m ? m[1] : '';
   }
 
@@ -203,7 +203,7 @@
   }
 
   function onRequests() {
-    return /^\/users\/(?:\d+\/)?friends\/?$/i.test(location.pathname) && /^#!\/friend-requests/i.test(location.hash);
+    return /^\/users\/(?:\d+\/)?friends\/?$/i.test(RoUtilityPath()) && /^#!\/friend-requests/i.test(location.hash);
   }
 
   function ago(ms) {

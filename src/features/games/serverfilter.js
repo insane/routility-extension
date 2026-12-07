@@ -10,7 +10,7 @@
   let range = { min: '', max: '' };
   try { range = Object.assign(range, JSON.parse(sessionStorage.getItem(KEY) || '{}')); } catch {}
 
-  const onGame = () => /^\/games\/\d+/i.test(location.pathname);
+  const onGame = () => /^\/games\/\d+/i.test(RoUtilityPath());
   const num = (v) => (/^\d{1,3}$/.test(String(v).trim()) ? Number(v) : null);
 
   function playersOf(li) {

@@ -2,7 +2,7 @@
   'use strict';
 
   const { el, formatUSD, formatNumber, cardKey, prices, priceTitle, itemValue, shows } = window.RoUtilityUI;
-  const showing = shows(() => (/^\/(catalog|bundles|marketplace)\b/i.test(location.pathname) ? 'Market' : /^\/users\/\d+\/profile/i.test(location.pathname) ? 'Profile' : 'Inventory'));
+  const showing = shows(() => (/^\/(catalog|bundles|marketplace)\b/i.test(RoUtilityPath()) ? 'Market' : /^\/users\/\d+\/profile/i.test(RoUtilityPath()) ? 'Profile' : 'Inventory'));
   const LOGO_URL = chrome.runtime.getURL('assets/icons/logo.png');
   let observer = null;
 
@@ -98,7 +98,7 @@
 
   function setup() {
     if (observer) return;
-    const avatar = /^\/my\/avatar\/?$/i.test(location.pathname);
+    const avatar = /^\/my\/avatar\/?$/i.test(RoUtilityPath());
     document.documentElement.classList.toggle('routility-avlist-hold', avatar);
     observer = new MutationObserver((records) => { if (window.RoUtilityUI.foreign(records)) schedule(); });
     observer.observe((!avatar && document.querySelector('#content')) || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });

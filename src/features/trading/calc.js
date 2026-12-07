@@ -1018,7 +1018,7 @@
   }
 
   function cleanUrl() {
-    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    if (location.hash) history.replaceState(history.state, '', RoUtilityPath() + location.search);
   }
 
   function readHash(hash) {
@@ -1413,7 +1413,7 @@
   }
 
   async function setup() {
-    if (!PATH.test(location.pathname)) return;
+    if (!PATH.test(RoUtilityPath())) return;
     if (s) return;
     const content = document.querySelector('#content');
     if (!content) return;
@@ -1484,7 +1484,7 @@
     const li = trade.closest('li');
     if (!li || !li.parentElement) return;
     let mine = li.parentElement.querySelector(':scope > .routility-calc-nav');
-    const here = PATH.test(location.pathname);
+    const here = PATH.test(RoUtilityPath());
     if (!mine) {
       mine = li.cloneNode(true);
       mine.classList.add('routility-injected', 'routility-calc-nav');

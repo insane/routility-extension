@@ -222,8 +222,8 @@
   window.RoUtilityClassicSkeleton = build;
   window.RoUtilityModernSkeleton = buildModern;
 
-  const errorPage = location.pathname === '/request-error';
-  if (!errorPage && !/^\/users\/\d+\/profile\/?$/i.test(location.pathname)) return;
+  const errorPage = RoUtilityPath() === '/request-error';
+  if (!errorPage && !/^\/users\/\d+\/profile\/?$/i.test(RoUtilityPath())) return;
   chrome.storage.local.get(['routilitySettings', 'routilityLastProfile'], (s) => {
     const settings = { revealTerminated: true, classicProfile: false, ...(s.routilitySettings || {}) };
     if (settings.classicSite || settings.classicSite2020) {
@@ -244,7 +244,7 @@
       history.replaceState(history.state, '', `/users/${pending}/profile`);
     }
     const modern = terminated && !settings.classicProfile;
-    const target = location.pathname.split('/')[2];
+    const target = RoUtilityPath().split('/')[2];
     if (!terminated && /^\d+$/.test(target || '') && !window.RoUtilityProfilePrefetch) {
       const lim = settings.classicLayout === 'columns' ? 50 : 10;
       const urls = [
@@ -274,7 +274,7 @@
       const content = document.getElementById('content');
       if (!content) return false;
       const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
-      skOwn = !errorPage && !!me && location.pathname.split('/')[2] === me;
+      skOwn = !errorPage && !!me && RoUtilityPath().split('/')[2] === me;
       skNote = !errorPage && !skOwn && settings.profileNotes !== false;
       if (!content.querySelector(':scope > .routility-classic, :scope > .routility-modern')) content.prepend(modern ? buildModern() : build(settings.classicLayout === 'columns'));
       return true;

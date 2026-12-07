@@ -332,7 +332,7 @@
     if (member && member[1] === myId()) return badgeFetch(nativeFetch.apply(this, arguments), () => String(badges.plus || badges.premium));
     const rbx = badges && url.match(ROBLOX_BADGES_URL);
     if (rbx && rbx[1] === myId()) return badgeFetch(nativeFetch.apply(this, arguments), text => adminBadgeList(text, badges.admin));
-    if (!settings || !wearing() || location.pathname.startsWith('/my/avatar')) return nativeFetch.apply(this, arguments);
+    if (!settings || !wearing() || RoUtilityPath().startsWith('/my/avatar')) return nativeFetch.apply(this, arguments);
     if (THUMBS.test(url)) return swapThumbs(url, nativeFetch.apply(this, arguments), init);
     const w = url.match(WEARING);
     if (w && w[1] === myId()) return swapWearing(w[2].toLowerCase(), nativeFetch.apply(this, arguments));

@@ -740,7 +740,7 @@
   async function setup() {
     await loadSettings();
     teardown();
-    const path = location.pathname;
+    const path = RoUtilityPath();
     startNav();
     startBadges();
     const badge = path.match(/^\/badges\/(\d+)/i);
@@ -1033,7 +1033,7 @@
           const cur = ((await chrome.storage.local.get('routilityRotator')).routilityRotator) || {};
           if (value === 'manage') {
             dd.setValue(cur.on ? 'on' : 'off');
-            if (/^\/my\/avatar\/?$/i.test(location.pathname) && window.RoUtilityRotator) window.RoUtilityRotator.open();
+            if (/^\/my\/avatar\/?$/i.test(RoUtilityPath()) && window.RoUtilityRotator) window.RoUtilityRotator.open();
             else {
               try { sessionStorage.setItem('routilityOpenRotator', '1'); } catch {}
               location.href = '/my/avatar';
@@ -1184,7 +1184,7 @@
   }
 
   function pmPlace() {
-    if (settings.messageTools === false || !location.pathname.startsWith('/my/messages')) return;
+    if (settings.messageTools === false || !RoUtilityPath().startsWith('/my/messages')) return;
     const bar = document.querySelector('.private-message-action-buttons');
     if (!bar || bar.querySelector('.routility-pm-btn')) return;
     const model = bar.querySelector('button.foundation-web-button');
@@ -1262,7 +1262,7 @@
   }
 
   function startMessages() {
-    if (pmObserver || settings.messageTools === false || !location.pathname.startsWith('/my/messages')) return;
+    if (pmObserver || settings.messageTools === false || !RoUtilityPath().startsWith('/my/messages')) return;
     pmObserver = new MutationObserver(onFrame(pmPlace));
     pmObserver.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true });
     let timers = [];
@@ -1280,13 +1280,13 @@
   }
 
   function tagDevices() {
-    if (location.pathname !== '/my/account' || document.querySelector('.routility-devices-list')) return;
+    if (RoUtilityPath() !== '/my/account' || document.querySelector('.routility-devices-list')) return;
     const head = [...document.querySelectorAll('.text-title-large')].find(n => /^Devices where you/.test(n.textContent.trim()));
     head?.closest('ul')?.classList.add('routility-devices-list');
   }
 
   function startDevices() {
-    if (location.pathname !== '/my/account') return;
+    if (RoUtilityPath() !== '/my/account') return;
     new MutationObserver(onFrame(tagDevices)).observe(document.querySelector('#content') || document.body, { childList: true, subtree: true });
     tagDevices();
   }
@@ -1297,7 +1297,7 @@
     if (startR6Skip.on) return;
     startR6Skip.on = true;
     document.addEventListener('click', (e) => {
-      if (settings.skipR6Warning !== true || !/^\/my\/avatar/i.test(location.pathname)) return;
+      if (settings.skipR6Warning !== true || !/^\/my\/avatar/i.test(RoUtilityPath())) return;
       if (e.target.closest?.('.avatar-type-toggle-scale, .routility-av-rig')) r6At = Date.now();
     }, true);
     new MutationObserver(() => {

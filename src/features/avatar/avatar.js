@@ -626,7 +626,7 @@
   } catch {}
 
   function limTab() {
-    if (/^\/my\/avatar\/?$/i.test(location.pathname) && new URLSearchParams(location.search).has('sandbox')) {
+    if (/^\/my\/avatar\/?$/i.test(RoUtilityPath()) && new URLSearchParams(location.search).has('sandbox')) {
       document.querySelectorAll('.routility-av-lim-tab').forEach(n => n.remove());
       return;
     }
@@ -1692,7 +1692,7 @@
     pinTop();
   }
 
-  if (/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?my\/avatar/i.test(location.pathname)) {
+  if (/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?my\/avatar/i.test(RoUtilityPath())) {
     window.addEventListener('resize', pinTop);
     setInterval(watchPin, 1000);
     watchPin();

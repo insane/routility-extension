@@ -152,7 +152,7 @@
   }
 
   function start() {
-    if (observer || !/^\/games\/\d+/i.test(location.pathname)) return;
+    if (observer || !/^\/games\/\d+/i.test(RoUtilityPath())) return;
     const queue = onFrame(place);
     observer = new MutationObserver((records) => {
       if (records.every(r => r.target.closest?.('.routility-gc'))) return;

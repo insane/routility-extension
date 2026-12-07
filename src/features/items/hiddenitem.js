@@ -270,18 +270,18 @@
     try { sessionStorage.setItem('routilityHiddenLeave', JSON.stringify({ ...shown, t: Date.now() })); } catch {}
   });
 
-  if (location.pathname !== '/request-error') {
+  if (RoUtilityPath() !== '/request-error') {
     setTimeout(() => {
-      if (location.pathname === '/request-error') return;
+      if (RoUtilityPath() === '/request-error') return;
       try { localStorage.removeItem('routilityLastItem'); } catch {}
-      if (ITEM_PATH.test(location.pathname) && !shown) {
+      if (ITEM_PATH.test(RoUtilityPath()) && !shown) {
         try { chrome.runtime.sendMessage({ type: 'itemNav' }, () => void chrome.runtime.lastError); } catch {}
       }
     }, 5000);
   }
 
   async function redirectedItem() {
-    if (location.pathname !== '/request-error' || /routility-user=/.test(location.hash)) return null;
+    if (RoUtilityPath() !== '/request-error' || /routility-user=/.test(location.hash)) return null;
     const now = Date.now();
     const picks = [];
     try {
@@ -327,7 +327,7 @@
     const go = () => {
       const dest = root.dataset.routilityHiRedirect;
       if (!dest || started) return;
-      const m = location.pathname.match(ITEM_PATH);
+      const m = RoUtilityPath().match(ITEM_PATH);
       const content = document.getElementById('content');
       if (off || !m || !content) {
         location.replace(dest);
@@ -351,9 +351,9 @@
       document.querySelectorAll('.routility-hi-loading').forEach(n => n.remove());
       return;
     }
-    const m = location.pathname.match(ITEM_PATH);
+    const m = RoUtilityPath().match(ITEM_PATH);
     let target = m ? { kind: m[1].toLowerCase(), id: m[2] } : null;
-    if (!target && location.pathname === '/request-error') {
+    if (!target && RoUtilityPath() === '/request-error') {
       target = await redirectedItem();
       if (target && /^\d+$/.test(String(target.id))) {
         target = { kind: target.kind === 'bundles' ? 'bundles' : 'catalog', id: String(target.id), moved: true };

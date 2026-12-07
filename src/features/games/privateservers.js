@@ -233,7 +233,7 @@
   }
 
   function setup() {
-    if (!PATH.test(location.pathname) || s || settings.privateServers === false) return;
+    if (!PATH.test(RoUtilityPath()) || s || settings.privateServers === false) return;
     const content = document.querySelector('#content');
     if (!content) return;
     s = { tab: 'mine', data: {}, loading: new Set(), icons: new Map(), live: new Map(), q: '' };
@@ -254,7 +254,7 @@
     const li = inv && inv.closest('li');
     if (!li || !li.parentElement) return;
     let mine = li.parentElement.querySelector(':scope > .routility-ps-nav');
-    const here = PATH.test(location.pathname);
+    const here = PATH.test(RoUtilityPath());
     if (!mine) {
       mine = li.cloneNode(true);
       mine.classList.add('routility-injected', 'routility-ps-nav');
@@ -285,7 +285,7 @@
       requestAnimationFrame(() => {
         queued = false;
         ensureNav();
-        if (PATH.test(location.pathname) && !s) setup();
+        if (PATH.test(RoUtilityPath()) && !s) setup();
       });
     });
     navObserver.observe(document.body, { childList: true, subtree: true });

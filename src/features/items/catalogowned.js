@@ -13,7 +13,7 @@
   let observer = null;
 
   const myId = () => document.querySelector('meta[name="user-data"]')?.dataset.userid || '';
-  const onCatalog = () => /^\/catalog\/?$/i.test(location.pathname);
+  const onCatalog = () => /^\/catalog\/?$/i.test(RoUtilityPath());
   const keyOf = (it) => (it.itemCategory && it.itemCategory.itemType === 2 ? 'b' : 'a') + it.itemId;
 
   async function pages(stopAt) {

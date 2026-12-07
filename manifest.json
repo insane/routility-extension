@@ -142,7 +142,22 @@
     },
     {
       "matches": [
-        "https://www.roblox.com/my/account*"
+        "https://www.roblox.com/my/account*",
+        "https://www.roblox.com/ar/my/account*",
+        "https://www.roblox.com/de/my/account*",
+        "https://www.roblox.com/es/my/account*",
+        "https://www.roblox.com/fr/my/account*",
+        "https://www.roblox.com/hi/my/account*",
+        "https://www.roblox.com/id/my/account*",
+        "https://www.roblox.com/it/my/account*",
+        "https://www.roblox.com/ja/my/account*",
+        "https://www.roblox.com/ko/my/account*",
+        "https://www.roblox.com/nl/my/account*",
+        "https://www.roblox.com/pl/my/account*",
+        "https://www.roblox.com/pt/my/account*",
+        "https://www.roblox.com/th/my/account*",
+        "https://www.roblox.com/tr/my/account*",
+        "https://www.roblox.com/vi/my/account*"
       ],
       "js": [
         "src/core/i18n.js",
@@ -154,7 +169,37 @@
     {
       "matches": [
         "https://www.roblox.com/users/*/profile*",
-        "https://www.roblox.com/request-error*"
+        "https://www.roblox.com/request-error*",
+        "https://www.roblox.com/ar/users/*/profile*",
+        "https://www.roblox.com/de/users/*/profile*",
+        "https://www.roblox.com/es/users/*/profile*",
+        "https://www.roblox.com/fr/users/*/profile*",
+        "https://www.roblox.com/hi/users/*/profile*",
+        "https://www.roblox.com/id/users/*/profile*",
+        "https://www.roblox.com/it/users/*/profile*",
+        "https://www.roblox.com/ja/users/*/profile*",
+        "https://www.roblox.com/ko/users/*/profile*",
+        "https://www.roblox.com/nl/users/*/profile*",
+        "https://www.roblox.com/pl/users/*/profile*",
+        "https://www.roblox.com/pt/users/*/profile*",
+        "https://www.roblox.com/th/users/*/profile*",
+        "https://www.roblox.com/tr/users/*/profile*",
+        "https://www.roblox.com/vi/users/*/profile*",
+        "https://www.roblox.com/ar/request-error*",
+        "https://www.roblox.com/de/request-error*",
+        "https://www.roblox.com/es/request-error*",
+        "https://www.roblox.com/fr/request-error*",
+        "https://www.roblox.com/hi/request-error*",
+        "https://www.roblox.com/id/request-error*",
+        "https://www.roblox.com/it/request-error*",
+        "https://www.roblox.com/ja/request-error*",
+        "https://www.roblox.com/ko/request-error*",
+        "https://www.roblox.com/nl/request-error*",
+        "https://www.roblox.com/pl/request-error*",
+        "https://www.roblox.com/pt/request-error*",
+        "https://www.roblox.com/th/request-error*",
+        "https://www.roblox.com/tr/request-error*",
+        "https://www.roblox.com/vi/request-error*"
       ],
       "js": [
         "src/core/i18n.js",
@@ -185,7 +230,37 @@
     {
       "matches": [
         "https://www.roblox.com/trades*",
-        "https://www.roblox.com/users/*/trade*"
+        "https://www.roblox.com/users/*/trade*",
+        "https://www.roblox.com/ar/trades*",
+        "https://www.roblox.com/de/trades*",
+        "https://www.roblox.com/es/trades*",
+        "https://www.roblox.com/fr/trades*",
+        "https://www.roblox.com/hi/trades*",
+        "https://www.roblox.com/id/trades*",
+        "https://www.roblox.com/it/trades*",
+        "https://www.roblox.com/ja/trades*",
+        "https://www.roblox.com/ko/trades*",
+        "https://www.roblox.com/nl/trades*",
+        "https://www.roblox.com/pl/trades*",
+        "https://www.roblox.com/pt/trades*",
+        "https://www.roblox.com/th/trades*",
+        "https://www.roblox.com/tr/trades*",
+        "https://www.roblox.com/vi/trades*",
+        "https://www.roblox.com/ar/users/*/trade*",
+        "https://www.roblox.com/de/users/*/trade*",
+        "https://www.roblox.com/es/users/*/trade*",
+        "https://www.roblox.com/fr/users/*/trade*",
+        "https://www.roblox.com/hi/users/*/trade*",
+        "https://www.roblox.com/id/users/*/trade*",
+        "https://www.roblox.com/it/users/*/trade*",
+        "https://www.roblox.com/ja/users/*/trade*",
+        "https://www.roblox.com/ko/users/*/trade*",
+        "https://www.roblox.com/nl/users/*/trade*",
+        "https://www.roblox.com/pl/users/*/trade*",
+        "https://www.roblox.com/pt/users/*/trade*",
+        "https://www.roblox.com/th/users/*/trade*",
+        "https://www.roblox.com/tr/users/*/trade*",
+        "https://www.roblox.com/vi/users/*/trade*"
       ],
       "js": [
         "src/features/trading/trades-main.js"
@@ -205,7 +280,22 @@
     },
     {
       "matches": [
-        "https://www.roblox.com/my/avatar*"
+        "https://www.roblox.com/my/avatar*",
+        "https://www.roblox.com/ar/my/avatar*",
+        "https://www.roblox.com/de/my/avatar*",
+        "https://www.roblox.com/es/my/avatar*",
+        "https://www.roblox.com/fr/my/avatar*",
+        "https://www.roblox.com/hi/my/avatar*",
+        "https://www.roblox.com/id/my/avatar*",
+        "https://www.roblox.com/it/my/avatar*",
+        "https://www.roblox.com/ja/my/avatar*",
+        "https://www.roblox.com/ko/my/avatar*",
+        "https://www.roblox.com/nl/my/avatar*",
+        "https://www.roblox.com/pl/my/avatar*",
+        "https://www.roblox.com/pt/my/avatar*",
+        "https://www.roblox.com/th/my/avatar*",
+        "https://www.roblox.com/tr/my/avatar*",
+        "https://www.roblox.com/vi/my/avatar*"
       ],
       "js": [
         "src/features/avatar/avatar-main.js"
@@ -225,7 +315,22 @@
     },
     {
       "matches": [
-        "https://www.roblox.com/users/*/profile*"
+        "https://www.roblox.com/users/*/profile*",
+        "https://www.roblox.com/ar/users/*/profile*",
+        "https://www.roblox.com/de/users/*/profile*",
+        "https://www.roblox.com/es/users/*/profile*",
+        "https://www.roblox.com/fr/users/*/profile*",
+        "https://www.roblox.com/hi/users/*/profile*",
+        "https://www.roblox.com/id/users/*/profile*",
+        "https://www.roblox.com/it/users/*/profile*",
+        "https://www.roblox.com/ja/users/*/profile*",
+        "https://www.roblox.com/ko/users/*/profile*",
+        "https://www.roblox.com/nl/users/*/profile*",
+        "https://www.roblox.com/pl/users/*/profile*",
+        "https://www.roblox.com/pt/users/*/profile*",
+        "https://www.roblox.com/th/users/*/profile*",
+        "https://www.roblox.com/tr/users/*/profile*",
+        "https://www.roblox.com/vi/users/*/profile*"
       ],
       "js": [
         "src/features/profile/profile-main.js"
@@ -235,7 +340,22 @@
     },
     {
       "matches": [
-        "https://www.roblox.com/transactions*"
+        "https://www.roblox.com/transactions*",
+        "https://www.roblox.com/ar/transactions*",
+        "https://www.roblox.com/de/transactions*",
+        "https://www.roblox.com/es/transactions*",
+        "https://www.roblox.com/fr/transactions*",
+        "https://www.roblox.com/hi/transactions*",
+        "https://www.roblox.com/id/transactions*",
+        "https://www.roblox.com/it/transactions*",
+        "https://www.roblox.com/ja/transactions*",
+        "https://www.roblox.com/ko/transactions*",
+        "https://www.roblox.com/nl/transactions*",
+        "https://www.roblox.com/pl/transactions*",
+        "https://www.roblox.com/pt/transactions*",
+        "https://www.roblox.com/th/transactions*",
+        "https://www.roblox.com/tr/transactions*",
+        "https://www.roblox.com/vi/transactions*"
       ],
       "js": [
         "src/features/robux/transactions-main.js"
@@ -245,7 +365,22 @@
     },
     {
       "matches": [
-        "https://www.roblox.com/games/*"
+        "https://www.roblox.com/games/*",
+        "https://www.roblox.com/ar/games/*",
+        "https://www.roblox.com/de/games/*",
+        "https://www.roblox.com/es/games/*",
+        "https://www.roblox.com/fr/games/*",
+        "https://www.roblox.com/hi/games/*",
+        "https://www.roblox.com/id/games/*",
+        "https://www.roblox.com/it/games/*",
+        "https://www.roblox.com/ja/games/*",
+        "https://www.roblox.com/ko/games/*",
+        "https://www.roblox.com/nl/games/*",
+        "https://www.roblox.com/pl/games/*",
+        "https://www.roblox.com/pt/games/*",
+        "https://www.roblox.com/th/games/*",
+        "https://www.roblox.com/tr/games/*",
+        "https://www.roblox.com/vi/games/*"
       ],
       "js": [
         "src/features/games/servers-main.js"
@@ -256,7 +391,37 @@
     {
       "matches": [
         "https://www.roblox.com/catalog/*",
-        "https://www.roblox.com/bundles/*"
+        "https://www.roblox.com/bundles/*",
+        "https://www.roblox.com/ar/catalog/*",
+        "https://www.roblox.com/de/catalog/*",
+        "https://www.roblox.com/es/catalog/*",
+        "https://www.roblox.com/fr/catalog/*",
+        "https://www.roblox.com/hi/catalog/*",
+        "https://www.roblox.com/id/catalog/*",
+        "https://www.roblox.com/it/catalog/*",
+        "https://www.roblox.com/ja/catalog/*",
+        "https://www.roblox.com/ko/catalog/*",
+        "https://www.roblox.com/nl/catalog/*",
+        "https://www.roblox.com/pl/catalog/*",
+        "https://www.roblox.com/pt/catalog/*",
+        "https://www.roblox.com/th/catalog/*",
+        "https://www.roblox.com/tr/catalog/*",
+        "https://www.roblox.com/vi/catalog/*",
+        "https://www.roblox.com/ar/bundles/*",
+        "https://www.roblox.com/de/bundles/*",
+        "https://www.roblox.com/es/bundles/*",
+        "https://www.roblox.com/fr/bundles/*",
+        "https://www.roblox.com/hi/bundles/*",
+        "https://www.roblox.com/id/bundles/*",
+        "https://www.roblox.com/it/bundles/*",
+        "https://www.roblox.com/ja/bundles/*",
+        "https://www.roblox.com/ko/bundles/*",
+        "https://www.roblox.com/nl/bundles/*",
+        "https://www.roblox.com/pl/bundles/*",
+        "https://www.roblox.com/pt/bundles/*",
+        "https://www.roblox.com/th/bundles/*",
+        "https://www.roblox.com/tr/bundles/*",
+        "https://www.roblox.com/vi/bundles/*"
       ],
       "js": [
         "src/features/avatar/launch-main.js"
@@ -267,7 +432,37 @@
     {
       "matches": [
         "https://www.roblox.com/users/*/inventory*",
-        "https://www.roblox.com/users/inventory*"
+        "https://www.roblox.com/users/inventory*",
+        "https://www.roblox.com/ar/users/*/inventory*",
+        "https://www.roblox.com/de/users/*/inventory*",
+        "https://www.roblox.com/es/users/*/inventory*",
+        "https://www.roblox.com/fr/users/*/inventory*",
+        "https://www.roblox.com/hi/users/*/inventory*",
+        "https://www.roblox.com/id/users/*/inventory*",
+        "https://www.roblox.com/it/users/*/inventory*",
+        "https://www.roblox.com/ja/users/*/inventory*",
+        "https://www.roblox.com/ko/users/*/inventory*",
+        "https://www.roblox.com/nl/users/*/inventory*",
+        "https://www.roblox.com/pl/users/*/inventory*",
+        "https://www.roblox.com/pt/users/*/inventory*",
+        "https://www.roblox.com/th/users/*/inventory*",
+        "https://www.roblox.com/tr/users/*/inventory*",
+        "https://www.roblox.com/vi/users/*/inventory*",
+        "https://www.roblox.com/ar/users/inventory*",
+        "https://www.roblox.com/de/users/inventory*",
+        "https://www.roblox.com/es/users/inventory*",
+        "https://www.roblox.com/fr/users/inventory*",
+        "https://www.roblox.com/hi/users/inventory*",
+        "https://www.roblox.com/id/users/inventory*",
+        "https://www.roblox.com/it/users/inventory*",
+        "https://www.roblox.com/ja/users/inventory*",
+        "https://www.roblox.com/ko/users/inventory*",
+        "https://www.roblox.com/nl/users/inventory*",
+        "https://www.roblox.com/pl/users/inventory*",
+        "https://www.roblox.com/pt/users/inventory*",
+        "https://www.roblox.com/th/users/inventory*",
+        "https://www.roblox.com/tr/users/inventory*",
+        "https://www.roblox.com/vi/users/inventory*"
       ],
       "js": [
         "src/features/inventory/inventory-main.js"

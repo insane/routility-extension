@@ -518,7 +518,7 @@
   let ageOn = true;
   let valuesOn = true;
   let listPair = 'value-usd';
-  if (/^\/trades\/?$/i.test(location.pathname)) document.documentElement.classList.add('routility-trade-hold');
+  if (/^\/trades\/?$/i.test(RoUtilityPath())) document.documentElement.classList.add('routility-trade-hold');
   chrome.storage.local.get('routilitySettings', (s) => {
     valuesOn = (s.routilitySettings || {}).tradeValues !== false;
     if (!valuesOn) document.documentElement.classList.remove('routility-trade-hold');
@@ -1479,7 +1479,7 @@
     const panels = [...document.querySelectorAll('.trade-request-window .trade-inventory-panel')];
     const index = panels.indexOf(panel);
     if (index === 0) return document.querySelector('meta[name="user-data"]')?.dataset.userid || '';
-    const path = location.pathname.match(/^\/users\/(\d+)\/trade/i);
+    const path = RoUtilityPath().match(/^\/users\/(\d+)\/trade/i);
     if (path) return path[1];
     const link = [...document.querySelectorAll('.trade-request-window a[href*="/users/"]')].map(a => (a.getAttribute('href') || '').match(/\/users\/(\d+)\//)).find(Boolean);
     return link ? link[1] : '';
@@ -3042,7 +3042,7 @@
       counter = sessionStorage.getItem('routilityCounter');
       sessionStorage.removeItem('routilityCounter');
     } catch {}
-    if (counter && /^\/trades\/?$/i.test(location.pathname)) reopenCounter(counter);
+    if (counter && /^\/trades\/?$/i.test(RoUtilityPath())) reopenCounter(counter);
   }
 
   async function reopenCounter(id) {
@@ -3052,7 +3052,7 @@
     const until = Date.now() + 15000;
     const pause = ms => new Promise(res => setTimeout(res, ms));
     let row = null;
-    while (!row && Date.now() < until && /^\/trades\/?$/i.test(location.pathname)) {
+    while (!row && Date.now() < until && /^\/trades\/?$/i.test(RoUtilityPath())) {
       const rows = [...document.querySelectorAll('.trade-row')];
       if (currentTradeType() === 'Inbound' && rows[i]) row = rows[i];
       else {
@@ -3069,7 +3069,7 @@
     watch?.observe(box, { childList: true, subtree: true, characterData: true });
     if (!fresh) row.click();
     try {
-      while (Date.now() < until && /^\/trades\/?$/i.test(location.pathname)) {
+      while (Date.now() < until && /^\/trades\/?$/i.test(RoUtilityPath())) {
         const head = document.querySelector('.trades-list-detail .trades-header-nowrap')?.textContent || '';
         const buttons = [...document.querySelectorAll('.trade-buttons > button')].filter(b => !b.className.includes('routility'));
         const counter = buttons.find(b => /^counter$/i.test(b.textContent.trim())) || (buttons.length === 3 ? buttons[1] : null);

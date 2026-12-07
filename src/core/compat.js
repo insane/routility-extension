@@ -13,7 +13,7 @@
   ];
   const WEEK = 7 * 86400000;
   const own = chrome.runtime.id;
-  const kind = (location.pathname.split('/')[1] || 'home').toLowerCase().replace(/^\d+$/, 'id');
+  const kind = (RoUtilityPath().split('/')[1] || 'home').toLowerCase().replace(/^\d+$/, 'id');
 
   const EXT_URL = /^chrome-extension:\/\/([a-p]{32})\/[^\s"')]*/;
 

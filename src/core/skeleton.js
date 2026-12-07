@@ -62,16 +62,16 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', stand, { once: true });
     else stand();
   }
-  if (location.hostname === 'www.roblox.com' && /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:catalog|bundles)\/\d+/i.test(location.pathname)) root.classList.add('routility-hi-path');
-  if (location.hostname === 'www.roblox.com' && /^\/trades\/?$/i.test(location.pathname)) {
+  if (location.hostname === 'www.roblox.com' && /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:catalog|bundles)\/\d+/i.test(RoUtilityPath())) root.classList.add('routility-hi-path');
+  if (location.hostname === 'www.roblox.com' && /^\/trades\/?$/i.test(RoUtilityPath())) {
     root.classList.add('routility-trade-hold', 'routility-trade-filter-wait', 'routility-trade-allow-wait');
     setTimeout(() => root.classList.remove('routility-trade-filter-wait', 'routility-trade-allow-wait'), 5000);
   }
-  if (location.hostname === 'www.roblox.com' && /^\/my\/avatar\/?$/i.test(location.pathname) && new URLSearchParams(location.search).has('sandbox')) {
+  if (location.hostname === 'www.roblox.com' && /^\/my\/avatar\/?$/i.test(RoUtilityPath()) && new URLSearchParams(location.search).has('sandbox')) {
     root.classList.add('routility-sb-wait');
     setTimeout(() => root.classList.remove('routility-sb-wait'), 5000);
   }
-  if (location.hostname === 'www.roblox.com' && location.pathname === '/request-error' && !/routility-user=/.test(location.hash)) {
+  if (location.hostname === 'www.roblox.com' && RoUtilityPath() === '/request-error' && !/routility-user=/.test(location.hash)) {
     try {
       const c = JSON.parse(localStorage.getItem('routilityLastItem') || 'null');
       const left = JSON.parse(sessionStorage.getItem('routilityHiddenLeave') || 'null');
@@ -166,11 +166,11 @@
     else hiStop();
   }
   if (location.hostname === 'www.roblox.com') {
-    const pushKey = 'routilityNavPush:' + ((location.pathname.split('/')[1] || 'home').toLowerCase().replace(/^\d+$/, 'id')) + ':' + Math.round(window.innerWidth / 100);
+    const pushKey = 'routilityNavPush:' + ((RoUtilityPath().split('/')[1] || 'home').toLowerCase().replace(/^\d+$/, 'id')) + ':' + Math.round(window.innerWidth / 100);
     let pushed = null;
     try { pushed = localStorage.getItem(pushKey); } catch {}
     if (pushed !== '0') root.classList.add('routility-nav-reserve');
-    else if (/^\/users\/\d+\/profile/i.test(location.pathname)) root.classList.add('routility-nav-hold');
+    else if (/^\/users\/\d+\/profile/i.test(RoUtilityPath())) root.classList.add('routility-nav-hold');
     const settle = () => setTimeout(() => {
       const push = !!document.querySelector('#wrap.left-nav-new-width');
       try { localStorage.setItem(pushKey, push ? '1' : '0'); } catch {}
@@ -180,7 +180,7 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', settle, { once: true });
     else settle();
   }
-  const routed = location.pathname === '/charts' && location.search.match(/^\?routility=(\/(?:forum(?:\/[^&]*)?|trades\/calculator\/?|trade-ads\/?|mass-send\/?|friend-history\/?))&?(.*)$/);
+  const routed = RoUtilityPath() === '/charts' && location.search.match(/^\?routility=(\/(?:forum(?:\/[^&]*)?|trades\/calculator\/?|trade-ads\/?|mass-send\/?|friend-history\/?))&?(.*)$/);
   if (routed) {
     history.replaceState(history.state, '', routed[1] + (routed[2] ? '?' + routed[2] : '') + location.hash);
     const titleKey = /^\/forum/.test(routed[1]) ? LT('Forum - Roblox') : /^\/trades/.test(routed[1]) ? LT('Trade Calculator - Roblox') : /^\/friend-history/.test(routed[1]) ? LT('Friend History - Roblox') : /^\/mass-send/.test(routed[1]) ? LT('Mass Send - Roblox') : LT('Trade Ads - Roblox');
@@ -215,11 +215,11 @@
     window.addEventListener('load', () => park.disconnect(), { once: true });
   }
   const ownProfile = () => {
-    const m = location.pathname.match(/^\/users\/(\d+)\/profile/i);
+    const m = RoUtilityPath().match(/^\/users\/(\d+)\/profile/i);
     const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
     root.classList.toggle('routility-own-profile', !!m && !!me && m[1] === me);
   };
-  if (/^\/users\/\d+\/profile/i.test(location.pathname)) {
+  if (/^\/users\/\d+\/profile/i.test(RoUtilityPath())) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ownProfile, { once: true });
     else ownProfile();
   }
@@ -357,7 +357,7 @@
     root.classList.toggle('routility-scrollbar-floating', (settings || {}).scrollbarFix !== false && (settings || {}).scrollbarStyle !== 'default');
     root.classList.toggle('routility-menu-bar', (settings || {}).menuHighlight === 'bar');
     root.classList.toggle('routility-full-desc', (settings || {}).groupFullDesc !== false);
-    const greetWait = /^\/home\/?$/i.test(location.pathname) && (settings || {}).homeGreeting !== false;
+    const greetWait = /^\/home\/?$/i.test(RoUtilityPath()) && (settings || {}).homeGreeting !== false;
     root.classList.toggle('routility-greeting-wait', greetWait);
     root.classList.toggle('routility-greeting-wait-pt', greetWait && (settings || {}).playtime !== false);
     const streamer = !!(settings || {}).streamerMode;
@@ -398,16 +398,16 @@
     });
     sponsoredObserver.observe(root, { childList: true, subtree: true });
   }
-  const calcPage = /^\/trades\/calculator\/?$/i.test(location.pathname);
-  const forumPage = /^\/forum(\/|$)/i.test(location.pathname);
+  const calcPage = /^\/trades\/calculator\/?$/i.test(RoUtilityPath());
+  const forumPage = /^\/forum(\/|$)/i.test(RoUtilityPath());
   if (calcPage) root.classList.add('routility-calc-page');
   if (forumPage) root.classList.add('routility-forum-page');
-  const massPage = /^\/mass-send\/?$/i.test(location.pathname);
-  const adsPage = massPage || /^\/trade-ads\/?$/i.test(location.pathname);
+  const massPage = /^\/mass-send\/?$/i.test(RoUtilityPath());
+  const adsPage = massPage || /^\/trade-ads\/?$/i.test(RoUtilityPath());
   if (adsPage) root.classList.add('routility-ads-page');
-  const historyPage = /^\/friend-history\/?$/i.test(location.pathname);
+  const historyPage = /^\/friend-history\/?$/i.test(RoUtilityPath());
   if (historyPage) root.classList.add('routility-fh-page');
-  const serversPage = /^\/private-servers\/?$/i.test(location.pathname);
+  const serversPage = /^\/private-servers\/?$/i.test(RoUtilityPath());
   if (serversPage) root.classList.add('routility-ps-page');
   const NAV = [
     ['promo', 'li:has(> a:is([href*="/plus?referrals"], [href*="/plus?days"]), > a[href="/plus"]:not(.text-title-large), > button > .icon-regular-roblox-plus)'],
@@ -620,7 +620,7 @@
   let lastSettings = {};
   let onlyTimer = null;
   const robloxOnly = () => {
-    if (!/^\/catalog\/?$/i.test(location.pathname) || (lastSettings || {}).catalogRobloxOnly !== true) return;
+    if (!/^\/catalog\/?$/i.test(RoUtilityPath()) || (lastSettings || {}).catalogRobloxOnly !== true) return;
     const url = new URL(location.href);
     const keys = [...url.searchParams.keys()];
     const view = 'v:' + keys.filter(k => !/^(creatorname|creatortargetid|creatortype|cursor|pagenumber)$/i.test(k)).sort().map(k => k.toLowerCase() + '=' + url.searchParams.get(k).trim().toLowerCase()).join('&');
@@ -803,7 +803,7 @@
     if (area === 'local' && changes.routilityNavCollapsed) { navCollapsed = !!changes.routilityNavCollapsed.newValue; applyCollapse(); }
   });
 
-  if (!/^\/users\/(\d+\/)?friends/i.test(location.pathname)) return;
+  if (!/^\/users\/(\d+\/)?friends/i.test(RoUtilityPath())) return;
 
   const markDeleted = () => {
     if (!revealOn) return;

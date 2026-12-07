@@ -14,7 +14,7 @@
   let page = 0;
 
   function userId() {
-    return (location.pathname.match(PATH) || [])[1] || null;
+    return (RoUtilityPath().match(PATH) || [])[1] || null;
   }
 
   function load(id) {
@@ -181,7 +181,7 @@
   }
 
   function place() {
-    if (!on || !PATH.test(location.pathname)) return;
+    if (!on || !PATH.test(RoUtilityPath())) return;
     const menu = document.querySelector('ul.menu-vertical.submenus');
     if (!menu || menu.querySelector('.routility-inv-lim-entry')) return;
     const li = el('li', 'menu-option routility-injected routility-inv-lim-entry');

@@ -9,7 +9,7 @@
       }
     },
     "condition": {
-      "regexFilter": "^https://www\\.roblox\\.com(/forum(?:/[^?#]*)?)(?:\\?([^#]*))?(#.*)?$",
+      "regexFilter": "^https://www\\.roblox\\.com(?:/(?:ar|de|es|fr|hi|id|it|ja|ko|nl|pl|pt|th|tr|vi))?(/forum(?:/[^?#]*)?)(?:\\?([^#]*))?(#.*)?$",
       "isUrlFilterCaseSensitive": true,
       "resourceTypes": [
         "main_frame"
@@ -26,7 +26,7 @@
       }
     },
     "condition": {
-      "regexFilter": "^https://www\\.roblox\\.com(/trades/calculator/?)(?:\\?([^#]*))?(#.*)?$",
+      "regexFilter": "^https://www\\.roblox\\.com(?:/(?:ar|de|es|fr|hi|id|it|ja|ko|nl|pl|pt|th|tr|vi))?(/trades/calculator/?)(?:\\?([^#]*))?(#.*)?$",
       "isUrlFilterCaseSensitive": true,
       "resourceTypes": [
         "main_frame"
@@ -43,7 +43,7 @@
       }
     },
     "condition": {
-      "regexFilter": "^https://www\\.roblox\\.com(/trade-ads/?)(?:\\?([^#]*))?(#.*)?$",
+      "regexFilter": "^https://www\\.roblox\\.com(?:/(?:ar|de|es|fr|hi|id|it|ja|ko|nl|pl|pt|th|tr|vi))?(/trade-ads/?)(?:\\?([^#]*))?(#.*)?$",
       "isUrlFilterCaseSensitive": true,
       "resourceTypes": [
         "main_frame"
@@ -60,7 +60,7 @@
       }
     },
     "condition": {
-      "regexFilter": "^https://www\\.roblox\\.com(/friend-history/?)(?:\\?([^#]*))?(#.*)?$",
+      "regexFilter": "^https://www\\.roblox\\.com(?:/(?:ar|de|es|fr|hi|id|it|ja|ko|nl|pl|pt|th|tr|vi))?(/friend-history/?)(?:\\?([^#]*))?(#.*)?$",
       "isUrlFilterCaseSensitive": true,
       "resourceTypes": [
         "main_frame"
@@ -77,7 +77,7 @@
       }
     },
     "condition": {
-      "regexFilter": "^https://www\\.roblox\\.com(/mass-send/?)(?:\\?([^#]*))?(#.*)?$",
+      "regexFilter": "^https://www\\.roblox\\.com(?:/(?:ar|de|es|fr|hi|id|it|ja|ko|nl|pl|pt|th|tr|vi))?(/mass-send/?)(?:\\?([^#]*))?(#.*)?$",
       "isUrlFilterCaseSensitive": true,
       "resourceTypes": [
         "main_frame"

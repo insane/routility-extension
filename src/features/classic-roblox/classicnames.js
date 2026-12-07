@@ -90,7 +90,7 @@
   }
 
   function classicTitle() {
-    const hit = classic.titles.find(([re]) => re.test(location.pathname));
+    const hit = classic.titles.find(([re]) => re.test(RoUtilityPath()));
     if (!hit) return;
     const now = document.title;
     const want = (now.match(/^\(\d+\+?\) /) || [''])[0] + lt('{page} - Roblox', { page: lt(hit[1]) });
