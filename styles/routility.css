@@ -3118,8 +3118,9 @@ html.routility-calc-page:not(.routility-calc-ready) #content::after {
 
 .routility-calc-tags {
   position: absolute;
+  top: 6px;
   left: 6px;
-  bottom: 6px;
+  z-index: 2;
   display: flex;
   gap: 4px;
 }
