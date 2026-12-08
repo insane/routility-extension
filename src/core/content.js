@@ -90,7 +90,7 @@
   }
 
   function placeChangeRow(details, change) {
-    if (!change || !itemExtras.change || details.querySelector('.routility-change-row')) return;
+    if (!change || !itemExtras.change || !itemExtras.usd || details.querySelector('.routility-change-row')) return;
     const after = [...details.querySelectorAll('.routility-injected.item-info-row-container')].pop();
     const anchor = details.querySelector('.toggle-target.item-info-row-container');
     const row = changeRow(change);
@@ -428,7 +428,7 @@
     if (itemExtras.copies && item.copies != null) rows.push(nativeRow(lt('Copies'), textValue(window.RoUtilityUI.formatNumber(item.copies))));
     if (itemExtras.stats && item.premiumCopies != null && (item.copies == null || item.premiumCopies <= item.copies)) rows.push(nativeRow(lt('Premium Copies'), textValue(window.RoUtilityUI.formatNumber(item.premiumCopies))));
     if (itemExtras.stats && item.hoarded && item.hoardShare > 0) rows.push(nativeRow(lt('Hoarded'), textValue(lt('{pct}% of copies', { pct: Math.round(item.hoardShare * 100) }))));
-    if (itemExtras.market && item.usd > 0 && item.copies > 0) rows.push(nativeRow(lt('Market Cap'), textValue(formatUSD(item.usd * item.copies))));
+    if (itemExtras.market && itemExtras.usd && item.usd > 0 && item.copies > 0) rows.push(nativeRow(lt('Market Cap'), textValue(formatUSD(item.usd * item.copies))));
     if (itemExtras.market && item.existing > 0) rows.push(nativeRow(lt('Existing'), textValue(window.RoUtilityUI.formatNumber(item.existing))));
     const grade = item.rareGrade === 'good' ? lt('Good') : item.rareGrade === 'ok' ? lt('OK') : item.rareGrade === 'bad' ? lt('Bad') : '';
     if (itemExtras.market && grade) rows.push(nativeRow(lt('Sentiment'), textValue(grade)));

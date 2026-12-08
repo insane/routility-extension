@@ -639,8 +639,9 @@
     const stats = el('div', 'routility-tp-stats');
     if (total) stats.appendChild(stat(lt('Tracked'), el('span', 'text-heading-small content-emphasis', formatNumber(total)), () => open('all')));
     const n = total && d.meta.net;
-    if (n && Number.isFinite(Number(n.value))) stats.appendChild(stat(lt('Net Value'), signed(Number(n.value), 'value'), () => open('all')));
-    if (n && n.price != null && Number.isFinite(Number(n.price))) stats.appendChild(stat(lt('Net Cash'), signed(Number(n.price), 'usd'), () => open('all')));
+    const sees = window.RoUtilityUI.shows('Profile');
+    if (n && sees.value && Number.isFinite(Number(n.value))) stats.appendChild(stat(lt('Net Value'), signed(Number(n.value), 'value'), () => open('all')));
+    if (n && sees.usd && n.price != null && Number.isFinite(Number(n.price))) stats.appendChild(stat(lt('Net Cash'), signed(Number(n.price), 'usd'), () => open('all')));
     if (!own) {
       const count = el('span', 'text-heading-small content-emphasis');
       if (early) count.textContent = formatNumber(early.length);
