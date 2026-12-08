@@ -89,14 +89,28 @@ export async function loadModel(id, format) {
   return { model: window.RoUtilityRbxm.parse(buffer), type };
 }
 
+function inTime(promise, ms) {
+  return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('draco timeout')), ms))]);
+}
+
+async function dracoWasm() {
+  if (typeof WebAssembly !== 'object') throw new Error('no wasm');
+  if (!window.DracoDecoderModule) await send({ type: 'loadDraco' });
+  if (!window.DracoDecoderModule) throw new Error('draco unavailable');
+  const wasmBinary = ownBytes(await (await fetch(chrome.runtime.getURL('vendor/draco_decoder.wasm'))).arrayBuffer());
+  return inTime(window.DracoDecoderModule({ wasmBinary }), 10000);
+}
+
+async function dracoScript() {
+  window.DracoDecoderModule = undefined;
+  await send({ type: 'loadDraco', script: true });
+  if (!window.DracoDecoderModule) throw new Error('draco unavailable');
+  return inTime(window.DracoDecoderModule({}), 20000);
+}
+
 async function draco() {
   if (!dracoReady) {
-    dracoReady = (async () => {
-      if (!window.DracoDecoderModule) await send({ type: 'loadDraco' });
-      if (!window.DracoDecoderModule) throw new Error('draco unavailable');
-      const wasmBinary = ownBytes(await (await fetch(chrome.runtime.getURL('vendor/draco_decoder.wasm'))).arrayBuffer());
-      return window.DracoDecoderModule({ wasmBinary });
-    })();
+    dracoReady = dracoWasm().catch(() => dracoScript());
     dracoReady.catch(() => { dracoReady = null; });
   }
   return dracoReady;
