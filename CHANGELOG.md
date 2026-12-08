@@ -7,6 +7,33 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.4.6 (December 8, 2026)
+
+A clearer Settings page with one place to pick which numbers you see, copies left on UGC Limiteds, a Verified filter that finds far more items, and fixes for Quick Settings.
+
+**New**
+
+```diff
++ Settings: redesigned around what you see. A new What to Show page turns the price, RoUtility Value or RAP off everywhere or place by place, settings are named after what they change, and a Simple view shows the ones most people use.
++ Marketplace: UGC Limiteds show how many copies are left, like 225/3,000 left, without opening each item.
+```
+
+**Improved**
+
+```diff
++ Verified Creators Filter: keeps finding verified items past Roblox’s 1,000 result limit, so big searches show hundreds more instead of stopping early.
++ Sandbox: searches like “bih” find Black Iron Horns in the Marketplace, like the normal Marketplace search.
++ Trades: new switches to hide the price, value or RAP lines in the trade window.
+```
+
+**Fixed**
+
+```diff
+- Quick Settings: Trades and Inventory save again. Roblox now asks for 2-step verification, and RoUtility shows Roblox’s own check.
+- Quick Settings: menus no longer open inside the sidebar on the avatar editor.
+- Turning the price off now also hides Market Cap, Price Change and Net Cash.
+```
+
 ## 1.4.5 (December 8, 2026)
 
 Faster wearing in the avatar editor, Limiteds that wear without the page jumping, trade privacy that saves again, and fixes for Fun Mode, the Purchase Safety Lock and skin tones.
