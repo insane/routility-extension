@@ -60,6 +60,7 @@
  "RoUtility Value": "RoUtility 价值",
  "Roblox keeps 30% of Robux in trades: their {robux} reaches you as {after}.": "Roblox 会扣除交易中 30% 的 Robux：对方的 {robux} 到你手里是 {after}。",
  "Roblox keeps 30% of the {robux} Robux you add, so they get {after}.": "Roblox 会扣除你添加的 {robux} Robux 的 30%，所以对方收到 {after}。",
+ "Roblox wants to check it’s you, but can’t show the check on this page. Change {setting} from Home instead.": "Roblox 想确认是你本人，但无法在此页面显示验证。请在首页更改{setting}。",
  "See how this trade stacks up, and how each item has been traded lately": "查看这笔交易划不划算，以及每件物品最近的交易情况",
  "Server Details When You Join": "加入时显示服务器详情",
  "Show Hidden Friend Lists": "显示隐藏的好友列表",

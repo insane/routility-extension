@@ -780,7 +780,6 @@
   const QS_JOIN_FOR = { AllUsers: 'All', FriendsFollowingAndFollowers: 'Followers', FriendsAndFollowing: 'Following', Friends: 'Friends', TrustedFriends: 'TrustedFriends', NoOne: 'NoOne' };
   const QS_ONLINE_RANK = ['AllUsers', 'FriendsFollowingAndFollowers', 'FriendsAndFollowing', 'Friends', 'TrustedFriends', 'NoOne'];
   const QS_JOIN_RANK = ['All', 'Followers', 'Following', 'Friends', 'TrustedFriends', 'NoOne'];
-  let qsCsrf = '';
   let qsData = null;
   let qsLoading = null;
   let qsObserver = null;
@@ -820,18 +819,7 @@
     return qsLoading;
   }
 
-  async function qsSave(key, value) {
-    for (let i = 0; i < 2; i++) {
-      try {
-        const r = await fetch(QS_URL, { method: 'POST', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, qsCsrf ? { 'x-csrf-token': qsCsrf } : {}), body: JSON.stringify({ [key]: value }) });
-        if (r.status === 403 && r.headers.get('x-csrf-token')) { qsCsrf = r.headers.get('x-csrf-token'); continue; }
-        return r.ok;
-      } catch {
-        return false;
-      }
-    }
-    return false;
-  }
+  const qsSave = (key, value) => window.RoUtilityUI.robloxPost(QS_URL, { [key]: value });
 
   function qsOpen() {
     try { return localStorage.getItem('routilityQuickOpen') !== '0'; } catch { return true; }
@@ -958,7 +946,7 @@
         } else {
           dd.setValue(control.saved);
           row.classList.add('routility-quick-bad');
-          qsToast(lt('Couldn’t save {setting}. Roblox didn’t accept the change, try again.', { setting: lt(label) }), true);
+          qsToast(window.RoUtilityUI.checkMissing() ? lt('Roblox wants to check it’s you, but can’t show the check on this page. Change {setting} from Home instead.', { setting: lt(label) }) : lt('Couldn’t save {setting}. Roblox didn’t accept the change, try again.', { setting: lt(label) }), true);
         }
         row.classList.remove('routility-quick-busy');
         paintSum();

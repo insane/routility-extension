@@ -60,6 +60,7 @@
  "RoUtility Value": "RoUtility価値",
  "Roblox keeps 30% of Robux in trades: their {robux} reaches you as {after}.": "Robloxはトレード中のRobuxの30%を差し引きます：相手の{robux}はあなたに{after}として届きます。",
  "Roblox keeps 30% of the {robux} Robux you add, so they get {after}.": "Robloxはあなたが追加する{robux} Robuxの30%を差し引くので、相手には{after}が届きます。",
+ "Roblox wants to check it’s you, but can’t show the check on this page. Change {setting} from Home instead.": "Robloxが本人確認をしようとしていますが、このページでは表示できません。{setting}はホームから変更してください。",
  "See how this trade stacks up, and how each item has been traded lately": "このトレードの損得と、各アイテムの最近の取引を確認できます",
  "Server Details When You Join": "参加時のサーバー詳細",
  "Show Hidden Friend Lists": "非公開のフレンドリストを表示",

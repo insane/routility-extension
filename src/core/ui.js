@@ -13,6 +13,48 @@
 
   let openDropdown = null;
 
+  let postToken = '';
+  let checkMissing = false;
+
+  function robloxCheck(id, kind, meta) {
+    return new Promise((resolve) => {
+      const ask = 'rt' + Date.now() + Math.random();
+      const done = (e) => {
+        if (e.source !== window || !e.data || e.data.type !== 'routility-challenge-done' || e.data.ask !== ask) return;
+        window.removeEventListener('message', done);
+        checkMissing = !!e.data.missing;
+        resolve(e.data.fail ? null : { 'rblx-challenge-id': e.data.id, 'rblx-challenge-type': kind, 'rblx-challenge-metadata': e.data.meta });
+      };
+      window.addEventListener('message', done);
+      window.postMessage({ type: 'routility-challenge', ask, id, kind, meta }, location.origin);
+    });
+  }
+
+  async function robloxPost(url, data) {
+    checkMissing = false;
+    let pass = null;
+    for (let i = 0; i < 4; i++) {
+      try {
+        const r = await fetch(url, { method: 'POST', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, postToken ? { 'x-csrf-token': postToken } : {}, pass || {}), body: JSON.stringify(data) });
+        const id = r.headers.get('rblx-challenge-id');
+        if (id && !pass) {
+          pass = await robloxCheck(id, r.headers.get('rblx-challenge-type') || '', r.headers.get('rblx-challenge-metadata') || '');
+          if (!pass) return false;
+          continue;
+        }
+        const fresh = r.headers.get('x-csrf-token');
+        if (r.status === 403 && fresh && fresh !== postToken) {
+          postToken = fresh;
+          continue;
+        }
+        return r.ok;
+      } catch {
+        return false;
+      }
+    }
+    return false;
+  }
+
   function dropdown(options, selected, onChange, extraClass) {
     const wrap = el('div', 'input-group-btn routility-dropdown routility-injected' + (extraClass ? ' ' + extraClass : ''));
     const btn = el('button', 'input-dropdown-btn');
@@ -1415,7 +1457,7 @@
     });
   }
 
-  window.RoUtilityUI = { itemTip, stripNavBadges, gameDetails, tagIcon, tagIcons, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, priceTitle, mark, request, confirmDialog, flash };
+  window.RoUtilityUI = { robloxPost, checkMissing: () => checkMissing, itemTip, stripNavBadges, gameDetails, tagIcon, tagIcons, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, priceTitle, mark, request, confirmDialog, flash };
 })();
 
 (function () {

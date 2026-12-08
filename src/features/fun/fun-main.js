@@ -69,6 +69,21 @@
   }
 
   window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (e.source !== window || !d || d.type !== 'routility-challenge') return;
+    const reply = (extra) => window.postMessage(Object.assign({ type: 'routility-challenge-done', ask: d.ask }, extra), location.origin);
+    const svc = window.Roblox && window.Roblox.AccountIntegrityChallengeService;
+    if (!svc || !svc.Generic || !svc.Generic.interceptChallenge) return reply({ fail: true, missing: true });
+    svc.Generic.interceptChallenge({
+      retryRequest: (id, meta) => ({ id, meta }),
+      containerId: 'generic-challenge-container',
+      challengeId: d.id,
+      challengeTypeRaw: d.kind,
+      challengeMetadataJsonBase64: d.meta,
+    }).then((r) => reply(r && r.id && r.meta ? { id: r.id, meta: r.meta } : { fail: true }), () => reply({ fail: true }));
+  });
+
+  window.addEventListener('message', (e) => {
     if (e.source !== window || !e.data) return;
     if (e.data.type === 'routility-fun') settle(e.data.cfg);
     else if (e.data.type === 'routility-fun-render' && cfg) {
