@@ -963,6 +963,29 @@
   const TYPE_BY_ID = { 8: 'Hat', 41: 'HairAccessory', 42: 'FaceAccessory', 43: 'NeckAccessory', 44: 'ShoulderAccessory', 45: 'FrontAccessory', 46: 'BackAccessory', 47: 'WaistAccessory' };
   const MIXED = new Set(['recently added', 'recently worn', 'accessories']);
   const typeCache = new Map();
+  const typeKnown = new Map();
+  let typeBatch = null;
+
+  function learnTypes() {
+    const w = wear;
+    if (!w || !w.more || typeBatch) return;
+    const ids = [...document.querySelectorAll('#avatar-web-app .tab-pane.active .avatar-item-list li.item-card a[href*="/catalog/"]')]
+      .map(a => ((a.getAttribute('href') || '').match(/\/catalog\/(\d+)/) || [])[1])
+      .filter(id => id && !typeKnown.has(id));
+    const todo = [...new Set(ids)].slice(0, 100);
+    if (!todo.length) return;
+    typeBatch = catalogPost({ items: todo.map(id => ({ itemType: 'Asset', id: Number(id) })) }).then((d) => {
+      for (const it of (d && d.data) || []) {
+        const id = String(it.id);
+        const type = TYPE_BY_ID[it.assetType] || '';
+        typeKnown.set(id, type);
+        if (!typeCache.has(id)) typeCache.set(id, Promise.resolve(type));
+      }
+    }).catch(() => {}).then(() => {
+      typeBatch = null;
+      setTimeout(learnTypes, 300);
+    });
+  }
 
   function assetType(id) {
     if (typeCache.has(id)) return typeCache.get(id);
@@ -1024,6 +1047,15 @@
     }
     if (parts[0] !== 'recent' || !MIXED.has(parts[parts.length - 1])) return;
     if (!Object.values(TYPE_BY_ID).some(full)) return;
+    if (typeKnown.has(id)) {
+      const type = typeKnown.get(id);
+      if (!(type && RIGID.test(type) && full(type))) return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      addViaAdvanced(id);
+      return;
+    }
     e.preventDefault();
     e.stopPropagation();
     e.stopImmediatePropagation();
@@ -1568,6 +1600,7 @@
       if (wear !== w) return;
       if (!document.querySelector('#avatar-web-app .left-wrapper .routility-av-wearing')) renderWearing();
       markWorn();
+      learnTypes();
     }));
     w.observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true });
     renderWearing();
