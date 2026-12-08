@@ -53,6 +53,19 @@
       try { waiters.shift()(); } catch {}
     }
     if (before && balanceKey(before) !== balanceKey(cfg)) refreshNav();
+    else if (!before && cfg.robux) nextNav();
+  }
+
+  function nextNav() {
+    let tries = 0;
+    const look = () => {
+      if (document.getElementById('nav-robux-amount')) {
+        if (window.__next_f) refreshNav();
+        return;
+      }
+      if (++tries < 40) setTimeout(look, 250);
+    };
+    look();
   }
 
   window.addEventListener('message', (e) => {

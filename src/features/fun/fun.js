@@ -489,6 +489,11 @@
     const names = [...document.querySelectorAll('nav a[data-rt-profile="/users/profile"] .text-truncate-end')].filter(n => n.closest('a').querySelector('.thumbnail-2d-container'));
     for (const name of names) {
       const host = name.parentElement;
+      if (name.textContent.trim().startsWith('@')) {
+        if (name.nextElementSibling?.classList.contains('routility-fb-group')) name.nextElementSibling.remove();
+        if (!host.querySelector(':scope > .routility-fb-group')) host.classList.remove('routility-fb-row');
+        continue;
+      }
       const ours = host.querySelector(':scope > .routility-fb-group');
       if (!badges) {
         ours?.remove();
