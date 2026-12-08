@@ -531,7 +531,21 @@
         limEnsure();
       };
     };
-    w.queue = (w.queue || Promise.resolve()).then(() => viaSection(w, it.id, it.name, section[0], section[1], false, hide)).catch(() => false).then((done) => {
+    const viaPopup = async () => {
+      if (!RIGID.test(it.type) || wear !== w) return false;
+      const id = String(it.id);
+      const restore = hide();
+      try {
+        return await advanced((values) => {
+          if (values.includes(id)) return values.map(v => (v === id ? '' : v));
+          const slot = values.findIndex(v => !v);
+          return slot < 0 ? null : values.map((v, i) => (i === slot ? id : v));
+        });
+      } finally {
+        restore();
+      }
+    };
+    w.queue = (w.queue || Promise.resolve()).then(async () => (await viaPopup()) || viaSection(w, it.id, it.name, section[0], section[1], false, hide)).catch(() => false).then((done) => {
       LIM.busy.delete(it.id);
       li.classList.remove('routility-av-lim-pending');
       if (!done) wearError(lt('Couldn’t change {name}. Try again, or open its section.', { name: it.name }));
