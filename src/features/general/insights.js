@@ -32,11 +32,31 @@
   const SETTINGS_URL = 'https://apis.roblox.com/user-settings-api/v1/user-settings';
   let csrf = '';
 
+  function verify(id, kind, meta) {
+    return new Promise((resolve) => {
+      const ask = 'rt' + Date.now() + Math.random();
+      const done = (e) => {
+        if (e.source !== window || !e.data || e.data.type !== 'routility-challenge-done' || e.data.ask !== ask) return;
+        window.removeEventListener('message', done);
+        resolve(e.data.fail ? null : { 'rblx-challenge-id': e.data.id, 'rblx-challenge-type': kind, 'rblx-challenge-metadata': e.data.meta });
+      };
+      window.addEventListener('message', done);
+      window.postMessage({ type: 'routility-challenge', ask, id, kind, meta }, location.origin);
+    });
+  }
+
   async function save(key, value) {
-    for (let i = 0; i < 2; i++) {
+    let pass = null;
+    for (let i = 0; i < 3; i++) {
       try {
-        const r = await fetch(SETTINGS_URL, { method: 'POST', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, csrf ? { 'x-csrf-token': csrf } : {}), body: JSON.stringify({ [key]: value }) });
-        if (r.status === 403 && r.headers.get('x-csrf-token')) { csrf = r.headers.get('x-csrf-token'); continue; }
+        const r = await fetch(SETTINGS_URL, { method: 'POST', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, csrf ? { 'x-csrf-token': csrf } : {}, pass || {}), body: JSON.stringify({ [key]: value }) });
+        const id = r.headers.get('rblx-challenge-id');
+        if (id && !pass) {
+          pass = await verify(id, r.headers.get('rblx-challenge-type') || '', r.headers.get('rblx-challenge-metadata') || '');
+          if (!pass) return false;
+          continue;
+        }
+        if (r.status === 403 && r.headers.get('x-csrf-token') && r.headers.get('x-csrf-token') !== csrf) { csrf = r.headers.get('x-csrf-token'); continue; }
         return r.ok;
       } catch {
         return false;
