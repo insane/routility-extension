@@ -165,8 +165,9 @@
         key.src = LOGO;
         key.alt = '';
         valueRow.firstChild.prepend(key);
-        body.append(valueRow, usdRow);
-      } else body.appendChild(usdRow);
+        body.appendChild(valueRow);
+        if (showing.usd) body.appendChild(usdRow);
+      } else if (showing.usd) body.appendChild(usdRow);
     }
     if (showing.rap) body.appendChild(row('RAP', formatNumber(item.rap || 0) + ' R$'));
     if (item.demand) body.appendChild(row(lt('Demand'), lt(item.demand)));

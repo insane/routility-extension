@@ -103,7 +103,7 @@
   function valuePills() {
     const s = skSettings;
     const worth = s.profileValue !== false && s.showValues !== false;
-    const rap = s.profileRap !== false;
+    const rap = s.profileRap !== false && s.showRap !== false;
     const w = s.profileShort === true ? { both: 164, worth: 85, rap: 80, usd: 67 } : { both: 200, worth: 104, rap: 96, usd: 72 };
     const pills = el('div', 'routility-sk-row routility-sk-values');
     if (s.profilePills === 'price') {
@@ -115,7 +115,7 @@
       if (worth) pills.appendChild(bar(w.worth, 28, 'routility-sk-value'));
       if (rap) pills.appendChild(bar(w.rap, 28, 'routility-sk-value'));
     }
-    if (s.profileUsd !== false) pills.appendChild(bar(w.usd, 28, 'routility-sk-value'));
+    if (s.profileUsd !== false && s.showUsd !== false) pills.appendChild(bar(w.usd, 28, 'routility-sk-value'));
     return pills;
   }
 

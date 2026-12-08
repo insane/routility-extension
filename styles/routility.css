@@ -16924,3 +16924,99 @@ html.routility-trade-filter-wait .trade-row-list > .trade-filter-chips {
 html.routility-trade-allow-wait .trade-row-list > .trades-header {
   margin-bottom: 54px !important;
 }
+
+.routility-set-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.routility-set-view {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--color-shift-200, rgba(127, 127, 127, 0.16));
+}
+
+.routility-set-view-btn {
+  border: 0;
+  background: none;
+  color: var(--color-content-default);
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.routility-set-view-btn:hover {
+  color: var(--color-content-emphasis);
+}
+
+.routility-set-view-btn[aria-checked="true"] {
+  background: var(--color-content-emphasis);
+  color: var(--color-surface-0, #fff);
+}
+
+.routility-set-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px dashed var(--rt-set-line);
+  border-radius: calc(12px * var(--routility-round, 1));
+}
+
+.routility-show-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.routility-show-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, 72px);
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  transition: opacity 0.15s ease;
+}
+
+.routility-show-line + .routility-show-line {
+  border-top: 1px solid var(--rt-set-line);
+}
+
+.routility-show-head {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.routility-show-cell {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.routility-show-muted {
+  opacity: 0.4;
+}
+
+.routility-show-blocked > .routility-show-cell,
+.routility-show-blocked .routility-set-text > :not(.routility-set-needs) {
+  opacity: 0.45;
+}
+
+.routility-show-line.routility-set-flash {
+  animation: routility-set-flash 1.6s ease-out;
+}
+
+@media (max-width: 600px) {
+  .routility-show-line {
+    grid-template-columns: minmax(0, 1fr) repeat(3, 52px);
+    gap: 6px;
+    padding: 12px;
+  }
+}

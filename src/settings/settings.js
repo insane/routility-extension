@@ -5,11 +5,12 @@
   const { lt, ltn, LT } = window.RoUtilityI18n;
   let langReady = false;
 
-  const DEFAULTS = { contextCopy: true, txSpending: true, gameSpent: true, catalogSmartSearch: true, massSend: true, tradePartnerHistory: true, buyBalance: true, messageTools: true, quickSettings: true, qsJoins: true, qsOnline: true, qsTrades: true, qsInventory: true, qsRotator: true, qsStreamer: false, qsStyle: 'list', tradePills: 'value-usd', keepR6: false, itemPrices: true, usdChart: true, owners: true, inventoryValues: true, tradeValues: true, marketplaceValues: true, catalogOwned: true, catalogCopies: true, resellerDeals: true, classicProfile: false, classicBanner: true, classicLayout: 'tabs', hiddenFriends: true, revealTerminated: true, friendCardMenu: true, searchTerminated: true, mutualFriends: true, inventorySearch: true, listOrder: true, richSearch: true, searchPeople: true, searchFriends: true, searchGames: true, searchQuickPlay: true, searchItems: true, searchSlash: true, skeletonLoading: true, hoverTips: true, hideSponsored: true, hideDownloadButton: true, avatarSearch: true, avatarWearing: true, avatarWearingValues: true, avatarMoreAccessories: true, hideMakeup: true, badgeProgress: true, gameStats: true, profilePreviews: true, avatarRig: true, thumbCustomize: true, avatarSticky: true, tradeOwnership: true, tradeAge: true, exactRobux: false, badgeStats: true, privateServerToggle: true, streamerMode: false, streamerRobux: true, streamerAccount: true, streamerPayment: true, streamerName: false, streamerAvatar: false, streamerValues: false, menuLink: true, avatarRemember: true, tradeCalculator: true, itemHoardStats: true, itemMarketStats: true, itemTags: true, calcLinks: true, tradeFilter: true, tradeSort: true, tradeSearch: true, tradeCleanup: true, quickTrade: true, livePrices: true, tradeKeys: true, randomGame: true, tradeItemCard: true, itemCardEverywhere: true, itemSimilar: true, tradePreview: true, tradeProof: true, tradeWarning: true, tradeWarnAt: '15', tradeSendSummary: true, calcNav: true, tradeAds: true, tradeAdsNav: true, friendHistory: true, friendHistoryNav: true, friendHistoryBackup: true, calcRemember: true, calcEven: true, calcPercents: true, calcVerdict: 'usd', calcRobux: 'devex', calcRobuxRap: true, plusDetails: true, transferLimits: true, sessionIps: true, backupCodeDate: true, voiceStatus: true, groupCreated: true, groupJoined: true, groupCount: true, gameAvatarType: true, createSafety: true, gameUnavailable: true, oldLeftNav: false, calcRate: '3.80', currency: 'USD', robuxUsd: true, friendsPlaying: true, notInterested: true, homeQuickPlay: true, avatarSandbox: true, sandboxShowcase: true, friendsToday: true, continueOrder: true, wrapped: true, commandPalette: true, gameChanges: true, privateServers: true, combineConfigure: true, homeLayout: true, siteFont: 'default', navVerified: true, rollSounds: true, serverStats: true, serverRegions: true, recentServers: true, serverPlayerFilter: true, preferredRegion: '', launchDetails: true, storeTotal: true, exactCounts: true, mutualGroups: true, hideChat: false, calcSort: 'usd-desc', calcSlots: '4', calcShot: 'preview', forum: true, forumTopLink: true, forumNav: true, homeGreeting: true, playtime: true, language: 'auto', adminBadge: true, friendFilters: true, friendManage: true, unfriendDetector: true, cancelRequests: true, ownedSince: true, badgeDates: true, itemAcquired: true, friendsOwn: true, hiddenItems: true, showValues: true, profileUsd: true, tradeUsd: true, tradeValue: true, tradeRap: true, profileValue: true, profileRap: true, profileShort: false, itemExplorer: true, gearFix: true, avatarPreview: true, tryOnKeepWorn: true, funOutfits: true, requestFilters: true, createScanner: true, createIds: true, createDevItems: true, createUsd: true, groupFriends: true, groupDetails: true, groupManage: true, groupAdmin: true, forumStyle: 'modern', forumDensity: 'comfortable', forumAvatars: 'full', forumStatJoined: true, forumStatPosts: true, forumStatRap: true, forumStatValue: true, forumStatGroup: true, txUsd: true, txExport: true, txFilters: true, badgeTools: true, badgeManage: true, clothesManage: true, priceWar: true, badgeAutoDelete: false, exactPrices: true, recentlyUpdated: true, genreFilters: true, stopTrailers: true, placeVisits: true, avoidFriends: false, notifyInbound: true, notifyOutbound: true, notifyCompleted: true, notifyDeclined: true, notifyLimiteds: true, notifyUgc: false, priceAlerts: true, statusBanner: true, purchaseLock: true, purchaseLockAt: '1000', groupFullDesc: true, groupFind: true, groupOnline: true, chatBot: true, chatResize: true, navCollapse: true, scrollbarFix: true, scrollbarStyle: 'floating', customTheme: false, plusTheme: '', groupHiddenGames: true, userOutfits: true, creatorItems: true, classicFaceThumbs: true, itemSize: true, lastOnSale: true, classicNames: false, classicGames: true, classicCatalog: true, classicDevelop: true, classicGroups: true, classicPackages: true, devProducts: true, playRegionTag: true, subplacePicker: true, studioStatus: false, catalogRobloxOnly: false, catalogVerified: true, skipR6Warning: false, accessoryAdjust: true, outfitRotator: true, classicLogo: 'today', classicPremium: false, classicVerified: false, fakeRobux: false, fakeRobuxAmount: '1000000', fakeRobuxMode: 'amount', fakeRobuxMult: '5', fakeBuy: false, itemUsd: true, itemDemand: true, itemCopies: true, itemChange: true, itemOwnedRow: true, friendsSince: true, fakeRequests: false, fakeRequestsAdd: 'amount', fakeRequestsAmount: '500', sendRobux: true, profileTrade: true, menuHighlight: 'fill', socialBadge: true, socialMessages: true, socialFilter: true, profileNotes: true, notesBackup: true, profilePills: 'joined', tryInGame: true, friendsLiveFirst: false, classicAdmin: false, fakeBadges: false, classicSite: false, classicSite2020: false, classicFrontPage: true, classicYear: '2017', itemTradesRow: true, tradeAnalyze: true, navCounters: 'white', itemSaleDetails: true, itemResale: true, itemUploader: true, tradeAllowance: true, gameGear: true, gameMaturity: true, profileTrusted: true, betaPrograms: true, createSelect: true, createTier: true, createStoreDates: true, createVersion: true, createDevex: true, createO18: true, createBenchmark: true, createLaunches: true, createFees: true, createHolds: true, storePlusPrice: true, tradeFilterInfo: true, usernamePrice: true, avatarLimiteds: true, inventoryLimiteds: true };
+  const DEFAULTS = { contextCopy: true, txSpending: true, gameSpent: true, catalogSmartSearch: true, massSend: true, tradePartnerHistory: true, buyBalance: true, messageTools: true, quickSettings: true, qsJoins: true, qsOnline: true, qsTrades: true, qsInventory: true, qsRotator: true, qsStreamer: false, qsStyle: 'list', tradePills: 'value-usd', keepR6: false, itemPrices: true, usdChart: true, owners: true, inventoryValues: true, tradeValues: true, marketplaceValues: true, catalogOwned: true, catalogCopies: true, resellerDeals: true, classicProfile: false, classicBanner: true, classicLayout: 'tabs', hiddenFriends: true, revealTerminated: true, friendCardMenu: true, searchTerminated: true, mutualFriends: true, inventorySearch: true, listOrder: true, richSearch: true, searchPeople: true, searchFriends: true, searchGames: true, searchQuickPlay: true, searchItems: true, searchSlash: true, skeletonLoading: true, hoverTips: true, hideSponsored: true, hideDownloadButton: true, avatarSearch: true, avatarWearing: true, avatarWearingValues: true, avatarMoreAccessories: true, hideMakeup: true, badgeProgress: true, gameStats: true, profilePreviews: true, avatarRig: true, thumbCustomize: true, avatarSticky: true, tradeOwnership: true, tradeAge: true, exactRobux: false, badgeStats: true, privateServerToggle: true, streamerMode: false, streamerRobux: true, streamerAccount: true, streamerPayment: true, streamerName: false, streamerAvatar: false, streamerValues: false, menuLink: true, avatarRemember: true, tradeCalculator: true, itemHoardStats: true, itemMarketStats: true, itemTags: true, calcLinks: true, tradeFilter: true, tradeSort: true, tradeSearch: true, tradeCleanup: true, quickTrade: true, livePrices: true, tradeKeys: true, randomGame: true, tradeItemCard: true, itemCardEverywhere: true, itemSimilar: true, tradePreview: true, tradeProof: true, tradeWarning: true, tradeWarnAt: '15', tradeSendSummary: true, calcNav: true, tradeAds: true, tradeAdsNav: true, friendHistory: true, friendHistoryNav: true, friendHistoryBackup: true, calcRemember: true, calcEven: true, calcPercents: true, calcVerdict: 'usd', calcRobux: 'devex', calcRobuxRap: true, plusDetails: true, transferLimits: true, sessionIps: true, backupCodeDate: true, voiceStatus: true, groupCreated: true, groupJoined: true, groupCount: true, gameAvatarType: true, createSafety: true, gameUnavailable: true, oldLeftNav: false, calcRate: '3.80', currency: 'USD', robuxUsd: true, friendsPlaying: true, notInterested: true, homeQuickPlay: true, avatarSandbox: true, sandboxShowcase: true, friendsToday: true, continueOrder: true, wrapped: true, commandPalette: true, gameChanges: true, privateServers: true, combineConfigure: true, homeLayout: true, siteFont: 'default', navVerified: true, rollSounds: true, serverStats: true, serverRegions: true, recentServers: true, serverPlayerFilter: true, preferredRegion: '', launchDetails: true, storeTotal: true, exactCounts: true, mutualGroups: true, hideChat: false, calcSort: 'usd-desc', calcSlots: '4', calcShot: 'preview', forum: true, forumTopLink: true, forumNav: true, homeGreeting: true, playtime: true, language: 'auto', adminBadge: true, friendFilters: true, friendManage: true, unfriendDetector: true, cancelRequests: true, ownedSince: true, badgeDates: true, itemAcquired: true, friendsOwn: true, hiddenItems: true, showValues: true, profileUsd: true, tradeUsd: true, tradeValue: true, tradeRap: true, profileValue: true, profileRap: true, profileShort: false, itemExplorer: true, gearFix: true, avatarPreview: true, tryOnKeepWorn: true, funOutfits: true, requestFilters: true, createScanner: true, createIds: true, createDevItems: true, createUsd: true, groupFriends: true, groupDetails: true, groupManage: true, groupAdmin: true, forumStyle: 'modern', forumDensity: 'comfortable', forumAvatars: 'full', forumStatJoined: true, forumStatPosts: true, forumStatRap: true, forumStatValue: true, forumStatGroup: true, txUsd: true, txExport: true, txFilters: true, badgeTools: true, badgeManage: true, clothesManage: true, priceWar: true, badgeAutoDelete: false, exactPrices: true, recentlyUpdated: true, genreFilters: true, stopTrailers: true, placeVisits: true, avoidFriends: false, notifyInbound: true, notifyOutbound: true, notifyCompleted: true, notifyDeclined: true, notifyLimiteds: true, notifyUgc: false, priceAlerts: true, statusBanner: true, purchaseLock: true, purchaseLockAt: '1000', groupFullDesc: true, groupFind: true, groupOnline: true, chatBot: true, chatResize: true, navCollapse: true, scrollbarFix: true, scrollbarStyle: 'floating', customTheme: false, plusTheme: '', groupHiddenGames: true, userOutfits: true, creatorItems: true, classicFaceThumbs: true, itemSize: true, lastOnSale: true, classicNames: false, classicGames: true, classicCatalog: true, classicDevelop: true, classicGroups: true, classicPackages: true, devProducts: true, playRegionTag: true, subplacePicker: true, studioStatus: false, catalogRobloxOnly: false, catalogVerified: true, skipR6Warning: false, accessoryAdjust: true, outfitRotator: true, classicLogo: 'today', classicPremium: false, classicVerified: false, fakeRobux: false, fakeRobuxAmount: '1000000', fakeRobuxMode: 'amount', fakeRobuxMult: '5', fakeBuy: false, itemUsd: true, itemDemand: true, itemCopies: true, itemChange: true, itemOwnedRow: true, friendsSince: true, fakeRequests: false, fakeRequestsAdd: 'amount', fakeRequestsAmount: '500', sendRobux: true, profileTrade: true, menuHighlight: 'fill', socialBadge: true, socialMessages: true, socialFilter: true, profileNotes: true, notesBackup: true, profilePills: 'joined', tryInGame: true, friendsLiveFirst: false, classicAdmin: false, fakeBadges: false, classicSite: false, classicSite2020: false, classicFrontPage: true, classicYear: '2017', itemTradesRow: true, tradeAnalyze: true, navCounters: 'white', itemSaleDetails: true, itemResale: true, itemUploader: true, tradeAllowance: true, gameGear: true, gameMaturity: true, profileTrusted: true, betaPrograms: true, createSelect: true, createTier: true, createStoreDates: true, createVersion: true, createDevex: true, createO18: true, createBenchmark: true, createLaunches: true, createFees: true, createHolds: true, storePlusPrice: true, tradeFilterInfo: true, usernamePrice: true, avatarLimiteds: true, inventoryLimiteds: true, showUsd: true, showRap: true, itemValue: true, marketUsd: true, marketValue: true, cardUsd: true, cardValue: true, cardRap: true, inventoryUsd: true, inventoryValue: true, inventoryRap: true, adsUsd: true, adsValue: true, adsRap: true, calcValue: true, searchUsd: true, searchValue: true, searchRap: true, avatarValue: true, botValue: true, avatarClearBack: false, avatarMoreLayered: false, settingsView: 'simple' };
   const STATE_LAYER = 'absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)] group-disabled/interactable:bg-none';
 
   const TABS = [
     { key: 'info', hash: '#!/routility', label: LT('About'), title: 'RoUtility' },
+    { key: 'show', hash: '#!/routility/show', label: LT('What to Show'), title: LT('What to Show') },
     { key: 'whatsnew', hash: '#!/routility/whatsnew', label: LT('What’s New'), title: LT('What’s New') },
     { key: 'browsing', hash: '#!/routility/browsing', label: LT('General'), title: LT('General'), section: LT('Browsing') },
     { key: 'search', hash: '#!/routility/search', label: LT('Search'), title: LT('Search'), section: LT('Browsing') },
@@ -543,6 +544,12 @@
     t.dataset.rtRap = ids;
     return h('span', 'rt-m-rb' + (cls ? ' ' + cls : ''), [el('span', 'icon-robux-16x16 rt-m-robux'), t]);
   };
+  const liveValue = (ids, cls) => {
+    const t = h('span', null, sumOf(ids, 'rap', {}).toLocaleString('en-US'));
+    t.dataset.rtValue = ids;
+    return h('span', 'rt-m-rb rt-m-strong' + (cls ? ' ' + cls : ''), [logoImg(), t]);
+  };
+  const sample = (kid, label) => r([thumb(A.valk, 40), c([strong('Valkyrie Helm'), r([kid, muted(label)])])]);
   const notice = (title, line, pic) => h('div', 'rt-m-card', [r([h('span', 'rt-m-tiny rt-m-strong', 'RoUtility'), muted(lt('now'))], 'rt-m-spread'), strong(title), r([pic, muted(line)])]);
   const g = (kids, cols, cls) => h('div', 'rt-m-grid' + (cls ? ' ' + cls : ''), kids, { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` });
   const cell = (kids) => h('div', 'rt-m-cell', kids);
@@ -557,6 +564,9 @@
   const fontCell = (family, label) => c([h('span', 'rt-m-big rt-m-font', 'Aa', { fontFamily: family }), h('span', 'rt-m-tiny rt-m-muted', label)], 'rt-m-center');
 
   const MOCKS = {
+    showUsd: () => sample(liveUsd(A.valk, 'rt-m-strong'), lt('Price')),
+    showValues: () => sample(liveValue(A.valk), lt('Value')),
+    showRap: () => sample(liveRap(A.valk, 'rt-m-strong'), 'RAP'),
     itemPrices: () => r([thumb(A.fedora, 46), c([strong('Sparkle Time Fedora'), r([liveRap(A.fedora), liveUsd(A.fedora)]), r([pill(lt('High demand'), 'up'), pill(lt('Raising'))])])]),
     marketplaceValues: () => g([A.empyreus, A.fedora, A.valk].map(id => cell([thumb(id, 36), liveUsd(id, 'rt-m-tiny')])), 3, 'rt-m-full'),
     usdChart: () => {
@@ -862,7 +872,7 @@
     });
     const users = [...new Set([...root.querySelectorAll('[data-rt-user]')].map(n => n.dataset.rtUser))];
     const assets = [...new Set([...root.querySelectorAll('[data-rt-asset]')].map(n => n.dataset.rtAsset))];
-    const priced = [...new Set([...root.querySelectorAll('[data-rt-usd], [data-rt-rap], [data-rt-diff]')].flatMap(n => (n.dataset.rtUsd || n.dataset.rtRap || n.dataset.rtDiff).split(/[,|]/)))];
+    const priced = [...new Set([...root.querySelectorAll('[data-rt-usd], [data-rt-rap], [data-rt-value], [data-rt-diff]')].flatMap(n => (n.dataset.rtUsd || n.dataset.rtRap || n.dataset.rtValue || n.dataset.rtDiff).split(/[,|]/)))];
     const [heads, thumbs, prices] = await Promise.all([
       users.length ? ask({ type: 'getHeadshots', ids: users }) : null,
       assets.length ? ask({ type: 'getAssetThumbs', ids: assets }) : null,
@@ -873,6 +883,7 @@
     const data = (prices && prices.ready && prices.ids) || {};
     for (const n of root.querySelectorAll('[data-rt-usd]')) n.textContent = money(sumOf(n.dataset.rtUsd, 'usd', data));
     for (const n of root.querySelectorAll('[data-rt-rap]')) n.textContent = sumOf(n.dataset.rtRap, 'rap', data).toLocaleString('en-US');
+    for (const n of root.querySelectorAll('[data-rt-value]')) n.textContent = (sumOf(n.dataset.rtValue, 'value', data) || sumOf(n.dataset.rtValue, 'rap', data)).toLocaleString('en-US');
     for (const n of root.querySelectorAll('[data-rt-diff]')) {
       const [give, get] = n.dataset.rtDiff.split('|');
       const d = sumOf(get, 'usd', data) - sumOf(give, 'usd', data);
@@ -883,14 +894,61 @@
   }
 
   const PAGES = {
+    show: {
+      intro: LT('Pick which numbers RoUtility adds next to limiteds: the price in your currency, the RoUtility Value and RAP. Turn one off at the top to hide it everywhere, or pick place by place below.'),
+      full: true,
+      groups: [
+        { title: LT('Everywhere'), rows: [
+          { key: 'showUsd', title: LT('Price in Your Currency'), desc: LT('What a limited sells for, in dollars or the currency you pick below. Off hides it everywhere.') },
+          { key: 'showValues', title: LT('RoUtility Value'), desc: LT('What a limited is worth in Robux, with the RoUtility logo. Off hides it everywhere.') },
+          { key: 'showRap', title: LT('RAP'), desc: LT('Recent Average Price: what a limited sold for lately, in Robux. Off hides it everywhere.') },
+          { same: 'currency' },
+        ] },
+        { title: LT('Place by Place'), note: LT('Turn one off to hide it in just that spot'), grid: true, rows: [
+          { key: 'itemUsd', parent: 'itemPrices', title: LT('Price on Item Pages'), desc: LT('The box under Best Price on a limited’s page.'), place: 'item', col: 'usd' },
+          { key: 'itemValue', parent: 'itemPrices', title: LT('Value on Item Pages'), desc: LT('The box under Best Price on a limited’s page.'), place: 'item', col: 'value' },
+          { key: 'marketUsd', parent: 'marketplaceValues', title: LT('Price in the Marketplace'), desc: LT('Limiteds in the Marketplace.'), place: 'market', col: 'usd' },
+          { key: 'marketValue', parent: 'marketplaceValues', title: LT('Value in the Marketplace'), desc: LT('Limiteds in the Marketplace.'), place: 'market', col: 'value' },
+          { key: 'cardUsd', parent: 'tradeItemCard', title: LT('Price on Hover Cards'), desc: LT('The card that pops up when you hover a limited.'), place: 'cards', col: 'usd' },
+          { key: 'cardValue', parent: 'tradeItemCard', title: LT('Value on Hover Cards'), desc: LT('The card that pops up when you hover a limited.'), place: 'cards', col: 'value' },
+          { key: 'cardRap', parent: 'tradeItemCard', title: LT('RAP on Hover Cards'), desc: LT('The card that pops up when you hover a limited.'), place: 'cards', col: 'rap' },
+          { key: 'profileUsd', parent: 'inventoryValues', title: LT('Price on Profiles'), desc: LT('The pills under a player’s name and their collectibles.'), place: 'profile', col: 'usd' },
+          { key: 'profileValue', parent: 'inventoryValues', title: LT('Value on Profiles'), desc: LT('The pills under a player’s name and their collectibles.'), place: 'profile', col: 'value' },
+          { key: 'profileRap', parent: 'inventoryValues', title: LT('RAP on Profiles'), desc: LT('The pills under a player’s name and their collectibles.'), place: 'profile', col: 'rap' },
+          { key: 'inventoryUsd', parent: 'inventoryValues', title: LT('Price in Inventories'), desc: LT('Items and totals on inventory pages.'), place: 'inventory', col: 'usd' },
+          { key: 'inventoryValue', parent: 'inventoryValues', title: LT('Value in Inventories'), desc: LT('Items and totals on inventory pages.'), place: 'inventory', col: 'value' },
+          { key: 'inventoryRap', parent: 'inventoryValues', title: LT('RAP in Inventories'), desc: LT('Items and totals on inventory pages.'), place: 'inventory', col: 'rap' },
+          { key: 'tradeUsd', parent: 'tradeValues', title: LT('Price in Trades'), desc: LT('Your trade list and the trade window, with each side’s totals.'), place: 'trades', col: 'usd' },
+          { key: 'tradeValue', parent: 'tradeValues', title: LT('Value in Trades'), desc: LT('Your trade list and the trade window, with each side’s totals.'), place: 'trades', col: 'value' },
+          { key: 'tradeRap', parent: 'tradeValues', title: LT('RAP in Trades'), desc: LT('Your trade list and the trade window, with each side’s totals.'), place: 'trades', col: 'rap' },
+          { key: 'adsUsd', parent: 'tradeAds', title: LT('Price in Trade Ads'), desc: LT('Items and totals on the Trade Ads page.'), place: 'ads', col: 'usd' },
+          { key: 'adsValue', parent: 'tradeAds', title: LT('Value in Trade Ads'), desc: LT('Items and totals on the Trade Ads page.'), place: 'ads', col: 'value' },
+          { key: 'adsRap', parent: 'tradeAds', title: LT('RAP in Trade Ads'), desc: LT('Items and totals on the Trade Ads page.'), place: 'ads', col: 'rap' },
+          { key: 'calcValue', parent: 'tradeCalculator', title: LT('Value in the Trade Calculator'), desc: LT('Items and totals in the Trade Calculator.'), place: 'calc', col: 'value' },
+          { key: 'searchUsd', parent: 'searchItems', title: LT('Price in Search'), desc: LT('Limiteds in the search box at the top of the page.'), place: 'search', col: 'usd' },
+          { key: 'searchValue', parent: 'searchItems', title: LT('Value in Search'), desc: LT('Limiteds in the search box at the top of the page.'), place: 'search', col: 'value' },
+          { key: 'searchRap', parent: 'searchItems', title: LT('RAP in Search'), desc: LT('Limiteds in the search box at the top of the page.'), place: 'search', col: 'rap' },
+          { key: 'avatarValue', parent: 'avatarWearingValues', title: LT('Value in the Avatar Editor'), desc: LT('The total of what you’re wearing, in the Wearing panel.'), place: 'avatar', col: 'value' },
+          { key: 'botValue', parent: 'chatBot', title: LT('Value in the RoUtility Bot'), desc: LT('Item answers in the RoUtility Bot chat.'), place: 'bot', col: 'value' },
+          { key: 'forumStatValue', parent: 'forum', title: LT('Value on the Forum'), desc: LT('The stats next to each poster on the RoUtility Forum.'), place: 'forum', col: 'value' },
+          { key: 'forumStatRap', parent: 'forum', title: LT('RAP on the Forum'), desc: LT('The stats next to each poster on the RoUtility Forum.'), place: 'forum', col: 'rap' },
+        ] },
+        { title: LT('Robux in Your Currency'), rows: [
+          { same: 'robuxUsd' },
+          { same: 'txUsd' },
+          { same: 'createUsd' },
+          { same: 'usdChart' },
+        ] },
+      ],
+    },
     browsing: {
       intro: LT('Changes that apply everywhere on Roblox.'),
       groups: [
         { title: LT('Loading & Hints'), rows: [
-          { key: 'skeletonLoading', title: LT('Skeleton Loading'), desc: LT('Clean placeholders while Roblox pages load, instead of spinners and loading stripes.') },
+          { key: 'skeletonLoading', title: LT('Placeholders While Pages Load'), desc: LT('Clean placeholders while Roblox pages load, instead of spinners and loading stripes.') },
           { key: 'statusBanner', title: LT('Roblox Status Banner'), desc: LT('A banner at the top of Roblox when something is down or slow, like game joins or the avatar shop, straight from Roblox’s status page. Dismiss it and it stays hidden until the status changes.') },
           { key: 'hoverTips', title: LT('Hover Hints'), desc: LT('Short explanations when you hover RoUtility pills, labels and badges.') },
-          { key: 'commandPalette', title: LT('Command Palette'), desc: LT('Press Ctrl K (Cmd K on a Mac) or click the magnifying glass in the search bar to jump to a page, a friend or any RoUtility setting, and turn settings on or off right there.') },
+          { key: 'commandPalette', title: LT('Quick Jump With Ctrl K'), desc: LT('Press Ctrl K (Cmd K on a Mac) or click the magnifying glass in the search bar to jump to a page, a friend or any RoUtility setting, and turn settings on or off right there.') },
         ] },
         { title: LT('Name Badges'), rows: [
           { key: 'navVerified', title: LT('Verified Badge on Your Name'), desc: LT('If your account is verified, the blue check next to your name in the top bar and the side menu, before Roblox Plus like on your profile.') },
@@ -991,7 +1049,7 @@
       intro: LT('Extra results in the Roblox search box at the top of every page and on the people search page.'),
       groups: [
         { title: LT('Search Box'), rows: [
-          { key: 'richSearch', title: LT('Rich Search Results'), desc: LT('Extra results at the top of the Roblox search box.') },
+          { key: 'richSearch', title: LT('Extra Results in the Search Box'), desc: LT('Extra results at the top of the Roblox search box.') },
           { key: 'searchSlash', title: LT('Press / to Search'), desc: LT('Jump to the search box from anywhere on Roblox. Use the arrow keys to move through results.') },
         ] },
         { title: LT('What Shows Up'), note: LT('Needs Rich Search Results'), rows: [
@@ -999,7 +1057,7 @@
           { key: 'searchFriends', parent: 'richSearch', title: LT('Friends First'), desc: LT('Friends whose name contains what you type, shown first.') },
           { key: 'searchGames', parent: 'richSearch', title: LT('Top Game'), desc: LT('The best matching experience with its rating and players.') },
           { key: 'searchQuickPlay', parent: 'searchGames', title: LT('Quick Play'), desc: LT('A Play button next to the top game in search, so you can join it without opening its page.') },
-          { key: 'searchItems', parent: 'richSearch', title: LT('RoUtility Limiteds'), desc: LT('Matching limiteds with their price and RAP.') },
+          { key: 'searchItems', parent: 'richSearch', title: LT('Limiteds'), desc: LT('Matching limiteds with their price and RAP.') },
         ] },
         { title: LT('People Search'), rows: [
           { key: 'searchTerminated', title: LT('Terminated Players'), desc: LT('Roblox leaves banned accounts out of search. When the name you search belongs to a terminated account, it shows first with a Terminated label, on the people search page and in the search box, and opens their profile.') },
@@ -1072,7 +1130,7 @@
           { key: 'notesBackup', parent: 'profileNotes', title: LT('Back Up Notes'), desc: LT('Once you verify with Roblox, your notes are saved to your RoUtility account so they come back on other browsers. They’re encrypted and only you can get them. Turning this off deletes the backup.') },
         ] },
         { title: LT('Everywhere'), rows: [
-          { key: 'profilePreviews', title: LT('Profile Previews'), desc: LT('Hover over a player’s name or avatar anywhere on Roblox to see their status, friends, followers, join date, how long you’ve been friends and bio.') },
+          { key: 'profilePreviews', title: LT('Profile Card When You Hover a Player'), desc: LT('Hover over a player’s name or avatar anywhere on Roblox to see their status, friends, followers, join date, how long you’ve been friends and bio.') },
         ] },
       ],
     },
@@ -1082,10 +1140,10 @@
         { title: LT('Friends List'), rows: [
           { key: 'friendFilters', title: LT('Friend Filters'), desc: LT('More chips next to All and Trusted on your friends list: Verified, Roblox Plus, Admin and Online, across all your friends, not just one page.') },
           { key: 'friendManage', title: LT('Manage Friends'), desc: LT('A Manage button on your friends list: search, filter by Online, Offline, Verified or Terminated, and unfriend several at once with a confirm step. Requests go one at a time.') },
-          { key: 'hiddenFriends', title: LT('Hidden Friend Lists'), desc: LT('When Roblox hides someone’s friends, load them from RoUtility. Sends that profile’s ID to RoUtility.') },
+          { key: 'hiddenFriends', title: LT('Show Hidden Friend Lists'), desc: LT('When Roblox hides someone’s friends, load them from RoUtility. Sends that profile’s ID to RoUtility.') },
           { key: 'revealTerminated', title: LT('Reveal Terminated Accounts'), desc: LT('Show the real name behind Account Deleted friends and open their profile.') },
           { key: 'friendsSince', title: LT('Friends Since'), desc: LT('The date under every card on any Friends list, yours or someone else’s, showing when those two became friends. Hover it to see how long ago that was. Roblox doesn’t keep a date for follows, so there isn’t one for those.') },
-          { key: 'friendCardMenu', title: LT('Friend Card Menu'), desc: LT('The three-dot menu Roblox only shows on terminated friends, on every card on your friends list, with Unfriend and Block. Block asks first.') },
+          { key: 'friendCardMenu', title: LT('Unfriend and Block on Friend Cards'), desc: LT('The three-dot menu Roblox only shows on terminated friends, on every card on your friends list, with Unfriend and Block. Block asks first.') },
         ] },
         { title: LT('Requests'), rows: [
           { key: 'requestFilters', title: LT('Friend Request Filters'), desc: LT('A Filter button on Requests: badges (Verified, Roblox Plus, Premium, Admin), mutual friends, friend and follower counts and join date, across all your requests. Matches show as they are found, and Ignore Matches declines only the filtered ones.') },
@@ -1127,12 +1185,12 @@
           { key: 'avoidFriends', parent: 'serverStats', title: LT('Avoid Friends’ Servers'), desc: LT('When you press Play, join a server none of your online friends are in. Also in the menu under the Play button.') },
           { key: 'serverPlayerFilter', title: LT('Filter Servers by Players'), desc: LT('Min and Max boxes next to Sort By in a game’s Servers tab, to only show servers with that many players.') },
           { key: 'recentServers', title: LT('Recent Servers'), desc: LT('A Recent Servers list in a game’s Servers tab with the servers you played in lately, so you can join one again while it’s still running. RoUtility notes your server once a minute while you play.') },
-          { key: 'gameChanges', title: LT('What Changed'), desc: LT('On an experience’s page, shows what the developer changed in its description, name, server size or price since you last opened it.') },
+          { key: 'gameChanges', title: LT('What the Developer Changed'), desc: LT('On an experience’s page, shows what the developer changed in its description, name, server size or price since you last opened it.') },
           { key: 'privateServers', title: LT('Private Servers Page'), desc: LT('A Private Servers page in the sidebar with every private server you own or were invited to, when it renews, who is playing and a Join button.') },
           { key: 'privateServerToggle', title: LT('Collapse Private Servers'), desc: LT('A Hide / Show link on “Your private servers” in the Servers tab, so the public servers come first. Remembers your choice.') },
         ] },
         { title: LT('Joining'), rows: [
-          { key: 'launchDetails', title: LT('RoUtility Launch Window'), desc: LT('Use RoUtility’s launch window instead of Roblox’s when you press Play or Join: the spinning Roblox logo, and the server’s region, players, ping, uptime and version whenever we know which server you’re joining. Off keeps Roblox’s own window.') },
+          { key: 'launchDetails', title: LT('Server Details When You Join'), desc: LT('Use RoUtility’s launch window instead of Roblox’s when you press Play or Join: the spinning Roblox logo, and the server’s region, players, ping, uptime and version whenever we know which server you’re joining. Off keeps Roblox’s own window.') },
         ] },
       ],
     },
@@ -1203,10 +1261,10 @@
       intro: LT('Your currency and Robux rate, your Robux balance, safer buying and your Transactions page.'),
       groups: [
         { title: LT('Money'), rows: [
-          { key: 'showValues', title: LT('RoUtility Values'), desc: LT('Show RoUtility Value, with the RoUtility logo, next to prices and RAP everywhere: profiles, trades, the Trade Calculator, Trade Ads, inventories, the Marketplace, item pages, search and the avatar editor.') },
+          { custom: 'showLink', title: LT('Price, Value and RAP'), desc: LT('Pick which of the three show here, or anywhere else, in What to Show.') },
           { key: 'currency', title: LT('Currency'), desc: LT('Show every price and dollar amount RoUtility adds in this currency, like on routility.io. Prices are still in USD underneath and convert at today’s exchange rate.'), options: [['USD', LT('US Dollar')], ['EUR', LT('Euro')], ['GBP', LT('British Pound')], ['CAD', LT('Canadian Dollar')], ['AUD', LT('Australian Dollar')], ['JPY', LT('Japanese Yen')], ['CNY', LT('Chinese Yuan')], ['KRW', LT('Korean Won')], ['INR', LT('Indian Rupee')], ['BRL', LT('Brazilian Real')], ['MXN', LT('Mexican Peso')], ['TRY', LT('Turkish Lira')]] },
           { key: 'calcRobux', title: LT('Your Robux Rate'), desc: LT('What 1,000 Robux are worth to you everywhere RoUtility turns Robux into money: price hovers, Transactions, Community Funds, the Creator Hub, trades and the Trade Calculator. Use the DevEx rate ($3.80 per 1,000) or your own, like the rate you sell Robux at.'), options: [['devex', LT('DevEx rate')], ['custom', LT('Custom rate')]], rateInput: 'custom' },
-          { key: 'livePrices', title: LT('Live Value Changes'), desc: LT('While you’re on a page, values and prices update every few minutes without a refresh. A number flashes green when it goes up and red when it goes down. Works on item pages and trades.'), keywords: 'live realtime real time flash price value rap change update refresh' },
+          { key: 'livePrices', title: LT('Update Prices Without Reloading'), desc: LT('While you’re on a page, values and prices update every few minutes without a refresh. A number flashes green when it goes up and red when it goes down. Works on item pages and trades.'), keywords: 'live realtime real time flash price value rap change update refresh' },
           { key: 'robuxUsd', title: LT('Robux in Your Currency'), desc: LT('Hover a Robux price, like a game pass or a catalog item, to see about what it’s worth in your currency. Uses your Robux rate.') },
         ] },
         { title: LT('Exact Numbers'), rows: [
@@ -1226,7 +1284,7 @@
           { key: 'plusDetails', title: LT('Plus Details'), desc: LT('On the Roblox Plus page: when Plus renews, the price and where you’re billed, when your next discount unlocks, what your Plus savings are worth in your currency and what Plus has cost you so far.') },
         ] },
         { title: LT('Transactions'), rows: [
-          { key: 'txUsd', title: LT('Money Amounts'), desc: LT('About what every amount on My Transactions is worth in your currency, plus a Net line under the summary showing what you made or spent overall. Uses your Robux rate.') },
+          { key: 'txUsd', title: LT('Transactions in Your Currency'), desc: LT('About what every amount on My Transactions is worth in your currency, plus a Net line under the summary showing what you made or spent overall. Uses your Robux rate.') },
           { key: 'txFilters', title: LT('Transaction Filters'), desc: LT('Filter any transaction list by amount, community or user, item or experience, and pending or completed, with the Robux total of the matches. Pick Sales and an item to see what it’s earned. Roblox only hands out 100 transactions at a time, so matches show up as RoUtility checks further back.') },
           { key: 'txSpending', title: LT('Spending Breakdown'), desc: LT('A Spending button next to Buy Robux on My Transactions. It opens your total spent and what you’ve spent on each creator, experience, item type and month, for all time or a date range, with search. RoUtility reads your purchases while it’s open and saves them on this device, so later visits only check for new ones. Roblox only sends about 500 a minute, so a long history takes a few minutes the first time.') },
           { key: 'txExport', title: LT('Export to CSV'), desc: LT('A button on any transaction list that downloads every row of that type, not just the page you’re on, as a spreadsheet.') },
@@ -1240,13 +1298,13 @@
           { key: 'catalogSmartSearch', title: LT('Real Items First'), desc: LT('When you search the Marketplace, Roblox’s own items that match show first, even offsale ones, instead of being buried under copies. Limited acronyms like RSTF or Emp find the real item too.') },
           { key: 'catalogRobloxOnly', title: LT('Only Roblox Items'), desc: LT('Every Marketplace search starts with the Creator filter set to Roblox, so you see Roblox’s own items and none of the UGC. Switch the filter to All Creators to see everything for that search.') },
           { key: 'catalogVerified', title: LT('Verified Creators Filter'), desc: LT('A Verified button next to the Marketplace filters. Turn it on and searches only show items from verified creators, so copies and low-effort uploads are left out. It stays on until you turn it off.') },
-          { key: 'marketplaceValues', title: LT('Marketplace Prices'), desc: LT('The RoUtility price under the Robux price on limited items in the Marketplace.') },
+          { key: 'marketplaceValues', title: LT('Prices on Marketplace Items'), desc: LT('The RoUtility price under the Robux price on limited items in the Marketplace.') },
           { key: 'catalogOwned', title: LT('Owned Tag in the Marketplace'), desc: LT('An Owned tag on items and bundles you already have while you browse the Marketplace. Your avatar items are checked once and saved for a few hours, and new ones are added as you get them.') },
           { key: 'catalogCopies', title: LT('Copies Left in the Marketplace'), desc: LT('A tag like 225/3,000 left on UGC Limiteds that are still for sale, so you can see the stock without opening each item.') },
         ] },
         { title: LT('Item Page Values'), rows: [
-          { key: 'itemPrices', title: LT('Limited Values'), desc: LT('Values from routility.io on limited item pages. Pick the lines you want below.') },
-          { key: 'itemUsd', parent: 'itemPrices', title: LT('RoUtility Price'), desc: LT('What the item is worth in your currency, next to its Robux price. Hover it for the RoUtility Value when the item has one.') },
+          { key: 'itemPrices', title: LT('Price Box on Limited Pages'), desc: LT('Values from routility.io on limited item pages. Pick the lines you want below.') },
+          { key: 'itemUsd', parent: 'itemPrices', title: LT('Price in Your Currency'), desc: LT('What the item is worth in your currency, next to its Robux price. Hover it for the RoUtility Value when the item has one.') },
           { key: 'itemDemand', parent: 'itemPrices', title: LT('Demand'), desc: LT('How much traders want it, like High or Terrible.') },
           { key: 'itemCopies', parent: 'itemPrices', title: LT('Copies'), desc: LT('How many copies of it exist.') },
           { key: 'itemHoardStats', parent: 'itemPrices', title: LT('Premium Copies & Hoarded'), desc: LT('How many copies Premium members hold, and how much of the item is hoarded.') },
@@ -1269,13 +1327,13 @@
         { title: LT('Prices & Chart'), rows: [
           { key: 'usdChart', title: LT('Price Chart in Your Currency'), desc: LT('A switch between Robux and your currency on the Price Chart.') },
           { key: 'itemTags', title: LT('Item Tags'), desc: LT('Flags rare, projected and hoarded items and values with low confidence, on item pages, trades, the Marketplace and the calculator.') },
-          { key: 'itemSimilar', title: LT('Similar Price'), desc: LT('A row of limiteds worth about the same, above Recommendations on item pages.') },
+          { key: 'itemSimilar', title: LT('Limiteds at a Similar Price'), desc: LT('A row of limiteds worth about the same, above Recommendations on item pages.') },
         ] },
         { title: LT('Try On & Explore'), rows: [
           { key: 'avatarPreview', title: LT('Avatar Preview'), desc: LT('A Preview button next to Try On that shows the item on your avatar in 3D. Drag to turn it, switch R6 / R15, and take your worn items on or off.') },
           { key: 'tryInGame', title: LT('Try In-Game'), desc: LT('A Try In-Game button on item and bundle pages. It opens Avatar Sandbox with the item already on your avatar, so you can see it in a real game before you buy.') },
           { key: 'tryOnKeepWorn', title: LT('Keep Your Hats on Try On'), desc: LT('Roblox’s Try On on item pages keeps the hats and accessories you’re wearing instead of taking them all off, even past 3 hats, up to 10 accessories.') },
-          { key: 'itemExplorer', title: LT('Explorer'), desc: LT('A button on item pages that opens the item like Roblox Studio would: its Explorer tree and every property, with links to its meshes and textures, and a download of the model file.') },
+          { key: 'itemExplorer', title: LT('Studio Explorer for Items'), desc: LT('A button on item pages that opens the item like Roblox Studio would: its Explorer tree and every property, with links to its meshes and textures, and a download of the model file.') },
         ] },
         { title: LT('Resellers & Owners'), rows: [
           { key: 'resellerDeals', title: LT('Reseller Deals'), desc: LT('How far each reseller listing is under or over RAP.') },
@@ -1287,10 +1345,8 @@
       intro: LT('Values, search and the real order in inventories, favorites and badges.'),
       groups: [
         { title: LT('Values'), rows: [
-          { key: 'inventoryValues', title: LT('Inventory Values'), desc: LT('RoUtility prices on inventory and profile items, and a value pill on profiles.') },
-          { key: 'profileUsd', parent: 'inventoryValues', title: LT('Price on Profiles'), desc: LT('What everything they own is worth in your currency.') },
-          { key: 'profileValue', parent: 'inventoryValues', title: LT('Value on Profiles'), desc: LT('Their RoUtility Value in Robux, counting RAP for items we haven’t valued yet.') },
-          { key: 'profileRap', parent: 'inventoryValues', title: LT('RAP on Profiles'), desc: LT('The total RAP of their limiteds.') },
+          { key: 'inventoryValues', title: LT('Value Pills on Profiles and Inventories'), desc: LT('RoUtility prices on inventory and profile items, and a value pill on profiles.') },
+          { custom: 'showLink', title: LT('Price, Value and RAP'), desc: LT('Pick which of the three show here, or anywhere else, in What to Show.') },
           { key: 'profileShort', parent: 'inventoryValues', title: LT('Short Numbers on Profiles'), desc: LT('Show the profile pills like 7.27M+ instead of 7,270,616. The + means it was rounded down. Hover a pill for the exact number.') },
           { key: 'profilePills', parent: 'inventoryValues', title: LT('Profile Pill Style'), desc: LT('How the Value, RAP and Price pills look on profiles, inventories and trades.'), options: [['joined', LT('Combined')], ['separate', LT('Separate')], ['gray', LT('Minimal')], ['price', LT('Price and RAP')]] },
           { key: 'ownedSince', title: LT('How Long They’ve Owned It'), desc: LT('How long each item has been in anyone’s inventory, next to its creator, like By Roblox, 3y. Hover it for the exact date.') },
@@ -1307,24 +1363,22 @@
       intro: LT('Values, previews and safety checks for every trade you send or receive, plus trade ads from routility.io.'),
       groups: [
         { title: LT('Values'), rows: [
-          { key: 'tradeValues', title: LT('Trade Values'), desc: LT('RAP, RoUtility Value and price on every item in a trade, totals for each side, and the RAP, Value and price difference pills between the two sides.') },
-          { key: 'tradePills', parent: 'tradeValues', title: LT('Trade List Pills'), desc: LT('The two difference pills next to each trade in your trade list.'), options: [['rap-usd', LT('RAP and Price')], ['value-usd', LT('Value and Price')], ['rap-value', LT('RAP and Value')]] },
-          { key: 'tradeUsd', parent: 'tradeValues', title: LT('Price in Trades'), desc: LT('The price on every item, each side’s price total and the price difference pill.') },
-          { key: 'tradeValue', parent: 'tradeValues', title: LT('Value in Trades'), desc: LT('The RoUtility Value on every item, each side’s value total and the value difference pill.') },
-          { key: 'tradeRap', parent: 'tradeValues', title: LT('RAP in Trades'), desc: LT('The RAP difference pill between the two sides.') },
+          { key: 'tradeValues', title: LT('Prices and Values in Trades'), desc: LT('RAP, RoUtility Value and price on every item in a trade, totals for each side, and the RAP, Value and price difference pills between the two sides.') },
+          { key: 'tradePills', parent: 'tradeValues', title: LT('Gain or Loss Pills in Your Trade List'), desc: LT('Each trade in your Trades list gets two pills with how much you gain or lose. Pick which two. The lines inside a trade are set in What to Show.'), options: [['rap-usd', LT('RAP and Price')], ['value-usd', LT('Value and Price')], ['rap-value', LT('RAP and Value')]] },
+          { custom: 'showLink', title: LT('Price, Value and RAP'), desc: LT('Pick which of the three show here, or anywhere else, in What to Show.') },
           { key: 'tradeOwnership', title: LT('Ownership Check'), desc: LT('Warns when someone in a trade no longer owns an item they put in it, and marks that item.') },
-          { key: 'tradeItemCard', title: LT('Item Cards'), desc: LT('Hover over an item in a trade to see its value, a 30-day chart, RAP, demand and copies.') },
-          { key: 'itemCardEverywhere', parent: 'tradeItemCard', title: LT('Item Cards Everywhere'), desc: LT('The same hover card on limited items in the Marketplace, inventories and profiles, not just trades.') },
+          { key: 'tradeItemCard', title: LT('Item Card When You Hover'), desc: LT('Hover over an item in a trade to see its value, a 30-day chart, RAP, demand and copies.') },
+          { key: 'itemCardEverywhere', parent: 'tradeItemCard', title: LT('Item Card When You Hover, Everywhere'), desc: LT('The same hover card on limited items in the Marketplace, inventories and profiles, not just trades.') },
         ] },
         { title: LT('Trade List'), rows: [
-          { key: 'tradePreview', title: LT('Trade Previews'), desc: LT('Pause on a trade in the list to see both sides’ items, their value and the difference without opening it.') },
+          { key: 'tradePreview', title: LT('Peek at a Trade From the List'), desc: LT('Pause on a trade in the list to see both sides’ items, their value and the difference without opening it.') },
           { key: 'tradeAnalyze', title: LT('Analyze Button'), desc: LT('An Analyze button on trades that shows how each item in the trade has been traded lately, with who traded and what everything was worth.') },
           { key: 'tradeProof', title: LT('Proof Button'), desc: LT('A Proof button on trades: a clean picture of the trade plus the text for a value request on the RoUtility Discord, filled in and ready to copy. Hide prices or RAP in the picture if you want.') },
           { key: 'tradeFilter', title: LT('Search Trades by Item or Player'), desc: LT('A search box above the trade list that finds every trade with the item or player you type, loading older trades as it goes.') },
           { key: 'tradeAge', title: LT('Trade Age'), desc: LT('How long ago each trade was sent on the trade list. Hover it for the exact time and when it expires.') },
           { key: 'tradeAllowance', title: LT('Free Trades Left'), desc: LT('Under Trades, how many of your free trades are left this month, or Unlimited trades if you have Roblox Plus.') },
-          { key: 'tradeFilterInfo', title: LT('Your Trade Settings'), desc: LT('Under Trades, your trade quality filter and who can send you trades, so you know why some trades never arrive. Click either one to change it.') },
-          { key: 'tradeKeys', title: LT('Arrow Keys'), desc: LT('Press ↑ and ↓ to move between trades in the list.') },
+          { key: 'tradeFilterInfo', title: LT('Your Trade Filter Under Trades'), desc: LT('Under Trades, your trade quality filter and who can send you trades, so you know why some trades never arrive. Click either one to change it.') },
+          { key: 'tradeKeys', title: LT('Arrow Keys Move Between Trades'), desc: LT('Press ↑ and ↓ to move between trades in the list.') },
           { key: 'quickTrade', title: LT('Quick Trade'), desc: LT('A button next to Trades, and a Quick Trade command in the command palette: type a username or paste a profile link and the trade opens straight away. It checks first that you can trade with them, and keeps the people you traded with last one click away.'), keywords: 'quick trade open send username link profile recent' },
           { key: 'tradeCleanup', title: LT('Clean Up Trades'), desc: LT('A button next to Trades that declines or cancels a batch of trades at once: the ones you overpay in, the ones with items someone no longer owns, outbound ones that got worse for you since you sent them or are over a day old, or all of them. It shows the list and asks before doing anything.') },
           { key: 'massSend', title: LT('Mass Send'), desc: LT('A Mass Send page, opened from a button next to Trades: set up one offer and send it to people who own what you want, found through RoUtility’s owner list or Trade Ads. Right before each trade it checks their inventory, skips anyone who no longer has the item, and waits out Roblox’s limits on its own.'), keywords: 'mass send trade many bulk owners spam offer' },
@@ -1354,7 +1408,7 @@
         ] },
         { title: LT('Values'), note: LT('Needs Trade Calculator'), rows: [
           { key: 'calcVerdict', parent: 'tradeCalculator', title: LT('Verdict Based On'), desc: LT('Whether the verdict compares the price estimate or RAP.'), options: [['usd', LT('Price est.')], ['rap', 'RAP']] },
-          { key: 'calcRobuxRap', parent: 'tradeCalculator', title: LT('Robux in the Price'), desc: LT('Robux you add to a side count toward the price estimate at your Robux rate, which you can change under Robux. Off, Robux only count toward RAP.') },
+          { key: 'calcRobuxRap', parent: 'tradeCalculator', title: LT('Count Added Robux in the Price'), desc: LT('Robux you add to a side count toward the price estimate at your Robux rate, which you can change under Robux. Off, Robux only count toward RAP.') },
           { key: 'calcPercents', parent: 'tradeCalculator', title: LT('Percentages'), desc: LT('How much more one side is worth, in %, next to the differences and the verdict.') },
           { key: 'calcEven', parent: 'tradeCalculator', title: LT('Even It Out'), desc: LT('Suggests items that would close the gap when one side is worth more.') },
         ] },
@@ -1452,7 +1506,7 @@
           { key: 'createLaunches', title: LT('Public Launches Left'), desc: LT('Next to your publishing tier in Creations, how many more experiences Roblox lets you make public right now.') },
           { key: 'createFees', title: LT('Limited Resale Split'), desc: LT('In Avatar items, how a Limited’s resale price is split between the seller, you and Roblox, plus the copy and restock limits.') },
           { key: 'createHolds', title: LT('Pending Sales Total'), desc: LT('Above Transactions, how many Robux from your sales are still pending and from how many sales.') },
-          { key: 'createUsd', title: LT('Robux in Your Currency'), desc: LT('About what Robux amounts are worth in your currency, at your Robux rate, like in Transactions.') },
+          { key: 'createUsd', title: LT('Creator Hub in Your Currency'), desc: LT('About what Robux amounts are worth in your currency, at your Robux rate, like in Transactions.') },
         ] },
       ],
     },
@@ -1480,7 +1534,16 @@
     },
   };
 
+  const ALL_ROWS = Object.values(PAGES).flatMap(p => p.groups).flatMap(g => g.rows);
+  for (const pg of Object.values(PAGES)) for (const g of pg.groups) g.rows = g.rows.map(r => (r.same ? ALL_ROWS.find(x => x.key === r.same && !x.same) : r));
+
+  const BASIC = new Set(['statusBanner', 'commandPalette', 'contextCopy', 'hideDownloadButton', 'richSearch', 'searchSlash', 'notifyInbound', 'notifyCompleted', 'notifyLimiteds', 'priceAlerts', 'priceAlertList', 'chatBot', 'hideChat', 'messageTools', 'streamerMode', 'customTheme', 'themeEditor', 'plusThemes', 'siteFont', 'classicSite', 'classicSite2020', 'classicLogo', 'classicNames', 'oldLeftNav', 'navLayout', 'quickSettings', 'fakeRobux', 'fakeBuy', 'funItems', 'classicProfile', 'mutualFriends', 'profilePreviews', 'userOutfits', 'friendFilters', 'unfriendDetector', 'friendHistory', 'cancelRequests', 'groupFriends', 'groupHiddenGames', 'groupManage', 'forum', 'friendsPlaying', 'homeLayout', 'hideSponsored', 'randomGame', 'gameStats', 'serverStats', 'preferredRegion', 'recentServers', 'privateServers', 'launchDetails', 'badgeStats', 'badgeProgress', 'createScanner', 'createIds', 'itemPrices', 'marketplaceValues', 'usdChart', 'owners', 'resellerDeals', 'catalogVerified', 'inventoryValues', 'inventorySearch', 'listOrder', 'showLink', 'avatarSearch', 'avatarWearing', 'avatarMoreAccessories', 'avatarRig', 'freeItems', 'tradeValues', 'tradePreview', 'tradeWarning', 'tradeOwnership', 'tradeAds', 'tradeCalculator', 'sessionIps', 'currency', 'exactRobux', 'purchaseLock', 'txFilters']);
+
+  const PLACES = { item: LT('Item Pages'), market: LT('Marketplace'), cards: LT('Hover Cards'), profile: LT('Profiles'), inventory: LT('Inventories'), trades: LT('Trades'), ads: LT('Trade Ads'), calc: LT('Trade Calculator'), search: LT('Search Box'), avatar: LT('Avatar Editor'), bot: LT('RoUtility Bot'), forum: LT('Forum') };
+  const SHOW_COLS = [['usd', 'showUsd', LT('Price')], ['value', 'showValues', LT('Value')], ['rap', 'showRap', 'RAP']];
+
   const BLURBS = {
+    show: LT('Price, value and RAP, everywhere or place by place'),
     items: LT('Prices, charts, resellers, owners'),
     inventory: LT('Values, search and the real order'),
     trading: LT('Trade values, previews, warnings, trade ads'),
@@ -1506,10 +1569,10 @@
     robux: LT('Currency, exact Robux, safer buying, transactions'),
     fun: LT('Fake Robux and fake purchases'),
   };
-  const ICONS = { notifications: 'bell', items: 'tag', trading: 'swap', calculator: 'calc', forum: 'forum', create: 'create', communities: 'people', profiles: 'person', friends: 'people', avatar: 'avatar', home: 'home', games: 'game', search: 'search', menu: 'menu', browsing: 'globe', themes: 'sparkle', chat: 'forum', streamer: 'person', badges: 'game', robux: 'tag', account: 'person', classic: 'sparkle', inventory: 'tag', fun: 'sparkle' };
+  const ICONS = { show: 'tag', notifications: 'bell', items: 'tag', trading: 'swap', calculator: 'calc', forum: 'forum', create: 'create', communities: 'people', profiles: 'person', friends: 'people', avatar: 'avatar', home: 'home', games: 'game', search: 'search', menu: 'menu', browsing: 'globe', themes: 'sparkle', chat: 'forum', streamer: 'person', badges: 'game', robux: 'tag', account: 'person', classic: 'sparkle', inventory: 'tag', fun: 'sparkle' };
 
   function keysOf(page) {
-    return page.groups.flatMap(g => g.rows).filter(x => x.key && !x.options).map(x => x.key);
+    return [...new Set(page.groups.flatMap(g => g.rows).filter(x => x.key && !x.options).map(x => x.key))];
   }
 
   const OVERLAP = {
@@ -1561,7 +1624,11 @@
   }
 
   function paint(rows, settings) {
-    for (const { def, section } of rows) {
+    for (const { def, section, refresh } of rows) {
+      if (refresh) {
+        refresh();
+        continue;
+      }
       const needs = def.parent ? offParent(def, settings) : '';
       const blocked = !!needs;
       section.classList.toggle('routility-set-off', !def.options && !settings[def.key]);
@@ -3147,6 +3214,87 @@
     return section;
   }
 
+  function nodesOf(card) {
+    return [...card.children].flatMap(n => (n.classList.contains('routility-set-subs') ? [...n.children] : [n]));
+  }
+
+  function viewSwitch(current, onPick) {
+    const wrap = el('div', 'routility-set-view');
+    wrap.setAttribute('role', 'radiogroup');
+    wrap.setAttribute('aria-label', lt('How many settings to show'));
+    for (const [v, label, tip] of [['simple', LT('Simple'), LT('Only the settings most people use')], ['all', LT('All Settings'), LT('Every setting on every page')]]) {
+      const b = el('button', 'routility-set-view-btn text-label-medium', lt(label));
+      b.type = 'button';
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', String(v === current));
+      b.dataset.rtTip = lt(tip);
+      b.addEventListener('click', () => { if (v !== current) onPick(v); });
+      wrap.appendChild(b);
+    }
+    return wrap;
+  }
+
+  function showGrid(g, settings, save, rows) {
+    const box = el('div', 'routility-show-grid');
+    const head = el('div', 'routility-show-line routility-show-head');
+    const where = el('div', 'routility-set-text');
+    where.appendChild(el('span', 'text-label-medium content-muted', lt('Where')));
+    head.appendChild(where);
+    const heads = {};
+    for (const [col, , label] of SHOW_COLS) {
+      heads[col] = el('span', 'routility-show-cell text-label-medium content-emphasis', lt(label));
+      head.appendChild(heads[col]);
+    }
+    box.appendChild(head);
+    const places = [];
+    for (const def of g.rows) {
+      let p = places.find(x => x.id === def.place);
+      if (!p) places.push(p = { id: def.place, desc: def.desc, parent: def.parent, cells: {} });
+      p.cells[def.col] = def;
+    }
+    const refreshers = [];
+    for (const p of places) {
+      const line = el('div', 'routility-show-line');
+      line.dataset.place = p.id;
+      const text = el('div', 'routility-set-text');
+      text.appendChild(el('h3', 'text-title-medium content-emphasis padding-none', lt(PLACES[p.id])));
+      text.appendChild(el('p', 'text-body-small content-muted margin-none', lt(p.desc)));
+      const needs = el('p', 'text-body-small margin-none routility-set-needs');
+      text.appendChild(needs);
+      line.appendChild(text);
+      for (const [col, master] of SHOW_COLS) {
+        const cell = el('span', 'routility-show-cell');
+        const def = p.cells[col];
+        if (def) {
+          cell.dataset.key = def.key;
+          cell.appendChild(toggle(lt(def.title), settings[def.key] !== false, (on) => {
+            save({ [def.key]: on });
+            paint(rows, settings);
+          }));
+          refreshers.push(() => {
+            const off = settings[master] === false;
+            cell.classList.toggle('routility-show-muted', off);
+            if (off) cell.dataset.rtTip = lt('Off everywhere. Turn it on above to use this.');
+            else delete cell.dataset.rtTip;
+          });
+        }
+        line.appendChild(cell);
+      }
+      box.appendChild(line);
+      refreshers.push(() => {
+        const off = p.parent ? offParent({ parent: p.parent }, settings) : '';
+        line.classList.toggle('routility-show-blocked', !!off);
+        needs.hidden = !off;
+        if (off) needs.textContent = lt('Turn on {name} to use this.', { name: lt(titleOf(off)) });
+      });
+    }
+    refreshers.push(() => {
+      for (const [col, master] of SHOW_COLS) heads[col].classList.toggle('routility-show-muted', settings[master] === false);
+    });
+    rows.push({ refresh: () => refreshers.forEach(f => f()) });
+    return box;
+  }
+
   function featureRow(def, settings, save, rows, nested) {
     const section = el('section', 'routility-set-row' + (nested ? ' routility-set-child' : ''));
     section.dataset.key = def.key;
@@ -3366,7 +3514,7 @@
     return chip;
   }
 
-  function infoPane(section, cache, settings, stored) {
+  function infoPane(section, cache, settings, stored, save) {
     const total = Object.values(PAGES).reduce((n, p) => n + keysOf(p).length, 0);
     const on = Object.values(PAGES).reduce((n, p) => n + keysOf(p).filter(k => settings[k]).length, 0);
     const hero = el('div', 'routility-set-hero');
@@ -3476,6 +3624,16 @@
       }
     });
 
+    const shown = group(lt('What to Show'), lt('On limiteds, all over Roblox'));
+    const showRows = [];
+    for (const def of PAGES.show.groups[0].rows.filter(d => d.key !== 'currency')) shown.card.appendChild(featureRow(def, settings, save, showRows));
+    const placeRow = row(lt('Place by Place'), lt('Hide one of them in just one spot, like the price in trades.'), button(lt('Open What to Show'), () => goTo('#!/routility/show')), true);
+    placeRow.classList.add('routility-set-row');
+    placeRow.dataset.key = 'showLink';
+    shown.card.appendChild(placeRow);
+    paint(showRows, settings);
+    section.appendChild(shown);
+
     const discord = el('div', 'routility-set-discord');
     const bot = el('img', 'routility-set-discord-bot');
     bot.src = chrome.runtime.getURL('assets/icons/bot.webp');
@@ -3504,7 +3662,7 @@
     language.card.appendChild(featureRow(LANGUAGE_ROW, settings, saveLanguage, [], false));
     section.appendChild(language);
 
-    for (const name of [...new Set(TABS.filter(t => PAGES[t.key]).map(t => t.section))]) {
+    for (const name of [...new Set(TABS.filter(t => PAGES[t.key] && t.section).map(t => t.section))]) {
       const cats = group(lt(name));
       cats.card.classList.add('routility-set-card-plain');
       const grid = el('div', 'routility-set-cats');
@@ -3723,6 +3881,96 @@
     section.appendChild(backup);
   }
 
+  const SYNONYMS = {
+    '$': 'price currency usd', 'r$': 'robux', usd: 'price currency', dollar: 'price currency', dollars: 'price currency', money: 'price currency robux', cash: 'price currency', euro: 'currency', euros: 'currency', pound: 'currency', pounds: 'currency',
+    worth: 'value price', cost: 'price', costs: 'price', expensive: 'price', cheap: 'price', profit: 'gain value', loss: 'gain lose', win: 'gain verdict', average: 'rap', rolimons: 'value',
+    hide: 'hide off', remove: 'hide', disable: 'hide off', blur: 'streamer', stream: 'streamer', streaming: 'streamer', youtube: 'streamer', twitch: 'streamer', private: 'streamer hidden privacy',
+    alert: 'notification', alerts: 'notification', notify: 'notification', popup: 'notification hover', desktop: 'notification',
+    hover: 'hover card', tooltip: 'hover hint', peek: 'preview hover',
+    dark: 'theme', light: 'theme', color: 'theme colors', colour: 'theme colors', colours: 'theme colors', background: 'theme backdrop', look: 'theme classic',
+    lag: 'ping region server', country: 'region', location: 'region', laggy: 'ping region server',
+    old: 'classic', retro: 'classic', nostalgia: 'classic', nostalgic: 'classic',
+    outfit: 'outfits avatar', clothes: 'clothing avatar', hat: 'accessories', hats: 'accessories', accessory: 'accessories',
+    unfriend: 'unfriended unfriend', unfriended: 'unfriend history',
+    lim: 'limited', lims: 'limited', ugc: 'ugc limited',
+    group: 'community communities', groups: 'community communities', clan: 'community',
+    sidebar: 'menu sidebar', nav: 'menu sidebar', left: 'sidebar',
+    message: 'chat messages', dm: 'chat messages', dms: 'chat messages', inbox: 'messages',
+    offer: 'trade', offers: 'trade', inbound: 'received', outbound: 'sent', incoming: 'received', outgoing: 'sent', accepted: 'completed', rejected: 'declined',
+    join: 'server join launch', hotkey: 'press keys ctrl', shortcut: 'press keys ctrl shortcut', keyboard: 'keys press',
+    translate: 'language', buy: 'purchase buying', spend: 'spent spending', bought: 'purchase spent',
+  };
+
+  let searchMemo = null;
+
+  function searchIndex() {
+    if (searchMemo) return searchMemo;
+    const both = (...parts) => parts.filter(Boolean).flatMap(x => [x, lt(x)]).join(' ').toLowerCase();
+    const seen = new Set();
+    searchMemo = [];
+    for (const tab of TABS) {
+      const page = PAGES[tab.key];
+      if (!page) continue;
+      for (const g of page.groups) for (const def of g.rows) {
+        const id = def.key || def.custom;
+        if (!def.title || def.custom === 'showLink' || seen.has(id)) continue;
+        seen.add(id);
+        const parent = def.parent && ALL_ROWS.find(x => x.key === def.parent);
+        searchMemo.push({
+          tab, group: g, def, id,
+          title: both(def.title, def.place && PLACES[def.place]),
+          keywords: (def.keywords || '').toLowerCase(),
+          where: both(g.title, tab.label, parent && parent.title),
+          desc: both(def.desc),
+        });
+      }
+    }
+    return searchMemo;
+  }
+
+  function queryWords(text) {
+    return String(text || '').toLowerCase().replace(/[^\p{L}\p{N}$]+/gu, ' ').trim().split(/\s+/).filter(Boolean);
+  }
+
+  function alternatives(word) {
+    const alts = new Set([word]);
+    if (word.length > 3 && /s$/.test(word)) alts.add(word.slice(0, -1));
+    for (const [k, v] of Object.entries(SYNONYMS)) if (k === word || (word.length >= 4 && k.startsWith(word))) for (const x of v.split(' ')) alts.add(x);
+    return [...alts];
+  }
+
+  const OPTIONAL = new Set('a an the in on of to for my me i how do can is it its and or with from at by turn show hide remove disable enable off see get want where mode setting settings'.split(' '));
+
+  function scoreEntry(entry, words) {
+    let total = 0;
+    for (const word of words) {
+      let best = 0;
+      const near = (hay, w) => new RegExp('(^|[^\\p{L}\\p{N}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'u').test(hay);
+      for (const alt of alternatives(word)) {
+        if (alt === word || alt === word.slice(0, -1)) {
+          if (entry.title.includes(alt)) best = Math.max(best, near(entry.title, alt) ? 9 : 6);
+          else if (entry.keywords.includes(alt)) best = Math.max(best, 5);
+          else if (entry.where.includes(alt)) best = Math.max(best, 3);
+          else if (entry.desc.includes(alt)) best = Math.max(best, near(entry.desc, alt) ? 2 : 1);
+        } else if (near(entry.title, alt)) best = Math.max(best, 5);
+        else if (entry.keywords.includes(alt)) best = Math.max(best, 3);
+        else if (near(entry.desc, alt)) best = Math.max(best, 1);
+      }
+      if (!best && !OPTIONAL.has(word)) return 0;
+      total += best;
+    }
+    return total;
+  }
+
+  function rankSettings(words) {
+    if (!words.length) return [];
+    return searchIndex()
+      .map((entry, i) => ({ entry, i, score: scoreEntry(entry, words) }))
+      .filter(x => x.score)
+      .sort((a, b) => b.score - a.score || a.i - b.i)
+      .map(x => x.entry);
+  }
+
   function settingsSearch(settings, save, stored, cache) {
     const field = el('div', 'foundation-web-input flex items-center width-full relative clip group/interactable stroke-standard bg-none height-1000 radius-medium padding-x-medium gap-x-small stroke-contrast-alpha focus-within:stroke-system-emphasis routility-set-search');
     field.appendChild(stateLayer());
@@ -3739,46 +3987,45 @@
     results.hidden = true;
     const hidden = [];
     const render = () => {
-      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const words = queryWords(input.value);
       results.textContent = '';
       results.hidden = !words.length;
       for (const n of hidden) n.hidden = !!words.length;
       if (!words.length) return;
       const rows = [];
       let found = 0;
-      for (const tab of TABS) {
-        const page = PAGES[tab.key];
-        if (!page) continue;
-        for (const g of page.groups) {
-          const hits = g.rows.filter(def => {
-            const parent = def.parent && g.rows.find(x => x.key === def.parent);
-            const hay = [def.title, def.desc, g.title, tab.label, parent && parent.title, parent && parent.desc].filter(Boolean).flatMap(s => [s, lt(s)]).concat(def.keywords || '').join(' ').toLowerCase();
-            return def.title && words.every(w => hay.includes(w) || (w.length > 3 && /s$/.test(w) && hay.includes(w.slice(0, -1))));
-          });
-          if (!hits.length) continue;
-          const wrap = group(lt(g.title) === lt(tab.label) ? lt(tab.label) : `${lt(tab.label)}: ${lt(g.title)}`);
-          for (const def of hits) {
-            found++;
-            if (def.custom) {
-              const go = button(lt('Open'), () => {
-                goTo(tab.hash);
-                const wait = setInterval(() => {
-                  const target = document.querySelector(`.routility-pane[data-tab="${tab.hash}"] [data-key="${def.custom}"]`);
-                  if (!target) return;
-                  clearInterval(wait);
-                  target.scrollIntoView({ block: 'center', behavior: 'smooth' });
-                }, 100);
-                setTimeout(() => clearInterval(wait), 4000);
-              });
-              const r = row(lt(def.title), lt(def.desc), go, true);
-              r.classList.add('routility-set-row');
-              wrap.card.appendChild(r);
-            } else {
-              wrap.card.appendChild(featureRow(def, settings, save, rows));
-            }
+      const groups = new Map();
+      for (const hit of rankSettings(words).slice(0, 40)) {
+        const id = hit.tab.key + '|' + hit.group.title;
+        if (!groups.has(id)) groups.set(id, { tab: hit.tab, g: hit.group, hits: [] });
+        groups.get(id).hits.push(hit.def);
+      }
+      for (const { tab, g, hits } of groups.values()) {
+        const wrap = group(lt(g.title) === lt(tab.label) ? lt(tab.label) : `${lt(tab.label)}: ${lt(g.title)}`);
+        for (const def of hits) {
+          found++;
+          if (def.custom) {
+            const go = button(lt('Open'), () => {
+              goTo(tab.hash);
+              const wait = setInterval(() => {
+                const target = document.querySelector(`.routility-pane[data-tab="${tab.hash}"] [data-key="${def.custom}"]`);
+                if (!target) return;
+                clearInterval(wait);
+                if (target.closest('[hidden]')) document.querySelector(`.routility-pane[data-tab="${tab.hash}"] .routility-set-more-btn`)?.click();
+                target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+              }, 100);
+              setTimeout(() => clearInterval(wait), 4000);
+            });
+            const r = row(lt(def.title), lt(def.desc), go, true);
+            r.classList.add('routility-set-row');
+            wrap.card.appendChild(r);
+          } else {
+            const r = featureRow(def, settings, save, rows);
+            if (def.place) r.querySelector('.routility-set-text')?.appendChild(el('p', 'text-body-small margin-none content-muted', lt('In {place}', { place: lt(PLACES[def.place]) })));
+            wrap.card.appendChild(r);
           }
-          results.appendChild(wrap);
         }
+        results.appendChild(wrap);
       }
       if (!found) results.appendChild(el('p', 'text-body-medium content-muted margin-none routility-set-empty', lt('No settings match “{query}”.', { query: input.value.trim() })));
       paint(rows, settings);
@@ -3857,7 +4104,20 @@
     root.dataset.tab = tab.hash;
     const section = el('section', 'settings-container-v2 flex flex-col gap-xlarge padding-bottom-large routility-set');
     const page = PAGES[tab.key];
-    section.appendChild(header(lt(tab.title), page && page.intro && lt(page.intro)));
+    const head = header(lt(tab.title), page && page.intro && lt(page.intro));
+    section.appendChild(head);
+    const trimmable = !!page && !page.full && page.groups.reduce((n, g) => n + g.rows.length, 0) > 8;
+    const trim = trimmable && settings.settingsView !== 'all';
+    if (trimmable) {
+      const top = el('div', 'routility-set-head-top');
+      head.firstChild.replaceWith(top);
+      top.append(el('h2', 'text-heading-medium content-emphasis margin-none', lt(tab.title)), viewSwitch(trim ? 'simple' : 'all', (v) => {
+        settings.settingsView = v;
+        chrome.storage.local.get('routilitySettings', (st) => {
+          chrome.storage.local.set({ routilitySettings: { ...(st.routilitySettings || {}), settingsView: v } }, rebuildPane);
+        });
+      }));
+    }
 
 
     if (tab.key === 'info') {
@@ -3865,7 +4125,7 @@
       section.appendChild(finder.results);
       liveFinder = finder;
       const before = section.children.length;
-      infoPane(section, cache, settings, stored || {});
+      infoPane(section, cache, settings, stored || {}, save);
       [...section.children].slice(before).forEach(n => finder.hideWhileSearching(n));
       if (searchQuery) finder.search(searchQuery);
     }
@@ -3874,6 +4134,8 @@
 
     if (page) {
       const rows = [];
+      const tuck = [];
+      let tucked = 0;
       for (const g of page.groups) {
         const wrap = group(lt(g.title), g.note && lt(g.note));
         const byKey = new Map(g.rows.filter(x => x.key).map(x => [x.key, x]));
@@ -3894,7 +4156,14 @@
           }
           box.appendChild(node);
         };
-        for (const def of g.rows) {
+        const one = (def) => {
+          if (def.custom === 'showLink') {
+            const link = row(lt(def.title), lt(def.desc), button(lt('Open What to Show'), () => goTo('#!/routility/show')), true);
+            link.classList.add('routility-set-row');
+            link.dataset.key = 'showLink';
+            place(def, link);
+            return;
+          }
           if (def.custom === 'preferredRegion') {
             const FLAG_SET = new Set('us ca mx br ar cl co pe gb ie fr de nl be lu ch at it es pt pl cz se no dk fi ee lv lt ro hu bg gr tr ua il ae sa in sg hk jp kr tw cn th my id ph vn au nz za eg ng ke'.split(' '));
             const codes = new Map();
@@ -3938,27 +4207,27 @@
             };
             holder.appendChild(el('span', 'text-body-small content-muted', lt('Loading regions…')));
             chrome.runtime.sendMessage({ type: 'getDatacenters' }, (res) => { void chrome.runtime.lastError; fill(res && res.list); });
-            continue;
+            return;
           }
           if (def.custom === 'layoutPreview') {
             wrap.card.appendChild(layoutVisualizer(stored));
-            continue;
+            return;
           }
           if (def.custom === 'plusThemes') {
             place(def, plusThemes(settings, save));
-            continue;
+            return;
           }
           if (def.custom === 'themeEditor') {
             place(def, themeEditor(settings));
-            continue;
+            return;
           }
           if (def.custom === 'navLayout') {
             wrap.card.appendChild(navVisualizer(stored, settings, save));
-            continue;
+            return;
           }
           if (def.custom === 'serverLayout') {
             wrap.card.appendChild(serverVisualizer(stored, settings));
-            continue;
+            return;
           }
           if (def.custom === 'priceAlertList') {
             const box = el('div', 'routility-set-row routility-alert-list');
@@ -4009,7 +4278,7 @@
             };
             chrome.storage.onChanged.addListener(onAlerts);
             wrap.card.appendChild(box);
-            continue;
+            return;
           }
           if (def.custom === 'socialVerify') {
             const send = (msg) => new Promise(r => chrome.runtime.sendMessage(msg, (res) => { void chrome.runtime.lastError; r(res); }));
@@ -4052,11 +4321,11 @@
             };
             draw();
             place(def, vRow);
-            continue;
+            return;
           }
           if (def.custom === 'discordHook') {
             discordRows(def, wrap.card);
-            continue;
+            return;
           }
           if (def.custom === 'notifyTest') {
             const testRow = row(lt(def.title), lt(def.desc), button(lt('Send Test'), (btn, text) => {
@@ -4072,19 +4341,19 @@
             testRow.classList.add('routility-set-row');
             testRow.dataset.key = 'notifyTest';
             wrap.card.appendChild(testRow);
-            continue;
+            return;
           }
           if (def.custom === 'funItems') {
             place(def, funItems(def));
-            continue;
+            return;
           }
           if (def.custom === 'funBadges') {
             place(def, funBadges(def, settings, save));
-            continue;
+            return;
           }
           if (def.custom === 'freeItems') {
             place(def, freeItems(def));
-            continue;
+            return;
           }
           if (def.custom === 'chartMode') {
             const chartRow = row(
@@ -4097,11 +4366,45 @@
             chartRow.classList.add('routility-set-row', 'routility-set-row-select');
             chartRow.dataset.key = 'chartMode';
             wrap.card.appendChild(chartRow);
-            continue;
+            return;
           }
           place(def, featureRow(def, settings, save, rows, !!topOf(def)));
+        };
+        if (g.grid) wrap.card.appendChild(showGrid(g, settings, save, rows));
+        else for (const def of g.rows) {
+          const seen = new Set(nodesOf(wrap.card));
+          one(def);
+          if (trim && !BASIC.has(def.key || def.custom)) {
+            const fresh = nodesOf(wrap.card).filter(n => !seen.has(n));
+            if (fresh.length) tucked++;
+            for (const n of fresh) {
+              n.hidden = true;
+              tuck.push(n);
+            }
+          }
+        }
+        if (trim) {
+          for (const box of wrap.card.querySelectorAll(':scope > .routility-set-subs')) if ([...box.children].every(n => n.hidden)) {
+            box.hidden = true;
+            tuck.push(box);
+          }
+          if ([...wrap.card.children].every(n => n.hidden)) {
+            wrap.hidden = true;
+            tuck.push(wrap);
+          }
         }
         section.appendChild(wrap);
+      }
+      if (tucked) {
+        const more = el('div', 'routility-set-more');
+        more.appendChild(el('span', 'text-body-medium content-muted', ltn(tucked, '{n} more setting on this page.', '{n} more settings on this page.')));
+        const showMore = button(lt('Show Them'), () => {
+          for (const n of tuck) n.hidden = false;
+          more.remove();
+        });
+        showMore.classList.add('routility-set-more-btn');
+        more.appendChild(showMore);
+        section.appendChild(more);
       }
       paint(rows, settings);
       fillMocks(section);
@@ -4198,21 +4501,8 @@
     menu.append(foot, back);
   }
 
-  function tabText(tab) {
-    const page = PAGES[tab.key];
-    const parts = [tab.label, tab.title];
-    for (const g of (page && page.groups) || []) {
-      parts.push(g.title);
-      for (const def of g.rows) parts.push(def.title, def.desc, def.keywords);
-    }
-    return parts.filter(Boolean).map(s => (typeof s === 'string' ? s + ' ' + lt(s) : '')).join(' ').toLowerCase();
-  }
-
-  function rowsFor(tab) {
-    const page = PAGES[tab.key];
-    const out = [];
-    for (const g of (page && page.groups) || []) for (const def of g.rows) if (def.title) out.push({ def, text: [def.title, def.desc, def.keywords, g.title].filter(Boolean).map(s => s + ' ' + lt(s)).join(' ').toLowerCase() });
-    return out;
+  function tabHits(tab, words) {
+    return rankSettings(words).filter(e => e.tab === tab);
   }
 
   function menuSearch(menu) {
@@ -4227,17 +4517,15 @@
     input.spellcheck = false;
     box.appendChild(input);
     li.appendChild(box);
-    let index = null;
-    const words = () => input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const matches = (text, list) => list.every(w => text.includes(w) || (w.length > 3 && /s$/.test(w) && text.includes(w.slice(0, -1))));
+    const words = () => queryWords(input.value);
+    const matches = (text, list) => list.every(w => alternatives(w).some(a => text.includes(a)));
     const filter = () => {
       const list = words();
-      if (!index) index = TABS.map(tab => ({ tab, text: tabText(tab), rows: rowsFor(tab) }));
       const shown = new Set();
-      for (const { tab, text, rows } of index) {
+      for (const tab of TABS) {
         const item = menu.querySelector('#routility-' + tab.key);
         if (!item) continue;
-        const hits = list.length ? rows.filter(r => matches(r.text, list)).length : 0;
+        const hits = list.length ? tabHits(tab, list).length : 0;
         const on = !list.length || hits > 0 || matches(tab.label.toLowerCase() + ' ' + lt(tab.label).toLowerCase(), list);
         item.classList.toggle('routility-menu-off', !on);
         item.querySelector('.routility-menu-count')?.remove();
@@ -4258,12 +4546,16 @@
         if (tries < 12) setTimeout(() => reveal(tries + 1), 150);
         return;
       }
-      const target = [...pane.querySelectorAll('.routility-set-row')].find(r => matches(r.textContent.toLowerCase(), list));
+      const tab = TABS.find(t => t.hash === open);
+      const hit = tab && tabHits(tab, list)[0];
+      const target = hit && pane.querySelector(`[data-key="${CSS.escape(hit.id)}"]`);
       if (!target) return;
-      target.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      target.classList.remove('routility-set-flash');
-      void target.offsetWidth;
-      target.classList.add('routility-set-flash');
+      if (target.closest('[hidden]')) pane.querySelector('.routility-set-more-btn')?.click();
+      const flash = target.closest('.routility-show-line') || target;
+      flash.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      flash.classList.remove('routility-set-flash');
+      void flash.offsetWidth;
+      flash.classList.add('routility-set-flash');
     };
     let typing = 0;
     input.addEventListener('input', () => {
@@ -4329,6 +4621,13 @@
   let leaving = null;
   let liveFinder = null;
   let searchQuery = '';
+
+  function rebuildPane() {
+    const hash = open;
+    if (!hash) return;
+    open = null;
+    setOpen(hash);
+  }
 
   function setOpen(hash) {
     const next = isOurs(hash) ? hash : null;

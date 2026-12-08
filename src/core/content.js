@@ -320,11 +320,13 @@
       worth.appendChild(tag);
       cap.appendChild(worth);
     }
-    const usd = el('div', 'text-overflow item-card-price font-header-2 text-subheader margin-top-none routility-injected routility-card-usd');
-    usd.dataset.key = 'id:' + i.id;
-    usd.dataset.text = window.RoUtilityUI.formatUSD(i.usd);
-    usd.append(window.RoUtilityUI.usdIcon(), el('span', 'text-robux-tile', window.RoUtilityUI.formatUSD(i.usd)));
-    cap.appendChild(usd);
+    if (window.RoUtilityUI.shows('Market').usd) {
+      const usd = el('div', 'text-overflow item-card-price font-header-2 text-subheader margin-top-none routility-injected routility-card-usd');
+      usd.dataset.key = 'id:' + i.id;
+      usd.dataset.text = window.RoUtilityUI.formatUSD(i.usd);
+      usd.append(window.RoUtilityUI.usdIcon(), el('span', 'text-robux-tile', window.RoUtilityUI.formatUSD(i.usd)));
+      cap.appendChild(usd);
+    }
     a.appendChild(cap);
     box.appendChild(a);
     card.appendChild(box);
@@ -382,7 +384,7 @@
     itemExtras.tags = set.itemTags !== false;
     itemExtras.calc = set.tradeCalculator !== false && set.calcLinks !== false;
     itemExtras.similar = set.itemSimilar !== false;
-    itemExtras.usd = set.itemUsd !== false;
+    itemExtras.usd = set.itemUsd !== false && set.showUsd !== false;
     itemExtras.value = window.RoUtilityUI.shows('Item').value;
     itemExtras.demand = set.itemDemand !== false;
     itemExtras.copies = set.itemCopies !== false;

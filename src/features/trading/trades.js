@@ -481,7 +481,9 @@
     const box = el('div', 'routility-injected routility-row-pills');
     box.dataset.tradeId = entry.id;
     const rap = window.RoUtilityUI.formatNumber;
-    const pair = listPair.split('-');
+    const vis = { value: showing.value, rap: showing.rap, usd: showing.usd };
+    const pair = listPair.split('-').filter(k => vis[k]);
+    for (const k of ['value', 'rap', 'usd']) if (pair.length < 2 && vis[k] && !pair.includes(k)) pair.push(k);
     const valued = [...give, ...get].some(p => itemValue(p) > 0);
     const rbGive = Number(detail.robuxGive) || 0;
     const rbGet = Number(detail.robuxGet) || 0;
@@ -489,7 +491,7 @@
     const rapGet = (Number(detail.rapGet) || 0) + rbGet;
     const hasRap = Number.isFinite(detail.rapGive) && Number.isFinite(detail.rapGet) && (rapGive || rapGet);
     const wantValue = pair.includes('value') && valued;
-    const wantRap = (pair.includes('rap') || (pair.includes('value') && !valued)) && hasRap;
+    const wantRap = (pair.includes('rap') || (pair.includes('value') && !valued && vis.rap)) && hasRap;
     if (wantRap) {
       box.appendChild(pill(pillIcon('robux'), rapGive, rapGet, rap, lt('RAP: {give} vs {get}', { give: rap(rapGive), get: rap(rapGet) })));
     }

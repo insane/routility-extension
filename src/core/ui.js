@@ -335,14 +335,15 @@
   document.addEventListener('mousedown', hideTip, true);
 
   const VISIBLE = Object.freeze({ usd: true, value: true, rap: true });
-  const PLACE_KEYS = { Profile: { usd: 'profileUsd', value: 'profileValue', rap: 'profileRap' }, Trades: { usd: 'tradeUsd', value: 'tradeValue', rap: 'tradeRap' }, Market: { usd: 'marketUsd', value: 'marketValue', rap: 'marketRap' }, Cards: { usd: 'cardUsd', value: 'cardValue', rap: 'cardRap' } };
+  const PLACE_KEYS = { Profile: { usd: 'profileUsd', value: 'profileValue', rap: 'profileRap' }, Trades: { usd: 'tradeUsd', value: 'tradeValue', rap: 'tradeRap' }, TradeWindow: { usd: 'tradeUsd', value: 'tradeValue', rap: 'tradeRap' }, Market: { usd: 'marketUsd', value: 'marketValue', rap: 'marketRap' }, Cards: { usd: 'cardUsd', value: 'cardValue', rap: 'cardRap' }, Inventory: { usd: 'inventoryUsd', value: 'inventoryValue', rap: 'inventoryRap' }, Ads: { usd: 'adsUsd', value: 'adsValue', rap: 'adsRap' }, Search: { usd: 'searchUsd', value: 'searchValue', rap: 'searchRap' }, Item: { usd: 'itemUsd', value: 'itemValue' }, Calc: { value: 'calcValue' }, Avatar: { value: 'avatarValue' }, Bot: { value: 'botValue' } };
+  const MASTER_KEYS = { usd: 'showUsd', value: 'showValues', rap: 'showRap' };
 
   function shows(place) {
     const pick = (k) => {
       const keys = PLACE_KEYS[typeof place === 'function' ? place() : place];
       const s = fiatSettings || {};
-      if (k === 'value' && s.showValues === false) return false;
-      return keys ? s[keys[k]] !== false : VISIBLE[k];
+      if (s[MASTER_KEYS[k]] === false) return false;
+      return keys && keys[k] ? s[keys[k]] !== false : VISIBLE[k];
     };
     return { get usd() { return pick('usd'); }, get value() { return pick('value'); }, get rap() { return pick('rap'); } };
   }

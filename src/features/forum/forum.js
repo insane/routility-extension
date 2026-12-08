@@ -72,7 +72,8 @@
     c.toggle('routility-forum-compact', pref('forumDensity') === 'compact');
     c.toggle('routility-forum-avatars-off', pref('forumAvatars') === 'off');
     c.toggle('routility-forum-avatars-headshot', pref('forumAvatars') === 'headshot');
-    for (const [key, , cls] of STATS) c.toggle('routility-forum-hide-' + cls, pref(key) === false);
+    const master = { value: 'showValues', rap: 'showRap' };
+    for (const [key, , cls] of STATS) c.toggle('routility-forum-hide-' + cls, pref(key) === false || (master[cls] && settings[master[cls]] === false));
   }
 
   function savePref(key, value) {
