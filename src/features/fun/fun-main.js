@@ -2041,14 +2041,30 @@
     const out = [];
     const seen = new Set();
     let next = cursor || '';
-    for (let page = 0; page < 4; page++) {
+    const build = (kw) => {
       const u = new URL('https://catalog.roblox.com/v2/search/items/details');
       u.searchParams.set('taxonomy', tax);
       u.searchParams.set('limit', '60');
       u.searchParams.set('includeNotForSale', 'true');
       if (f.mode === 'limited' || f.mode === 'classic') u.searchParams.set('salesTypeFilter', '2');
       if (f.mode === 'classic') u.searchParams.set('creatorName', 'Roblox');
-      if (f.q) u.searchParams.set('keyword', String(f.q).slice(0, 50));
+      if (kw) u.searchParams.set('keyword', String(kw).slice(0, 50));
+      return u;
+    };
+    if (f.q && !next && !heads && !parts) {
+      const gate = await askIso('routility-catalog', { q: String(f.q) }).catch(() => null);
+      const hits = gate && gate.on && Array.isArray(gate.hits) ? gate.hits.filter(h => !h.bundleId).slice(0, 3) : [];
+      const found = await Promise.all(hits.map(async h => (await catalogSearch(build(h.name).href)).find(x => x.itemType === 'Asset' && String(x.id) === h.id) || null));
+      for (const x of found) {
+        if (!x || !only.has(Number(x.assetType)) || seen.has(x.id)) continue;
+        seen.add(x.id);
+        sbLearn(x);
+        out.push(x);
+      }
+    }
+    const pinned = out.length;
+    for (let page = 0; page < 4; page++) {
+      const u = build(f.q);
       if (SB_SORTS[f.sort] && !(f.q && SB_PRICE[f.sort])) u.searchParams.set('SortType', SB_SORTS[f.sort]);
       if (next) u.searchParams.set('cursor', next);
       let d = null;
@@ -2087,7 +2103,7 @@
     }
     if (f.q && SB_PRICE[f.sort]) {
       const cost = x => Number(x.lowestPrice || x.price) || 0;
-      out.sort((a, b) => (!cost(a) - !cost(b)) || (cost(a) - cost(b)) * SB_PRICE[f.sort]);
+      out.splice(pinned, out.length - pinned, ...out.slice(pinned).sort((a, b) => (!cost(a) - !cost(b)) || (cost(a) - cost(b)) * SB_PRICE[f.sort]));
     }
     return { items: out, next };
   }
