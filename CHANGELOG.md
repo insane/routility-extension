@@ -7,6 +7,17 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.4.7 (December 9, 2026)
+
+Hats and newer heads show in Adjust Accessories and other 3D previews on browsers that block WebAssembly, and Trade Calculator tags move to the top corner.
+
+**Fixed**
+
+```diff
+- Adjust Accessories, Avatar Preview and Try On: hats and newer heads show again on browsers that block WebAssembly, instead of only the body.
+- Trade Calculator: Rare, Ultra Rare and the other tags sit at the top left of each item, like everywhere else.
+```
+
 ## 1.4.6 (December 8, 2026)
 
 A clearer Settings page with one place to pick which numbers you see, copies left on UGC Limiteds, a Verified filter that finds far more items, and fixes for Quick Settings.

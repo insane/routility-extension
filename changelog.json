@@ -7,6 +7,15 @@
   },
   "releases": [
     {
+      "version": "1.4.7",
+      "date": "2026-12-09",
+      "summary": "Hats and newer heads show in Adjust Accessories and other 3D previews on browsers that block WebAssembly, and Trade Calculator tags move to the top corner.",
+      "changes": [
+        { "type": "fixed", "text": "Adjust Accessories, Avatar Preview and Try On: hats and newer heads show again on browsers that block WebAssembly, instead of only the body." },
+        { "type": "fixed", "text": "Trade Calculator: Rare, Ultra Rare and the other tags sit at the top left of each item, like everywhere else." }
+      ]
+    },
+    {
       "version": "1.4.6",
       "date": "2026-12-08",
       "summary": "A clearer Settings page with one place to pick which numbers you see, copies left on UGC Limiteds, a Verified filter that finds far more items, and fixes for Quick Settings.",
