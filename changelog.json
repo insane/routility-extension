@@ -7,6 +7,19 @@
   },
   "releases": [
     {
+      "version": "1.4.5",
+      "date": "2026-12-08",
+      "summary": "Faster wearing in the avatar editor, Limiteds that wear without the page jumping, trade privacy that saves again, and fixes for Fun Mode, the Purchase Safety Lock and skin tones.",
+      "changes": [
+        { "type": "improved", "text": "Avatar Editor: items wear instantly again with More Accessories on, instead of pausing on every click." },
+        { "type": "improved", "text": "Avatar Limiteds: hats and accessories wear in about a second from the Limiteds tab, without the editor hiding and jumping down the page." },
+        { "type": "fixed", "text": "Trades: changing who can trade with you or your trade filter works again. Roblox now asks for 2-step verification, and RoUtility shows Roblox’s own check." },
+        { "type": "fixed", "text": "Purchase Safety Lock: holding Buy now finishes the purchase instead of doing nothing." },
+        { "type": "fixed", "text": "Fun Mode: fake Robux shows on Roblox’s new pages like the avatar editor and Messages, and fake badges no longer appear twice in the sidebar." },
+        { "type": "fixed", "text": "Skin Tone: removed the color wheel, so the popup is Roblox’s own again and colouring one part no longer colours the whole body." }
+      ]
+    },
+    {
       "version": "1.4.4",
       "date": "2026-12-07",
       "summary": "RoUtility works with Roblox in other languages, trade items open on RoUtility, classic faces show on Roblox’s new face bundles, and fixes for avatar Limiteds, popups and the classic profile menu.",

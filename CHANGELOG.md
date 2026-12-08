@@ -7,6 +7,26 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.4.5 (December 8, 2026)
+
+Faster wearing in the avatar editor, Limiteds that wear without the page jumping, trade privacy that saves again, and fixes for Fun Mode, the Purchase Safety Lock and skin tones.
+
+**Improved**
+
+```diff
++ Avatar Editor: items wear instantly again with More Accessories on, instead of pausing on every click.
++ Avatar Limiteds: hats and accessories wear in about a second from the Limiteds tab, without the editor hiding and jumping down the page.
+```
+
+**Fixed**
+
+```diff
+- Trades: changing who can trade with you or your trade filter works again. Roblox now asks for 2-step verification, and RoUtility shows Roblox’s own check.
+- Purchase Safety Lock: holding Buy now finishes the purchase instead of doing nothing.
+- Fun Mode: fake Robux shows on Roblox’s new pages like the avatar editor and Messages, and fake badges no longer appear twice in the sidebar.
+- Skin Tone: removed the color wheel, so the popup is Roblox’s own again and colouring one part no longer colours the whole body.
+```
+
 ## 1.4.4 (December 7, 2026)
 
 RoUtility works with Roblox in other languages, trade items open on RoUtility, classic faces show on Roblox’s new face bundles, and fixes for avatar Limiteds, popups and the classic profile menu.
