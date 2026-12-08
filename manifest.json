@@ -76,7 +76,6 @@
         "src/features/avatar/accadjust.js",
         "src/features/avatar/rotator.js",
         "src/features/fun/funoutfits.js",
-        "src/features/avatar/skintone.js",
         "src/features/profile/mutual.js",
         "src/features/badges/badges.js",
         "src/features/badges/badgemanage.js",

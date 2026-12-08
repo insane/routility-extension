@@ -497,7 +497,6 @@
     window.RoUtilityFunOutfits.teardown();
     window.RoUtilityBadgeManage.teardown();
     window.RoUtilityClothesManage.teardown();
-    window.RoUtilitySkinTone.teardown();
     window.RoUtilityMutual.teardown();
     window.RoUtilityFriends.stopFriendDates();
     window.RoUtilityBadges.teardown();
@@ -772,7 +771,7 @@
     }
     if (/^\/my\/avatar\/?$/i.test(path)) {
       chrome.storage.local.get('routilitySettings', (stored) => {
-        const settings = { avatarSearch: true, avatarWearing: true, avatarMoreAccessories: true, avatarRig: true, avatarRemember: true, thumbCustomize: true, accessoryAdjust: true, outfitRotator: true, skinWheel: true, marketplaceValues: true, ...(stored.routilitySettings || {}) };
+        const settings = { avatarSearch: true, avatarWearing: true, avatarMoreAccessories: true, avatarRig: true, avatarRemember: true, thumbCustomize: true, accessoryAdjust: true, outfitRotator: true, marketplaceValues: true, ...(stored.routilitySettings || {}) };
         if (window.RoUtilityPath() !== path) return;
         const safe = (fn) => { try { fn(); } catch {} };
         if (settings.avatarSearch) safe(() => window.RoUtilityAvatar.setup());
@@ -783,7 +782,6 @@
         if (settings.accessoryAdjust) safe(() => window.RoUtilityAccAdjust.setup());
         if (settings.outfitRotator) safe(() => window.RoUtilityRotator.setup());
         if (settings.fakeBuy === true && settings.funOutfits !== false) safe(() => window.RoUtilityFunOutfits.setup());
-        if (settings.skinWheel) safe(() => window.RoUtilitySkinTone.setup());
         if (settings.marketplaceValues) safe(() => window.RoUtilityInventory.setup());
       });
       return;

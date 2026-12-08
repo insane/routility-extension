@@ -964,34 +964,6 @@ html.routility-hide-makeup .avatar-tabs-scroller > .scroller-new {
   white-space: nowrap;
 }
 
-.rt-m-wheel {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 0, rgba(255, 255, 255, 0) 70%), conic-gradient(from 90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
-}
-
-.rt-m-wheel-swatch {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #3a7bd5;
-}
-
-[role="dialog"] .modal-body:has(> .bodycolors-list-sm) {
-  gap: 20px;
-}
-
-[role="dialog"] .modal-body:has(> .bodycolors-list-sm) > :first-child {
-  flex: none;
-  white-space: nowrap;
-}
-
-[role="dialog"] .modal-body > .bodycolors-list-sm {
-  flex: none;
-}
-
 .routility-free-actions {
   display: flex;
   flex: none;
@@ -1022,101 +994,6 @@ html.routility-hide-makeup .avatar-tabs-scroller > .scroller-new {
   border-radius: inherit;
   background: var(--color-system-emphasis);
   transition: width 0.3s ease;
-}
-
-.routility-skin-wheel {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  margin-top: 16px;
-}
-
-.routility-skin-wheel-disc {
-  position: relative;
-  flex: none;
-  width: 128px;
-  height: 128px;
-}
-
-.routility-skin-wheel-canvas {
-  display: block;
-  width: 128px;
-  height: 128px;
-  border-radius: 50%;
-  cursor: crosshair;
-  touch-action: none;
-}
-
-.routility-skin-wheel-canvas:focus-visible {
-  outline: 2px solid var(--color-system-emphasis);
-  outline-offset: 2px;
-}
-
-.routility-skin-wheel-dot {
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 1px 4px rgba(0, 0, 0, 0.5);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.routility-skin-wheel-side {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  min-width: 0;
-}
-
-.routility-skin-wheel input.routility-skin-wheel-range {
-  display: block;
-  width: 100%;
-  height: 8px !important;
-  min-height: 0 !important;
-  margin: 5px 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #000, var(--routility-wheel-full, #fff)) !important;
-  box-shadow: inset 0 0 0 1px var(--color-stroke-muted, rgba(255, 255, 255, 0.12)) !important;
-  appearance: none;
-  cursor: pointer;
-}
-
-.routility-skin-wheel input.routility-skin-wheel-range::-webkit-slider-thumb {
-  width: 18px;
-  height: 18px;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: transparent;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 1px 4px rgba(0, 0, 0, 0.5);
-  appearance: none;
-}
-
-.routility-skin-wheel input.routility-skin-wheel-range:focus-visible {
-  outline: 2px solid var(--color-system-emphasis);
-  outline-offset: 4px;
-}
-
-.routility-skin-wheel-now {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.routility-skin-wheel-swatch {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px var(--color-stroke-emphasis, rgba(255, 255, 255, 0.3));
-}
-
-.routility-skin-wheel-hex {
-  font-variant-numeric: tabular-nums;
 }
 
 .routility-nav-verified.routility-nav-verified-off {
@@ -16283,9 +16160,6 @@ a.routility-tp-name:hover { text-decoration: underline; }
 .routility-modal.routility-tp-modal:focus, .routility-modal.routility-tp-modal:focus-visible { outline: none !important; box-shadow: none; }
 .routility-tp-pane > .routility-tp-empty { margin: auto 0; }
 .routility-tp-stat .routility-tp-sk { width: 28px; height: 18px; vertical-align: middle; }
-.routility-skin-fixed button.color-dot.active:not(.routility-dot-current)::after { display: none !important; }
-.routility-skin-fixed button.color-dot.routility-dot-current { position: relative; }
-.routility-skin-fixed button.color-dot.routility-dot-current::after { content: ""; position: absolute; inset: -4px; border: 2px solid rgb(15, 159, 255); border-radius: 50%; pointer-events: none; }
 .rt-m-row:has(> .rt-m-col) { flex-wrap: nowrap; }
 
 .avatar-name-container:has([data-rblx-verified-badge-icon]) > .routility-verified {
