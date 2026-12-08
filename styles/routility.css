@@ -3442,6 +3442,31 @@ html.routility-calc-page:not(.routility-calc-ready) #content::after {
   color: #fff;
 }
 
+.routility-card-copies {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 2;
+  display: flex;
+  pointer-events: none;
+}
+
+.routility-card-tag-copies {
+  background: rgba(25, 27, 29, 0.85);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+}
+
+.light-theme .routility-card-tag-copies {
+  background: rgba(255, 255, 255, 0.92);
+  color: #393b3d;
+}
+
+.item-card-thumb-container:has(> .routility-card-copies) > .routility-card-tags {
+  top: 28px;
+}
+
 .routility-trade-filter {
   display: flex;
   flex-direction: column;

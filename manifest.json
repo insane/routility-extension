@@ -122,6 +122,7 @@
         "src/core/compat.js",
         "src/core/content.js",
         "src/features/items/catalogowned.js",
+        "src/features/items/catalogcopies.js",
         "src/features/items/catalogverified.js",
         "src/features/games/serverfilter.js",
         "src/features/games/changes.js",
