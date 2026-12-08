@@ -1475,7 +1475,7 @@
     const u = new URL(req.url);
     const sp = u.searchParams;
     const kw = (sp.get('keyword') || '').trim();
-    if (!kw || kw.length > 50 || [...sp.keys()].some(k => /^creator(name|targetid)$/i.test(k))) return null;
+    if (!kw || kw.length > 50 || [...sp.keys()].some(k => /^creator(name|targetid)$/i.test(k)) || verifiedOnly()) return null;
     const key = catalogKey(req.url);
     if (sp.get('cursor')) {
       const picked = catalogPicked.get(key);
@@ -1506,43 +1506,107 @@
   };
 
   async function catalogPage(href) {
-    let r = null;
-    try { r = await oFetch.call(window, href, { credentials: 'include' }); } catch {}
-    if (!r || !r.ok) return null;
-    const d = await r.json().catch(() => null);
-    return d && Array.isArray(d.data) ? d : null;
+    for (let i = 0; i < 4; i++) {
+      let r = null;
+      try { r = await oFetch.call(window, href, { credentials: 'include' }); } catch {}
+      if (r && r.ok) {
+        const d = await r.json().catch(() => null);
+        return d && Array.isArray(d.data) ? d : null;
+      }
+      if (r && r.status !== 429 && r.status < 500) return null;
+      await new Promise(res => setTimeout(res, 1500 * (i + 1)));
+    }
+    return null;
+  }
+
+  const VERIFIED_SORTS = [['0', ''], ['2', '5'], ['1', ''], ['4', ''], ['5', '']];
+  const VERIFIED_CAP = 1000;
+  const verifiedRuns = new Map();
+
+  function verifiedKey(href) {
+    const u = new URL(href);
+    for (const k of ['cursor', 'limit', 'sortType', 'sortAggregation']) u.searchParams.delete(k);
+    u.searchParams.sort();
+    return u.href;
   }
 
   ROUTES.push(['GET', /^https:\/\/catalog\.roblox\.com\/v2\/search\/items\/details\?/i, (m, req) => {
     if (!verifiedOnly()) return null;
-    const want = Math.min(120, Number(new URL(req.url).searchParams.get('limit')) || 30);
-    const box = { extra: [], cursor: undefined };
-    const fill = (async () => {
-      const first = await catalogPage(req.url);
-      if (!first) return;
-      let next = first.nextPageCursor;
-      let got = first.data.filter(x => x.creatorHasVerifiedBadge).length;
-      for (let i = 0; i < 4 && next && got < want; i++) {
+    const url = new URL(req.url);
+    const want = Math.min(120, Number(url.searchParams.get('limit')) || 30);
+    const key = verifiedKey(req.url);
+    const raw = url.searchParams.get('cursor') || '';
+    const own = /^rtv(\d+)_(.*)$/.exec(raw);
+    if (!raw || !verifiedRuns.has(key)) verifiedRuns.set(key, { seen: new Set(), scanned: 0, pages: new Map() });
+    const run = verifiedRuns.get(key);
+    const fake = { now: true, status: 500, body: {} };
+    const again = run.pages.get(raw);
+    if (again) return { wait: again.then((b) => { if (b) { fake.status = 200; fake.body = b; } }), fake };
+    const primary = url.searchParams.get('sortType') || '0';
+    const alts = VERIFIED_SORTS.filter(([s]) => s !== primary);
+    let phase = own ? Number(own[1]) : -1;
+    let cursor = own ? own[2] : raw;
+    const job = (async () => {
+      const out = [];
+      let shell = null;
+      let done = false;
+      let failed = false;
+      let fetched = 0;
+      const start = phase < 0 ? cursor : 'rtv' + phase + '_' + cursor;
+      const soft = Date.now() + 6000;
+      const hard = Date.now() + 15000;
+      while (phase < alts.length) {
         const u = new URL(req.url);
-        u.searchParams.set('cursor', next);
+        u.searchParams.set('limit', '120');
+        if (phase >= 0) {
+          u.searchParams.set('sortType', alts[phase][0]);
+          if (alts[phase][1]) u.searchParams.set('sortAggregation', alts[phase][1]);
+          else u.searchParams.delete('sortAggregation');
+        }
+        if (cursor) u.searchParams.set('cursor', cursor);
+        else u.searchParams.delete('cursor');
         const d = await catalogPage(u.href);
-        if (!d) break;
-        const mine = d.data.filter(x => x.creatorHasVerifiedBadge);
-        box.extra.push(...mine);
-        got += mine.length;
-        next = d.nextPageCursor;
-        box.cursor = next || null;
+        if (!d) {
+          failed = true;
+          break;
+        }
+        fetched++;
+        shell = shell || d;
+        if (phase < 0) run.scanned += d.data.length;
+        for (const x of d.data) {
+          const k = catalogItemKey(x);
+          if (!x.creatorHasVerifiedBadge || run.seen.has(k)) continue;
+          run.seen.add(k);
+          out.push(x);
+        }
+        cursor = d.nextPageCursor || '';
+        if (!cursor) {
+          if (phase < 0 && run.scanned < VERIFIED_CAP) {
+            done = true;
+            break;
+          }
+          phase++;
+          if (phase >= alts.length) {
+            done = true;
+            break;
+          }
+        }
+        if (out.length >= want) break;
+        if (out.length && (fetched >= 8 || Date.now() > soft)) break;
+        if (fetched >= 20 || Date.now() > hard) break;
       }
-    })().catch(() => {});
-    const wait = Promise.race([fill, new Promise(r => setTimeout(r, 6000))]);
-    return { wait, edit: (t) => {
-      const d = parse(t);
-      if (!d || !Array.isArray(d.data)) return t;
-      const seen = new Set();
-      d.data = d.data.concat(box.extra).filter(x => x.creatorHasVerifiedBadge && !seen.has(catalogItemKey(x)) && seen.add(catalogItemKey(x)));
-      if (box.cursor !== undefined) d.nextPageCursor = box.cursor;
-      return JSON.stringify(d);
-    } };
+      if (!shell && !raw) return null;
+      const next = done ? null : failed && !out.length ? start : phase < 0 ? cursor : 'rtv' + phase + '_' + cursor;
+      return Object.assign({}, shell || {}, { data: out, previousPageCursor: null, nextPageCursor: next || null });
+    })().catch(() => null);
+    run.pages.set(raw, job);
+    job.then((b) => { if (!b || !b.data.length) run.pages.delete(raw); });
+    const wait = job.then((b) => {
+      if (!b) return;
+      fake.status = 200;
+      fake.body = b;
+    });
+    return { wait, fake };
   }]);
 
   let verifiedToken = '';
