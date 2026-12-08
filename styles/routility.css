@@ -17020,3 +17020,43 @@ html.routility-trade-allow-wait .trade-row-list > .trades-header {
     padding: 12px;
   }
 }
+
+:where(.routility-dropdown) {
+  position: relative;
+}
+
+:where(.routility-dropdown) > :where(.dropdown-menu) {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1020;
+  min-width: 100%;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border-radius: calc(12px * var(--routility-round, 1));
+  background: var(--color-surface-200, #1f2935);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+
+:where(.routility-dropdown) > :where(.dropdown-menu) > :where(li) {
+  margin: 0;
+  list-style: none;
+}
+
+:where(.routility-dropdown) > :where(.dropdown-menu) > :where(li) > :where(button) {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: calc(8px * var(--routility-round, 1));
+  background: none;
+  color: var(--color-content-emphasis, #f2f7fc);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:where(.routility-dropdown) > :where(.dropdown-menu) > :where(li) > :where(button):hover {
+  background: var(--color-shift-200, rgba(208, 217, 251, 0.08));
+}
