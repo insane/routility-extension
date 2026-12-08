@@ -141,7 +141,8 @@
     if (btn) start(btn);
   }, true);
 
-  for (const type of ['pointerup', 'pointercancel', 'blur']) window.addEventListener(type, cancel, true);
+  for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, cancel, true);
+  window.addEventListener('blur', (e) => { if (e.target === window) cancel(); });
   window.addEventListener('pointerout', (e) => { if (hold && e.target.closest?.(BTN) === hold.btn && !hold.btn.contains(e.relatedTarget)) cancel(); }, true);
 
   window.addEventListener('keydown', (e) => {
