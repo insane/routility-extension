@@ -74,12 +74,24 @@
     const key = 'routilityFaceThumb:' + id;
     const hit = cached(key);
     if (hit !== undefined) return hit;
-    const details = await json(`https://economy.roblox.com/v2/assets/${id}/details`);
-    if (!details || Number(details.AssetTypeId) !== 18) { remember(key, null); return null; }
-    const t = await json(`https://thumbnails.roblox.com/v1/assets?assetIds=${id}&returnPolicy=PlaceHolder&size=420x420&format=Png&isCircular=false`);
-    const url = t && t.data && t.data[0] && t.data[0].state === 'Completed' ? t.data[0].imageUrl : null;
-    remember(key, url);
-    return url;
+    let details = null;
+    for (let tries = 0; tries < 3 && !details; tries++) {
+      if (tries) await new Promise(r => setTimeout(r, 2000 * tries));
+      details = await json(`https://economy.roblox.com/v2/assets/${id}/details`);
+    }
+    if (!details) return null;
+    if (Number(details.AssetTypeId) !== 18) { remember(key, null); return null; }
+    for (let tries = 0; tries < 4; tries++) {
+      const t = await json(`https://thumbnails.roblox.com/v1/assets?assetIds=${id}&returnPolicy=PlaceHolder&size=420x420&format=Png&isCircular=false`);
+      const thumb = t && t.data && t.data[0];
+      if (thumb && thumb.state === 'Completed' && thumb.imageUrl) {
+        remember(key, thumb.imageUrl);
+        return thumb.imageUrl;
+      }
+      if (thumb && thumb.state !== 'Pending') return null;
+      await new Promise(r => setTimeout(r, 1500 * (tries + 1)));
+    }
+    return null;
   }
 
   const pendingFace = new Map();
