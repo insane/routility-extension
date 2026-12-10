@@ -3981,5 +3981,8 @@
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. Last synced {ago}. Click to sync now.": "你的好友历史、游戏时长和个人资料备注已同步到 RoUtility 账户。上次同步 {ago}。点击立即同步。",
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "你的好友历史、游戏时长和个人资料备注已同步到 RoUtility 账户。每隔几分钟同步一次。点击立即同步。",
  "Checking friends, {done} of {total}": "正在检查好友，{done}/{total}",
- "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "你正在使用 R6，所以躯干、手臂和腿在这里和游戏中都会显示为经典方块。切换到 R15 即可看到。"
+ "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "你正在使用 R6，所以躯干、手臂和腿在这里和游戏中都会显示为经典方块。切换到 R15 即可看到。",
+ "{n} new friend requests": {
+  "other": "{n} 个新的好友请求"
+ }
 }

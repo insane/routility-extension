@@ -4467,5 +4467,11 @@
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. Last synced {ago}. Click to sync now.": "Ваша история друзей, игровое время и заметки профиля синхронизированы с аккаунтом RoUtility. Последняя синхронизация {ago}. Нажмите, чтобы синхронизировать сейчас.",
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "Ваша история друзей, игровое время и заметки профиля синхронизированы с аккаунтом RoUtility. Синхронизация происходит каждые несколько минут. Нажмите, чтобы синхронизировать сейчас.",
  "Checking friends, {done} of {total}": "Проверка друзей, {done} из {total}",
- "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "У тебя R6, поэтому торс, руки и ноги здесь и в играх выглядят как классические блоки. Переключись на R15, чтобы их увидеть."
+ "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "У тебя R6, поэтому торс, руки и ноги здесь и в играх выглядят как классические блоки. Переключись на R15, чтобы их увидеть.",
+ "{n} new friend requests": {
+  "one": "{n} новая заявка в друзья",
+  "few": "{n} новые заявки в друзья",
+  "many": "{n} новых заявок в друзья",
+  "other": "{n} новой заявки в друзья"
+ }
 }

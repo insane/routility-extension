@@ -928,6 +928,47 @@
     buttons.forEach(b => { b.disabled = false; });
   }, true);
 
+  let fresh = 0;
+  let freshFor = null;
+
+  function paintFresh() {
+    let bar = document.querySelector('.routility-rf-new');
+    if (!fresh || !onRequestsTab()) return bar?.remove();
+    const header = document.querySelector(MAIN_HEADER);
+    if (!header) return;
+    if (!bar || !header.parentElement.contains(bar)) {
+      bar?.remove();
+      bar = el('div', 'routility-injected routility-rf-new');
+      const show = el('button', 'btn-control-xs routility-uf-view', lt('Show'));
+      show.type = 'button';
+      show.addEventListener('click', () => location.reload());
+      const close = el('button', 'routility-uf-close');
+      close.type = 'button';
+      close.setAttribute('aria-label', lt('Dismiss'));
+      close.appendChild(el('span', 'icon icon-regular-x'));
+      close.addEventListener('click', () => {
+        fresh = 0;
+        bar.remove();
+      });
+      bar.append(el('span', 'routility-uf-dot'), el('span', 'text-body-medium content-default'), show, close);
+      header.after(bar);
+    }
+    const text = ltn(fresh, '{n} new friend request', '{n} new friend requests', { n: formatNumber(fresh) });
+    const label = bar.querySelector('.text-body-medium');
+    if (label.textContent !== text) label.textContent = text;
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || !e.data || e.data.type !== 'routility-friend-request') return;
+    fresh++;
+    paintFresh();
+    if (!freshFor) {
+      freshFor = new MutationObserver(onFrame(paintFresh));
+      freshFor.observe(document.querySelector('#friends-web-app') || document.body, { childList: true, subtree: true });
+      window.addEventListener('hashchange', paintFresh);
+    }
+  });
+
   window.RoUtilityRequests = { setup, teardown };
   let passIgnoreAll = false;
 

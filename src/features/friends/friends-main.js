@@ -3,6 +3,7 @@
 
   const RELOADS = new Set(['FriendshipRequested', 'FriendshipDeclined', 'FriendshipCreated']);
   const onRequests = () => /^#!\/friend-requests\b/.test(location.hash || '');
+  const told = new WeakSet();
   const fromFriendsPage = () => /-Friends\.js/.test(new Error().stack || '');
 
   function wrapClient(client) {
@@ -14,7 +15,13 @@
     client.Subscribe = function (name, handler) {
       if (name !== 'FriendshipNotifications' || typeof handler !== 'function' || !fromFriendsPage()) return subscribe.apply(this, arguments);
       const own = function (event) {
-        if (onRequests() && event && RELOADS.has(event.Type)) return;
+        if (onRequests() && event && RELOADS.has(event.Type)) {
+          if (event.Type === 'FriendshipRequested' && !told.has(event)) {
+            told.add(event);
+            window.postMessage({ type: 'routility-friend-request' }, location.origin);
+          }
+          return;
+        }
         return handler.apply(this, arguments);
       };
       wrapped.set(handler, own);

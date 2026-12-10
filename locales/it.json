@@ -4143,5 +4143,9 @@
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. Last synced {ago}. Click to sync now.": "La tua Cronologia amici, il tempo di gioco e le note del profilo sono sincronizzati con il tuo account RoUtility. Ultima sincronizzazione {ago}. Clicca per sincronizzare ora.",
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "La tua Cronologia amici, il tempo di gioco e le note del profilo sono sincronizzati con il tuo account RoUtility. Si sincronizza ogni pochi minuti. Clicca per sincronizzare ora.",
  "Checking friends, {done} of {total}": "Controllo amici, {done} di {total}",
- "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "Stai usando R6, quindi busto, braccia e gambe appaiono come blocchi classici qui e nei giochi. Passa a R15 per vederli."
+ "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "Stai usando R6, quindi busto, braccia e gambe appaiono come blocchi classici qui e nei giochi. Passa a R15 per vederli.",
+ "{n} new friend requests": {
+  "one": "{n} nuova richiesta di amicizia",
+  "other": "{n} nuove richieste di amicizia"
+ }
 }

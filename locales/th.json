@@ -3981,5 +3981,8 @@
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. Last synced {ago}. Click to sync now.": "ประวัติเพื่อน เวลาเล่น และโน้ตโปรไฟล์ของคุณซิงค์กับบัญชี RoUtility แล้ว ซิงค์ล่าสุด {ago} คลิกเพื่อซิงค์ตอนนี้",
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "ประวัติเพื่อน เวลาเล่น และโน้ตโปรไฟล์ของคุณซิงค์กับบัญชี RoUtility แล้ว จะซิงค์ทุกไม่กี่นาที คลิกเพื่อซิงค์ตอนนี้",
  "Checking friends, {done} of {total}": "กำลังตรวจเพื่อน, {done} จาก {total}",
- "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "คุณใช้ R6 อยู่ ลำตัว แขน และขาจึงแสดงเป็นบล็อกคลาสสิกทั้งที่นี่และในเกม เปลี่ยนเป็น R15 เพื่อดู"
+ "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "คุณใช้ R6 อยู่ ลำตัว แขน และขาจึงแสดงเป็นบล็อกคลาสสิกทั้งที่นี่และในเกม เปลี่ยนเป็น R15 เพื่อดู",
+ "{n} new friend requests": {
+  "other": "คำขอเป็นเพื่อนใหม่ {n} รายการ"
+ }
 }

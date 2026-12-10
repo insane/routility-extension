@@ -8357,7 +8357,8 @@ html.routility-streamer-account .routility-devices-list > li:not(:first-child) .
   display: none !important;
 }
 
-.routility-uf-banner {
+.routility-uf-banner,
+.routility-rf-new {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -8374,7 +8375,8 @@ html.routility-streamer-account .routility-devices-list > li:not(:first-child) .
   border-radius: 50%;
   background: var(--color-system-alert, #f04848);
 }
-.routility-uf-banner > .text-body-medium { flex: 1 1 auto; min-width: 0; }
+.routility-uf-banner > .text-body-medium,
+.routility-rf-new > .text-body-medium { flex: 1 1 auto; min-width: 0; }
 .routility-uf-view { flex: 0 0 auto; }
 .routility-uf-close {
   flex: 0 0 auto;

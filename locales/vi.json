@@ -3981,5 +3981,8 @@
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. Last synced {ago}. Click to sync now.": "Lịch sử bạn bè, thời gian chơi và ghi chú hồ sơ của bạn đã được đồng bộ vào tài khoản RoUtility. Đồng bộ lần cuối {ago}. Nhấn để đồng bộ ngay.",
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "Lịch sử bạn bè, thời gian chơi và ghi chú hồ sơ của bạn đã được đồng bộ vào tài khoản RoUtility. Tự đồng bộ vài phút một lần. Nhấn để đồng bộ ngay.",
  "Checking friends, {done} of {total}": "Đang kiểm tra bạn bè, {done}/{total}",
- "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "Bạn đang dùng R6 nên thân, tay và chân hiện dạng khối cổ điển ở đây và trong game. Chuyển sang R15 để thấy chúng."
+ "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "Bạn đang dùng R6 nên thân, tay và chân hiện dạng khối cổ điển ở đây và trong game. Chuyển sang R15 để thấy chúng.",
+ "{n} new friend requests": {
+  "other": "{n} lời mời kết bạn mới"
+ }
 }

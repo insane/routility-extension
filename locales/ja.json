@@ -3981,5 +3981,8 @@
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. Last synced {ago}. Click to sync now.": "フレンド履歴、プレイ時間、プロフィールメモはRoUtilityアカウントに同期されています。最終同期: {ago}。クリックして今すぐ同期します。",
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "フレンド履歴、プレイ時間、プロフィールメモはRoUtilityアカウントに同期されています。数分ごとに同期されます。クリックして今すぐ同期します。",
  "Checking friends, {done} of {total}": "フレンドを確認中、{done} / {total}",
- "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "R6を使っているため、胴体・腕・脚はここでもゲーム内でもクラシックなブロックで表示されます。表示するにはR15に切り替えてください。"
+ "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "R6を使っているため、胴体・腕・脚はここでもゲーム内でもクラシックなブロックで表示されます。表示するにはR15に切り替えてください。",
+ "{n} new friend requests": {
+  "other": "新しいフレンドリクエスト{n}件"
+ }
 }
