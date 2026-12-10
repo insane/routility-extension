@@ -2816,6 +2816,25 @@
       return i;
     };
 
+    const itemImg = (id, src) => {
+      const i = img(src || BLANK);
+      let tries = 0;
+      const retry = async () => {
+        if (tries >= 3) { i.onerror = null; i.src = BLANK; return; }
+        tries++;
+        await new Promise(r => setTimeout(r, 1500 * tries));
+        if (!i.isConnected) return;
+        const r = await bigJson(`https://thumbnails.roblox.com/v1/assets?assetIds=${id}&size=110x110&format=Webp&returnPolicy=PlaceHolder`);
+        const x = r && r.data && r.data[0];
+        if (!i.isConnected) return;
+        if (x && x.imageUrl && x.state !== 'Pending') i.src = x.imageUrl + (x.imageUrl === src ? (x.imageUrl.includes('?') ? '&' : '?') + 'r=' + tries : '');
+        else retry();
+      };
+      i.onerror = retry;
+      if (!src) retry();
+      return i;
+    };
+
     const outfitImg = (o, cls) => {
       const i = el('img', (cls ? cls + ' ' : '') + 'routility-outfit-img');
       i.alt = '';
@@ -2916,7 +2935,7 @@
         const link = el('a', 'routility-outfit-item');
         link.href = `https://www.roblox.com/catalog/${a.id}`;
         const pic = el('span', 'routility-outfit-item-thumb');
-        pic.appendChild(img(at[String(a.id)]));
+        pic.appendChild(itemImg(a.id, at[String(a.id)]));
         const txt = el('span', 'routility-outfit-item-text');
         txt.append(el('span', 'text-label-medium content-emphasis text-truncate-end', a.name), el('span', 'text-caption-medium content-muted', (a.assetType && a.assetType.name || '').replace(/^TShirt$/, 'T-Shirt').replace(/([a-z])([A-Z])/g, '$1 $2')));
         link.append(pic, txt);
