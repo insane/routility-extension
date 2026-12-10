@@ -4142,5 +4142,6 @@
  "Sync your Friend History, playtime and profile notes to your RoUtility account so they come back if you reinstall or switch computers. Signs in with Roblox in a popup, the same as the RoUtility Forum.": "Sincronizza la Cronologia amici, il tempo di gioco e le note del profilo con il tuo account RoUtility, così tornano se reinstalli o cambi computer. L’accesso con Roblox avviene in un popup, come per il Forum RoUtility.",
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. Last synced {ago}. Click to sync now.": "La tua Cronologia amici, il tempo di gioco e le note del profilo sono sincronizzati con il tuo account RoUtility. Ultima sincronizzazione {ago}. Clicca per sincronizzare ora.",
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "La tua Cronologia amici, il tempo di gioco e le note del profilo sono sincronizzati con il tuo account RoUtility. Si sincronizza ogni pochi minuti. Clicca per sincronizzare ora.",
- "Checking friends, {done} of {total}": "Controllo amici, {done} di {total}"
+ "Checking friends, {done} of {total}": "Controllo amici, {done} di {total}",
+ "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "Stai usando R6, quindi busto, braccia e gambe appaiono come blocchi classici qui e nei giochi. Passa a R15 per vederli."
 }

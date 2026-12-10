@@ -3980,5 +3980,6 @@
  "Sync your Friend History, playtime and profile notes to your RoUtility account so they come back if you reinstall or switch computers. Signs in with Roblox in a popup, the same as the RoUtility Forum.": "친구 기록, 플레이 시간, 프로필 메모를 RoUtility 계정에 동기화해서 다시 설치하거나 컴퓨터를 바꿔도 되돌릴 수 있어요. RoUtility 포럼과 같이 팝업에서 Roblox로 로그인해요.",
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. Last synced {ago}. Click to sync now.": "친구 기록, 플레이 시간, 프로필 메모가 RoUtility 계정에 동기화되어 있어요. 마지막 동기화 {ago}. 클릭하면 지금 동기화해요.",
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "친구 기록, 플레이 시간, 프로필 메모가 RoUtility 계정에 동기화되어 있어요. 몇 분마다 동기화돼요. 클릭하면 지금 동기화해요.",
- "Checking friends, {done} of {total}": "친구 확인하는 중, {done} / {total}"
+ "Checking friends, {done} of {total}": "친구 확인하는 중, {done} / {total}",
+ "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "R6을 사용 중이라 몸통, 팔, 다리가 여기와 게임에서 클래식 블록으로 보여요. 보려면 R15로 바꾸세요."
 }

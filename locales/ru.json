@@ -4466,5 +4466,6 @@
  "Sync your Friend History, playtime and profile notes to your RoUtility account so they come back if you reinstall or switch computers. Signs in with Roblox in a popup, the same as the RoUtility Forum.": "Синхронизируйте историю друзей, игровое время и заметки профиля с аккаунтом RoUtility, чтобы они вернулись после переустановки или смены компьютера. Вход через Roblox во всплывающем окне, как на форуме RoUtility.",
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. Last synced {ago}. Click to sync now.": "Ваша история друзей, игровое время и заметки профиля синхронизированы с аккаунтом RoUtility. Последняя синхронизация {ago}. Нажмите, чтобы синхронизировать сейчас.",
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "Ваша история друзей, игровое время и заметки профиля синхронизированы с аккаунтом RoUtility. Синхронизация происходит каждые несколько минут. Нажмите, чтобы синхронизировать сейчас.",
- "Checking friends, {done} of {total}": "Проверка друзей, {done} из {total}"
+ "Checking friends, {done} of {total}": "Проверка друзей, {done} из {total}",
+ "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "У тебя R6, поэтому торс, руки и ноги здесь и в играх выглядят как классические блоки. Переключись на R15, чтобы их увидеть."
 }

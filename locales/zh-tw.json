@@ -3980,5 +3980,6 @@
  "Sync your Friend History, playtime and profile notes to your RoUtility account so they come back if you reinstall or switch computers. Signs in with Roblox in a popup, the same as the RoUtility Forum.": "將你的好友紀錄、遊戲時間和個人檔案備註同步到 RoUtility 帳號，重新安裝或換電腦後也能找回。和 RoUtility 論壇一樣，在彈出視窗中用 Roblox 登入。",
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. Last synced {ago}. Click to sync now.": "你的好友紀錄、遊戲時間和個人檔案備註已同步到 RoUtility 帳號。上次同步 {ago}。點擊立即同步。",
  "Your Friend History, playtime and profile notes are synced to your RoUtility account. It syncs every few minutes. Click to sync now.": "你的好友紀錄、遊戲時間和個人檔案備註已同步到 RoUtility 帳號。每隔幾分鐘同步一次。點擊立即同步。",
- "Checking friends, {done} of {total}": "正在檢查好友，{done}/{total}"
+ "Checking friends, {done} of {total}": "正在檢查好友，{done}/{total}",
+ "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "你正在使用 R6，所以軀幹、手臂和腿在這裡和遊戲中都會顯示為經典方塊。切換到 R15 即可看到。"
 }
