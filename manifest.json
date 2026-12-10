@@ -365,6 +365,47 @@
     },
     {
       "matches": [
+        "https://www.roblox.com/users/friends*",
+        "https://www.roblox.com/ar/users/friends*",
+        "https://www.roblox.com/de/users/friends*",
+        "https://www.roblox.com/es/users/friends*",
+        "https://www.roblox.com/fr/users/friends*",
+        "https://www.roblox.com/hi/users/friends*",
+        "https://www.roblox.com/id/users/friends*",
+        "https://www.roblox.com/it/users/friends*",
+        "https://www.roblox.com/ja/users/friends*",
+        "https://www.roblox.com/ko/users/friends*",
+        "https://www.roblox.com/nl/users/friends*",
+        "https://www.roblox.com/pl/users/friends*",
+        "https://www.roblox.com/pt/users/friends*",
+        "https://www.roblox.com/th/users/friends*",
+        "https://www.roblox.com/tr/users/friends*",
+        "https://www.roblox.com/vi/users/friends*",
+        "https://www.roblox.com/users/*/friends*",
+        "https://www.roblox.com/ar/users/*/friends*",
+        "https://www.roblox.com/de/users/*/friends*",
+        "https://www.roblox.com/es/users/*/friends*",
+        "https://www.roblox.com/fr/users/*/friends*",
+        "https://www.roblox.com/hi/users/*/friends*",
+        "https://www.roblox.com/id/users/*/friends*",
+        "https://www.roblox.com/it/users/*/friends*",
+        "https://www.roblox.com/ja/users/*/friends*",
+        "https://www.roblox.com/ko/users/*/friends*",
+        "https://www.roblox.com/nl/users/*/friends*",
+        "https://www.roblox.com/pl/users/*/friends*",
+        "https://www.roblox.com/pt/users/*/friends*",
+        "https://www.roblox.com/th/users/*/friends*",
+        "https://www.roblox.com/tr/users/*/friends*",
+        "https://www.roblox.com/vi/users/*/friends*"
+      ],
+      "js": [
+        "src/features/friends/friends-main.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
         "https://www.roblox.com/games/*",
         "https://www.roblox.com/ar/games/*",
         "https://www.roblox.com/de/games/*",

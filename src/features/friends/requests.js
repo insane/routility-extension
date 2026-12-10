@@ -925,6 +925,7 @@
     if (rf) rf.gone.add(id);
     handled.add(String(id));
     hideHandled();
+    buttons.forEach(b => { b.disabled = false; });
   }, true);
 
   window.RoUtilityRequests = { setup, teardown };
