@@ -7,6 +7,30 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.4.8 (December 10, 2026)
+
+A banner for new friend requests, a note for R6 avatars wearing body parts, and fixes for the friend request list, classic face thumbnails and the item card.
+
+**New**
+
+```diff
++ Friends: requests that arrive while the Requests tab is open show in a banner, like 2 new friend requests, with a button to load them.
+```
+
+**Improved**
+
+```diff
++ Adjust Accessories: R6 avatars wearing body parts like Robloxian 2.0 get a note explaining why the torso, arms and legs show as classic blocks.
+```
+
+**Fixed**
+
+```diff
+- Friends: accepting or ignoring a request no longer swaps the list to another page.
+- Bundles: classic faces show again after Roblox briefly fails to load them, instead of the dynamic head.
+- Inventory and Marketplace: the item card only opens on Limiteds, so regular items no longer flash an empty card.
+```
+
 ## 1.4.7 (December 9, 2026)
 
 Hats and newer heads show in Adjust Accessories and other 3D previews on browsers that block WebAssembly, and Trade Calculator tags move to the top corner.
