@@ -252,7 +252,7 @@
     if (trade) return trade;
     if (!everywhere) return null;
     const other = target.closest?.('.list-item.item-card, .catalog-item-container');
-    return other && other.querySelector('.routility-card-usd') && !other.closest('#avatar-web-app') ? other : null;
+    return other && other.querySelector('.routility-card-usd') && other.querySelector('.routility-card-worth, .icon-limited-label, .icon-limited-unique-label') && !other.closest('#avatar-web-app') ? other : null;
   }
 
   document.addEventListener('mouseover', (e) => {
