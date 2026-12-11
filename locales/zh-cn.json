@@ -3985,5 +3985,6 @@
  "{n} new friend requests": {
   "other": "{n} 个新的好友请求"
  },
- "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "该玩家在 Roblox 上将好友列表设为私密。RoUtility 通过 Roblox 的官方 API 加载它。"
+ "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "该玩家在 Roblox 上将好友列表设为私密。RoUtility 通过 Roblox 的官方 API 加载它。",
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "对方没有 Roblox Plus，因此交易中不能加入 Robux"
 }

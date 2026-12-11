@@ -4472,5 +4472,6 @@
   "many": "{n} nowych zaproszeń do znajomych",
   "other": "{n} nowego zaproszenia do znajomych"
  },
- "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Ten gracz ustawił swoją listę znajomych na Roblox jako prywatną. RoUtility wczytuje ją z oficjalnego API Roblox."
+ "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Ten gracz ustawił swoją listę znajomych na Roblox jako prywatną. RoUtility wczytuje ją z oficjalnego API Roblox.",
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "Nie ma Roblox Plus, więc nie można dodać Robux do wymiany"
 }

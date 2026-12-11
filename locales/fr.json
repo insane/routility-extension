@@ -4148,5 +4148,6 @@
   "one": "{n} nouvelle demande d’ami",
   "other": "{n} nouvelles demandes d’ami"
  },
- "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Ce joueur a mis sa liste d’amis en privé sur Roblox. RoUtility la charge depuis l’API officielle de Roblox."
+ "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Ce joueur a mis sa liste d’amis en privé sur Roblox. RoUtility la charge depuis l’API officielle de Roblox.",
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "Ce joueur n’a pas Roblox Plus, donc pas de Robux dans l’échange"
 }

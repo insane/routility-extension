@@ -2769,6 +2769,18 @@
       const err = Array.isArray(d.errors) && d.errors[0] ? d.errors[0] : {};
       const code = Number(err.code);
       if (code === 22 && err.field === 'sender') { done('failed', lt('Your privacy settings block it')); return { stop: lt('Your privacy settings stop you from sending trades. Set Who can trade with me to Everyone in Roblox settings, then start again.') }; }
+      if (code === 30) {
+        if (job.plus === undefined) {
+          const m = await robloxGet(`https://premiumfeatures.roblox.com/v1/users/${me}/validate-membership`, job);
+          job.plus = typeof m.body === 'boolean' ? m.body : null;
+        }
+        if (job.plus !== false) {
+          job.skipped++;
+          if (job.plus === null) job.misses = (job.misses || 0) + 1;
+          done('skipped', lt('They don’t have Roblox Plus, so Robux can’t be in the trade'));
+          return job.misses >= 5 ? { stop: lt('Roblox refused 5 trades in a row, so sending stopped. Check your offer and try again.') } : null;
+        }
+      }
       if (STOPS[code]) { done('failed', lt('Refused')); if (code === 23) needYou(); return { stop: lt(STOPS[code]) }; }
       job.skipped++;
       job.misses = (job.misses || 0) + 1;

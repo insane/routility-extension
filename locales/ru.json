@@ -4474,5 +4474,6 @@
   "many": "{n} новых заявок в друзья",
   "other": "{n} новой заявки в друзья"
  },
- "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Этот игрок скрыл свой список друзей в настройках Roblox. RoUtility загружает его через официальный API Roblox."
+ "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Этот игрок скрыл свой список друзей в настройках Roblox. RoUtility загружает его через официальный API Roblox.",
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "У игрока нет Roblox Plus, поэтому Robux нельзя добавить в обмен"
 }

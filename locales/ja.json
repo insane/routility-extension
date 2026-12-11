@@ -3985,5 +3985,6 @@
  "{n} new friend requests": {
   "other": "新しいフレンドリクエスト{n}件"
  },
- "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "このプレイヤーは Roblox でフレンドリストを非公開にしています。RoUtility は Roblox の公式 API から読み込んでいます。"
+ "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "このプレイヤーは Roblox でフレンドリストを非公開にしています。RoUtility は Roblox の公式 API から読み込んでいます。",
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "Roblox Plus に加入していないため、トレードに Robux を入れられません"
 }

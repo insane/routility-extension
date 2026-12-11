@@ -3985,5 +3985,6 @@
  "{n} new friend requests": {
   "other": "{n} lời mời kết bạn mới"
  },
- "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Người chơi này đã đặt danh sách bạn bè ở chế độ riêng tư trên Roblox. RoUtility tải nó từ API chính thức của Roblox."
+ "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Người chơi này đã đặt danh sách bạn bè ở chế độ riêng tư trên Roblox. RoUtility tải nó từ API chính thức của Roblox.",
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "Người này không có Roblox Plus nên không thể thêm Robux vào giao dịch"
 }

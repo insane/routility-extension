@@ -4148,5 +4148,6 @@
   "one": "{n} new friend request",
   "other": "{n} new friend requests"
  },
- "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API."
+ "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.",
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "They don’t have Roblox Plus, so Robux can’t be in the trade"
 }
