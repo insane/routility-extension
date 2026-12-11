@@ -3295,11 +3295,42 @@
     return box;
   }
 
+  const NEW_SINCE = { show: '1.4.6', catalogCopies: '1.4.6', catalogVerified: '1.4.0' };
+  const NEW_DAYS = 14;
+  let fresh = new Set();
+  let freshLoad = null;
+
+  function loadFresh() {
+    if (!freshLoad) freshLoad = new Promise((done) => chrome.runtime.sendMessage({ type: 'changelog' }, (log) => {
+      void chrome.runtime.lastError;
+      const dates = {};
+      for (const r of (log && log.releases) || []) dates[r.version] = Date.parse(r.date);
+      fresh = new Set(Object.keys(NEW_SINCE).filter(k => Date.now() - dates[NEW_SINCE[k]] < NEW_DAYS * 864e5));
+      done();
+    }));
+    return freshLoad;
+  }
+
+  function newPill() {
+    return el('span', 'routility-new-pill text-label-small', lt('New'));
+  }
+
+  function markMenu(menu) {
+    for (const tab of TABS) {
+      const page = PAGES[tab.key];
+      const on = fresh.has(tab.key) || (!!page && page.groups.some(g => g.rows.some(r => fresh.has(r.key))));
+      const a = menu.querySelector('#routility-' + tab.key + ' > .menu-option-content');
+      if (on && a && !a.querySelector('.routility-new-pill')) a.querySelector('.font-caption-header').after(newPill());
+    }
+  }
+
   function featureRow(def, settings, save, rows, nested) {
     const section = el('section', 'routility-set-row' + (nested ? ' routility-set-child' : ''));
     section.dataset.key = def.key;
     const text = el('div', 'routility-set-text');
-    text.appendChild(el('h3', (nested ? 'text-title-medium' : 'text-title-large') + ' content-emphasis padding-none', lt(def.title)));
+    const title = el('h3', (nested ? 'text-title-medium' : 'text-title-large') + ' content-emphasis padding-none', lt(def.title));
+    if (fresh.has(def.key)) title.appendChild(newPill());
+    text.appendChild(title);
     text.appendChild(el('p', 'text-body-small content-muted margin-none', lt(def.desc)));
     section.appendChild(text);
     let mock = null;
@@ -4374,7 +4405,7 @@
         else for (const def of g.rows) {
           const seen = new Set(nodesOf(wrap.card));
           one(def);
-          if (trim && !BASIC.has(def.key || def.custom)) {
+          if (trim && !BASIC.has(def.key || def.custom) && !fresh.has(def.key)) {
             const fresh = nodesOf(wrap.card).filter(n => !seen.has(n));
             if (fresh.length) tucked++;
             for (const n of fresh) {
@@ -4499,6 +4530,7 @@
     });
     back.querySelector('.font-caption-header').before(el('span', 'icon-logo-r routility-menu-entry-logo routility-menu-back-logo'));
     menu.append(foot, back);
+    loadFresh().then(() => markMenu(menu));
   }
 
   function tabHits(tab, words) {
@@ -4645,7 +4677,7 @@
     building = next;
     if (next) {
       const tab = TABS.find(t => t.hash === next);
-      window.RoUtilityI18n.ready.then(() => chrome.storage.local.get(['routilitySettings', 'routilityFiatRates', 'routilityChartMode', 'routilityHiddenGames', 'routilityHiddenNames', 'routilityLayouts', 'routilityLayoutSeen', 'routilityHomeLayout', 'routilityNavLayout', 'routilityServerLayout'], (stored) => {
+      Promise.all([window.RoUtilityI18n.ready, loadFresh()]).then(() => chrome.storage.local.get(['routilitySettings', 'routilityFiatRates', 'routilityChartMode', 'routilityHiddenGames', 'routilityHiddenNames', 'routilityLayouts', 'routilityLayoutSeen', 'routilityHomeLayout', 'routilityNavLayout', 'routilityServerLayout'], (stored) => {
         chrome.runtime.sendMessage({ type: 'getCacheStatus' }, (cache) => {
           void chrome.runtime.lastError;
           if (open !== next || building !== next) return;

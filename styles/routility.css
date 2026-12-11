@@ -12801,6 +12801,34 @@ html.routility-settings-mode .menu-vertical .routility-menu-group.routility-menu
   line-height: 18px;
 }
 
+.routility-new-pill {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  margin-left: 8px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--color-system-emphasis, #335fff);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  vertical-align: 2px;
+  white-space: nowrap;
+}
+
+.routility-set-row h3 > .routility-new-pill {
+  vertical-align: 3px;
+}
+
+.routility-menu-item .menu-option-content > .routility-new-pill {
+  margin-left: auto;
+}
+
+.routility-menu-item .menu-option-content:has(.routility-menu-count) > .routility-new-pill {
+  display: none;
+}
+
 .routility-set-row.routility-set-flash {
   animation: routility-set-flash 1.6s ease-out;
 }
