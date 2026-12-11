@@ -4147,5 +4147,6 @@
  "{n} new friend requests": {
   "one": "{n} neue Freundschaftsanfrage",
   "other": "{n} neue Freundschaftsanfragen"
- }
+ },
+ "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Dieser Spieler hat seine Freundesliste auf Roblox auf privat gestellt. RoUtility lädt sie über die offizielle Roblox-API."
 }

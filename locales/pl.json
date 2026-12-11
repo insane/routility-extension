@@ -4471,5 +4471,6 @@
   "few": "{n} nowe zaproszenia do znajomych",
   "many": "{n} nowych zaproszeń do znajomych",
   "other": "{n} nowego zaproszenia do znajomych"
- }
+ },
+ "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Ten gracz ustawił swoją listę znajomych na Roblox jako prywatną. RoUtility wczytuje ją z oficjalnego API Roblox."
 }

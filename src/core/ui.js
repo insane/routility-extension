@@ -521,7 +521,9 @@
 
   const HIDDEN_TIP = LT('Roblox hides friend lists for some accounts due to regional restrictions, so this list doesn\u2019t show on Roblox. RoUtility loads it from Roblox\u2019s official API.');
 
-  function hiddenNote() {
+  const PRIVATE_TIP = LT('This player set their friend list to private on Roblox. RoUtility loads it from Roblox\u2019s official API.');
+
+  function hiddenNote(reason) {
     const note = el('span', 'routility-injected routility-hidden-source');
     const logo = el('img', 'routility-hidden-logo');
     logo.src = chrome.runtime.getURL('assets/icons/logo.png');
@@ -529,7 +531,7 @@
     note.appendChild(logo);
     note.appendChild(el('span', null, lt('Shown via RoUtility')));
     note.tabIndex = 0;
-    note.dataset.rtTip = lt(HIDDEN_TIP);
+    note.dataset.rtTip = lt(reason === 'private' ? PRIVATE_TIP : HIDDEN_TIP);
     return note;
   }
 

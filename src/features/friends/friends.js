@@ -25,10 +25,13 @@
         fetch(`https://friends.roblox.com/v1/users/${userId}/friends/count`, { credentials: 'include' }).then(r => (r.ok ? r.json() : null)),
         fetch(`https://apis.roblox.com/access-management/v1/upsell-feature-access?featureName=MustHideConnections&extraParameters=${encodeURIComponent(extra)}`, { credentials: 'include' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
       ]);
-      const hide = find.status === 403 || gate?.access === 'Granted';
-      return hide && (count?.count || 0) > 0 ? count.count : 0;
+      const n = count?.count || 0;
+      if (!n) return null;
+      if (find.status === 403) return { count: n, reason: 'region' };
+      if (gate?.access === 'Granted') return { count: n, reason: 'private' };
+      return null;
     } catch {
-      return 0;
+      return null;
     }
   }
 
@@ -314,7 +317,7 @@
       }
       if (s.friends && !native.querySelector('.routility-hidden-source')) {
         const anchor = native.querySelector('.tooltip-container') || h2;
-        anchor?.after(window.RoUtilityUI.hiddenNote());
+        anchor?.after(window.RoUtilityUI.hiddenNote(s.reason));
       }
       const input = native.querySelector('.friends-filter-searchbar-input');
       if (input && !input.dataset.routility) {
@@ -328,7 +331,7 @@
         head = header(shown, list);
         top.appendChild(head);
       }
-      if (head && s.friends && !head.querySelector('.routility-hidden-source')) head.querySelector('h2')?.after(window.RoUtilityUI.hiddenNote());
+      if (head && s.friends && !head.querySelector('.routility-hidden-source')) head.querySelector('h2')?.after(window.RoUtilityUI.hiddenNote(s.reason));
     }
   }
 
@@ -337,9 +340,10 @@
     teardown();
     const s = { userId, friends: null, thumbs: new Map(), live: new Map(), page: 0, query: '' };
     state = s;
-    const count = await hidden(userId);
-    if (state !== s || !count) return;
-    s.count = count;
+    const found = await hidden(userId);
+    if (state !== s || !found) return;
+    s.count = found.count;
+    s.reason = found.reason;
     s.observer = new MutationObserver(onFrame(ensure));
     s.observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true });
     s.onHash = () => setTimeout(ensure, 50);

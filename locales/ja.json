@@ -3984,5 +3984,6 @@
  "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "R6を使っているため、胴体・腕・脚はここでもゲーム内でもクラシックなブロックで表示されます。表示するにはR15に切り替えてください。",
  "{n} new friend requests": {
   "other": "新しいフレンドリクエスト{n}件"
- }
+ },
+ "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "このプレイヤーは Roblox でフレンドリストを非公開にしています。RoUtility は Roblox の公式 API から読み込んでいます。"
 }

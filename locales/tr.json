@@ -4146,5 +4146,6 @@
  "You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.": "R6 kullanıyorsun, bu yüzden gövde, kollar ve bacaklar burada ve oyunlarda klasik bloklar olarak görünür. Görmek için R15’e geç.",
  "{n} new friend requests": {
   "other": "{n} yeni arkadaşlık isteği"
- }
+ },
+ "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Bu oyuncu Roblox'ta arkadaş listesini gizli yaptı. RoUtility onu Roblox'un resmi API'sinden yükler."
 }
