@@ -519,7 +519,7 @@
     return t.imageUrl || blockedUrl || 'blocked';
   }
 
-  const HIDDEN_TIP = LT('Roblox hides friend lists for some accounts, like accounts in the UK, so this list doesn\u2019t show on Roblox. RoUtility loads it from Roblox\u2019s official API.');
+  const HIDDEN_TIP = LT('Roblox hides friend lists for some accounts due to regional restrictions, so this list doesn\u2019t show on Roblox. RoUtility loads it from Roblox\u2019s official API.');
 
   function hiddenNote() {
     const note = el('span', 'routility-injected routility-hidden-source');

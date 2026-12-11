@@ -601,7 +601,7 @@
     logo.alt = '';
     badge.appendChild(logo);
     badge.tabIndex = 0;
-    badge.dataset.rtTip = lt('Roblox hides this friend, usually because their account is in the UK. Shown via RoUtility.');
+    badge.dataset.rtTip = lt('Roblox hides this friend due to regional restrictions. Shown via RoUtility.');
     return badge;
   }
 
