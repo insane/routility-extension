@@ -7,6 +7,17 @@
   },
   "releases": [
     {
+      "version": "1.4.9",
+      "date": "2026-12-11",
+      "summary": "Friends lists hidden by Roblox's new privacy check show again, hidden friends no longer only mention the UK, and outfit thumbnails retry when they fail.",
+      "changes": [
+        { "type": "improved", "text": "Friends: hidden friends and hidden friends lists say Roblox hides them due to regional restrictions instead of naming the UK." },
+        { "type": "improved", "text": "Friends: lists a player set to private on Roblox say so in the Shown via RoUtility tooltip." },
+        { "type": "fixed", "text": "Friends: hidden friends lists show again after Roblox changed how it hides them." },
+        { "type": "fixed", "text": "Outfits: item thumbnails that fail to load in the outfit viewer are retried instead of showing a broken image." }
+      ]
+    },
+    {
       "version": "1.4.8",
       "date": "2026-12-10",
       "summary": "A banner for new friend requests, a note for R6 avatars wearing body parts, and fixes for the friend request list, classic face thumbnails and the item card.",

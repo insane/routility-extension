@@ -7,6 +7,24 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.4.9 (December 11, 2026)
+
+Friends lists hidden by Roblox's new privacy check show again, hidden friends no longer only mention the UK, and outfit thumbnails retry when they fail.
+
+**Improved**
+
+```diff
++ Friends: hidden friends and hidden friends lists say Roblox hides them due to regional restrictions instead of naming the UK.
++ Friends: lists a player set to private on Roblox say so in the Shown via RoUtility tooltip.
+```
+
+**Fixed**
+
+```diff
+- Friends: hidden friends lists show again after Roblox changed how it hides them.
+- Outfits: item thumbnails that fail to load in the outfit viewer are retried instead of showing a broken image.
+```
+
 ## 1.4.8 (December 10, 2026)
 
 A banner for new friend requests, a note for R6 avatars wearing body parts, and fixes for the friend request list, classic face thumbnails and the item card.
