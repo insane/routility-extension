@@ -7,6 +7,22 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.5.0 (December 11, 2026)
+
+New settings get a New pill so they're easy to find, and Mass Send skips people without Roblox Plus instead of stopping.
+
+**New**
+
+```diff
++ Settings: settings added in the last 14 days show a blue New pill next to their title, and so do the pages in the sidebar that hold them.
+```
+
+**Fixed**
+
+```diff
+- Mass Send: when an offer asks for Robux and the other person doesn't have Roblox Plus, they're skipped and sending goes on instead of stopping and retrying them.
+```
+
 ## 1.4.9 (December 11, 2026)
 
 Friends lists hidden by Roblox's new privacy check show again, hidden friends no longer only mention the UK, and outfit thumbnails retry when they fail.
