@@ -19,11 +19,14 @@
 
   async function hidden(userId) {
     try {
-      const [find, count] = await Promise.all([
+      const extra = btoa(JSON.stringify([{ name: 'vieweeUserId', type: 'UserId', value: String(userId) }]));
+      const [find, count, gate] = await Promise.all([
         fetch(`https://friends.roblox.com/v1/users/${userId}/friends/find?limit=1`, { credentials: 'include' }),
         fetch(`https://friends.roblox.com/v1/users/${userId}/friends/count`, { credentials: 'include' }).then(r => (r.ok ? r.json() : null)),
+        fetch(`https://apis.roblox.com/access-management/v1/upsell-feature-access?featureName=MustHideConnections&extraParameters=${encodeURIComponent(extra)}`, { credentials: 'include' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
       ]);
-      return find.status === 403 && (count?.count || 0) > 0 ? count.count : 0;
+      const hide = find.status === 403 || gate?.access === 'Granted';
+      return hide && (count?.count || 0) > 0 ? count.count : 0;
     } catch {
       return 0;
     }
