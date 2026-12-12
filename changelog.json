@@ -7,6 +7,17 @@
   },
   "releases": [
     {
+      "version": "1.5.1",
+      "date": "2026-12-12",
+      "summary": "Mass Send's Shuffle and Upgrade % work with items you pick, Mass Send checks Roblox Plus before asking for Robux, and Join Game no longer opens the friend request message box.",
+      "changes": [
+        { "type": "new", "text": "Mass Send: Shuffle and Upgrade % work with items picked in You Want, a negative % works for downgrades, and Ask for adds fills empty boxes from each person's own inventory to reach the %." },
+        { "type": "improved", "text": "Mass Send: when the offer asks for Robux, people without Roblox Plus are skipped before a trade is sent." },
+        { "type": "improved", "text": "Classic Profile: friends lists a player set to private on Roblox say so in the Shown via RoUtility tooltip." },
+        { "type": "fixed", "text": "Profiles: Join Game no longer opens the friend request message box for players who use RoUtility." }
+      ]
+    },
+    {
       "version": "1.5.0",
       "date": "2026-12-11",
       "summary": "New settings get a New pill so they're easy to find, and Mass Send skips people without Roblox Plus instead of stopping.",

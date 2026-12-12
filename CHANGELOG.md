@@ -7,6 +7,29 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.5.1 (December 12, 2026)
+
+Mass Send's Shuffle and Upgrade % work with items you pick, Mass Send checks Roblox Plus before asking for Robux, and Join Game no longer opens the friend request message box.
+
+**New**
+
+```diff
++ Mass Send: Shuffle and Upgrade % work with items picked in You Want, a negative % works for downgrades, and Ask for adds fills empty boxes from each person's own inventory to reach the %.
+```
+
+**Improved**
+
+```diff
++ Mass Send: when the offer asks for Robux, people without Roblox Plus are skipped before a trade is sent.
++ Classic Profile: friends lists a player set to private on Roblox say so in the Shown via RoUtility tooltip.
+```
+
+**Fixed**
+
+```diff
+- Profiles: Join Game no longer opens the friend request message box for players who use RoUtility.
+```
+
 ## 1.5.0 (December 11, 2026)
 
 New settings get a New pill so they're easy to find, and Mass Send skips people without Roblox Plus instead of stopping.
