@@ -450,7 +450,7 @@
     const pct = ratio === null ? '' : ratio > 999 ? ' (>999%)' : ` (${ratio}%)`;
     const node = el('span', 'routility-row-pill' + (tone ? ' routility-pill-' + tone : ''));
     node.dataset.rtTip = title;
-    if (iconNode && sign && !iconNode.classList.contains('routility-usd-ic')) node.append(el('span', null, sign), iconNode, el('span', null, format(Math.abs(diff)) + pct));
+    if (iconNode && sign && !iconNode.classList.contains('routility-usd-ic')) node.append(el('span', 'routility-pill-sign', sign), iconNode, el('span', null, format(Math.abs(diff)) + pct));
     else {
       if (iconNode) node.appendChild(iconNode);
       node.appendChild(el('span', null, sign + format(Math.abs(diff)) + pct));
