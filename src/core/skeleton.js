@@ -248,7 +248,10 @@
   let link2020 = null;
   let bodyWatch = null;
   let bodyWait = null;
-  let swapped = false;
+  let swapped = [null, null];
+  let placed = ['', ''];
+  let dataMode;
+  const MODE_SLOTS = [['color-mode-light', 'color-mode-dark', 'color-mode-system'], ['light-theme', 'dark-theme']];
   const siteYear = () => {
     const s = lastSettings || {};
     if (s.classicSite2020) return '2020';
@@ -268,25 +271,32 @@
       }
       return;
     }
-    const restore = () => {
-      if (!swapped) return;
-      const mine = swapped === 'dark' ? 'light' : 'dark';
-      body.classList.replace(mine + '-theme', swapped + '-theme');
-      body.classList.replace('color-mode-' + mine, 'color-mode-' + swapped);
-      swapped = false;
-    };
-    const from = want === 'dark' ? 'light' : 'dark';
-    if (!want || swapped !== from) restore();
+    const cls = body.classList;
+    if (want) {
+      if (dataMode === undefined) dataMode = body.dataset.colorMode ?? null;
+      if (body.dataset.colorMode !== want) body.dataset.colorMode = want;
+    } else if (dataMode !== undefined) {
+      if (dataMode === null) delete body.dataset.colorMode;
+      else body.dataset.colorMode = dataMode;
+      dataMode = undefined;
+    }
+    MODE_SLOTS.forEach((list, i) => {
+      const cur = list.find(c => cls.contains(c)) || '';
+      const ours = swapped[i] !== null && cur === placed[i];
+      const orig = ours ? swapped[i] : cur;
+      const target = want ? (i ? want + '-theme' : 'color-mode-' + want) : orig;
+      if (!cur) {
+        swapped[i] = null;
+        return;
+      }
+      if (cur !== target) cls.replace(cur, target);
+      swapped[i] = want && target !== orig ? orig : null;
+      placed[i] = target;
+    });
     if (!want) {
       bodyWatch?.disconnect();
       bodyWatch = null;
       return;
-    }
-    for (const [a, b] of [[from + '-theme', want + '-theme'], ['color-mode-' + from, 'color-mode-' + want]]) {
-      if (body.classList.contains(a)) {
-        body.classList.replace(a, b);
-        swapped = from;
-      }
     }
     if (!bodyWatch) {
       bodyWatch = new MutationObserver(() => sync2017());
@@ -321,11 +331,16 @@
     const b = document.body;
     return !!b && PLUS_THEMES.some(k => b.classList.contains('theme-' + k));
   };
+  const themeMode = () => {
+    const s = lastSettings || {};
+    if (!s.customTheme || siteYear() === '2020' || !safeColor(themeColors.bg)) return '';
+    return lightColor(themeColors.bg) ? 'light' : 'dark';
+  };
   const sync2017 = () => {
     const year = siteYear();
     const themed = !!year && themed2017();
     root.classList.toggle('routility-2017-themed', themed);
-    colorMode(year && !themed ? (year === '2020' ? 'dark' : 'light') : '');
+    colorMode(year && !themed ? (year === '2020' ? 'dark' : 'light') : themeMode());
   };
   let revealOn = true;
   const apply = (settings) => {
@@ -563,6 +578,7 @@
   };
   const TILES = '.thumbnail-2d-container, .item-card-thumb-container, .game-card-thumb-container, .asset-thumb-container';
   const applyTheme = () => {
+    sync2017();
     let css = '';
     if (themeOn) {
       const decl = [];
