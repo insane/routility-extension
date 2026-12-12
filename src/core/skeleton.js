@@ -716,6 +716,7 @@
   let plusMine = '';
   let plusTheirs = '';
   let plusWatch = null;
+  let plusData;
   const plusTheme = () => {
     const s = lastSettings || {};
     const want = !s.customTheme && PLUS_THEMES.includes(s.plusTheme) ? s.plusTheme : '';
@@ -729,6 +730,14 @@
     }
     if (!want && !plusMine) return;
     const cls = body.classList;
+    if (want) {
+      if (plusData === undefined) plusData = body.dataset.theme ?? null;
+      if (body.dataset.theme !== want) body.dataset.theme = want;
+    } else if (plusData !== undefined) {
+      if (plusData === null) delete body.dataset.theme;
+      else body.dataset.theme = plusData;
+      plusData = undefined;
+    }
     if (plusMine && plusMine !== want) cls.remove('theme-' + plusMine, plusMine + '-theme');
     if (want) {
       for (const k of PLUS_THEMES) if (k !== want && cls.contains('theme-' + k)) {
