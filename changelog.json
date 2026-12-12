@@ -7,6 +7,15 @@
   },
   "releases": [
     {
+      "version": "1.5.2",
+      "date": "2026-12-12",
+      "summary": "Custom themes switch Roblox to the matching light or dark mode, and Plus themes no longer freeze the avatar editor.",
+      "changes": [
+        { "type": "improved", "text": "Themes: a dark custom theme puts Roblox in dark mode and a light one in light mode, whatever your Roblox setting is, so the profile avatar backdrop and buttons match the theme." },
+        { "type": "fixed", "text": "Themes: the avatar editor no longer freezes with a Roblox Plus theme on." }
+      ]
+    },
+    {
       "version": "1.5.1",
       "date": "2026-12-12",
       "summary": "Mass Send's Shuffle and Upgrade % work with items you pick, Mass Send checks Roblox Plus before asking for Robux, Join Game no longer opens the friend request message box, and the trade difference pills are centred.",

@@ -7,6 +7,22 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.5.2 (December 12, 2026)
+
+Custom themes switch Roblox to the matching light or dark mode, and Plus themes no longer freeze the avatar editor.
+
+**Improved**
+
+```diff
++ Themes: a dark custom theme puts Roblox in dark mode and a light one in light mode, whatever your Roblox setting is, so the profile avatar backdrop and buttons match the theme.
+```
+
+**Fixed**
+
+```diff
+- Themes: the avatar editor no longer freezes with a Roblox Plus theme on.
+```
+
 ## 1.5.1 (December 12, 2026)
 
 Mass Send's Shuffle and Upgrade % work with items you pick, Mass Send checks Roblox Plus before asking for Robux, Join Game no longer opens the friend request message box, and the trade difference pills are centred.
