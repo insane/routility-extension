@@ -398,7 +398,7 @@
       });
       return;
     }
-    const accept = addFriendButton();
+    const accept = addFriendButton('AcceptFriendRequest');
     if (incoming.status !== 'RequestReceived' || !accept) {
       old?.remove();
       return;
@@ -423,9 +423,9 @@
     accept.after(mine);
   }
 
-  function addFriendButton() {
+  function addFriendButton(kind = 'AddFriend') {
     const head = document.querySelector('#content .user-profile-header-info');
-    return head ? head.querySelector('button.foundation-web-button:not(.routility-view-note)') : null;
+    return head ? head.querySelector(`#user-profile-header-${kind}`) : null;
   }
 
   function prepSend() {
