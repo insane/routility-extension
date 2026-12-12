@@ -2744,6 +2744,14 @@
       try { chrome.runtime.sendMessage({ type: 'massAlert', title: lt('Mass Send needs you'), message: lt('Roblox wants to check it’s really you. Come back to finish the check, then press Continue.') }, () => void chrome.runtime.lastError); } catch {}
     }
 
+    async function myPlus(job) {
+      if (job.plus === undefined) {
+        const m = await robloxGet(`https://premiumfeatures.roblox.com/v1/users/${myId()}/validate-membership`, job);
+        job.plus = typeof m.body === 'boolean' ? m.body : null;
+      }
+      return job.plus;
+    }
+
     async function tryOne(c, job, done) {
       const halt = () => {
         done('skipped', lt('Stopped'));
@@ -2763,6 +2771,11 @@
         const p = found && found[c.id];
         const worth = p ? Number(p.value) || 0 : 0;
         if (worth > maxWorth) { job.skipped++; return done('skipped', lt('Worth {value}, over your limit', { value: compact(worth) })); }
+      }
+      if ((st.ask || 0) > 0 && (await myPlus(job)) === true) {
+        const their = await robloxGet(`https://premiumfeatures.roblox.com/v1/users/${c.id}/validate-membership`, job);
+        if (job.stop) return halt();
+        if (their.body === false) { job.skipped++; return done('skipped', lt('They don’t have Roblox Plus, so Robux can’t be in the trade')); }
       }
       const ct = await robloxGet(`https://trades.roblox.com/v1/users/${c.id}/can-trade-with`, job);
       if (job.stop) return halt();
@@ -2834,10 +2847,7 @@
       const code = Number(err.code);
       if (code === 22 && err.field === 'sender') { done('failed', lt('Your privacy settings block it')); return { stop: lt('Your privacy settings stop you from sending trades. Set Who can trade with me to Everyone in Roblox settings, then start again.') }; }
       if (code === 30) {
-        if (job.plus === undefined) {
-          const m = await robloxGet(`https://premiumfeatures.roblox.com/v1/users/${me}/validate-membership`, job);
-          job.plus = typeof m.body === 'boolean' ? m.body : null;
-        }
+        await myPlus(job);
         if (job.plus !== false) {
           job.skipped++;
           if (job.plus === null) job.misses = (job.misses || 0) + 1;
