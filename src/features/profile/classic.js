@@ -1309,6 +1309,7 @@
       sec.querySelector('.container-header h3')?.after(window.RoUtilityUI.hiddenNote());
       body.appendChild(hiddenFriends(s, list));
     } else if (!friends.length && !s.data.hiddenSlots) sec.hidden = true;
+    else if (s.data.friendsPrivate) sec.querySelector('.container-header h3')?.after(window.RoUtilityUI.hiddenNote('private'));
     return sec;
   }
 
@@ -1867,7 +1868,8 @@
   async function loadData(userId, columns) {
     const base = 'https://';
     const forumJob = forumPosts(userId).catch(() => null);
-    const [forum, user, history, friendsCount, followers, followings, premium, wearing, robloxBadges, badges, favs, games, find, groups, socials] = await Promise.all([
+    const hideCheck = encodeURIComponent(btoa(JSON.stringify([{ name: 'vieweeUserId', type: 'UserId', value: String(userId) }])));
+    const [forum, user, history, friendsCount, followers, followings, premium, wearing, robloxBadges, badges, favs, games, find, groups, socials, hideGate] = await Promise.all([
       Promise.race([forumJob, new Promise(r => setTimeout(() => r(undefined), 500))]),
       json(`${base}users.roblox.com/v1/users/${userId}`),
       quick(`${base}users.roblox.com/v1/users/${userId}/username-history?limit=50&sortOrder=Desc`),
@@ -1883,10 +1885,12 @@
       jsonStatus(`${base}friends.roblox.com/v1/users/${userId}/friends/find?limit=50`, 3),
       quick(`${base}groups.roblox.com/v1/users/${userId}/groups/roles?includeLocked=true`),
       quick(`${base}accountinformation.roblox.com/v1/users/${userId}/promotion-channels?alwaysReturnUrls=true`),
+      quick(`${base}apis.roblox.com/access-management/v1/upsell-feature-access?featureName=MustHideConnections&extraParameters=${hideCheck}`).catch(() => null),
     ]);
     if (!user || !user.name) return null;
     const friendIds = await liveFirst(((find.body && find.body.PageItems) || []).map(f => Number(f.id)).filter(id => Number.isSafeInteger(id) && id > 0));
     const friendsHidden = find.status === 403 && (friendsCount?.count || 0) > 0;
+    const friendsPrivate = !friendsHidden && (friendsCount?.count || 0) > 0 && hideGate?.access === 'Granted';
     const hiddenSlots = Math.max(0, Math.min(9 - friendIds.length, ((find.body && find.body.PageItems) || []).filter(f => !(Number(f.id) > 0)).length));
     const favorites = ((favs && favs.data) || []).slice(0, columns ? 50 : 6).map(x => ({ universeId: x.id, placeId: x.rootPlace?.id, name: x.name }));
     const out = {
@@ -1903,6 +1907,7 @@
       visits: ((games && games.data) || []).reduce((sum, g) => sum + (Number(g.placeVisits) || 0), 0),
       friends: friendIds.map(id => ({ id, name: '', displayName: '' })),
       friendsHidden,
+      friendsPrivate,
       hiddenSlots,
       groups: ((groups && groups.data) || []).filter(g => g.group).sort((a, b) => (!!b.isPrimaryGroup - !!a.isPrimaryGroup) || ((Number(b.group.owner?.userId) === Number(userId)) - (Number(a.group.owner?.userId) === Number(userId)))).slice(0, 100),
       socials: socials || {},
