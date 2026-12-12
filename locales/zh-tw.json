@@ -3439,7 +3439,7 @@
   "other": "本週 {n} 筆"
  },
  "Menu Counters": "選單計數",
- "The numbers next to Messages, Friends and Trade in the menu, all the same size and lined up with some room from the edge. White is how Roblox used to show them.": "選單中訊息、好友和交易旁的數字統一大小，並與邊緣保留間距對齊。白色是 Roblox 以前的樣式。",
+ "The numbers next to Messages, Friends and Trade in the menu, all the same size and lined up with some room from the edge, and the count on the notification bell. White is how Roblox used to show them.": "選單中訊息、好友和交易旁的數字統一大小，並與邊緣保留間距對齊，通知鈴鐺上的數字也一樣。白色是 Roblox 以前的樣式。",
  "White": "白色",
  "Blue": "藍色",
  "A Beta Programs line on Settings > Account Info with the Roblox betas your account is in, like Studio early access programs.": "在設定 > 帳戶資訊中加一行「測試計畫」，列出你的帳戶加入的 Roblox 測試，例如 Studio 搶先體驗計畫。",

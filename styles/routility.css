@@ -15855,7 +15855,8 @@ html.routility-sandbox #avatar-web-app :is(li, .rbx-tab):has(> :is([id="heading.
   color: #ffffff !important;
 }
 
-html:not(.routility-counters-blue) .left-nav nav .foundation-web-status-indicator {
+html:not(.routility-counters-blue) .left-nav nav .foundation-web-status-indicator,
+html:not(.routility-counters-blue) #navbar-stream .foundation-web-status-indicator {
   background-color: var(--color-content-emphasis, #f7f7f8) !important;
   color: var(--color-surface-0, #121215) !important;
 }

@@ -1070,7 +1070,7 @@
         { title: LT('Layout'), rows: [
           { key: 'oldLeftNav', title: LT('Old Sidebar'), desc: LT('Roblox is moving accounts to a new left menu. This brings back the old one, with Trade Calculator, Trade Ads, Forum, the Collapse button, Quick Settings and your arranged order below. Menu sizes only work on the new menu.') },
           { custom: 'navLayout', title: LT('Arrange the Sidebar'), desc: LT('Reorder or hide Home, Messages, Newsroom, Official Store, Trade Calculator, Forum and the rest.') },
-          { key: 'navCounters', title: LT('Menu Counters'), desc: LT('The numbers next to Messages, Friends and Trade in the menu, all the same size and lined up with some room from the edge. White is how Roblox used to show them.'), options: [['white', LT('White')], ['blue', LT('Blue')]] },
+          { key: 'navCounters', title: LT('Menu Counters'), desc: LT('The numbers next to Messages, Friends and Trade in the menu, all the same size and lined up with some room from the edge, and the count on the notification bell. White is how Roblox used to show them.'), options: [['white', LT('White')], ['blue', LT('Blue')]] },
           { key: 'navCollapse', title: LT('Collapse Button'), desc: LT('A Collapse button at the bottom of the menu that shrinks it to just its icons, giving pages more room. Hover an icon for its name. Click it again to expand.') },
         ] },
         { title: LT('Under the Menu'), rows: [

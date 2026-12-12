@@ -3439,7 +3439,7 @@
   "other": "今週{n}件"
  },
  "Menu Counters": "メニューのカウンター",
- "The numbers next to Messages, Friends and Trade in the menu, all the same size and lined up with some room from the edge. White is how Roblox used to show them.": "メニューのメッセージ、友達、トレードの横の数字を同じサイズにそろえ、端から少し離して並べます。白は以前のRobloxの表示です。",
+ "The numbers next to Messages, Friends and Trade in the menu, all the same size and lined up with some room from the edge, and the count on the notification bell. White is how Roblox used to show them.": "メニューのメッセージ、友達、トレードの横の数字を同じサイズにそろえ、端から少し離して並べます。通知ベルの数字も対象です。白は以前のRobloxの表示です。",
  "White": "白",
  "Blue": "青",
  "A Beta Programs line on Settings > Account Info with the Roblox betas your account is in, like Studio early access programs.": "設定 > アカウント情報に、Studioの早期アクセスなど、あなたのアカウントが参加しているRobloxのベータを表示する「ベータプログラム」の行を追加します。",
