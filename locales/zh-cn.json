@@ -3986,5 +3986,16 @@
   "other": "{n} 个新的好友请求"
  },
  "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "该玩家在 Roblox 上将好友列表设为私密。RoUtility 通过 Roblox 的官方 API 加载它。",
- "They don’t have Roblox Plus, so Robux can’t be in the trade": "对方没有 Roblox Plus，因此交易中不能加入 Robux"
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "对方没有 Roblox Plus，因此交易中不能加入 Robux",
+ "Fills the empty You Want boxes with random items so that side is worth this much more than your offer in USD and Value, favoring good demand. Items you picked stay and count toward it. Use a minus for a downgrade.": "用随机物品填满空的你想要格子，让这一边按 USD 和价值比你的报价高出这么多，优先选需求好的。你自己选的物品会保留并计入。降级请用负号。",
+ "All 4 You Want boxes have items you picked. Remove one so Shuffle has room for adds.": "你想要的 4 个格子都是你自己选的物品。去掉一个，随机才有位置放加码。",
+ "The items you want already add up to more than your offer {pct}. Raise the % or remove an item.": "你想要的物品已经超过你的报价 {pct}。调高 % 或去掉一件物品。",
+ "Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.": "你设置的随机挑选数量没有给加码留位置。改一下设置，或从你想要中去掉一件物品。",
+ "No adds found that bring this to {pct}. Try another % or different items.": "找不到能达到 {pct} 的加码。试试别的 % 或别的物品。",
+ "Ask for adds": "索要加码",
+ "To reach Upgrade %": "补到升级 %",
+ "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "用每个人库存里的物品填满空的你想要格子，让你的整个要求大约比报价高出升级 %。你自己选的物品也计入。",
+ "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "至少选一件你的物品，并且至少选一件想要的物品、对方物品的价值范围，或索要加码。Roblox 要求交易两边都有物品。",
+ "Adds to {pct}": "加码到 {pct}",
+ "Nothing of theirs adds up to your Upgrade %": "对方的物品凑不到你的升级 %"
 }

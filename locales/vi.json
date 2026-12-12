@@ -3986,5 +3986,16 @@
   "other": "{n} lời mời kết bạn mới"
  },
  "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Người chơi này đã đặt danh sách bạn bè ở chế độ riêng tư trên Roblox. RoUtility tải nó từ API chính thức của Roblox.",
- "They don’t have Roblox Plus, so Robux can’t be in the trade": "Người này không có Roblox Plus nên không thể thêm Robux vào giao dịch"
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "Người này không có Roblox Plus nên không thể thêm Robux vào giao dịch",
+ "Fills the empty You Want boxes with random items so that side is worth this much more than your offer in USD and Value, favoring good demand. Items you picked stay and count toward it. Use a minus for a downgrade.": "Lấp các ô Bạn muốn còn trống bằng vật phẩm ngẫu nhiên để bên đó đáng giá hơn đề nghị của bạn chừng này theo USD và Giá trị, ưu tiên nhu cầu tốt. Vật phẩm bạn đã chọn được giữ lại và tính vào. Dùng dấu trừ để hạ cấp.",
+ "All 4 You Want boxes have items you picked. Remove one so Shuffle has room for adds.": "Cả 4 ô Bạn muốn đều có vật phẩm bạn đã chọn. Bỏ một cái để Ngẫu Nhiên có chỗ cho đồ thêm.",
+ "The items you want already add up to more than your offer {pct}. Raise the % or remove an item.": "Vật phẩm bạn muốn đã vượt đề nghị của bạn {pct}. Tăng % hoặc bỏ một vật phẩm.",
+ "Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.": "Thiết lập số vật phẩm Ngẫu Nhiên chọn không chừa chỗ cho đồ thêm. Đổi nó hoặc bỏ một vật phẩm khỏi Bạn muốn.",
+ "No adds found that bring this to {pct}. Try another % or different items.": "Không tìm thấy đồ thêm nào đưa lên {pct}. Thử % khác hoặc vật phẩm khác.",
+ "Ask for adds": "Đòi đồ thêm",
+ "To reach Upgrade %": "Đến mức Nâng cấp %",
+ "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "Lấp các ô Bạn muốn còn trống bằng vật phẩm từ kho đồ của từng người, để toàn bộ yêu cầu của bạn ở quanh mức Nâng cấp % so với đề nghị. Vật phẩm bạn đã chọn được tính vào.",
+ "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Chọn ít nhất một vật phẩm của bạn, và ít nhất một vật phẩm bạn muốn, một khoảng giá trị cho vật phẩm của họ, hoặc Đòi đồ thêm. Roblox cần vật phẩm ở mỗi bên giao dịch.",
+ "Adds to {pct}": "Đồ thêm đến {pct}",
+ "Nothing of theirs adds up to your Upgrade %": "Đồ của họ không đủ đến mức Nâng cấp % của bạn"
 }

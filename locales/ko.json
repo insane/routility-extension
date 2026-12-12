@@ -3986,5 +3986,16 @@
   "other": "새 친구 요청 {n}개"
  },
  "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "이 플레이어는 Roblox에서 친구 목록을 비공개로 설정했습니다. RoUtility는 Roblox 공식 API에서 불러옵니다.",
- "They don’t have Roblox Plus, so Robux can’t be in the trade": "Roblox Plus가 없어서 거래에 Robux를 넣을 수 없습니다"
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "Roblox Plus가 없어서 거래에 Robux를 넣을 수 없습니다",
+ "Fills the empty You Want boxes with random items so that side is worth this much more than your offer in USD and Value, favoring good demand. Items you picked stay and count toward it. Use a minus for a downgrade.": "비어 있는 내가 원하는 것 칸을 무작위 아이템으로 채워, 그쪽이 USD와 가치 기준으로 내 제안보다 이만큼 더 가치 있게 만듭니다. 수요가 좋은 아이템을 우선합니다. 직접 고른 아이템은 그대로 두고 계산에 포함합니다. 다운그레이드는 마이너스를 쓰세요.",
+ "All 4 You Want boxes have items you picked. Remove one so Shuffle has room for adds.": "내가 원하는 것 4칸 모두 직접 고른 아이템이 있습니다. 무작위가 추가 아이템을 넣을 수 있게 하나를 빼세요.",
+ "The items you want already add up to more than your offer {pct}. Raise the % or remove an item.": "원하는 아이템만으로 이미 내 제안 {pct}보다 큽니다. %를 올리거나 아이템을 빼세요.",
+ "Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.": "무작위 선택의 아이템 개수 설정 때문에 추가 아이템을 넣을 자리가 없습니다. 설정을 바꾸거나 내가 원하는 것에서 아이템을 빼세요.",
+ "No adds found that bring this to {pct}. Try another % or different items.": "{pct}에 맞는 추가 아이템을 찾지 못했습니다. 다른 %나 다른 아이템으로 해 보세요.",
+ "Ask for adds": "추가 아이템 요청",
+ "To reach Upgrade %": "업그레이드 %까지",
+ "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "비어 있는 내가 원하는 것 칸을 각 상대 인벤토리의 아이템으로 채워, 요청 전체가 내 제안보다 업그레이드 %쯤 높게 맞춥니다. 직접 고른 아이템도 포함됩니다.",
+ "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "내 아이템을 하나 이상 고르고, 원하는 아이템 하나 이상, 상대 아이템 가치 범위, 또는 추가 아이템 요청을 설정하세요. Roblox 거래는 양쪽에 아이템이 있어야 합니다.",
+ "Adds to {pct}": "{pct}까지 추가",
+ "Nothing of theirs adds up to your Upgrade %": "상대 아이템으로 업그레이드 %를 맞출 수 없음"
 }

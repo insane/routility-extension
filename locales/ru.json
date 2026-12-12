@@ -4475,5 +4475,16 @@
   "other": "{n} новой заявки в друзья"
  },
  "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Этот игрок скрыл свой список друзей в настройках Roblox. RoUtility загружает его через официальный API Roblox.",
- "They don’t have Roblox Plus, so Robux can’t be in the trade": "У игрока нет Roblox Plus, поэтому Robux нельзя добавить в обмен"
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "У игрока нет Roblox Plus, поэтому Robux нельзя добавить в обмен",
+ "Fills the empty You Want boxes with random items so that side is worth this much more than your offer in USD and Value, favoring good demand. Items you picked stay and count toward it. Use a minus for a downgrade.": "Заполняет пустые ячейки «Ты хочешь» случайными предметами, чтобы эта сторона стоила на столько больше твоего предложения в USD и Ценности, с упором на хороший спрос. Выбранные тобой предметы остаются и учитываются. Для даунгрейда поставь минус.",
+ "All 4 You Want boxes have items you picked. Remove one so Shuffle has room for adds.": "Во всех 4 ячейках «Ты хочешь» выбранные тобой предметы. Убери один, чтобы «Вперемешку» могло добавить добавки.",
+ "The items you want already add up to more than your offer {pct}. Raise the % or remove an item.": "Нужные тебе предметы уже дороже твоего предложения {pct}. Подними % или убери предмет.",
+ "Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.": "Твоя настройка количества предметов для «Вперемешку» не оставляет места для добавок. Измени её или убери предмет из «Ты хочешь».",
+ "No adds found that bring this to {pct}. Try another % or different items.": "Не нашлось добавок, чтобы выйти на {pct}. Попробуй другой % или другие предметы.",
+ "Ask for adds": "Просить добавки",
+ "To reach Upgrade %": "До апгрейда, %",
+ "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "Заполняет пустые ячейки «Ты хочешь» предметами из инвентаря каждого человека, чтобы весь запрос был примерно на твой апгрейд, % выше предложения. Выбранные тобой предметы учитываются.",
+ "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Выбери хотя бы один свой предмет, и хотя бы один нужный предмет, диапазон ценности их предметов или «Просить добавки». Roblox нужен предмет с каждой стороны трейда.",
+ "Adds to {pct}": "Добавки до {pct}",
+ "Nothing of theirs adds up to your Upgrade %": "Их предметов не хватает до твоего апгрейда, %"
 }

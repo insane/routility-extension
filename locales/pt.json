@@ -4149,5 +4149,16 @@
   "other": "{n} novos pedidos de amizade"
  },
  "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Este jogador deixou a lista de amigos privada no Roblox. O RoUtility carrega pela API oficial do Roblox.",
- "They don’t have Roblox Plus, so Robux can’t be in the trade": "Não tem Roblox Plus, então não dá para incluir Robux na troca"
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "Não tem Roblox Plus, então não dá para incluir Robux na troca",
+ "Fills the empty You Want boxes with random items so that side is worth this much more than your offer in USD and Value, favoring good demand. Items you picked stay and count toward it. Use a minus for a downgrade.": "Preenche as caixas vazias de Você quer com itens aleatórios para que esse lado valha isso a mais que sua oferta em USD e Valor, priorizando boa demanda. Os itens que você escolheu ficam e contam. Use um sinal de menos para um downgrade.",
+ "All 4 You Want boxes have items you picked. Remove one so Shuffle has room for adds.": "As 4 caixas de Você quer têm itens que você escolheu. Tire um para o Aleatório ter espaço para extras.",
+ "The items you want already add up to more than your offer {pct}. Raise the % or remove an item.": "Os itens que você quer já passam da sua oferta {pct}. Aumente a % ou tire um item.",
+ "Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.": "Sua configuração de quantos itens o Aleatório escolhe não deixa espaço para extras. Mude ou tire um item de Você quer.",
+ "No adds found that bring this to {pct}. Try another % or different items.": "Nenhum extra encontrado que chegue a {pct}. Tente outra % ou outros itens.",
+ "Ask for adds": "Pedir extras",
+ "To reach Upgrade %": "Até o Upgrade %",
+ "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "Preenche as caixas vazias de Você quer com itens do inventário de cada pessoa, para que todo o seu pedido fique perto do seu Upgrade % acima da oferta. Os itens que você escolheu contam.",
+ "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Escolha pelo menos um dos seus itens, e pelo menos um item que você quer, uma faixa de valor para os itens deles, ou Pedir extras. O Roblox precisa de um item em cada lado da troca.",
+ "Adds to {pct}": "Extras até {pct}",
+ "Nothing of theirs adds up to your Upgrade %": "Nada deles chega ao seu Upgrade %"
 }

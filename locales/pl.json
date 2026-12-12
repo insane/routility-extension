@@ -4473,5 +4473,16 @@
   "other": "{n} nowego zaproszenia do znajomych"
  },
  "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Ten gracz ustawił swoją listę znajomych na Roblox jako prywatną. RoUtility wczytuje ją z oficjalnego API Roblox.",
- "They don’t have Roblox Plus, so Robux can’t be in the trade": "Nie ma Roblox Plus, więc nie można dodać Robux do wymiany"
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "Nie ma Roblox Plus, więc nie można dodać Robux do wymiany",
+ "Fills the empty You Want boxes with random items so that side is worth this much more than your offer in USD and Value, favoring good demand. Items you picked stay and count toward it. Use a minus for a downgrade.": "Wypełnia puste pola Chcesz losowymi przedmiotami, żeby ta strona była warta tyle więcej niż twoja oferta w USD i Wartości, z naciskiem na dobry popyt. Przedmioty, które wybrałeś, zostają i się liczą. Użyj minusa dla downgrade’u.",
+ "All 4 You Want boxes have items you picked. Remove one so Shuffle has room for adds.": "Wszystkie 4 pola Chcesz mają przedmioty, które wybrałeś. Usuń jeden, żeby Losowo miało miejsce na dodatki.",
+ "The items you want already add up to more than your offer {pct}. Raise the % or remove an item.": "Przedmioty, które chcesz, są już warte więcej niż twoja oferta {pct}. Podnieś % albo usuń przedmiot.",
+ "Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.": "Twoje ustawienie liczby przedmiotów dla Losowo nie zostawia miejsca na dodatki. Zmień je albo usuń przedmiot z Chcesz.",
+ "No adds found that bring this to {pct}. Try another % or different items.": "Nie znaleziono dodatków, które dają {pct}. Spróbuj innego % albo innych przedmiotów.",
+ "Ask for adds": "Poproś o dodatki",
+ "To reach Upgrade %": "Do Ulepszenia %",
+ "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "Wypełnia puste pola Chcesz przedmiotami z ekwipunku każdej osoby, żeby cała prośba wyszła około twojego Ulepszenia % ponad ofertę. Przedmioty, które wybrałeś, się liczą.",
+ "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Wybierz co najmniej jeden swój przedmiot, oraz co najmniej jeden przedmiot, który chcesz, zakres wartości ich przedmiotów albo Poproś o dodatki. Roblox wymaga przedmiotu po każdej stronie wymiany.",
+ "Adds to {pct}": "Dodatki do {pct}",
+ "Nothing of theirs adds up to your Upgrade %": "Nic z ich rzeczy nie daje twojego Ulepszenia %"
 }

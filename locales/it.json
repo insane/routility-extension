@@ -4149,5 +4149,16 @@
   "other": "{n} nuove richieste di amicizia"
  },
  "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Questo giocatore ha reso privata la sua lista amici su Roblox. RoUtility la carica dall’API ufficiale di Roblox.",
- "They don’t have Roblox Plus, so Robux can’t be in the trade": "Non ha Roblox Plus, quindi non si possono aggiungere Robux allo scambio"
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "Non ha Roblox Plus, quindi non si possono aggiungere Robux allo scambio",
+ "Fills the empty You Want boxes with random items so that side is worth this much more than your offer in USD and Value, favoring good demand. Items you picked stay and count toward it. Use a minus for a downgrade.": "Riempie le caselle vuote di Tu vuoi con oggetti casuali perché quel lato valga tanto di più della tua offerta in USD e Valore, preferendo buona domanda. Gli oggetti che hai scelto restano e contano. Usa un meno per un downgrade.",
+ "All 4 You Want boxes have items you picked. Remove one so Shuffle has room for adds.": "Tutte e 4 le caselle di Tu vuoi hanno oggetti che hai scelto. Togline uno così Casuale ha spazio per le aggiunte.",
+ "The items you want already add up to more than your offer {pct}. Raise the % or remove an item.": "Gli oggetti che vuoi superano già la tua offerta {pct}. Alza la % o togli un oggetto.",
+ "Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.": "La tua impostazione su quanti oggetti sceglie Casuale non lascia spazio alle aggiunte. Cambiala o togli un oggetto da Tu vuoi.",
+ "No adds found that bring this to {pct}. Try another % or different items.": "Nessuna aggiunta trovata per arrivare a {pct}. Prova un’altra % o altri oggetti.",
+ "Ask for adds": "Chiedi aggiunte",
+ "To reach Upgrade %": "Fino all’Upgrade %",
+ "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "Riempie le caselle vuote di Tu vuoi con oggetti dall’inventario di ogni persona, così tutta la richiesta arriva circa al tuo Upgrade % sopra la tua offerta. Gli oggetti che hai scelto contano.",
+ "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Scegli almeno uno dei tuoi oggetti, e almeno un oggetto che vuoi, un intervallo di valore per i loro oggetti, o Chiedi aggiunte. Roblox richiede un oggetto per lato in uno scambio.",
+ "Adds to {pct}": "Aggiunte fino a {pct}",
+ "Nothing of theirs adds up to your Upgrade %": "Niente di loro arriva al tuo Upgrade %"
 }

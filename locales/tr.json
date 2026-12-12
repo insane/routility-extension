@@ -4148,5 +4148,16 @@
   "other": "{n} yeni arkadaşlık isteği"
  },
  "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Bu oyuncu Roblox'ta arkadaş listesini gizli yaptı. RoUtility onu Roblox'un resmi API'sinden yükler.",
- "They don’t have Roblox Plus, so Robux can’t be in the trade": "Roblox Plus'ı yok, bu yüzden takasa Robux eklenemez"
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "Roblox Plus'ı yok, bu yüzden takasa Robux eklenemez",
+ "Fills the empty You Want boxes with random items so that side is worth this much more than your offer in USD and Value, favoring good demand. Items you picked stay and count toward it. Use a minus for a downgrade.": "Boş İstediğin kutularını rastgele eşyalarla doldurur, böylece o taraf USD ve Değer olarak teklifinden bu kadar fazla eder; iyi talep öne çıkar. Seçtiğin eşyalar kalır ve hesaba katılır. Düşürme için eksi kullan.",
+ "All 4 You Want boxes have items you picked. Remove one so Shuffle has room for adds.": "İstediğin kutularının 4'ü de seçtiğin eşyalarla dolu. Karışık'ın ek koyabilmesi için birini çıkar.",
+ "The items you want already add up to more than your offer {pct}. Raise the % or remove an item.": "İstediğin eşyalar zaten teklifinin {pct} fazlasını geçiyor. Yüzdeyi artır ya da bir eşya çıkar.",
+ "Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.": "Karışık'ın kaç eşya seçeceği ayarı eke yer bırakmıyor. Ayarı değiştir ya da İstediğin'den bir eşya çıkar.",
+ "No adds found that bring this to {pct}. Try another % or different items.": "Bunu {pct} seviyesine getiren ek bulunamadı. Başka bir yüzde ya da başka eşyalar dene.",
+ "Ask for adds": "Ek iste",
+ "To reach Upgrade %": "Yükseltme %'ye kadar",
+ "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "Boş İstediğin kutularını her kişinin envanterinden eşyalarla doldurur, böylece tüm isteğin teklifinin yaklaşık Yükseltme % kadar üstünde olur. Seçtiğin eşyalar hesaba katılır.",
+ "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "En az bir eşyanı seç, ve en az bir istediğin eşya, onların eşyaları için bir değer aralığı ya da Ek iste seç. Roblox bir takasın her iki tarafında da eşya ister.",
+ "Adds to {pct}": "{pct} için ekler",
+ "Nothing of theirs adds up to your Upgrade %": "Onların eşyaları Yükseltme %'ne ulaşmıyor"
 }

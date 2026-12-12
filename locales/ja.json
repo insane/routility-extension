@@ -3986,5 +3986,16 @@
   "other": "新しいフレンドリクエスト{n}件"
  },
  "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "このプレイヤーは Roblox でフレンドリストを非公開にしています。RoUtility は Roblox の公式 API から読み込んでいます。",
- "They don’t have Roblox Plus, so Robux can’t be in the trade": "Roblox Plus に加入していないため、トレードに Robux を入れられません"
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "Roblox Plus に加入していないため、トレードに Robux を入れられません",
+ "Fills the empty You Want boxes with random items so that side is worth this much more than your offer in USD and Value, favoring good demand. Items you picked stay and count toward it. Use a minus for a downgrade.": "空いている「あなたが欲しい」枠をランダムなアイテムで埋め、その側がUSDと価値で提示よりこの分だけ高くなるようにします。需要の良いものを優先します。自分で選んだアイテムは残り、計算に含まれます。ダウングレードにはマイナスを使ってください。",
+ "All 4 You Want boxes have items you picked. Remove one so Shuffle has room for adds.": "「あなたが欲しい」の4枠すべてに自分で選んだアイテムがあります。シャッフルが上乗せを入れられるよう、1つ外してください。",
+ "The items you want already add up to more than your offer {pct}. Raise the % or remove an item.": "欲しいアイテムだけで、すでに提示の{pct}を超えています。%を上げるか、アイテムを外してください。",
+ "Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.": "シャッフルの選ぶ個数の設定では上乗せの余地がありません。設定を変えるか、「あなたが欲しい」からアイテムを外してください。",
+ "No adds found that bring this to {pct}. Try another % or different items.": "{pct}に届く上乗せが見つかりません。別の%か別のアイテムを試してください。",
+ "Ask for adds": "上乗せを求める",
+ "To reach Upgrade %": "アップグレード % まで",
+ "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "空いている「あなたが欲しい」枠を各相手のインベントリのアイテムで埋め、要求全体が提示よりアップグレード %ほど上になるようにします。自分で選んだアイテムも計算に含まれます。",
+ "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "自分のアイテムを1つ以上選び、欲しいアイテムを1つ以上、相手のアイテムの価値範囲、または上乗せを求めるを設定してください。Robloxのトレードには両側にアイテムが必要です。",
+ "Adds to {pct}": "{pct}まで上乗せ",
+ "Nothing of theirs adds up to your Upgrade %": "相手のアイテムでアップグレード %に届きません"
 }

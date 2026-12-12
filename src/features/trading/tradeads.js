@@ -925,7 +925,7 @@
   }
 
   function buildMass() {
-    const st = { setups: [], cancel: 0, runAt: 0, off: [], look: [], source: 'owners', active: '7', max: 25, skip: { pending: true, recent: true, blocked: true, traded: false, friends: false, fresh: false }, mine: null, job: null, meta: null, allow: null, today: null, rangeFrom: '', rangeTo: '', rangeCount: '', owned: [2, OWNED.length - 1], adds: { demand: 'any', never: {}, count: 'any' }, review: false, gap: '15', skipWorth: '', ownedCustom: false, backup: [], queue: [], ask: 0 };
+    const st = { setups: [], cancel: 0, runAt: 0, off: [], look: [], source: 'owners', active: '7', max: 25, skip: { pending: true, recent: true, blocked: true, traded: false, friends: false, fresh: false }, mine: null, job: null, meta: null, allow: null, today: null, rangeFrom: '', rangeTo: '', rangeCount: '', owned: [2, OWNED.length - 1], adds: { demand: 'any', never: {}, count: 'any' }, review: false, gap: '15', skipWorth: '', ownedCustom: false, backup: [], queue: [], ask: 0, fill: '' };
     try {
       const saved = JSON.parse(localStorage.getItem(ADDS_KEY) || 'null');
       if (saved && typeof saved === 'object') {
@@ -935,9 +935,10 @@
         st.review = saved.review === true;
         if (MASS_GAPS.some(([k]) => k === String(saved.gap))) st.gap = String(saved.gap);
         if (typeof saved.skipWorth === 'string') st.skipWorth = saved.skipWorth.slice(0, 14);
+        if (saved.fill === 'pct') st.fill = 'pct';
       }
     } catch {}
-    const saveAdds = () => { try { localStorage.setItem(ADDS_KEY, JSON.stringify({ demand: st.adds.demand, never: st.adds.never, count: st.adds.count, review: st.review, gap: st.gap, skipWorth: st.skipWorth })); } catch {} };
+    const saveAdds = () => { try { localStorage.setItem(ADDS_KEY, JSON.stringify({ demand: st.adds.demand, never: st.adds.never, count: st.adds.count, review: st.review, gap: st.gap, skipWorth: st.skipWorth, fill: st.fill })); } catch {} };
     const addOk = (it) => {
       if (!it) return false;
       const a = st.adds;
@@ -971,18 +972,22 @@
       if (key === 'look') {
         const mix = fbutton(lt('Shuffle'), 'bg-action-standard content-action-standard', () => shuffle());
         mix.classList.add('routility-mass-shuffle');
-        mix.dataset.rtTip = lt('Pick random items worth this much more than your offer in USD and Value, favoring good demand');
-        const pct = finput(lt('Upgrade'), { inputmode: 'numeric', max: 3 });
+        mix.dataset.rtTip = lt('Fills the empty You Want boxes with random items so that side is worth this much more than your offer in USD and Value, favoring good demand. Items you picked stay and count toward it. Use a minus for a downgrade.');
+        const pct = finput(lt('Upgrade'), { max: 3 });
         pct.classList.add('routility-mass-pct');
         pct.input.setAttribute('aria-label', lt('Upgrade %'));
         let saved = '';
         try { saved = localStorage.getItem('routilityShufflePct') || ''; } catch {}
-        pct.input.value = /^\d{1,3}$/.test(saved) ? saved : '15';
-        pct.insertBefore(el('span', 'text-body-medium content-muted routility-mass-pct-sign', '+'), pct.input);
+        pct.input.value = /^-?\d{1,3}$/.test(saved) ? saved : '15';
+        const plus = el('span', 'text-body-medium content-muted routility-mass-pct-sign', '+');
+        plus.hidden = pct.input.value.startsWith('-');
+        pct.insertBefore(plus, pct.input);
         pct.appendChild(el('span', 'text-body-medium content-muted routility-mass-pct-sign', '%'));
         pct.input.addEventListener('input', () => {
-          pct.input.value = pct.input.value.replace(/\D/g, '');
+          pct.input.value = pct.input.value.replace(/[^\d-]/g, '').replace(/(?!^)-/g, '');
+          plus.hidden = pct.input.value.startsWith('-');
           try { localStorage.setItem('routilityShufflePct', pct.input.value); } catch {}
+          if (st.fill === 'pct' && !st.job) picks();
         });
         pct.input.addEventListener('keydown', (e) => { if (e.key === 'Enter') shuffle(); });
         const ask = finput(lt('Ask Robux'), { inputmode: 'numeric', max: 13 });
@@ -1169,9 +1174,9 @@
         const cashOf = (list) => list.reduce((n, e) => n + entryUsd(e), 0);
         const give = worthOf(q.snap.off);
         const getList = q.snap.ask > 0 ? [...q.snap.look, { kind: 'robux', amount: q.snap.ask }] : q.snap.look;
-        const get = q.range ? (q.snap.ask > 0 ? q.snap.ask : 0) : worthOf(getList);
+        const get = q.range && !q.adds ? (q.snap.ask > 0 ? q.snap.ask : 0) : worthOf(getList);
         const giveUsd = cashOf(q.snap.off);
-        const getUsd = q.range ? (q.snap.ask > 0 ? cashOf([{ kind: 'robux', amount: q.snap.ask }]) : 0) : cashOf(getList);
+        const getUsd = q.range && !q.adds ? (q.snap.ask > 0 ? cashOf([{ kind: 'robux', amount: q.snap.ask }]) : 0) : cashOf(getList);
         const cashTag = (v) => el('span', 'routility-mass-q-usd', window.RoUtilityUI.shortUSD(v));
         const side = (label, list, worth, cash, extra) => {
           const row = el('div', 'routility-mass-q-side');
@@ -1195,8 +1200,8 @@
           foot.appendChild(bar);
         }
         const pills = el('span', 'routility-row-pills routility-mass-q-pills');
-        if (give > 0 && get > 0) pills.appendChild(queuePill('logo', give, get, formatNumber, lt('Value: {give} vs {get}', { give: formatNumber(give), get: formatNumber(get) })));
-        if (giveUsd > 0 && getUsd > 0) pills.appendChild(queuePill('usd', giveUsd, getUsd, window.RoUtilityUI.formatCash, lt('Price: {give} vs {get}', { give: window.RoUtilityUI.formatCash(giveUsd), get: window.RoUtilityUI.formatCash(getUsd) })));
+        if (!q.adds && give > 0 && get > 0) pills.appendChild(queuePill('logo', give, get, formatNumber, lt('Value: {give} vs {get}', { give: formatNumber(give), get: formatNumber(get) })));
+        if (!q.adds && giveUsd > 0 && getUsd > 0) pills.appendChild(queuePill('usd', giveUsd, getUsd, window.RoUtilityUI.formatCash, lt('Price: {give} vs {get}', { give: window.RoUtilityUI.formatCash(giveUsd), get: window.RoUtilityUI.formatCash(getUsd) })));
         if (pills.children.length) foot.appendChild(pills);
         const x = el('button', 'routility-mass-q-x');
         x.type = 'button';
@@ -1223,7 +1228,8 @@
       const r = range();
       const snap = snapshot();
       if (st.queue.some(q => q.state === 'waiting' && JSON.stringify(q.snap) === JSON.stringify(snap))) return false;
-      st.queue.push({ snap, state: 'waiting', range: r && typeof r === 'object' ? lt('{from} to {to}', { from: st.rangeFrom, to: st.rangeTo }) : '' });
+      const adds = !!pctFill();
+      st.queue.push({ snap, state: 'waiting', adds, range: r && typeof r === 'object' ? lt('{from} to {to}', { from: st.rangeFrom, to: st.rangeTo }) : adds ? lt('Adds to {pct}', { pct: pctText() }) : '' });
       st.off = [];
       st.look = [];
       st.ask = 0;
@@ -1277,6 +1283,27 @@
 
     const DEMAND_WEIGHT = { Amazing: 6, High: 4, Normal: 2, Low: 0.5 };
 
+    function upPct() {
+      const v = Number(sides.look.pct && sides.look.pct.input.value);
+      return Number.isFinite(v) ? Math.max(-90, Math.min(300, v)) / 100 : 0;
+    }
+
+    function pctText() {
+      const p = Math.round(upPct() * 100);
+      return (p >= 0 ? '+' : '') + p + '%';
+    }
+
+    function goalBand(goal, pad) {
+      return [goal >= 1 ? Math.max(1, goal - pad) : goal - pad, goal < 1 ? Math.min(1, goal + pad) : goal + pad];
+    }
+
+    function addSizes(have) {
+      const mine = st.off.filter(e => e.kind === 'item').length;
+      const want = st.adds.count;
+      const totals = want === 'up' ? [1, 2, 3].filter(k => k < mine).concat(mine <= 1 ? [1] : []) : want === 'down' ? [2, 3, 4].filter(k => k > mine).concat(mine >= 4 ? [4] : []) : /^[1-4]$/.test(String(want)) ? [Number(want)] : [1, 2, 3, 4];
+      return [...new Set(totals.map(n => n - have))].filter(n => n >= 1 && n <= 4 - have).sort((a, b) => a - b);
+    }
+
     function shuffle() {
       if (st.job || !s.items.length) return;
       const rate = window.RoUtilityUI.robuxRate(settings);
@@ -1285,11 +1312,20 @@
       const offVal = st.off.reduce((t, e) => t + (e.kind === 'robux' ? e.amount : e.kind === 'item' ? valOf(itemInfo(e.assetId)) : 0), 0);
       const offUsd = st.off.reduce((t, e) => t + (e.kind === 'robux' ? e.amount * rate : e.kind === 'item' ? usdOf(itemInfo(e.assetId)) : 0), 0);
       if (!(offVal > 0) && !(offUsd > 0)) return hint(lt('Pick what you’re offering first, then Shuffle finds an upgrade for it.'), true);
+      const keep = st.look.filter(e => !e.add);
+      if (keep.length >= 4) return hint(lt('All 4 You Want boxes have items you picked. Remove one so Shuffle has room for adds.'), true);
+      const keepVal = keep.reduce((t, e) => t + valOf(itemInfo(e.assetId)), 0);
+      const keepUsd = keep.reduce((t, e) => t + usdOf(itemInfo(e.assetId)), 0);
       const byUsd = offUsd > 0;
       const offer = byUsd ? offUsd : offVal;
       const worthOf = byUsd ? usdOf : valOf;
+      const base = byUsd ? keepUsd : keepVal;
+      const goal = 1 + upPct();
+      if (keep.length && base > offer * goalBand(goal, 0.12)[1]) return hint(lt('The items you want already add up to more than your offer {pct}. Raise the % or remove an item.', { pct: pctText() }), true);
+      const sizes = addSizes(keep.length);
+      if (!sizes.length) return hint(lt('Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.'), true);
       const mine = new Set(st.off.filter(e => e.kind === 'item').map(e => e.assetId));
-      const current = new Set(st.look.map(e => e.assetId));
+      const current = new Set(st.look.filter(e => e.add).map(e => e.assetId));
       const pool = s.items.filter(it => !it.projected && it.demand !== 'Terrible' && !mine.has(String(it.id)) && worthOf(it) > 0 && addOk(it));
       const weight = (it) => (DEMAND_WEIGHT[it.demand] || (itemValue(it) ? 1 : 1.5)) * (current.has(String(it.id)) ? 0.3 : 1);
       const draw = (list) => {
@@ -1299,7 +1335,7 @@
       };
       const combo = (n, lo, hi) => {
         const got = [];
-        let sum = 0;
+        let sum = base;
         for (let i = 0; i < n; i++) {
           const left = n - i;
           const min = left === 1 ? offer * lo - sum : (offer * lo - sum) / left * 0.5;
@@ -1313,34 +1349,45 @@
         if (sum < offer * lo || sum > offer * hi) return null;
         return got;
       };
-      const up = Math.min(300, Number(sides.look.pct && sides.look.pct.input.value) || 0) / 100;
-      const goal = 1 + up;
+      const lead = keep.map(e => e.assetId);
       const now = st.look.map(e => e.assetId).sort().join(',');
       const found = new Map();
-      const mineCount = st.off.filter(e => e.kind === 'item').length;
-      const want = st.adds.count;
-      const sizes = want === 'up' ? [1, 2, 3].filter(k => k < mineCount).concat(mineCount <= 1 ? [1] : []) : want === 'down' ? [2, 3, 4].filter(k => k > mineCount).concat(mineCount >= 4 ? [4] : []) : /^[1-4]$/.test(String(want)) ? [Number(want)] : [1, 2, 3, 4];
       for (let tries = 0; tries < 1500 && found.size < 40; tries++) {
         const n = sizes[Math.floor(Math.random() * sizes.length)];
-        const pad = tries < 900 ? 0.05 : 0.12;
-        const got = combo(n, Math.max(1, goal - pad), goal + pad);
+        const [lo, hi] = goalBand(goal, tries < 900 ? 0.05 : 0.12);
+        const got = combo(n, lo, hi);
         if (!got) continue;
-        const key = got.map(it => String(it.id)).sort().join(',');
+        const key = lead.concat(got.map(it => String(it.id))).sort().join(',');
         if (key === now || found.has(key)) continue;
-        const u = offUsd > 0 ? got.reduce((t, it) => t + usdOf(it), 0) / offUsd : goal;
-        const v = offVal > 0 ? got.reduce((t, it) => t + valOf(it), 0) / offVal : goal;
-        if (u < 1 || v < 1) continue;
+        const u = offUsd > 0 ? (keepUsd + got.reduce((t, it) => t + usdOf(it), 0)) / offUsd : goal;
+        const v = offVal > 0 ? (keepVal + got.reduce((t, it) => t + valOf(it), 0)) / offVal : goal;
+        if (goal >= 1 ? u < 1 || v < 1 : u > 1 || v > 1) continue;
         found.set(key, { got, miss: Math.abs(u - goal) + Math.abs(v - goal) });
       }
       const best = [...found.values()].sort((x, y) => x.miss - y.miss).slice(0, 5);
       const picked = best.length ? best[Math.floor(Math.random() * best.length)].got : null;
-      if (!picked) return hint(lt('No upgrades found for this offer. Try offering a bit more or less.'), true);
-      st.look = picked.map(it => ({ kind: 'item', assetId: String(it.id) }));
+      if (!picked) return hint(keep.length ? lt('No adds found that bring this to {pct}. Try another % or different items.', { pct: pctText() }) : lt('No upgrades found for this offer. Try offering a bit more or less.'), true);
+      st.look = keep.concat(picked.map(it => ({ kind: 'item', assetId: String(it.id), add: true })));
       st.rangeFrom = '';
       st.rangeTo = '';
       st.rangeCount = '';
       for (const f of [rFrom, rTo, rCount]) if (f && f.input) f.input.value = '';
       picks();
+    }
+
+    function pctFill() {
+      if (st.fill !== 'pct' || st.look.length >= 4) return null;
+      const valOf = it => itemValue(it) || it.rap || 0;
+      const offer = st.off.reduce((t, e) => t + (e.kind === 'robux' ? e.amount : e.kind === 'item' ? valOf(itemInfo(e.assetId)) : 0), 0);
+      if (!(offer > 0)) return null;
+      const [lo, hi] = goalBand(1 + upPct(), 0.05);
+      const fixed = st.look.reduce((t, e) => t + (e.kind === 'item' ? valOf(itemInfo(e.assetId)) : 0), 0) + (st.ask || 0);
+      return { lo: offer * lo - fixed, hi: offer * hi - fixed, sizes: addSizes(st.look.length), pct: true };
+    }
+
+    function fillTarget() {
+      const r = range();
+      return r && typeof r === 'object' ? r : pctFill();
     }
 
     function defaultHint() {
@@ -1598,7 +1645,9 @@
       const line1 = el('div', 'routility-mass-line');
       const theirs = field(lt('Their items worth'), rangeFields);
       theirs.dataset.rtTip = lt('Fills empty You Want boxes with their own items worth this much. Leave blank to skip.');
-      line1.append(theirs, el('span', 'routility-mass-line-div'));
+      const addsField = field(lt('Ask for adds'), choose([{ value: '', label: lt('No') }, { value: 'pct', label: lt('To reach Upgrade %') }], st.fill, (v) => { st.fill = v; saveAdds(); picks(); }));
+      addsField.dataset.rtTip = lt('Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.');
+      line1.append(addsField, theirs, el('span', 'routility-mass-line-div'));
       line1.append(field(lt('Find people in'), choose(MASS_SOURCES.map(([k, label]) => ({ value: k, label: lt(label) })), st.source, (v) => { st.source = v; paintOpts(); })));
       if (st.source === 'owners') line1.append(field(lt('Online in the last'), choose(MASS_ACTIVE.map(([k, label]) => ({ value: k, label: lt(label) })), st.active, (v) => { st.active = v; paintOpts(); })));
       line1.append(field(lt('Send up to'), choose(MASS_COUNTS.map(n => ({ value: n, label: ltn(n, '{n} trade', '{n} trades', { n: formatNumber(n) }) })), st.max, (v) => { st.max = v; paintOpts(); })));
@@ -1650,7 +1699,7 @@
       if (st.source === 'owners' && st.ownedCustom) rows.push(ownedSlider());
       opts.replaceChildren(...rows);
       opts.querySelectorAll('button, input').forEach(b => { b.disabled = busy; });
-      const full = st.look.length >= 4;
+      const full = st.look.length >= 4 || st.fill === 'pct';
       for (const f of [rFrom, rTo, rCount]) f.input.disabled = busy || full;
       rangeFields.classList.toggle('routility-mass-range-off', full);
       reach.textContent = st.source === 'owners' ? lt('People who own what you want, from RoUtility’s owner list') : lt('People whose ads on routility.io offer what you want');
@@ -1671,7 +1720,7 @@
           const e = list[i];
           const b = slotView(e, () => { if (st.job) return; st[side.key] = list.filter(x => x !== e); picks(); }, { cap: false });
           if (!e) b.addEventListener('click', () => side.search.input.focus());
-          if (!e && range() && typeof range() === 'object') {
+          if (!e && fillTarget()) {
             b.classList.add('routility-mass-slot-range');
             b.appendChild(el('span', 'routility-mass-slot-note text-label-small content-muted', lt('Their items')));
           }
@@ -1679,7 +1728,7 @@
         }));
       }
       if (side.key === 'look') {
-        const full = list.length >= 4;
+        const full = list.length >= 4 || st.fill === 'pct';
         for (const f of [rFrom, rTo, rCount]) f.input.disabled = !!st.job || full;
         rangeFields.classList.toggle('routility-mass-range-off', full);
       }
@@ -1688,15 +1737,17 @@
       const usdSum = items.reduce((n, it) => n + (it.usd || 0), 0) + robux * window.RoUtilityUI.robuxRate(settings);
       const rapSum = items.reduce((n, it) => n + (it.rap || 0), 0) + robux;
       const valSum = items.reduce((n, it) => n + (itemValue(it) || it.rap || 0), 0) + robux;
-      const r = side.key === 'look' ? range() : null;
+      const r = side.key === 'look' ? fillTarget() : null;
       let extra = null;
-      if (r && typeof r === 'object') {
+      if (r && r.hi > 0) {
         extra = el('span', 'text-label-medium content-muted routility-mass-range-sum');
         const logo = el('img', 'routility-val-logo routility-mass-range-logo');
         logo.alt = '';
         logo.src = chrome.runtime.getURL('assets/icons/logo.png');
-        extra.append(document.createTextNode('+'), logo, document.createTextNode(compact(r.lo) + '–' + compact(r.hi)));
-        extra.dataset.rtTip = lt('+ {from}–{to} from their items', { from: compact(r.lo), to: compact(r.hi) });
+        const lo = compact(Math.max(0, Math.round(r.lo)));
+        const hi = compact(Math.round(r.hi));
+        extra.append(document.createTextNode('+'), logo, document.createTextNode(lo + '–' + hi));
+        extra.dataset.rtTip = lt('+ {from}–{to} from their items', { from: lo, to: hi });
       }
       side.total.replaceChildren(...(list.length ? [totals(usdSum, rapSum, valSum)] : []), ...(extra ? [extra] : []));
     }
@@ -1744,7 +1795,7 @@
     }
 
     function range() {
-      if (st.look.length >= 4 || (!st.rangeFrom && !st.rangeTo)) return null;
+      if (st.fill === 'pct' || st.look.length >= 4 || (!st.rangeFrom && !st.rangeTo)) return null;
       const parse = (v) => {
         let t = String(v || '').trim().toLowerCase();
         if (/^\d+,\d{1,2}[kmb]?$/.test(t)) t = t.replace(',', '.');
@@ -1760,7 +1811,7 @@
     }
 
     function runSig() {
-      return JSON.stringify([st.off, st.look, st.ask, st.rangeFrom, st.rangeTo, st.rangeCount, st.source, st.active, st.max]);
+      return JSON.stringify([st.off, st.look, st.ask, st.rangeFrom, st.rangeTo, st.rangeCount, st.source, st.active, st.max, st.fill, st.fill === 'pct' ? upPct() : 0]);
     }
 
     function paintTest() {
@@ -1808,7 +1859,8 @@
       const free = st.allow && st.allow.freeTradesAllowance;
       const limited = free && Number(free.limit) > 0 && Number(free.remaining) >= 0;
       const ranged = range();
-      const wantOk = st.look.length > 0 || (ranged && typeof ranged === 'object');
+      const filled = pctFill();
+      const wantOk = st.look.length > 0 || (ranged && typeof ranged === 'object') || !!filled;
       start.disabled = !items.length || !wantOk;
       if (st.allow && st.allow.canTrade === false) {
         start.disabled = true;
@@ -1823,11 +1875,16 @@
         start.disabled = true;
         return block(rangeMsg, true);
       }
-      if (!items.length || !wantOk) return block(lt('Pick at least one of your items, and at least one item you want or a value range for their items. Roblox needs an item on each side of a trade.'));
+      if (!items.length || !wantOk) return block(lt('Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.'));
+      const fillMsg = !filled ? '' : filled.hi < 0 ? lt('The items you want already add up to more than your offer {pct}. Raise the % or remove an item.', { pct: pctText() }) : filled.lo > 0 && !filled.sizes.length ? lt('Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.') : '';
+      if (fillMsg) {
+        start.disabled = true;
+        return block(fillMsg, true);
+      }
       const give = sideRap(items) + (st.off.find(e => e.kind === 'robux')?.amount || 0);
       const get = sideRap(st.look) + (st.ask || 0);
       const ratio = Number(st.meta && st.meta.minValueRatio) || 0;
-      if (ratio > 0 && give > 0 && get > 0 && (give < get * ratio || get < give * ratio)) return hint(lt('Roblox only sends trades where each side’s RAP is at least {pct}% of the other’s, so this offer would be refused.', { pct: Math.round(ratio * 100) }), true);
+      if (!filled && ratio > 0 && give > 0 && get > 0 && (give < get * ratio || get < give * ratio)) return hint(lt('Roblox only sends trades where each side’s RAP is at least {pct}% of the other’s, so this offer would be refused.', { pct: Math.round(ratio * 100) }), true);
       if (st.today !== null && st.today >= DAILY) {
         start.disabled = true;
         return block(lt('You’ve sent about {max} trades in the last 24 hours, which is Roblox’s limit. Try again later.', { max: DAILY }), true);
@@ -2235,6 +2292,8 @@
         review: st.review,
         gap: st.gap,
         skipWorth: st.skipWorth,
+        fill: st.fill,
+        pct: sides.look.pct.input.value,
       };
     }
 
@@ -2246,7 +2305,8 @@
       const give = names(st.off.filter(e => e.kind === 'item'));
       const items = st.look.filter(e => e.kind === 'item');
       const r = range();
-      const want = items.length ? names(items) : r && typeof r === 'object' ? lt('{from} to {to}', { from: st.rangeFrom, to: st.rangeTo }) : '';
+      const adds = pctFill() ? lt('Adds to {pct}', { pct: pctText() }) : '';
+      const want = items.length ? [names(items), adds].filter(Boolean).join(', ') : r && typeof r === 'object' ? lt('{from} to {to}', { from: st.rangeFrom, to: st.rangeTo }) : adds;
       return want ? lt('{give} for {want}', { give, want }) : give;
     }
 
@@ -2278,7 +2338,12 @@
       const off = (Array.isArray(x.off) ? x.off : []).filter(e => e && ((e.kind === 'robux' && Number(e.amount) > 0) || (e.kind === 'item' && e.uaid && e.assetId)));
       const missing = have ? off.filter(e => e.kind === 'item' && !have.has(String(e.uaid))) : [];
       st.off = off.filter(e => !missing.includes(e)).map(e => e.kind === 'robux' ? { kind: 'robux', amount: Number(e.amount) } : { kind: 'item', assetId: String(e.assetId), uaid: String(e.uaid) });
-      st.look = (Array.isArray(x.look) ? x.look : []).filter(e => e && ((e.kind === 'item' && e.assetId) || (e.kind === 'tag' && TAGS.includes(e.tag)))).slice(0, 4).map(e => e.kind === 'tag' ? { kind: 'tag', tag: e.tag } : { kind: 'item', assetId: String(e.assetId) });
+      st.look = (Array.isArray(x.look) ? x.look : []).filter(e => e && ((e.kind === 'item' && e.assetId) || (e.kind === 'tag' && TAGS.includes(e.tag)))).slice(0, 4).map(e => e.kind === 'tag' ? { kind: 'tag', tag: e.tag } : e.add === true ? { kind: 'item', assetId: String(e.assetId), add: true } : { kind: 'item', assetId: String(e.assetId) });
+      st.fill = x.fill === 'pct' ? 'pct' : '';
+      if (/^-?\d{1,3}$/.test(String(x.pct))) {
+        sides.look.pct.input.value = String(x.pct);
+        sides.look.pct.input.dispatchEvent(new Event('input'));
+      }
       st.ask = Number.isFinite(Number(x.ask)) && Number(x.ask) > 0 ? Math.floor(Number(x.ask)) : 0;
       const text = (v) => (typeof v === 'string' ? v.replace(/[^\d.,kmbKMB]/g, '').slice(0, 14) : '');
       st.rangeFrom = text(x.rangeFrom);
@@ -2336,8 +2401,8 @@
     }
 
     function rangeTargets() {
-      const r = range();
-      if (!r || typeof r !== 'object') return [];
+      const r = fillTarget();
+      if (!r) return [];
       const list = s.items.filter(i => {
         const v = itemValue(i) || i.rap || 0;
         return v >= r.lo && v <= r.hi;
@@ -2430,8 +2495,7 @@
       const lookup = window.RoUtilityUI.catalogFor(s.items);
       const got = new Map();
       const held = new Set();
-      const r = range();
-      const fill = r && typeof r === 'object' ? r : null;
+      const fill = fillTarget();
       const pool = [];
       let cursor = '';
       for (let p = 0; p < 60 && !job.stop; p++) {
@@ -2466,8 +2530,8 @@
         if (have.length < n) return { status: held.has(a) ? 'held' : 'missing', assetId: a };
         picked.push(...have.slice(0, n));
       }
-      if (!fill) return { status: 'ok', ids: picked, extra: [] };
-      const best = pick(pool, fill.lo, fill.hi, 4 - st.look.length, fill.count);
+      if (!fill || (fill.pct && fill.lo <= 0 && picked.length)) return { status: 'ok', ids: picked, extra: [] };
+      const best = fill.pct ? fill.sizes.reduce((b, n) => b || pick(pool, fill.lo, fill.hi, n, n), null) : pick(pool, fill.lo, fill.hi, 4 - st.look.length, fill.count);
       if (!best) return { status: 'norange' };
       return { status: 'ok', ids: picked.concat(best.items.map(x => x.id)), extra: best.items };
     }
@@ -2716,7 +2780,7 @@
         if (found.status === 'private') rememberBlocked(c.id);
         if (found.status === 'missing' && found.assetId) rememberBlocked(c.id + ':' + found.assetId);
         const name = found.assetId ? itemInfo(found.assetId).name : '';
-        return done('skipped', found.status === 'norange' ? lt('Nothing of theirs fits the range') : found.status === 'held' ? lt('{item} is on hold', { item: name }) : found.status === 'missing' ? lt('Doesn’t have {item} anymore', { item: name }) : found.status === 'private' ? lt('Their inventory is private') : lt('Couldn’t load their items'));
+        return done('skipped', found.status === 'norange' ? (st.fill === 'pct' ? lt('Nothing of theirs adds up to your Upgrade %') : lt('Nothing of theirs fits the range')) : found.status === 'held' ? lt('{item} is on hold', { item: name }) : found.status === 'missing' ? lt('Doesn’t have {item} anymore', { item: name }) : found.status === 'private' ? lt('Their inventory is private') : lt('Couldn’t load their items'));
       }
       const asks = found.extra.map(x => x.name).join(', ');
       if (st.review && !job.dry) {

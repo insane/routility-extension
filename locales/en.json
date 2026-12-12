@@ -4149,5 +4149,16 @@
   "other": "{n} new friend requests"
  },
  "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.",
- "They don’t have Roblox Plus, so Robux can’t be in the trade": "They don’t have Roblox Plus, so Robux can’t be in the trade"
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "They don’t have Roblox Plus, so Robux can’t be in the trade",
+ "Fills the empty You Want boxes with random items so that side is worth this much more than your offer in USD and Value, favoring good demand. Items you picked stay and count toward it. Use a minus for a downgrade.": "Fills the empty You Want boxes with random items so that side is worth this much more than your offer in USD and Value, favoring good demand. Items you picked stay and count toward it. Use a minus for a downgrade.",
+ "All 4 You Want boxes have items you picked. Remove one so Shuffle has room for adds.": "All 4 You Want boxes have items you picked. Remove one so Shuffle has room for adds.",
+ "The items you want already add up to more than your offer {pct}. Raise the % or remove an item.": "The items you want already add up to more than your offer {pct}. Raise the % or remove an item.",
+ "Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.": "Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.",
+ "No adds found that bring this to {pct}. Try another % or different items.": "No adds found that bring this to {pct}. Try another % or different items.",
+ "Ask for adds": "Ask for adds",
+ "To reach Upgrade %": "To reach Upgrade %",
+ "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.",
+ "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.",
+ "Adds to {pct}": "Adds to {pct}",
+ "Nothing of theirs adds up to your Upgrade %": "Nothing of theirs adds up to your Upgrade %"
 }

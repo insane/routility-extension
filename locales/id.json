@@ -3986,5 +3986,16 @@
   "other": "{n} permintaan pertemanan baru"
  },
  "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Pemain ini mengatur daftar temannya menjadi privat di Roblox. RoUtility memuatnya dari API resmi Roblox.",
- "They don’t have Roblox Plus, so Robux can’t be in the trade": "Mereka tidak punya Roblox Plus, jadi Robux tidak bisa dimasukkan ke trade"
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "Mereka tidak punya Roblox Plus, jadi Robux tidak bisa dimasukkan ke trade",
+ "Fills the empty You Want boxes with random items so that side is worth this much more than your offer in USD and Value, favoring good demand. Items you picked stay and count toward it. Use a minus for a downgrade.": "Mengisi kotak Kamu Mau yang kosong dengan item acak supaya sisi itu bernilai sebanyak ini lebih dari tawaranmu dalam USD dan Value, mengutamakan demand bagus. Item yang kamu pilih tetap ada dan ikut dihitung. Pakai tanda minus untuk downgrade.",
+ "All 4 You Want boxes have items you picked. Remove one so Shuffle has room for adds.": "Keempat kotak Kamu Mau berisi item pilihanmu. Hapus satu agar Acak punya ruang untuk tambahan.",
+ "The items you want already add up to more than your offer {pct}. Raise the % or remove an item.": "Item yang kamu mau sudah lebih dari tawaranmu {pct}. Naikkan % atau hapus satu item.",
+ "Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.": "Pengaturan jumlah item yang dipilih Acak tidak menyisakan ruang untuk tambahan. Ubah atau hapus satu item dari Kamu Mau.",
+ "No adds found that bring this to {pct}. Try another % or different items.": "Tidak ada tambahan yang membawa ini ke {pct}. Coba % lain atau item lain.",
+ "Ask for adds": "Minta tambahan",
+ "To reach Upgrade %": "Sampai Upgrade %",
+ "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "Mengisi kotak Kamu Mau yang kosong dengan item dari inventaris tiap orang, supaya seluruh permintaanmu sekitar Upgrade % di atas tawaranmu. Item yang kamu pilih ikut dihitung.",
+ "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Pilih minimal satu itemmu, dan minimal satu item yang kamu mau, rentang value untuk item mereka, atau Minta tambahan. Roblox butuh item di tiap sisi trade.",
+ "Adds to {pct}": "Tambahan sampai {pct}",
+ "Nothing of theirs adds up to your Upgrade %": "Tidak ada item mereka yang mencapai Upgrade %"
 }

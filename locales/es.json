@@ -4149,5 +4149,16 @@
   "other": "{n} nuevas solicitudes de amistad"
  },
  "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "Este jugador puso su lista de amigos en privado en Roblox. RoUtility la carga desde la API oficial de Roblox.",
- "They don’t have Roblox Plus, so Robux can’t be in the trade": "No tiene Roblox Plus, así que no se pueden incluir Robux en el intercambio"
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "No tiene Roblox Plus, así que no se pueden incluir Robux en el intercambio",
+ "Fills the empty You Want boxes with random items so that side is worth this much more than your offer in USD and Value, favoring good demand. Items you picked stay and count toward it. Use a minus for a downgrade.": "Llena las casillas vacías de Tú quieres con ítems al azar para que ese lado valga esto más que tu oferta en USD y Valor, priorizando buena demanda. Los ítems que elegiste se quedan y cuentan. Usa un signo menos para un downgrade.",
+ "All 4 You Want boxes have items you picked. Remove one so Shuffle has room for adds.": "Las 4 casillas de Tú quieres tienen ítems que elegiste. Quita uno para que Aleatorio tenga espacio para extras.",
+ "The items you want already add up to more than your offer {pct}. Raise the % or remove an item.": "Los ítems que quieres ya suman más que tu oferta {pct}. Sube el % o quita un ítem.",
+ "Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.": "Tu ajuste de cuántos ítems elige Aleatorio no deja espacio para extras. Cámbialo o quita un ítem de Tú quieres.",
+ "No adds found that bring this to {pct}. Try another % or different items.": "No se encontraron extras que lleguen a {pct}. Prueba otro % u otros ítems.",
+ "Ask for adds": "Pedir extras",
+ "To reach Upgrade %": "Hasta la Mejora %",
+ "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "Llena las casillas vacías de Tú quieres con ítems del inventario de cada persona, para que todo lo que pides quede cerca de tu Mejora % sobre tu oferta. Los ítems que elegiste cuentan.",
+ "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Elige al menos uno de tus ítems, y al menos un ítem que quieras, un rango de valor para sus ítems, o Pedir extras. Roblox necesita un ítem en cada lado del trade.",
+ "Adds to {pct}": "Extras hasta {pct}",
+ "Nothing of theirs adds up to your Upgrade %": "Nada suyo llega a tu Mejora %"
 }

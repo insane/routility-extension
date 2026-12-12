@@ -3986,5 +3986,16 @@
   "other": "คำขอเป็นเพื่อนใหม่ {n} รายการ"
  },
  "This player set their friend list to private on Roblox. RoUtility loads it from Roblox’s official API.": "ผู้เล่นคนนี้ตั้งรายชื่อเพื่อนเป็นส่วนตัวบน Roblox RoUtility โหลดจาก API ทางการของ Roblox",
- "They don’t have Roblox Plus, so Robux can’t be in the trade": "ผู้เล่นไม่มี Roblox Plus จึงใส่ Robux ในการเทรดไม่ได้"
+ "They don’t have Roblox Plus, so Robux can’t be in the trade": "ผู้เล่นไม่มี Roblox Plus จึงใส่ Robux ในการเทรดไม่ได้",
+ "Fills the empty You Want boxes with random items so that side is worth this much more than your offer in USD and Value, favoring good demand. Items you picked stay and count toward it. Use a minus for a downgrade.": "เติมช่อง คุณต้องการ ที่ว่างด้วยไอเทมสุ่ม ให้ฝั่งนั้นมีค่ามากกว่าข้อเสนอของคุณเท่านี้ทั้งใน USD และมูลค่า โดยเน้นดีมานด์ดี ไอเทมที่คุณเลือกเองยังอยู่และนับรวมด้วย ใส่เครื่องหมายลบสำหรับดาวน์เกรด",
+ "All 4 You Want boxes have items you picked. Remove one so Shuffle has room for adds.": "ช่อง คุณต้องการ ทั้ง 4 ช่องมีไอเทมที่คุณเลือกแล้ว เอาออกหนึ่งชิ้นเพื่อให้ สุ่ม มีที่ใส่ของแถม",
+ "The items you want already add up to more than your offer {pct}. Raise the % or remove an item.": "ไอเทมที่คุณต้องการรวมกันเกินข้อเสนอของคุณ {pct} แล้ว เพิ่ม % หรือเอาไอเทมออก",
+ "Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.": "การตั้งค่าจำนวนไอเทมที่ สุ่ม เลือก ไม่เหลือที่สำหรับของแถม เปลี่ยนการตั้งค่าหรือเอาไอเทมออกจาก คุณต้องการ",
+ "No adds found that bring this to {pct}. Try another % or different items.": "ไม่พบของแถมที่ทำให้ถึง {pct} ลอง % อื่นหรือไอเทมอื่น",
+ "Ask for adds": "ขอของแถม",
+ "To reach Upgrade %": "ให้ถึง อัปเกรด %",
+ "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "เติมช่อง คุณต้องการ ที่ว่างด้วยไอเทมจากคลังของแต่ละคน ให้สิ่งที่คุณขอทั้งหมดอยู่ราว อัปเกรด % เหนือข้อเสนอของคุณ ไอเทมที่คุณเลือกเองนับรวมด้วย",
+ "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "เลือกไอเทมของคุณอย่างน้อยหนึ่งชิ้น และไอเทมที่ต้องการอย่างน้อยหนึ่งชิ้น ช่วงมูลค่าไอเทมของเขา หรือ ขอของแถม Roblox ต้องมีไอเทมทั้งสองฝั่งของเทรด",
+ "Adds to {pct}": "ของแถมถึง {pct}",
+ "Nothing of theirs adds up to your Upgrade %": "ไอเทมของเขารวมไม่ถึง อัปเกรด % ของคุณ"
 }
