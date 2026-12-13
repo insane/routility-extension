@@ -2755,6 +2755,38 @@
       return job.plus;
     }
 
+    async function senderRefused(c, job, done) {
+      if (!job.blocks) {
+        const ids = new Set();
+        let cursor = '';
+        for (let i = 0; i < 10 && !job.stop; i++) {
+          const r = await robloxGet('https://apis.roblox.com/user-blocking-api/v1/users/get-blocked-users?count=100' + (cursor ? '&cursor=' + encodeURIComponent(cursor) : ''), job);
+          const d = r.body && r.body.data;
+          if (!d) break;
+          for (const id of d.blockedUserIds || []) ids.add(String(id));
+          cursor = d.cursor;
+          if (!cursor) break;
+        }
+        job.blocks = ids;
+      }
+      if (job.blocks.has(String(c.id))) {
+        job.skipped++;
+        rememberBlocked(c.id);
+        return done('skipped', lt('You blocked them'));
+      }
+      if (job.tradeWho === undefined) {
+        const s = await robloxGet('https://apis.roblox.com/user-settings-api/v1/user-settings/settings-and-options', job);
+        job.tradeWho = s.body && s.body.whoCanTradeWithMe ? s.body.whoCanTradeWithMe.currentValue : null;
+      }
+      if (job.tradeWho === 'AllUsers') {
+        job.skipped++;
+        rememberBlocked(c.id);
+        return done('skipped', lt('Can’t trade with them'));
+      }
+      done('failed', lt('Your privacy settings block it'));
+      return { stop: lt('Your privacy settings stop you from sending trades. Set Who can trade with me to Everyone in Roblox settings, then start again.') };
+    }
+
     async function tryOne(c, job, done) {
       const halt = () => {
         done('skipped', lt('Stopped'));
@@ -2784,7 +2816,7 @@
       if (job.stop) return halt();
       if (!ct.body) { job.skipped++; return done('skipped', lt('Couldn’t check if you can trade')); }
       if (!ct.body.canTrade) {
-        if (ct.body.status === 'SenderPrivacyTooStrict') { done('failed', lt('Your privacy settings block it')); return { stop: lt('Your privacy settings stop you from sending trades. Set Who can trade with me to Everyone in Roblox settings, then start again.') }; }
+        if (ct.body.status === 'SenderPrivacyTooStrict') return senderRefused(c, job, done);
         job.skipped++;
         rememberBlocked(c.id);
         return done('skipped', ct.body.status === 'UserPrivacyTooStrict' ? lt('Their privacy settings block trades') : lt('Can’t trade with them'));
@@ -2848,7 +2880,7 @@
       }
       const err = Array.isArray(d.errors) && d.errors[0] ? d.errors[0] : {};
       const code = Number(err.code);
-      if (code === 22 && err.field === 'sender') { done('failed', lt('Your privacy settings block it')); return { stop: lt('Your privacy settings stop you from sending trades. Set Who can trade with me to Everyone in Roblox settings, then start again.') }; }
+      if (code === 22 && err.field === 'sender') return senderRefused(c, job, done);
       if (code === 30) {
         await myPlus(job);
         if (job.plus !== false) {
