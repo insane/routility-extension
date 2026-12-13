@@ -790,6 +790,27 @@
     if (e.source === window && e.data && e.data.type === 'routility-sandbox-applied' && PAGE) location.reload();
   });
 
+  const RENDER_NOTES = {
+    busy: LT('Roblox is busy, trying again'),
+    failed: LT('Roblox couldn’t draw your avatar. Change something to try again.'),
+    invalid: LT('Roblox can’t draw this outfit. Take off the last item you added.'),
+  };
+  window.addEventListener('message', (e) => {
+    if (e.source !== window || !e.data || e.data.type !== 'routility-sandbox-render-state' || !PAGE) return;
+    const thumb = document.querySelector('#avatar-web-app .avatar-thumbnail');
+    if (!thumb) return;
+    let note = thumb.querySelector(':scope > .routility-sb-render-note');
+    const text = RENDER_NOTES[e.data.state];
+    if (!text) { note?.remove(); return; }
+    if (!note) {
+      note = el('div', 'routility-injected routility-sb-render-note text-caption-medium');
+      note.setAttribute('role', 'status');
+      thumb.appendChild(note);
+    }
+    note.classList.toggle('routility-sb-render-busy', e.data.state === 'busy');
+    note.textContent = lt(text);
+  });
+
   let queued = false;
   const tick = () => {
     queued = false;

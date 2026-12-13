@@ -4009,5 +4009,8 @@
  "Buy {n} items": {"other": "ซื้อ {n} ไอเทม"},
  "Get {n} items": {"other": "รับ {n} ไอเทม"},
  "{name} bundle": "บันเดิล {name}",
- "Only sold in the {name} bundle": "ขายเฉพาะในบันเดิล {name}"
+ "Only sold in the {name} bundle": "ขายเฉพาะในบันเดิล {name}",
+ "Roblox is busy, trying again": "Roblox ไม่ว่าง กำลังลองใหม่",
+ "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox วาดอวาตาร์ของคุณไม่ได้ ลองเปลี่ยนอะไรสักอย่างแล้วลองใหม่",
+ "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox วาดชุดนี้ไม่ได้ ถอดไอเทมล่าสุดที่คุณเพิ่มออก"
 }

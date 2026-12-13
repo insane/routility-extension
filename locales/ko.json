@@ -4009,5 +4009,8 @@
  "Buy {n} items": {"other": "아이템 {n}개 구매"},
  "Get {n} items": {"other": "아이템 {n}개 받기"},
  "{name} bundle": "{name} 번들",
- "Only sold in the {name} bundle": "{name} 번들에서만 판매해요"
+ "Only sold in the {name} bundle": "{name} 번들에서만 판매해요",
+ "Roblox is busy, trying again": "Roblox가 바빠서 다시 시도하는 중이에요",
+ "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox가 아바타를 그리지 못했어요. 무언가 바꿔서 다시 시도하세요.",
+ "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox가 이 코디를 그릴 수 없어요. 마지막으로 추가한 아이템을 벗으세요."
 }

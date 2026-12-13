@@ -4171,5 +4171,8 @@
  "Buy {n} items": {"other": "{n} eşya satın al"},
  "Get {n} items": {"other": "{n} eşya al"},
  "{name} bundle": "{name} paketi",
- "Only sold in the {name} bundle": "Yalnızca {name} paketinde satılıyor"
+ "Only sold in the {name} bundle": "Yalnızca {name} paketinde satılıyor",
+ "Roblox is busy, trying again": "Roblox meşgul, tekrar deneniyor",
+ "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox avatarını çizemedi. Tekrar denemek için bir şey değiştir.",
+ "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox bu kıyafeti çizemiyor. Son eklediğin eşyayı çıkar."
 }

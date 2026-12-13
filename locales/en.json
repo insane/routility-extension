@@ -4172,5 +4172,8 @@
  "Buy {n} items": {"one": "Buy {n} item", "other": "Buy {n} items"},
  "Get {n} items": {"one": "Get {n} item", "other": "Get {n} items"},
  "{name} bundle": "{name} bundle",
- "Only sold in the {name} bundle": "Only sold in the {name} bundle"
+ "Only sold in the {name} bundle": "Only sold in the {name} bundle",
+ "Roblox is busy, trying again": "Roblox is busy, trying again",
+ "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox couldn’t draw your avatar. Change something to try again.",
+ "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox can’t draw this outfit. Take off the last item you added."
 }

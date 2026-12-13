@@ -17225,3 +17225,29 @@ html.routility-trade-allow-wait .trade-row-list > .trades-header {
   display: flex;
   gap: 8px;
 }
+
+.routility-sb-render-note {
+  position: absolute;
+  left: 8px;
+  right: 60px;
+  bottom: 8px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: calc(8px * var(--routility-round, 1));
+  color: #f7f7f8;
+  background: rgba(18, 18, 21, 0.78);
+  pointer-events: none;
+}
+
+.routility-sb-render-busy::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: routility-outfit-pulse 1.2s ease-in-out infinite;
+}

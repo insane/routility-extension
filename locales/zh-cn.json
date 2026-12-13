@@ -4009,5 +4009,8 @@
  "Buy {n} items": {"other": "购买 {n} 件物品"},
  "Get {n} items": {"other": "获取 {n} 件物品"},
  "{name} bundle": "{name} 套装",
- "Only sold in the {name} bundle": "仅在 {name} 套装中出售"
+ "Only sold in the {name} bundle": "仅在 {name} 套装中出售",
+ "Roblox is busy, trying again": "Roblox 繁忙，正在重试",
+ "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox 无法绘制你的头像。改动一下再试。",
+ "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox 无法绘制这套服装。请取下你最后添加的物品。"
 }

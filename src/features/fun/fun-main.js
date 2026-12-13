@@ -2235,6 +2235,7 @@
   }
 
   const sbRenders = new Map();
+  let sbRenderSeq = 0;
   async function sbRender(size, type) {
     await sbReady();
     if (!sb || !Array.isArray(sb.assets)) return null;
@@ -2246,25 +2247,35 @@
     };
     const key = type + '|' + size + '|' + JSON.stringify(avatarDefinition);
     if (sbRenders.has(key)) return sbRenders.get(key);
+    const seq = ++sbRenderSeq;
+    const note = (state) => { if (seq === sbRenderSeq) window.postMessage({ type: 'routility-sandbox-render-state', state }, ORIGIN); };
     const job = (async () => {
       const body = JSON.stringify({ thumbnailConfig: { thumbnailId: (avatarDefinition.assets[0] && avatarDefinition.assets[0].id) || 1, thumbnailType: type, size }, avatarDefinition });
+      let busy = 0;
       for (let i = 0; i < 25; i++) {
         let res;
         try {
           res = await oFetch.call(window, 'https://avatar.roblox.com/v1/avatar/render', { method: 'POST', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, renderToken ? { 'x-csrf-token': renderToken } : {}), body });
         } catch {
-          return null;
+          res = null;
         }
-        if (res.status === 403 && res.headers.get('x-csrf-token')) {
+        if (res && res.status === 403 && res.headers.get('x-csrf-token')) {
           renderToken = res.headers.get('x-csrf-token');
           continue;
         }
+        if (!res || res.status === 429 || res.status >= 500) {
+          if (++busy > 5) { note('failed'); return null; }
+          note('busy');
+          await new Promise(r => setTimeout(r, 1500 * busy));
+          continue;
+        }
         const d = res.ok ? await res.json().catch(() => null) : null;
-        if (!d) return null;
-        if (d.state === 'Completed' && d.imageUrl) return d.imageUrl;
-        if (d.state && d.state !== 'Pending') return null;
+        if (!d) { note(res.status === 400 ? 'invalid' : 'failed'); return null; }
+        if (d.state === 'Completed' && d.imageUrl) { note('ok'); return d.imageUrl; }
+        if (d.state && d.state !== 'Pending') { note('failed'); return null; }
         await new Promise(r => setTimeout(r, 1000));
       }
+      note('failed');
       return null;
     })();
     sbRenders.set(key, job);

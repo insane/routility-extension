@@ -4496,5 +4496,8 @@
  "Buy {n} items": {"one": "Kup {n} przedmiot", "few": "Kup {n} przedmioty", "many": "Kup {n} przedmiotów", "other": "Kup {n} przedmiotu"},
  "Get {n} items": {"one": "Zdobądź {n} przedmiot", "few": "Zdobądź {n} przedmioty", "many": "Zdobądź {n} przedmiotów", "other": "Zdobądź {n} przedmiotu"},
  "{name} bundle": "Pakiet {name}",
- "Only sold in the {name} bundle": "Sprzedawane tylko w pakiecie {name}"
+ "Only sold in the {name} bundle": "Sprzedawane tylko w pakiecie {name}",
+ "Roblox is busy, trying again": "Roblox jest zajęty, ponawiam",
+ "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox nie narysował twojego awatara. Zmień coś, aby spróbować ponownie.",
+ "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox nie może narysować tego stroju. Zdejmij ostatnio dodany przedmiot."
 }

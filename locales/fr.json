@@ -4172,5 +4172,8 @@
  "Buy {n} items": {"one": "Acheter {n} article", "other": "Acheter {n} articles"},
  "Get {n} items": {"one": "Obtenir {n} article", "other": "Obtenir {n} articles"},
  "{name} bundle": "Lot {name}",
- "Only sold in the {name} bundle": "Vendu uniquement dans le lot {name}"
+ "Only sold in the {name} bundle": "Vendu uniquement dans le lot {name}",
+ "Roblox is busy, trying again": "Roblox est occupé, nouvel essai",
+ "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox n’a pas pu dessiner ton avatar. Change quelque chose pour réessayer.",
+ "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox ne peut pas dessiner cette tenue. Retire le dernier article ajouté."
 }

@@ -4172,5 +4172,8 @@
  "Buy {n} items": {"one": "Comprar {n} item", "other": "Comprar {n} itens"},
  "Get {n} items": {"one": "Pegar {n} item", "other": "Pegar {n} itens"},
  "{name} bundle": "Pacote {name}",
- "Only sold in the {name} bundle": "Vendido só no pacote {name}"
+ "Only sold in the {name} bundle": "Vendido só no pacote {name}",
+ "Roblox is busy, trying again": "O Roblox está ocupado, tentando de novo",
+ "Roblox couldn’t draw your avatar. Change something to try again.": "O Roblox não conseguiu desenhar seu avatar. Mude algo para tentar de novo.",
+ "Roblox can’t draw this outfit. Take off the last item you added.": "O Roblox não consegue desenhar este visual. Tire o último item que você adicionou."
 }
