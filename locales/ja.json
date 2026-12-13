@@ -3998,5 +3998,12 @@
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "自分のアイテムを1つ以上選び、欲しいアイテムを1つ以上、相手のアイテムの価値範囲、または上乗せを求めるを設定してください。Robloxのトレードには両側にアイテムが必要です。",
  "Adds to {pct}": "{pct}まで上乗せ",
  "Nothing of theirs adds up to your Upgrade %": "相手のアイテムでアップグレード %に届きません",
- "You’re in the official RoUtility community on Roblox.": "Roblox の公式 RoUtility コミュニティに参加しています。"
+ "You’re in the official RoUtility community on Roblox.": "Roblox の公式 RoUtility コミュニティに参加しています。",
+ "Try in Sandbox": "Sandboxで試す",
+ "Opens this outfit in Sandbox Mode, without changing your real avatar": "本当のアバターを変えずに、このコーデをSandboxモードで開きます",
+ "Opens Avatar Sandbox wearing {n} of the {total} items, as many as Roblox lets us send": "Robloxが送れる上限の{total}個中{n}個を着てAvatar Sandboxを開きます",
+ "Opens Avatar Sandbox wearing this outfit": "このコーデでAvatar Sandboxを開きます",
+ "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "このコーデのリミテッドのRoUtility価値（未評価のアイテムはRAPで計算）",
+ "Recent average price of the limiteds in this outfit": "このコーデのリミテッドの最近の平均価格",
+ "RoUtility USD price of the limiteds in this outfit": "このコーデのリミテッドのRoUtility USD価格"
 }

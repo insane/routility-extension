@@ -203,5 +203,15 @@
     }
   });
 
-  window.RoUtilityTryOn = { setup, setupBundle, teardown, launch: (join) => window.postMessage({ type: 'routility-try-game', placeId: join.placeId, launchData: join.launchData }, location.origin) };
+  function gameItems(assets) {
+    const body = (n) => (n >= 27 && n <= 31 ? 1 : 0);
+    const list = assets.filter(a => IN_GAME.has(Number(a.type))).sort((x, y) => body(Number(x.type)) - body(Number(y.type)));
+    const ids = [];
+    for (const a of list) if (JSON.stringify({ v: 1, a: ids.concat(Number(a.id)) }).length <= 200) ids.push(Number(a.id));
+    return { ids, total: list.length };
+  }
+
+  const launch = (join) => window.postMessage({ type: 'routility-try-game', placeId: join.placeId, launchData: join.launchData }, location.origin);
+
+  window.RoUtilityTryOn = { setup, setupBundle, teardown, launch, gameItems, launchItems: (ids) => launch({ placeId: GAME_PLACE, launchData: JSON.stringify({ v: 1, a: ids }) }) };
 })();

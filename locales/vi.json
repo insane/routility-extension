@@ -3998,5 +3998,12 @@
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Chọn ít nhất một vật phẩm của bạn, và ít nhất một vật phẩm bạn muốn, một khoảng giá trị cho vật phẩm của họ, hoặc Đòi đồ thêm. Roblox cần vật phẩm ở mỗi bên giao dịch.",
  "Adds to {pct}": "Đồ thêm đến {pct}",
  "Nothing of theirs adds up to your Upgrade %": "Đồ của họ không đủ đến mức Nâng cấp % của bạn",
- "You’re in the official RoUtility community on Roblox.": "Bạn đang ở trong cộng đồng RoUtility chính thức trên Roblox."
+ "You’re in the official RoUtility community on Roblox.": "Bạn đang ở trong cộng đồng RoUtility chính thức trên Roblox.",
+ "Try in Sandbox": "Thử trong Sandbox",
+ "Opens this outfit in Sandbox Mode, without changing your real avatar": "Mở trang phục này ở Chế độ Sandbox mà không đổi avatar thật của bạn",
+ "Opens Avatar Sandbox wearing {n} of the {total} items, as many as Roblox lets us send": "Mở Avatar Sandbox với {n} trên {total} vật phẩm, nhiều nhất Roblox cho gửi",
+ "Opens Avatar Sandbox wearing this outfit": "Mở Avatar Sandbox với trang phục này",
+ "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "Giá trị RoUtility của các limited trong trang phục này, dùng RAP cho vật phẩm chưa được định giá",
+ "Recent average price of the limiteds in this outfit": "Giá trung bình gần đây của các limited trong trang phục này",
+ "RoUtility USD price of the limiteds in this outfit": "Giá USD RoUtility của các limited trong trang phục này"
 }

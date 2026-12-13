@@ -4160,5 +4160,12 @@
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "En az bir eşyanı seç, ve en az bir istediğin eşya, onların eşyaları için bir değer aralığı ya da Ek iste seç. Roblox bir takasın her iki tarafında da eşya ister.",
  "Adds to {pct}": "{pct} için ekler",
  "Nothing of theirs adds up to your Upgrade %": "Onların eşyaları Yükseltme %'ne ulaşmıyor",
- "You’re in the official RoUtility community on Roblox.": "Roblox’taki resmi RoUtility topluluğundasın."
+ "You’re in the official RoUtility community on Roblox.": "Roblox’taki resmi RoUtility topluluğundasın.",
+ "Try in Sandbox": "Sandbox’ta Dene",
+ "Opens this outfit in Sandbox Mode, without changing your real avatar": "Bu kıyafeti gerçek avatarını değiştirmeden Sandbox Modu’nda açar",
+ "Opens Avatar Sandbox wearing {n} of the {total} items, as many as Roblox lets us send": "Avatar Sandbox’ı {total} eşyadan {n} tanesiyle açar, Roblox’un göndermemize izin verdiği kadar",
+ "Opens Avatar Sandbox wearing this outfit": "Avatar Sandbox’ı bu kıyafetle açar",
+ "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "Bu kıyafetteki limitedlerin RoUtility Değeri, henüz değerlemediğimiz eşyalar için RAP ile",
+ "Recent average price of the limiteds in this outfit": "Bu kıyafetteki limitedlerin yakın tarihli ortalama fiyatı",
+ "RoUtility USD price of the limiteds in this outfit": "Bu kıyafetteki limitedlerin RoUtility USD fiyatı"
 }

@@ -1745,5 +1745,5 @@
     watchPin();
   }
 
-  window.RoUtilityAvatar = { setup, setupWearing, setupRig, setupRemember, teardown };
+  window.RoUtilityAvatar = { setup, setupWearing, setupRig, setupRemember, teardown, plusPct: () => { plusOff(); return plusJob; }, buyMenu };
 })();

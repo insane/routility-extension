@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { el, formatNumber, verifiedBadge, json } = window.RoUtilityUI;
+  const { el, formatNumber, formatUSD, verifiedBadge, json } = window.RoUtilityUI;
   const { lt, ltn, LT } = window.RoUtilityI18n;
   const STATE_LAYER = 'absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)] group-disabled/interactable:bg-none';
   let settings = {};
@@ -2906,11 +2906,16 @@
     async function openOutfit(o) {
       const { body, sub } = modal(o.name, lt('Loading outfit'));
       const grid = el('div', 'routility-outfit-detail');
+      const side = el('div', 'routility-outfit-side');
       const big = el('div', 'routility-outfit-big');
       big.appendChild(img(o.thumb && o.thumb !== 'none' && o.thumb !== 'blocked' ? o.thumb : ''));
+      const card = el('div', 'routility-av-worth routility-outfit-worth');
+      card.append(el('span', 'routility-outfit-card-sk'), el('span', 'routility-outfit-card-sk routility-outfit-card-sk-big'), el('span', 'routility-outfit-card-sk'));
+      const acts = el('div', 'routility-outfit-acts');
+      side.append(big, card, acts);
       const items = el('ul', 'routility-outfit-items');
       for (let i = 0; i < 6; i++) items.appendChild(el('li', 'routility-outfit-item routility-outfit-item-sk'));
-      grid.append(big, items);
+      grid.append(side, items);
       body.appendChild(grid);
       const [d, t] = await Promise.all([
         bigJson(`https://avatar.roblox.com/v1/outfits/${o.id}/details`),
@@ -2922,7 +2927,8 @@
       const assets = (d && d.assets) || [];
       sub.textContent = d ? `${ltn(assets.length, '{n} item', '{n} items', { n: formatNumber(assets.length) })}${d.playerAvatarType ? ', ' + d.playerAvatarType : ''}` : lt('Roblox didn’t send this outfit');
       items.textContent = '';
-      if (!assets.length) return;
+      if (!assets.length) { card.remove(); return; }
+      outfitActions(acts, o, assets);
       const at = {};
       for (let i = 0; i < assets.length; i += 100) {
         const r = await bigJson(`https://thumbnails.roblox.com/v1/assets?assetIds=${assets.slice(i, i + 100).map(a => a.id).join(',')}&size=110x110&format=Webp&returnPolicy=PlaceHolder`);
@@ -2945,22 +2951,150 @@
         li.append(link, sale);
         items.appendChild(li);
       }
-      const [info, owned] = await Promise.all([catalogInfo(assets.map(a => a.id)), ownedSet(assets.map(a => a.id))]);
+      const ids = assets.map(a => a.id);
+      const ownedJob = ownedSet(ids);
+      const info = await catalogInfo(ids);
+      if (!body.isConnected) return;
+      if (!info) {
+        for (const a of assets) sales[String(a.id)].textContent = '';
+        card.remove();
+        return;
+      }
+      for (const a of assets) paintSale(sales[String(a.id)], a.id, info[String(a.id)]);
+      const owned = await ownedJob;
       if (!body.isConnected) return;
       for (const a of assets) paintSale(sales[String(a.id)], a.id, info[String(a.id)], owned.has(String(a.id)));
+      paintCard(card, assets, info, owned);
+    }
+
+    function saleOf(d) {
+      const limited = !!d && (d.itemRestrictions || []).some(r => /Limited|Collectible/.test(r));
+      const resale = limited ? Number(d.lowestResalePrice || d.lowestPrice) || 0 : 0;
+      const price = d && !d.isOffSale && d.priceStatus !== 'Off Sale' ? Number(d.price) || 0 : 0;
+      const free = !!d && !d.isOffSale && (d.priceStatus === 'Free' || (d.price === 0 && !limited));
+      return { limited, robux: resale || price, free };
+    }
+
+    const brief = (n, k) => {
+      for (const [d, u] of [[1e9, 'B'], [1e6, 'M']].concat(k ? [[1e3, 'K']] : [])) if (n >= d) return (Math.floor(n / d * 10) / 10).toString().replace(/\.0$/, '') + u;
+      return formatNumber(Math.round(n));
+    };
+
+    async function paintCard(card, assets, info, owned) {
+      const UI = window.RoUtilityUI;
+      const ids = assets.map(a => String(a.id));
+      const values = settings.avatarWearingValues !== false;
+      const found = values ? await UI.prices(ids.map(id => 'id:' + id)).catch(() => []) : [];
+      if (!card.isConnected) return;
+      const pr = ids.map((id, i) => (found || [])[i] || null);
+      const rap = pr.reduce((s, x) => s + (x?.rap || 0), 0);
+      const usd = pr.reduce((s, x) => s + (x?.usd || 0), 0);
+      card.textContent = '';
+      if (values && (rap > 0 || usd > 0)) {
+        const showValue = UI.shows('Avatar').value;
+        const worth = showValue ? pr.reduce((s, x) => s + (UI.itemValue(x) || x?.rap || 0), 0) : rap;
+        card.appendChild(el('span', 'text-secondary font-caption-body', lt('Outfit Worth')));
+        const big = el('div', 'routility-av-worth-big');
+        big.dataset.rtTip = showValue ? lt('RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet') : lt('Recent average price of the limiteds in this outfit');
+        let icon;
+        if (showValue) {
+          icon = el('img', 'routility-logo');
+          icon.src = chrome.runtime.getURL('assets/icons/logo.png');
+          icon.alt = '';
+        } else {
+          icon = el('span', 'icon-robux-16x16');
+        }
+        big.append(icon, el('span', null, formatNumber(Math.round(worth))));
+        card.appendChild(big);
+        const row = el('div', 'routility-av-worth-row font-caption-body');
+        const part = (ic, text, tip) => {
+          const s = el('span', 'routility-av-worth-part');
+          s.dataset.rtTip = tip;
+          s.append(ic, el('span', null, text));
+          return s;
+        };
+        if (showValue) row.appendChild(part(el('span', 'icon-robux-16x16'), brief(rap, true) + ' ' + lt('RAP'), lt('Recent average price of the limiteds in this outfit')));
+        row.appendChild(part(UI.usdIcon('routility-logo'), formatUSD(usd), lt('RoUtility USD price of the limiteds in this outfit')));
+        card.appendChild(row);
+      }
+      const pct = window.RoUtilityAvatar && window.RoUtilityAvatar.plusPct ? await window.RoUtilityAvatar.plusPct() : 0;
+      if (!card.isConnected) return;
+      const own = ownPart(assets, info, owned, !card.childElementCount, pct);
+      if (own) card.appendChild(own);
+      if (!card.childElementCount) card.remove();
+    }
+
+    function ownPart(assets, info, owned, first, pct) {
+      const signedIn = !!document.querySelector('meta[name="user-data"]')?.dataset.userid;
+      const av = window.RoUtilityAvatar || {};
+      let off = 0;
+      let mine = 0;
+      const need = [];
+      for (const a of assets) {
+        if (owned.has(String(a.id))) { mine++; continue; }
+        const s = saleOf(info[String(a.id)]);
+        if (!s.robux && !s.free) { off++; continue; }
+        const pay = !s.limited && pct ? Math.round(s.robux * (100 - pct) / 100) : s.robux;
+        need.push({ id: a.id, name: a.name, full: s.robux, pay });
+      }
+      const box = el('div', 'routility-av-worth-own-box');
+      const row = el('div', 'routility-av-worth-own font-caption-body' + (first ? ' routility-outfit-own-first' : ''));
+      if (signedIn) row.appendChild(el('span', 'content-default', lt('You own {n} of {total}', { n: formatNumber(mine), total: formatNumber(assets.length) })));
+      if (off) row.appendChild(el('span', 'content-muted', ltn(off, '{n} off sale', '{n} off sale', { n: formatNumber(off) })));
+      if (row.childElementCount) box.appendChild(row);
+      if (!signedIn || !need.length) return box.childElementCount ? box : null;
+      const total = need.reduce((s, x) => s + x.pay, 0);
+      const before = need.reduce((s, x) => s + x.full, 0);
+      const wrap = el('div', 'routility-av-buy');
+      const btn = el('button', 'foundation-web-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center justify-between stroke-none select-none radius-medium text-label-medium height-1000 padding-x-medium bg-action-emphasis content-action-emphasis width-full routility-av-buy-btn');
+      btn.type = 'button';
+      btn.setAttribute('aria-haspopup', 'menu');
+      const price = el('span', 'flex items-center gap-xsmall');
+      if (total > 0) price.appendChild(el('span', 'grow-0 shrink-0 basis-auto icon icon-regular-robux size-[var(--icon-size-small)]'));
+      price.appendChild(el('span', null, total > 0 ? brief(total) : lt('Free')));
+      const label = total > 0 ? ltn(need.length, 'Buy the {n} you don’t own', 'Buy the {n} you don’t own', { n: formatNumber(need.length) }) : ltn(need.length, 'Get the {n} you don’t own', 'Get the {n} you don’t own', { n: formatNumber(need.length) });
+      btn.append(el('span', 'text-no-wrap', label), price);
+      btn.addEventListener('click', () => av.buyMenu && av.buyMenu(btn, need));
+      wrap.appendChild(btn);
+      box.appendChild(wrap);
+      if (before > total) {
+        const note = el('div', 'flex items-center gap-xsmall content-muted font-caption-body routility-av-buy-plus');
+        note.append(el('span', 'grow-0 shrink-0 basis-auto icon icon-regular-robux size-[var(--icon-size-small)]'), el('s', null, brief(before)), el('span', null, lt('{pct}% off with Roblox Plus', { pct })));
+        box.appendChild(note);
+      }
+      return box;
+    }
+
+    function outfitActions(acts, o, assets) {
+      const BTN = 'foundation-web-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center justify-center stroke-none padding-y-none select-none radius-medium text-label-medium height-1000 padding-x-medium bg-action-standard content-action-standard width-full routility-outfit-act';
+      if (settings.avatarSandbox !== false) {
+        const a = el('a', BTN, lt('Try in Sandbox'));
+        a.href = `https://www.roblox.com/my/avatar?sandbox&outfit=${o.id}`;
+        a.dataset.rtTip = lt('Opens this outfit in Sandbox Mode, without changing your real avatar');
+        acts.appendChild(a);
+      }
+      const tryOn = window.RoUtilityTryOn;
+      const game = settings.tryInGame !== false && tryOn && tryOn.gameItems ? tryOn.gameItems(assets.map(a => ({ id: a.id, type: a.assetType && a.assetType.id }))) : null;
+      if (game && game.ids.length) {
+        const b = el('button', BTN, lt('Try In-Game'));
+        b.type = 'button';
+        b.dataset.rtTip = game.ids.length < game.total
+          ? lt('Opens Avatar Sandbox wearing {n} of the {total} items, as many as Roblox lets us send', { n: formatNumber(game.ids.length), total: formatNumber(game.total) })
+          : lt('Opens Avatar Sandbox wearing this outfit');
+        b.addEventListener('click', () => tryOn.launchItems(game.ids));
+        acts.appendChild(b);
+      }
+      if (!acts.childElementCount) acts.remove();
     }
 
     function paintSale(box, id, d, mine) {
       box.textContent = '';
-      const limited = d && (d.itemRestrictions || []).some(r => /Limited|Collectible/.test(r));
-      const resale = limited ? Number(d.lowestResalePrice || d.lowestPrice) || 0 : 0;
-      const price = d && !d.isOffSale && d.priceStatus !== 'Off Sale' ? Number(d.price) || 0 : 0;
-      const free = d && !d.isOffSale && (d.priceStatus === 'Free' || (d.price === 0 && !limited));
-      const robux = resale || price;
+      const { limited, robux, free } = saleOf(d);
       const line = el('span', 'routility-outfit-price');
       if (robux) line.append(el('span', 'icon-robux-16x16'), el('span', 'text-robux-tile', formatNumber(robux)));
       else line.appendChild(el('span', 'text-label content-muted', free ? lt('Free') : lt('Off Sale')));
       box.appendChild(line);
+      if (mine === undefined) return;
       if (mine) {
         box.appendChild(el('span', 'routility-outfit-owned text-caption-medium', lt('Owned')));
         return;
@@ -2975,20 +3109,22 @@
     let catalogCsrf = '';
     async function catalogInfo(ids) {
       const out = {};
+      let got = false;
       for (let i = 0; i < ids.length; i += 100) {
         const body = JSON.stringify({ items: ids.slice(i, i + 100).map(id => ({ itemType: 'Asset', id: Number(id) })) });
-        for (let t = 0; t < 3; t++) {
+        for (let t = 0; t < 4; t++) {
           try {
             const r = await fetch('https://catalog.roblox.com/v1/catalog/items/details', { method: 'POST', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, catalogCsrf ? { 'x-csrf-token': catalogCsrf } : {}), body });
             if (r.status === 403 && r.headers.get('x-csrf-token')) { catalogCsrf = r.headers.get('x-csrf-token'); continue; }
-            if (r.ok) for (const x of (await r.json()).data || []) out[String(x.id)] = x;
+            if (r.status === 429) { await new Promise(res => setTimeout(res, 1500 * (t + 1))); continue; }
+            if (r.ok) { got = true; for (const x of (await r.json()).data || []) out[String(x.id)] = x; }
             break;
           } catch {
             break;
           }
         }
       }
-      return out;
+      return got ? out : null;
     }
 
     async function ownedSet(ids) {

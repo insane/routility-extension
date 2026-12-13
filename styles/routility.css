@@ -9814,6 +9814,49 @@ a.routility-bot-card:hover {
   display: block;
 }
 
+.routility-outfit-side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 260px;
+}
+
+html .routility-outfit-worth {
+  margin: 0;
+}
+
+.routility-av-worth-own.routility-outfit-own-first {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.routility-outfit-card-sk {
+  width: 55%;
+  height: 12px;
+  margin: 2px 0;
+  border-radius: calc(6px * var(--routility-round, 1));
+  background: var(--color-shift-300, rgba(208, 217, 251, 0.12));
+  animation: routility-outfit-pulse 1.2s ease-in-out infinite;
+}
+
+.routility-outfit-card-sk-big {
+  width: 40%;
+  height: 22px;
+}
+
+.routility-outfit-acts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+a.routility-outfit-act:hover {
+  text-decoration: none;
+}
+
 .routility-outfit-items {
   list-style: none;
   margin: 0;
@@ -9881,6 +9924,10 @@ a.routility-outfit-item:hover {
     width: 100%;
     height: auto;
     aspect-ratio: 1;
+  }
+  .routility-outfit-side {
+    position: static;
+    width: 100%;
   }
 }
 

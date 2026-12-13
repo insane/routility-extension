@@ -4161,5 +4161,12 @@
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.",
  "Adds to {pct}": "Adds to {pct}",
  "Nothing of theirs adds up to your Upgrade %": "Nothing of theirs adds up to your Upgrade %",
- "You’re in the official RoUtility community on Roblox.": "You’re in the official RoUtility community on Roblox."
+ "You’re in the official RoUtility community on Roblox.": "You’re in the official RoUtility community on Roblox.",
+ "Try in Sandbox": "Try in Sandbox",
+ "Opens this outfit in Sandbox Mode, without changing your real avatar": "Opens this outfit in Sandbox Mode, without changing your real avatar",
+ "Opens Avatar Sandbox wearing {n} of the {total} items, as many as Roblox lets us send": "Opens Avatar Sandbox wearing {n} of the {total} items, as many as Roblox lets us send",
+ "Opens Avatar Sandbox wearing this outfit": "Opens Avatar Sandbox wearing this outfit",
+ "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet",
+ "Recent average price of the limiteds in this outfit": "Recent average price of the limiteds in this outfit",
+ "RoUtility USD price of the limiteds in this outfit": "RoUtility USD price of the limiteds in this outfit"
 }

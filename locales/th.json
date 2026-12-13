@@ -3998,5 +3998,12 @@
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "เลือกไอเทมของคุณอย่างน้อยหนึ่งชิ้น และไอเทมที่ต้องการอย่างน้อยหนึ่งชิ้น ช่วงมูลค่าไอเทมของเขา หรือ ขอของแถม Roblox ต้องมีไอเทมทั้งสองฝั่งของเทรด",
  "Adds to {pct}": "ของแถมถึง {pct}",
  "Nothing of theirs adds up to your Upgrade %": "ไอเทมของเขารวมไม่ถึง อัปเกรด % ของคุณ",
- "You’re in the official RoUtility community on Roblox.": "คุณอยู่ในคอมมูนิตี้ RoUtility อย่างเป็นทางการบน Roblox แล้ว"
+ "You’re in the official RoUtility community on Roblox.": "คุณอยู่ในคอมมูนิตี้ RoUtility อย่างเป็นทางการบน Roblox แล้ว",
+ "Try in Sandbox": "ลองใน Sandbox",
+ "Opens this outfit in Sandbox Mode, without changing your real avatar": "เปิดชุดนี้ในโหมด Sandbox โดยไม่เปลี่ยนอวาตาร์จริงของคุณ",
+ "Opens Avatar Sandbox wearing {n} of the {total} items, as many as Roblox lets us send": "เปิด Avatar Sandbox โดยสวมไอเทม {n} จาก {total} ชิ้น เท่าที่ Roblox ให้ส่งได้",
+ "Opens Avatar Sandbox wearing this outfit": "เปิด Avatar Sandbox โดยสวมชุดนี้",
+ "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "มูลค่า RoUtility ของลิมิเต็ดในชุดนี้ โดยใช้ RAP สำหรับไอเทมที่เรายังไม่ได้ประเมิน",
+ "Recent average price of the limiteds in this outfit": "ราคาเฉลี่ยล่าสุดของลิมิเต็ดในชุดนี้",
+ "RoUtility USD price of the limiteds in this outfit": "ราคา USD ของ RoUtility สำหรับลิมิเต็ดในชุดนี้"
 }

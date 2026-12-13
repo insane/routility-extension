@@ -3998,5 +3998,12 @@
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "至少选一件你的物品，并且至少选一件想要的物品、对方物品的价值范围，或索要加码。Roblox 要求交易两边都有物品。",
  "Adds to {pct}": "加码到 {pct}",
  "Nothing of theirs adds up to your Upgrade %": "对方的物品凑不到你的升级 %",
- "You’re in the official RoUtility community on Roblox.": "你已加入 Roblox 上的 RoUtility 官方社区。"
+ "You’re in the official RoUtility community on Roblox.": "你已加入 Roblox 上的 RoUtility 官方社区。",
+ "Try in Sandbox": "在 Sandbox 中试穿",
+ "Opens this outfit in Sandbox Mode, without changing your real avatar": "在 Sandbox 模式中打开这套服装，不会改变你的真实头像",
+ "Opens Avatar Sandbox wearing {n} of the {total} items, as many as Roblox lets us send": "打开 Avatar Sandbox 并穿上 {total} 件中的 {n} 件，这是 Roblox 允许传送的上限",
+ "Opens Avatar Sandbox wearing this outfit": "穿着这套服装打开 Avatar Sandbox",
+ "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "这套服装中限量物品的 RoUtility 价值，未估值的物品按 RAP 计算",
+ "Recent average price of the limiteds in this outfit": "这套服装中限量物品的近期平均价格",
+ "RoUtility USD price of the limiteds in this outfit": "这套服装中限量物品的 RoUtility 美元价格"
 }

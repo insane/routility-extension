@@ -4487,5 +4487,12 @@
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Выбери хотя бы один свой предмет, и хотя бы один нужный предмет, диапазон ценности их предметов или «Просить добавки». Roblox нужен предмет с каждой стороны трейда.",
  "Adds to {pct}": "Добавки до {pct}",
  "Nothing of theirs adds up to your Upgrade %": "Их предметов не хватает до твоего апгрейда, %",
- "You’re in the official RoUtility community on Roblox.": "Ты состоишь в официальном сообществе RoUtility в Roblox."
+ "You’re in the official RoUtility community on Roblox.": "Ты состоишь в официальном сообществе RoUtility в Roblox.",
+ "Try in Sandbox": "Примерить в песочнице",
+ "Opens this outfit in Sandbox Mode, without changing your real avatar": "Открывает этот образ в режиме песочницы, не меняя твой настоящий аватар",
+ "Opens Avatar Sandbox wearing {n} of the {total} items, as many as Roblox lets us send": "Открывает Avatar Sandbox с {n} из {total} вещей, сколько Roblox позволяет передать",
+ "Opens Avatar Sandbox wearing this outfit": "Открывает Avatar Sandbox в этом образе",
+ "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "Ценность RoUtility лимитед в этом образе, с RAP для вещей, которые мы ещё не оценили",
+ "Recent average price of the limiteds in this outfit": "Недавняя средняя цена лимитед в этом образе",
+ "RoUtility USD price of the limiteds in this outfit": "Цена RoUtility в USD для лимитед в этом образе"
 }

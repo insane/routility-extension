@@ -4161,5 +4161,12 @@
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Escolha pelo menos um dos seus itens, e pelo menos um item que você quer, uma faixa de valor para os itens deles, ou Pedir extras. O Roblox precisa de um item em cada lado da troca.",
  "Adds to {pct}": "Extras até {pct}",
  "Nothing of theirs adds up to your Upgrade %": "Nada deles chega ao seu Upgrade %",
- "You’re in the official RoUtility community on Roblox.": "Você está na comunidade oficial do RoUtility no Roblox."
+ "You’re in the official RoUtility community on Roblox.": "Você está na comunidade oficial do RoUtility no Roblox.",
+ "Try in Sandbox": "Testar no Sandbox",
+ "Opens this outfit in Sandbox Mode, without changing your real avatar": "Abre este visual no Modo Sandbox sem mudar seu avatar real",
+ "Opens Avatar Sandbox wearing {n} of the {total} items, as many as Roblox lets us send": "Abre o Avatar Sandbox com {n} dos {total} itens, o máximo que o Roblox deixa enviar",
+ "Opens Avatar Sandbox wearing this outfit": "Abre o Avatar Sandbox com este visual",
+ "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "Valor RoUtility dos limiteds deste visual, contando o RAP dos itens que ainda não avaliamos",
+ "Recent average price of the limiteds in this outfit": "Preço médio recente dos limiteds deste visual",
+ "RoUtility USD price of the limiteds in this outfit": "Preço em USD da RoUtility dos limiteds deste visual"
 }

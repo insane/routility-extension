@@ -3998,5 +3998,12 @@
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Pilih minimal satu itemmu, dan minimal satu item yang kamu mau, rentang value untuk item mereka, atau Minta tambahan. Roblox butuh item di tiap sisi trade.",
  "Adds to {pct}": "Tambahan sampai {pct}",
  "Nothing of theirs adds up to your Upgrade %": "Tidak ada item mereka yang mencapai Upgrade %",
- "You’re in the official RoUtility community on Roblox.": "Kamu ada di komunitas resmi RoUtility di Roblox."
+ "You’re in the official RoUtility community on Roblox.": "Kamu ada di komunitas resmi RoUtility di Roblox.",
+ "Try in Sandbox": "Coba di Sandbox",
+ "Opens this outfit in Sandbox Mode, without changing your real avatar": "Membuka outfit ini di Mode Sandbox tanpa mengubah avatar aslimu",
+ "Opens Avatar Sandbox wearing {n} of the {total} items, as many as Roblox lets us send": "Membuka Avatar Sandbox dengan {n} dari {total} item, sebanyak yang diizinkan Roblox",
+ "Opens Avatar Sandbox wearing this outfit": "Membuka Avatar Sandbox dengan outfit ini",
+ "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "Nilai RoUtility dari limited di outfit ini, memakai RAP untuk item yang belum kami nilai",
+ "Recent average price of the limiteds in this outfit": "Harga rata-rata terbaru dari limited di outfit ini",
+ "RoUtility USD price of the limiteds in this outfit": "Harga USD RoUtility dari limited di outfit ini"
 }

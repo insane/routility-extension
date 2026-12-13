@@ -462,7 +462,23 @@
         "https://www.roblox.com/pt/bundles/*",
         "https://www.roblox.com/th/bundles/*",
         "https://www.roblox.com/tr/bundles/*",
-        "https://www.roblox.com/vi/bundles/*"
+        "https://www.roblox.com/vi/bundles/*",
+        "https://www.roblox.com/users/*",
+        "https://www.roblox.com/ar/users/*",
+        "https://www.roblox.com/de/users/*",
+        "https://www.roblox.com/es/users/*",
+        "https://www.roblox.com/fr/users/*",
+        "https://www.roblox.com/hi/users/*",
+        "https://www.roblox.com/id/users/*",
+        "https://www.roblox.com/it/users/*",
+        "https://www.roblox.com/ja/users/*",
+        "https://www.roblox.com/ko/users/*",
+        "https://www.roblox.com/nl/users/*",
+        "https://www.roblox.com/pl/users/*",
+        "https://www.roblox.com/pt/users/*",
+        "https://www.roblox.com/th/users/*",
+        "https://www.roblox.com/tr/users/*",
+        "https://www.roblox.com/vi/users/*"
       ],
       "js": [
         "src/features/avatar/launch-main.js"
