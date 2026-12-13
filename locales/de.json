@@ -4173,6 +4173,7 @@
  "Get {n} items": {"one": "{n} Item holen", "other": "{n} Items holen"},
  "{name} bundle": "Bundle {name}",
  "Only sold in the {name} bundle": "Nur im Bundle {name} erhältlich",
+ "Back to all outfits": "Zurück zu allen Outfits",
  "Roblox is busy, trying again": "Roblox ist ausgelastet, neuer Versuch",
  "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox konnte deinen Avatar nicht zeichnen. Ändere etwas, um es erneut zu versuchen.",
  "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox kann dieses Outfit nicht zeichnen. Zieh das zuletzt hinzugefügte Item aus."

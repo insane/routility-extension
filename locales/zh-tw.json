@@ -4010,6 +4010,7 @@
  "Get {n} items": {"other": "取得 {n} 件物品"},
  "{name} bundle": "{name} 套裝",
  "Only sold in the {name} bundle": "僅在 {name} 套裝中販售",
+ "Back to all outfits": "返回所有服裝",
  "Roblox is busy, trying again": "Roblox 忙碌中，正在重試",
  "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox 無法繪製你的頭像。改動一下再試。",
  "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox 無法繪製這套服裝。請取下你最後加入的物品。"

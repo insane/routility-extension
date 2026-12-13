@@ -3158,3 +3158,16 @@ html.routility-2017 .routility-classic .routility-classic-friends .routility-cla
   height: auto !important;
   margin-bottom: 0 !important;
 }
+
+html.routility-2017:not(.routility-2020) .routility-av-buy .routility-av-buy-btn {
+  border: 1px solid #02b757 !important;
+  border-radius: 3px !important;
+  background-color: #02b757 !important;
+  color: #ffffff !important;
+}
+
+html.routility-2017:not(.routility-2020) .routility-av-buy .routility-av-buy-btn:is(:hover, :focus-visible) {
+  border-color: #3fc679 !important;
+  background-color: #3fc679 !important;
+  filter: none;
+}

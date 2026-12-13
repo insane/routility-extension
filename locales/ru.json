@@ -4499,6 +4499,7 @@
  "Get {n} items": {"one": "Получить {n} вещь", "few": "Получить {n} вещи", "many": "Получить {n} вещей", "other": "Получить {n} вещи"},
  "{name} bundle": "Набор {name}",
  "Only sold in the {name} bundle": "Продаётся только в наборе {name}",
+ "Back to all outfits": "Назад ко всем образам",
  "Roblox is busy, trying again": "Roblox занят, пробуем снова",
  "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox не смог нарисовать твой аватар. Измени что-нибудь, чтобы попробовать снова.",
  "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox не может нарисовать этот образ. Сними последнюю добавленную вещь."

@@ -2816,8 +2816,31 @@
       return i;
     };
 
+    const blankPic = (i) => {
+      try {
+        const c = document.createElement('canvas');
+        const n = Math.min(110, i.naturalWidth || 110);
+        c.width = c.height = n;
+        const g = c.getContext('2d');
+        g.drawImage(i, 0, 0, n, n);
+        const px = g.getImageData(0, 0, n, n).data;
+        for (let k = 3; k < px.length; k += 4) if (px[k] > 8) return false;
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
     const itemImg = (id, src) => {
-      const i = img(src || BLANK);
+      const i = el('img');
+      i.alt = '';
+      i.crossOrigin = 'anonymous';
+      i.addEventListener('load', () => {
+        if (i.src === BLANK) return;
+        const src = i.src;
+        i.decode().then(() => { if (i.src === src) i.parentElement?.classList.toggle('routility-outfit-item-empty', blankPic(i)); }).catch(() => {});
+      });
+      i.src = src || BLANK;
       let tries = 0;
       const retry = async () => {
         if (tries >= 3) { i.onerror = null; i.src = BLANK; return; }
@@ -2903,14 +2926,19 @@
       return a;
     };
 
+    let allScroll = 0;
     async function openOutfit(o) {
-      const { body, sub } = modal(o.name, lt('Loading outfit'));
+      const grid0 = document.querySelector('.routility-outfit-backdrop .routility-outfit-all');
+      if (grid0) allScroll = grid0.closest('.routility-outfit-body').scrollTop;
+      const { body, sub } = modal(o.name, lt('Loading outfit'), grid0 ? () => openAll(allScroll) : null);
       const grid = el('div', 'routility-outfit-detail');
       const side = el('div', 'routility-outfit-side');
       const big = el('div', 'routility-outfit-big');
       big.appendChild(img(o.thumb && o.thumb !== 'none' && o.thumb !== 'blocked' ? o.thumb : ''));
       const card = el('div', 'routility-av-worth routility-outfit-worth');
-      card.append(el('span', 'routility-outfit-card-sk'), el('span', 'routility-outfit-card-sk routility-outfit-card-sk-big'), el('span', 'routility-outfit-card-sk'));
+      card.append(el('span', 'routility-outfit-card-sk'), el('span', 'routility-outfit-card-sk routility-outfit-card-sk-btn'), el('span', 'routility-outfit-card-sk routility-outfit-card-sk-short'));
+      card.classList.add('routility-outfit-worth-wait');
+      body.parentElement.classList.add('routility-outfit-modal-detail');
       const acts = el('div', 'routility-outfit-acts');
       side.append(big, card, acts);
       const items = el('ul', 'routility-outfit-items');
@@ -2942,7 +2970,7 @@
         const link = el('a', 'routility-outfit-item');
         link.href = `https://www.roblox.com/catalog/${a.id}`;
         const pic = el('span', 'routility-outfit-item-thumb');
-        pic.appendChild(itemImg(a.id, at[String(a.id)]));
+        pic.append(el('span', 'icon icon-regular-person routility-outfit-item-ph'), itemImg(a.id, at[String(a.id)]));
         const txt = el('span', 'routility-outfit-item-text');
         const kind = el('span', 'routility-outfit-item-kind');
         kind.appendChild(el('span', 'text-caption-medium content-muted', (a.assetType && a.assetType.name || '').replace(/^TShirt$/, 'T-Shirt').replace(/([a-z])([A-Z])/g, '$1 $2')));
@@ -2957,34 +2985,39 @@
       }
       const ids = assets.map(a => a.id);
       const ownedJob = ownedSet(ids);
-      const info = await catalogInfo(ids);
+      const av = window.RoUtilityAvatar || {};
+      const [info, pct] = await Promise.all([catalogInfo(ids), av.plusPct ? av.plusPct() : 0]);
       if (!body.isConnected) return;
       if (!info) {
         for (const a of assets) sales[String(a.id)].textContent = '';
         card.remove();
         return;
       }
-      const loose = [];
-      for (const a of assets) {
-        const d = info[String(a.id)];
-        const s = saleOf(d);
-        if (!s.robux && !s.free && !s.limited) loose.push(a.id);
-        else paintSale(sales[String(a.id)], a.id, d);
-        const r = (d && d.itemRestrictions) || [];
-        if (r.includes('LimitedUnique') || r.includes('Limited') || r.includes('Collectible')) kinds[String(a.id)].appendChild(el('span', 'restriction-icon ' + (r.includes('LimitedUnique') ? 'icon-limited-unique-label' : 'icon-limited-label')));
-      }
-      const [owned, bundles] = await Promise.all([ownedJob, bundlesFor(loose)]);
+      const loose = assets.filter((a) => { const s = saleOf(info[String(a.id)]); return !s.robux && !s.free && !s.limited; }).map(a => a.id);
+      const bundles = await bundlesFor(loose);
+      if (!body.isConnected) return;
+      const late = await Promise.race([ownedJob, new Promise(r => setTimeout(() => r(null), 2500))]);
       if (!body.isConnected) return;
       for (const a of assets) {
+        const d = info[String(a.id)];
+        const r = (d && d.itemRestrictions) || [];
+        if (r.includes('LimitedUnique') || r.includes('Limited') || r.includes('Collectible')) kinds[String(a.id)].appendChild(el('span', 'restriction-icon ' + (r.includes('LimitedUnique') ? 'icon-limited-unique-label' : 'icon-limited-label')));
         const bun = bundles.get(String(a.id));
-        paintSale(sales[String(a.id)], a.id, info[String(a.id)], owned.has(String(a.id)), bun);
         if (bun) {
           const tag = el('a', 'text-caption-medium content-muted routility-outfit-bundle', lt('{name} bundle', { name: bun.name }));
           tag.href = bun.href;
           kinds[String(a.id)].appendChild(tag);
         }
       }
-      paintCard(card, assets, info, owned, bundles);
+      const paintAll = (owned) => {
+        for (const a of assets) paintSale(sales[String(a.id)], a.id, info[String(a.id)], owned ? owned.has(String(a.id)) : undefined, bundles.get(String(a.id)), pct);
+        if (owned) paintCard(card, assets, info, owned, bundles);
+      };
+      paintAll(late);
+      if (!late) {
+        const owned = await ownedJob;
+        if (body.isConnected) paintAll(owned);
+      }
     }
 
     async function bundlesFor(ids) {
@@ -3028,6 +3061,7 @@
       const rap = pr.reduce((s, x) => s + (x?.rap || 0), 0);
       const usd = pr.reduce((s, x) => s + (x?.usd || 0), 0);
       card.textContent = '';
+      card.classList.remove('routility-outfit-worth-wait');
       if (values && (rap > 0 || usd > 0)) {
         const showValue = UI.shows('Avatar').value;
         const worth = showValue ? pr.reduce((s, x) => s + (UI.itemValue(x) || x?.rap || 0), 0) : rap;
@@ -3123,11 +3157,17 @@
       if (!acts.childElementCount) acts.remove();
     }
 
-    function paintSale(box, id, d, mine, bun) {
+    function paintSale(box, id, d, mine, bun, pct) {
       box.textContent = '';
       const { limited, robux, free, bundle } = saleOf(d, bun);
       const line = el('span', 'routility-outfit-price');
-      if (robux) line.append(el('span', 'icon-robux-16x16'), el('span', 'text-robux-tile', formatNumber(robux)));
+      const pay = robux && pct && !limited && !bundle ? Math.round(robux * (100 - pct) / 100) : robux;
+      if (pay < robux) {
+        const was = el('s', 'routility-outfit-was', formatNumber(robux));
+        was.dataset.rtTip = lt('{pct}% off with Roblox Plus', { pct });
+        line.appendChild(was);
+      }
+      if (robux) line.append(el('span', 'icon-robux-16x16'), el('span', 'text-robux-tile', formatNumber(pay)));
       else line.appendChild(el('span', 'text-robux-tile', free ? lt('Free') : lt('Off Sale')));
       box.appendChild(line);
       if (mine === undefined) return;
@@ -3188,14 +3228,15 @@
       host.insertBefore(btn, model);
     }
 
-    function openAll() {
+    function openAll(scroll) {
       const { body } = modal(lt('Outfits'), ltn(data.length, '{n} saved outfit', '{n} saved outfits', { n: formatNumber(data.length) }));
       const wrap = el('div', 'routility-modern-row routility-modern-grid routility-outfit-all');
       for (const o of data) wrap.appendChild(modernTile(o));
       body.appendChild(wrap);
+      if (scroll) body.scrollTop = scroll;
     }
 
-    function modal(titleText, subText) {
+    function modal(titleText, subText, back) {
       closeOutfitModal();
       const backdrop = el('div', 'routility-modal-backdrop routility-injected routility-outfit-backdrop');
       const box = el('div', 'routility-modal routility-outfit-modal');
@@ -3206,6 +3247,15 @@
       const title = el('h2', 'routility-modal-title', titleText);
       const sub = el('span', 'text-body-medium content-muted', subText);
       tb.append(title, sub);
+      if (back) {
+        const b = el('button', 'routility-modal-icon routility-outfit-back');
+        b.type = 'button';
+        b.setAttribute('aria-label', lt('Back'));
+        b.dataset.rtTip = lt('Back to all outfits');
+        b.appendChild(el('span', 'icon icon-regular-chevron-large-left'));
+        b.addEventListener('click', back);
+        head.appendChild(b);
+      }
       const close = el('button', 'routility-modal-icon routility-modal-close');
       close.type = 'button';
       close.setAttribute('aria-label', lt('Close'));

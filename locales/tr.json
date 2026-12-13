@@ -4172,6 +4172,7 @@
  "Get {n} items": {"other": "{n} eşya al"},
  "{name} bundle": "{name} paketi",
  "Only sold in the {name} bundle": "Yalnızca {name} paketinde satılıyor",
+ "Back to all outfits": "Tüm kıyafetlere dön",
  "Roblox is busy, trying again": "Roblox meşgul, tekrar deneniyor",
  "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox avatarını çizemedi. Tekrar denemek için bir şey değiştir.",
  "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox bu kıyafeti çizemiyor. Son eklediğin eşyayı çıkar."

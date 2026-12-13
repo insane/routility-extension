@@ -9842,9 +9842,31 @@ html .routility-outfit-worth {
   animation: routility-outfit-pulse 1.2s ease-in-out infinite;
 }
 
-.routility-outfit-card-sk-big {
-  width: 40%;
-  height: 22px;
+.routility-outfit-card-sk-btn {
+  width: 100%;
+  height: 40px;
+  margin: 6px 0 4px;
+  border-radius: var(--radius-medium, 12px);
+}
+
+.routility-outfit-card-sk-short {
+  width: 45%;
+}
+
+.routility-modal.routility-outfit-modal.routility-outfit-modal-detail {
+  height: min(680px, calc(100vh - 64px));
+}
+
+.routility-outfit-sale > *,
+.routility-outfit-worth:not(.routility-outfit-worth-wait) > *,
+.routility-outfit-bundle,
+.routility-outfit-item-kind > .restriction-icon,
+.routility-outfit-row {
+  animation: routility-outfit-in 0.2s ease-out;
+}
+
+.routility-outfit-sale > .routility-outfit-sale-sk {
+  animation: routility-outfit-pulse 1.2s ease-in-out infinite;
 }
 
 .routility-outfit-acts {
@@ -17250,4 +17272,42 @@ html.routility-trade-allow-wait .trade-row-list > .trades-header {
   border-radius: 50%;
   background: currentColor;
   animation: routility-outfit-pulse 1.2s ease-in-out infinite;
+}
+
+.routility-outfit-back {
+  flex: none;
+  align-self: flex-start;
+  margin: 2px 0 0 -6px;
+}
+
+.routility-outfit-was {
+  margin-right: 4px;
+  font-size: 12px;
+  color: var(--color-content-muted, #bcbec8);
+}
+
+.routility-outfit-item-thumb {
+  position: relative;
+}
+
+.routility-outfit-item-thumb > .routility-outfit-item-ph {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+  opacity: 0.35;
+  display: none;
+}
+
+.routility-outfit-item-thumb.routility-outfit-item-empty > .routility-outfit-item-ph {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .routility-outfit-sale > *,
+  .routility-outfit-worth > *,
+  .routility-outfit-bundle,
+  .routility-outfit-item-kind > .restriction-icon,
+  .routility-outfit-row { animation: none; }
 }
