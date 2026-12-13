@@ -3002,6 +3002,20 @@
       return set;
     }
 
+    function outfitsButton() {
+      const host = document.querySelector('.avatar-toggle-button');
+      if (!host || host.querySelector('.routility-outfits-btn')) return;
+      const model = host.querySelector('button.foundation-web-button');
+      if (!model) return;
+      const btn = model.cloneNode(true);
+      btn.classList.add('routility-injected', 'routility-outfits-btn');
+      const label = [...btn.querySelectorAll('span')].reverse().find(sp => sp.textContent.trim()) || btn;
+      label.textContent = lt('Outfits');
+      btn.setAttribute('aria-label', lt('Outfits'));
+      btn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openAll(); });
+      host.insertBefore(btn, model);
+    }
+
     function openAll() {
       const { body } = modal(lt('Outfits'), ltn(data.length, '{n} saved outfit', '{n} saved outfits', { n: formatNumber(data.length) }));
       const wrap = el('div', 'routility-modern-row routility-modern-grid routility-outfit-all');
@@ -3072,6 +3086,7 @@
         return;
       }
       const placeholder = document.querySelector('.routility-outfits-sk');
+      if (!document.querySelector('.routility-columns, .routility-classic-wearing')) outfitsButton();
       if (document.querySelector('.routility-outfits:not(.routility-outfits-sk)')) return;
       const classic = document.querySelector('.routility-columns') || document.querySelector('.routility-classic-wearing');
       if (classic) {
