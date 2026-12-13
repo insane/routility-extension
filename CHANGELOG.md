@@ -7,6 +7,30 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.5.3 (December 13, 2026)
+
+Profiles get an Outfits button next to 3D, the RoUtility chat tab matches Roblox's chat tabs in every theme, trade ads sit tighter, and the sandbox avatar no longer stops updating.
+
+**New**
+
+```diff
++ Profiles: players with saved outfits get an Outfits button next to 3D on their avatar that opens every outfit.
++ Settings: a Join the Discord chip sits next to the community chip, which now says Community on Roblox once you're in the group.
+```
+
+**Improved**
+
+```diff
++ Chat: the RoUtility chat tab keeps its own name in the 2017 and 2020 themes and is the same height as Roblox's chat tabs.
++ Trade Ads: the Offering side shrinks to fit its items so the totals sit closer, and clicking a name opens their profile instead of their inventory.
+```
+
+**Fixed**
+
+```diff
+- Sandbox: equipping a second gear, shirt, pants or other one-only item swaps out the old one, so your avatar no longer stops updating.
+```
+
 ## 1.5.2 (December 12, 2026)
 
 Custom themes switch Roblox to the matching light or dark mode, and Plus themes no longer freeze the avatar editor.

@@ -7,6 +7,18 @@
   },
   "releases": [
     {
+      "version": "1.5.3",
+      "date": "2026-12-13",
+      "summary": "Profiles get an Outfits button next to 3D, the RoUtility chat tab matches Roblox's chat tabs in every theme, trade ads sit tighter, and the sandbox avatar no longer stops updating.",
+      "changes": [
+        { "type": "new", "text": "Profiles: players with saved outfits get an Outfits button next to 3D on their avatar that opens every outfit." },
+        { "type": "new", "text": "Settings: a Join the Discord chip sits next to the community chip, which now says Community on Roblox once you're in the group." },
+        { "type": "improved", "text": "Chat: the RoUtility chat tab keeps its own name in the 2017 and 2020 themes and is the same height as Roblox's chat tabs." },
+        { "type": "improved", "text": "Trade Ads: the Offering side shrinks to fit its items so the totals sit closer, and clicking a name opens their profile instead of their inventory." },
+        { "type": "fixed", "text": "Sandbox: equipping a second gear, shirt, pants or other one-only item swaps out the old one, so your avatar no longer stops updating." }
+      ]
+    },
+    {
       "version": "1.5.2",
       "date": "2026-12-12",
       "summary": "Custom themes switch Roblox to the matching light or dark mode, and Plus themes no longer freeze the avatar editor.",
