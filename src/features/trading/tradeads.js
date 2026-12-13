@@ -366,13 +366,16 @@
   function skeletonCard() {
     const card = el('div', 'routility-ads-card routility-ads-card-sk bg-surface-100 radius-large');
     const head = el('div', 'routility-ads-head');
-    head.append(el('span', 'routility-sk routility-sk-circle routility-ads-sk-face'), el('span', 'routility-sk routility-ads-sk-line'));
+    head.append(el('span', 'routility-sk routility-sk-circle routility-ads-sk-face'), el('span', 'routility-sk routility-ads-sk-line'), el('span', 'routility-sk routility-ads-sk-btn'), el('span', 'routility-sk routility-ads-sk-btn'));
     const body = el('div', 'routility-ads-body');
-    for (let i = 0; i < 2; i++) {
+    const side = (n) => {
+      const box = el('div', 'routility-ads-side');
       const row = el('div', 'routility-ads-items');
-      for (let j = 0; j < 3; j++) row.appendChild(el('span', 'routility-sk routility-ads-sk-item'));
-      body.appendChild(row);
-    }
+      for (let j = 0; j < n; j++) row.appendChild(el('span', 'routility-sk routility-ads-sk-item'));
+      box.append(el('span', 'routility-sk routility-ads-sk-label'), row);
+      return box;
+    };
+    body.append(side(3), el('span', 'routility-sk routility-sk-circle routility-ads-sk-swap'), side(2));
     card.append(head, body);
     return card;
   }
@@ -513,7 +516,7 @@
       thumbBox.appendChild(tags);
     }
     if (opts.serial) thumbBox.appendChild(el('span', 'routility-calc-serial text-label-small', '#' + formatNumber(opts.serial)));
-    if (opts.count > 1) thumbBox.appendChild(el('span', 'routility-ads-count text-label-small', '×' + opts.count));
+    if (opts.count > 1) thumbBox.appendChild(el('span', 'routility-ads-qty text-label-small', '×' + opts.count));
     const cap = el('div', 'item-card-caption');
     cap.appendChild(el('div', 'item-card-name text-overflow', it.name));
     const rap = el('div', 'text-overflow item-card-price routility-calc-price');
