@@ -4014,5 +4014,14 @@
  "Roblox is busy, trying again": "Roblox 繁忙，正在重试",
  "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox 无法绘制你的头像。改动一下再试。",
  "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox 无法绘制这套服装。请取下你最后添加的物品。",
- "{n} of {total}": "{n} / {total}"
+ "{n} of {total}": "{n} / {total}",
+ "Friend List": "好友列表",
+ "Past Usernames": "曾用名",
+ "Bio": "简介",
+ "Show Friend List Privacy": "显示好友列表隐私",
+ "Who can see your friend list on your profile.": "谁可以在你的个人资料上看到好友列表。",
+ "Show Past Usernames Privacy": "显示曾用名隐私",
+ "Who can see your previous usernames on your profile.": "谁可以在你的个人资料上看到你以前的用户名。",
+ "Show Bio Privacy": "显示简介隐私",
+ "Who can see your bio on your profile.": "谁可以在你的个人资料上看到简介。"
 }

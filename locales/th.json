@@ -4014,5 +4014,14 @@
  "Roblox is busy, trying again": "Roblox ไม่ว่าง กำลังลองใหม่",
  "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox วาดอวาตาร์ของคุณไม่ได้ ลองเปลี่ยนอะไรสักอย่างแล้วลองใหม่",
  "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox วาดชุดนี้ไม่ได้ ถอดไอเทมล่าสุดที่คุณเพิ่มออก",
- "{n} of {total}": "{n} จาก {total}"
+ "{n} of {total}": "{n} จาก {total}",
+ "Friend List": "รายชื่อเพื่อน",
+ "Past Usernames": "ชื่อผู้ใช้เดิม",
+ "Bio": "ไบโอ",
+ "Show Friend List Privacy": "แสดงความเป็นส่วนตัวของรายชื่อเพื่อน",
+ "Who can see your friend list on your profile.": "ใครเห็นรายชื่อเพื่อนในโปรไฟล์ของคุณได้",
+ "Show Past Usernames Privacy": "แสดงความเป็นส่วนตัวของชื่อผู้ใช้เดิม",
+ "Who can see your previous usernames on your profile.": "ใครเห็นชื่อผู้ใช้เดิมในโปรไฟล์ของคุณได้",
+ "Show Bio Privacy": "แสดงความเป็นส่วนตัวของไบโอ",
+ "Who can see your bio on your profile.": "ใครเห็นไบโอในโปรไฟล์ของคุณได้"
 }

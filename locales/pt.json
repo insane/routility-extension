@@ -4177,5 +4177,14 @@
  "Roblox is busy, trying again": "O Roblox está ocupado, tentando de novo",
  "Roblox couldn’t draw your avatar. Change something to try again.": "O Roblox não conseguiu desenhar seu avatar. Mude algo para tentar de novo.",
  "Roblox can’t draw this outfit. Take off the last item you added.": "O Roblox não consegue desenhar este visual. Tire o último item que você adicionou.",
- "{n} of {total}": "{n} de {total}"
+ "{n} of {total}": "{n} de {total}",
+ "Friend List": "Lista de amigos",
+ "Past Usernames": "Nomes anteriores",
+ "Bio": "Bio",
+ "Show Friend List Privacy": "Mostrar privacidade da lista de amigos",
+ "Who can see your friend list on your profile.": "Quem pode ver sua lista de amigos no seu perfil.",
+ "Show Past Usernames Privacy": "Mostrar privacidade dos nomes anteriores",
+ "Who can see your previous usernames on your profile.": "Quem pode ver seus nomes de usuário anteriores no seu perfil.",
+ "Show Bio Privacy": "Mostrar privacidade da bio",
+ "Who can see your bio on your profile.": "Quem pode ver sua bio no seu perfil."
 }

@@ -4176,5 +4176,14 @@
  "Roblox is busy, trying again": "Roblox meşgul, tekrar deneniyor",
  "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox avatarını çizemedi. Tekrar denemek için bir şey değiştir.",
  "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox bu kıyafeti çizemiyor. Son eklediğin eşyayı çıkar.",
- "{n} of {total}": "{n} / {total}"
+ "{n} of {total}": "{n} / {total}",
+ "Friend List": "Arkadaş listesi",
+ "Past Usernames": "Eski kullanıcı adları",
+ "Bio": "Biyografi",
+ "Show Friend List Privacy": "Arkadaş listesi gizliliğini göster",
+ "Who can see your friend list on your profile.": "Profilindeki arkadaş listeni kimlerin görebileceği.",
+ "Show Past Usernames Privacy": "Eski kullanıcı adı gizliliğini göster",
+ "Who can see your previous usernames on your profile.": "Profilinde eski kullanıcı adlarını kimlerin görebileceği.",
+ "Show Bio Privacy": "Biyografi gizliliğini göster",
+ "Who can see your bio on your profile.": "Profilindeki biyografini kimlerin görebileceği."
 }

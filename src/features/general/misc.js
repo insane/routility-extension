@@ -772,10 +772,13 @@
   }
 
   const QS_URL = 'https://apis.roblox.com/user-settings-api/v1/user-settings';
-  const QS_ROWS = [['whoCanJoinMeInExperiences', LT('Joins'), 'qsJoins'], ['whoCanSeeMyOnlineStatus', LT('Online Status'), 'qsOnline'], ['whoCanTradeWithMe', LT('Trades'), 'qsTrades'], ['whoCanSeeMyInventory', LT('Inventory'), 'qsInventory']];
-  const QS_KEYS = ['quickSettings', 'qsJoins', 'qsOnline', 'qsTrades', 'qsInventory', 'qsRotator', 'qsStreamer', 'outfitRotator', 'streamerMode', 'qsStyle'];
-  const QS_ICONS = { whoCanJoinMeInExperiences: 'person-plus', whoCanSeeMyOnlineStatus: 'two-people', whoCanTradeWithMe: 'hand-two-arrows-horizontal', whoCanSeeMyInventory: 'backpack' };
+  const QS_URL_V2 = 'https://apis.roblox.com/user-settings-api/v2/user-settings';
+  const QS_ROWS = [['whoCanJoinMeInExperiences', LT('Joins'), 'qsJoins'], ['whoCanSeeMyOnlineStatus', LT('Online Status'), 'qsOnline'], ['whoCanTradeWithMe', LT('Trades'), 'qsTrades'], ['whoCanSeeMyInventory', LT('Inventory'), 'qsInventory'], ['whoCanSeeMyFriendsList', LT('Friend List'), 'qsFriendList'], ['whoCanSeeMyPastUsernames', LT('Past Usernames'), 'qsPastNames'], ['whoCanSeeMyAboutSection', LT('Bio'), 'qsBio']];
+  const QS_V2 = new Set(['whoCanSeeMyFriendsList', 'whoCanSeeMyPastUsernames', 'whoCanSeeMyAboutSection']);
+  const QS_KEYS = ['quickSettings', 'qsJoins', 'qsOnline', 'qsTrades', 'qsInventory', 'qsFriendList', 'qsPastNames', 'qsBio', 'qsRotator', 'qsStreamer', 'outfitRotator', 'streamerMode', 'qsStyle'];
+  const QS_ICONS = { whoCanJoinMeInExperiences: 'person-plus', whoCanSeeMyOnlineStatus: 'two-people', whoCanTradeWithMe: 'hand-two-arrows-horizontal', whoCanSeeMyInventory: 'backpack', whoCanSeeMyFriendsList: 'person', whoCanSeeMyPastUsernames: 'clock', whoCanSeeMyAboutSection: 'tag' };
   let qsTried = false;
+  let qsV2Asked = false;
   const QS_LABELS = { All: LT('Everyone'), AllUsers: LT('Everyone'), Followers: LT('Followers'), Following: LT('People I Follow'), Friends: LT('Friends'), TrustedFriends: LT('Trusted Friends'), FriendsAndFollowing: LT('Friends & Following'), FriendsFollowingAndFollowers: LT('Friends & Follows'), NoOne: LT('No One') };
   const QS_JOIN_FOR = { AllUsers: 'All', FriendsFollowingAndFollowers: 'Followers', FriendsAndFollowing: 'Following', Friends: 'Friends', TrustedFriends: 'TrustedFriends', NoOne: 'NoOne' };
   const QS_ONLINE_RANK = ['AllUsers', 'FriendsFollowingAndFollowers', 'FriendsAndFollowing', 'Friends', 'TrustedFriends', 'NoOne'];
@@ -810,16 +813,20 @@
 
   function qsLoad() {
     if (!qsLoading) {
-      qsLoading = fetch(QS_URL + '/settings-and-options', { credentials: 'include' })
-        .then(r => (r.ok ? r.json() : null))
-        .then(d => { qsData = d; })
-        .catch(() => {})
+      const get = (url) => fetch(url, { credentials: 'include' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+      const wantV2 = QS_ROWS.some(([key, , k]) => QS_V2.has(key) && settings[k] === true);
+      qsLoading = Promise.all([get(QS_URL + '/settings-and-options'), wantV2 ? get(QS_URL_V2 + '/settings-and-options-subset') : null])
+        .then(([d, d2]) => {
+          if (!d && !d2) return;
+          qsData = Object.assign({}, d || {});
+          for (const key of QS_V2) if (d2 && d2[key]) qsData[key] = d2[key];
+        })
         .finally(() => { qsLoading = null; });
     }
     return qsLoading;
   }
 
-  const qsSave = (key, value) => window.RoUtilityUI.robloxPost(QS_URL, { [key]: value });
+  const qsSave = (key, value) => window.RoUtilityUI.robloxPost(QS_V2.has(key) ? QS_URL_V2 : QS_URL, { [key]: value });
 
   function qsOpen() {
     try { return localStorage.getItem('routilityQuickOpen') !== '0'; } catch { return true; }
@@ -831,12 +838,18 @@
     const nav = !old && [...document.querySelectorAll('.left-nav nav')].find(n => n.querySelector('a[href$="/my/avatar"]'));
     const host = nav ? nav.parentElement : old?.parentElement;
     if (!host || host.querySelector('.routility-quick')) return;
-    const wantPrivacy = QS_ROWS.some(([, , k]) => settings[k] !== false);
+    const shown = ([key, , k]) => (QS_V2.has(key) ? settings[k] === true : settings[k] !== false);
+    const wantPrivacy = QS_ROWS.some(shown);
+    if (qsData && !qsV2Asked && QS_ROWS.some(r => QS_V2.has(r[0]) && shown(r) && !qsData[r[0]])) {
+      qsV2Asked = true;
+      qsData = null;
+      qsTried = false;
+    }
     if (wantPrivacy && !qsData && !qsTried) {
       if (!qsLoading) qsLoad().then(() => { qsTried = true; qsPlace(); });
       return;
     }
-    const rows = QS_ROWS.filter(([, , k]) => settings[k] !== false).map(([key, label]) => [key, label, qsData && qsData[key]]).filter(([, , d]) => d && d.currentValue);
+    const rows = QS_ROWS.filter(shown).map(([key, label]) => [key, label, qsData && qsData[key]]).filter(([, , d]) => d && d.currentValue);
     const compact = settings.qsStyle === 'compact';
     const box = el('div', 'routility-injected routility-quick' + (compact ? ' routility-quick-compact' : settings.qsStyle === 'tiles' ? ' routility-quick-tiles' : ''));
     box.hidden = true;
@@ -860,7 +873,7 @@
       try { localStorage.setItem('routilityQuickOpen', body.hidden ? '0' : '1'); } catch {}
     });
     const optionsFor = (d) => {
-      const allowed = (d.options || []).filter(o => !o.requirement || o.requirement === 'SelfUpdateSetting' || o.requirement === 'Inherited').map(o => o.option.optionValue);
+      const allowed = (d.options || []).filter(o => (!o.requirement || o.requirement === 'SelfUpdateSetting' || o.requirement === 'Inherited') && !(Array.isArray(o.requiredActions) && o.requiredActions.length)).map(o => o.option.optionValue);
       if (!allowed.includes(d.currentValue)) allowed.unshift(d.currentValue);
       return allowed.map(v => ({ value: v, label: qsLabel(v) }));
     };

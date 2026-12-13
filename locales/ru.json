@@ -4503,5 +4503,14 @@
  "Roblox is busy, trying again": "Roblox занят, пробуем снова",
  "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox не смог нарисовать твой аватар. Измени что-нибудь, чтобы попробовать снова.",
  "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox не может нарисовать этот образ. Сними последнюю добавленную вещь.",
- "{n} of {total}": "{n} из {total}"
+ "{n} of {total}": "{n} из {total}",
+ "Friend List": "Список друзей",
+ "Past Usernames": "Прошлые имена",
+ "Bio": "О себе",
+ "Show Friend List Privacy": "Показывать приватность списка друзей",
+ "Who can see your friend list on your profile.": "Кто видит твой список друзей в профиле.",
+ "Show Past Usernames Privacy": "Показывать приватность прошлых имён",
+ "Who can see your previous usernames on your profile.": "Кто видит твои прошлые имена пользователя в профиле.",
+ "Show Bio Privacy": "Показывать приватность раздела «О себе»",
+ "Who can see your bio on your profile.": "Кто видит раздел «О себе» в твоём профиле."
 }

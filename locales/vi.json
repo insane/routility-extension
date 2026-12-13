@@ -4014,5 +4014,14 @@
  "Roblox is busy, trying again": "Roblox đang bận, đang thử lại",
  "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox không vẽ được avatar của bạn. Đổi gì đó để thử lại.",
  "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox không vẽ được trang phục này. Hãy bỏ vật phẩm bạn vừa thêm.",
- "{n} of {total}": "{n} / {total}"
+ "{n} of {total}": "{n} / {total}",
+ "Friend List": "Danh sách bạn bè",
+ "Past Usernames": "Tên người dùng cũ",
+ "Bio": "Tiểu sử",
+ "Show Friend List Privacy": "Hiện quyền riêng tư danh sách bạn bè",
+ "Who can see your friend list on your profile.": "Ai có thể xem danh sách bạn bè trên hồ sơ của bạn.",
+ "Show Past Usernames Privacy": "Hiện quyền riêng tư tên người dùng cũ",
+ "Who can see your previous usernames on your profile.": "Ai có thể xem tên người dùng trước đây trên hồ sơ của bạn.",
+ "Show Bio Privacy": "Hiện quyền riêng tư tiểu sử",
+ "Who can see your bio on your profile.": "Ai có thể xem tiểu sử trên hồ sơ của bạn."
 }
