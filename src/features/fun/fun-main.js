@@ -1851,6 +1851,7 @@
   }
 
   function sbReady() {
+    if (sbJob) return sbJob;
     if (!sbOn() || Array.isArray(sb.assets)) return Promise.resolve();
     if (!sbJob) {
       sbJob = sbLoadOwn().then((ok) => { if (ok) sbSave(); }).finally(() => { sbJob = null; });
@@ -1896,6 +1897,15 @@
     return true;
   }
 
+  async function sbLoadOutfit(id) {
+    const d = await sbGet(`https://avatar.roblox.com/v4/outfits/${id}/details`);
+    if (!(await sbLoadOwn())) return false;
+    const m = d && (d.outfitModel || d);
+    if (!sb || !m || !Array.isArray(m.assets)) return true;
+    sbSet({ assets: m.assets.map(a => ({ id: a.id, name: a.name, type: a.assetType && a.assetType.id, meta: a.meta })), colors: m.bodyColors || null, scales: m.scales || m.scale || null, type: m.playerAvatarType || null });
+    return true;
+  }
+
   async function sbLoadWear(ids, bundle) {
     if (bundle) {
       const d = await sbGet(`https://catalog.roblox.com/v1/bundles/${bundle}/details`);
@@ -1919,10 +1929,11 @@
     const wear = (args.get('wear') || '').split(',').map(Number).filter(n => Number.isInteger(n) && n > 0).slice(0, 20);
     const bundle = Number(args.get('bundle')) || 0;
     const user = Number(args.get('user')) || 0;
-    if (wear.length || bundle || user) {
+    const outfit = Number(args.get('outfit')) || 0;
+    if (wear.length || bundle || user || outfit) {
       sb = { on: true, filter: (sb && sb.filter) || { mode: 'classic', q: '', sort: 'high' } };
       try { history.replaceState(history.state, '', location.pathname + '?sandbox' + location.hash); } catch {}
-      sbJob = Promise.resolve().then(() => (user ? sbLoadUser(user) : sbLoadWear(wear, bundle))).then((ok) => { if (ok) sbSave(); }).finally(() => { sbJob = null; });
+      sbJob = Promise.resolve().then(() => (user ? sbLoadUser(user) : outfit ? sbLoadOutfit(outfit) : sbLoadWear(wear, bundle))).then((ok) => { if (ok) sbSave(); }).finally(() => { sbJob = null; });
     }
   }
 
@@ -2268,9 +2279,10 @@
       const r = await oFetch.call(window, `https://avatar.roblox.com/v4/outfits/${id}/details`, { credentials: 'include' });
       d = r.ok ? await r.json() : null;
     } catch {}
-    if (!d) return;
-    for (const a of d.assets || []) sbLearn({ id: a.id, name: a.name, assetType: a.assetType && a.assetType.id });
-    sbApply({ assets: d.assets || [], bodyColors: d.bodyColors || d.bodyColor3s, scales: d.scales, playerAvatarType: d.playerAvatarType });
+    const m = d && (d.outfitModel || d);
+    if (!m) return;
+    for (const a of m.assets || []) sbLearn({ id: a.id, name: a.name, assetType: a.assetType && a.assetType.id });
+    sbApply({ assets: m.assets || [], bodyColors: m.bodyColors || m.bodyColor3s, scales: m.scales || m.scale, playerAvatarType: m.playerAvatarType });
   }
 
   const SB_ROUTES = [
