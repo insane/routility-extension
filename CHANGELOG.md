@@ -7,6 +7,33 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.5.4 (December 13, 2026)
+
+The profile outfit window shows what an outfit is worth and lets you try it on in Sandbox or in-game, Quick Settings can show your friend list, past usernames and bio privacy, and the snow theme no longer makes scrolling lag.
+
+**New**
+
+```diff
++ Outfits: an outfit's window shows its Outfit Worth, how many items you own and a Buy button for the rest, with Try in Sandbox and Try In-Game buttons under the picture.
++ Outfits: step through a player's outfits with the arrows next to the close button or your arrow keys, and go back to all outfits from See All.
++ Quick Settings: Friend List, Past Usernames and Bio privacy can be shown too. Turn them on under Quick Settings in RoUtility's settings.
+```
+
+**Improved**
+
+```diff
++ Outfits: items only sold in a bundle show the bundle's price, limiteds show Roblox's Limited label, prices show your Roblox Plus price, and everything loads in at once instead of jumping around.
++ Sandbox: when Roblox is too busy to draw your avatar, a note says so and it keeps trying, and opening someone's outfit no longer shows your own avatar first.
++ Trade Ads: loading cards match real ads, the ad count sits under the search bar again, and Looking For totals stay next to their label.
+```
+
+**Fixed**
+
+```diff
+- Themes: the snow background no longer makes scrolling lag or draw pages in blank blocks.
+- Settings: item pictures in the previews try again if they fail to load.
+```
+
 ## 1.5.3 (December 13, 2026)
 
 Profiles get an Outfits button next to 3D, the RoUtility chat tab matches Roblox's chat tabs in every theme, trade ads sit tighter, and the sandbox avatar no longer stops updating.
