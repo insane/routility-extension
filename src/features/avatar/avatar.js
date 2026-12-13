@@ -1328,6 +1328,37 @@
     return plusJob.value;
   }
 
+  function buyButton(need) {
+    const total = need.reduce((sum, x) => sum + x.pay, 0);
+    const short = (n) => {
+      if (n < 1e6) return formatNumber(n);
+      for (const [d, u] of [[1e9, 'B'], [1e6, 'M']]) if (n >= d) return (Math.floor(n / d * 10) / 10).toString().replace(/\.0$/, '') + u;
+      return formatNumber(n);
+    };
+    const one = need.length === 1 ? need[0] : null;
+    const wrap = el('div', 'routility-av-buy');
+    const btn = el(one ? 'a' : 'button', 'foundation-web-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center justify-between stroke-none select-none radius-medium text-label-medium height-1000 padding-x-medium bg-action-emphasis content-action-emphasis width-full routility-av-buy-btn');
+    const label = one
+      ? (total > 0 ? lt('Buy {name}', { name: one.name || lt('Item {id}', { id: one.id }) }) : lt('Get {name}', { name: one.name || lt('Item {id}', { id: one.id }) }))
+      : (total > 0 ? ltn(need.length, 'Buy {n} item', 'Buy {n} items', { n: formatNumber(need.length) }) : ltn(need.length, 'Get {n} item', 'Get {n} items', { n: formatNumber(need.length) }));
+    const price = el('span', 'flex items-center gap-xsmall routility-av-buy-total');
+    if (total > 0) price.appendChild(el('span', 'grow-0 shrink-0 basis-auto icon icon-regular-robux size-[var(--icon-size-small)]'));
+    price.appendChild(el('span', null, total > 0 ? short(total) : lt('Free')));
+    if (one) {
+      btn.href = one.href || `https://www.roblox.com/catalog/${one.id}`;
+      btn.target = '_blank';
+      btn.rel = 'noopener';
+    } else {
+      btn.type = 'button';
+      btn.setAttribute('aria-haspopup', 'menu');
+      price.appendChild(el('span', 'grow-0 shrink-0 basis-auto icon icon-regular-chevron-small-down size-[var(--icon-size-small)]'));
+      btn.addEventListener('click', () => buyMenu(btn, need));
+    }
+    btn.append(el('span', 'routility-av-buy-label', label), price);
+    wrap.appendChild(btn);
+    return wrap;
+  }
+
   function buyMenu(anchor, list) {
     const open = anchor.parentElement.querySelector('.routility-av-buy-menu');
     if (open) return open.remove();
@@ -1335,7 +1366,7 @@
     menu.setAttribute('role', 'menu');
     for (const x of list) {
       const a = el('a', 'relative clip group/interactable focus-visible:outline-focus foundation-web-menu-item flex items-center gap-x-medium content-default cursor-pointer radius-medium padding-x-medium padding-y-small text-body-medium routility-av-buy-item');
-      a.href = `https://www.roblox.com/catalog/${x.id}`;
+      a.href = x.href || `https://www.roblox.com/catalog/${x.id}`;
       a.target = '_blank';
       a.rel = 'noopener';
       a.setAttribute('role', 'menuitem');
@@ -1346,6 +1377,10 @@
       menu.appendChild(a);
     }
     anchor.after(menu);
+    let box = anchor.parentElement;
+    while (box && box !== document.body && !/(auto|scroll|hidden)/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
+    const limit = Math.min(window.innerHeight, box && box !== document.body ? box.getBoundingClientRect().bottom : window.innerHeight);
+    if (menu.getBoundingClientRect().bottom > limit - 8 && anchor.getBoundingClientRect().top - menu.offsetHeight - 6 > 8) menu.classList.add('routility-av-buy-menu-up');
     const away = (e) => {
       if (menu.contains(e.target) || anchor.contains(e.target)) return;
       menu.remove();
@@ -1432,17 +1467,7 @@
       return formatNumber(n);
     };
     const before = need.reduce((sum, x) => sum + x.full, 0);
-    const wrap = el('div', 'routility-av-buy');
-    const btn = el('button', 'foundation-web-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center justify-between stroke-none select-none radius-medium text-label-medium height-1000 padding-x-medium bg-action-emphasis content-action-emphasis width-full routility-av-buy-btn');
-    btn.type = 'button';
-    btn.setAttribute('aria-haspopup', 'menu');
-    const price = el('span', 'flex items-center gap-xsmall');
-    if (total > 0) price.appendChild(el('span', 'grow-0 shrink-0 basis-auto icon icon-regular-robux size-[var(--icon-size-small)]'));
-    price.appendChild(el('span', null, total > 0 ? brief(total) : lt('Free')));
-    const label = total > 0 ? ltn(need.length, 'Buy the {n} you don’t own', 'Buy the {n} you don’t own', { n: formatNumber(need.length) }) : ltn(need.length, 'Get the {n} you don’t own', 'Get the {n} you don’t own', { n: formatNumber(need.length) });
-    btn.append(el('span', 'text-no-wrap', label), price);
-    btn.addEventListener('click', () => buyMenu(btn, need));
-    wrap.appendChild(btn);
+    const wrap = buyButton(need);
     box.appendChild(wrap);
     if (before > total) {
       const note = el('div', 'flex items-center gap-xsmall content-muted font-caption-body routility-av-buy-plus');
@@ -1745,5 +1770,5 @@
     watchPin();
   }
 
-  window.RoUtilityAvatar = { setup, setupWearing, setupRig, setupRemember, teardown, plusPct: () => { plusOff(); return plusJob; }, buyMenu };
+  window.RoUtilityAvatar = { setup, setupWearing, setupRig, setupRemember, teardown, plusPct: () => { plusOff(); return plusJob; }, buyButton };
 })();

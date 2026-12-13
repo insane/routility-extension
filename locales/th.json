@@ -3757,8 +3757,6 @@
  "My Items": "ไอเท็มของฉัน",
  "Redo": "ทำซ้ำ",
  "{pct}% off with Roblox Plus": "ลด {pct}% กับ Roblox Plus",
- "Buy the {n} you don’t own": {"other": "ซื้อ {n} ชิ้นที่คุณยังไม่มี"},
- "Get the {n} you don’t own": {"other": "รับ {n} ชิ้นที่คุณยังไม่มี"},
  "Hidden / Private": "ซ่อน / ส่วนตัว",
  "All Trades": "การเทรดทั้งหมด",
  "With You": "กับคุณ",
@@ -4005,5 +4003,11 @@
  "Opens Avatar Sandbox wearing this outfit": "เปิด Avatar Sandbox โดยสวมชุดนี้",
  "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "มูลค่า RoUtility ของลิมิเต็ดในชุดนี้ โดยใช้ RAP สำหรับไอเทมที่เรายังไม่ได้ประเมิน",
  "Recent average price of the limiteds in this outfit": "ราคาเฉลี่ยล่าสุดของลิมิเต็ดในชุดนี้",
- "RoUtility USD price of the limiteds in this outfit": "ราคา USD ของ RoUtility สำหรับลิมิเต็ดในชุดนี้"
+ "RoUtility USD price of the limiteds in this outfit": "ราคา USD ของ RoUtility สำหรับลิมิเต็ดในชุดนี้",
+ "Buy {name}": "ซื้อ {name}",
+ "Get {name}": "รับ {name}",
+ "Buy {n} items": {"other": "ซื้อ {n} ไอเทม"},
+ "Get {n} items": {"other": "รับ {n} ไอเทม"},
+ "{name} bundle": "บันเดิล {name}",
+ "Only sold in the {name} bundle": "ขายเฉพาะในบันเดิล {name}"
 }

@@ -3757,8 +3757,6 @@
  "My Items": "我的物品",
  "Redo": "重做",
  "{pct}% off with Roblox Plus": "Roblox Plus 優惠 {pct}%",
- "Buy the {n} you don’t own": {"other": "購買你沒有的 {n} 件"},
- "Get the {n} you don’t own": {"other": "領取你沒有的 {n} 件"},
  "Hidden / Private": "隱藏 / 私密",
  "All Trades": "所有交易",
  "With You": "與你",
@@ -4005,5 +4003,11 @@
  "Opens Avatar Sandbox wearing this outfit": "穿著這套服裝開啟 Avatar Sandbox",
  "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "這套服裝中限量物品的 RoUtility 價值，未估值的物品以 RAP 計算",
  "Recent average price of the limiteds in this outfit": "這套服裝中限量物品的近期平均價格",
- "RoUtility USD price of the limiteds in this outfit": "這套服裝中限量物品的 RoUtility 美元價格"
+ "RoUtility USD price of the limiteds in this outfit": "這套服裝中限量物品的 RoUtility 美元價格",
+ "Buy {name}": "購買 {name}",
+ "Get {name}": "取得 {name}",
+ "Buy {n} items": {"other": "購買 {n} 件物品"},
+ "Get {n} items": {"other": "取得 {n} 件物品"},
+ "{name} bundle": "{name} 套裝",
+ "Only sold in the {name} bundle": "僅在 {name} 套裝中販售"
 }

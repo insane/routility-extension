@@ -3757,8 +3757,6 @@
  "My Items": "내 아이템",
  "Redo": "다시 실행",
  "{pct}% off with Roblox Plus": "Roblox Plus로 {pct}% 할인",
- "Buy the {n} you don’t own": {"other": "없는 {n}개 구매"},
- "Get the {n} you don’t own": {"other": "없는 {n}개 받기"},
  "Hidden / Private": "숨김 / 비공개",
  "All Trades": "전체 거래",
  "With You": "나와의 거래",
@@ -4005,5 +4003,11 @@
  "Opens Avatar Sandbox wearing this outfit": "이 코디를 입고 Avatar Sandbox를 열어요",
  "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "이 코디의 리미티드 RoUtility 가치 (아직 평가하지 않은 아이템은 RAP로 계산)",
  "Recent average price of the limiteds in this outfit": "이 코디의 리미티드 최근 평균 가격",
- "RoUtility USD price of the limiteds in this outfit": "이 코디의 리미티드 RoUtility USD 가격"
+ "RoUtility USD price of the limiteds in this outfit": "이 코디의 리미티드 RoUtility USD 가격",
+ "Buy {name}": "{name} 구매",
+ "Get {name}": "{name} 받기",
+ "Buy {n} items": {"other": "아이템 {n}개 구매"},
+ "Get {n} items": {"other": "아이템 {n}개 받기"},
+ "{name} bundle": "{name} 번들",
+ "Only sold in the {name} bundle": "{name} 번들에서만 판매해요"
 }

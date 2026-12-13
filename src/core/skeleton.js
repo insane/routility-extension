@@ -589,6 +589,7 @@
         if (!safeColor(c)) continue;
         for (const v of vars) decl.push(`${v}: ${c} !important;`);
       }
+      if (safeColor(themeColors.accent)) decl.push(`--routility-on-accent: ${lightColor(themeColors.accent) ? '#121215' : '#ffffff'} !important;`);
       const see = themeFx ? clamp(themeLook.see, 0, 60, 0) : 0;
       if (see) for (const [id, v, k] of [['card', '--color-surface-100', 1], ['raised', '--color-surface-200', 0.75]]) if (safeColor(themeColors[id])) decl.push(`${v}: color-mix(in srgb, ${themeColors[id]} ${Math.round(100 - see * k)}%, transparent) !important;`);
       const shape = Math.round(clamp(themeLook.round, 0, 2, 0));
@@ -712,7 +713,21 @@
       if (!on) localStorage.removeItem('routilityNavFlipped');
     } catch {}
   };
-  const PLUS_THEMES = ['nebula-drift', 'nitro-frost', 'circuit-rush', 'kinetic-energy', 'inferno-blast', 'hyper-plum', 'quantum-pulse', 'cosmic-dust', 'polar-freeze', 'super-charge', 'electric-lime', 'lava-glow', 'star-burst', 'pixel-pop', 'classic'];
+  const PLUS_SWATCH = { 'nebula-drift': ['#ddcffe', '#480b98'], 'nitro-frost': ['#98e3f4', '#043b5d'], 'circuit-rush': ['#ade7b1', '#043e32'], 'kinetic-energy': ['#cae388', '#2e3c02'], 'inferno-blast': ['#fecec8', '#6b0f0b'], 'hyper-plum': ['#fbc9d8', '#710437'], 'quantum-pulse': ['#fbc8f8', '#5d0e5d'], 'cosmic-dust': ['#cbb7fd', '#6625d0'], 'polar-freeze': ['#6cd1ed', '#065684'], 'super-charge': ['#81d887', '#045d4a'], 'electric-lime': ['#b4d159', '#455903'], 'lava-glow': ['#fbb2a9', '#a71811'], 'star-burst': ['#fbadc6', '#a5094f'], 'pixel-pop': ['#f7acf4', '#8e1f8e'], classic: ['#e42727', '#e42727'] };
+  const PLUS_THEMES = Object.keys(PLUS_SWATCH);
+  const plusAccent = (want) => {
+    const root = document.documentElement;
+    const sw = PLUS_SWATCH[want];
+    root.classList.toggle('routility-plus-accent', !!sw);
+    if (!sw) {
+      for (const v of ['--routility-plus-soft', '--routility-plus-soft-text', '--routility-plus-deep', '--routility-plus-deep-text']) root.style.removeProperty(v);
+      return;
+    }
+    root.style.setProperty('--routility-plus-soft', sw[0]);
+    root.style.setProperty('--routility-plus-soft-text', lightColor(sw[0]) ? '#121215' : '#ffffff');
+    root.style.setProperty('--routility-plus-deep', sw[1]);
+    root.style.setProperty('--routility-plus-deep-text', lightColor(sw[1]) ? '#121215' : '#ffffff');
+  };
   let plusMine = '';
   let plusTheirs = '';
   let plusWatch = null;
@@ -720,6 +735,7 @@
   const plusTheme = () => {
     const s = lastSettings || {};
     const want = !s.customTheme && PLUS_THEMES.includes(s.plusTheme) ? s.plusTheme : '';
+    plusAccent(want);
     const body = document.body;
     if (!body) {
       if (want && !plusWatch) {

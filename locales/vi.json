@@ -3757,8 +3757,6 @@
  "My Items": "Vật phẩm của tôi",
  "Redo": "Làm lại",
  "{pct}% off with Roblox Plus": "Giảm {pct}% với Roblox Plus",
- "Buy the {n} you don’t own": {"other": "Mua {n} món bạn chưa có"},
- "Get the {n} you don’t own": {"other": "Nhận {n} món bạn chưa có"},
  "Hidden / Private": "Ẩn / Riêng tư",
  "All Trades": "Tất cả giao dịch",
  "With You": "Với bạn",
@@ -4005,5 +4003,11 @@
  "Opens Avatar Sandbox wearing this outfit": "Mở Avatar Sandbox với trang phục này",
  "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "Giá trị RoUtility của các limited trong trang phục này, dùng RAP cho vật phẩm chưa được định giá",
  "Recent average price of the limiteds in this outfit": "Giá trung bình gần đây của các limited trong trang phục này",
- "RoUtility USD price of the limiteds in this outfit": "Giá USD RoUtility của các limited trong trang phục này"
+ "RoUtility USD price of the limiteds in this outfit": "Giá USD RoUtility của các limited trong trang phục này",
+ "Buy {name}": "Mua {name}",
+ "Get {name}": "Nhận {name}",
+ "Buy {n} items": {"other": "Mua {n} vật phẩm"},
+ "Get {n} items": {"other": "Nhận {n} vật phẩm"},
+ "{name} bundle": "Gói {name}",
+ "Only sold in the {name} bundle": "Chỉ bán trong gói {name}"
 }

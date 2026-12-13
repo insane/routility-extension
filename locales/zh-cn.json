@@ -3757,8 +3757,6 @@
  "My Items": "我的物品",
  "Redo": "重做",
  "{pct}% off with Roblox Plus": "Roblox Plus 优惠 {pct}%",
- "Buy the {n} you don’t own": {"other": "购买你没有的 {n} 件"},
- "Get the {n} you don’t own": {"other": "领取你没有的 {n} 件"},
  "Hidden / Private": "隐藏 / 私密",
  "All Trades": "所有交易",
  "With You": "与你",
@@ -4005,5 +4003,11 @@
  "Opens Avatar Sandbox wearing this outfit": "穿着这套服装打开 Avatar Sandbox",
  "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "这套服装中限量物品的 RoUtility 价值，未估值的物品按 RAP 计算",
  "Recent average price of the limiteds in this outfit": "这套服装中限量物品的近期平均价格",
- "RoUtility USD price of the limiteds in this outfit": "这套服装中限量物品的 RoUtility 美元价格"
+ "RoUtility USD price of the limiteds in this outfit": "这套服装中限量物品的 RoUtility 美元价格",
+ "Buy {name}": "购买 {name}",
+ "Get {name}": "获取 {name}",
+ "Buy {n} items": {"other": "购买 {n} 件物品"},
+ "Get {n} items": {"other": "获取 {n} 件物品"},
+ "{name} bundle": "{name} 套装",
+ "Only sold in the {name} bundle": "仅在 {name} 套装中出售"
 }

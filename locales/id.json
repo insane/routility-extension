@@ -3757,8 +3757,6 @@
  "My Items": "Item Saya",
  "Redo": "Ulangi",
  "{pct}% off with Roblox Plus": "Diskon {pct}% dengan Roblox Plus",
- "Buy the {n} you don’t own": {"other": "Beli {n} yang belum kamu punya"},
- "Get the {n} you don’t own": {"other": "Dapatkan {n} yang belum kamu punya"},
  "Hidden / Private": "Tersembunyi / Privat",
  "All Trades": "Semua Trade",
  "With You": "Denganmu",
@@ -4005,5 +4003,11 @@
  "Opens Avatar Sandbox wearing this outfit": "Membuka Avatar Sandbox dengan outfit ini",
  "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "Nilai RoUtility dari limited di outfit ini, memakai RAP untuk item yang belum kami nilai",
  "Recent average price of the limiteds in this outfit": "Harga rata-rata terbaru dari limited di outfit ini",
- "RoUtility USD price of the limiteds in this outfit": "Harga USD RoUtility dari limited di outfit ini"
+ "RoUtility USD price of the limiteds in this outfit": "Harga USD RoUtility dari limited di outfit ini",
+ "Buy {name}": "Beli {name}",
+ "Get {name}": "Ambil {name}",
+ "Buy {n} items": {"other": "Beli {n} item"},
+ "Get {n} items": {"other": "Ambil {n} item"},
+ "{name} bundle": "Bundel {name}",
+ "Only sold in the {name} bundle": "Hanya dijual di bundel {name}"
 }

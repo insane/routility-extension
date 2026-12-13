@@ -3914,8 +3914,6 @@
  "My Items": "Meus itens",
  "Redo": "Refazer",
  "{pct}% off with Roblox Plus": "{pct}% de desconto com Roblox Plus",
- "Buy the {n} you don’t own": {"one": "Comprar o {n} que você não tem", "other": "Comprar os {n} que você não tem"},
- "Get the {n} you don’t own": {"one": "Pegar o {n} que você não tem", "other": "Pegar os {n} que você não tem"},
  "Hidden / Private": "Oculto / Privado",
  "All Trades": "Todas as trocas",
  "With You": "Com você",
@@ -4168,5 +4166,11 @@
  "Opens Avatar Sandbox wearing this outfit": "Abre o Avatar Sandbox com este visual",
  "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "Valor RoUtility dos limiteds deste visual, contando o RAP dos itens que ainda não avaliamos",
  "Recent average price of the limiteds in this outfit": "Preço médio recente dos limiteds deste visual",
- "RoUtility USD price of the limiteds in this outfit": "Preço em USD da RoUtility dos limiteds deste visual"
+ "RoUtility USD price of the limiteds in this outfit": "Preço em USD da RoUtility dos limiteds deste visual",
+ "Buy {name}": "Comprar {name}",
+ "Get {name}": "Pegar {name}",
+ "Buy {n} items": {"one": "Comprar {n} item", "other": "Comprar {n} itens"},
+ "Get {n} items": {"one": "Pegar {n} item", "other": "Pegar {n} itens"},
+ "{name} bundle": "Pacote {name}",
+ "Only sold in the {name} bundle": "Vendido só no pacote {name}"
 }

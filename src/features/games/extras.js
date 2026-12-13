@@ -2936,6 +2936,7 @@
       }
       if (!body.isConnected) return;
       const sales = {};
+      const kinds = {};
       for (const a of assets) {
         const li = el('li', 'routility-outfit-row');
         const link = el('a', 'routility-outfit-item');
@@ -2943,7 +2944,10 @@
         const pic = el('span', 'routility-outfit-item-thumb');
         pic.appendChild(itemImg(a.id, at[String(a.id)]));
         const txt = el('span', 'routility-outfit-item-text');
-        txt.append(el('span', 'text-label-medium content-emphasis text-truncate-end', a.name), el('span', 'text-caption-medium content-muted', (a.assetType && a.assetType.name || '').replace(/^TShirt$/, 'T-Shirt').replace(/([a-z])([A-Z])/g, '$1 $2')));
+        const kind = el('span', 'routility-outfit-item-kind');
+        kind.appendChild(el('span', 'text-caption-medium content-muted', (a.assetType && a.assetType.name || '').replace(/^TShirt$/, 'T-Shirt').replace(/([a-z])([A-Z])/g, '$1 $2')));
+        kinds[String(a.id)] = kind;
+        txt.append(el('span', 'text-label-medium content-emphasis text-truncate-end', a.name), kind);
         link.append(pic, txt);
         const sale = el('span', 'routility-outfit-sale');
         sale.appendChild(el('span', 'routility-outfit-sale-sk'));
@@ -2960,18 +2964,52 @@
         card.remove();
         return;
       }
-      for (const a of assets) paintSale(sales[String(a.id)], a.id, info[String(a.id)]);
-      const owned = await ownedJob;
+      const loose = [];
+      for (const a of assets) {
+        const d = info[String(a.id)];
+        const s = saleOf(d);
+        if (!s.robux && !s.free && !s.limited) loose.push(a.id);
+        else paintSale(sales[String(a.id)], a.id, d);
+        const r = (d && d.itemRestrictions) || [];
+        if (r.includes('LimitedUnique') || r.includes('Limited') || r.includes('Collectible')) kinds[String(a.id)].appendChild(el('span', 'restriction-icon ' + (r.includes('LimitedUnique') ? 'icon-limited-unique-label' : 'icon-limited-label')));
+      }
+      const [owned, bundles] = await Promise.all([ownedJob, bundlesFor(loose)]);
       if (!body.isConnected) return;
-      for (const a of assets) paintSale(sales[String(a.id)], a.id, info[String(a.id)], owned.has(String(a.id)));
-      paintCard(card, assets, info, owned);
+      for (const a of assets) {
+        const bun = bundles.get(String(a.id));
+        paintSale(sales[String(a.id)], a.id, info[String(a.id)], owned.has(String(a.id)), bun);
+        if (bun) {
+          const tag = el('a', 'text-caption-medium content-muted routility-outfit-bundle', lt('{name} bundle', { name: bun.name }));
+          tag.href = bun.href;
+          kinds[String(a.id)].appendChild(tag);
+        }
+      }
+      paintCard(card, assets, info, owned, bundles);
     }
 
-    function saleOf(d) {
+    async function bundlesFor(ids) {
+      const out = new Map();
+      await Promise.all(ids.map(async (id) => {
+        const d = await json(`https://catalog.roblox.com/v1/assets/${id}/bundles?limit=10`);
+        let best = null;
+        for (const b of (d && d.data) || []) {
+          const pr = b.product || {};
+          if (!pr.isForSale) continue;
+          const price = pr.isFree ? 0 : Number(pr.priceInRobux);
+          if (!Number.isFinite(price)) continue;
+          if (!best || price < best.price) best = { id: String(b.id), name: b.name || '', price, href: `https://www.roblox.com/bundles/${b.id}` };
+        }
+        if (best) out.set(String(id), best);
+      }));
+      return out;
+    }
+
+    function saleOf(d, bun) {
       const limited = !!d && (d.itemRestrictions || []).some(r => /Limited|Collectible/.test(r));
       const resale = limited ? Number(d.lowestResalePrice || d.lowestPrice) || 0 : 0;
       const price = d && !d.isOffSale && d.priceStatus !== 'Off Sale' ? Number(d.price) || 0 : 0;
       const free = !!d && !d.isOffSale && (d.priceStatus === 'Free' || (d.price === 0 && !limited));
+      if (!resale && !price && !free && bun) return { limited: false, robux: bun.price, free: bun.price === 0, bundle: bun };
       return { limited, robux: resale || price, free };
     }
 
@@ -2980,7 +3018,7 @@
       return formatNumber(Math.round(n));
     };
 
-    async function paintCard(card, assets, info, owned) {
+    async function paintCard(card, assets, info, owned, bundles) {
       const UI = window.RoUtilityUI;
       const ids = assets.map(a => String(a.id));
       const values = settings.avatarWearingValues !== false;
@@ -3019,21 +3057,28 @@
       }
       const pct = window.RoUtilityAvatar && window.RoUtilityAvatar.plusPct ? await window.RoUtilityAvatar.plusPct() : 0;
       if (!card.isConnected) return;
-      const own = ownPart(assets, info, owned, !card.childElementCount, pct);
+      const own = ownPart(assets, info, owned, !card.childElementCount, pct, bundles);
       if (own) card.appendChild(own);
       if (!card.childElementCount) card.remove();
     }
 
-    function ownPart(assets, info, owned, first, pct) {
+    function ownPart(assets, info, owned, first, pct, bundles) {
       const signedIn = !!document.querySelector('meta[name="user-data"]')?.dataset.userid;
       const av = window.RoUtilityAvatar || {};
       let off = 0;
       let mine = 0;
       const need = [];
+      const seen = new Set();
       for (const a of assets) {
         if (owned.has(String(a.id))) { mine++; continue; }
-        const s = saleOf(info[String(a.id)]);
+        const s = saleOf(info[String(a.id)], bundles && bundles.get(String(a.id)));
         if (!s.robux && !s.free) { off++; continue; }
+        if (s.bundle) {
+          if (seen.has(s.bundle.id)) continue;
+          seen.add(s.bundle.id);
+          need.push({ id: s.bundle.id, name: lt('{name} bundle', { name: s.bundle.name }), full: s.robux, pay: s.robux, href: s.bundle.href });
+          continue;
+        }
         const pay = !s.limited && pct ? Math.round(s.robux * (100 - pct) / 100) : s.robux;
         need.push({ id: a.id, name: a.name, full: s.robux, pay });
       }
@@ -3045,17 +3090,8 @@
       if (!signedIn || !need.length) return box.childElementCount ? box : null;
       const total = need.reduce((s, x) => s + x.pay, 0);
       const before = need.reduce((s, x) => s + x.full, 0);
-      const wrap = el('div', 'routility-av-buy');
-      const btn = el('button', 'foundation-web-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center justify-between stroke-none select-none radius-medium text-label-medium height-1000 padding-x-medium bg-action-emphasis content-action-emphasis width-full routility-av-buy-btn');
-      btn.type = 'button';
-      btn.setAttribute('aria-haspopup', 'menu');
-      const price = el('span', 'flex items-center gap-xsmall');
-      if (total > 0) price.appendChild(el('span', 'grow-0 shrink-0 basis-auto icon icon-regular-robux size-[var(--icon-size-small)]'));
-      price.appendChild(el('span', null, total > 0 ? brief(total) : lt('Free')));
-      const label = total > 0 ? ltn(need.length, 'Buy the {n} you don’t own', 'Buy the {n} you don’t own', { n: formatNumber(need.length) }) : ltn(need.length, 'Get the {n} you don’t own', 'Get the {n} you don’t own', { n: formatNumber(need.length) });
-      btn.append(el('span', 'text-no-wrap', label), price);
-      btn.addEventListener('click', () => av.buyMenu && av.buyMenu(btn, need));
-      wrap.appendChild(btn);
+      const wrap = av.buyButton ? av.buyButton(need) : null;
+      if (!wrap) return box.childElementCount ? box : null;
       box.appendChild(wrap);
       if (before > total) {
         const note = el('div', 'flex items-center gap-xsmall content-muted font-caption-body routility-av-buy-plus');
@@ -3087,12 +3123,12 @@
       if (!acts.childElementCount) acts.remove();
     }
 
-    function paintSale(box, id, d, mine) {
+    function paintSale(box, id, d, mine, bun) {
       box.textContent = '';
-      const { limited, robux, free } = saleOf(d);
+      const { limited, robux, free, bundle } = saleOf(d, bun);
       const line = el('span', 'routility-outfit-price');
       if (robux) line.append(el('span', 'icon-robux-16x16'), el('span', 'text-robux-tile', formatNumber(robux)));
-      else line.appendChild(el('span', 'text-label content-muted', free ? lt('Free') : lt('Off Sale')));
+      else line.appendChild(el('span', 'text-robux-tile', free ? lt('Free') : lt('Off Sale')));
       box.appendChild(line);
       if (mine === undefined) return;
       if (mine) {
@@ -3101,8 +3137,8 @@
       }
       if (!robux && !free) return;
       const buy = el('a', 'btn-primary-xs routility-outfit-buy', free ? lt('Get') : lt('Buy'));
-      buy.href = `https://www.roblox.com/catalog/${id}`;
-      buy.dataset.rtTip = limited ? lt('Opens the item page with the cheapest reseller') : lt('Opens the item page to buy it');
+      buy.href = bundle ? bundle.href : `https://www.roblox.com/catalog/${id}`;
+      buy.dataset.rtTip = bundle ? lt('Only sold in the {name} bundle', { name: bundle.name }) : limited ? lt('Opens the item page with the cheapest reseller') : lt('Opens the item page to buy it');
       box.appendChild(buy);
     }
 

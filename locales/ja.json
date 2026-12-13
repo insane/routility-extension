@@ -3757,8 +3757,6 @@
  "My Items": "自分のアイテム",
  "Redo": "やり直す",
  "{pct}% off with Roblox Plus": "Roblox Plusで{pct}%オフ",
- "Buy the {n} you don’t own": {"other": "持っていない{n}個を購入"},
- "Get the {n} you don’t own": {"other": "持っていない{n}個を入手"},
  "Hidden / Private": "非表示 / 非公開",
  "All Trades": "すべてのトレード",
  "With You": "あなたと",
@@ -4005,5 +4003,11 @@
  "Opens Avatar Sandbox wearing this outfit": "このコーデでAvatar Sandboxを開きます",
  "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "このコーデのリミテッドのRoUtility価値（未評価のアイテムはRAPで計算）",
  "Recent average price of the limiteds in this outfit": "このコーデのリミテッドの最近の平均価格",
- "RoUtility USD price of the limiteds in this outfit": "このコーデのリミテッドのRoUtility USD価格"
+ "RoUtility USD price of the limiteds in this outfit": "このコーデのリミテッドのRoUtility USD価格",
+ "Buy {name}": "{name}を購入",
+ "Get {name}": "{name}を入手",
+ "Buy {n} items": {"other": "{n}個のアイテムを購入"},
+ "Get {n} items": {"other": "{n}個のアイテムを入手"},
+ "{name} bundle": "{name}バンドル",
+ "Only sold in the {name} bundle": "{name}バンドルでのみ販売"
 }

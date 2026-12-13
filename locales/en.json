@@ -3914,8 +3914,6 @@
  "My Items": "My Items",
  "Redo": "Redo",
  "{pct}% off with Roblox Plus": "{pct}% off with Roblox Plus",
- "Buy the {n} you don’t own": {"one": "Buy the {n} you don’t own", "other": "Buy the {n} you don’t own"},
- "Get the {n} you don’t own": {"one": "Get the {n} you don’t own", "other": "Get the {n} you don’t own"},
  "Hidden / Private": "Hidden / Private",
  "All Trades": "All Trades",
  "With You": "With You",
@@ -4168,5 +4166,11 @@
  "Opens Avatar Sandbox wearing this outfit": "Opens Avatar Sandbox wearing this outfit",
  "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet",
  "Recent average price of the limiteds in this outfit": "Recent average price of the limiteds in this outfit",
- "RoUtility USD price of the limiteds in this outfit": "RoUtility USD price of the limiteds in this outfit"
+ "RoUtility USD price of the limiteds in this outfit": "RoUtility USD price of the limiteds in this outfit",
+ "Buy {name}": "Buy {name}",
+ "Get {name}": "Get {name}",
+ "Buy {n} items": {"one": "Buy {n} item", "other": "Buy {n} items"},
+ "Get {n} items": {"one": "Get {n} item", "other": "Get {n} items"},
+ "{name} bundle": "{name} bundle",
+ "Only sold in the {name} bundle": "Only sold in the {name} bundle"
 }

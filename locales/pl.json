@@ -4228,8 +4228,6 @@
  "My Items": "Moje przedmioty",
  "Redo": "Ponów",
  "{pct}% off with Roblox Plus": "{pct}% taniej z Roblox Plus",
- "Buy the {n} you don’t own": {"one": "Kup {n} brakujący", "few": "Kup {n} brakujące", "many": "Kup {n} brakujących", "other": "Kup {n} brakujące"},
- "Get the {n} you don’t own": {"one": "Odbierz {n} brakujący", "few": "Odbierz {n} brakujące", "many": "Odbierz {n} brakujących", "other": "Odbierz {n} brakujące"},
  "Hidden / Private": "Ukryty / Prywatny",
  "All Trades": "Wszystkie wymiany",
  "With You": "Z tobą",
@@ -4492,5 +4490,11 @@
  "Opens Avatar Sandbox wearing this outfit": "Otwiera Avatar Sandbox w tym stroju",
  "RoUtility Value of the limiteds in this outfit, counting RAP for items we haven’t valued yet": "Wartość RoUtility limitedów w tym stroju, z RAP dla przedmiotów jeszcze bez wyceny",
  "Recent average price of the limiteds in this outfit": "Ostatnia średnia cena limitedów w tym stroju",
- "RoUtility USD price of the limiteds in this outfit": "Cena USD RoUtility limitedów w tym stroju"
+ "RoUtility USD price of the limiteds in this outfit": "Cena USD RoUtility limitedów w tym stroju",
+ "Buy {name}": "Kup {name}",
+ "Get {name}": "Zdobądź {name}",
+ "Buy {n} items": {"one": "Kup {n} przedmiot", "few": "Kup {n} przedmioty", "many": "Kup {n} przedmiotów", "other": "Kup {n} przedmiotu"},
+ "Get {n} items": {"one": "Zdobądź {n} przedmiot", "few": "Zdobądź {n} przedmioty", "many": "Zdobądź {n} przedmiotów", "other": "Zdobądź {n} przedmiotu"},
+ "{name} bundle": "Pakiet {name}",
+ "Only sold in the {name} bundle": "Sprzedawane tylko w pakiecie {name}"
 }

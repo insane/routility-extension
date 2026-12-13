@@ -9795,7 +9795,7 @@ a.routility-bot-card:hover {
 
 .routility-outfit-detail {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 260px minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
@@ -10011,13 +10011,72 @@ img.routility-outfit-img[src]:not(.routility-outfit-wait):not(.routility-outfit-
 
 .routility-outfit-row > .routility-outfit-item {
   flex: 1;
+  min-width: 0;
+}
+
+.routility-outfit-item-text {
+  flex: 1;
+}
+
+.routility-outfit-item-kind > .content-muted {
+  flex: none;
+}
+
+.routility-outfit-bundle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 6px;
+  border-radius: 999px;
+  line-height: 16px;
+  background: var(--color-shift-300, rgba(208, 217, 251, 0.12));
+}
+
+a.routility-outfit-bundle:hover {
+  text-decoration: none;
+  background: var(--color-shift-400, rgba(208, 217, 251, 0.16));
 }
 
 .routility-outfit-sale {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 64px;
   align-items: center;
+  justify-items: end;
   gap: 10px;
   flex-shrink: 0;
+}
+
+.routility-outfit-sale > .routility-outfit-price,
+.routility-outfit-sale > .routility-outfit-sale-sk {
+  grid-column: 1;
+}
+
+.routility-outfit-sale > .routility-outfit-owned,
+.routility-outfit-sale > .routility-outfit-buy {
+  grid-column: 2;
+  justify-self: stretch;
+  box-sizing: border-box;
+  min-width: 0;
+  text-align: center;
+}
+
+.routility-outfit-item-kind {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 18px;
+  white-space: nowrap;
+}
+
+.routility-outfit-item-kind .restriction-icon {
+  position: static;
+  flex: none;
+  width: 53px;
+}
+
+.routility-outfit-item-kind .restriction-icon.icon-limited-unique-label {
+  width: 70px;
 }
 
 .routility-outfit-sale-sk {
@@ -15490,6 +15549,10 @@ html.routility-sandbox .routility-av-crumb-row {
   font-weight: 600;
 }
 
+.routility-av-worth-part > .routility-usd-ic {
+  margin: 0 0 0 2px;
+}
+
 .routility-av-worth-own {
   display: flex;
   flex-wrap: wrap;
@@ -16745,7 +16808,15 @@ html.routility-sandbox #avatar-web-app .routility-av-crumb-row { justify-content
 html.routility-sandbox.routility-sb-has-bg #avatar-web-app #UserAvatar { background: var(--routility-sb-bg) center / cover no-repeat !important; }
 .routility-av-buy { position: relative; margin-top: 10px; }
 .routility-av-buy-btn { gap: 12px; }
+.routility-av-buy .routility-av-buy-btn { background-color: var(--color-system-emphasis, #335fff); color: var(--routility-on-accent, var(--color-action-emphasis-foreground, #f7f7f8)); }
+html.routility-plus-accent .dark-theme .routility-av-buy .routility-av-buy-btn { background-color: var(--routility-plus-soft); color: var(--routility-plus-soft-text); }
+html.routility-plus-accent .light-theme .routility-av-buy .routility-av-buy-btn { background-color: var(--routility-plus-deep); color: var(--routility-plus-deep-text); }
+.routility-av-buy .routility-av-buy-btn:hover { filter: brightness(1.08); }
+a.routility-av-buy-btn, a.routility-av-buy-btn:hover { text-decoration: none; }
+.routility-av-buy-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.routility-av-buy-total { flex: none; }
 .routility-av-buy-menu { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 60; max-height: 280px; overflow-y: auto; }
+.routility-av-buy-menu.routility-av-buy-menu-up { top: auto; bottom: calc(100% + 6px); }
 .routility-av-buy-item { justify-content: space-between; text-decoration: none !important; }
 .routility-av-buy-item:hover { background: var(--color-state-hover, rgba(208, 217, 251, 0.08)); }
 .routility-av-buy-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
