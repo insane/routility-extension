@@ -2951,6 +2951,11 @@ html.routility-2017 #chat-container section.react-chat-top-radius > div.react-ch
   font-weight: 400 !important;
 }
 
+html.routility-2017 #chat-container .routility-bot-shell .routility-bot-sub {
+  font-size: 12px !important;
+  line-height: 14px !important;
+}
+
 html.routility-2017 #chat-container section.react-chat-top-radius > div.react-chat-top-radius .icon {
   background-color: #ffffff !important;
 }
@@ -2962,11 +2967,11 @@ html.routility-2017 :is(.icon-regular-robux, .icon-filled-robux):not(#header *) 
   filter: brightness(0.14) !important;
 }
 
-html.routility-2017 #chat-container section.react-chat-top-radius > div.react-chat-top-radius .text-title-medium {
+html.routility-2017 #chat-container section.react-chat-top-radius:not(.react-chat-dialog-shell) > div.react-chat-top-radius .text-title-medium {
   font-size: 0 !important;
 }
 
-html.routility-2017 #chat-container section.react-chat-top-radius > div.react-chat-top-radius .text-title-medium::after {
+html.routility-2017 #chat-container section.react-chat-top-radius:not(.react-chat-dialog-shell) > div.react-chat-top-radius .text-title-medium::after {
   content: var(--c17-chat, "Chat & Party");
   font-size: 16px;
 }

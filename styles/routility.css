@@ -9032,6 +9032,10 @@ html.routility-ads-page:not(.routility-ads-ready) #content::after {
   line-height: 14px;
 }
 
+.routility-bot-shell .react-chat-dialog-title {
+  line-height: 18px;
+}
+
 .routility-bot-text {
   white-space: pre-line;
   overflow-wrap: anywhere;

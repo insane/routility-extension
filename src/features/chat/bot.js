@@ -626,7 +626,7 @@
   function buildShell() {
     const s = el('section', 'react-chat-dialog-shell react-chat-top-radius flex width-[260px] pointer-events-auto flex-col overflow-hidden bg-surface-100 stroke-standard stroke-muted shadow-transient-high clip content-default routility-injected routility-bot-shell');
     s.setAttribute('aria-label', NAME);
-    const head = el('div', 'react-chat-dialog-header react-chat-top-radius flex width-full shrink-0 items-center gap-small overflow-hidden bg-surface-100 padding-x-small padding-y-small cursor-pointer');
+    const head = el('div', 'react-chat-dialog-header react-chat-pane-header react-chat-top-radius flex width-full shrink-0 items-center gap-small overflow-hidden bg-surface-100 padding-x-small padding-y-small cursor-pointer');
     head.setAttribute('role', 'button');
     head.tabIndex = 0;
     head.setAttribute('aria-label', NAME);
