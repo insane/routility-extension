@@ -3652,7 +3652,7 @@
  "Robux slot": "Ô Robux",
  "Robux go here, so all 4 slots stay free for items": "Robux nằm ở đây, nên cả 4 ô vẫn trống cho vật phẩm",
  "Join the Community": "Tham gia cộng đồng",
- "In the Community": "Đã tham gia cộng đồng",
+ "Community on Roblox": "Cộng đồng trên Roblox",
  "Looking up servers in {region}…": "Đang tìm máy chủ ở {region}…",
  "Finding the closest server to you…": "Đang tìm máy chủ gần bạn nhất…",
  "Remove one": "Bỏ một",
@@ -3997,5 +3997,6 @@
  "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "Lấp các ô Bạn muốn còn trống bằng vật phẩm từ kho đồ của từng người, để toàn bộ yêu cầu của bạn ở quanh mức Nâng cấp % so với đề nghị. Vật phẩm bạn đã chọn được tính vào.",
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Chọn ít nhất một vật phẩm của bạn, và ít nhất một vật phẩm bạn muốn, một khoảng giá trị cho vật phẩm của họ, hoặc Đòi đồ thêm. Roblox cần vật phẩm ở mỗi bên giao dịch.",
  "Adds to {pct}": "Đồ thêm đến {pct}",
- "Nothing of theirs adds up to your Upgrade %": "Đồ của họ không đủ đến mức Nâng cấp % của bạn"
+ "Nothing of theirs adds up to your Upgrade %": "Đồ của họ không đủ đến mức Nâng cấp % của bạn",
+ "You’re in the official RoUtility community on Roblox.": "Bạn đang ở trong cộng đồng RoUtility chính thức trên Roblox."
 }

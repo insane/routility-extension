@@ -4123,7 +4123,7 @@
  "Robux slot": "Слот для Robux",
  "Robux go here, so all 4 slots stay free for items": "Robux идут сюда, чтобы все 4 слота оставались для предметов",
  "Join the Community": "Вступить в сообщество",
- "In the Community": "В сообществе",
+ "Community on Roblox": "Сообщество в Roblox",
  "Looking up servers in {region}…": "Ищем серверы в {region}…",
  "Finding the closest server to you…": "Ищем ближайший к вам сервер…",
  "Remove one": "Убрать один",
@@ -4486,5 +4486,6 @@
  "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "Заполняет пустые ячейки «Ты хочешь» предметами из инвентаря каждого человека, чтобы весь запрос был примерно на твой апгрейд, % выше предложения. Выбранные тобой предметы учитываются.",
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Выбери хотя бы один свой предмет, и хотя бы один нужный предмет, диапазон ценности их предметов или «Просить добавки». Roblox нужен предмет с каждой стороны трейда.",
  "Adds to {pct}": "Добавки до {pct}",
- "Nothing of theirs adds up to your Upgrade %": "Их предметов не хватает до твоего апгрейда, %"
+ "Nothing of theirs adds up to your Upgrade %": "Их предметов не хватает до твоего апгрейда, %",
+ "You’re in the official RoUtility community on Roblox.": "Ты состоишь в официальном сообществе RoUtility в Roblox."
 }

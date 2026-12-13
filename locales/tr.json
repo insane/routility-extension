@@ -3809,7 +3809,7 @@
  "Robux slot": "Robux yuvası",
  "Robux go here, so all 4 slots stay free for items": "Robux buraya gelir, böylece 4 yuvanın hepsi öğelere kalır",
  "Join the Community": "Topluluğa katıl",
- "In the Community": "Toplulukta",
+ "Community on Roblox": "Roblox Topluluğu",
  "Looking up servers in {region}…": "{region} bölgesindeki sunucular aranıyor…",
  "Finding the closest server to you…": "Sana en yakın sunucu aranıyor…",
  "Remove one": "Birini kaldır",
@@ -4159,5 +4159,6 @@
  "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "Boş İstediğin kutularını her kişinin envanterinden eşyalarla doldurur, böylece tüm isteğin teklifinin yaklaşık Yükseltme % kadar üstünde olur. Seçtiğin eşyalar hesaba katılır.",
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "En az bir eşyanı seç, ve en az bir istediğin eşya, onların eşyaları için bir değer aralığı ya da Ek iste seç. Roblox bir takasın her iki tarafında da eşya ister.",
  "Adds to {pct}": "{pct} için ekler",
- "Nothing of theirs adds up to your Upgrade %": "Onların eşyaları Yükseltme %'ne ulaşmıyor"
+ "Nothing of theirs adds up to your Upgrade %": "Onların eşyaları Yükseltme %'ne ulaşmıyor",
+ "You’re in the official RoUtility community on Roblox.": "Roblox’taki resmi RoUtility topluluğundasın."
 }

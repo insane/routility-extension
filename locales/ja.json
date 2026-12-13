@@ -3652,7 +3652,7 @@
  "Robux slot": "Robux 枠",
  "Robux go here, so all 4 slots stay free for items": "Robux はここに入るので、4 枠すべてをアイテムに使えます",
  "Join the Community": "コミュニティに参加",
- "In the Community": "コミュニティ参加中",
+ "Community on Roblox": "Roblox のコミュニティ",
  "Looking up servers in {region}…": "{region} のサーバーを探しています…",
  "Finding the closest server to you…": "一番近いサーバーを探しています…",
  "Remove one": "1 つ外す",
@@ -3997,5 +3997,6 @@
  "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "空いている「あなたが欲しい」枠を各相手のインベントリのアイテムで埋め、要求全体が提示よりアップグレード %ほど上になるようにします。自分で選んだアイテムも計算に含まれます。",
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "自分のアイテムを1つ以上選び、欲しいアイテムを1つ以上、相手のアイテムの価値範囲、または上乗せを求めるを設定してください。Robloxのトレードには両側にアイテムが必要です。",
  "Adds to {pct}": "{pct}まで上乗せ",
- "Nothing of theirs adds up to your Upgrade %": "相手のアイテムでアップグレード %に届きません"
+ "Nothing of theirs adds up to your Upgrade %": "相手のアイテムでアップグレード %に届きません",
+ "You’re in the official RoUtility community on Roblox.": "Roblox の公式 RoUtility コミュニティに参加しています。"
 }

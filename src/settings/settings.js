@@ -3536,7 +3536,8 @@
         .then(r => (r.ok ? r.json() : null))
         .then((d) => {
           if (d && Array.isArray(d.data) && d.data.some(r => r.group && Number(r.group.id) === GROUP_ID)) {
-            chip.textContent = lt('In the Community');
+            chip.textContent = lt('Community on Roblox');
+            chip.dataset.rtTip = lt('You’re in the official RoUtility community on Roblox.');
             chip.classList.remove('routility-set-chip-community');
           }
         })
@@ -3574,6 +3575,12 @@
     source.dataset.rtTip = lt('Read every line of RoUtility’s code');
     chips.appendChild(source);
     chips.appendChild(communityChip());
+    const discordChip = el('a', 'routility-set-chip routility-set-chip-link', lt('Join the Discord'));
+    discordChip.href = 'https://discord.gg/util';
+    discordChip.target = '_blank';
+    discordChip.rel = 'noreferrer';
+    discordChip.dataset.rtTip = lt('Join the RoUtility Discord');
+    chips.appendChild(discordChip);
     words.appendChild(chips);
     hero.appendChild(words);
     section.appendChild(hero);

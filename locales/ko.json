@@ -3652,7 +3652,7 @@
  "Robux slot": "Robux 칸",
  "Robux go here, so all 4 slots stay free for items": "Robux는 여기에 들어가서 4칸 모두 아이템용으로 남아요",
  "Join the Community": "커뮤니티 가입",
- "In the Community": "커뮤니티 가입함",
+ "Community on Roblox": "Roblox 커뮤니티",
  "Looking up servers in {region}…": "{region}의 서버를 찾는 중…",
  "Finding the closest server to you…": "가장 가까운 서버를 찾는 중…",
  "Remove one": "하나 빼기",
@@ -3997,5 +3997,6 @@
  "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "비어 있는 내가 원하는 것 칸을 각 상대 인벤토리의 아이템으로 채워, 요청 전체가 내 제안보다 업그레이드 %쯤 높게 맞춥니다. 직접 고른 아이템도 포함됩니다.",
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "내 아이템을 하나 이상 고르고, 원하는 아이템 하나 이상, 상대 아이템 가치 범위, 또는 추가 아이템 요청을 설정하세요. Roblox 거래는 양쪽에 아이템이 있어야 합니다.",
  "Adds to {pct}": "{pct}까지 추가",
- "Nothing of theirs adds up to your Upgrade %": "상대 아이템으로 업그레이드 %를 맞출 수 없음"
+ "Nothing of theirs adds up to your Upgrade %": "상대 아이템으로 업그레이드 %를 맞출 수 없음",
+ "You’re in the official RoUtility community on Roblox.": "Roblox의 공식 RoUtility 커뮤니티에 가입되어 있어요."
 }

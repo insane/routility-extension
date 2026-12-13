@@ -3652,7 +3652,7 @@
  "Robux slot": "ช่อง Robux",
  "Robux go here, so all 4 slots stay free for items": "Robux อยู่ที่นี่ ช่องทั้ง 4 จึงว่างไว้ใส่ไอเทม",
  "Join the Community": "เข้าร่วมคอมมูนิตี้",
- "In the Community": "อยู่ในคอมมูนิตี้",
+ "Community on Roblox": "คอมมูนิตี้บน Roblox",
  "Looking up servers in {region}…": "กำลังค้นหาเซิร์ฟเวอร์ใน {region}…",
  "Finding the closest server to you…": "กำลังหาเซิร์ฟเวอร์ที่ใกล้คุณที่สุด…",
  "Remove one": "เอาออกหนึ่งชิ้น",
@@ -3997,5 +3997,6 @@
  "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "เติมช่อง คุณต้องการ ที่ว่างด้วยไอเทมจากคลังของแต่ละคน ให้สิ่งที่คุณขอทั้งหมดอยู่ราว อัปเกรด % เหนือข้อเสนอของคุณ ไอเทมที่คุณเลือกเองนับรวมด้วย",
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "เลือกไอเทมของคุณอย่างน้อยหนึ่งชิ้น และไอเทมที่ต้องการอย่างน้อยหนึ่งชิ้น ช่วงมูลค่าไอเทมของเขา หรือ ขอของแถม Roblox ต้องมีไอเทมทั้งสองฝั่งของเทรด",
  "Adds to {pct}": "ของแถมถึง {pct}",
- "Nothing of theirs adds up to your Upgrade %": "ไอเทมของเขารวมไม่ถึง อัปเกรด % ของคุณ"
+ "Nothing of theirs adds up to your Upgrade %": "ไอเทมของเขารวมไม่ถึง อัปเกรด % ของคุณ",
+ "You’re in the official RoUtility community on Roblox.": "คุณอยู่ในคอมมูนิตี้ RoUtility อย่างเป็นทางการบน Roblox แล้ว"
 }

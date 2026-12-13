@@ -3809,7 +3809,7 @@
  "Robux slot": "Robux slot",
  "Robux go here, so all 4 slots stay free for items": "Robux go here, so all 4 slots stay free for items",
  "Join the Community": "Join the Community",
- "In the Community": "In the Community",
+ "Community on Roblox": "Community on Roblox",
  "Looking up servers in {region}…": "Looking up servers in {region}…",
  "Finding the closest server to you…": "Finding the closest server to you…",
  "Remove one": "Remove one",
@@ -4160,5 +4160,6 @@
  "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.",
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.",
  "Adds to {pct}": "Adds to {pct}",
- "Nothing of theirs adds up to your Upgrade %": "Nothing of theirs adds up to your Upgrade %"
+ "Nothing of theirs adds up to your Upgrade %": "Nothing of theirs adds up to your Upgrade %",
+ "You’re in the official RoUtility community on Roblox.": "You’re in the official RoUtility community on Roblox."
 }

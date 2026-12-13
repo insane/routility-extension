@@ -3652,7 +3652,7 @@
  "Robux slot": "Robux 欄位",
  "Robux go here, so all 4 slots stay free for items": "Robux 放在這裡，4 個欄位都留給物品",
  "Join the Community": "加入社群",
- "In the Community": "已加入社群",
+ "Community on Roblox": "Roblox 社群",
  "Looking up servers in {region}…": "正在尋找 {region} 的伺服器…",
  "Finding the closest server to you…": "正在尋找離你最近的伺服器…",
  "Remove one": "移除一個",
@@ -3997,5 +3997,6 @@
  "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "用每個人庫存裡的物品填滿空的你想要格子，讓你的整個要求大約比報價高出升級 %。你自己選的物品也計入。",
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "至少選一件你的物品，並且至少選一件想要的物品、對方物品的價值範圍，或索取加碼。Roblox 要求交易兩邊都有物品。",
  "Adds to {pct}": "加碼到 {pct}",
- "Nothing of theirs adds up to your Upgrade %": "對方的物品湊不到你的升級 %"
+ "Nothing of theirs adds up to your Upgrade %": "對方的物品湊不到你的升級 %",
+ "You’re in the official RoUtility community on Roblox.": "你已加入 Roblox 上的 RoUtility 官方社群。"
 }

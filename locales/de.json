@@ -3809,7 +3809,7 @@
  "Robux slot": "Robux-Platz",
  "Robux go here, so all 4 slots stay free for items": "Robux kommen hierhin, damit alle 4 Plätze für Items frei bleiben",
  "Join the Community": "Der Community beitreten",
- "In the Community": "In der Community",
+ "Community on Roblox": "Community auf Roblox",
  "Looking up servers in {region}…": "Server in {region} werden gesucht…",
  "Finding the closest server to you…": "Der nächstgelegene Server wird gesucht…",
  "Remove one": "Eins entfernen",
@@ -4160,5 +4160,6 @@
  "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "Füllt leere Du-willst-Felder mit Items aus dem Inventar jeder Person, sodass deine ganze Anfrage etwa bei deinem Upgrade in % über deinem Angebot liegt. Items, die du gewählt hast, zählen mit.",
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Wähl mindestens eins deiner Items und mindestens ein Item, das du willst, einen Value-Bereich für ihre Items oder Adds verlangen. Roblox braucht auf jeder Seite eines Trades ein Item.",
  "Adds to {pct}": "Adds bis {pct}",
- "Nothing of theirs adds up to your Upgrade %": "Nichts von ihnen ergibt dein Upgrade in %"
+ "Nothing of theirs adds up to your Upgrade %": "Nichts von ihnen ergibt dein Upgrade in %",
+ "You’re in the official RoUtility community on Roblox.": "Du bist in der offiziellen RoUtility-Community auf Roblox."
 }

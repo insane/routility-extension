@@ -3809,7 +3809,7 @@
  "Robux slot": "Slot Robux",
  "Robux go here, so all 4 slots stay free for items": "I Robux vanno qui, così tutti e 4 gli slot restano liberi per gli oggetti",
  "Join the Community": "Unisciti alla community",
- "In the Community": "Nella community",
+ "Community on Roblox": "Community su Roblox",
  "Looking up servers in {region}…": "Ricerca dei server a {region}…",
  "Finding the closest server to you…": "Ricerca del server più vicino a te…",
  "Remove one": "Rimuovine uno",
@@ -4160,5 +4160,6 @@
  "Fills empty You Want boxes with items from each person’s inventory, so your whole ask lands around your Upgrade % over your offer. Items you picked count toward it.": "Riempie le caselle vuote di Tu vuoi con oggetti dall’inventario di ogni persona, così tutta la richiesta arriva circa al tuo Upgrade % sopra la tua offerta. Gli oggetti che hai scelto contano.",
  "Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.": "Scegli almeno uno dei tuoi oggetti, e almeno un oggetto che vuoi, un intervallo di valore per i loro oggetti, o Chiedi aggiunte. Roblox richiede un oggetto per lato in uno scambio.",
  "Adds to {pct}": "Aggiunte fino a {pct}",
- "Nothing of theirs adds up to your Upgrade %": "Niente di loro arriva al tuo Upgrade %"
+ "Nothing of theirs adds up to your Upgrade %": "Niente di loro arriva al tuo Upgrade %",
+ "You’re in the official RoUtility community on Roblox.": "Fai parte della community ufficiale di RoUtility su Roblox."
 }
