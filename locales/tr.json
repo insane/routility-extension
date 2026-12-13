@@ -4175,5 +4175,6 @@
  "Back to all outfits": "Tüm kıyafetlere dön",
  "Roblox is busy, trying again": "Roblox meşgul, tekrar deneniyor",
  "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox avatarını çizemedi. Tekrar denemek için bir şey değiştir.",
- "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox bu kıyafeti çizemiyor. Son eklediğin eşyayı çıkar."
+ "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox bu kıyafeti çizemiyor. Son eklediğin eşyayı çıkar.",
+ "{n} of {total}": "{n} / {total}"
 }

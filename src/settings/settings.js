@@ -859,6 +859,17 @@
     host.appendChild(img);
   }
 
+  async function retryPics(root, key, type, ids) {
+    for (let i = 1; ids.length && i <= 3; i++) {
+      await new Promise(res => setTimeout(res, 1500 * i));
+      if (!root.isConnected) return;
+      const got = await ask({ type, ids }).catch(() => null);
+      const attr = 'data-' + key.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
+      for (const n of root.querySelectorAll(`[${attr}]`)) if ((got || {})[n.dataset[key]]) putImg(n, got[n.dataset[key]]);
+      ids = ids.filter(id => !(got || {})[id]);
+    }
+  }
+
   async function fillMocks(root) {
     const games = [...new Set([...root.querySelectorAll('[data-rt-game]')].map(n => n.dataset.rtGame))];
     const groups = [...new Set([...root.querySelectorAll('[data-rt-group]')].map(n => n.dataset.rtGroup))];
@@ -880,6 +891,8 @@
     ]);
     for (const n of root.querySelectorAll('[data-rt-user]')) putImg(n, (heads || {})[n.dataset.rtUser]);
     for (const n of root.querySelectorAll('[data-rt-asset]')) putImg(n, (thumbs || {})[n.dataset.rtAsset]);
+    retryPics(root, 'rtUser', 'getHeadshots', users.filter(id => !(heads || {})[id]));
+    retryPics(root, 'rtAsset', 'getAssetThumbs', assets.filter(id => !(thumbs || {})[id]));
     const data = (prices && prices.ready && prices.ids) || {};
     for (const n of root.querySelectorAll('[data-rt-usd]')) n.textContent = money(sumOf(n.dataset.rtUsd, 'usd', data));
     for (const n of root.querySelectorAll('[data-rt-rap]')) n.textContent = sumOf(n.dataset.rtRap, 'rap', data).toLocaleString('en-US');

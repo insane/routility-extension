@@ -4176,5 +4176,6 @@
  "Back to all outfits": "Volver a todos los atuendos",
  "Roblox is busy, trying again": "Roblox está ocupado, reintentando",
  "Roblox couldn’t draw your avatar. Change something to try again.": "Roblox no pudo dibujar tu avatar. Cambia algo para intentarlo de nuevo.",
- "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox no puede dibujar este atuendo. Quítate el último artículo que añadiste."
+ "Roblox can’t draw this outfit. Take off the last item you added.": "Roblox no puede dibujar este atuendo. Quítate el último artículo que añadiste.",
+ "{n} of {total}": "{n} de {total}"
 }

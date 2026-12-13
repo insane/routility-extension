@@ -4013,5 +4013,6 @@
  "Back to all outfits": "すべてのコーデに戻る",
  "Roblox is busy, trying again": "Robloxが混み合っています。再試行中",
  "Roblox couldn’t draw your avatar. Change something to try again.": "Robloxがアバターを描画できませんでした。何か変更して再試行してください。",
- "Roblox can’t draw this outfit. Take off the last item you added.": "Robloxはこのコーデを描画できません。最後に追加したアイテムを外してください。"
+ "Roblox can’t draw this outfit. Take off the last item you added.": "Robloxはこのコーデを描画できません。最後に追加したアイテムを外してください。",
+ "{n} of {total}": "{n} / {total}"
 }

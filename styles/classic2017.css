@@ -3171,3 +3171,12 @@ html.routility-2017:not(.routility-2020) .routility-av-buy .routility-av-buy-btn
   background-color: #3fc679 !important;
   filter: none;
 }
+
+html.routility-2017:not(.routility-2020) .routility-modal {
+  --routility-round: 0.25;
+  --radius-xsmall: 2px;
+  --radius-small: 3px;
+  --radius-medium: 3px;
+  --radius-large: 3px;
+  border-radius: 3px;
+}

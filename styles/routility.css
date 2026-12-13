@@ -17311,3 +17311,51 @@ html.routility-trade-allow-wait .trade-row-list > .trades-header {
   .routility-outfit-item-kind > .restriction-icon,
   .routility-outfit-row { animation: none; }
 }
+
+.routility-outfit-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 2px 0 0 auto;
+  align-self: flex-start;
+}
+
+.routility-outfit-pos {
+  min-width: 56px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.routility-outfit-step:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: transparent;
+}
+
+.routility-outfit-modal .routility-outfit-nav + .routility-modal-close {
+  align-self: flex-start;
+  margin: 2px 0 0 4px;
+}
+
+.routility-outfit-big > img {
+  position: absolute;
+  inset: 0;
+}
+
+.routility-outfit-big > .routility-outfit-big-low {
+  filter: blur(3px);
+  transform: scale(1.02);
+}
+
+.routility-outfit-big > .routility-outfit-big-sharp {
+  animation: routility-outfit-in 0.25s ease-out;
+}
+
+.routility-outfit-big.routility-outfit-big-wait {
+  animation: routility-outfit-pulse 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .routility-outfit-big > .routility-outfit-big-sharp,
+  .routility-outfit-big.routility-outfit-big-wait { animation: none; }
+}

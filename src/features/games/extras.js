@@ -2927,14 +2927,24 @@
     };
 
     let allScroll = 0;
-    async function openOutfit(o) {
+    async function openOutfit(o, via) {
       const grid0 = document.querySelector('.routility-outfit-backdrop .routility-outfit-all');
       if (grid0) allScroll = grid0.closest('.routility-outfit-body').scrollTop;
-      const { body, sub } = modal(o.name, lt('Loading outfit'), grid0 ? () => openAll(allScroll) : null);
+      const fromAll = via === undefined ? !!grid0 : via;
+      const idx = data ? data.findIndex(x => x.id === o.id) : -1;
+      const nav = idx < 0 || data.length < 2 ? null : {
+        at: idx,
+        total: data.length,
+        prev: idx > 0 ? () => openOutfit(data[idx - 1], fromAll) : null,
+        next: idx < data.length - 1 ? () => openOutfit(data[idx + 1], fromAll) : null,
+      };
+      const { body, sub } = modal(o.name, lt('Loading outfit'), fromAll ? () => openAll(allScroll) : null, nav);
       const grid = el('div', 'routility-outfit-detail');
       const side = el('div', 'routility-outfit-side');
       const big = el('div', 'routility-outfit-big');
-      big.appendChild(img(o.thumb && o.thumb !== 'none' && o.thumb !== 'blocked' ? o.thumb : ''));
+      const low = o.thumb && o.thumb !== 'none' && o.thumb !== 'blocked' ? o.thumb : '';
+      if (low) big.appendChild(img(low, 'routility-outfit-big-low'));
+      else big.classList.add('routility-outfit-big-wait');
       const card = el('div', 'routility-av-worth routility-outfit-worth');
       card.append(el('span', 'routility-outfit-card-sk'), el('span', 'routility-outfit-card-sk routility-outfit-card-sk-btn'), el('span', 'routility-outfit-card-sk routility-outfit-card-sk-short'));
       card.classList.add('routility-outfit-worth-wait');
@@ -2951,7 +2961,15 @@
       ]);
       if (!body.isConnected) return;
       const large = (t && t.data && t.data[0] && t.data[0].imageUrl) || '';
-      if (large) big.firstChild.src = large;
+      if (large) {
+        const sharp = img(large, 'routility-outfit-big-sharp');
+        sharp.decode().then(() => {
+          if (!big.isConnected) return;
+          big.appendChild(sharp);
+          big.classList.remove('routility-outfit-big-wait');
+          setTimeout(() => big.querySelector('.routility-outfit-big-low')?.remove(), 300);
+        }).catch(() => {});
+      }
       const assets = (d && d.assets) || [];
       sub.textContent = d ? `${ltn(assets.length, '{n} item', '{n} items', { n: formatNumber(assets.length) })}${d.playerAvatarType ? ', ' + d.playerAvatarType : ''}` : lt('Roblox didn’t send this outfit');
       items.textContent = '';
@@ -3020,19 +3038,39 @@
       }
     }
 
+    const bundleCache = new Map();
+    async function bundleList(id) {
+      const url = `https://catalog.roblox.com/v1/assets/${id}/bundles?limit=10`;
+      const get = (credentials) => fetch(url, { credentials }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+      let d = await get('omit');
+      if (!d) {
+        await new Promise(r => setTimeout(r, 1500));
+        d = await get('omit');
+      }
+      if (d) return { d, plus: false };
+      d = await get('include');
+      return d ? { d, plus: true } : null;
+    }
+
     async function bundlesFor(ids) {
       const out = new Map();
       await Promise.all(ids.map(async (id) => {
-        const d = await json(`https://catalog.roblox.com/v1/assets/${id}/bundles?limit=10`);
-        let best = null;
-        for (const b of (d && d.data) || []) {
-          const pr = b.product || {};
-          if (!pr.isForSale) continue;
-          const price = pr.isFree ? 0 : Number(pr.priceInRobux);
-          if (!Number.isFinite(price)) continue;
-          if (!best || price < best.price) best = { id: String(b.id), name: b.name || '', price, href: `https://www.roblox.com/bundles/${b.id}` };
+        const key = String(id);
+        if (!bundleCache.has(key)) {
+          const got = await bundleList(id);
+          let best = null;
+          for (const b of (got && got.d && got.d.data) || []) {
+            const pr = b.product || {};
+            if (!pr.isForSale) continue;
+            const price = pr.isFree ? 0 : Number(pr.priceInRobux);
+            if (!Number.isFinite(price)) continue;
+            if (!best || price < best.price) best = { id: String(b.id), name: b.name || '', price, plus: got.plus, href: `https://www.roblox.com/bundles/${b.id}` };
+          }
+          if (!got) return;
+          bundleCache.set(key, best);
         }
-        if (best) out.set(String(id), best);
+        const best = bundleCache.get(key);
+        if (best) out.set(key, best);
       }));
       return out;
     }
@@ -3110,7 +3148,7 @@
         if (s.bundle) {
           if (seen.has(s.bundle.id)) continue;
           seen.add(s.bundle.id);
-          need.push({ id: s.bundle.id, name: lt('{name} bundle', { name: s.bundle.name }), full: s.robux, pay: s.robux, href: s.bundle.href });
+          need.push({ id: s.bundle.id, name: lt('{name} bundle', { name: s.bundle.name }), full: s.robux, pay: pct && !s.bundle.plus ? Math.round(s.robux * (100 - pct) / 100) : s.robux, href: s.bundle.href });
           continue;
         }
         const pay = !s.limited && pct ? Math.round(s.robux * (100 - pct) / 100) : s.robux;
@@ -3161,7 +3199,7 @@
       box.textContent = '';
       const { limited, robux, free, bundle } = saleOf(d, bun);
       const line = el('span', 'routility-outfit-price');
-      const pay = robux && pct && !limited && !bundle ? Math.round(robux * (100 - pct) / 100) : robux;
+      const pay = robux && pct && !limited && !(bundle && bundle.plus) ? Math.round(robux * (100 - pct) / 100) : robux;
       if (pay < robux) {
         const was = el('s', 'routility-outfit-was', formatNumber(robux));
         was.dataset.rtTip = lt('{pct}% off with Roblox Plus', { pct });
@@ -3183,6 +3221,7 @@
     }
 
     let catalogCsrf = '';
+    const ownedCache = new Map();
     async function catalogInfo(ids) {
       const out = {};
       let got = false;
@@ -3207,10 +3246,16 @@
       const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
       const set = new Set();
       if (!me) return set;
-      await Promise.all(ids.map(async (id) => {
-        const d = await json(`https://inventory.roblox.com/v1/users/${me}/items/Asset/${id}?limit=10`);
-        if (d && (d.data || []).length) set.add(String(id));
-      }));
+      const todo = [...new Set(ids.map(String))].filter(id => !ownedCache.has(id));
+      for (let i = 0; i < todo.length; i += 4) {
+        await Promise.all(todo.slice(i, i + 4).map(async (id) => {
+          try {
+            const r = await fetch(`https://inventory.roblox.com/v1/users/${me}/items/Asset/${id}/is-owned`, { credentials: 'include' });
+            if (r.ok) ownedCache.set(id, (await r.json()) === true);
+          } catch {}
+        }));
+      }
+      for (const id of ids) if (ownedCache.get(String(id))) set.add(String(id));
       return set;
     }
 
@@ -3236,7 +3281,7 @@
       if (scroll) body.scrollTop = scroll;
     }
 
-    function modal(titleText, subText, back) {
+    function modal(titleText, subText, back, nav) {
       closeOutfitModal();
       const backdrop = el('div', 'routility-modal-backdrop routility-injected routility-outfit-backdrop');
       const box = el('div', 'routility-modal routility-outfit-modal');
@@ -3260,7 +3305,23 @@
       close.type = 'button';
       close.setAttribute('aria-label', lt('Close'));
       close.appendChild(el('span', 'icon icon-regular-x'));
-      head.append(tb, close);
+      head.append(tb);
+      if (nav) {
+        const group = el('div', 'routility-outfit-nav');
+        const step = (fn, label, dir) => {
+          const b = el('button', 'routility-modal-icon routility-outfit-step');
+          b.type = 'button';
+          b.setAttribute('aria-label', label);
+          b.dataset.rtTip = label;
+          b.appendChild(el('span', 'icon icon-regular-chevron-large-' + dir));
+          if (fn) b.addEventListener('click', fn);
+          else b.disabled = true;
+          return b;
+        };
+        group.append(step(nav.prev, lt('Previous'), 'left'), el('span', 'text-caption-medium content-muted routility-outfit-pos', lt('{n} of {total}', { n: formatNumber(nav.at + 1), total: formatNumber(nav.total) })), step(nav.next, lt('Next'), 'right'));
+        head.appendChild(group);
+      }
+      head.appendChild(close);
       const body = el('div', 'routility-modal-body routility-outfit-body');
       box.append(head, body);
       backdrop.appendChild(box);
@@ -3272,7 +3333,12 @@
         document.removeEventListener('keydown', onKey, true);
         if (closeOutfitModal === shut) closeOutfitModal = () => {};
       };
-      const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); shut(); } };
+      const onKey = (e) => {
+        if (e.key === 'Escape') { e.stopPropagation(); shut(); return; }
+        if (!nav || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '') || e.target.isContentEditable) return;
+        const go = e.key === 'ArrowLeft' ? nav.prev : e.key === 'ArrowRight' ? nav.next : null;
+        if (go) { e.preventDefault(); e.stopPropagation(); go(); }
+      };
       document.addEventListener('keydown', onKey, true);
       close.addEventListener('click', shut);
       backdrop.addEventListener('mousedown', (e) => { if (e.target === backdrop) shut(); });
