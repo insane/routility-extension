@@ -1960,11 +1960,14 @@
       if (sb.background) sbDetails([sb.background], true).then(() => sbSave());
     }
     if (Array.isArray(def.assets) && want('UpdateAssets')) {
+      const before = new Set((sb.assets || []).map(a => a.id));
       sb.assets = def.assets.map((a) => {
         const id = Number(a && typeof a === 'object' ? a.id : a);
         const info = sbInfo.get(id) || {};
         return { id, name: info.name || '', type: info.type || 0, meta: (a && typeof a === 'object' && a.meta) || undefined };
       }).filter(a => Number.isFinite(a.id) && a.id > 0);
+      sb.fresh = sb.assets.filter(a => !before.has(a.id)).map(a => a.id);
+      sbOnePerSlot();
       const now = sb.assets.map(a => a.id);
       sb.recent = [...new Set(now.concat(sb.recent || []))].slice(0, 60);
     }
@@ -1993,9 +1996,23 @@
             a.name = a.name || info.name;
           }
         }
+        sbOnePerSlot();
         sbSave();
       });
     }
+  }
+
+  const SB_ONE = new Set([2, 11, 12, 17, 18, 19, 27, 28, 29, 30, 31, 48, 50, 51, 52, 53, 54, 55, 76, 77, 78, 79, 97]);
+  function sbOnePerSlot() {
+    if (!sb || !Array.isArray(sb.assets)) return;
+    const fresh = new Set(sb.fresh || []);
+    const keep = new Map();
+    for (const a of sb.assets) {
+      if (!SB_ONE.has(a.type)) continue;
+      const had = keep.get(a.type);
+      if (!had || (fresh.has(a.id) && !fresh.has(had))) keep.set(a.type, a.id);
+    }
+    sb.assets = sb.assets.filter(a => !SB_ONE.has(a.type) || keep.get(a.type) === a.id);
   }
 
   function sbAssetOut(a) {
