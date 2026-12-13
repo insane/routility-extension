@@ -269,7 +269,7 @@
     const card = el('article', 'routility-ads-card bg-surface-100 radius-large');
     const head = el('div', 'routility-ads-head');
     const who = el('a', 'routility-ads-who');
-    if (robloxId) who.href = `https://www.roblox.com/users/${encodeURIComponent(robloxId)}/inventory`;
+    if (robloxId) who.href = `https://www.roblox.com/users/${encodeURIComponent(robloxId)}/profile`;
     const face = thumbImg(ad.poster_avatar || '', 40);
     face.classList.add('routility-ads-face');
     const names = el('span', 'routility-ads-names');

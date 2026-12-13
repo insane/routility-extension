@@ -10828,7 +10828,7 @@ html.routility-nav-wait .left-nav nav > ul {
 .routility-ads-who { gap: 12px; }
 .routility-ads-byline { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 .routility-ads-acts { display: flex; align-items: center; gap: 10px; margin-left: auto; flex: 0 0 auto; }
-.routility-ads-list .routility-ads-body { grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); gap: 14px; }
+.routility-ads-list .routility-ads-body { grid-template-columns: fit-content(calc(50% - 25px)) 36px minmax(0, 1fr); gap: 14px; }
 .routility-ads-side { gap: 10px; }
 .routility-ads-side-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 20px; }
 .routility-ads-total { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
