@@ -539,10 +539,16 @@
     const blur = clamp(look.blur, 0, 20, 2);
     let css = `html.routility-themed body::before { content: ''; position: fixed; inset: ${blur ? -blur * 2 : 0}px; z-index: -1; pointer-events: none; background: ${layer};${blur ? ` filter: blur(${blur}px);` : ''} } html.routility-themed #footer-container { background: transparent !important; }`;
     if (themeFx === 'snow') {
-      const layers = snowLayers(c, 1);
-      const from = SNOW.flatMap(([, , , , spots]) => spots.map(() => '0 0')).join(', ');
-      const to = SNOW.flatMap(([, , , drop, spots]) => spots.map(() => `0 ${drop}px`)).join(', ');
-      css += ` html.routility-themed body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: ${layers.join(', ')}; animation: routility-snow 40s linear infinite; } @keyframes routility-snow { from { background-position: ${from}; } to { background-position: ${to}; } } @media (prefers-reduced-motion: reduce) { html.routility-themed body::after { animation: none; } }`;
+      const flake = lightColor(c.bg) ? '148, 163, 184' : '255, 255, 255';
+      css += ' html.routility-themed #routility-snow { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; } html:not(.routility-themed) #routility-snow { display: none; }';
+      SNOW.forEach(([size, r, a, drop, spots], gi) => {
+        const layer = spots.map(([x, y], i) => {
+          const rr = r * (0.8 + (i % 3) * 0.2);
+          return `radial-gradient(circle at ${x}% ${y}%, rgba(${flake}, ${a}) ${rr.toFixed(2)}px, transparent ${(rr + 1.2).toFixed(2)}px) 0 0 / ${size}px ${size}px`;
+        }).join(', ');
+        css += ` #routility-snow > i:nth-child(${gi + 1}) { position: absolute; left: 0; right: 0; top: -${size}px; height: calc(100% + ${size}px); background: ${layer}; will-change: transform; animation: routility-snow-${gi} ${(40 * size / drop).toFixed(3)}s linear infinite; } @keyframes routility-snow-${gi} { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, ${size}px, 0); } }`;
+      });
+      css += ' @media (prefers-reduced-motion: reduce) { #routility-snow > i { animation: none !important; } }';
     }
     if (themeFx === 'grid') css += ` html.routility-themed body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(color-mix(in srgb, ${c.accent} 22%, transparent) 1px, transparent 1.3px); background-size: 28px 28px; mask-image: radial-gradient(1200px 800px at 50% 30%, #000 20%, transparent 80%); -webkit-mask-image: radial-gradient(1200px 800px at 50% 30%, #000 20%, transparent 80%); }`;
     return css;
@@ -577,6 +583,22 @@
     return !!rgb && (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 > 0.55;
   };
   const TILES = '.thumbnail-2d-container, .item-card-thumb-container, .game-card-thumb-container, .asset-thumb-container';
+  let snowEl = null;
+  const syncSnow = (on) => {
+    if (!on) {
+      snowEl?.remove();
+      return;
+    }
+    if (!snowEl) {
+      snowEl = document.createElement('div');
+      snowEl.id = 'routility-snow';
+      snowEl.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < SNOW.length; i++) snowEl.appendChild(document.createElement('i'));
+    }
+    if (snowEl.isConnected) return;
+    if (document.body) document.body.appendChild(snowEl);
+    else document.addEventListener('DOMContentLoaded', () => { if (snowEl && !snowEl.isConnected && themeFx === 'snow' && themeBgStyle && themeBgStyle.textContent) document.body.appendChild(snowEl); }, { once: true });
+  };
   const applyTheme = () => {
     sync2017();
     let css = '';
@@ -625,6 +647,7 @@
     if (!themeStyle.isConnected) toHead(themeStyle);
     root.classList.toggle('routility-themed', !!css);
     const bg = css ? bgCss(themeColors, themeLook) : '';
+    syncSnow(!!bg && themeFx === 'snow');
     if (!themeBgStyle) {
       if (!bg) return;
       themeBgStyle = document.createElement('style');
