@@ -7,6 +7,32 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.5.5 (December 14, 2026)
+
+Trade inventories can be sorted from lowest to highest value, items without a USD price yet show their Projected and other tags, and Messages no longer flickers while it loads.
+
+**New**
+
+```diff
++ Trades: sort either inventory by Highest Value or Lowest Value from the menu next to the category filter when you make or counter a trade.
+```
+
+**Improved**
+
+```diff
++ Item tags: items without a USD price yet, like Ember Guardia, show their Projected, Rare, Hoarded and Low Confidence tags on trade, inventory and Marketplace cards, and count in the trade verdict.
++ Home: the friend request count on Add Friends is white like the menu counters, unless Menu Counters is set to Blue.
+```
+
+**Fixed**
+
+```diff
+- Mass Send: people you've blocked are skipped instead of stopping the whole send.
+- Messages and the avatar editor no longer flicker or reload themselves while they load.
+- Fun Mode: when a real purchase fails with Fake Robux on, Insufficient Funds shows how many real Robux you need instead of a negative number.
+- Trades: search suggestions work for the other person's inventory when you counter a trade.
+```
+
 ## 1.5.4 (December 13, 2026)
 
 The profile outfit window shows what an outfit is worth and lets you try it on in Sandbox or in-game, Quick Settings can show your friend list, past usernames and bio privacy, and the snow theme no longer makes scrolling lag.
