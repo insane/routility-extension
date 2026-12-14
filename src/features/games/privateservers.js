@@ -253,6 +253,7 @@
     const inv = document.querySelector('.left-nav nav a[href*="/inventory"]');
     const li = inv && inv.closest('li');
     if (!li || !li.parentElement) return;
+    if (!window.RoUtilityHydration.wait(li.parentElement, ensureNav)) return;
     let mine = li.parentElement.querySelector(':scope > .routility-ps-nav');
     const here = PATH.test(RoUtilityPath());
     if (!mine) {

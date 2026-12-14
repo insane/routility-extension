@@ -10400,6 +10400,10 @@ html.routility-nav-wait .left-nav nav > ul {
   visibility: hidden;
 }
 
+html.routility-names-wait .rbx-navbar .nav-menu-title {
+  visibility: hidden;
+}
+
 .left-nav nav > ul > li.routility-nav-collapse {
   order: 999 !important;
   display: list-item !important;

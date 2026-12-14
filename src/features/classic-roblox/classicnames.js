@@ -61,12 +61,40 @@
     else renamed.get(target).to = to;
   }
 
-  function renameText(n) {
+  const waiting = new Set();
+  let waitTimer = 0;
+  let waitSince = 0;
+
+  const hydrated = (el) => window.RoUtilityHydration.ready(el);
+
+  function recheck() {
+    waitTimer = 0;
+    const late = Date.now() - waitSince > 8000;
+    for (const n of waiting) {
+      if (!n.isConnected) waiting.delete(n);
+      else if (late || hydrated(n.parentElement)) {
+        waiting.delete(n);
+        renameText(n, true);
+      }
+    }
+    if (waiting.size) waitTimer = setTimeout(recheck, 30);
+    else document.documentElement.classList.remove('routility-names-wait');
+  }
+
+  function later(n) {
+    if (!waiting.size) waitSince = Date.now();
+    document.documentElement.classList.add('routility-names-wait');
+    waiting.add(n);
+    if (!waitTimer) waitTimer = setTimeout(recheck, 30);
+  }
+
+  function renameText(n, ready) {
     const p = n.parentElement;
     if (!p || p.closest('textarea, [contenteditable="true"], .rt-m-strike')) return;
     const t = n.nodeValue.trim();
     const to = t && classicText(t, p);
     if (!to || to === t) return;
+    if (!ready && !hydrated(p)) return later(n);
     const next = n.nodeValue.replace(t, to);
     remember(n, n.nodeValue, next);
     n.nodeValue = next;
@@ -144,6 +172,10 @@
     if (!namesObserver) return;
     namesObserver.disconnect();
     namesObserver = null;
+    waiting.clear();
+    clearTimeout(waitTimer);
+    waitTimer = 0;
+    document.documentElement.classList.remove('routility-names-wait');
     titleObserver?.disconnect();
     titleObserver = null;
     for (const [node, { from, to }] of renamed) {

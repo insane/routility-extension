@@ -738,6 +738,7 @@
       return;
     }
     if (!li || !li.parentElement) return;
+    if (!window.RoUtilityHydration.wait(li.parentElement, ensureNav)) return;
     if (!mine) {
       mine = li.cloneNode(true);
       mine.classList.add('routility-injected', 'routility-sb-nav');

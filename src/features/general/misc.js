@@ -203,6 +203,7 @@
     const fresh = !old && document.querySelector('.left-nav nav > ul');
     const list = old || fresh;
     if (!list) return;
+    if (fresh && !window.RoUtilityHydration.wait(list, placeCollapse)) return;
     const collapsed = document.documentElement.classList.contains('routility-nav-collapsed');
     let li = list.querySelector(':scope > li.routility-nav-collapse');
     if (!li && old) li = oldCollapseItem();
@@ -838,6 +839,7 @@
     const nav = !old && [...document.querySelectorAll('.left-nav nav')].find(n => n.querySelector('a[href$="/my/avatar"]'));
     const host = nav ? nav.parentElement : old?.parentElement;
     if (!host || host.querySelector('.routility-quick')) return;
+    if (nav && !window.RoUtilityHydration.wait(host, qsPlace)) return;
     const shown = ([key, , k]) => (QS_V2.has(key) ? settings[k] === true : settings[k] !== false);
     const wantPrivacy = QS_ROWS.some(shown);
     if (qsData && !qsV2Asked && QS_ROWS.some(r => QS_V2.has(r[0]) && shown(r) && !qsData[r[0]])) {
@@ -1161,6 +1163,7 @@
   async function pmPaintCount() {
     const h1 = document.querySelector('.private-message-page > h1');
     if (!h1) return;
+    if (!window.RoUtilityHydration.wait(h1, pmPaintCount)) return;
     let n = await pmUnread();
     if (n === null) return;
     let justRead = 0;
@@ -1190,6 +1193,7 @@
     if (!bar || bar.querySelector('.routility-pm-btn')) return;
     const model = bar.querySelector('button.foundation-web-button');
     if (!model) return;
+    if (!window.RoUtilityHydration.wait(bar, pmPlace)) return;
     const read = pmButton(model, lt('Mark All as Read'));
     read.classList.add('routility-pm-read');
     const archive = pmButton(model, lt('Archive All Read'));

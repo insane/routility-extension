@@ -353,6 +353,7 @@
 
   function shopLabel() {
     for (const a of document.querySelectorAll('#header .rbx-navbar a[href="/catalog"], #header .rbx-navbar a[href$="roblox.com/catalog"]')) {
+      if (!window.RoUtilityHydration.wait(a, shopLabel)) continue;
       if (y2020) {
         if (a.dataset.routilityText === undefined) a.dataset.routilityText = a.textContent;
         if (a.textContent !== lt(SHOP)) a.textContent = lt(SHOP);

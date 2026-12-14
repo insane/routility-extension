@@ -14,6 +14,30 @@
     }).observe(root, { childList: true });
     return node;
   };
+  const hydrated = (el) => !el || el.dispatchEvent(new CustomEvent('routility-hydration-check', { cancelable: true }));
+  const hydrateQueue = new Map();
+  const hydrateGaveUp = new WeakSet();
+  let hydrateTimer = 0;
+  const hydrateTick = () => {
+    hydrateTimer = 0;
+    for (const [fn, [el, since]] of hydrateQueue) {
+      const late = Date.now() - since > 8000;
+      if (el.isConnected && !late && !hydrated(el)) continue;
+      if (late) hydrateGaveUp.add(el);
+      hydrateQueue.delete(fn);
+      try { fn(); } catch {}
+    }
+    if (hydrateQueue.size) hydrateTimer = setTimeout(hydrateTick, 30);
+  };
+  window.RoUtilityHydration = {
+    ready: (el) => hydrateGaveUp.has(el) || hydrated(el),
+    wait(el, fn) {
+      if (!el || hydrateGaveUp.has(el) || hydrated(el)) return true;
+      if (!hydrateQueue.has(fn)) hydrateQueue.set(fn, [el, Date.now()]);
+      if (!hydrateTimer) hydrateTimer = setTimeout(hydrateTick, 30);
+      return false;
+    },
+  };
   if (location.hostname === 'www.roblox.com') {
     const ME = 'routilityMe';
     const fill = (meta, me) => {
@@ -689,6 +713,7 @@
       if (document.querySelector('.routility-forum-toplink')) return true;
       const robux = document.getElementById('navigation-robux-container');
       if (!robux) return false;
+      if (!window.RoUtilityHydration.wait(robux.parentElement, place)) return false;
       const li = document.createElement('li');
       li.className = 'routility-injected routility-forum-toplink';
       const a = document.createElement('a');
@@ -845,10 +870,11 @@
         seen = true;
         setTimeout(done, 1500);
       }
+      if (root.classList.contains('routility-names-wait')) return;
       if (want.every(sel => ul.querySelector(':scope > ' + sel))) done();
     };
     obs = new MutationObserver(check);
-    obs.observe(root, { childList: true, subtree: true });
+    obs.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     check();
   }
 

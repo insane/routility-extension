@@ -217,6 +217,7 @@
     const friends = document.querySelector('.left-nav nav a[href*="/users/friends"]');
     const li = friends && friends.closest('li');
     if (!li || !li.parentElement) return paintBadges();
+    if (!window.RoUtilityHydration.wait(li.parentElement, ensureNav)) return;
     let mine = li.parentElement.querySelector(':scope > .routility-fh-nav');
     const here = PATH.test(RoUtilityPath());
     if (!mine) {

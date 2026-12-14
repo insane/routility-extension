@@ -3320,6 +3320,7 @@
     if (!trade) return;
     const li = trade.closest('li');
     if (!li || !li.parentElement) return;
+    if (!window.RoUtilityHydration.wait(li.parentElement, ensureNav)) return;
     const after = li.parentElement.querySelector(':scope > .routility-calc-nav') || li;
     let mine = li.parentElement.querySelector(':scope > .routility-ads-nav');
     const here = PATH.test(RoUtilityPath());

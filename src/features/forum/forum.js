@@ -1835,6 +1835,7 @@
     }
     const robux = document.getElementById('navigation-robux-container');
     if (!robux) return;
+    if (!window.RoUtilityHydration.wait(robux.parentElement, ensureTopLink)) return;
     if (!mine) {
       mine = el('li', 'routility-injected routility-forum-toplink');
       const a = el('a', 'font-header-2 nav-menu-title text-header', lt('Forum'));
@@ -1855,6 +1856,7 @@
     const communities = document.querySelector('.left-nav nav a[href$="/communities"]') || [...document.querySelectorAll('nav a[href$="/communities"]')].find(a => /Communities|Groups/.test(a.textContent));
     if (!communities) return;
     const li = communities.closest('li');
+    if (!window.RoUtilityHydration.wait(li.parentElement, ensureNav)) return;
     let mine = li.parentElement.querySelector(':scope > .routility-forum-nav');
     const here = ROOT.test(RoUtilityPath());
     if (!mine) {

@@ -308,6 +308,7 @@
         "https://www.roblox.com/*"
       ],
       "js": [
+        "src/core/hydrate-main.js",
         "src/features/avatar/avatar-next.js"
       ],
       "run_at": "document_start",
