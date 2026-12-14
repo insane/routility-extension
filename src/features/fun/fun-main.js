@@ -756,6 +756,39 @@
     };
   }
 
+  async function realBalance() {
+    const id = me();
+    if (!id) return null;
+    try {
+      const r = await nativeFetch.call(window, `https://economy.roblox.com/v1/users/${id}/currency`, { credentials: 'include' });
+      const d = r.ok ? await r.json() : null;
+      return d && typeof d.robux === 'number' ? d.robux : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function realShortfall(price, asked) {
+    if (!(Number(price) > 0)) return;
+    const real = await asked;
+    if (real === null) return;
+    const need = Math.max(0, Number(price) - real);
+    if (!need) return;
+    const text = need.toLocaleString();
+    const fix = () => {
+      for (const box of document.querySelectorAll('[role="dialog"], .modal-dialog')) {
+        const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+          if (/^-\d[\d,.\s\u00a0\u202f']*$/.test(n.nodeValue.trim())) n.nodeValue = n.nodeValue.replace(n.nodeValue.trim(), text);
+        }
+      }
+    };
+    fix();
+    const watch = new MutationObserver(fix);
+    watch.observe(document.body, { childList: true, subtree: true, characterData: true });
+    setTimeout(() => watch.disconnect(), 5000);
+  }
+
   const ROUTES = [
     ['GET', /^https:\/\/games\.roblox\.com\/v1\/games\?universeIds=\d+(?:&languageCode=[\w-]+)?$/i, (m, req) => shareGames(req)],
     ['GET', /^https:\/\/friends\.roblox\.com\/v1\/(?:user\/friend-requests|my\/new-friend-requests)\/count(?:[?#]|$)/, () => {
@@ -1271,7 +1304,11 @@
       } };
     }],
     ['POST', /^https:\/\/apis\.roblox\.com\/marketplace-sales\/v1\/item\/([0-9a-f-]{36})\/purchase-(item|resale)(?:[?#]|$)/i, (m, req, b) => {
-      if (!cfg.buy) return null;
+      if (!cfg.buy) {
+        if (!cfg.robux) return null;
+        const asked = realBalance();
+        return { wait: asked, edit: (t) => { const d = parse(t); if (d && d.errorMessage === 'InsufficientBalance') realShortfall(b.expectedPrice, asked); return t; } };
+      }
       const cid = String(b.collectibleItemId || m[1]).toLowerCase();
       const base = known.item.get(cid) || known.item.get(String(b.collectibleItemId || m[1])) || pageItem() || { kind: 'other', id: 0, name: pageName() };
       const rec = record(base, b.expectedPrice);
