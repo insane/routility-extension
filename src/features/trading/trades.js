@@ -1483,6 +1483,10 @@
     if (index === 0) return document.querySelector('meta[name="user-data"]')?.dataset.userid || '';
     const path = RoUtilityPath().match(/^\/users\/(\d+)\/trade/i);
     if (path) return path[1];
+    if (panel) {
+      panel.dispatchEvent(new CustomEvent('routility-panel-user'));
+      if (/^\d+$/.test(panel.dataset.rtUser || '')) return panel.dataset.rtUser;
+    }
     const link = [...document.querySelectorAll('.trade-request-window a[href*="/users/"]')].map(a => (a.getAttribute('href') || '').match(/\/users\/(\d+)\//)).find(Boolean);
     return link ? link[1] : '';
   }
@@ -1596,6 +1600,7 @@
   }
 
   let sortOn = true;
+  let sortKnown = false;
   const sortReady = new Promise((done) => {
     try {
       chrome.storage.local.get('routilitySettings', (st) => {
@@ -1606,6 +1611,146 @@
       done();
     }
   });
+  sortReady.then(() => {
+    sortKnown = true;
+    schedule();
+  });
+
+  const sortDirs = new Map();
+  const SORT_CHIP = 'bg-shift-300 content-action-utility relative clip group/interactable focus-visible:outline-focus disabled:outline-none cursor-pointer relative flex justify-center items-center radius-circle stroke-none padding-left-medium padding-right-medium height-800 text-label-medium filter-dropdown-chip routility-injected routility-sort-chip';
+  const SORT_ITEM = 'relative clip group/interactable focus-visible:outline-focus disabled:outline-none foundation-web-menu-item flex items-center content-default text-truncate-split focus-visible:hover:outline-none cursor-pointer stroke-none bg-none text-align-x-left width-full text-body-medium padding-x-medium padding-y-small gap-x-medium radius-medium';
+  const SORTS = [['desc', LT('Highest Value')], ['asc', LT('Lowest Value')]];
+  let sortMenu = null;
+
+  function sortLabel(dir) {
+    return lt((SORTS.find(x => x[0] === dir) || SORTS[0])[1]);
+  }
+
+  function closeSortMenu() {
+    if (!sortMenu) return;
+    const m = sortMenu;
+    sortMenu = null;
+    m.pop.remove();
+    m.chip.setAttribute('aria-expanded', 'false');
+    m.chip.dataset.state = 'closed';
+    document.removeEventListener('mousedown', m.outside, true);
+    document.removeEventListener('keydown', m.key, true);
+    m.untrack();
+  }
+
+  function pickSort(chip, dir) {
+    const user = chip.dataset.user;
+    sortDirs.set(user, dir);
+    document.querySelectorAll('.routility-sort-chip').forEach((c) => {
+      if (c.dataset.user !== user) return;
+      c.dataset.dir = dir;
+      c.querySelector('.routility-sort-label').textContent = sortLabel(dir);
+    });
+    chip.dispatchEvent(new CustomEvent('routility-trade-order', { bubbles: true }));
+  }
+
+  function openSortMenu(chip) {
+    if (sortMenu && sortMenu.chip === chip) return closeSortMenu();
+    closeSortMenu();
+    const pop = el('div', 'foundation-web-portal-zindex filter-dropdown-menu routility-injected routility-sort-menu');
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', lt('Sort'));
+    pop.dataset.state = 'open';
+    const menu = el('div', 'foundation-web-menu bg-surface-100 stroke-standard stroke-default shadow-transient-high radius-large');
+    menu.setAttribute('role', 'menu');
+    const group = el('div', 'padding-small');
+    group.setAttribute('role', 'group');
+    const items = SORTS.map(([dir]) => {
+      const item = el('button', SORT_ITEM);
+      item.type = 'button';
+      item.setAttribute('role', 'menuitem');
+      const layer = el('div', STATE);
+      layer.setAttribute('aria-hidden', 'true');
+      const text = el('div', 'grow-1 text-truncate-split flex flex-col gap-y-xsmall');
+      text.appendChild(el('span', 'foundation-web-menu-item-title text-no-wrap text-truncate-split content-emphasis', sortLabel(dir)));
+      item.append(layer, text);
+      if (chip.dataset.dir === dir) {
+        const check = el('span', 'grow-0 shrink-0 basis-auto icon icon-filled-check size-[var(--icon-size-small)]');
+        check.setAttribute('aria-hidden', 'true');
+        item.appendChild(check);
+      }
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        closeSortMenu();
+        chip.focus({ preventScroll: true });
+        if (chip.dataset.dir !== dir) pickSort(chip, dir);
+      });
+      group.appendChild(item);
+      return item;
+    });
+    menu.appendChild(group);
+    pop.appendChild(menu);
+    document.body.appendChild(pop);
+    const place = () => {
+      const r = chip.getBoundingClientRect();
+      pop.style.left = Math.round(r.left) + 'px';
+      const h = pop.offsetHeight;
+      pop.style.top = Math.round(r.bottom + 8 + h > innerHeight && r.top - 8 - h > 0 ? r.top - 8 - h : r.bottom + 8) + 'px';
+    };
+    place();
+    chip.setAttribute('aria-expanded', 'true');
+    chip.dataset.state = 'open';
+    const outside = (e) => { if (!pop.contains(e.target) && !chip.contains(e.target)) closeSortMenu(); };
+    const key = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeSortMenu();
+        chip.focus({ preventScroll: true });
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const i = items.indexOf(document.activeElement);
+        items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus({ preventScroll: true });
+      }
+    };
+    document.addEventListener('mousedown', outside, true);
+    document.addEventListener('keydown', key, true);
+    sortMenu = { pop, chip, outside, key, untrack: window.RoUtilityUI.trackPopover(pop, chip, place, closeSortMenu) };
+    (items.find((b, i) => SORTS[i][0] === chip.dataset.dir) || items[0]).focus({ preventScroll: true });
+  }
+
+  function sortChip(user) {
+    const chip = el('button', SORT_CHIP);
+    chip.type = 'button';
+    chip.dataset.user = user;
+    chip.dataset.dir = sortDirs.get(user) || 'desc';
+    chip.dataset.state = 'closed';
+    chip.setAttribute('aria-haspopup', 'dialog');
+    chip.setAttribute('aria-expanded', 'false');
+    const layer = el('div', STATE);
+    layer.setAttribute('aria-hidden', 'true');
+    const label = el('span', 'padding-y-xsmall text-no-wrap text-truncate-end padding-right-small routility-sort-label', sortLabel(chip.dataset.dir));
+    const icon = el('span', 'grow-0 shrink-0 basis-auto icon icon-filled-chevron-large-down size-[var(--icon-size-small)]');
+    icon.setAttribute('aria-hidden', 'true');
+    chip.append(layer, label, icon);
+    chip.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openSortMenu(chip);
+    });
+    return chip;
+  }
+
+  function ensureSort() {
+    if (!sortKnown) return;
+    for (const row of document.querySelectorAll('.trade-request-window .trade-inventory-panel .inventory-filter-row')) {
+      const has = row.querySelector(':scope > .routility-sort-chip');
+      const filter = row.querySelector(':scope > .filter-dropdown-chip:not(.routility-sort-chip)');
+      const user = sortOn && filter ? panelUser(row.closest('.trade-inventory-panel')) : '';
+      if (!user) {
+        has?.remove();
+        continue;
+      }
+      if (has && has.dataset.user === user && has.previousElementSibling === filter) continue;
+      has?.remove();
+      filter.after(sortChip(user));
+    }
+  }
   const worthAsked = new Set();
 
   window.addEventListener('message', async (e) => {
@@ -2159,6 +2304,7 @@
 
   function scan() {
     ensureTools();
+    ensureSort();
     ensureProof();
     ensureAnalyze();
     scanRows();

@@ -1438,20 +1438,73 @@
       const { userId, items } = all;
       const res = await askIso('routility-trade-worth', { items: items.map(it => ({ itemTarget: it.itemTarget, itemName: it.itemName, recentAveragePrice: it.recentAveragePrice })) });
       if (!res || !res.on || !Array.isArray(res.worth) || res.worth.length !== items.length) return null;
-      const order = items.map((it, i) => ({ it, i, v: Number(res.worth[i]) || 0 }));
-      order.sort((a, b) => b.v - a.v || a.i - b.i);
-      return JSON.stringify({ userId, items: order.map(x => x.it), nextPageCursor: null, previousPageCursor: null });
+      return { userId, items: items.map((it, i) => ({ it, i, v: Number(res.worth[i]) || 0 })) };
     })().catch(() => null);
     tradeSorts.set(url, { at: Date.now(), job });
-    job.then((text) => { if (!text) tradeSorts.delete(url); });
+    job.then((list) => { if (!list) tradeSorts.delete(url); });
     return job;
   }
+
+  const tradeDirs = new Map();
+  const tradeAsked = new Map();
+  const tradeOwner = url => (String(url).match(/\/users\/(\d+)\/tradableItems/i) || [])[1] || '';
+
+  function orderTradable(list, owner) {
+    const up = tradeDirs.get(owner) === 'asc';
+    const order = list.items.slice().sort((a, b) => (up ? a.v - b.v : b.v - a.v) || a.i - b.i);
+    return { userId: list.userId, items: order.map(x => x.it) };
+  }
+
+  function sortedText(url) {
+    return sortedTradable(url).then(list => (list ? JSON.stringify(Object.assign(orderTradable(list, tradeOwner(url)), { nextPageCursor: null, previousPageCursor: null })) : null));
+  }
+
+  function pagerReload(node) {
+    const key = Object.keys(node).find(k => k.startsWith('__reactFiber$'));
+    let fiber = key ? node[key] : null;
+    for (let i = 0; fiber && i < 40; i++, fiber = fiber.return) {
+      if (fiber.tag !== 0 && fiber.tag !== 11 && fiber.tag !== 15) continue;
+      for (let hook = fiber.memoizedState; hook; hook = hook.next) {
+        const v = hook.memoizedState;
+        if (Array.isArray(v) && typeof v[0] === 'function' && v[0].length === 2 && String(v[0]).includes('useInventoryPager')) return v[0];
+      }
+    }
+    return null;
+  }
+
+  document.addEventListener('routility-panel-user', (e) => {
+    const panel = e.target;
+    if (!(panel instanceof HTMLElement)) return;
+    const node = panel.querySelector('.inventory-filter-row');
+    const key = node && Object.keys(node).find(k => k.startsWith('__reactFiber$'));
+    let fiber = key ? node[key] : null;
+    for (let i = 0; fiber && i < 40; i++, fiber = fiber.return) {
+      const user = fiber.memoizedProps && fiber.memoizedProps.user;
+      if (user && /^\d+$/.test(String(user.id))) {
+        panel.dataset.rtUser = String(user.id);
+        return;
+      }
+    }
+  }, true);
+
+  document.addEventListener('routility-trade-order', (e) => {
+    const chip = e.target;
+    if (!(chip instanceof HTMLElement)) return;
+    const owner = chip.dataset.user || '';
+    if (!/^\d+$/.test(owner)) return;
+    tradeDirs.set(owner, chip.dataset.dir === 'asc' ? 'asc' : 'desc');
+    const row = chip.closest('.inventory-filter-row');
+    const reload = row && pagerReload(row);
+    if (!reload) return;
+    const last = tradeAsked.get(owner) || { type: '', search: '' };
+    try { reload(last.type, last.search); } catch {}
+  }, true);
 
   async function searchTradable(url, q) {
     const gate = await askIso('routility-trade-match', { q: '', items: [] });
     if (!gate || !gate.on) return null;
     const sorted = await sortedTradable(url);
-    const base = sorted ? JSON.parse(sorted) : await allTradable(url);
+    const base = sorted ? orderTradable(sorted, tradeOwner(url)) : await allTradable(url);
     if (!base || !Array.isArray(base.items)) return null;
     const res = await askIso('routility-trade-match', { q, items: base.items.map(it => ({ itemTarget: it.itemTarget, itemName: it.itemName })) });
     if (!res || !res.on || !Array.isArray(res.keep)) return null;
@@ -1465,7 +1518,8 @@
     if (sp.get('cursor')) return null;
     const box = { text: null };
     const q = (sp.get('search') || '').trim();
-    const wait = (q ? searchTradable(req.url, q) : sortedTradable(req.url)).then((text) => { box.text = text; }, () => {});
+    tradeAsked.set(tradeOwner(req.url), { type: sp.get('itemTargetTypes') || '', search: sp.get('search') || '' });
+    const wait = (q ? searchTradable(req.url, q) : sortedText(req.url)).then((text) => { box.text = text; }, () => {});
     return { wait, edit: t => box.text || t };
   }]);
 

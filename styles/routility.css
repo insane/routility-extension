@@ -13900,6 +13900,16 @@ li.routility-recent-item .routility-recent-forget .icon {
   grid-template-columns: 1fr;
 }
 
+.trade-inventory-panel .inventory-filter-row > .filter-dropdown-chip:has(+ .routility-sort-chip) {
+  margin-right: 0;
+}
+
+.routility-sort-menu {
+  position: fixed;
+  z-index: 1050;
+  min-width: max-content;
+}
+
 .routility-ts-pop {
   position: fixed;
   z-index: 1100;
