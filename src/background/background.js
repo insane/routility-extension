@@ -947,9 +947,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === 'getPrices') {
     getItems().then(items => {
       const ids = {};
+      const flags = {};
       for (const id of (msg.ids || []).slice(0, 10000)) {
         const item = items[id];
         if (item && Number.isFinite(item.usd)) ids[id] = brief(item);
+        else if (item && (item.projected || item.rare || item.ultra || item.hoarded || item.confidence === 1 || item.confidence === 2)) flags[id] = brief(item);
       }
       const names = {};
       if (msg.names && msg.names.length) {
@@ -972,7 +974,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           if (match && Number.isFinite(match.usd)) bundles[s] = brief(match);
         }
       }
-      sendResponse({ ids, names, bundles, ready: Object.keys(items).length > 0 });
+      sendResponse({ ids, names, bundles, flags, ready: Object.keys(items).length > 0 });
     });
     return true;
   }

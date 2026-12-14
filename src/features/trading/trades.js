@@ -242,7 +242,7 @@
         cardsPerOffer[i].forEach((card, j) => {
           if (valuesOn && card.isConnected && cardKey(card) === keysPerOffer[i][j]) {
             cardLine(card, keysPerOffer[i][j], pricesPerOffer[i][j]);
-            window.RoUtilityUI.cardTags(card, pricesPerOffer[i][j]);
+            window.RoUtilityUI.cardTags(card, pricesPerOffer[i][j], keysPerOffer[i][j]);
           }
         });
         if (!valuesOn) {
@@ -1832,8 +1832,9 @@
       out.usd += p && Number.isFinite(p.usd) ? p.usd : rap * robuxRate;
       out.rap += rap;
       const name = it.name || (p && p.name) || '';
-      if (p && p.projected) out.projected.push(name);
-      if (p && /^(Low|Terrible)$/i.test(String(p.demand || ''))) out.weak.push(name);
+      const f = p || (keys[i] && window.RoUtilityUI.flagNow(keys[i]));
+      if (f && f.projected) out.projected.push(name);
+      if (f && /^(Low|Terrible)$/i.test(String(f.demand || ''))) out.weak.push(name);
     });
     return out;
   }

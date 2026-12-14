@@ -467,9 +467,10 @@
   let tagsOn = true;
   chrome.storage.local.get('routilitySettings', (s) => { tagsOn = (s.routilitySettings || {}).itemTags !== false; });
 
-  function cardTags(card, price) {
+  function cardTags(card, price, key) {
     const host = card.querySelector('.item-card-thumb-container');
     if (!host) return;
+    if (!price && key) price = flagCache.get(key);
     const want = tagsOn && price ? (price.projected ? 'p' : '') + (price.rare ? 'r' : '') + (price.ultra ? 'u' : '') + (price.hoarded ? 'h' : '') + (price.confidence === 1 || price.confidence === 2 ? 'c' + price.confidence + (price.confReason || '') : '') : '';
     let box = host.querySelector(':scope > .routility-card-tags');
     if ((box ? box.dataset.tags : '') === want) return;
@@ -1028,6 +1029,7 @@
 
   let priceWait = 0;
   let priceBackoff = 0;
+  const flagCache = new Map();
 
   function loadPrices(keys) {
     const missing = [...new Set(keys.filter(k => k && !priceCache.has(k)))];
@@ -1045,7 +1047,10 @@
         return;
       }
       priceBackoff = 0;
-      for (const id of ids) priceCache.set('id:' + id, result.ids[id] || null);
+      for (const id of ids) {
+        priceCache.set('id:' + id, result.ids[id] || null);
+        if (result.flags && result.flags[id]) flagCache.set('id:' + id, result.flags[id]);
+      }
       for (const n of names) priceCache.set('name:' + n, result.names[n] || null);
       for (const b of bundles) priceCache.set('bundle:' + b, (result.bundles || {})[b] || null);
     });
@@ -1459,7 +1464,7 @@
     });
   }
 
-  window.RoUtilityUI = { robloxPost, checkMissing: () => checkMissing, itemTip, stripNavBadges, gameDetails, tagIcon, tagIcons, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, priceTitle, mark, request, confirmDialog, flash };
+  window.RoUtilityUI = { robloxPost, checkMissing: () => checkMissing, itemTip, stripNavBadges, gameDetails, tagIcon, tagIcons, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, flagNow: (key) => flagCache.get(key), priceTitle, mark, request, confirmDialog, flash };
 })();
 
 (function () {
