@@ -3837,6 +3837,7 @@
       routilityHiddenGames: Array.isArray,
       routilityHiddenNames: isObj,
       routilityChatSize: (v) => v === null || (isObj(v) && Number.isFinite(v.w) && Number.isFinite(v.h)),
+      routilityChatWindowSize: (v) => v === null || (isObj(v) && Number.isFinite(v.w) && Number.isFinite(v.h)),
       routilityPriceAlerts: isObj,
       routilityChartMode: shortText,
       routilityModalSort: shortText,
@@ -3856,7 +3857,7 @@
       for (const [u, id] of Object.entries(b.place || {})) if (/^\d+$/.test(u) && Number.isFinite(Number(id)) && !place[u]) place[u] = Number(id);
       return { days, place, last: (a && a.last) || 0 };
     };
-    const RESET_PREFS = ['routilityTheme', 'routilityThemeImage', 'routilityFont', 'routilityServerLayout', 'routilityNavLayout', 'routilityNavCollapsed', 'routilityLayouts', 'routilityHomeLayout', 'routilityChatSize', 'routilityChartMode', 'routilityModalSort', 'routilityClassicViews', 'routilityFun'];
+    const RESET_PREFS = ['routilityTheme', 'routilityThemeImage', 'routilityFont', 'routilityServerLayout', 'routilityNavLayout', 'routilityNavCollapsed', 'routilityLayouts', 'routilityHomeLayout', 'routilityChatSize', 'routilityChatWindowSize', 'routilityChartMode', 'routilityModalSort', 'routilityClassicViews', 'routilityFun'];
     buttons.appendChild(button(lt('Export'), () => {
       const me = myId();
       const playKey = me ? 'routilityPlaytime:' + me : null;

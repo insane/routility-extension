@@ -3,12 +3,15 @@
 
   const { lt } = window.RoUtilityI18n;
   const KEY = 'routilityChatSize';
+  const WKEY = 'routilityChatWindowSize';
+  const WIN = { w: 720, h: 560 };
   const BASE_W = 260;
   const BASE_H = 360;
   const START = { w: 367, h: 603 };
   const LIST_W = 286;
 
   let size = null;
+  let wsize = null;
   let style = null;
   let layer = null;
   let on = false;
@@ -21,6 +24,17 @@
     return { w: Math.round(Math.min(maxW, Math.max(BASE_W, w))), h: Math.round(Math.min(maxH, Math.max(BASE_H, h))) };
   }
 
+  function clampWin(w, h) {
+    const maxW = Math.max(WIN.w, innerWidth - 32);
+    const maxH = Math.max(WIN.h, innerHeight - 72);
+    return { w: Math.round(Math.min(maxW, Math.max(WIN.w, w))), h: Math.round(Math.min(maxH, Math.max(WIN.h, h))) };
+  }
+
+  function winEl() {
+    const w = document.querySelector('#chat-container .react-chat-window');
+    return w && !w.classList.contains('react-chat-window-single-pane') && !w.classList.contains('react-chat-window-expanded') && w.getBoundingClientRect().width > 0 ? w : null;
+  }
+
   function css() {
     if (!style) {
       style = document.createElement('style');
@@ -30,7 +44,10 @@
     if (!on) { style.textContent = ''; return; }
     const cur = size || START;
     const s = clamp(cur.w, cur.h);
-    style.textContent = `
+    const ws = wsize && clampWin(wsize.w, wsize.h);
+    style.textContent = (ws ? `
+#chat-container .react-chat-window:not(.react-chat-window-single-pane):not(.react-chat-window-expanded) { width: ${ws.w}px !important; height: ${ws.h}px !important; }
+` : '') + `
 #chat-container { --rt-chat-w: ${s.w}px; --rt-chat-h: ${s.h}px; }
 #chat-container .react-chat-dialog-shell { width: ${s.w}px !important; }
 #chat-container .react-chat-dialog-shell.height-\\[360px\\],
@@ -46,7 +63,8 @@
   function place() {
     queued = false;
     if (!layer) return;
-    const list = on ? shells() : [];
+    const win = on && winEl();
+    const list = on ? (win ? [win] : []).concat(shells()) : [];
     while (layer.children.length > list.length) layer.lastChild.remove();
     list.forEach((s, i) => {
       let g = layer.children[i];
@@ -59,6 +77,7 @@
         g.addEventListener('dblclick', reset);
         layer.appendChild(g);
       }
+      g.dataset.kind = s === win ? 'win' : 'shell';
       const r = s.getBoundingClientRect();
       g.style.left = r.left - 4 + 'px';
       g.style.top = r.top - 4 + 'px';
@@ -78,9 +97,10 @@
   function start(e) {
     if (e.button !== 0) return;
     e.preventDefault();
-    const s = shells()[0];
-    const r = s ? s.getBoundingClientRect() : { width: START.w, height: START.h };
-    drag = { x: e.clientX, y: e.clientY, w: r.width, h: r.height, id: e.pointerId, el: e.currentTarget };
+    const win = e.currentTarget.dataset.kind === 'win';
+    const s = win ? winEl() : shells()[0];
+    const r = s ? s.getBoundingClientRect() : win ? { width: WIN.w, height: WIN.h } : { width: START.w, height: START.h };
+    drag = { x: e.clientX, y: e.clientY, w: r.width, h: r.height, id: e.pointerId, el: e.currentTarget, win };
     delete drag.el.dataset.rtTip;
     drag.el.setPointerCapture(e.pointerId);
     document.documentElement.classList.add('routility-chat-dragging');
@@ -91,7 +111,8 @@
 
   function move(e) {
     if (!drag) return;
-    size = clamp(drag.w + (drag.x - e.clientX), drag.h + (drag.y - e.clientY));
+    if (drag.win) wsize = clampWin(drag.w + (drag.x - e.clientX), drag.h + (drag.y - e.clientY));
+    else size = clamp(drag.w + (drag.x - e.clientX), drag.h + (drag.y - e.clientY));
     css();
     schedule();
   }
@@ -102,16 +123,27 @@
     drag.el.removeEventListener('pointerup', end);
     drag.el.removeEventListener('pointercancel', end);
     drag.el.dataset.rtTip = lt('Drag to resize, Double-click to reset');
+    const win = drag.win;
     drag = null;
     document.documentElement.classList.remove('routility-chat-dragging');
-    if (size && size.w === START.w && size.h === START.h) size = null;
-    chrome.storage.local.set({ [KEY]: size });
+    if (win) {
+      if (wsize && wsize.w === WIN.w && wsize.h === WIN.h) wsize = null;
+      chrome.storage.local.set({ [WKEY]: wsize });
+    } else {
+      if (size && size.w === START.w && size.h === START.h) size = null;
+      chrome.storage.local.set({ [KEY]: size });
+    }
     schedule();
   }
 
-  function reset() {
-    size = null;
-    chrome.storage.local.set({ [KEY]: null });
+  function reset(e) {
+    if (e.currentTarget.dataset.kind === 'win') {
+      wsize = null;
+      chrome.storage.local.set({ [WKEY]: null });
+    } else {
+      size = null;
+      chrome.storage.local.set({ [KEY]: null });
+    }
     css();
     schedule();
   }
@@ -127,8 +159,9 @@
     schedule();
   }
 
-  chrome.storage.local.get([KEY, 'routilitySettings'], (st) => {
+  chrome.storage.local.get([KEY, WKEY, 'routilitySettings'], (st) => {
     size = st[KEY] || null;
+    wsize = st[WKEY] || null;
     setOn((st.routilitySettings || {}).chatResize !== false);
     const watch = () => {
       const host = document.getElementById('chat-container');
@@ -144,5 +177,6 @@
     if (area !== 'local') return;
     if (ch.routilitySettings) setOn((ch.routilitySettings.newValue || {}).chatResize !== false);
     if (ch[KEY] && !drag) { size = ch[KEY].newValue || null; css(); schedule(); }
+    if (ch[WKEY] && !drag) { wsize = ch[WKEY].newValue || null; css(); schedule(); }
   });
 })();
