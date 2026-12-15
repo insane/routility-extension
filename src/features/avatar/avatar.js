@@ -695,7 +695,13 @@
   function setup() {
     if (state) return;
     state = { raw: '', query: '', filter: { show: 'all', limited: false, sale: '', roblox: false }, menu: null, lastCount: 0, lastGrowth: 0, settle: null };
-    state.observer = new MutationObserver(schedule);
+    state.observer = new MutationObserver(() => {
+      try {
+        limTab();
+        limEnsure();
+      } catch {}
+      schedule();
+    });
     state.observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true, characterData: true });
     schedule();
   }
