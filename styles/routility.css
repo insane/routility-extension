@@ -9743,6 +9743,27 @@ a.routility-bot-card:hover {
   white-space: nowrap;
 }
 
+.routility-clean-item:has(> .routility-clean-tick) {
+  justify-content: flex-start;
+  cursor: pointer;
+}
+
+.routility-clean-item:has(> .routility-clean-tick:disabled) {
+  cursor: default;
+}
+
+.routility-clean-tick {
+  flex-shrink: 0;
+}
+
+.routility-clean-item:has(> .routility-clean-tick) .routility-clean-item-info {
+  margin-left: auto;
+}
+
+.routility-clean-skip > :not(.routility-clean-tick) {
+  opacity: 0.45;
+}
+
 .routility-clean-loss {
   color: var(--color-system-alert, #df281f);
 }

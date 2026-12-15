@@ -2244,9 +2244,27 @@
         : ltn(list.length, '{hits} of {n} outbound trade matches.', '{hits} of {n} outbound trades match.', matchVars))
         + (failed ? ' ' + ltn(failed, '{n} couldn’t be checked.', '{n} couldn’t be checked.', { n: formatNumber(failed) }) : '');
       const ul = checkUl || el('ul', 'routility-clean-list');
+      const picked = new Set(hits.map(h => h.id));
+      let paintGo = () => {};
       for (const h of checkUl ? [] : hits) {
         const li = el('li', 'routility-clean-item');
         li.dataset.id = h.id;
+        const tick = el('input', 'routility-cm-check routility-clean-tick');
+        tick.type = 'checkbox';
+        tick.checked = true;
+        tick.setAttribute('aria-label', lt('Select {name}', { name: h.name }));
+        tick.addEventListener('change', () => {
+          if (tick.checked) picked.add(h.id);
+          else picked.delete(h.id);
+          li.classList.toggle('routility-clean-skip', !tick.checked);
+          paintGo();
+        });
+        li.addEventListener('click', (e) => {
+          if (e.target === tick || declining || tick.disabled) return;
+          tick.checked = !tick.checked;
+          tick.dispatchEvent(new Event('change'));
+        });
+        li.appendChild(tick);
         const names = el('span', 'routility-clean-item-names');
         names.append(el('span', 'text-label-medium content-emphasis text-truncate-end', h.name), el('span', 'text-caption-medium content-muted text-truncate-end', h.user ? '@' + h.user : ''));
         let info = '';
@@ -2258,19 +2276,27 @@
         ul.appendChild(li);
       }
       if (!checkUl) body.appendChild(ul);
-      const hitCount = { n: formatNumber(hits.length) };
-      const go = btn(a.kind === 'check' ? ltn(hits.length, 'Decline {n} Overpay', 'Decline {n} Overpays', hitCount) : verb === 'Decline' ? ltn(hits.length, 'Decline {n} Trade', 'Decline {n} Trades', hitCount) : ltn(hits.length, 'Cancel {n} Trade', 'Cancel {n} Trades', hitCount), 'btn-alert-md btn-min-width routility-clean-go', async () => {
+      const goLabel = (n) => {
+        const count = { n: formatNumber(n) };
+        return a.kind === 'check' ? ltn(n, 'Decline {n} Overpay', 'Decline {n} Overpays', count) : verb === 'Decline' ? ltn(n, 'Decline {n} Trade', 'Decline {n} Trades', count) : ltn(n, 'Cancel {n} Trade', 'Cancel {n} Trades', count);
+      };
+      const ticks = () => [...ul.querySelectorAll('.routility-clean-tick')];
+      const go = btn(goLabel(hits.length), 'btn-alert-md btn-min-width routility-clean-go', async () => {
+        const todo = hits.filter(h => picked.has(h.id));
+        if (!todo.length) return;
         const run = { stop: false };
         job = run;
         declining = true;
         go.disabled = true;
         back.disabled = true;
+        all?.remove();
+        for (const t of ticks()) t.disabled = true;
         let ok = 0;
         let i = 0;
-        for (const h of hits) {
+        for (const h of todo) {
           if (run.stop) break;
           i++;
-          const step = { i: formatNumber(i), total: formatNumber(hits.length) };
+          const step = { i: formatNumber(i), total: formatNumber(todo.length) };
           go.textContent = verb === 'Decline' ? lt('Declining {i} of {total}', step) : lt('Canceling {i} of {total}', step);
           const li = ul.querySelector(`[data-id="${h.id}"]`);
           li?.classList.add('routility-clean-working');
@@ -2287,15 +2313,29 @@
         }
         job = null;
         lists[a.type] = listAll(a.type);
-        const result = { ok: formatNumber(ok), n: formatNumber(hits.length) };
+        const result = { ok: formatNumber(ok), n: formatNumber(todo.length) };
         status.textContent = (verb === 'Decline'
-          ? ltn(hits.length, 'Declined {ok} of {n} trade.', 'Declined {ok} of {n} trades.', result)
-          : ltn(hits.length, 'Canceled {ok} of {n} trade.', 'Canceled {ok} of {n} trades.', result))
-          + (ok < hits.length ? ' ' + lt('Roblox refused the rest, try them again in a minute.') : '');
+          ? ltn(todo.length, 'Declined {ok} of {n} trade.', 'Declined {ok} of {n} trades.', result)
+          : ltn(todo.length, 'Canceled {ok} of {n} trade.', 'Canceled {ok} of {n} trades.', result))
+          + (ok < todo.length ? ' ' + lt('Roblox refused the rest, try them again in a minute.') : '');
         go.remove();
         back.disabled = false;
         foot.appendChild(btn(lt('Done'), 'btn-primary-md btn-min-width', shut));
       });
+      const all = checkUl || hits.length < 2 ? null : btn(lt('Clear'), 'btn-control-md routility-clean-all', () => {
+        const on = picked.size < hits.length;
+        for (const t of ticks()) {
+          if (t.checked === on) continue;
+          t.checked = on;
+          t.dispatchEvent(new Event('change'));
+        }
+      });
+      paintGo = () => {
+        go.textContent = goLabel(picked.size);
+        go.disabled = !picked.size;
+        if (all) all.textContent = picked.size < hits.length ? lt('Select All') : lt('Clear');
+      };
+      if (all) foot.appendChild(all);
       foot.appendChild(go);
     }
 
