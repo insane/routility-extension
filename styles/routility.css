@@ -9024,6 +9024,39 @@ html.routility-ads-page:not(.routility-ads-ready) #content::after {
   height: auto;
 }
 
+#chat-container .react-chat-window:has(> .routility-bot-shell),
+#chat-container .react-chat-window-conversation-pane:has(> .routility-bot-shell) {
+  position: relative;
+}
+
+#chat-container .react-chat-window .routility-bot-shell.routility-bot-pane {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: auto !important;
+  height: auto !important;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#chat-container .react-chat-window-conversation-pane:has(> .routility-bot-shell) > .react-chat-window-controls {
+  z-index: 2;
+}
+
+#chat-container .routility-bot-pane:not(.routility-bot-whole) .react-chat-dialog-header {
+  padding-right: 84px;
+  cursor: default;
+}
+
+#chat-container .routility-bot-pane:not(.routility-bot-whole) .routility-bot-close {
+  display: none;
+}
+
+#chat-container .react-chat-window:has(.routility-bot-shell) .react-chat-row-selected:not(.routility-bot-row):not(:hover) {
+  background-color: transparent;
+}
+
 .routility-bot-shell.routility-bot-collapsed .routility-bot-scroll,
 .routility-bot-shell.routility-bot-collapsed .routility-bot-foot {
   display: none;

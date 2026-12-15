@@ -599,17 +599,41 @@
     if (prev.textContent !== text) prev.textContent = text;
     row.classList.toggle('routility-bot-unread', state.unread);
     row.classList.toggle('routility-bot-row-typing', typing);
+    const picked = !!(state.open && list && list.closest('.react-chat-window'));
+    row.classList.toggle('react-chat-row-selected', picked);
+    if (picked) row.setAttribute('aria-current', 'true');
+    else row.removeAttribute('aria-current');
+  }
+
+  function chatWindow() {
+    return document.querySelector('#chat-container .react-chat-window');
+  }
+
+  function paneOf(win) {
+    return win && win.querySelector(':scope > .react-chat-window-conversation-pane');
+  }
+
+  function paneContent(pane) {
+    return pane && pane.querySelector(':scope > :not(.react-chat-window-controls):not(.routility-bot-shell)');
   }
 
   function dialogHost() {
+    const win = chatWindow();
+    if (win) {
+      const pane = paneOf(win);
+      return !pane || pane.hidden || win.classList.contains('react-chat-window-single-pane') ? win : pane;
+    }
     const root = document.querySelector('#chat-container .react-chat-root');
     return root && root.firstElementChild;
   }
+
+  let covered = null;
 
   function openBot() {
     state.open = true;
     state.collapsed = false;
     state.unread = false;
+    covered = paneContent(paneOf(chatWindow()));
     save();
     render();
     shell?.querySelector('textarea')?.focus();
@@ -617,11 +641,19 @@
 
   function closeBot() {
     state.open = false;
+    covered = null;
     save();
     shell?.remove();
     shell = null;
     placeRow();
   }
+
+  document.addEventListener('click', (e) => {
+    if (!state.open || !shell || !shell.classList.contains('routility-bot-pane')) return;
+    const t = e.target;
+    if (!t.closest || t.closest('.routility-bot-row, .routility-bot-shell')) return;
+    if (t.closest('#chat-container .react-chat-window-list-pane button')) closeBot();
+  }, true);
 
   function buildShell() {
     const s = el('section', 'react-chat-dialog-shell react-chat-top-radius flex width-[260px] pointer-events-auto flex-col overflow-hidden bg-surface-100 stroke-standard stroke-muted shadow-transient-high clip content-default routility-injected routility-bot-shell');
@@ -643,8 +675,15 @@
       iconButton('icon-regular-gear', lt('RoUtility Settings'), () => { location.href = '/my/account#!/routility'; }),
       iconButton('icon-regular-x', lt('Close'), closeBot),
     );
+    actions.lastElementChild.classList.add('routility-bot-close');
     head.append(main, actions);
-    const toggle = () => { state.collapsed = !state.collapsed; if (!state.collapsed) state.unread = false; save(); render(); };
+    const toggle = () => {
+      if (s.classList.contains('routility-bot-pane')) return;
+      state.collapsed = !state.collapsed;
+      if (!state.collapsed) state.unread = false;
+      save();
+      render();
+    };
     head.addEventListener('click', toggle);
     head.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
     const scroll = el('div', 'react-chat-dialog-scroll flex min-height-0 grow-1 basis-0 flex-col scroll-y bg-surface-100 routility-bot-scroll');
@@ -1009,9 +1048,20 @@
       if (shell && !state.open) { shell.remove(); shell = null; }
       return;
     }
+    const win = chatWindow();
+    if (win) {
+      const now = paneContent(paneOf(win));
+      if (covered && now && now !== covered) {
+        closeBot();
+        return;
+      }
+      if (!covered) covered = now;
+    }
     if (!shell) shell = buildShell();
     if (shell.parentElement !== host) host.appendChild(shell);
-    shell.classList.toggle('routility-bot-collapsed', state.collapsed);
+    shell.classList.toggle('routility-bot-pane', !!win);
+    shell.classList.toggle('routility-bot-whole', host === win);
+    shell.classList.toggle('routility-bot-collapsed', state.collapsed && !win);
     const sub = shell.querySelector('.routility-bot-sub');
     const subText = typing ? lt('Typing…') : lt('Values, trades and help');
     if (sub.textContent !== subText) sub.textContent = subText;

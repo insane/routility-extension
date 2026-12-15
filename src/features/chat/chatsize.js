@@ -40,7 +40,7 @@
   }
 
   function shells() {
-    return [...document.querySelectorAll('#chat-container .react-chat-dialog-shell')].filter(s => (s.classList.contains('height-[360px]') || (s.classList.contains('routility-bot-shell') && !s.classList.contains('routility-bot-collapsed'))) && s.getBoundingClientRect().width > 0);
+    return [...document.querySelectorAll('#chat-container .react-chat-dialog-shell')].filter(s => (s.classList.contains('height-[360px]') || (s.classList.contains('routility-bot-shell') && !s.classList.contains('routility-bot-collapsed') && !s.classList.contains('routility-bot-pane'))) && s.getBoundingClientRect().width > 0);
   }
 
   function place() {
