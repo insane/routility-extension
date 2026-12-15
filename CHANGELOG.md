@@ -7,6 +7,30 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.5.7 (December 16, 2026)
+
+Pick which trades Clean Up Trades cancels, switch between Roblox's old and new chat, and resize the new chat window.
+
+**New**
+
+```diff
++ Clean Up Trades: every trade in the list has a tick box, so you can untick the ones you want to keep before cancelling or declining. Select All and Clear tick or untick them all.
++ Chat: a Chat Layout setting under Chat & Messages picks Separate Boxes for the old chat or One Window for Roblox's new chat window, no matter which one Roblox gives you.
+```
+
+**Improved**
+
+```diff
++ Resizable Chat: drag the top left corner of Roblox's new chat window to make the whole window bigger. Double-click the corner to reset it.
+```
+
+**Fixed**
+
+```diff
+- Chat: with the 2017 or 2020 theme, the RoUtility bot's header in Roblox's new chat window is the same color as other chats instead of black, and its buttons line up.
+- Settings: the item and avatar pictures in the setting previews load even when Roblox is limiting RoUtility's requests.
+```
+
 ## 1.5.6 (December 15, 2026)
 
 The RoUtility bot fits into Roblox's new chat window, and the avatar editor's Limiteds tab no longer flickers.

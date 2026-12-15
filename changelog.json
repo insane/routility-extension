@@ -7,6 +7,18 @@
   },
   "releases": [
     {
+      "version": "1.5.7",
+      "date": "2026-12-16",
+      "summary": "Pick which trades Clean Up Trades cancels, switch between Roblox's old and new chat, and resize the new chat window.",
+      "changes": [
+        { "type": "new", "text": "Clean Up Trades: every trade in the list has a tick box, so you can untick the ones you want to keep before cancelling or declining. Select All and Clear tick or untick them all." },
+        { "type": "new", "text": "Chat: a Chat Layout setting under Chat & Messages picks Separate Boxes for the old chat or One Window for Roblox's new chat window, no matter which one Roblox gives you." },
+        { "type": "improved", "text": "Resizable Chat: drag the top left corner of Roblox's new chat window to make the whole window bigger. Double-click the corner to reset it." },
+        { "type": "fixed", "text": "Chat: with the 2017 or 2020 theme, the RoUtility bot's header in Roblox's new chat window is the same color as other chats instead of black, and its buttons line up." },
+        { "type": "fixed", "text": "Settings: the item and avatar pictures in the setting previews load even when Roblox is limiting RoUtility's requests." }
+      ]
+    },
+    {
       "version": "1.5.6",
       "date": "2026-12-15",
       "summary": "The RoUtility bot fits into Roblox's new chat window, and the avatar editor's Limiteds tab no longer flickers.",
