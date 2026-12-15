@@ -7,6 +7,17 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.5.6 (December 15, 2026)
+
+The RoUtility bot fits into Roblox's new chat window, and the avatar editor's Limiteds tab no longer flickers.
+
+**Fixed**
+
+```diff
+- Chat: in Roblox's new chat window, the RoUtility bot opens on the right like any other chat instead of covering the window.
+- Avatar editor: the Limiteds tab no longer flickers when you open the Accessories menu.
+```
+
 ## 1.5.5 (December 14, 2026)
 
 Trade inventories can be sorted from lowest to highest value, items without a USD price yet show their Projected and other tags, and Messages no longer flickers while it loads.

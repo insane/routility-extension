@@ -7,6 +7,15 @@
   },
   "releases": [
     {
+      "version": "1.5.6",
+      "date": "2026-12-15",
+      "summary": "The RoUtility bot fits into Roblox's new chat window, and the avatar editor's Limiteds tab no longer flickers.",
+      "changes": [
+        { "type": "fixed", "text": "Chat: in Roblox's new chat window, the RoUtility bot opens on the right like any other chat instead of covering the window." },
+        { "type": "fixed", "text": "Avatar editor: the Limiteds tab no longer flickers when you open the Accessories menu." }
+      ]
+    },
+    {
       "version": "1.5.5",
       "date": "2026-12-14",
       "summary": "Trade inventories can be sorted from lowest to highest value, items without a USD price yet show their Projected and other tags, and Messages no longer flickers while it loads.",
