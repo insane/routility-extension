@@ -859,11 +859,26 @@
     host.appendChild(img);
   }
 
+  const pageThumbs = (url) => fetch(url, { credentials: 'include' }).then(res => (res.ok ? res.json() : null)).then(j => Object.fromEntries(((j && j.data) || []).filter(d => (d.state === 'Completed' || d.state === 'Blocked') && d.imageUrl).map(d => [String(d.targetId), d.imageUrl]))).catch(() => ({}));
+  const PAGE_PICS = {
+    getAssetThumbs: (ids) => pageThumbs('https://thumbnails.roblox.com/v1/assets?assetIds=' + ids.join(',') + '&size=150x150&format=Webp&isCircular=false'),
+    getHeadshots: (ids) => pageThumbs('https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=' + ids.join(',') + '&size=150x150&format=Webp&isCircular=false'),
+  };
+
+  async function pics(type, ids) {
+    if (!ids.length) return {};
+    const got = Object.assign({}, await ask({ type, ids }).catch(() => null));
+    const missing = ids.filter(id => !got[id]);
+    const direct = missing.filter(id => /^\d+$/.test(id)).slice(0, 100);
+    if (direct.length) Object.assign(got, await PAGE_PICS[type](direct));
+    return got;
+  }
+
   async function retryPics(root, key, type, ids) {
     for (let i = 1; ids.length && i <= 3; i++) {
       await new Promise(res => setTimeout(res, 1500 * i));
       if (!root.isConnected) return;
-      const got = await ask({ type, ids }).catch(() => null);
+      const got = await pics(type, ids);
       const attr = 'data-' + key.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
       for (const n of root.querySelectorAll(`[${attr}]`)) if ((got || {})[n.dataset[key]]) putImg(n, got[n.dataset[key]]);
       ids = ids.filter(id => !(got || {})[id]);
@@ -885,8 +900,8 @@
     const assets = [...new Set([...root.querySelectorAll('[data-rt-asset]')].map(n => n.dataset.rtAsset))];
     const priced = [...new Set([...root.querySelectorAll('[data-rt-usd], [data-rt-rap], [data-rt-value], [data-rt-diff]')].flatMap(n => (n.dataset.rtUsd || n.dataset.rtRap || n.dataset.rtValue || n.dataset.rtDiff).split(/[,|]/)))];
     const [heads, thumbs, prices] = await Promise.all([
-      users.length ? ask({ type: 'getHeadshots', ids: users }) : null,
-      assets.length ? ask({ type: 'getAssetThumbs', ids: assets }) : null,
+      pics('getHeadshots', users),
+      pics('getAssetThumbs', assets),
       priced.length ? ask({ type: 'getPrices', ids: priced, names: [] }) : null,
     ]);
     for (const n of root.querySelectorAll('[data-rt-user]')) putImg(n, (heads || {})[n.dataset.rtUser]);
