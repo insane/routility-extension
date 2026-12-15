@@ -2924,7 +2924,7 @@ html.routility-2017 #chat-container section.react-chat-top-radius:has(> div.reac
   background-color: var(--c17-header) !important;
 }
 
-html.routility-2017 #chat-container section.react-chat-top-radius {
+html.routility-2017 #chat-container section.react-chat-top-radius:not(.routility-bot-pane) {
   border: 0 !important;
   outline: 0 !important;
   box-shadow: 0 -1px 3px rgba(25, 25, 25, 0.25) !important;
@@ -2932,7 +2932,7 @@ html.routility-2017 #chat-container section.react-chat-top-radius {
   border-radius: 3px 3px 0 0 !important;
 }
 
-html.routility-2017 #chat-container section.react-chat-top-radius > div.react-chat-top-radius {
+html.routility-2017 #chat-container section.react-chat-top-radius:not(.routility-bot-pane) > div.react-chat-top-radius {
   border: 0 !important;
   box-shadow: none !important;
   outline: 0 !important;
@@ -2942,21 +2942,21 @@ html.routility-2017 #chat-container section.react-chat-top-radius > div.react-ch
   color: #ffffff !important;
 }
 
-html.routility-2017 #chat-container section.react-chat-top-radius > div.react-chat-top-radius :is(.content-emphasis, .content-default, .content-muted, span, button) {
+html.routility-2017 #chat-container section.react-chat-top-radius:not(.routility-bot-pane) > div.react-chat-top-radius :is(.content-emphasis, .content-default, .content-muted, span, button) {
   color: #ffffff !important;
 }
 
-html.routility-2017 #chat-container section.react-chat-top-radius > div.react-chat-top-radius .text-title-medium {
+html.routility-2017 #chat-container section.react-chat-top-radius:not(.routility-bot-pane) > div.react-chat-top-radius .text-title-medium {
   font-size: 16px !important;
   font-weight: 400 !important;
 }
 
-html.routility-2017 #chat-container .routility-bot-shell .routility-bot-sub {
+html.routility-2017 #chat-container .routility-bot-shell:not(.routility-bot-pane) .routility-bot-sub {
   font-size: 12px !important;
   line-height: 14px !important;
 }
 
-html.routility-2017 #chat-container section.react-chat-top-radius > div.react-chat-top-radius .icon {
+html.routility-2017 #chat-container section.react-chat-top-radius:not(.routility-bot-pane) > div.react-chat-top-radius .icon {
   background-color: #ffffff !important;
 }
 

@@ -691,7 +691,7 @@ html.routility-2017.routility-2020 #avatar-web-app .item-card .item-card-equippe
   mask: none !important;
 }
 
-html.routility-2017.routility-2020 #chat-container section.react-chat-top-radius > div.react-chat-top-radius {
+html.routility-2017.routility-2020 #chat-container section.react-chat-top-radius:not(.routility-bot-pane) > div.react-chat-top-radius {
   border-radius: 8px 8px 0 0 !important;
   background-color: #191b1d !important;
 }
