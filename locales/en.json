@@ -4189,5 +4189,9 @@
  "Who can see your bio on your profile.": "Who can see your bio on your profile.",
  "You blocked them": "You blocked them",
  "Highest Value": "Highest Value",
- "Lowest Value": "Lowest Value"
+ "Lowest Value": "Lowest Value",
+ "Chat Layout": "Chat Layout",
+ "Separate boxes is the chat from before, with each conversation in its own box. One window is Roblox’s new chat, with your chat list and the open conversation side by side. Roblox default keeps whichever one Roblox gives you. Reload Roblox to see the change.": "Separate boxes is the chat from before, with each conversation in its own box. One window is Roblox’s new chat, with your chat list and the open conversation side by side. Roblox default keeps whichever one Roblox gives you. Reload Roblox to see the change.",
+ "Separate Boxes": "Separate Boxes",
+ "One Window": "One Window"
 }

@@ -1768,16 +1768,24 @@
   }]);
 
   ROUTES.push(['POST', /^https:\/\/apis\.roblox\.com\/product-experimentation-platform\/v1\/projects\/1\/values/i, (m, req, body) => {
-    if (!document.documentElement.classList.contains('routility-old-nav')) return null;
-    if (!body || !body.layers || !body.layers['Website.Navigation']) return null;
+    if (!body || !body.layers) return null;
+    const root = document.documentElement.classList;
+    const flips = [];
+    if (root.contains('routility-old-nav') && body.layers['Website.Navigation']) flips.push(['Website.Navigation', 'IsNewLeftNavEnabled']);
+    if (root.contains('routility-chat-boxes') && body.layers['Website.WebChat.UnifiedChatWindow']) flips.push(['Website.WebChat.UnifiedChatWindow', 'isUnifiedChatWindowEnabled']);
+    if (!flips.length) return null;
     return {
       edit: (text) => {
         try {
           const d = JSON.parse(text);
-          const p = d && d.layers && d.layers['Website.Navigation'] && d.layers['Website.Navigation'].parameters;
-          if (!p || p.IsNewLeftNavEnabled !== true) return text;
-          p.IsNewLeftNavEnabled = false;
-          return JSON.stringify(d);
+          let changed = false;
+          for (const [layer, key] of flips) {
+            const p = d && d.layers && d.layers[layer] && d.layers[layer].parameters;
+            if (!p || p[key] !== true) continue;
+            p[key] = false;
+            changed = true;
+          }
+          return changed ? JSON.stringify(d) : text;
         } catch {
           return text;
         }

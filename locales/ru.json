@@ -4515,5 +4515,9 @@
  "Who can see your bio on your profile.": "Кто видит раздел «О себе» в твоём профиле.",
  "You blocked them": "Вы заблокировали этого игрока",
  "Highest Value": "Сначала дорогие",
- "Lowest Value": "Сначала дешёвые"
+ "Lowest Value": "Сначала дешёвые",
+ "Chat Layout": "Вид чата",
+ "Separate boxes is the chat from before, with each conversation in its own box. One window is Roblox’s new chat, with your chat list and the open conversation side by side. Roblox default keeps whichever one Roblox gives you. Reload Roblox to see the change.": "Отдельные окна: чат как раньше, каждый разговор в своём окне. Одно окно: новый чат Roblox, где список чатов и открытый разговор находятся рядом. По умолчанию Roblox оставляет тот вариант, который даёт Roblox. Перезагрузите Roblox, чтобы увидеть изменения.",
+ "Separate Boxes": "Отдельные окна",
+ "One Window": "Одно окно"
 }

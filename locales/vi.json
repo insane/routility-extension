@@ -4026,5 +4026,9 @@
  "Who can see your bio on your profile.": "Ai có thể xem tiểu sử trên hồ sơ của bạn.",
  "You blocked them": "Bạn đã chặn người này",
  "Highest Value": "Giá trị cao nhất",
- "Lowest Value": "Giá trị thấp nhất"
+ "Lowest Value": "Giá trị thấp nhất",
+ "Chat Layout": "Bố cục trò chuyện",
+ "Separate boxes is the chat from before, with each conversation in its own box. One window is Roblox’s new chat, with your chat list and the open conversation side by side. Roblox default keeps whichever one Roblox gives you. Reload Roblox to see the change.": "Hộp riêng là kiểu trò chuyện trước đây, mỗi cuộc trò chuyện nằm trong một hộp riêng. Một cửa sổ là kiểu trò chuyện mới của Roblox, với danh sách trò chuyện và cuộc trò chuyện đang mở nằm cạnh nhau. Mặc định của Roblox giữ kiểu mà Roblox cung cấp cho bạn. Tải lại Roblox để thấy thay đổi.",
+ "Separate Boxes": "Hộp riêng",
+ "One Window": "Một cửa sổ"
 }

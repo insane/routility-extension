@@ -761,6 +761,22 @@
       if (!on) localStorage.removeItem('routilityNavFlipped');
     } catch {}
   };
+  const chatLayout = () => {
+    const want = (lastSettings || {}).chatLayout;
+    root.classList.toggle('routility-chat-boxes', want === 'boxes');
+    try {
+      const flipped = localStorage.getItem('routilityChatFlipped') === '1';
+      if (want === 'window') {
+        if (localStorage.getItem('reactChatUnifiedWindow') !== 'true') {
+          localStorage.setItem('reactChatUnifiedWindow', 'true');
+          localStorage.setItem('routilityChatFlipped', '1');
+        }
+      } else if (flipped || want === 'boxes') {
+        localStorage.removeItem('reactChatUnifiedWindow');
+        localStorage.removeItem('routilityChatFlipped');
+      }
+    } catch {}
+  };
   const PLUS_SWATCH = { 'nebula-drift': ['#ddcffe', '#480b98'], 'nitro-frost': ['#98e3f4', '#043b5d'], 'circuit-rush': ['#ade7b1', '#043e32'], 'kinetic-energy': ['#cae388', '#2e3c02'], 'inferno-blast': ['#fecec8', '#6b0f0b'], 'hyper-plum': ['#fbc9d8', '#710437'], 'quantum-pulse': ['#fbc8f8', '#5d0e5d'], 'cosmic-dust': ['#cbb7fd', '#6625d0'], 'polar-freeze': ['#6cd1ed', '#065684'], 'super-charge': ['#81d887', '#045d4a'], 'electric-lime': ['#b4d159', '#455903'], 'lava-glow': ['#fbb2a9', '#a71811'], 'star-burst': ['#fbadc6', '#a5094f'], 'pixel-pop': ['#f7acf4', '#8e1f8e'], classic: ['#e42727', '#e42727'] };
   const PLUS_THEMES = Object.keys(PLUS_SWATCH);
   const plusAccent = (want) => {
@@ -823,6 +839,7 @@
     lastSettings = s.routilitySettings || {};
     classicSite();
     oldNav();
+    chatLayout();
     plusTheme();
     watchRobloxOnly();
     themeOn = !!lastSettings.customTheme && siteYear() !== '2020';
@@ -885,7 +902,7 @@
   });
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && EARLY_KEYS.some(k => changes[k])) remember(Object.fromEntries(EARLY_KEYS.filter(k => changes[k]).map(k => [k, changes[k].newValue])));
-    if (area === 'local' && changes.routilitySettings) { lastSettings = changes.routilitySettings.newValue || {}; classicSite(); oldNav(); plusTheme(); apply(changes.routilitySettings.newValue); applyNav(navLayout); applyCollapse(); watchRobloxOnly(); themeOn = !!lastSettings.customTheme && siteYear() !== '2020'; needImage(); applyTheme(); }
+    if (area === 'local' && changes.routilitySettings) { lastSettings = changes.routilitySettings.newValue || {}; classicSite(); oldNav(); chatLayout(); plusTheme(); apply(changes.routilitySettings.newValue); applyNav(navLayout); applyCollapse(); watchRobloxOnly(); themeOn = !!lastSettings.customTheme && siteYear() !== '2020'; needImage(); applyTheme(); }
     if (area === 'local' && changes.routilityTheme) { const t = changes.routilityTheme.newValue || {}; themeColors = t.colors || {}; themeFx = typeof t.fx === 'string' ? t.fx : ''; themeLook = t; needImage(); applyTheme(); }
     if (area === 'local' && changes.routilityFont) { fontAsked = true; useFont(changes.routilityFont.newValue); }
     if (area === 'local' && changes.routilityThemeImage) { themeImage = IMAGE.test(changes.routilityThemeImage.newValue) ? changes.routilityThemeImage.newValue : ''; imageAsked = true; applyTheme(); }

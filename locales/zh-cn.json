@@ -4026,5 +4026,9 @@
  "Who can see your bio on your profile.": "谁可以在你的个人资料上看到简介。",
  "You blocked them": "你已屏蔽对方",
  "Highest Value": "价值从高到低",
- "Lowest Value": "价值从低到高"
+ "Lowest Value": "价值从低到高",
+ "Chat Layout": "聊天布局",
+ "Separate boxes is the chat from before, with each conversation in its own box. One window is Roblox’s new chat, with your chat list and the open conversation side by side. Roblox default keeps whichever one Roblox gives you. Reload Roblox to see the change.": "独立窗口是以前的聊天，每个对话都在自己的小窗口里。单一窗口是 Roblox 的新聊天，聊天列表和打开的对话并排显示。Roblox 默认会使用 Roblox 给你的那一种。重新加载 Roblox 即可看到变化。",
+ "Separate Boxes": "独立窗口",
+ "One Window": "单一窗口"
 }

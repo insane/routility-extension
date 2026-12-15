@@ -4026,5 +4026,9 @@
  "Who can see your bio on your profile.": "Siapa yang bisa melihat bio-mu di profilmu.",
  "You blocked them": "Kamu memblokir orang ini",
  "Highest Value": "Nilai Tertinggi",
- "Lowest Value": "Nilai Terendah"
+ "Lowest Value": "Nilai Terendah",
+ "Chat Layout": "Tata Letak Chat",
+ "Separate boxes is the chat from before, with each conversation in its own box. One window is Roblox’s new chat, with your chat list and the open conversation side by side. Roblox default keeps whichever one Roblox gives you. Reload Roblox to see the change.": "Kotak terpisah adalah chat yang dulu, dengan setiap percakapan di kotaknya sendiri. Satu jendela adalah chat baru Roblox, dengan daftar chat dan percakapan yang terbuka berdampingan. Bawaan Roblox memakai yang diberikan Roblox kepadamu. Muat ulang Roblox untuk melihat perubahannya.",
+ "Separate Boxes": "Kotak Terpisah",
+ "One Window": "Satu Jendela"
 }
