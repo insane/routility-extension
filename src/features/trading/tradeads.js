@@ -298,8 +298,15 @@
       });
       acts.appendChild(del);
     } else {
-      acts.appendChild(fbutton(lt('Contact'), 'bg-action-standard content-action-standard', () => openContact(ad, card)));
       if (robloxId) acts.appendChild(linkButton(lt('Send Trade'), `https://www.roblox.com/users/${encodeURIComponent(robloxId)}/trade`));
+      const more = el('button', 'foundation-web-icon-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center justify-center padding-none stroke-none select-none size-1000 radius-medium bg-action-standard content-action-standard routility-ads-more');
+      more.type = 'button';
+      more.setAttribute('aria-label', lt('More'));
+      more.setAttribute('aria-haspopup', 'menu');
+      more.setAttribute('aria-expanded', 'false');
+      more.append(layer(), el('span', 'icon icon-filled-three-dots-horizontal size-500'));
+      more.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openAdMenu(more, ad, card); });
+      acts.appendChild(more);
     }
     head.append(who, acts);
     card.appendChild(head);
@@ -313,6 +320,52 @@
     card.appendChild(body);
     if (ad.note) card.appendChild(el('p', 'routility-ads-note text-body-medium content-default', String(ad.note)));
     return card;
+  }
+
+  let adMenu = null;
+
+  function closeAdMenu() {
+    if (!adMenu) return;
+    const m = adMenu;
+    adMenu = null;
+    document.removeEventListener('mousedown', m.outside, true);
+    document.removeEventListener('keydown', m.key, true);
+    m.untrack?.();
+    m.pop.remove();
+    m.btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function openAdMenu(btn, ad, card) {
+    if (adMenu && adMenu.btn === btn) return closeAdMenu();
+    closeAdMenu();
+    const pop = el('div', 'foundation-web-portal-zindex routility-injected routility-ads-menu');
+    const menu = el('div', 'foundation-web-menu bg-surface-100 stroke-standard stroke-default shadow-transient-high radius-large');
+    menu.setAttribute('role', 'menu');
+    const group = el('div', 'padding-small');
+    group.setAttribute('role', 'group');
+    const item = el('button', 'relative clip group/interactable focus-visible:outline-focus foundation-web-menu-item flex items-center content-default cursor-pointer stroke-none bg-none text-align-x-left width-full text-body-medium padding-x-medium padding-y-small gap-x-medium radius-medium');
+    item.type = 'button';
+    item.setAttribute('role', 'menuitem');
+    item.append(layer(), el('span', 'grow-0 shrink-0 basis-auto icon icon-regular-person size-[var(--icon-size-medium)]'), el('span', 'foundation-web-menu-item-title text-no-wrap content-emphasis', lt('Contact')));
+    item.addEventListener('click', (e) => { e.preventDefault(); closeAdMenu(); openContact(ad, card); });
+    group.appendChild(item);
+    menu.appendChild(group);
+    pop.appendChild(menu);
+    document.body.appendChild(pop);
+    const place = () => {
+      const r = btn.getBoundingClientRect();
+      pop.style.left = Math.round(Math.max(8, Math.min(document.documentElement.clientWidth - pop.offsetWidth - 8, r.right - pop.offsetWidth))) + 'px';
+      pop.style.top = Math.round(r.bottom + 6) + 'px';
+    };
+    place();
+    btn.setAttribute('aria-expanded', 'true');
+    const outside = (e) => { if (!pop.contains(e.target) && !btn.contains(e.target)) closeAdMenu(); };
+    const key = (e) => { if (e.key === 'Escape') closeAdMenu(); };
+    document.addEventListener('mousedown', outside, true);
+    document.addEventListener('keydown', key, true);
+    adMenu = { pop, btn, outside, key };
+    adMenu.untrack = window.RoUtilityUI.trackPopover(pop, btn, place, closeAdMenu);
+    item.focus({ preventScroll: true });
   }
 
   function copyRow(label, value) {

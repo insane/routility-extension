@@ -651,6 +651,7 @@
         if (safeColor(navColor)) css += ` html.routility-2017, html.routility-2017 :is(body, .light-theme, .dark-theme) { --c17-header: ${navColor} !important; --c17-on-header: ${lightColor(navColor) ? '#191919' : '#ffffff'} !important; --c17-header-icons: ${lightColor(navColor) ? 'brightness(0.2)' : 'none'} !important; }`;
         if (safeColor(navColor)) css += ` html:not(.routility-classic-logo) ${lightColor(navColor) ? '.dark-theme' : '.light-theme'} #header .navbar-brand :is(.icon-logo, .icon-logo-r) { filter: ${lightColor(navColor) ? 'brightness(0.2)' : 'brightness(0) invert(1)'} !important; }`;
         css += ` .section-content:not(.remove-panel) { border-radius: var(--radius-large) !important; }`;
+        if (see) css += ' :is(.user-list-modal-content, .table) { background: var(--color-surface-100) !important; } :is(.foundation-web-dialog-content, .foundation-web-menu, .bg-surface-100.shadow-transient-high) { backdrop-filter: blur(24px) saturate(1.3); }';
         css += ' [data-testid="text-icon-row-text"] { color: var(--color-content-emphasis) !important; }';
         if (safeColor(themeColors.bg)) {
           const light = lightColor(themeColors.bg);

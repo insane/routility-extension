@@ -2777,6 +2777,10 @@ html.routility-2017 #content :is(.icon-robux-16x16, .icon-robux-gray-16x16, .ico
   filter: brightness(0.45) !important;
 }
 
+html.routility-2017 .dark-theme #content :is(.icon-robux-16x16, .icon-robux-gray-16x16, .icon-robux-20x20, .icon-robux-28x28):not(:where(.price-container-text .item-price-value .icon-robux-16x16, .item-card-price *, .store-card-price *, .routility-rap-icon)) {
+  filter: brightness(0) invert(1) !important;
+}
+
 html.routility-2017 #content .item-card-price :is(.icon-robux-16x16, .icon-robux-gray-16x16) {
   margin: 0 4px 0 2px !important;
   vertical-align: middle !important;
