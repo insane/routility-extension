@@ -1767,25 +1767,88 @@
     return { wait, fake };
   }]);
 
+  function expOverrides() {
+    const out = new Map();
+    const root = document.documentElement;
+    let saved = null;
+    try { saved = JSON.parse(root.dataset.routilityExp || 'null'); } catch {}
+    if (saved && typeof saved === 'object') {
+      for (const [id, v] of Object.entries(saved)) {
+        const cut = id.lastIndexOf('|');
+        if (cut < 1 || !['boolean', 'number', 'string'].includes(typeof v)) continue;
+        const layer = id.slice(0, cut);
+        if (!out.has(layer)) out.set(layer, {});
+        out.get(layer)[id.slice(cut + 1)] = v;
+      }
+    }
+    const force = (layer, key, v) => {
+      if (!out.has(layer)) out.set(layer, {});
+      out.get(layer)[key] = v;
+    };
+    if (root.classList.contains('routility-old-nav')) force('Website.Navigation', 'IsNewLeftNavEnabled', false);
+    if (root.classList.contains('routility-chat-boxes')) force('Website.WebChat.UnifiedChatWindow', 'isUnifiedChatWindowEnabled', false);
+    return out;
+  }
+
+  function expPatch(params, want) {
+    let changed = false;
+    for (const [k, v] of Object.entries(want)) {
+      if (params[k] === v) continue;
+      params[k] = v;
+      changed = true;
+    }
+    return changed;
+  }
+
   ROUTES.push(['POST', /^https:\/\/apis\.roblox\.com\/product-experimentation-platform\/v1\/projects\/1\/values/i, (m, req, body) => {
     if (!body || !body.layers) return null;
-    const root = document.documentElement.classList;
-    const flips = [];
-    if (root.contains('routility-old-nav') && body.layers['Website.Navigation']) flips.push(['Website.Navigation', 'IsNewLeftNavEnabled']);
-    if (root.contains('routility-chat-boxes') && body.layers['Website.WebChat.UnifiedChatWindow']) flips.push(['Website.WebChat.UnifiedChatWindow', 'isUnifiedChatWindowEnabled']);
+    const all = expOverrides();
+    const flips = [...all].filter(([layer]) => body.layers[layer]);
     if (!flips.length) return null;
     return {
       edit: (text) => {
         try {
           const d = JSON.parse(text);
+          if (!d || !d.layers) return text;
           let changed = false;
-          for (const [layer, key] of flips) {
-            const p = d && d.layers && d.layers[layer] && d.layers[layer].parameters;
-            if (!p || p[key] !== true) continue;
-            p[key] = false;
-            changed = true;
+          for (const [layer, want] of flips) {
+            const slot = d.layers[layer] || (d.layers[layer] = {});
+            if (!slot.parameters || typeof slot.parameters !== 'object') slot.parameters = {};
+            if (expPatch(slot.parameters, want)) changed = true;
           }
           return changed ? JSON.stringify(d) : text;
+        } catch {
+          return text;
+        }
+      },
+    };
+  }]);
+
+  ROUTES.push(['GET', /^https:\/\/apis\.roblox\.com\/product-experimentation-platform\/v1\/projects\/1\/layers\/([^/?#]+)\/values/i, (m) => {
+    let layer = '';
+    try { layer = decodeURIComponent(m[1]); } catch { return null; }
+    const want = expOverrides().get(layer);
+    if (!want) return null;
+    return {
+      edit: (text) => {
+        try {
+          const d = JSON.parse(text);
+          return d && typeof d === 'object' && expPatch(d, want) ? JSON.stringify(d) : text;
+        } catch {
+          return text;
+        }
+      },
+    };
+  }]);
+
+  ROUTES.push(['GET', /^https:\/\/apis\.roblox\.com\/guac-v2\/v1\/bundles\/([\w-]+)/i, (m) => {
+    const want = expOverrides().get('guac:' + m[1]);
+    if (!want) return null;
+    return {
+      edit: (text) => {
+        try {
+          const d = JSON.parse(text);
+          return d && typeof d === 'object' && expPatch(d, want) ? JSON.stringify(d) : text;
         } catch {
           return text;
         }

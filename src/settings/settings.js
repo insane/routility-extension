@@ -5,7 +5,7 @@
   const { lt, ltn, LT } = window.RoUtilityI18n;
   let langReady = false;
 
-  const DEFAULTS = { contextCopy: true, txSpending: true, gameSpent: true, catalogSmartSearch: true, massSend: true, tradePartnerHistory: true, buyBalance: true, messageTools: true, quickSettings: true, qsJoins: true, qsOnline: true, qsTrades: true, qsInventory: true, qsFriendList: false, qsPastNames: false, qsBio: false, qsRotator: true, qsStreamer: false, qsStyle: 'list', tradePills: 'value-usd', keepR6: false, itemPrices: true, usdChart: true, owners: true, inventoryValues: true, tradeValues: true, marketplaceValues: true, catalogOwned: true, catalogCopies: true, resellerDeals: true, classicProfile: false, classicBanner: true, classicLayout: 'tabs', hiddenFriends: true, revealTerminated: true, friendCardMenu: true, searchTerminated: true, mutualFriends: true, inventorySearch: true, listOrder: true, richSearch: true, searchPeople: true, searchFriends: true, searchGames: true, searchQuickPlay: true, searchItems: true, searchSlash: true, skeletonLoading: true, hoverTips: true, hideSponsored: true, hideDownloadButton: true, avatarSearch: true, avatarWearing: true, avatarWearingValues: true, avatarMoreAccessories: true, hideMakeup: true, badgeProgress: true, gameStats: true, profilePreviews: true, avatarRig: true, thumbCustomize: true, avatarSticky: true, tradeOwnership: true, tradeAge: true, exactRobux: false, badgeStats: true, privateServerToggle: true, streamerMode: false, streamerRobux: true, streamerAccount: true, streamerPayment: true, streamerName: false, streamerAvatar: false, streamerValues: false, menuLink: true, avatarRemember: true, tradeCalculator: true, itemHoardStats: true, itemMarketStats: true, itemTags: true, calcLinks: true, tradeFilter: true, tradeSort: true, tradeSearch: true, tradeCleanup: true, quickTrade: true, livePrices: true, tradeKeys: true, randomGame: true, tradeItemCard: true, itemCardEverywhere: true, itemSimilar: true, tradePreview: true, tradeProof: true, tradeWarning: true, tradeWarnAt: '15', tradeSendSummary: true, calcNav: true, tradeAds: true, tradeAdsNav: true, friendHistory: true, friendHistoryNav: true, friendHistoryBackup: true, calcRemember: true, calcEven: true, calcPercents: true, calcVerdict: 'usd', calcRobux: 'devex', calcRobuxRap: true, plusDetails: true, transferLimits: true, sessionIps: true, backupCodeDate: true, voiceStatus: true, groupCreated: true, groupJoined: true, groupCount: true, gameAvatarType: true, createSafety: true, gameUnavailable: true, oldLeftNav: false, calcRate: '3.80', currency: 'USD', robuxUsd: true, friendsPlaying: true, notInterested: true, homeQuickPlay: true, avatarSandbox: true, sandboxShowcase: true, friendsToday: true, continueOrder: true, wrapped: true, commandPalette: true, gameChanges: true, privateServers: true, combineConfigure: true, homeLayout: true, siteFont: 'default', navVerified: true, rollSounds: true, serverStats: true, serverRegions: true, recentServers: true, serverPlayerFilter: true, preferredRegion: '', launchDetails: true, storeTotal: true, exactCounts: true, mutualGroups: true, hideChat: false, calcSort: 'usd-desc', calcSlots: '4', calcShot: 'preview', forum: true, forumTopLink: true, forumNav: true, homeGreeting: true, playtime: true, language: 'auto', adminBadge: true, friendFilters: true, friendManage: true, unfriendDetector: true, cancelRequests: true, ownedSince: true, badgeDates: true, itemAcquired: true, friendsOwn: true, hiddenItems: true, showValues: true, profileUsd: true, tradeUsd: true, tradeValue: true, tradeRap: true, profileValue: true, profileRap: true, profileShort: false, itemExplorer: true, gearFix: true, avatarPreview: true, tryOnKeepWorn: true, funOutfits: true, requestFilters: true, createScanner: true, createIds: true, createDevItems: true, createUsd: true, groupFriends: true, groupDetails: true, groupManage: true, groupAdmin: true, forumStyle: 'modern', forumDensity: 'comfortable', forumAvatars: 'full', forumStatJoined: true, forumStatPosts: true, forumStatRap: true, forumStatValue: true, forumStatGroup: true, txUsd: true, txExport: true, txFilters: true, badgeTools: true, badgeManage: true, clothesManage: true, priceWar: true, badgeAutoDelete: false, exactPrices: true, recentlyUpdated: true, genreFilters: true, stopTrailers: true, placeVisits: true, avoidFriends: false, notifyInbound: true, notifyOutbound: true, notifyCompleted: true, notifyDeclined: true, notifyLimiteds: true, notifyUgc: false, priceAlerts: true, statusBanner: true, purchaseLock: true, purchaseLockAt: '1000', groupFullDesc: true, groupFind: true, groupOnline: true, chatBot: true, chatResize: true, chatLayout: 'roblox', navCollapse: true, scrollbarFix: true, scrollbarStyle: 'floating', customTheme: false, plusTheme: '', groupHiddenGames: true, userOutfits: true, creatorItems: true, classicFaceThumbs: true, itemSize: true, lastOnSale: true, classicNames: false, classicGames: true, classicCatalog: true, classicDevelop: true, classicGroups: true, classicPackages: true, devProducts: true, playRegionTag: true, subplacePicker: true, studioStatus: false, catalogRobloxOnly: false, catalogVerified: true, skipR6Warning: false, accessoryAdjust: true, outfitRotator: true, classicLogo: 'today', classicPremium: false, classicVerified: false, fakeRobux: false, fakeRobuxAmount: '1000000', fakeRobuxMode: 'amount', fakeRobuxMult: '5', fakeBuy: false, itemUsd: true, itemDemand: true, itemCopies: true, itemChange: true, itemOwnedRow: true, friendsSince: true, fakeRequests: false, fakeRequestsAdd: 'amount', fakeRequestsAmount: '500', sendRobux: true, profileTrade: true, menuHighlight: 'fill', socialBadge: true, socialMessages: true, socialFilter: true, profileNotes: true, notesBackup: true, profilePills: 'joined', tryInGame: true, friendsLiveFirst: false, classicAdmin: false, fakeBadges: false, classicSite: false, classicSite2020: false, classicFrontPage: true, classicYear: '2017', itemTradesRow: true, tradeAnalyze: true, navCounters: 'white', itemSaleDetails: true, itemResale: true, itemUploader: true, tradeAllowance: true, gameGear: true, gameMaturity: true, profileTrusted: true, betaPrograms: true, createSelect: true, createTier: true, createStoreDates: true, createVersion: true, createDevex: true, createO18: true, createBenchmark: true, createLaunches: true, createFees: true, createHolds: true, storePlusPrice: true, tradeFilterInfo: true, usernamePrice: true, avatarLimiteds: true, inventoryLimiteds: true, showUsd: true, showRap: true, itemValue: true, marketUsd: true, marketValue: true, cardUsd: true, cardValue: true, cardRap: true, inventoryUsd: true, inventoryValue: true, inventoryRap: true, adsUsd: true, adsValue: true, adsRap: true, calcValue: true, searchUsd: true, searchValue: true, searchRap: true, avatarValue: true, botValue: true, avatarClearBack: false, avatarMoreLayered: false, settingsView: 'simple' };
+  const DEFAULTS = { contextCopy: true, txSpending: true, gameSpent: true, catalogSmartSearch: true, massSend: true, tradePartnerHistory: true, buyBalance: true, messageTools: true, quickSettings: true, qsJoins: true, qsOnline: true, qsTrades: true, qsInventory: true, qsFriendList: false, qsPastNames: false, qsBio: false, qsRotator: true, qsStreamer: false, qsStyle: 'list', tradePills: 'value-usd', keepR6: false, itemPrices: true, usdChart: true, owners: true, inventoryValues: true, tradeValues: true, marketplaceValues: true, catalogOwned: true, catalogCopies: true, resellerDeals: true, classicProfile: false, classicBanner: true, classicLayout: 'tabs', hiddenFriends: true, revealTerminated: true, friendCardMenu: true, searchTerminated: true, mutualFriends: true, inventorySearch: true, listOrder: true, richSearch: true, searchPeople: true, searchFriends: true, searchGames: true, searchQuickPlay: true, searchItems: true, searchSlash: true, skeletonLoading: true, hoverTips: true, hideSponsored: true, hideDownloadButton: true, avatarSearch: true, avatarWearing: true, avatarWearingValues: true, avatarMoreAccessories: true, hideMakeup: true, badgeProgress: true, gameStats: true, profilePreviews: true, avatarRig: true, thumbCustomize: true, avatarSticky: true, tradeOwnership: true, tradeAge: true, exactRobux: false, badgeStats: true, privateServerToggle: true, streamerMode: false, streamerRobux: true, streamerAccount: true, streamerPayment: true, streamerName: false, streamerAvatar: false, streamerValues: false, menuLink: true, avatarRemember: true, tradeCalculator: true, itemHoardStats: true, itemMarketStats: true, itemTags: true, calcLinks: true, tradeFilter: true, tradeSort: true, tradeSearch: true, tradeCleanup: true, quickTrade: true, livePrices: true, tradeKeys: true, randomGame: true, tradeItemCard: true, itemCardEverywhere: true, itemSimilar: true, tradePreview: true, tradeProof: true, tradeWarning: true, tradeWarnAt: '15', tradeSendSummary: true, calcNav: true, tradeAds: true, tradeAdsNav: true, friendHistory: true, friendHistoryNav: true, friendHistoryBackup: true, calcRemember: true, calcEven: true, calcPercents: true, calcVerdict: 'usd', calcRobux: 'devex', calcRobuxRap: true, plusDetails: true, transferLimits: true, sessionIps: true, backupCodeDate: true, voiceStatus: true, groupCreated: true, groupJoined: true, groupCount: true, gameAvatarType: true, createSafety: true, gameUnavailable: true, oldLeftNav: false, calcRate: '3.80', currency: 'USD', robuxUsd: true, friendsPlaying: true, notInterested: true, homeQuickPlay: true, avatarSandbox: true, sandboxShowcase: true, friendsToday: true, continueOrder: true, wrapped: true, commandPalette: true, gameChanges: true, privateServers: true, combineConfigure: true, homeLayout: true, siteFont: 'default', navVerified: true, rollSounds: true, serverStats: true, serverRegions: true, recentServers: true, serverPlayerFilter: true, preferredRegion: '', launchDetails: true, storeTotal: true, exactCounts: true, mutualGroups: true, hideChat: false, calcSort: 'usd-desc', calcSlots: '4', calcShot: 'preview', forum: true, forumTopLink: true, forumNav: true, homeGreeting: true, playtime: true, language: 'auto', adminBadge: true, friendFilters: true, friendManage: true, unfriendDetector: true, cancelRequests: true, ownedSince: true, badgeDates: true, itemAcquired: true, friendsOwn: true, hiddenItems: true, showValues: true, profileUsd: true, tradeUsd: true, tradeValue: true, tradeRap: true, profileValue: true, profileRap: true, profileShort: false, itemExplorer: true, gearFix: true, avatarPreview: true, tryOnKeepWorn: true, funOutfits: true, requestFilters: true, createScanner: true, createIds: true, createDevItems: true, createUsd: true, groupFriends: true, groupDetails: true, groupManage: true, groupAdmin: true, forumStyle: 'modern', forumDensity: 'comfortable', forumAvatars: 'full', forumStatJoined: true, forumStatPosts: true, forumStatRap: true, forumStatValue: true, forumStatGroup: true, txUsd: true, txExport: true, txFilters: true, badgeTools: true, badgeManage: true, clothesManage: true, priceWar: true, badgeAutoDelete: false, exactPrices: true, recentlyUpdated: true, genreFilters: true, stopTrailers: true, placeVisits: true, avoidFriends: false, notifyInbound: true, notifyOutbound: true, notifyCompleted: true, notifyDeclined: true, notifyLimiteds: true, notifyUgc: false, priceAlerts: true, statusBanner: true, purchaseLock: true, purchaseLockAt: '1000', groupFullDesc: true, groupFind: true, groupOnline: true, chatBot: true, chatResize: true, chatLayout: 'roblox', navCollapse: true, scrollbarFix: true, scrollbarStyle: 'floating', customTheme: false, plusTheme: '', groupHiddenGames: true, userOutfits: true, creatorItems: true, classicFaceThumbs: true, itemSize: true, lastOnSale: true, classicNames: false, classicGames: true, classicCatalog: true, classicDevelop: true, classicGroups: true, classicPackages: true, devProducts: true, playRegionTag: true, subplacePicker: true, studioStatus: false, catalogRobloxOnly: false, catalogVerified: true, skipR6Warning: false, accessoryAdjust: true, outfitRotator: true, classicLogo: 'today', classicPremium: false, classicVerified: false, fakeRobux: false, fakeRobuxAmount: '1000000', fakeRobuxMode: 'amount', fakeRobuxMult: '5', fakeBuy: false, itemUsd: true, itemDemand: true, itemCopies: true, itemChange: true, itemOwnedRow: true, friendsSince: true, fakeRequests: false, fakeRequestsAdd: 'amount', fakeRequestsAmount: '500', sendRobux: true, profileTrade: true, menuHighlight: 'fill', socialBadge: true, socialMessages: true, socialFilter: true, profileNotes: true, notesBackup: true, profilePills: 'joined', tryInGame: true, friendsLiveFirst: false, classicAdmin: false, fakeBadges: false, classicSite: false, classicSite2020: false, classicFrontPage: true, classicYear: '2017', itemTradesRow: true, tradeAnalyze: true, navCounters: 'white', itemSaleDetails: true, itemResale: true, itemUploader: true, tradeAllowance: true, gameGear: true, gameMaturity: true, profileTrusted: true, betaPrograms: true, createSelect: true, createTier: true, createStoreDates: true, createVersion: true, createDevex: true, createO18: true, createBenchmark: true, createLaunches: true, createFees: true, createHolds: true, storePlusPrice: true, tradeFilterInfo: true, usernamePrice: true, avatarLimiteds: true, inventoryLimiteds: true, showUsd: true, showRap: true, itemValue: true, marketUsd: true, marketValue: true, cardUsd: true, cardValue: true, cardRap: true, inventoryUsd: true, inventoryValue: true, inventoryRap: true, adsUsd: true, adsValue: true, adsRap: true, calcValue: true, searchUsd: true, searchValue: true, searchRap: true, avatarValue: true, botValue: true, avatarClearBack: false, avatarMoreLayered: false, settingsView: 'simple', experiments: {} };
   const STATE_LAYER = 'absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)] group-disabled/interactable:bg-none';
 
   const TABS = [
@@ -36,6 +36,7 @@
     { key: 'calculator', hash: '#!/routility/calculator', label: LT('Trade Calculator'), title: LT('Trade Calculator'), section: LT('Marketplace') },
     { key: 'account', hash: '#!/routility/account', label: LT('Account & Security'), title: LT('Account & Security'), section: LT('Account') },
     { key: 'robux', hash: '#!/routility/robux', label: LT('Robux & Transactions'), title: LT('Robux & Transactions'), section: LT('Account') },
+    { key: 'experiments', hash: '#!/routility/experiments', label: LT('Roblox Experiments'), title: LT('Roblox Experiments'), section: LT('Experiments') },
   ];
   const isOurs = (hash) => TABS.some(t => t.hash === hash);
   let open = isOurs(location.hash) ? location.hash : null;
@@ -228,6 +229,90 @@
     btn.appendChild(outer);
     btn.addEventListener('click', () => onClick(btn, text));
     return btn;
+  }
+
+  const EXP_URL = 'https://apis.roblox.com/product-experimentation-platform/v1/projects/1/values';
+  let expJob = null;
+
+  function robloxExperiments() {
+    if (expJob) return expJob;
+    const layers = [...new Set(EXPERIMENTS.filter(x => !x.id.startsWith('guac:')).map(x => x.id.slice(0, x.id.lastIndexOf('|'))))];
+    const bundles = [...new Set(EXPERIMENTS.filter(x => x.id.startsWith('guac:')).map(x => x.id.slice(5, x.id.lastIndexOf('|'))))];
+    const body = JSON.stringify({ layers: Object.fromEntries(layers.map(l => [l, {}])) });
+    const post = (token) => fetch(EXP_URL, { method: 'POST', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, token ? { 'x-csrf-token': token } : {}), body });
+    const server = (async () => {
+      let r = await post();
+      const token = r.status === 403 && r.headers.get('x-csrf-token');
+      if (token) r = await post(token);
+      const d = r.ok ? await r.json() : null;
+      return d && d.layers ? d.layers : null;
+    })().catch(() => null);
+    const guac = Promise.all(bundles.map(n => fetch('https://apis.roblox.com/guac-v2/v1/bundles/' + n, { credentials: 'include' }).then(r => (r.ok ? r.json() : null)).catch(() => null)));
+    expJob = Promise.all([server, guac]).then(([lay, packs]) => {
+      const out = new Map();
+      for (const x of EXPERIMENTS) {
+        const cut = x.id.lastIndexOf('|');
+        const key = x.id.slice(cut + 1);
+        let src = null;
+        if (x.id.startsWith('guac:')) src = packs[bundles.indexOf(x.id.slice(5, cut))];
+        else if (lay) src = (lay[x.id.slice(0, cut)] || {}).parameters || {};
+        if (src && typeof src === 'object') out.set(x.id, key in src ? src[key] : x.off);
+      }
+      return out;
+    });
+    expJob.then(m => { if (!m.size) expJob = null; });
+    return expJob;
+  }
+
+  function experimentRow(x, settings, save) {
+    const mine = () => {
+      const o = settings.experiments;
+      return o && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, x.id) ? o[x.id] : undefined;
+    };
+    let roblox;
+    const sw = toggle(lt(x.title), false, (on) => {
+      const next = { ...(settings.experiments && typeof settings.experiments === 'object' ? settings.experiments : {}) };
+      const v = on ? x.on : x.off;
+      if (roblox !== undefined && v === roblox) delete next[x.id];
+      else next[x.id] = v;
+      save({ experiments: next });
+      draw();
+    });
+    const tg = sw.querySelector('[role="switch"]');
+    const reset = button(lt('Use Roblox’s'), () => {
+      const next = { ...(settings.experiments || {}) };
+      delete next[x.id];
+      save({ experiments: next });
+      draw();
+    });
+    reset.classList.add('routility-exp-reset');
+    const side = el('div', 'flex items-center gap-medium');
+    side.append(reset, sw);
+    const r = row(lt(x.title), lt(x.desc), side, true);
+    r.classList.add('routility-set-row', 'routility-exp-row');
+    r.dataset.key = 'exp:' + x.id;
+    const status = el('p', 'text-body-small content-muted margin-none routility-exp-status');
+    r.description.after(status);
+    const draw = () => {
+      const pick = mine();
+      const isOn = (v) => v === x.on;
+      const now = pick !== undefined ? pick : roblox;
+      if (tg && tg.routilitySet) tg.routilitySet(now !== undefined && isOn(now));
+      reset.hidden = pick === undefined;
+      if (roblox === undefined) status.textContent = pick === undefined ? lt('Checking what Roblox gives you…') : lt('You picked this one.');
+      else if (pick === undefined) status.textContent = isOn(roblox) ? lt('Roblox has this on for you.') : lt('Roblox has this off for you.');
+      else status.textContent = isOn(roblox) ? lt('Roblox has this on for you. You turned it off.') : lt('Roblox has this off for you. You turned it on.');
+    };
+    draw();
+    robloxExperiments().then(m => {
+      if (!m.has(x.id)) {
+        if (roblox === undefined) status.textContent = lt('Couldn’t check what Roblox gives you. Reload to try again.');
+        return;
+      }
+      roblox = m.get(x.id);
+      draw();
+    });
+    return r;
   }
 
   function discordRows(def, card) {
@@ -1564,6 +1649,27 @@
         ] },
       ],
     },
+  };
+
+  const EXPERIMENTS = [
+    { id: 'Website.Homepage|IsHomeSduiV2Enabled', group: LT('Home'), title: LT('New Home Page'), desc: LT('Roblox’s next Home page, with big game tiles and a new Friends row. Roblox is still testing it.'), on: true, off: false },
+    { id: 'Social.Friends|enableAddFriendsTileOnWeb', group: LT('Home'), title: LT('Add Friends Tile'), desc: LT('The Add Friends circle at the start of your Friends row.'), on: true, off: false },
+    { id: 'Website.Charts.SduiV2|IsChartsSduiV2Enabled', group: LT('Charts'), title: LT('New Charts Page'), desc: LT('Roblox’s next Charts page. Roblox is still testing it.'), on: true, off: false },
+    { id: 'Website.GamesPage|IsNewScrollArrowsAndHeaderEnabled', group: LT('Charts'), title: LT('New Row Headers'), desc: LT('Row names you click to see the whole list. Off brings back See All on the right and arrow buttons on both sides of each row.'), on: true, off: false },
+    { id: 'Website.GameDetails|IsGamePreviewVideoEnabled', group: LT('Experience Pages'), title: LT('Preview Videos'), desc: LT('Videos that play at the top of experience pages. Off shows the experience’s pictures instead.'), on: true, off: false },
+    { id: 'guac:private-messages-ui|displayNewsTab', group: LT('Messages'), title: LT('News Tab'), desc: LT('The News tab on your Messages page.'), on: true, off: false },
+  ];
+  const EXP_GROUPS = [...new Set(EXPERIMENTS.map(x => x.group))];
+  PAGES.experiments = {
+    full: true,
+    intro: LT('Roblox tries new designs on some accounts before everyone gets them. Each switch starts on what Roblox gives you. Flip one to try the other version, or press Use Roblox’s to go back. Reload Roblox to see a change.'),
+    groups: [
+      ...EXP_GROUPS.map(g => ({ title: g, rows: EXPERIMENTS.filter(x => x.group === g).map(x => ({ custom: 'experiment', exp: x, title: x.title, desc: x.desc })) })),
+      { title: LT('Already in RoUtility'), rows: [
+        { same: 'chatLayout' },
+        { key: 'oldLeftNav', title: LT('Old Sidebar'), desc: LT('Roblox is moving accounts to a new left menu. This brings back the old one. It’s the same switch as Old Sidebar in the Sidebar tab.') },
+      ] },
+    ],
   };
 
   const ALL_ROWS = Object.values(PAGES).flatMap(p => p.groups).flatMap(g => g.rows);
@@ -3983,7 +4089,7 @@
       const page = PAGES[tab.key];
       if (!page) continue;
       for (const g of page.groups) for (const def of g.rows) {
-        const id = def.key || def.custom;
+        const id = def.key || (def.exp ? 'exp:' + def.exp.id : def.custom);
         if (!def.title || def.custom === 'showLink' || seen.has(id)) continue;
         seen.add(id);
         const parent = def.parent && ALL_ROWS.find(x => x.key === def.parent);
@@ -4075,7 +4181,8 @@
         const wrap = group(lt(g.title) === lt(tab.label) ? lt(tab.label) : `${lt(tab.label)}: ${lt(g.title)}`);
         for (const def of hits) {
           found++;
-          if (def.custom) {
+          if (def.custom === 'experiment') wrap.card.appendChild(experimentRow(def.exp, settings, save));
+          else if (def.custom) {
             const go = button(lt('Open'), () => {
               goTo(tab.hash);
               const wait = setInterval(() => {
@@ -4412,6 +4519,10 @@
             testRow.classList.add('routility-set-row');
             testRow.dataset.key = 'notifyTest';
             wrap.card.appendChild(testRow);
+            return;
+          }
+          if (def.custom === 'experiment') {
+            place(def, experimentRow(def.exp, settings, save));
             return;
           }
           if (def.custom === 'funItems') {

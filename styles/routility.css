@@ -17444,3 +17444,7 @@ html.routility-trade-allow-wait .trade-row-list > .trades-header {
   .routility-outfit-big > .routility-outfit-big-sharp,
   .routility-outfit-big.routility-outfit-big-wait { animation: none; }
 }
+
+.routility-exp-reset[hidden] {
+  display: none !important;
+}

@@ -761,6 +761,13 @@
       if (!on) localStorage.removeItem('routilityNavFlipped');
     } catch {}
   };
+  const experiments = () => {
+    const want = (lastSettings || {}).experiments;
+    const list = want && typeof want === 'object' && !Array.isArray(want) ? want : {};
+    const text = JSON.stringify(list);
+    if (text === '{}') delete root.dataset.routilityExp;
+    else if (root.dataset.routilityExp !== text) root.dataset.routilityExp = text;
+  };
   const chatLayout = () => {
     const want = (lastSettings || {}).chatLayout;
     root.classList.toggle('routility-chat-boxes', want === 'boxes');
@@ -840,6 +847,7 @@
     classicSite();
     oldNav();
     chatLayout();
+    experiments();
     plusTheme();
     watchRobloxOnly();
     themeOn = !!lastSettings.customTheme && siteYear() !== '2020';
@@ -902,7 +910,7 @@
   });
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === 'local' && EARLY_KEYS.some(k => changes[k])) remember(Object.fromEntries(EARLY_KEYS.filter(k => changes[k]).map(k => [k, changes[k].newValue])));
-    if (area === 'local' && changes.routilitySettings) { lastSettings = changes.routilitySettings.newValue || {}; classicSite(); oldNav(); chatLayout(); plusTheme(); apply(changes.routilitySettings.newValue); applyNav(navLayout); applyCollapse(); watchRobloxOnly(); themeOn = !!lastSettings.customTheme && siteYear() !== '2020'; needImage(); applyTheme(); }
+    if (area === 'local' && changes.routilitySettings) { lastSettings = changes.routilitySettings.newValue || {}; classicSite(); oldNav(); chatLayout(); experiments(); plusTheme(); apply(changes.routilitySettings.newValue); applyNav(navLayout); applyCollapse(); watchRobloxOnly(); themeOn = !!lastSettings.customTheme && siteYear() !== '2020'; needImage(); applyTheme(); }
     if (area === 'local' && changes.routilityTheme) { const t = changes.routilityTheme.newValue || {}; themeColors = t.colors || {}; themeFx = typeof t.fx === 'string' ? t.fx : ''; themeLook = t; needImage(); applyTheme(); }
     if (area === 'local' && changes.routilityFont) { fontAsked = true; useFont(changes.routilityFont.newValue); }
     if (area === 'local' && changes.routilityThemeImage) { themeImage = IMAGE.test(changes.routilityThemeImage.newValue) ? changes.routilityThemeImage.newValue : ''; imageAsked = true; applyTheme(); }
