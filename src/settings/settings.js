@@ -1665,9 +1665,8 @@
     intro: LT('Roblox tries new designs on some accounts before everyone gets them. Each switch starts on what Roblox gives you. Flip one to try the other version, or press Use Roblox’s to go back. Reload Roblox to see a change.'),
     groups: [
       ...EXP_GROUPS.map(g => ({ title: g, rows: EXPERIMENTS.filter(x => x.group === g).map(x => ({ custom: 'experiment', exp: x, title: x.title, desc: x.desc })) })),
-      { title: LT('Already in RoUtility'), rows: [
+      { title: LT('Chat'), rows: [
         { same: 'chatLayout' },
-        { key: 'oldLeftNav', title: LT('Old Sidebar'), desc: LT('Roblox is moving accounts to a new left menu. This brings back the old one. It’s the same switch as Old Sidebar in the Sidebar tab.') },
       ] },
     ],
   };
