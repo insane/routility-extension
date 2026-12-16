@@ -36,7 +36,7 @@
     { key: 'calculator', hash: '#!/routility/calculator', label: LT('Trade Calculator'), title: LT('Trade Calculator'), section: LT('Marketplace') },
     { key: 'account', hash: '#!/routility/account', label: LT('Account & Security'), title: LT('Account & Security'), section: LT('Account') },
     { key: 'robux', hash: '#!/routility/robux', label: LT('Robux & Transactions'), title: LT('Robux & Transactions'), section: LT('Account') },
-    { key: 'experiments', hash: '#!/routility/experiments', label: LT('Roblox Experiments'), title: LT('Roblox Experiments'), section: LT('Experiments') },
+    { key: 'experiments', hash: '#!/routility/experiments', label: LT('Roblox Experiments'), title: LT('Roblox Experiments'), foot: true },
   ];
   const isOurs = (hash) => TABS.some(t => t.hash === hash);
   let open = isOurs(location.hash) ? location.hash : null;
@@ -4656,6 +4656,7 @@
     menu.appendChild(menuSearch(menu));
     let lastSection = null;
     for (const tab of TABS) {
+      if (tab.foot) continue;
       if (tab.section && tab.section !== lastSection) {
         lastSection = tab.section;
         const many = TABS.filter(t => t.section === tab.section).length > 1;
@@ -4680,7 +4681,14 @@
       window.scrollTo({ top: 0 });
     });
     back.querySelector('.font-caption-header').before(el('span', 'icon-logo-r routility-menu-entry-logo routility-menu-back-logo'));
-    menu.append(foot, back);
+    menu.append(foot);
+    for (const tab of TABS.filter(t => t.foot)) {
+      const li = menuLink('routility-sub routility-menu-entry routility-menu-exp', lt(tab.label), tab.hash, () => goTo(tab.hash));
+      li.id = 'routility-' + tab.key;
+      li.querySelector('.font-caption-header').before(el('span', 'icon-logo-r routility-menu-entry-logo routility-menu-back-logo routility-menu-exp-logo'));
+      menu.appendChild(li);
+    }
+    menu.appendChild(back);
     loadFresh().then(() => markMenu(menu));
   }
 
@@ -4752,11 +4760,11 @@
         filter();
       } else if (e.key === 'Enter') {
         e.preventDefault();
-        menu.querySelector('.routility-menu-item:not(.routility-menu-off) .menu-option-content')?.click();
+        menu.querySelector(':is(.routility-menu-item, .routility-menu-exp):not(.routility-menu-off) .menu-option-content')?.click();
       }
     });
     menu.addEventListener('click', (e) => {
-      if (words().length && e.target.closest('.routility-menu-item')) setTimeout(reveal, 200);
+      if (words().length && e.target.closest('.routility-menu-item, .routility-menu-exp')) setTimeout(reveal, 200);
     }, true);
     return li;
   }
@@ -4772,7 +4780,7 @@
     if (document.documentElement.classList.contains('routility-settings-mode') !== modeOn) {
       document.documentElement.classList.toggle('routility-settings-mode', modeOn);
     }
-    const ours = [...menu.querySelectorAll('.routility-menu-item > .menu-option-content')];
+    const ours = [...menu.querySelectorAll('.routility-menu-item > .menu-option-content, .routility-menu-exp > .menu-option-content')];
     for (const stale of document.querySelectorAll('.routility-pane')) if (stale !== pane && stale !== leaving) stale.remove();
 
     if (open) {

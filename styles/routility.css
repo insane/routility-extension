@@ -17448,3 +17448,19 @@ html.routility-trade-allow-wait .trade-row-list > .trades-header {
 .routility-exp-reset[hidden] {
   display: none !important;
 }
+
+.routility-menu-exp-logo {
+  filter: brightness(0) saturate(100%) invert(22%) sepia(93%) saturate(4200%) hue-rotate(352deg) brightness(96%) contrast(96%) drop-shadow(0 0 4px rgba(228, 39, 39, 0.55));
+}
+
+html.routility-settings-mode .menu-vertical .routility-menu-exp .menu-option-content.active {
+  background-color: rgba(228, 39, 39, 0.14) !important;
+}
+
+.routility-menu-exp .font-caption-header {
+  white-space: nowrap;
+}
+
+.routility-menu-exp .routility-menu-count {
+  display: none;
+}
