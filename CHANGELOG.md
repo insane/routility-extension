@@ -7,6 +7,28 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.5.9 (December 16, 2026)
+
+Liquid Glass gets Apple-style colors and see-through popups, and a round of fixes for the bot chat, themed Classic Profiles and classic Robux icons.
+
+**Improved**
+
+```diff
++ Themes: Liquid Glass has softer Apple-style colors, violet up top, pink and aqua on the left and a warm glow at the bottom, while staying dark.
++ Themes: with see-through cards on, community member lists, the Transactions table, popups and dropdowns are see-through too, with a blur behind them so text stays easy to read.
++ Trade Ads: Contact moved into a ⋯ menu next to Send Trade, like on routility.io.
+```
+
+**Fixed**
+
+```diff
+- Chat: Roblox's own chat no longer shows through behind the RoUtility bot chat.
+- Chat: the RoUtility bot's greeting no longer shows up twice when two Roblox tabs are open.
+- Settings: the New tag on What to Show is no longer squashed.
+- Classic Profile Layout: with a theme on, Currently Wearing has no seam down the middle and the tab underline is short and rounded instead of running into the corner.
+- 2017 and 2020 themes: Robux icons on dark pages are white like the text instead of dim gray.
+```
+
 ## 1.5.8 (December 16, 2026)
 
 Try Roblox's test designs early in the new Roblox Experiments tab, and pick from six new theme presets.
