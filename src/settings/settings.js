@@ -2297,6 +2297,9 @@
   const THEME_GROUPS = { bg: LT('Page'), text: LT('Text'), accent: LT('Buttons & Accents') };
   const THEME_PRESETS = [
     ['RoUtility', { fx: 'grid', nav: '#0b0e12', bg: '#0b0e12', card: '#121821', raised: '#18202b', menu: '#1f2935', shimmer: 'rgba(15, 159, 255, 0.12)', text: '#f2f7fc', body: '#d3dce6', muted: '#8a94a0', link: '#4fb6ff', accent: '#0f9fff', play: '#0f8fe6' }],
+    [LT('Midnight Blue'), { fx: 'glow', nav: '#070d1f', bg: '#080f24', card: '#0e1833', raised: '#142142', menu: '#1c2c55', shimmer: 'rgba(110, 160, 255, 0.12)', text: '#f3f6ff', body: '#d2dbf2', muted: '#8d9cc4', link: '#7fb0ff', accent: '#3b7bff', play: '#2f6bf0', playText: '#ffffff', button: '#1c2c55', border: '#1f2d52' }],
+    [LT('Blurple'), { fx: 'glow', nav: '#1c1d2e', bg: '#1e1f33', card: '#27294a', raised: '#2f3258', menu: '#3a3d6b', shimmer: 'rgba(140, 150, 255, 0.14)', text: '#ffffff', body: '#e2e4ff', muted: '#a3a7d9', link: '#a5adff', accent: '#5865f2', play: '#5865f2', playText: '#ffffff', button: '#3a3d6b', border: '#363a63' }],
+    [LT('Liquid Glass'), { fx: 'liquid', see: 55, round: 1, nav: 'rgba(18, 22, 46, 0.5)', bg: '#0b0f22', card: '#2a3150', raised: '#323a5e', menu: '#262c48', shimmer: 'rgba(255, 255, 255, 0.12)', text: '#ffffff', body: '#e6ecff', muted: '#a9b3d6', link: '#7ad7ff', accent: '#8f7bff', play: '#ff6fb5', playText: '#ffffff', button: 'rgba(255, 255, 255, 0.12)', border: 'rgba(255, 255, 255, 0.16)' }],
     [LT('Midnight Purple'), { fx: 'glow', nav: '#140a2a', bg: '#100821', card: '#170d2c', raised: '#1f1338', menu: '#2c1b4f', shimmer: 'rgba(169, 133, 255, 0.14)', text: '#ffffff', body: '#e4dcff', muted: '#a98fe0', link: '#b18cff', accent: '#8b5cf6', play: '#6d3fd6' }],
     [LT('Ocean'), { fx: 'glow', nav: '#06111c', bg: '#07131f', card: '#0c1c2b', raised: '#122536', menu: '#1a3247', shimmer: 'rgba(120, 190, 255, 0.12)', text: '#f2f8ff', body: '#cfe0f0', muted: '#8fb0cc', link: '#5cc0ff', accent: '#0f9fff', play: '#0f8fd6' }],
     [LT('Pure Black'), { nav: '#000000', bg: '#000000', card: '#0b0b0d', raised: '#121215', menu: '#1b1c20', shimmer: 'rgba(255, 255, 255, 0.08)', text: '#ffffff', body: '#d6d6d6', muted: '#a0a0a0', link: '#6aa0ff', accent: '#3d6bff', play: '#137f1f' }],
@@ -2304,6 +2307,9 @@
     [LT('Neon Sunset'), { fx: 'glow', nav: '#130a20', bg: '#170c26', card: '#21123a', raised: '#2a1747', menu: '#371e5c', shimmer: 'rgba(240, 80, 140, 0.14)', text: '#fff6f2', body: '#f3dce8', muted: '#b89ccb', link: '#ffa35c', accent: '#f0508c', play: '#f0508c', playText: '#ffffff', button: '#371e5c', border: '#3d2463', success: '#3ddc97', alert: '#ff6b5e' }],
     [LT('Crimson'), { fx: 'glow', nav: '#12050a', bg: '#140608', card: '#1e0a0e', raised: '#281015', menu: '#36161d', shimmer: 'rgba(255, 140, 150, 0.12)', text: '#fff5f5', body: '#f0d4d6', muted: '#c49499', link: '#ff7a85', accent: '#e5383b', play: '#c1121f' }],
     [LT('Christmas'), { fx: 'snow', nav: '#0c1f15', bg: '#0a1a11', card: '#10261a', raised: '#163222', menu: '#1f402c', shimmer: 'rgba(255, 209, 102, 0.12)', text: '#fffaf0', body: '#e6efe4', muted: '#a3bba8', link: '#ffd166', accent: '#d62839', play: '#c1121f', playText: '#ffffff', button: '#1f402c', border: '#24472f', success: '#3ddc97', alert: '#ff6b5e' }],
+    [LT('Forest'), { fx: 'glow', nav: '#0b1510', bg: '#0c1712', card: '#12221a', raised: '#182c22', menu: '#20392c', shimmer: 'rgba(140, 220, 170, 0.12)', text: '#f1fbf4', body: '#d3e8da', muted: '#8fb39c', link: '#7be0a2', accent: '#2fbf71', play: '#22a862', playText: '#ffffff', button: '#20392c', border: '#1f3528' }],
+    [LT('Mocha'), { nav: '#1a1310', bg: '#1c1512', card: '#261d19', raised: '#2f2420', menu: '#3b2e28', shimmer: 'rgba(230, 190, 150, 0.12)', text: '#fbf3ec', body: '#eadbcf', muted: '#b39d8c', link: '#f0b27a', accent: '#d68a4c', play: '#c9773a', playText: '#ffffff', button: '#3b2e28', border: '#3a2d27' }],
+    [LT('Arctic'), { fx: 'aurora', nav: '#dbe9f7', bg: '#eef5fc', card: '#ffffff', raised: '#f2f7fd', menu: '#ffffff', shimmer: 'rgba(30, 110, 200, 0.12)', text: '#0f2133', body: '#26394d', muted: '#5f7489', link: '#1673d6', accent: '#1f86ff', play: '#1f86ff', playText: '#ffffff', button: '#dbe7f4', border: '#cddbea' }],
     [LT('Sakura'), { fx: 'aurora', nav: '#ffc9df', bg: '#ffe8f1', card: '#fffafc', raised: '#ffe4ef', menu: '#ffffff', shimmer: 'rgba(214, 61, 134, 0.16)', text: '#3d1230', body: '#562d47', muted: '#8f5878', link: '#d63d86', accent: '#f0529b', play: '#e8468f', playText: '#ffffff', button: '#ffc6dd', border: '#f3c0d6' }],
   ];
 
@@ -2442,6 +2448,23 @@
     const write = () => {
       clearTimeout(writeTimer);
       writeTimer = setTimeout(() => chrome.storage.local.set({ routilityTheme: { colors, fx, ...look } }), 120);
+      markPresets();
+    };
+    const presetCards = [];
+    const PRESET_FOLD = 8;
+    let presetsOpen = false;
+    const samePreset = (pal) => {
+      const { fx: f, blur, tint, see, round, ...want } = pal || {};
+      const keys = Object.keys(want);
+      return keys.length === Object.keys(colors).length && keys.every(k => colors[k] === want[k]) && (f || '') === fx && (see || 0) === (look.see || 0);
+    };
+    const markPresets = () => {
+      presetCards.forEach(([card, pal], i) => {
+        const on = samePreset(pal);
+        card.classList.toggle('routility-theme-card-on', on);
+        card.setAttribute('aria-pressed', String(on));
+        card.hidden = !presetsOpen && i >= PRESET_FOLD && !on;
+      });
     };
     const set = (id, c) => {
       if (c) colors = { ...colors, [id]: colorText(c) };
@@ -2452,7 +2475,7 @@
       write();
     };
     const presetBar = el('div', 'routility-theme-presets');
-    const FX_OPTIONS = [['', LT('None')], ['glow', LT('Glow')], ['aurora', LT('Aurora')], ['grid', LT('RoUtility Grid')], ['dots', LT('Dots')], ['flowers', LT('Flowers')], ['snow', LT('Snow')], ['image', LT('Your Image')]];
+    const FX_OPTIONS = [['', LT('None')], ['glow', LT('Glow')], ['aurora', LT('Aurora')], ['liquid', LT('Liquid')], ['grid', LT('RoUtility Grid')], ['dots', LT('Dots')], ['flowers', LT('Flowers')], ['snow', LT('Snow')], ['image', LT('Your Image')]];
     const fxRow = el('div', 'routility-theme-fx');
     let photo = null;
     const withPhoto = (cb) => {
@@ -2680,9 +2703,40 @@
       b.addEventListener('click', onClick);
       return b;
     };
+    const presetCard = (label, pal, onClick) => {
+      const pick = (k, alt) => (pal && pal[k]) || (roblox && roblox[k] ? colorText(roblox[k]) : alt);
+      const b = el('button', 'routility-theme-card relative clip group/interactable cursor-pointer radius-medium');
+      b.type = 'button';
+      b.appendChild(stateLayer());
+      const page = el('span', 'routility-theme-card-page');
+      page.style.background = pick('bg', '#111216');
+      if (pal && ['aurora', 'glow', 'liquid'].includes(pal.fx)) page.style.backgroundImage = `radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, ${pick('accent', '#335fff')} 55%, transparent), transparent 70%), radial-gradient(110% 90% at 100% 100%, color-mix(in srgb, ${pick('link', '#4fb6ff')} 45%, transparent), transparent 70%)`;
+      const bar = el('span', 'routility-theme-card-bar');
+      bar.style.background = pick('nav', pick('bg', '#111216'));
+      const box = el('span', 'routility-theme-card-box');
+      const see = pal && pal.see ? Math.round(100 - pal.see) : 100;
+      box.style.background = `color-mix(in srgb, ${pick('card', '#1c1d22')} ${see}%, transparent)`;
+      box.style.borderColor = pick('border', 'transparent');
+      const line = el('span', 'routility-theme-card-line');
+      line.style.background = pick('text', '#ffffff');
+      const line2 = el('span', 'routility-theme-card-line routility-theme-card-line-short');
+      line2.style.background = pick('muted', '#9a9ca3');
+      const btn = el('span', 'routility-theme-card-btn');
+      btn.style.background = pick('play', pick('accent', '#335fff'));
+      box.append(line, line2, btn);
+      page.append(bar, box);
+      const name = el('span', 'routility-theme-card-name text-label-medium content-emphasis', label);
+      const tick = el('span', 'routility-theme-card-tick');
+      tick.appendChild(el('span', 'icon icon-filled-check'));
+      b.append(page, name, tick);
+      b.addEventListener('click', onClick);
+      presetCards.push([b, pal]);
+      return b;
+    };
     const paintPresets = () => {
       presetBar.textContent = '';
-      const main = el('div', 'routility-theme-preset-row');
+      presetCards.length = 0;
+      const main = el('div', 'routility-theme-preset-row routility-theme-cards');
       const usePreset = (pal) => {
         const { fx: f, blur, tint, see, round, ...rest } = pal || {};
         colors = { ...rest };
@@ -2692,8 +2746,8 @@
         paintAll();
         paintFx();
       };
-      main.appendChild(presetChip(lt('Roblox Default'), null, () => usePreset(null)));
-      for (const [label, pal] of THEME_PRESETS) main.appendChild(presetChip(lt(label), pal, () => usePreset(pal)));
+      main.appendChild(presetCard(lt('Roblox Default'), null, () => usePreset(null)));
+      for (const [label, pal] of THEME_PRESETS) main.appendChild(presetCard(lt(label), pal, () => usePreset(pal)));
       const mine = el('div', 'routility-theme-preset-row routility-theme-slots');
       mine.appendChild(el('span', 'text-label-medium content-emphasis routility-theme-slots-label', lt('Your Slots')));
       const saveSlots = (next) => {
@@ -2732,7 +2786,18 @@
         wrap.append(chip, tool('routility-calc-icon-download', lt('Save current theme here'), () => saveSlots(Object.assign([...slots], { [i]: { colors: { ...colors }, fx, ...look, at: Date.now() } }))), tool('routility-calc-icon-close', lt('Clear this slot'), () => saveSlots(Object.assign([...slots], { [i]: null }))));
         mine.appendChild(wrap);
       }
-      presetBar.append(el('span', 'text-label-medium content-emphasis', lt('Presets')), main, mine);
+      const more = button(lt('Show All Presets'), (btn, text) => {
+        presetsOpen = !presetsOpen;
+        text.textContent = presetsOpen ? lt('Show Fewer') : lt('Show All Presets');
+        btn.setAttribute('aria-expanded', String(presetsOpen));
+        markPresets();
+      });
+      more.classList.add('routility-theme-more');
+      more.setAttribute('aria-expanded', String(presetsOpen));
+      more.querySelector('.text-truncate-end').textContent = presetsOpen ? lt('Show Fewer') : lt('Show All Presets');
+      more.hidden = presetCards.length <= PRESET_FOLD;
+      presetBar.append(el('span', 'text-label-medium content-emphasis', lt('Presets')), main, more, mine);
+      markPresets();
     };
 
     const SLOT_COUNT = 20;
