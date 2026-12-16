@@ -7,6 +7,23 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.5.8 (December 16, 2026)
+
+Try Roblox's test designs early in the new Roblox Experiments tab, and pick from six new theme presets.
+
+**New**
+
+```diff
++ Roblox Experiments: a new tab above Roblox Settings with switches for designs Roblox is still testing, like the new Home page, the new Charts page, preview videos on experience pages and the News tab in Messages. Each switch starts on what Roblox gives you, and Use Roblox's puts it back.
++ Themes: six new presets, Midnight Blue, Blurple, Liquid Glass, Forest, Mocha and Arctic, plus a Liquid background with bright color blobs behind see-through cards.
+```
+
+**Improved**
+
+```diff
++ Themes: presets show a small preview of each theme instead of color dots, the one you're using is marked, and Show All Presets opens the rest.
+```
+
 ## 1.5.7 (December 16, 2026)
 
 Pick which trades Clean Up Trades cancels, switch between Roblox's old and new chat, and resize the new chat window.
