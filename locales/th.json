@@ -4062,5 +4062,10 @@
  "Arctic": "อาร์กติก",
  "Liquid": "ของเหลว",
  "Show All Presets": "แสดงพรีเซ็ตทั้งหมด",
- "Show Fewer": "แสดงน้อยลง"
+ "Show Fewer": "แสดงน้อยลง",
+ "Sale Price Before Fees": "ราคาขายก่อนหักค่าธรรมเนียม",
+ "When you sell a Roblox Limited, My Transactions shows what it sold for before Roblox’s 30% fee, next to the Robux you got.": "เมื่อคุณขายลิมิเต็ดของ Roblox หน้าธุรกรรมจะแสดงราคาที่ขายได้ก่อนหักค่าธรรมเนียม 30% ของ Roblox ไว้ข้าง Robux ที่คุณได้รับ",
+ "{amount} before fees": "{amount} ก่อนหักค่าธรรมเนียม",
+ "What it sold for before Roblox’s 30% fee.": "ราคาที่ขายได้ก่อนหักค่าธรรมเนียม 30% ของ Roblox",
+ "What it sold for before Roblox’s 30% fee. Roblox rounds the fee, so it can be 1 Robux off.": "ราคาที่ขายได้ก่อนหักค่าธรรมเนียม 30% ของ Roblox Roblox ปัดเศษค่าธรรมเนียม จึงอาจคลาดเคลื่อน 1 Robux"
 }

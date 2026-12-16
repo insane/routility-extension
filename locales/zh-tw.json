@@ -4062,5 +4062,10 @@
  "Arctic": "北極",
  "Liquid": "液態",
  "Show All Presets": "顯示全部預設",
- "Show Fewer": "收起"
+ "Show Fewer": "收起",
+ "Sale Price Before Fees": "扣費前的售價",
+ "When you sell a Roblox Limited, My Transactions shows what it sold for before Roblox’s 30% fee, next to the Robux you got.": "賣出 Roblox 限量物品時，交易紀錄會在你收到的 Robux 旁邊顯示扣除 Roblox 30% 手續費之前的售價。",
+ "{amount} before fees": "扣費前 {amount}",
+ "What it sold for before Roblox’s 30% fee.": "扣除 Roblox 30% 手續費之前的售價。",
+ "What it sold for before Roblox’s 30% fee. Roblox rounds the fee, so it can be 1 Robux off.": "扣除 Roblox 30% 手續費之前的售價。Roblox 會對手續費取整，所以可能相差 1 Robux。"
 }

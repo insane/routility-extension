@@ -4224,5 +4224,10 @@
  "Arctic": "Arktik",
  "Liquid": "Sıvı",
  "Show All Presets": "Tüm Hazır Ayarları Göster",
- "Show Fewer": "Daha Az Göster"
+ "Show Fewer": "Daha Az Göster",
+ "Sale Price Before Fees": "Kesintiden önceki satış fiyatı",
+ "When you sell a Roblox Limited, My Transactions shows what it sold for before Roblox’s 30% fee, next to the Robux you got.": "Bir Roblox limited'i sattığında İşlemlerim, aldığın Robux'un yanında Roblox'un %30 kesintisinden önceki satış fiyatını gösterir.",
+ "{amount} before fees": "Kesintiden önce {amount}",
+ "What it sold for before Roblox’s 30% fee.": "Roblox'un %30 kesintisinden önceki satış fiyatı.",
+ "What it sold for before Roblox’s 30% fee. Roblox rounds the fee, so it can be 1 Robux off.": "Roblox'un %30 kesintisinden önceki satış fiyatı. Roblox kesintiyi yuvarladığı için 1 Robux fark olabilir."
 }

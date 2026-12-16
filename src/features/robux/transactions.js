@@ -9,6 +9,7 @@
   const STATUSES = [['any', LT('All')], ['pending', LT('Pending')], ['completed', LT('Completed')]];
   const caches = new Map();
   const thumbs = new Map();
+  const limiteds = new Map();
   let st = null;
 
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -41,6 +42,49 @@
       td.appendChild(tag);
     }
     if (tag.textContent !== text) tag.textContent = text;
+  }
+
+  function grossOf(got) {
+    const lo = Math.ceil(got * 10 / 7);
+    const fits = [lo, lo + 1].filter(p => Math.floor(p * 7 / 10) === got);
+    const zeros = (p) => { let z = 0; while (p && p % 10 === 0) { p /= 10; z++; } return z; };
+    return fits.sort((a, b) => zeros(b) - zeros(a) || a - b).map(p => ({ price: p, exact: fits.length === 1 }))[0] || null;
+  }
+
+  function classicLimited(s, id) {
+    if (limiteds.has(id)) return limiteds.get(id);
+    limiteds.set(id, undefined);
+    window.RoUtilityUI.json(`https://economy.roblox.com/v2/assets/${id}/details`).then(d => {
+      if (!d) {
+        setTimeout(() => limiteds.delete(id), 30000);
+        return;
+      }
+      limiteds.set(id, Number(d.Creator && d.Creator.Id) === 1 && !!(d.IsLimited || d.IsLimitedUnique));
+      if (st === s) tick(s);
+    });
+    return undefined;
+  }
+
+  function paintGross(s, td, sales) {
+    const tr = td.closest('tr');
+    const got = amountOf(td);
+    const id = (tr?.querySelector('.item-description a[href*="/catalog/"]')?.getAttribute('href') || '').match(/\/catalog\/(\d+)/)?.[1];
+    const gross = sales && id && got > 0 && classicLimited(s, id) === true ? grossOf(got) : null;
+    let tag = td.querySelector(':scope > .routility-tx-gross');
+    if (!gross) {
+      tag?.remove();
+      return;
+    }
+    if (tag && tag.dataset.price === String(gross.price)) return;
+    tag?.remove();
+    tag = el('span', 'routility-injected routility-tx-gross');
+    tag.dataset.price = String(gross.price);
+    tag.dataset.rtTip = gross.exact ? lt('What it sold for before Roblox’s 30% fee.') : lt('What it sold for before Roblox’s 30% fee. Roblox rounds the fee, so it can be 1 Robux off.');
+    const [pre, post] = lt('{amount} before fees').split('{amount}');
+    if (pre) tag.append(el('span', null, pre.trim()));
+    tag.append(el('span', 'icon-robux-16x16'), el('span', null, formatNumber(gross.price)));
+    if (post) tag.append(el('span', null, post.trim()));
+    td.appendChild(tag);
   }
 
   function paintNet(s) {
@@ -801,6 +845,10 @@
       document.querySelectorAll('.user-transactions-container td.amount.icon-robux-container').forEach(td => paintUsd(s, td));
       paintNet(s);
     }
+    if (s.gross) {
+      const sales = /[?&]transactionType=Sale(&|$)/.test(document.documentElement.dataset.routilityTxUrl || '');
+      document.querySelectorAll('.user-transactions-container td.amount.icon-robux-container').forEach(td => paintGross(s, td, sales));
+    }
     const bar = document.querySelector('.user-transactions-container .dropdown-container.container-header:not(.routility-tx-filters)');
     const summary = !!document.querySelector('.user-transactions-container .table.summary');
     if (summary) {
@@ -827,8 +875,8 @@
 
   function setup(settings) {
     teardown();
-    const s = st = { usd: settings.txUsd !== false, exportOn: settings.txExport !== false, filtersOn: settings.txFilters !== false, rate: robuxRate(settings), exporting: false, status: 'any' };
-    if (!s.usd && !s.exportOn && !s.filtersOn) return;
+    const s = st = { usd: settings.txUsd !== false, exportOn: settings.txExport !== false, filtersOn: settings.txFilters !== false, gross: settings.txGross !== false, rate: robuxRate(settings), exporting: false, status: 'any' };
+    if (!s.usd && !s.exportOn && !s.filtersOn && !s.gross) return;
     s.observer = new MutationObserver(onFrame(() => tick(s)));
     s.observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true, characterData: true });
     s.outside = (e) => { if (!e.target.closest || !e.target.closest('.routility-tx-filters .btn-group')) s.closeMenus && s.closeMenus(); };
@@ -841,7 +889,7 @@
     st.observer?.disconnect();
     document.removeEventListener('click', st.outside);
     st = null;
-    document.querySelectorAll('.routility-tx-usd, .routility-tx-net, .routility-tx-export-wrap, .routility-tx-filters, .routility-tx-status, .routility-tx-row, .routility-tx-pager').forEach(n => n.remove());
+    document.querySelectorAll('.routility-tx-usd, .routility-tx-gross, .routility-tx-net, .routility-tx-export-wrap, .routility-tx-filters, .routility-tx-status, .routility-tx-row, .routility-tx-pager').forEach(n => n.remove());
     document.querySelectorAll('.routility-tx-filtered').forEach(n => n.classList.remove('routility-tx-filtered'));
   }
 

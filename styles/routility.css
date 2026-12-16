@@ -7204,6 +7204,22 @@ html:not(.routility-rf-on) .routility-rf-ignore {
   color: var(--color-content-muted, #bcbec8);
 }
 
+.icon-robux-container > .routility-tx-gross {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-content-muted, #bcbec8);
+  white-space: nowrap;
+}
+
+.icon-robux-container > .routility-tx-gross > .icon-robux-16x16 {
+  zoom: 0.75;
+  opacity: 0.8;
+}
+
 .routility-tx-net td {
   border-top: 1px solid var(--color-stroke-default, rgba(255, 255, 255, 0.12));
 }

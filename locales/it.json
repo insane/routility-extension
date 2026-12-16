@@ -4225,5 +4225,10 @@
  "Arctic": "Artico",
  "Liquid": "Liquido",
  "Show All Presets": "Mostra tutti i preset",
- "Show Fewer": "Mostra meno"
+ "Show Fewer": "Mostra meno",
+ "Sale Price Before Fees": "Prezzo di vendita prima delle commissioni",
+ "When you sell a Roblox Limited, My Transactions shows what it sold for before Roblox’s 30% fee, next to the Robux you got.": "Quando vendi un limited Roblox, Le mie transazioni mostra a quanto è stato venduto prima della commissione del 30% di Roblox, accanto ai Robux che hai ricevuto.",
+ "{amount} before fees": "{amount} prima delle commissioni",
+ "What it sold for before Roblox’s 30% fee.": "A quanto è stato venduto prima della commissione del 30% di Roblox.",
+ "What it sold for before Roblox’s 30% fee. Roblox rounds the fee, so it can be 1 Robux off.": "A quanto è stato venduto prima della commissione del 30% di Roblox. Roblox arrotonda la commissione, quindi può differire di 1 Robux."
 }

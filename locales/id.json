@@ -4062,5 +4062,10 @@
  "Arctic": "Arktik",
  "Liquid": "Cair",
  "Show All Presets": "Tampilkan Semua Preset",
- "Show Fewer": "Tampilkan Lebih Sedikit"
+ "Show Fewer": "Tampilkan Lebih Sedikit",
+ "Sale Price Before Fees": "Harga Jual Sebelum Biaya",
+ "When you sell a Roblox Limited, My Transactions shows what it sold for before Roblox’s 30% fee, next to the Robux you got.": "Saat kamu menjual Limited Roblox, Transaksi Saya menampilkan harga jualnya sebelum biaya 30% Roblox, di samping Robux yang kamu terima.",
+ "{amount} before fees": "{amount} sebelum biaya",
+ "What it sold for before Roblox’s 30% fee.": "Harga jualnya sebelum biaya 30% Roblox.",
+ "What it sold for before Roblox’s 30% fee. Roblox rounds the fee, so it can be 1 Robux off.": "Harga jualnya sebelum biaya 30% Roblox. Roblox membulatkan biayanya, jadi bisa selisih 1 Robux."
 }

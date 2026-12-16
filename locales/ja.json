@@ -4062,5 +4062,10 @@
  "Arctic": "アークティック",
  "Liquid": "リキッド",
  "Show All Presets": "すべてのプリセットを表示",
- "Show Fewer": "表示を減らす"
+ "Show Fewer": "表示を減らす",
+ "Sale Price Before Fees": "手数料前の販売価格",
+ "When you sell a Roblox Limited, My Transactions shows what it sold for before Roblox’s 30% fee, next to the Robux you got.": "Roblox リミテッドを売ると、取引ページで受け取った Robux の横に、Roblox の 30% 手数料が引かれる前の販売価格を表示します。",
+ "{amount} before fees": "手数料前 {amount}",
+ "What it sold for before Roblox’s 30% fee.": "Roblox の 30% 手数料が引かれる前の販売価格です。",
+ "What it sold for before Roblox’s 30% fee. Roblox rounds the fee, so it can be 1 Robux off.": "Roblox の 30% 手数料が引かれる前の販売価格です。手数料は端数処理されるため、1 Robux ずれることがあります。"
 }

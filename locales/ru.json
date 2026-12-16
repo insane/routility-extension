@@ -4551,5 +4551,10 @@
  "Arctic": "Арктика",
  "Liquid": "Жидкость",
  "Show All Presets": "Показать все пресеты",
- "Show Fewer": "Показать меньше"
+ "Show Fewer": "Показать меньше",
+ "Sale Price Before Fees": "Цена продажи до комиссии",
+ "When you sell a Roblox Limited, My Transactions shows what it sold for before Roblox’s 30% fee, next to the Robux you got.": "Когда ты продаёшь лимитед Roblox, «Мои транзакции» показывают рядом с полученными Robux, за сколько он продан до комиссии Roblox в 30%.",
+ "{amount} before fees": "{amount} до комиссии",
+ "What it sold for before Roblox’s 30% fee.": "За сколько продано до комиссии Roblox в 30%.",
+ "What it sold for before Roblox’s 30% fee. Roblox rounds the fee, so it can be 1 Robux off.": "За сколько продано до комиссии Roblox в 30%. Roblox округляет комиссию, поэтому возможна разница в 1 Robux."
 }
