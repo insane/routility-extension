@@ -524,6 +524,8 @@
       render();
       await wait(Math.min(1400, 650 + (m.text || '').length * 7 + (m.cards || []).length * 250));
       typing = false;
+      const last = state.msgs[state.msgs.length - 1];
+      if (last && last.from === 'bot' && last.text === m.text && Date.now() - last.t < 30000) { render(); continue; }
       push('bot', m);
       if (!state.open || state.collapsed) state.unread = true;
       render();

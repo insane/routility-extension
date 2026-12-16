@@ -9044,6 +9044,11 @@ html.routility-ads-page:not(.routility-ads-ready) #content::after {
   z-index: 2;
 }
 
+#chat-container .react-chat-window:has(> .routility-bot-shell.routility-bot-pane) > :not(.routility-bot-shell):not(.react-chat-window-controls),
+#chat-container .react-chat-window-conversation-pane:has(> .routility-bot-shell.routility-bot-pane) > :not(.routility-bot-shell):not(.react-chat-window-controls) {
+  visibility: hidden;
+}
+
 #chat-container .routility-bot-pane:not(.routility-bot-whole) .react-chat-dialog-header {
   padding-right: 84px;
   cursor: default;
