@@ -10117,7 +10117,7 @@ img.routility-outfit-img[src]:not(.routility-outfit-wait):not(.routility-outfit-
   flex: 1;
 }
 
-.routility-outfit-item-kind > .content-muted {
+.routility-outfit-item-kind > .content-muted:not(.routility-outfit-bundle) {
   flex: none;
 }
 

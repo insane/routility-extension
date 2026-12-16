@@ -651,6 +651,7 @@
         if (safeColor(navColor)) css += ` html.routility-2017, html.routility-2017 :is(body, .light-theme, .dark-theme) { --c17-header: ${navColor} !important; --c17-on-header: ${lightColor(navColor) ? '#191919' : '#ffffff'} !important; --c17-header-icons: ${lightColor(navColor) ? 'brightness(0.2)' : 'none'} !important; }`;
         if (safeColor(navColor)) css += ` html:not(.routility-classic-logo) ${lightColor(navColor) ? '.dark-theme' : '.light-theme'} #header .navbar-brand :is(.icon-logo, .icon-logo-r) { filter: ${lightColor(navColor) ? 'brightness(0.2)' : 'brightness(0) invert(1)'} !important; }`;
         css += ` .section-content:not(.remove-panel) { border-radius: var(--radius-large) !important; }`;
+        css += ' .user-transactions-container .table.summary { border-radius: var(--radius-large); overflow: hidden; }';
         if (see) css += ' :is(.user-list-modal-content, .table) { background: var(--color-surface-100) !important; } :is(.foundation-web-dialog-content, .foundation-web-menu, .bg-surface-100.shadow-transient-high) { backdrop-filter: blur(24px) saturate(1.3); }';
         css += ' [data-testid="text-icon-row-text"] { color: var(--color-content-emphasis) !important; }';
         if (safeColor(themeColors.bg)) {
@@ -659,7 +660,7 @@
           css += ` ${mode} [data-testid="text-icon-row"] .sdui-icon { filter: ${light ? 'brightness(0.2)' : 'brightness(0) invert(1)'} !important; }`;
           css += ` ${mode} :is(.icon-votes-gray, .icon-playing-counts-gray) { filter: ${light ? 'brightness(0.45)' : 'brightness(0) invert(0.7)'} !important; }`;
         }
-        css += ` :is(${TILES}) { --color-common-shimmer: ${lightColor(themeColors.card || themeColors.bg) ? '#e4e5e9' : '#2b2d34'} !important; }`;
+        css += ` :is(${TILES}) { --color-common-shimmer: ${safeColor(themeColors.raised) ? 'var(--color-surface-200)' : lightColor(themeColors.card || themeColors.bg) ? '#e4e5e9' : '#2b2d34'} !important; }`;
         css += ' .icon-filled-verified-backplate, .verified-badge-icon, [data-rblx-verified-badge-icon], .routility-verified, .routility-admin-badge, .icon-regular-roblox-plus, .icon-display-name-badge-plus, .routility-logo { --color-system-emphasis: #335fff !important; --color-system-contrast: #f7f7f8 !important; --color-content-emphasis: #f7f7f8 !important; }';
         css += ' :is(.icon-display-name-badge-plus, .routility-name-badges .icon-regular-roblox-plus, .avatar-name-container .icon-regular-roblox-plus, :is(.text-truncate-end, .text-no-wrap, .text-overflow) ~ .icon-regular-roblox-plus, span.inline-flex.shrink-0.gap-xxsmall > .icon-regular-roblox-plus) { color: var(--color-content-default) !important; }';
       }

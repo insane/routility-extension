@@ -49,8 +49,8 @@
 #chat-container .react-chat-window:not(.react-chat-window-single-pane):not(.react-chat-window-expanded) { width: ${ws.w}px !important; height: ${ws.h}px !important; }
 ` : '') + `
 #chat-container { --rt-chat-w: ${s.w}px; --rt-chat-h: ${s.h}px; }
-#chat-container .react-chat-dialog-shell { width: ${s.w}px !important; }
-#chat-container .react-chat-dialog-shell.height-\\[360px\\],
+#chat-container .react-chat-dialog-shell:not(.react-chat-window *) { width: ${s.w}px !important; }
+#chat-container .react-chat-dialog-shell.height-\\[360px\\]:not(.react-chat-window *),
 #chat-container .routility-bot-shell:not(.routility-bot-collapsed) { height: ${s.h}px !important; }
 #chat-container .react-chat-root > section.height-\\[360px\\] { height: ${s.h}px !important; }
 `;
