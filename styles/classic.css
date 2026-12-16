@@ -2198,6 +2198,27 @@ html.routility-themed .routility-classic .rbx-tab-heading {
   background-color: transparent !important;
 }
 
+html.routility-themed .routility-classic .rbx-tabs-horizontal .rbx-tab-heading {
+  position: relative;
+  box-shadow: none !important;
+}
+
+html.routility-themed .routility-classic .rbx-tabs-horizontal .rbx-tab.active .rbx-tab-heading::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 44px;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+
+html.routility-themed .routility-classic .routility-classic-wearing-row:not(.routility-classic-columns .routility-columns *) > :is(.profile-avatar-left, .profile-avatar-right) {
+  background-color: transparent !important;
+}
+
 html.routility-themed .routility-classic .routility-see-all,
 html.routility-themed .routility-classic .routility-see-more {
   color: var(--color-content-emphasis) !important;

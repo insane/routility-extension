@@ -3514,7 +3514,7 @@
   }
 
   function newPill() {
-    return el('span', 'routility-new-pill text-label-small', lt('New'));
+    return el('span', 'routility-new-pill', lt('New'));
   }
 
   function markMenu(menu) {
