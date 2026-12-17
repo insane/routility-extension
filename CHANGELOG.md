@@ -9,7 +9,13 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 
 ## 1.5.11 (December 17, 2026)
 
-Faster item pages, favorites search and price updates, R6 packages in the avatar preview, and more of Liquid Glass made see-through.
+Wrapped becomes a slideshow with your badges and Roblox personality, plus faster pages, R6 packages in the avatar preview and more of Liquid Glass made see-through.
+
+**New**
+
+```diff
++ Wrapped: 2026 Wrapped is now a slideshow: how long you've been on Roblox, your badges counted up live, your top games, your Roblox personality and your year, ending on a card you can share.
+```
 
 **Improved**
 
@@ -17,7 +23,7 @@ Faster item pages, favorites search and price updates, R6 packages in the avatar
 + Speed: Roblox's own details on item pages show about a second sooner, and slower RoUtility rows fade in when they're ready.
 + Speed: searching all your favorites takes seconds instead of up to a minute.
 + Speed: RoUtility no longer downloads the full item list on pages that show no prices, and trade notifications, price alerts and sale prices on My Transactions load in fewer, parallel requests.
-+ Themes: RoUtility's popups, like Trade Analysis, and Roblox's dropdowns, like the trade filters, are see-through with a blur on see-through themes.
++ Themes: RoUtility's popups, like Trade Analysis, Roblox's dropdowns, like the trade filters, and tooltips are see-through with a blur on see-through themes, so the text stays easy to read.
 + Themes: the Chat bar has more room at the sides so its title clears the rounded corners.
 ```
 
@@ -27,7 +33,9 @@ Faster item pages, favorites search and price updates, R6 packages in the avatar
 - Adjust Accessories: packages show in the preview on R6, the way they look in games, instead of plain blocks.
 - Trade Analysis: items no longer say "demand" twice, like "Demand Rare demand".
 - Settings: the What to Show previews show the item's picture and live prices again.
+- Private games: the browser tab and address show the game's name instead of Title Unavailable.
 ```
+
 ## 1.5.10 (December 17, 2026)
 
 See what your Limiteds sold for before Roblox's fee, plus item pictures that follow your theme and a round of fixes for chat, inventory and profiles.
