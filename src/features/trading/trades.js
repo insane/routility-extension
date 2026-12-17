@@ -2667,7 +2667,7 @@
           const meta = el('span', 'routility-ta-meta');
           meta.appendChild(i.valued ? valueTag(i.value, { short: true }) : el('span', null, 'RAP ' + formatNumber(i.rap)));
           meta.appendChild(el('span', null, formatUSD(i.usd)));
-          if (i.demand) meta.appendChild(el('span', null, lt('{demand} demand', { demand: lt(i.demand) })));
+          if (i.demand) meta.appendChild(el('span', null, /demand/i.test(i.demand) ? lt(i.demand) : lt('{demand} demand', { demand: lt(i.demand) })));
           text.append(name, meta);
           row.append(thumb, text);
           const tags = el('span', 'routility-ta-tags');
