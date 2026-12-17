@@ -1147,8 +1147,8 @@ html.routility-classic-on:not(.routility-with-btr-profile) #content > .profile-p
 
 .routility-classic-thumb .asset-restriction-icon {
   position: absolute;
-  bottom: 3px;
-  left: 0;
+  bottom: calc(3px + 4px * var(--routility-round, 1));
+  left: calc(5px * var(--routility-round, 1));
   line-height: 16px;
 }
 
@@ -1853,8 +1853,8 @@ html.routility-classic-on:not(.routility-with-btr-profile) #content > .profile-p
 
 .routility-modern-thumb .restriction-icon {
   position: absolute;
-  bottom: 0;
-  left: 0;
+  bottom: calc(4px * var(--routility-round, 1));
+  left: calc(5px * var(--routility-round, 1));
 }
 
 .routility-modern-tile-name {

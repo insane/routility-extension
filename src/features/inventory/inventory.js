@@ -87,7 +87,7 @@
         const { key, price } = byCard.get(card);
         if (cardKey(card) !== key) continue;
         if (anyPriced) { usdLine(card, key, price); window.RoUtilityUI.cardTags(card, price, key); window.RoUtilityUI.mark('cards'); }
-        else { card.querySelector('.routility-card-usd')?.remove(); window.RoUtilityUI.cardTags(card, null, key); }
+        else { card.querySelectorAll('.routility-card-usd, .routility-card-worth').forEach(n => n.remove()); window.RoUtilityUI.cardTags(card, null, key); }
       }
     }
     clearTimeout(fallback);
