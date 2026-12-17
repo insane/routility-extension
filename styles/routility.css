@@ -2797,6 +2797,7 @@ html.routility-streamer-payment #billing-react-app-container .expiration-text:ho
 
 html.routility-streamer-avatar .age-bracket-label .avatar-headshot-xs,
 html.routility-streamer-avatar nav a:is([href="/users/profile"], [data-rt-profile="/users/profile"]) .thumbnail-2d-container,
+html.routility-streamer-avatar .routility-old-me .avatar,
 html.routility-streamer-avatar .routility-greet-avatar,
 html.routility-streamer-avatar.routility-own-profile .profile-avatar-image,
 html.routility-streamer-avatar.routility-own-profile .profile-avatar-left,
@@ -2808,12 +2809,14 @@ html.routility-streamer-avatar #avatar-web-app .routility-av-snapshot {
 }
 
 html.routility-streamer-avatar .age-bracket-label .avatar-headshot-xs,
-html.routility-streamer-avatar nav a:is([href="/users/profile"], [data-rt-profile="/users/profile"]) .thumbnail-2d-container {
+html.routility-streamer-avatar nav a:is([href="/users/profile"], [data-rt-profile="/users/profile"]) .thumbnail-2d-container,
+html.routility-streamer-avatar .routility-old-me .avatar {
   filter: blur(4px);
 }
 
 html.routility-streamer-avatar .age-bracket-label:hover .avatar-headshot-xs,
 html.routility-streamer-avatar nav a:is([href="/users/profile"], [data-rt-profile="/users/profile"]):hover .thumbnail-2d-container,
+html.routility-streamer-avatar .routility-old-me:hover .avatar,
 html.routility-streamer-avatar .routility-greet-avatar:hover,
 html.routility-streamer-avatar.routility-own-profile .profile-avatar-image:hover,
 html.routility-streamer-avatar.routility-own-profile .profile-avatar-left:hover,
@@ -2839,7 +2842,8 @@ html.routility-streamer-account .account-settings-value-metadata-container .sett
 html.routility-streamer-account .account-previous-username-list,
 html.routility-streamer-account .settings-left-navigation input.input-field[placeholder^="e.g."],
 html.routility-streamer-name .age-bracket-label-username,
-html.routility-streamer-name nav a:is([href="/users/profile"], [data-rt-profile="/users/profile"]) .text-truncate-end,
+html.routility-streamer-name nav a:is([href="/users/profile"], [data-rt-profile="/users/profile"]):not(li:not(:first-child) > a) .text-truncate-end,
+html.routility-streamer-name .routility-old-me .dynamic-ellipsis-item,
 html.routility-streamer-values .routility-av-worth,
 html.routility-streamer-values .routility-value-row {
   filter: blur(6px);
@@ -2851,7 +2855,8 @@ html.routility-streamer-account .account-previous-usernames:hover .account-previ
 html.routility-streamer-account .settings-left-navigation input.input-field[placeholder^="e.g."]:hover,
 html.routility-streamer-account .settings-left-navigation input.input-field[placeholder^="e.g."]:focus,
 html.routility-streamer-name .age-bracket-label:hover .age-bracket-label-username,
-html.routility-streamer-name nav a:is([href="/users/profile"], [data-rt-profile="/users/profile"]):hover .text-truncate-end,
+html.routility-streamer-name nav a:is([href="/users/profile"], [data-rt-profile="/users/profile"]):not(li:not(:first-child) > a):hover .text-truncate-end,
+html.routility-streamer-name .routility-old-me:hover .dynamic-ellipsis-item,
 html.routility-streamer-values .routility-av-worth:hover,
 html.routility-streamer-values .routility-value-row:hover {
   filter: none;
