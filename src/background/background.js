@@ -74,9 +74,11 @@ async function socialBadges(ids) {
       if (hit.v) out[id] = hit.v;
     } else need.push(id);
   }
-  for (let i = 0; i < need.length; i += 100) {
-    const part = need.slice(i, i + 100);
-    const data = await getJson(`${SOCIAL_API}/badges?ids=${part.join(',')}`);
+  const parts = [];
+  for (let i = 0; i < need.length; i += 100) parts.push(need.slice(i, i + 100));
+  const results = await Promise.all(parts.map(part => getJson(`${SOCIAL_API}/badges?ids=${part.join(',')}`).catch(() => null)));
+  for (const [at, part] of parts.entries()) {
+    const data = results[at];
     if (!data || !data.users || typeof data.users !== 'object') return null;
     for (const id of part) {
       const u = data.users[id];
@@ -399,15 +401,19 @@ async function downloadAllItems() {
     if (!data || !Array.isArray(data.items)) throw new Error('items page ' + page);
     return data;
   };
+  const extraP = getJson(`${API_BASE}/values`).catch(() => null);
   const first = await itemsPage(0);
-  const allItems = [...first.items];
-  const rest = [];
-  for (let page = 1; page < first.pages; page++) rest.push(page);
-  while (rest.length) {
-    const wave = await Promise.all(rest.splice(0, 4).map(itemsPage));
-    for (const data of wave) allItems.push(...data.items);
-  }
-  const extra = await getJson(`${API_BASE}/values`).catch(() => null);
+  const pages = [first.items];
+  let next = 1;
+  const worker = async () => {
+    while (next < first.pages) {
+      const page = next++;
+      pages[page] = (await itemsPage(page)).items;
+    }
+  };
+  await Promise.all(Array.from({ length: 4 }, worker));
+  const allItems = pages.flat();
+  const extra = await extraP;
   const ultra = new Set(((extra && extra.ultra) || []).map(String));
   const itemMap = {};
   for (const item of allItems) {
@@ -1969,7 +1975,7 @@ function roundRect(g, x, y, w, h, r) {
 
 async function hookCard(t) {
   try {
-    const bitmaps = await assetBitmaps([...t.give.ids, ...t.get.ids]);
+    const bitmaps = await (t.bitmaps || (t.bitmaps = assetBitmaps([...t.give.ids, ...t.get.ids])));
     const count = (side) => Math.max(1, Math.min(4, side.ids.length));
     const gap = 12;
     const size = Math.min(120, Math.floor((340 - gap * (Math.max(count(t.give), count(t.get)) - 1)) / Math.max(count(t.give), count(t.get))));
@@ -2028,7 +2034,7 @@ async function hookCard(t) {
 
 async function tradeCard(t) {
   try {
-    const bitmaps = await assetBitmaps([...t.give.ids, ...t.get.ids]);
+    const bitmaps = await (t.bitmaps || (t.bitmaps = assetBitmaps([...t.give.ids, ...t.get.ids])));
     const dark = ((await chrome.storage.local.get('routilityOsTheme')).routilityOsTheme || 'dark') !== 'light';
     const ink = dark ? (a) => `rgba(255, 255, 255, ${a})` : (a) => `rgba(18, 18, 21, ${a})`;
     const W = 728;
@@ -2147,10 +2153,10 @@ chrome.webRequest.onBeforeRequest.addListener((d) => {
 
 async function checkTrades(s, seen, me) {
   const stamps = seen._at && typeof seen._at === 'object' ? seen._at : (seen._at = {});
-  for (const [kind, key] of TRADE_KINDS) {
-    const tracking = kind === 'outbound' && s.notifyDeclined;
-    if (!s[key] && !tracking) continue;
-    const r = await authJson(`https://trades.roblox.com/v1/trades/${kind}?limit=${tracking ? 25 : 10}&sortOrder=Desc`);
+  const want = TRADE_KINDS.filter(([kind, key]) => s[key] || (kind === 'outbound' && s.notifyDeclined));
+  const lists = await Promise.all(want.map(([kind]) => authJson(`https://trades.roblox.com/v1/trades/${kind}?limit=${kind === 'outbound' && s.notifyDeclined ? 25 : 10}&sortOrder=Desc`)));
+  for (const [at, [kind, key]] of want.entries()) {
+    const r = lists[at];
     if (r.status === 401) return;
     if (!r.data || !Array.isArray(r.data.data)) continue;
     const list = r.data.data;
@@ -2327,16 +2333,26 @@ async function checkPriceAlerts(s) {
   const ids = keys.length > 25 ? keys.slice(from).concat(keys.slice(0, from)).slice(0, 25) : keys;
   if (keys.length > 25) await chrome.storage.local.set({ routilityAlertCursor: (from + 25) % keys.length });
   let changed = false;
+  const tops = new Map();
+  let next = 0;
+  const worker = async () => {
+    while (next < ids.length) {
+      const id = ids[next++];
+      const a = all[id];
+      if (!a.cid) {
+        const d = await authJson(`https://economy.roblox.com/v2/assets/${id}/details`);
+        if (!d.data || !d.data.CollectibleItemId) continue;
+        a.cid = d.data.CollectibleItemId;
+        changed = true;
+      }
+      const r = await authJson(`https://apis.roblox.com/marketplace-sales/v1/item/${a.cid}/resellers?limit=1`);
+      tops.set(id, r.data && Array.isArray(r.data.data) ? r.data.data[0] : null);
+    }
+  };
+  await Promise.all(Array.from({ length: 3 }, worker));
   for (const id of ids) {
     const a = all[id];
-    if (!a.cid) {
-      const d = await authJson(`https://economy.roblox.com/v2/assets/${id}/details`);
-      if (!d.data || !d.data.CollectibleItemId) continue;
-      a.cid = d.data.CollectibleItemId;
-      changed = true;
-    }
-    const r = await authJson(`https://apis.roblox.com/marketplace-sales/v1/item/${a.cid}/resellers?limit=1`);
-    const top = r.data && Array.isArray(r.data.data) ? r.data.data[0] : null;
+    const top = tops.get(id);
     if (!top || !(top.price > 0)) continue;
     if (top.price > a.target) {
       if (a.lastListing) {

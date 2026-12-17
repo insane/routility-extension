@@ -92,13 +92,15 @@
   async function loadFavorites(typeId) {
     const s = state;
     const types = typeId === ALL ? [...new Set((await categories(s.userId)).flatMap(c => (c.items || []).filter(i => i.type === 'AssetType' && !i.filter && String(i.id) !== '34').map(i => String(i.id))))] : [typeId];
-    const out = [];
+    const lists = types.map(() => []);
     let complete = true;
     let missed = false;
-    for (const t of types) {
+    let stop = null;
+    const loadType = async (t, at) => {
+      const out = lists[at];
       let cursor = '';
       for (let page = 0, tries = 0; page < 20; page++) {
-        if (types.length > 1) await new Promise(w => setTimeout(w, 700));
+        if (stop) return;
         let res = null;
         try {
           res = await fetch(`https://catalog.roblox.com/v1/favorites/users/${s.userId}/favorites/${t}/assets?limit=100${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`, { credentials: 'include' });
@@ -110,23 +112,33 @@
           continue;
         }
         tries = 0;
-        if (res && res.status === 403) return { private: true };
+        if (res && res.status === 403) { stop = stop || { private: true }; return; }
         if (!res || !res.ok) {
-          if (types.length === 1) return { failed: true };
+          if (types.length === 1) { stop = stop || { failed: true }; return; }
           missed = true;
           cursor = '';
           break;
         }
         const data = await res.json();
         for (const x of data.data || []) out.push({ id: String(x.id), name: x.name || '', count: 1, serials: [] });
-        if (state !== s) return { failed: true };
-        s.loaded = out.length;
+        if (state !== s) { stop = stop || { failed: true }; return; }
+        s.loaded = lists.reduce((n, l) => n + l.length, 0);
         render();
         cursor = data.nextPageCursor;
         if (!cursor) break;
       }
       if (cursor) complete = false;
-    }
+    };
+    let next = 0;
+    const worker = async () => {
+      while (!stop && next < types.length) {
+        const at = next++;
+        await loadType(types[at], at);
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(3, types.length) }, worker));
+    if (stop) return stop;
+    const out = lists.flat();
     return { list: out, complete, missed };
   }
 

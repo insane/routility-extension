@@ -2408,7 +2408,8 @@
   function placeVisits(p, userId) {
     let total = null;
     let games = 0;
-    (async () => {
+    let started = false;
+    const load = async () => {
       let sum = 0;
       let count = 0;
       let cursor = '';
@@ -2426,11 +2427,16 @@
       total = sum;
       games = count;
       p.tick();
-    })();
+    };
     p.visits = () => {
-      if (settings.placeVisits === false || !total) return;
+      if (settings.placeVisits === false) return;
       const following = document.querySelector(`a[href*="/users/${userId}/friends#!/following"]`);
       if (!following || following.closest('.routility-classic, ul.details-info')) return;
+      if (!started) {
+        started = true;
+        load();
+      }
+      if (!total) return;
       const row = following.parentElement;
       if (!row || row.querySelector('.routility-visits-chip')) return;
       const chip = following.cloneNode(true);

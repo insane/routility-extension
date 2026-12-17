@@ -51,17 +51,47 @@
     return fits.sort((a, b) => zeros(b) - zeros(a) || a - b).map(p => ({ price: p, exact: fits.length === 1 }))[0] || null;
   }
 
+  const limitedQueue = new Set();
+  let limitedToken = '';
+
+  async function limitedDetails(ids) {
+    for (let i = 0; i < 4; i++) {
+      try {
+        const r = await fetch('https://catalog.roblox.com/v1/catalog/items/details', { method: 'POST', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, limitedToken ? { 'x-csrf-token': limitedToken } : {}), body: JSON.stringify({ items: ids.map(id => ({ itemType: 'Asset', id: Number(id) })) }) });
+        if (r.status === 403 && r.headers.get('x-csrf-token')) { limitedToken = r.headers.get('x-csrf-token'); continue; }
+        if (r.status === 429 || r.status >= 500) { await new Promise(res => setTimeout(res, 1500 * (i + 1))); continue; }
+        return r.ok ? await r.json() : null;
+      } catch {
+        await new Promise(res => setTimeout(res, 1000));
+      }
+    }
+    return null;
+  }
+
+  function flushLimiteds(s) {
+    const ids = [...limitedQueue].slice(0, 100);
+    for (const id of ids) limitedQueue.delete(id);
+    if (limitedQueue.size) setTimeout(() => flushLimiteds(s), 0);
+    limitedDetails(ids).then((d) => {
+      const found = new Map(((d && d.data) || []).map(it => [String(it.id), it]));
+      for (const id of ids) {
+        const it = found.get(id);
+        if (!d) {
+          setTimeout(() => limiteds.delete(id), 30000);
+          continue;
+        }
+        const restr = (it && it.itemRestrictions) || [];
+        limiteds.set(id, !!it && Number(it.creatorTargetId) === 1 && restr.some(x => x === 'Limited' || x === 'LimitedUnique'));
+      }
+      if (st === s) tick(s);
+    });
+  }
+
   function classicLimited(s, id) {
     if (limiteds.has(id)) return limiteds.get(id);
     limiteds.set(id, undefined);
-    window.RoUtilityUI.json(`https://economy.roblox.com/v2/assets/${id}/details`).then(d => {
-      if (!d) {
-        setTimeout(() => limiteds.delete(id), 30000);
-        return;
-      }
-      limiteds.set(id, Number(d.Creator && d.Creator.Id) === 1 && !!(d.IsLimited || d.IsLimitedUnique));
-      if (st === s) tick(s);
-    });
+    if (!limitedQueue.size) setTimeout(() => flushLimiteds(s), 0);
+    limitedQueue.add(id);
     return undefined;
   }
 

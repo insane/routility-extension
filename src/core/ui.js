@@ -1089,7 +1089,7 @@
   }
 
   async function liveTick() {
-    if (!liveOn || liveBusy || document.hidden || location.hostname !== 'www.roblox.com') return;
+    if (!liveOn || liveBusy || document.hidden || location.hostname !== 'www.roblox.com' || (!priceCache.size && !/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:catalog|bundles)\/\d+/i.test(location.pathname))) return;
     liveBusy = true;
     try {
       const r = await request({ type: 'pricesVersion' }, x => !!(x && x.at));

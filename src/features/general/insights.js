@@ -122,6 +122,7 @@
 
   chrome.storage.local.get('routilitySettings', (st) => {
     Object.assign(settings, st.routilitySettings || {});
+    if (!settings.storePlusPrice && !settings.tradeFilterInfo && !settings.usernamePrice) return;
     const tick = onFrame(route);
     new MutationObserver(tick).observe(document.documentElement, { childList: true, subtree: true });
     tick();

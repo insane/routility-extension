@@ -674,13 +674,15 @@
   if (location.hostname === 'www.roblox.com') {
     chrome.storage.local.get('routilitySettings', (st) => {
       on = (st.routilitySettings || {}).tradePartnerHistory !== false;
-      observer.observe(document.documentElement, { childList: true, subtree: true });
+      if (on) observer.observe(document.documentElement, { childList: true, subtree: true });
       ensure();
       ensureProfile();
     });
     chrome.storage.onChanged.addListener((c, area) => {
       if (area !== 'local' || !c.routilitySettings) return;
       on = (c.routilitySettings.newValue || {}).tradePartnerHistory !== false;
+      if (on) observer.observe(document.documentElement, { childList: true, subtree: true });
+      else observer.disconnect();
       document.querySelectorAll('.routility-tp-section').forEach(x => x.remove());
       profileEmpty = '';
       ensure();
