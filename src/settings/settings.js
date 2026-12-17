@@ -3874,6 +3874,7 @@
     placeRow.dataset.key = 'showLink';
     shown.card.appendChild(placeRow);
     paint(showRows, settings);
+    fillMocks(shown.card);
     section.appendChild(shown);
 
     const discord = el('div', 'routility-set-discord');
