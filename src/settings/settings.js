@@ -1209,7 +1209,7 @@
         { title: LT('Home'), rows: [
           { key: 'homeGreeting', title: LT('Classic Greeting'), desc: LT('“Hello, your name!” with your avatar at the top of Home, the way Roblox used to welcome you back.') },
           { key: 'playtime', parent: 'homeGreeting', title: LT('Playtime Tracker'), desc: LT('Your most played experiences next to the greeting, for today, 7 days, 30 days or all time, and your playtime on each experience’s page. Counts a minute whenever you’re in an experience while a Roblox tab is open in Chrome. Click Back Up to save it to your RoUtility account, so it comes back if you reinstall.') },
-          { key: 'wrapped', title: LT('Wrapped'), desc: LT('A Wrapped button next to Your Most Played that makes a picture of your year: hours played, top games, Robux spent, trades and friends.') },
+          { key: 'wrapped', title: LT('Wrapped'), desc: LT('A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.') },
           { key: 'friendsPlaying', title: LT('Friends Playing'), desc: LT('A row on Home with the experiences your friends are in right now, most friends first, with their avatars on each tile. Updates every minute.') },
           { key: 'recentlyUpdated', title: LT('Recently Updated'), desc: LT('A Home row with your favorite and recently played experiences, newest update first. A dot marks the ones that changed since you last opened them.') },
           { key: 'genreFilters', title: LT('Genre Filters'), desc: LT('Genre chips under the Charts title. Pick one, like Obby & Platformer, to only see those experiences in every chart, then narrow it down with its subgenres.') },
