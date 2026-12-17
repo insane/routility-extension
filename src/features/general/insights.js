@@ -93,11 +93,14 @@
   }
 
   function usernamePrice() {
+    const label = document.getElementById('account-info-username-label');
+    const value = label && label.parentElement;
     const row = document.getElementById('account-field-username');
-    const meta = row && row.querySelector('.account-settings-value-metadata-container');
+    const meta = row ? row.querySelector('.account-settings-value-metadata-container') : value && value.parentElement;
     if (!meta || meta.querySelector('.routility-uname-price')) return;
-    const tag = el('span', 'routility-injected routility-uname-price routility-uname-hold');
-    meta.appendChild(tag);
+    const tag = el('span', 'routility-injected routility-uname-price routility-uname-hold' + (row ? '' : ' routility-uname-new'));
+    if (row) meta.appendChild(tag);
+    else (document.getElementById('account-info-username-description') || value).after(tag);
     get('https://auth.roblox.com/v1/username/change/price').then((d) => {
       if (!tag.isConnected || !d) { tag.remove(); return; }
       tag.classList.remove('routility-uname-hold');

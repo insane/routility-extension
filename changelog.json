@@ -15,7 +15,9 @@
         { "type": "improved", "text": "Themes: the Marketplace shopping cart, the server boxes on game pages and the No Servers Found box follow your theme's colors and rounded corners." },
         { "type": "fixed", "text": "Marketplace: the Verified filter sits next to the other filters instead of at the far right." },
         { "type": "fixed", "text": "Messages: rows no longer poke out past the rounded corners of the list." },
-        { "type": "fixed", "text": "Streamer Mode: the Profile button in the left menu is no longer blurred, and your name and avatar are now hidden in the old left menu too." }
+        { "type": "fixed", "text": "Streamer Mode: the Profile button in the left menu is no longer blurred, and your name and avatar are now hidden in the old left menu too." },
+        { "type": "fixed", "text": "Account info: the username change price shows again on Roblox's new Account info page." },
+        { "type": "fixed", "text": "Streamer Mode: your display name, username, previous usernames, email, birthday and location are hidden again on Roblox's new Account info page." }
       ]
     },
     {

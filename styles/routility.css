@@ -2840,6 +2840,8 @@ html.routility-av-restoring #avatar-web-app .tab-horizontal-submenu {
 
 html.routility-streamer-account .account-settings-value-metadata-container .settings-text-span-visible,
 html.routility-streamer-account .account-previous-username-list,
+html.routility-streamer-account div:has(> [id^="account-info-"][id$="-label"]) > :not([id$="-label"]),
+html.routility-streamer-account #account-info-username-description,
 html.routility-streamer-account .settings-left-navigation input.input-field[placeholder^="e.g."],
 html.routility-streamer-name .age-bracket-label-username,
 html.routility-streamer-name nav a:is([href="/users/profile"], [data-rt-profile="/users/profile"]):not(li:not(:first-child) > a) .text-truncate-end,
@@ -2852,6 +2854,7 @@ html.routility-streamer-values .routility-value-row {
 
 html.routility-streamer-account .account-settings-text-field:hover .settings-text-span-visible,
 html.routility-streamer-account .account-previous-usernames:hover .account-previous-username-list,
+html.routility-streamer-account div:has(> div > [id^="account-info-"][id$="-label"]):hover :is(div:has(> [id^="account-info-"][id$="-label"]) > :not([id$="-label"]), #account-info-username-description),
 html.routility-streamer-account .settings-left-navigation input.input-field[placeholder^="e.g."]:hover,
 html.routility-streamer-account .settings-left-navigation input.input-field[placeholder^="e.g."]:focus,
 html.routility-streamer-name .age-bracket-label:hover .age-bracket-label-username,
@@ -16852,6 +16855,10 @@ a.routility-tp-name:hover { text-decoration: underline; }
   margin-left: 12px;
   color: var(--color-content-muted, #bcbec8);
   font-size: 13px;
+}
+
+.routility-uname-price.routility-uname-new {
+  margin: 2px 0 0;
 }
 
 .routility-uname-price strong {

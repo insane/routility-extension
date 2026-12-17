@@ -24,6 +24,8 @@ Themes reach the top bar, shopping cart and server boxes, plus fixes for Streame
 - Marketplace: the Verified filter sits next to the other filters instead of at the far right.
 - Messages: rows no longer poke out past the rounded corners of the list.
 - Streamer Mode: the Profile button in the left menu is no longer blurred, and your name and avatar are now hidden in the old left menu too.
+- Account info: the username change price shows again on Roblox's new Account info page.
+- Streamer Mode: your display name, username, previous usernames, email, birthday and location are hidden again on Roblox's new Account info page.
 ```
 
 ## 1.5.11 (December 17, 2026)
