@@ -7,7 +7,7 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
-## 1.5.12 (December 17, 2026)
+## 1.6.0 (December 17, 2026)
 
 Themes reach the top bar, shopping cart and server boxes, plus fixes for Streamer Mode, Messages and the Marketplace filters.
 

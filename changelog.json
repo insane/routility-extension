@@ -7,7 +7,7 @@
   },
   "releases": [
     {
-      "version": "1.5.12",
+      "version": "1.6.0",
       "date": "2026-12-17",
       "summary": "Themes reach the top bar, shopping cart and server boxes, plus fixes for Streamer Mode, Messages and the Marketplace filters.",
       "changes": [
