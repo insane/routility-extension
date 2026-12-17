@@ -7,6 +7,33 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.5.10 (December 17, 2026)
+
+See what your Limiteds sold for before Roblox's fee, plus item pictures that follow your theme and a round of fixes for chat, inventory and profiles.
+
+**New**
+
+```diff
++ Sale Price Before Fees (Transactions): when you sell a Roblox Limited, My Transactions shows what it sold for before Roblox's 30% fee, next to the Robux you got.
+```
+
+**Improved**
+
+```diff
++ Themes: item pictures sit on your theme's colors instead of a fixed gray.
++ Themes: with see-through cards on, the Marketplace header is see-through with a blur so items scrolling under it stay soft.
++ Themes: the summary on My Transactions has rounded corners.
+```
+
+**Fixed**
+
+```diff
+- Chat: chats with people fill the chat window again after you resize it, instead of leaving a gap on the right.
+- Saved Outfits: a long bundle name no longer runs into the price.
+- Classic Profile Layout: Limited tags are no longer cut off by rounded corners.
+- Inventory: off-sale items no longer show a value left over from a Limited on another page.
+```
+
 ## 1.5.9 (December 16, 2026)
 
 Liquid Glass gets Apple-style colors and see-through popups, and a round of fixes for the bot chat, themed Classic Profiles and classic Robux icons.

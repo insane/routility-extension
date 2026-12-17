@@ -7,6 +7,21 @@
   },
   "releases": [
     {
+      "version": "1.5.10",
+      "date": "2026-12-17",
+      "summary": "See what your Limiteds sold for before Roblox's fee, plus item pictures that follow your theme and a round of fixes for chat, inventory and profiles.",
+      "changes": [
+        { "type": "new", "text": "Sale Price Before Fees (Transactions): when you sell a Roblox Limited, My Transactions shows what it sold for before Roblox's 30% fee, next to the Robux you got." },
+        { "type": "improved", "text": "Themes: item pictures sit on your theme's colors instead of a fixed gray." },
+        { "type": "improved", "text": "Themes: with see-through cards on, the Marketplace header is see-through with a blur so items scrolling under it stay soft." },
+        { "type": "improved", "text": "Themes: the summary on My Transactions has rounded corners." },
+        { "type": "fixed", "text": "Chat: chats with people fill the chat window again after you resize it, instead of leaving a gap on the right." },
+        { "type": "fixed", "text": "Saved Outfits: a long bundle name no longer runs into the price." },
+        { "type": "fixed", "text": "Classic Profile Layout: Limited tags are no longer cut off by rounded corners." },
+        { "type": "fixed", "text": "Inventory: off-sale items no longer show a value left over from a Limited on another page." }
+      ]
+    },
+    {
       "version": "1.5.9",
       "date": "2026-12-16",
       "summary": "Liquid Glass gets Apple-style colors and see-through popups, and a round of fixes for the bot chat, themed Classic Profiles and classic Robux icons.",
