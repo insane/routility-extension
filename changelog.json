@@ -17,7 +17,7 @@
         { "type": "improved", "text": "Themes: the summary on My Transactions has rounded corners." },
         { "type": "fixed", "text": "Chat: chats with people fill the chat window again after you resize it, instead of leaving a gap on the right." },
         { "type": "fixed", "text": "Saved Outfits: a long bundle name no longer runs into the price." },
-        { "type": "fixed", "text": "Classic Profile Layout: Limited tags are no longer cut off by rounded corners." },
+        { "type": "fixed", "text": "Themes: Limited tags on item pictures are no longer cut off by rounded corners, on profiles, inventories and the Classic Profile Layout." },
         { "type": "fixed", "text": "Inventory: off-sale items no longer show a value left over from a Limited on another page." }
       ]
     },

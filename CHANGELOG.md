@@ -30,7 +30,7 @@ See what your Limiteds sold for before Roblox's fee, plus item pictures that fol
 ```diff
 - Chat: chats with people fill the chat window again after you resize it, instead of leaving a gap on the right.
 - Saved Outfits: a long bundle name no longer runs into the price.
-- Classic Profile Layout: Limited tags are no longer cut off by rounded corners.
+- Themes: Limited tags on item pictures are no longer cut off by rounded corners, on profiles, inventories and the Classic Profile Layout.
 - Inventory: off-sale items no longer show a value left over from a Limited on another page.
 ```
 
