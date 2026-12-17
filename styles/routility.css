@@ -17854,3 +17854,7 @@ html.routility-settings-mode .menu-vertical .routility-menu-exp .menu-option-con
 .routility-theme-more {
   align-self: flex-start;
 }
+
+.catalog-search-options-top-bar:has(> .routility-verified-filter) > .catalog-search-options-filters {
+  flex: 0 1 auto !important;
+}
