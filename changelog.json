@@ -7,6 +7,18 @@
   },
   "releases": [
     {
+      "version": "1.5.12",
+      "date": "2026-12-17",
+      "summary": "Themes reach the top bar, shopping cart and server boxes, plus fixes for Streamer Mode, Messages and the Marketplace filters.",
+      "changes": [
+        { "type": "improved", "text": "Themes: on see-through themes the top bar blurs what scrolls under it, the same as the Marketplace header, so the two match." },
+        { "type": "improved", "text": "Themes: the Marketplace shopping cart, the server boxes on game pages and the No Servers Found box follow your theme's colors and rounded corners." },
+        { "type": "fixed", "text": "Marketplace: the Verified filter sits next to the other filters instead of at the far right." },
+        { "type": "fixed", "text": "Messages: rows no longer poke out past the rounded corners of the list." },
+        { "type": "fixed", "text": "Streamer Mode: the Profile button in the left menu is no longer blurred, and your name and avatar are now hidden in the old left menu too." }
+      ]
+    },
+    {
       "version": "1.5.11",
       "date": "2026-12-17",
       "summary": "Wrapped becomes a slideshow with your badges and Roblox personality, plus faster pages, R6 packages in the avatar preview and more of Liquid Glass made see-through.",

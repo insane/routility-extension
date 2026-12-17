@@ -7,6 +7,25 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.5.12 (December 17, 2026)
+
+Themes reach the top bar, shopping cart and server boxes, plus fixes for Streamer Mode, Messages and the Marketplace filters.
+
+**Improved**
+
+```diff
++ Themes: on see-through themes the top bar blurs what scrolls under it, the same as the Marketplace header, so the two match.
++ Themes: the Marketplace shopping cart, the server boxes on game pages and the No Servers Found box follow your theme's colors and rounded corners.
+```
+
+**Fixed**
+
+```diff
+- Marketplace: the Verified filter sits next to the other filters instead of at the far right.
+- Messages: rows no longer poke out past the rounded corners of the list.
+- Streamer Mode: the Profile button in the left menu is no longer blurred, and your name and avatar are now hidden in the old left menu too.
+```
+
 ## 1.5.11 (December 17, 2026)
 
 Wrapped becomes a slideshow with your badges and Roblox personality, plus faster pages, R6 packages in the avatar preview and more of Liquid Glass made see-through.
