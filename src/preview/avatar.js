@@ -4,6 +4,7 @@ const ACCESSORY = new Set([8, 41, 42, 43, 44, 45, 46, 47, 57, 58, 76, 77]);
 const LAYERED = new Set([64, 65, 66, 67, 68, 69, 70, 71, 72]);
 const HEADS = new Set([17, 79]);
 const BODY = new Set([27, 28, 29, 30, 31]);
+const R6_BODY = { 1: 'Torso', 2: 'Left Arm', 3: 'Right Arm', 4: 'Left Leg', 5: 'Right Leg' };
 const R6_RIG = '134202675113006';
 const R15_RIG = '117612227055721';
 const TEMPLATE_W = 585;
@@ -1503,7 +1504,7 @@ export async function buildAvatar(scene, opts) {
   const clothesP = clothing(opts.kind, assets, failed);
   const faceP = (faceAsset ? linkedImage(faceAsset.id, ['Texture'], true) : Promise.resolve(null)).then(img => img || loadTexture(MESH.face, true).catch(() => null));
   const headP = head ? settle(loadModel(head.id, 'avatar_meshpart_head')) : Promise.resolve(null);
-  const bodyP = opts.kind === 'R15' ? Promise.all(assets.filter(x => BODY.has(x.type)).map(a => settle(loadModel(a.id)))) : Promise.resolve([]);
+  const bodyP = Promise.all(assets.filter(x => BODY.has(x.type)).map(a => settle(loadModel(a.id))));
   const accP = assets.filter(x => ACCESSORY.has(x.type) || (LAYERED.has(x.type) && opts.kind === 'R15')).map(a => ({ a, model: loadModel(a.id, 'avatar_meshpart_accessory') }));
   const toolP = assets.filter(x => x.type === 19).map(a => ({ a, model: loadModel(a.id) }));
   for (const x of [...accP, ...toolP]) x.model.catch(() => {});
@@ -1526,9 +1527,20 @@ export async function buildAvatar(scene, opts) {
   if (head && !headModel) failed.push(head.id + ': head');
   const headPart = headModel && headModel.model.roots.flatMap(descendants).find(n => n.className === 'MeshPart');
   if (headPart && opts.kind === 'R15') rig.replacePart('Head', headPart);
+  const r6Meshes = new Map();
+  let r6Blocks = false;
   for (const b of await bodyP) {
     if (!b) continue;
     const all = b.model.roots.flatMap(descendants);
+    if (opts.kind === 'R6') {
+      if (!all.some(c => c.className === 'CharacterMesh')) r6Blocks = true;
+      for (const c of all) {
+        const part = c.className === 'CharacterMesh' && R6_BODY[(prop(c, 'BodyPart') || {}).value];
+        const mesh = part && assetIdOf((prop(c, 'MeshId') || {}).value);
+        if (mesh) r6Meshes.set(part, { mesh, base: assetIdOf((prop(c, 'BaseTextureId') || {}).value), overlay: assetIdOf((prop(c, 'OverlayTextureId') || {}).value) });
+      }
+      continue;
+    }
     const folder = all.find(n => n.name === 'R15ArtistIntent') || all.find(n => n.name === 'R15Fixed');
     for (const p of folder ? folder.children : []) if (p.className === 'MeshPart') rig.replacePart(p.name, p);
   }
@@ -1559,12 +1571,16 @@ export async function buildAvatar(scene, opts) {
         mesh.userData.local = local;
       }
     } else if (opts.kind === 'R6') {
-      const [geometry, clothes] = await Promise.all([MESH[name] ? loadMesh(MESH[name]).catch(() => null) : null, clothesP]);
+      const pkg = r6Meshes.get(name);
+      const tex = (id) => (id ? loadTexture(id, true).catch(() => null) : null);
+      const [pkgGeometry, clothes, base, overlay] = await Promise.all([pkg ? loadMesh(pkg.mesh).catch(() => null) : null, clothesP, tex(pkg && pkg.base), tex(pkg && pkg.overlay)]);
+      const geometry = pkgGeometry || (MESH[name] ? await loadMesh(MESH[name]).catch(() => null) : null);
       const size = vec(inst, 'size', 'Size') || new THREE.Vector3(1, 1, 1);
-      const map = clothes && clothes.r6 ? paint(color, [clothes.r6], 1024, 512) : null;
+      const layers = pkgGeometry ? [base, clothes && clothes.r6, overlay] : [clothes && clothes.r6];
+      const map = layers.some(Boolean) ? paint(color, layers, 1024, 512) : null;
       mesh = new THREE.Mesh(geometry || new THREE.BoxGeometry(size.x, size.y, size.z), material(map ? new THREE.Color(1, 1, 1) : color, map));
       const local = new THREE.Matrix4();
-      if (geometry) local.compose(new THREE.Vector3(), new THREE.Quaternion(), scaleFor(inst, geometry));
+      if (geometry && !pkgGeometry) local.compose(new THREE.Vector3(), new THREE.Quaternion(), scaleFor(inst, geometry));
       mesh.userData.local = local;
     } else {
       const [m, clothes] = await Promise.all([partMesh(inst, color).catch(() => null), clothesP]);
@@ -1654,7 +1670,7 @@ export async function buildAvatar(scene, opts) {
       } catch {}
     }
   }
-  const avatar = { rig, group, parts: placed, accessories, failed, effects, holding: accessories.some(m => m.userData.accessory.attachment === 'RightGripAttachment') };
+  const avatar = { rig, group, parts: placed, accessories, failed, effects, r6Blocks, holding: accessories.some(m => m.userData.accessory.attachment === 'RightGripAttachment') };
   pose(avatar);
   if (opts.clearFirst) opts.clearFirst();
   scene.root.add(group);

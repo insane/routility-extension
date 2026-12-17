@@ -311,6 +311,7 @@ async function adjustBuild(scene, canvas) {
   fit();
   return {
     data,
+    r6Blocks: avatar.r6Blocks,
     set(assetId, meta) {
       setAdjust(avatar, assetId, meta);
     },

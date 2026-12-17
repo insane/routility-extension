@@ -6,7 +6,6 @@
   const API = 'https://avatar.roblox.com/';
   const TABS = [['position', LT('Move')], ['rotation', LT('Rotate')], ['scale', LT('Scale')]];
   const AXES = ['X', 'Y', 'Z'];
-  const BODY_PARTS = new Set([27, 28, 29, 30, 31]);
   const DEFAULT = { position: { X: 0, Y: 0, Z: 0 }, rotation: { X: 0, Y: 0, Z: 0 }, scale: { X: 1, Y: 1, Z: 1 } };
   const LAYER = 'absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)] group-disabled/interactable:bg-none';
   const BTN = 'foundation-web-button relative clip group/interactable focus-visible:outline-focus disabled:outline-none cursor-pointer relative flex items-center justify-center stroke-none padding-y-none select-none radius-medium text-label-medium height-1000 padding-x-medium ';
@@ -395,10 +394,6 @@
         failLoad();
         return;
       }
-      if (data.playerAvatarType === 'R6' && data.assets.some(a => a.assetType && BODY_PARTS.has(a.assetType.id))) {
-        rigNote.textContent = lt('You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.');
-        rigNote.hidden = false;
-      }
       const types = new Set(rules.accessoryRefinementTypes || []);
       items = data.assets.filter(a => a.assetType && types.has(a.assetType.id)).map(a => ({ id: a.id, name: a.name || lt('Accessory'), meta: a.meta, bounds: bounds(rules, a.assetType.name) })).filter(a => a.bounds);
       for (const a of items) {
@@ -430,6 +425,10 @@
         return;
       }
       frame.classList.remove('routility-tc-wait');
+      if (preview.r6Blocks) {
+        rigNote.textContent = lt('You’re on R6, so your torso, arms and legs show as classic blocks here and in games. Switch to R15 to see them.');
+        rigNote.hidden = false;
+      }
       s.preview = preview;
       for (const a of items) if (!same(edits.get(a.id), original.get(a.id))) preview.set(a.id, edits.get(a.id));
     })();
