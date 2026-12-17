@@ -7,6 +7,27 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.5.11 (December 17, 2026)
+
+Faster item pages, favorites search and price updates, R6 packages in the avatar preview, and more of Liquid Glass made see-through.
+
+**Improved**
+
+```diff
++ Speed: Roblox's own details on item pages show about a second sooner, and slower RoUtility rows fade in when they're ready.
++ Speed: searching all your favorites takes seconds instead of up to a minute.
++ Speed: RoUtility no longer downloads the full item list on pages that show no prices, and trade notifications, price alerts and sale prices on My Transactions load in fewer, parallel requests.
++ Themes: RoUtility's popups, like Trade Analysis, and Roblox's dropdowns, like the trade filters, are see-through with a blur on see-through themes.
++ Themes: the Chat bar has more room at the sides so its title clears the rounded corners.
+```
+
+**Fixed**
+
+```diff
+- Adjust Accessories: packages show in the preview on R6, the way they look in games, instead of plain blocks.
+- Trade Analysis: items no longer say "demand" twice, like "Demand Rare demand".
+- Settings: the What to Show previews show the item's picture and live prices again.
+```
 ## 1.5.10 (December 17, 2026)
 
 See what your Limiteds sold for before Roblox's fee, plus item pictures that follow your theme and a round of fixes for chat, inventory and profiles.
