@@ -202,6 +202,11 @@
     document.querySelectorAll('.routility-ug-loading').forEach(n => n.remove());
     live.classList.add('routility-ug-native');
     live.after(page);
+    if (p.name) {
+      window.RoUtilityUI.pageTitle(p.name + ' - Roblox');
+      const m = location.pathname.match(/^(.*\/games\/\d+)(?:\/Title-Unavailable)?\/?$/i);
+      if (m) history.replaceState(history.state, '', m[1] + '/' + slug(p.name) + location.search + location.hash);
+    }
     return true;
   }
 
