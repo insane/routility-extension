@@ -944,12 +944,22 @@
     }
     sec.appendChild(head);
     aboutContent(body, user.description);
+    if (s.data.ownLate) {
+      s.data.ownLate.then((d) => {
+        if (!body.isConnected || !d || typeof d.description !== 'string' || d.description === user.description) return;
+        user.description = d.description;
+        aboutContent(body, d.description);
+      });
+    }
     sec.appendChild(body);
     const footer = el('div', 'section-content remove-panel');
     const bar = el('div', 'border-top profile-about-footer');
-    const past = (history || []).map(h => h.name).reverse().filter(n => n && n.toLowerCase() !== user.name.toLowerCase());
-    const unique = [...new Set(past)];
-    if (unique.length) {
+    const slot = el('span');
+    bar.appendChild(slot);
+    const fillPast = (list) => {
+      const past = (list || []).map(h => h.name).reverse().filter(n => n && n.toLowerCase() !== user.name.toLowerCase());
+      const unique = [...new Set(past)];
+      if (!unique.length) return;
       const names = el('span', 'profile-name-history');
       const icon = el('span', 'routility-pastname-icon');
       icon.appendChild(svg(['M3 12a9 9 0 1 0 3-6.7', 'M3 4v5h5', 'M12 7v5l3 2'], 16));
@@ -991,10 +1001,10 @@
         if (pinned) show();
         else hide();
       });
-      bar.appendChild(names);
-    } else {
-      bar.appendChild(el('span'));
-    }
+      slot.replaceWith(names);
+    };
+    fillPast(history);
+    if (s.data.historyLate) s.data.historyLate.then((list) => { if (bar.isConnected && list) fillPast(list); });
     if (String(me) !== String(s.userId) && !user.isBanned) {
       const report = el('a', 'abuse-report-link');
       report.href = '#';
@@ -1854,8 +1864,9 @@
     const mine = String(userId) === document.querySelector('meta[name="user-data"]')?.dataset.userid;
     const own = mine ? fetch('https://users.roblox.com/v1/description', { credentials: 'include', cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null) : null;
     const withOwn = async (data) => {
-      const d = own && await own;
+      const d = own && await Promise.race([own, new Promise(r => setTimeout(() => r(undefined), 1200))]);
       if (data && data.user && d && typeof d.description === 'string') data.user.description = d.description;
+      if (data && own && d === undefined) Object.defineProperty(data, 'ownLate', { value: own, enumerable: false, configurable: true });
       return data;
     };
     const hit = cachedData(key, changed);
@@ -1868,11 +1879,12 @@
   async function loadData(userId, columns) {
     const base = 'https://';
     const forumJob = forumPosts(userId).catch(() => null);
+    const historyJob = quick(`${base}users.roblox.com/v1/users/${userId}/username-history?limit=50&sortOrder=Desc`).catch(() => null);
     const hideCheck = encodeURIComponent(btoa(JSON.stringify([{ name: 'vieweeUserId', type: 'UserId', value: String(userId) }])));
     const [forum, user, history, friendsCount, followers, followings, premium, wearing, robloxBadges, badges, favs, games, find, groups, socials, hideGate] = await Promise.all([
       Promise.race([forumJob, new Promise(r => setTimeout(() => r(undefined), 500))]),
       json(`${base}users.roblox.com/v1/users/${userId}`),
-      quick(`${base}users.roblox.com/v1/users/${userId}/username-history?limit=50&sortOrder=Desc`),
+      Promise.race([historyJob, new Promise(r => setTimeout(() => r(undefined), 1200))]),
       quick(`${base}friends.roblox.com/v1/users/${userId}/friends/count`),
       quick(`${base}friends.roblox.com/v1/users/${userId}/followers/count`),
       quick(`${base}friends.roblox.com/v1/users/${userId}/followings/count`),
@@ -1913,6 +1925,7 @@
       socials: socials || {},
       forumPosts: forum === undefined ? null : forum,
     };
+    if (history === undefined) Object.defineProperty(out, 'historyLate', { value: historyJob.then(h => (h && h.data) || null), enumerable: false });
     if (forum === undefined) {
       Object.defineProperty(out, 'forumLate', { value: forumJob, enumerable: false });
       forumJob.then((n) => { if (n != null) out.forumPosts = n; });
