@@ -57,7 +57,7 @@
     if (m.r === 'admin') return lt('Official: Roblox admin');
     if (m.r === 'program') return lt('Protected: {program}', { program: PROGRAMS[m.v] || '' });
     if (m.r === 'game') return lt('Protected: owns {game}', { game: m.v });
-    if (m.r === 'known' || m.r === 'followers') return lt('Protected account');
+    if (m.r === 'known' || m.r === 'followers' || m.r === 'name') return lt('Protected account');
     if (m.r === 'staff') return lt('Protected: former Roblox staff');
     if (m.r === 'licensed') return lt('Licensed: an official brand community on Roblox');
     return '';
@@ -139,6 +139,42 @@
     });
   }
 
+  async function nameAsk(me, value) {
+    for (let i = 0; i < 3; i++) {
+      const r = await fetch(`https://users.roblox.com/v1/users/${me}/display-names/validate?displayName=${encodeURIComponent(value)}`, { credentials: 'include' });
+      if (r.status === 429 || r.status >= 500) {
+        await new Promise(res => setTimeout(res, 1500 * 2 ** i));
+        continue;
+      }
+      const j = await r.json().catch(() => null);
+      if (r.ok) return 0;
+      const code = j && j.errors && j.errors[0] && j.errors[0].code;
+      return typeof code === 'number' ? code : null;
+    }
+    return null;
+  }
+
+  async function nameTest(name) {
+    const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
+    if (!me || !name || name.length > 20) return null;
+    try {
+      const full = await nameAsk(me, name);
+      if (full === null) return null;
+      if (full !== 4) return false;
+      const near = await nameAsk(me, name.length < 20 ? name + '7' : name.slice(0, 19) + '7');
+      return near === null ? null : near === 0;
+    } catch {
+      return null;
+    }
+  }
+
+  async function userCheck(id, rolesP, user) {
+    const named = await nameTest(user && user.name);
+    if (named) return { k: 'gold', r: 'name', deep: 1 };
+    if (named === false) return { k: '', deep: 1 };
+    return deepCheck(id, rolesP, !!(user && user.hasVerifiedBadge));
+  }
+
   function deepCheck(id, rolesP, verified) {
     const bar = verified ? BAR.verified : BAR.other;
     return first([
@@ -159,8 +195,7 @@
       const g = ((r && r.data) || []).find(x => PROGRAMS[x.group.id]);
       return g ? { k: 'gold', r: 'program', v: String(g.group.id), deep: 1 } : null;
     });
-    const verified = json(`https://users.roblox.com/v1/users/${id}`).then(u => !!(u && u.hasVerifiedBadge), () => false);
-    const big = verified.then(v => deepCheck(id, rolesP, v).then(m => m.k ? m : null));
+    const big = json(`https://users.roblox.com/v1/users/${id}`).catch(() => null).then(u => userCheck(id, rolesP, u)).then(m => m.k ? m : null);
     const m = await first([official, program.then(async g => g && !(await official) ? g : null), big.then(async b => b && !(await official) && !(await program) ? b : null)]);
     setMark(id, m);
   }
@@ -169,7 +204,7 @@
     while (deepRunning < 2 && deep.length) {
       const id = deep.shift();
       deepRunning++;
-      deepCheck(id, null, true).then(m => setMark(id, m), () => waiting.delete(id)).finally(() => {
+      json(`https://users.roblox.com/v1/users/${id}`).catch(() => null).then(u => userCheck(id, null, u)).then(m => setMark(id, m), () => waiting.delete(id)).finally(() => {
         deepRunning--;
         pumpDeep();
       });
