@@ -19,6 +19,12 @@ More polish for see-through themes like Liquid Glass: glass notifications and se
 + Themes: on round themes like Liquid Glass, item and game pictures have rounder corners that match the cards around them.
 ```
 
+**Fixed**
+
+```diff
+- Old Left Menu: the event Roblox shows at the bottom of the left menu is there again.
+```
+
 ## 1.6.1 (December 18, 2026)
 
 Gold and grey checks for protected accounts and Roblox's own accounts, a Star Creator badge, a RoUtility User badge that matches Roblox's badges, and forum sign-in that works in more browsers.

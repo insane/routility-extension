@@ -60,6 +60,8 @@
   ];
   const PROMO = 'li > :is(a[href*="/plus?referrals"], a[href*="/plus?days"], a[href="/plus"]:not(.text-title-large))';
 
+  const EVENT = ':scope > ul > li:not(:first-child) > a[href] > img';
+
   const node = (tag, cls, text) => {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -130,6 +132,30 @@
     return li;
   }
 
+  function events(ul, fresh) {
+    const found = fresh ? [...fresh.querySelectorAll(EVENT)].filter(n => n.currentSrc || n.src) : [];
+    let box = ul.parentElement.querySelector(':scope > .routility-oldnav-events');
+    if (!found.length) {
+      box?.remove();
+      return;
+    }
+    if (!box) box = node('div', 'routility-oldnav-events');
+    if (ul.nextElementSibling !== box) ul.after(box);
+    while (box.children.length > found.length) box.lastElementChild.remove();
+    found.forEach((pic, i) => {
+      let a = box.children[i];
+      if (!a) {
+        a = box.appendChild(node('a'));
+        a.appendChild(node('img'));
+      }
+      const href = pic.parentElement.href;
+      const img = a.firstElementChild;
+      if (a.href !== href) a.href = href;
+      if (img.src !== pic.src) img.src = pic.src;
+      if (img.alt !== pic.alt) img.alt = pic.alt;
+    });
+  }
+
   function build() {
     const user = me();
     const box = user && shell(user);
@@ -172,6 +198,7 @@
     let up = ul.querySelector(':scope > li.rbx-upgrade-now');
     if (!promo) {
       up?.remove();
+      events(ul, fresh);
       return;
     }
     if (!up) {
@@ -184,6 +211,7 @@
     const a = up.firstElementChild;
     if (a.getAttribute('href') !== promo.getAttribute('href')) a.setAttribute('href', promo.getAttribute('href'));
     setText(a, ((promo.querySelector('.text-truncate-end') || promo).textContent || '').trim() || 'Roblox Plus');
+    events(ul, fresh);
   }
 
   function run() {
