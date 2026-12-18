@@ -13,7 +13,8 @@
       "changes": [
         { "type": "improved", "text": "Themes: on see-through themes the notifications panel and RoUtility's settings menu are see-through with a blur, and the chat bar blurs what's behind it." },
         { "type": "improved", "text": "Themes: on see-through themes cards, menus and popups have a thin light edge and a soft shadow." },
-        { "type": "improved", "text": "Themes: on round themes like Liquid Glass, item and game pictures have rounder corners that match the cards around them." }
+        { "type": "improved", "text": "Themes: on round themes like Liquid Glass, item and game pictures have rounder corners that match the cards around them." },
+        { "type": "improved", "text": "RoUtility has a new icon with a blue gradient and a glass look." }
       ]
     },
     {
