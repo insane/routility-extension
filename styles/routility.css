@@ -14549,7 +14549,7 @@ a.routility-spend-link:hover {
   height: 0.9em;
   margin-left: 0.3em;
   vertical-align: -0.1em;
-  background: url("chrome-extension://__MSG_@@extension_id__/assets/icons/logo.png") center / contain no-repeat;
+  background: url("chrome-extension://__MSG_@@extension_id__/assets/icons/user-badge.svg") center / contain no-repeat;
 }
 
 :is(.player-search-card-name, .routility-search-title) > .routility-user-badge {
