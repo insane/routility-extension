@@ -4125,5 +4125,8 @@
  "Protected: owns {game}": "保護：{game} のオーナー",
  "Protected account": "保護されたアカウント",
  "Licensed: an official brand community on Roblox": "ライセンス：Roblox 上の公式ブランドコミュニティ",
- "Protected: former Roblox staff": "保護：元 Roblox スタッフ"
+ "Protected: former Roblox staff": "保護：元 Roblox スタッフ",
+ "Star Creator": "スタークリエイター",
+ "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "Roblox Star Creator（RobloxのVideo Starsプログラムのメンバー）の名前の横に流れ星を表示します。プロフィール、フレンド、検索で表示されます。",
+ "Roblox Star Creator": "Roblox スタークリエイター"
 }

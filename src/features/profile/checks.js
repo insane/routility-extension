@@ -13,6 +13,12 @@
   const PROGRAMS_KEY = 'routilityCheckPrograms';
   const DAY = 24 * 60 * 60 * 1000;
   const SLOTS = '.avatar-name-container, .player-search-card-name, .routility-search-title';
+  const STAR_GROUP = '4199740';
+  const STAR_SPOTS = [
+    ['#friends-web-app li.avatar-card, .routility-friends-grid li.avatar-card, li.routility-rf-card', '.avatar-name-container'],
+    ['article.player-search-card', '.player-search-card-name'],
+    ['.routility-classic-people .friend, .routility-modern-friend', '.routility-friend-name-row'],
+  ];
 
   let opts = null;
   let path = '';
@@ -24,6 +30,8 @@
   let holdTimer = 0;
   let observer = null;
   let programs = null;
+  let stars = null;
+  const starHits = new Set();
   let groupLists = null;
   let saveTimer = 0;
   const waiting = new Map();
@@ -90,23 +98,29 @@
     if (programs) return programs;
     programs = (async () => {
       const st = (await store(PROGRAMS_KEY))[PROGRAMS_KEY];
-      if (st && Date.now() - st.at < DAY / 2 && st.ids) return st.ids;
+      if (st && Date.now() - st.at < DAY / 2 && st.ids && st.stars) return st;
       const ids = {};
+      const stars = {};
       for (const gid of Object.keys(PROGRAMS)) {
         let cursor = '';
         for (let page = 0; page < 30; page++) {
           const d = await json(`https://groups.roblox.com/v1/groups/${gid}/users?limit=100&sortOrder=Asc${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);
           if (!d || !Array.isArray(d.data)) break;
-          for (const u of d.data) if (u.user && !ids[u.user.userId]) ids[u.user.userId] = gid;
+          for (const u of d.data) {
+            if (!u.user) continue;
+            if (!ids[u.user.userId]) ids[u.user.userId] = gid;
+            if (gid === STAR_GROUP) stars[u.user.userId] = 1;
+          }
           cursor = d.nextPageCursor;
           if (!cursor) break;
         }
       }
-      chrome.storage.local.set({ [PROGRAMS_KEY]: { at: Date.now(), ids } });
-      return ids;
+      const out = { at: Date.now(), ids, stars };
+      chrome.storage.local.set({ [PROGRAMS_KEY]: out });
+      return out;
     })().catch(() => {
       setTimeout(() => { programs = null; }, 60000);
-      return {};
+      return { ids: {}, stars: {} };
     });
     return programs;
   }
@@ -218,7 +232,7 @@
     batch.forEach(([, w]) => { w.asked = true; });
     const ids = batch.map(([id]) => id);
     const [prog, admins] = await Promise.all([
-      loadPrograms(),
+      loadPrograms().then(p => p.ids),
       request({ type: 'robloxAdmins', ids }, r => r && Array.isArray(r.admins)).catch(() => null),
     ]);
     if (!admins) {
@@ -414,7 +428,63 @@
     }
   }
 
-  const paint = onFrame(run);
+  function starMark() {
+    const b = el('span', 'routility-injected routility-star-badge');
+    b.setAttribute('role', 'img');
+    b.setAttribute('aria-label', lt('Roblox Star Creator'));
+    b.dataset.rtTip = lt('Roblox Star Creator');
+    return b;
+  }
+
+  function starBox(box, on) {
+    if (!box) return;
+    const mark = box.querySelector(':scope > .routility-star-badge');
+    if (!on) return mark?.remove();
+    const before = box.querySelector(':scope > .routility-user-badge');
+    if (mark && (before ? mark.nextElementSibling === before : mark === box.lastElementChild)) return;
+    box.insertBefore(mark || starMark(), before);
+  }
+
+  function runStars() {
+    if (!opts.star) return;
+    const isStar = (id) => starHits.has(id) || !!(stars && stars[id]);
+    for (const [card, slot] of STAR_SPOTS) {
+      for (const li of document.querySelectorAll(card)) {
+        const box = li.querySelector(slot);
+        const id = box && userOf(box);
+        if (id && (stars || starHits.has(id))) starBox(box, isStar(id));
+      }
+    }
+    const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
+    if (me && (stars || starHits.has(me))) {
+      const on = isStar(me);
+      starBox(document.querySelector('.age-bracket-label > a'), on);
+      for (const a of document.querySelectorAll(`nav a[href*="/users/${me}/profile"]`)) starBox(a.querySelector('span.flex.gap-xsmall.items-center'), on);
+    }
+    const page = path.match(/^\/users\/(\d+)\/profile\/?$/i);
+    if (!page) return;
+    if (!stars && !starHits.has(page[1])) return;
+    const on = isStar(page[1]);
+    const classic = document.querySelector('.routility-classic .routility-name-badges');
+    if (classic) starBox(classic, on);
+    const name = document.querySelector('#profile-header-title-container-name');
+    if (name && name.parentElement) {
+      const box = [...name.parentElement.children].find(c => c !== name && !c.classList.contains('routility-star-badge') && (c.classList.contains('routility-name-holder') || !c.classList.contains('routility-injected')));
+      if (box) {
+        name.parentElement.querySelector(':scope > .routility-star-badge')?.remove();
+        starBox(box, on);
+      } else if (on && !name.parentElement.querySelector(':scope > .routility-star-badge')) name.after(starMark());
+      else if (!on) name.parentElement.querySelector(':scope > .routility-star-badge')?.remove();
+    }
+  }
+
+  function draw() {
+    if (!opts) return;
+    if (opts.gold || opts.grey) run();
+    runStars();
+  }
+
+  const paint = onFrame(draw);
 
   async function loadGroup(id) {
     groupFor = id;
@@ -441,14 +511,36 @@
 
   async function setup(p, settings) {
     path = p;
-    opts = { gold: settings.goldCheck !== false, grey: settings.greyCheck !== false };
+    opts = { gold: settings.goldCheck !== false, grey: settings.greyCheck !== false, star: settings.starCreator !== false };
+    const starPage = path.match(/^\/users\/(\d+)\/profile\/?$/i);
+    if (!opts.star) document.querySelectorAll('.routility-star-badge').forEach(n => n.remove());
+    else if (!stars) {
+      if (starPage) {
+        const id = starPage[1];
+        json(`https://groups.roblox.com/v2/users/${id}/groups/roles`).then(r => {
+          if (((r && r.data) || []).some(x => String(x.group.id) === STAR_GROUP)) {
+            starHits.add(id);
+            paint();
+          }
+        }, () => {});
+      }
+      loadPrograms().then(p => { stars = p.stars || {}; paint(); });
+    }
     if (!opts.gold && !opts.grey) {
-      observer?.disconnect();
-      observer = null;
       document.querySelectorAll('.routility-check-made').forEach(n => n.remove());
       document.querySelectorAll('.routility-check').forEach(untag);
       document.querySelectorAll('img[data-rt-src]').forEach(img => recolor(img, null));
       release();
+      if (!opts.star) {
+        observer?.disconnect();
+        observer = null;
+        return;
+      }
+      if (!observer) {
+        observer = new MutationObserver(paint);
+        observer.observe(document.body, { childList: true, subtree: true });
+      }
+      paint();
       return;
     }
     const group = path.match(/^\/(?:communities|groups)\/(\d+)(?:\/|$)/i);

@@ -9,12 +9,13 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 
 ## 1.6.1 (December 18, 2026)
 
-Gold and grey checks for protected accounts and Roblox's own accounts, a RoUtility User badge that matches Roblox's badges, and forum sign-in that works in more browsers.
+Gold and grey checks for protected accounts and Roblox's own accounts, a Star Creator badge, a RoUtility User badge that matches Roblox's badges, and forum sign-in that works in more browsers.
 
 **New**
 
 ```diff
 + Gold and Grey Checks: a gold check next to accounts Roblox protects and licensed brand communities, and a grey check next to Roblox admins and Roblox's own communities, on profiles, friends, search and the top bar. Hover one to see why, or turn either off in settings.
++ Star Creator Badge: a shooting star next to the names of Roblox Star Creators, on profiles, friends, search, the top bar and the left menu. Turn it off in settings.
 ```
 
 **Improved**
