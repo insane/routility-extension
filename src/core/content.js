@@ -482,6 +482,7 @@
     window.RoUtilityChart.teardown();
     window.RoUtilityOwners.teardown();
     window.RoUtilityProfile.teardown();
+    window.RoUtilityChecks.teardown();
     window.RoUtilityClassic.teardown();
     window.RoUtilityFriends.teardown();
     window.RoUtilityFriends.stopAdminBadges();
@@ -573,6 +574,9 @@
     window.RoUtilityMisc.setup();
     window.RoUtilityHome.setup();
     window.RoUtilityExtras.setup();
+    chrome.storage.local.get('routilitySettings', (stored) => {
+      if (window.RoUtilityPath() === path) window.RoUtilityChecks.setup(path, stored.routilitySettings || {});
+    });
     const checking = document.documentElement.dataset.routilityCheck;
     delete document.documentElement.dataset.routilityCheck;
     if (checking || (path === '/request-error' && !/routility-user=\d+/.test(window.location.hash))) {

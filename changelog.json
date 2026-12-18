@@ -9,11 +9,14 @@
     {
       "version": "1.6.1",
       "date": "2026-12-18",
-      "summary": "The RoUtility User badge matches Roblox's badges, the search dropdown gets the glass look, and forum sign-in works in more browsers.",
+      "summary": "Gold and grey checks for top creators and Roblox's own accounts, a RoUtility User badge that matches Roblox's badges, and forum sign-in that works in more browsers.",
       "changes": [
+        { "type": "new", "text": "Gold and Grey Checks: a gold check next to top creators and licensed brand communities, and a grey check next to Roblox admins and Roblox's own communities, on profiles, friends, search and the top bar. Hover one to see why, or turn either off in settings." },
         { "type": "improved", "text": "The RoUtility User badge now matches Roblox's badges." },
         { "type": "improved", "text": "Themes: on see-through themes the search dropdown is see-through with a blur, like the top bar." },
-        { "type": "fixed", "text": "Forum: signing in with Roblox works in browsers where the sign-in window showed Sign-in didn't finish straight away." }
+        { "type": "fixed", "text": "Forum: signing in with Roblox works in browsers where the sign-in window showed Sign-in didn't finish straight away." },
+        { "type": "fixed", "text": "Themes: the search dropdown no longer has dark strips down its right side, and its corners follow your theme." },
+        { "type": "fixed", "text": "Classic Profile Layout: profiles no longer take up to 30 seconds to load when Roblox is slow to send past usernames." }
       ]
     },
     {

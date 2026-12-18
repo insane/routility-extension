@@ -91,6 +91,21 @@ async function socialBadges(ids) {
   return out;
 }
 
+let checkGroupsCache = null;
+
+async function checkGroups() {
+  if (checkGroupsCache && Date.now() - checkGroupsCache.at < 6 * 60 * 60 * 1000) return checkGroupsCache.v;
+  const list = async (category) => {
+    const r = await fetch(`https://routility.io/web/groups?category=${category}&limit=100`, { credentials: 'omit' });
+    const d = r.ok ? await r.json() : null;
+    if (!d || !Array.isArray(d.items)) throw new Error('bad list');
+    return d.items.map(g => String(g.id)).filter(id => /^\d{1,20}$/.test(id));
+  };
+  const [official, licensed] = await Promise.all([list('official'), list('licensed')]);
+  checkGroupsCache = { at: Date.now(), v: { official, licensed } };
+  return checkGroupsCache.v;
+}
+
 async function socialMinor() {
   const r = await authJson('https://users.roblox.com/v1/users/authenticated/age-bracket');
   if (!r || !r.data || typeof r.data.ageBracket !== 'number') return null;
@@ -1162,6 +1177,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         sendResponse(res.ok && typeof loc === 'string' && /^https:\/\/([a-z0-9.-]+\.rbxcdn\.com|contentdelivery\.roblox\.com)\//.test(loc) ? { status: 200, location: loc, assetTypeId: Number(data.assetTypeId) || 0 } : { status: res.status || 0 });
       })
       .catch(() => sendResponse({ status: 0 }));
+    return true;
+  }
+
+  if (msg.type === 'checkGroups') {
+    checkGroups().then(sendResponse, () => sendResponse(null));
     return true;
   }
 

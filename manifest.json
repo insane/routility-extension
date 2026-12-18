@@ -63,6 +63,7 @@
         "src/features/friends/history.js",
         "src/features/friends/requests.js",
         "src/features/friends/social.js",
+        "src/features/profile/checks.js",
         "src/features/robux/transactions.js",
         "src/features/robux/spending.js",
         "src/features/profile/early.js",

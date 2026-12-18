@@ -9,7 +9,13 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 
 ## 1.6.1 (December 18, 2026)
 
-The RoUtility User badge matches Roblox's badges, the search dropdown gets the glass look, and forum sign-in works in more browsers.
+Gold and grey checks for top creators and Roblox's own accounts, a RoUtility User badge that matches Roblox's badges, and forum sign-in that works in more browsers.
+
+**New**
+
+```diff
++ Gold and Grey Checks: a gold check next to top creators and licensed brand communities, and a grey check next to Roblox admins and Roblox's own communities, on profiles, friends, search and the top bar. Hover one to see why, or turn either off in settings.
+```
 
 **Improved**
 
@@ -22,6 +28,8 @@ The RoUtility User badge matches Roblox's badges, the search dropdown gets the g
 
 ```diff
 - Forum: signing in with Roblox works in browsers where the sign-in window showed Sign-in didn't finish straight away.
+- Themes: the search dropdown no longer has dark strips down its right side, and its corners follow your theme.
+- Classic Profile Layout: profiles no longer take up to 30 seconds to load when Roblox is slow to send past usernames.
 ```
 
 ## 1.6.0 (December 17, 2026)

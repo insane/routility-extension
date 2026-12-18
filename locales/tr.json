@@ -4276,5 +4276,16 @@
  "badges": {"one": "rozet", "other": "rozet"},
  "days": {"one": "gün", "other": "gün"},
  "across {n} games": {"one": "{n} oyunda", "other": "{n} oyunda"},
- "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "En Çok Oynadıkların’ın yanında, yılını slayt gösterisi olarak oynatan bir Wrapped düğmesi: rozetlerin, en çok oynadığın oyunlar, Roblox kişiliğin, harcanan Robux, takaslar ve arkadaşlar; sonunda paylaşabileceğin bir resim."
+ "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "En Çok Oynadıkların’ın yanında, yılını slayt gösterisi olarak oynatan bir Wrapped düğmesi: rozetlerin, en çok oynadığın oyunlar, Roblox kişiliğin, harcanan Robux, takaslar ve arkadaşlar; sonunda paylaşabileceğin bir resim.",
+ "Gold Check": "Altın Tik",
+ "Grey Check": "Gri Tik",
+ "A gold check in place of the blue one next to accounts Roblox is likely to protect, on profiles, friends, search and the top bar. It goes to members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council, to verified accounts with 10,000 followers or a game with 10 million visits, and to any account with a game with 100 million visits. Licensed brand communities get it too. Hover it to see why.": "Roblox’un büyük ihtimalle koruduğu hesapların yanında mavi yerine altın tik; profillerde, arkadaşlarda, aramada ve üst çubukta. Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program ve Community Safety Council üyelerine, 10.000 takipçisi ya da 10 milyon ziyaretli bir oyunu olan doğrulanmış hesaplara ve 100 milyon ziyaretli bir oyunu olan her hesaba verilir. Lisanslı marka toplulukları da alır. Nedenini görmek için üzerine gel.",
+ "A grey check next to accounts and communities run by Roblox, like Roblox admins and Roblox’s own communities, the way official accounts are marked on other sites. Hover it to see why.": "Roblox yöneticileri ve Roblox’un kendi toplulukları gibi Roblox’un yönettiği hesap ve toplulukların yanında gri tik; diğer sitelerde resmi hesapların işaretlendiği gibi. Nedenini görmek için üzerine gel.",
+ "Official: run by Roblox": "Resmi: Roblox tarafından yönetiliyor",
+ "Official: Roblox admin": "Resmi: Roblox yöneticisi",
+ "Protected: {program}": "Korumalı: {program}",
+ "Protected: owns {game}": "Korumalı: {game} sahibi",
+ "Protected account": "Korumalı hesap",
+ "Licensed: an official brand community on Roblox": "Lisanslı: Roblox’ta resmi bir marka topluluğu",
+ "Protected: former Roblox staff": "Korumalı: eski Roblox çalışanı"
 }

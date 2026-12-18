@@ -4114,5 +4114,16 @@
  "badges": {"other": "huy hiệu"},
  "days": {"other": "ngày"},
  "across {n} games": {"other": "trong {n} game"},
- "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "Nút Wrapped cạnh Chơi nhiều nhất, trình chiếu năm của bạn dưới dạng slideshow: huy hiệu, game hàng đầu, tính cách Roblox, Robux đã tiêu, giao dịch và bạn bè, kết thúc bằng một hình ảnh bạn có thể chia sẻ."
+ "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "Nút Wrapped cạnh Chơi nhiều nhất, trình chiếu năm của bạn dưới dạng slideshow: huy hiệu, game hàng đầu, tính cách Roblox, Robux đã tiêu, giao dịch và bạn bè, kết thúc bằng một hình ảnh bạn có thể chia sẻ.",
+ "Gold Check": "Dấu tích vàng",
+ "Grey Check": "Dấu tích xám",
+ "A gold check in place of the blue one next to accounts Roblox is likely to protect, on profiles, friends, search and the top bar. It goes to members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council, to verified accounts with 10,000 followers or a game with 10 million visits, and to any account with a game with 100 million visits. Licensed brand communities get it too. Hover it to see why.": "Dấu tích vàng thay cho dấu xanh cạnh các tài khoản mà Roblox có thể bảo vệ, trên hồ sơ, bạn bè, tìm kiếm và thanh trên cùng. Dành cho thành viên Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program và Community Safety Council, tài khoản đã xác minh có 10.000 người theo dõi hoặc game có 10 triệu lượt truy cập, và mọi tài khoản có game có 100 triệu lượt truy cập. Cộng đồng thương hiệu được cấp phép cũng có. Di chuột vào để xem lý do.",
+ "A grey check next to accounts and communities run by Roblox, like Roblox admins and Roblox’s own communities, the way official accounts are marked on other sites. Hover it to see why.": "Dấu tích xám cạnh các tài khoản và cộng đồng do Roblox điều hành, như quản trị viên Roblox và các cộng đồng của chính Roblox, giống cách tài khoản chính thức được đánh dấu trên các trang khác. Di chuột vào để xem lý do.",
+ "Official: run by Roblox": "Chính thức: do Roblox điều hành",
+ "Official: Roblox admin": "Chính thức: quản trị viên Roblox",
+ "Protected: {program}": "Được bảo vệ: {program}",
+ "Protected: owns {game}": "Được bảo vệ: sở hữu {game}",
+ "Protected account": "Tài khoản được bảo vệ",
+ "Licensed: an official brand community on Roblox": "Được cấp phép: cộng đồng thương hiệu chính thức trên Roblox",
+ "Protected: former Roblox staff": "Được bảo vệ: cựu nhân viên Roblox"
 }

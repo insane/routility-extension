@@ -4114,5 +4114,16 @@
  "badges": {"other": "lencana"},
  "days": {"other": "hari"},
  "across {n} games": {"other": "di {n} game"},
- "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "Tombol Wrapped di samping Paling Sering Dimainkan yang menampilkan tahunmu sebagai slideshow: lencanamu, game teratas, kepribadian Roblox, Robux yang dibelanjakan, trade dan teman, diakhiri gambar yang bisa kamu bagikan."
+ "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "Tombol Wrapped di samping Paling Sering Dimainkan yang menampilkan tahunmu sebagai slideshow: lencanamu, game teratas, kepribadian Roblox, Robux yang dibelanjakan, trade dan teman, diakhiri gambar yang bisa kamu bagikan.",
+ "Gold Check": "Centang Emas",
+ "Grey Check": "Centang Abu-abu",
+ "A gold check in place of the blue one next to accounts Roblox is likely to protect, on profiles, friends, search and the top bar. It goes to members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council, to verified accounts with 10,000 followers or a game with 10 million visits, and to any account with a game with 100 million visits. Licensed brand communities get it too. Hover it to see why.": "Centang emas menggantikan yang biru di samping akun yang kemungkinan dilindungi Roblox, di profil, teman, pencarian, dan bilah atas. Diberikan ke anggota Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program, dan Community Safety Council, akun terverifikasi dengan 10.000 pengikut atau game dengan 10 juta kunjungan, dan akun mana pun dengan game dengan 100 juta kunjungan. Komunitas merek berlisensi juga mendapatkannya. Arahkan kursor untuk melihat alasannya.",
+ "A grey check next to accounts and communities run by Roblox, like Roblox admins and Roblox’s own communities, the way official accounts are marked on other sites. Hover it to see why.": "Centang abu-abu di samping akun dan komunitas yang dijalankan Roblox, seperti admin Roblox dan komunitas milik Roblox sendiri, seperti akun resmi ditandai di situs lain. Arahkan kursor untuk melihat alasannya.",
+ "Official: run by Roblox": "Resmi: dijalankan Roblox",
+ "Official: Roblox admin": "Resmi: admin Roblox",
+ "Protected: {program}": "Dilindungi: {program}",
+ "Protected: owns {game}": "Dilindungi: pemilik {game}",
+ "Protected account": "Akun dilindungi",
+ "Licensed: an official brand community on Roblox": "Berlisensi: komunitas merek resmi di Roblox",
+ "Protected: former Roblox staff": "Dilindungi: mantan staf Roblox"
 }
