@@ -17,7 +17,6 @@ More polish for see-through themes like Liquid Glass: glass notifications and se
 + Themes: on see-through themes the notifications panel and RoUtility's settings menu are see-through with a blur, and the chat bar blurs what's behind it.
 + Themes: on see-through themes cards, menus and popups have a thin light edge and a soft shadow.
 + Themes: on round themes like Liquid Glass, item and game pictures have rounder corners that match the cards around them.
-+ RoUtility has a new icon with a blue gradient and a glass look.
 ```
 
 ## 1.6.1 (December 18, 2026)
