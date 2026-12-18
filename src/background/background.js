@@ -222,6 +222,27 @@ async function robloxAdmins(ids) {
 
 const FORUM_ROLES = ['moderator', 'admin'];
 const signInWindows = new Map();
+function robloxAuthorize(u) {
+  try {
+    let a = new URL(u);
+    if (a.origin === 'https://www.roblox.com' && /^\/login$/i.test(a.pathname)) a = new URL(a.searchParams.get('returnUrl') || '');
+    return a.origin === 'https://apis.roblox.com' && /^\/oauth\/v1\/authorize$/i.test(a.pathname) && a.searchParams.get('state') ? a.href : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function forumStart(url) {
+  try {
+    const res = await fetch(url, { credentials: 'omit', cache: 'no-store' });
+    if (new URL(res.url).origin === new URL(url).origin) return { res };
+    return { open: robloxAuthorize(res.url) || url };
+  } catch (e) {}
+  const res = await fetch(url, { credentials: 'omit', cache: 'no-store', redirect: 'manual' });
+  if (res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400)) return { open: url };
+  return { res };
+}
+
 let forumMeCheckedAt = 0;
 
 function forumRole(r) {
@@ -1172,16 +1193,16 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const bytes = crypto.getRandomValues(new Uint8Array(16));
     const pairing = [...bytes].map(b => b.toString(16).padStart(2, '0')).join('');
     const url = `${FORUM_API}/auth/start?pairing=${pairing}`;
-    fetch(url, { credentials: 'omit', cache: 'no-store', redirect: 'manual' })
-      .then(async res => {
-        if (res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400)) {
+    forumStart(url)
+      .then(async ({ res, open }) => {
+        if (open) {
           const opener = sender.tab ? await chrome.windows.get(sender.tab.windowId).catch(() => null) : null;
           const width = Math.min(760, opener ? opener.width - 40 : 760);
           const height = Math.min(860, opener ? opener.height - 40 : 860);
           const left = opener ? Math.round(opener.left + (opener.width - width) / 2) : undefined;
           const top = opener ? Math.round(opener.top + (opener.height - height) / 2) : undefined;
-          const win = await chrome.windows.create({ url, type: 'popup', width, height, left, top, focused: true }).catch(() => null);
-          if (!win) await chrome.tabs.create({ url, active: true });
+          const win = await chrome.windows.create({ url: open, type: 'popup', width, height, left, top, focused: true }).catch(() => null);
+          if (!win) await chrome.tabs.create({ url: open, active: true });
           signInWindows.set(pairing, { windowId: win ? win.id : null, tabId: sender.tab ? sender.tab.id : null, openerWindow: sender.tab ? sender.tab.windowId : null });
           return { pairing };
         }
