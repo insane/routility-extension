@@ -664,6 +664,9 @@
         if (see) css += ' :is(.user-list-modal-content, .table, .dropdown-menu, .search-landing-container) { background: var(--color-surface-100) !important; } :is(.foundation-web-dialog-content, .foundation-web-menu, .bg-surface-100.shadow-transient-high, .routility-modal, .dropdown-menu, .tooltip-inner, .shopping-cart-modal, .search-landing-container) { backdrop-filter: blur(24px) saturate(1.3); }';
         if (see) css += ' .search-landing-container .scroller, .search-landing-container .scroller .spacer { background: transparent !important; }';
         if (shape !== 2) css += ' .search-landing-container { border-radius: var(--radius-large) !important; }';
+        if (shape !== 2) css += ' html:not(.routility-2017) .rbx-tabs-horizontal > .nav-tabs { border-radius: var(--radius-medium) !important; overflow: hidden; } html:not(.routility-2017) .message-banner.money-page-banner { border-radius: var(--radius-medium) !important; margin: 0 16px 12px !important; }';
+        if (see) css += ' html:not(.routility-2017) .rbx-tabs-horizontal > .nav-tabs, html:not(.routility-2017) .message-banner.money-page-banner { background-color: var(--color-surface-100) !important; backdrop-filter: blur(24px) saturate(1.4); }';
+        css += ' #transactions-web-app .user-transactions-container { padding-inline: 16px; }';
         css += ' [data-testid="text-icon-row-text"] { color: var(--color-content-emphasis) !important; }';
         if (safeColor(themeColors.bg)) {
           const light = lightColor(themeColors.bg);
