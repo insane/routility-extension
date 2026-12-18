@@ -7,6 +7,16 @@
   },
   "releases": [
     {
+      "version": "1.6.2",
+      "date": "2026-12-19",
+      "summary": "More polish for see-through themes like Liquid Glass: glass notifications and settings, light edges on cards and rounder pictures.",
+      "changes": [
+        { "type": "improved", "text": "Themes: on see-through themes the notifications panel and RoUtility's settings menu are see-through with a blur, and the chat bar blurs what's behind it." },
+        { "type": "improved", "text": "Themes: on see-through themes cards, menus and popups have a thin light edge and a soft shadow." },
+        { "type": "improved", "text": "Themes: on round themes like Liquid Glass, item and game pictures have rounder corners that match the cards around them." }
+      ]
+    },
+    {
       "version": "1.6.1",
       "date": "2026-12-18",
       "summary": "Gold and grey checks for protected accounts and Roblox's own accounts, a Star Creator badge, a RoUtility User badge that matches Roblox's badges, and forum sign-in that works in more browsers.",

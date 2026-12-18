@@ -7,6 +7,18 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.6.2 (December 19, 2026)
+
+More polish for see-through themes like Liquid Glass: glass notifications and settings, light edges on cards and rounder pictures.
+
+**Improved**
+
+```diff
++ Themes: on see-through themes the notifications panel and RoUtility's settings menu are see-through with a blur, and the chat bar blurs what's behind it.
++ Themes: on see-through themes cards, menus and popups have a thin light edge and a soft shadow.
++ Themes: on round themes like Liquid Glass, item and game pictures have rounder corners that match the cards around them.
+```
+
 ## 1.6.1 (December 18, 2026)
 
 Gold and grey checks for protected accounts and Roblox's own accounts, a Star Creator badge, a RoUtility User badge that matches Roblox's badges, and forum sign-in that works in more browsers.
