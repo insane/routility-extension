@@ -169,10 +169,14 @@ html.routility-classic-on:not(.routility-with-btr-profile) #content > .profile-p
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   font-size: 28px;
   --icon-size-small: 1em;
   --icon-size-large: 28px;
+}
+
+.routility-classic .routility-name-badges > * {
+  margin-inline: 0 !important;
 }
 
 .routility-classic .routility-name-badges:empty {
@@ -180,7 +184,7 @@ html.routility-classic-on:not(.routility-with-btr-profile) #content > .profile-p
 }
 
 .routility-classic .profile-name {
-  margin-right: 12px !important;
+  margin-right: 8px !important;
   padding: 0 !important;
   overflow: hidden;
   font-size: 32px !important;
