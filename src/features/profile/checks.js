@@ -19,6 +19,9 @@
   let marks = null;
   let groupMark;
   let groupFor = '';
+  const holdIds = new Set();
+  let holdUntil = 0;
+  let holdTimer = 0;
   let observer = null;
   let programs = null;
   let groupLists = null;
@@ -221,7 +224,7 @@
     const read = (a) => { const m = a && (a.getAttribute('href') || '').match(/\/users\/(\d+)\//); return m ? m[1] : ''; };
     const own = read(node.closest('a[href*="/users/"]'));
     if (own) return own;
-    const card = node.closest('.avatar-name-container, .player-search-card-name, .friend-tile-verified-badge, li, article');
+    const card = node.closest('.avatar-name-container, .player-search-card-name, .friend-tile-verified-badge, .profile-header-details-owner-name, li, article');
     return card ? read(card.querySelector('a[href*="/users/"]')) || ((card.dataset.testid || '').match(/^player-card-(\d+)$/) || [])[1] || '' : '';
   }
 
@@ -232,6 +235,22 @@
     node.classList.add('routility-check', kind);
     node.dataset.rtTip = tip(m);
     node.setAttribute('aria-label', node.dataset.rtTip);
+  }
+
+  function hold(node, on) {
+    node.classList.toggle('routility-check-pending', !!on);
+    node.classList.toggle('routility-check-ready', !on);
+  }
+
+  function release() {
+    holdUntil = 0;
+    holdIds.clear();
+    document.documentElement.classList.remove('routility-check-hold');
+    document.querySelectorAll('.routility-check-pending').forEach(n => hold(n, false));
+  }
+
+  function waitingOn(id, m) {
+    return m === undefined && holdIds.has(id) && Date.now() < holdUntil;
   }
 
   function untag(node) {
@@ -298,7 +317,9 @@
       if (host.classList.contains('routility-check-made')) continue;
       const id = userOf(host);
       if (!id) continue;
-      const m = shown(markFor(id, true));
+      const raw = markFor(id, true);
+      hold(host, waitingOn(id, raw));
+      const m = shown(raw);
       if (m) tag(host, m);
       else untag(host);
     }
@@ -308,7 +329,9 @@
       const wrap = img.closest('[data-rblx-verified-badge-icon]');
       const id = userOf(wrap);
       if (!id) continue;
-      const m = shown(markFor(id, true));
+      const raw = markFor(id, true);
+      hold(wrap, waitingOn(id, raw));
+      const m = shown(raw);
       recolor(img, m);
       if (m) tag(wrap, m);
       else untag(wrap);
@@ -337,7 +360,11 @@
         else place(scope, m, madeFont, name);
       }
     }
-    if (groupName && groupMark !== undefined) paintGroup(groupName);
+    if (groupName) {
+      const wrap = groupName.querySelector('[data-rblx-verified-badge-icon]');
+      if (wrap) hold(wrap, groupMark === undefined && Date.now() < holdUntil);
+      if (groupMark !== undefined) paintGroup(groupName);
+    }
   }
 
   const paint = onFrame(run);
@@ -345,19 +372,22 @@
   async function loadGroup(id) {
     groupFor = id;
     groupMark = undefined;
-    const ownerLink = () => document.querySelector('.profile-header-details-owner-name a[href*="/users/"]');
-    for (let i = 0; i < 40 && !ownerLink() && groupFor === id; i++) await new Promise(r => setTimeout(r, 250));
-    const owner = ((ownerLink()?.getAttribute('href') || '').match(/\/users\/(\d+)\//) || [])[1];
+    if (!groupLists) groupLists = request({ type: 'checkGroups' }, r => r === null || (r && Array.isArray(r.official))).then(r => r || (groupLists = null));
+    const listsP = groupLists;
+    const info = await json(`https://groups.roblox.com/v1/groups/${id}`).catch(() => null);
+    const owner = info && info.owner ? String(info.owner.userId) : '';
+    if (owner && owner !== '1' && groupFor === id) holdIds.add(owner);
     if (owner === '1') groupMark = { k: 'grey', r: 'roblox' };
     else {
-      if (!groupLists) groupLists = request({ type: 'checkGroups' }, r => r === null || (r && Array.isArray(r.official))).then(r => r || (groupLists = null));
-      const g = await groupLists;
+      const g = await listsP;
       groupMark = g && g.official.includes(id) ? { k: 'grey', r: 'roblox' } : g && g.licensed.includes(id) ? { k: 'gold', r: 'licensed' } : null;
     }
     if (groupFor === id) paint();
   }
 
   function teardown() {
+    clearTimeout(holdTimer);
+    release();
     groupFor = '';
     groupMark = undefined;
   }
@@ -371,11 +401,18 @@
       document.querySelectorAll('.routility-check-made').forEach(n => n.remove());
       document.querySelectorAll('.routility-check').forEach(untag);
       document.querySelectorAll('img[data-rt-src]').forEach(img => recolor(img, null));
+      release();
       return;
     }
-    if (!marks) marks = (await store(MARKS_KEY))[MARKS_KEY] || {};
     const group = path.match(/^\/(?:communities|groups)\/(\d+)(?:\/|$)/i);
     const page = path.match(/^\/users\/(\d+)\/profile\/?$/i);
+    holdIds.clear();
+    if (page) holdIds.add(page[1]);
+    holdUntil = Date.now() + 4000;
+    document.documentElement.classList.add('routility-check-hold');
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => { release(); paint(); }, 4000);
+    if (!marks) marks = (await store(MARKS_KEY))[MARKS_KEY] || {};
     if (page) pageUser(page[1]);
     if (group) loadGroup(group[1]);
     if (!observer) {
@@ -384,6 +421,8 @@
     }
     paint();
   }
+
+  if (document.documentElement.classList.contains('routility-check-hold')) holdTimer = setTimeout(release, 4000);
 
   window.RoUtilityChecks = { setup, teardown };
 })();
