@@ -7,6 +7,16 @@
   },
   "releases": [
     {
+      "version": "1.6.1",
+      "date": "2026-12-18",
+      "summary": "The RoUtility User badge matches Roblox's badges, the search dropdown gets the glass look, and forum sign-in works in more browsers.",
+      "changes": [
+        { "type": "improved", "text": "The RoUtility User badge now matches Roblox's badges." },
+        { "type": "improved", "text": "Themes: on see-through themes the search dropdown is see-through with a blur, like the top bar." },
+        { "type": "fixed", "text": "Forum: signing in with Roblox works in browsers where the sign-in window showed Sign-in didn't finish straight away." }
+      ]
+    },
+    {
       "version": "1.6.0",
       "date": "2026-12-17",
       "summary": "Themes reach the top bar, shopping cart and server boxes, plus fixes for Streamer Mode, Messages and the Marketplace filters.",

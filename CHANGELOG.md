@@ -7,6 +7,23 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.6.1 (December 18, 2026)
+
+The RoUtility User badge matches Roblox's badges, the search dropdown gets the glass look, and forum sign-in works in more browsers.
+
+**Improved**
+
+```diff
++ The RoUtility User badge now matches Roblox's badges.
++ Themes: on see-through themes the search dropdown is see-through with a blur, like the top bar.
+```
+
+**Fixed**
+
+```diff
+- Forum: signing in with Roblox works in browsers where the sign-in window showed Sign-in didn't finish straight away.
+```
+
 ## 1.6.0 (December 17, 2026)
 
 Themes reach the top bar, shopping cart and server boxes, plus fixes for Streamer Mode, Messages and the Marketplace filters.
