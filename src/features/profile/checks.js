@@ -96,7 +96,7 @@
         let cursor = '';
         for (let page = 0; page < 30; page++) {
           const d = await json(`https://groups.roblox.com/v1/groups/${gid}/users?limit=100&sortOrder=Asc${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);
-          if (!d || !Array.isArray(d.data)) throw new Error('list');
+          if (!d || !Array.isArray(d.data)) break;
           for (const u of d.data) if (u.user && !ids[u.user.userId]) ids[u.user.userId] = gid;
           cursor = d.nextPageCursor;
           if (!cursor) break;
@@ -272,6 +272,17 @@
     node.setAttribute('aria-label', node.dataset.rtTip);
   }
 
+  function tipOnPlate(row, plate, m) {
+    const tipText = row.dataset.rtTip;
+    delete row.dataset.rtTip;
+    row.removeAttribute('aria-label');
+    for (const part of [plate, plate.nextElementSibling]) {
+      if (!part || !part.matches('.icon-filled-verified-backplate, .icon-filled-verified-check')) continue;
+      if (m && tipText) part.dataset.rtTip = tipText;
+      else delete part.dataset.rtTip;
+    }
+  }
+
   function hold(node, on) {
     node.classList.toggle('routility-check-pending', !!on);
     node.classList.toggle('routility-check-ready', !on);
@@ -357,6 +368,7 @@
       const m = shown(raw);
       if (m) tag(host, m);
       else untag(host);
+      if (host.classList.contains('routility-name-badges')) tipOnPlate(host, plate, m);
     }
     const groupName = document.querySelector('.profile-header-details-community-name');
     for (const img of document.querySelectorAll('[data-rblx-verified-badge-icon] img')) {

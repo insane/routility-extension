@@ -322,8 +322,8 @@
   function syncBadges(s) {
     adoptForeign(s);
     const host = s.root.querySelector('.routility-name-badges');
-    const sibling = document.querySelector('#content > .profile-platform-container #profile-header-title-container-name')?.nextElementSibling;
-    const native = sibling && !sibling.matches('[data-rotector-owned]') ? sibling : null;
+    const name = document.querySelector('#content > .profile-platform-container #profile-header-title-container-name');
+    const native = name && name.parentElement ? [...name.parentElement.children].find(c => c !== name && !c.matches('[data-rotector-owned], .routility-injected')) || null : null;
     if (!host) return;
     const html = native ? native.innerHTML : '';
     if (host.dataset.src === html) return;
