@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { el, pageTitle, formatUSD, formatCash, cash, fromCash, formatNumber, request, itemValue, valueTag, shows, chunks } = window.RoUtilityUI;
+  const { el, pageTitle, formatUSD, formatCash, cash, fromCash, formatNumber, shortValue, request, itemValue, valueTag, shows, chunks, robuxPath } = window.RoUtilityUI;
   const showing = shows('Calc');
   const { lt, ltn, LT } = window.RoUtilityI18n;
   const PATH = /^\/trades\/calculator\/?$/i;
@@ -17,6 +17,7 @@
   const DEMANDS = [LT('Amazing'), LT('High'), LT('Normal'), LT('Low'), LT('Terrible')];
   const SIDES = { give: LT('You give'), get: LT('You receive') };
   const LAST_KEY = 'routilityCalcLast';
+  const SHOT_KEY = 'routilityCalcShot';
   const HAS_TRADE = /(^#|&)(give|get)(Slots)?=/;
 
   let settings = {};
@@ -119,7 +120,7 @@
 
   function totals(side) {
     const list = filled(side);
-    return { usd: list.reduce((n, e) => n + entryUsd(e), 0), rap: list.reduce((n, e) => n + entryRap(e), 0), value: list.reduce((n, e) => n + entryWorth(e), 0), valued: list.filter(e => entryValue(e) > 0).length, count: list.length };
+    return { usd: list.reduce((n, e) => n + entryUsd(e), 0), rap: list.reduce((n, e) => n + entryRap(e), 0), value: list.reduce((n, e) => n + entryWorth(e), 0), valued: list.filter(e => entryValue(e) > 0).length, byRap: list.some(e => e.kind === 'item' && !(entryValue(e) > 0) && e.rap > 0), count: list.length };
   }
 
   function catalogItem(id) {
@@ -1060,223 +1061,238 @@
     }
   }
 
-  function themeColor(cls, prop, fallback) {
-    const probe = el('span', cls);
-    probe.style.cssText = 'position:absolute;left:-9999px;top:0;';
-    (s.root || document.body).appendChild(probe);
-    const v = getComputedStyle(probe)[prop];
-    probe.remove();
-    return v && v !== 'rgba(0, 0, 0, 0)' ? v : fallback;
+  async function loadFlag(code) {
+    let url = '';
+    try {
+      const res = await fetch(chrome.runtime.getURL(`assets/flags/${code.slice(0, 2).toLowerCase()}.svg`));
+      if (!res.ok) return null;
+      url = URL.createObjectURL(await res.blob());
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      return img;
+    } catch {
+      return null;
+    } finally {
+      if (url) URL.revokeObjectURL(url);
+    }
   }
 
-  function withAlpha(color, a) {
-    const m = String(color).match(/[\d.]+/g);
-    return m ? `rgba(${m[0]}, ${m[1]}, ${m[2]}, ${a})` : color;
+  function shotLabels() {
+    try {
+      const v = JSON.parse(localStorage.getItem(SHOT_KEY)) || {};
+      return { name: v.name === true, value: v.value === true, price: v.price === true };
+    } catch {
+      return { name: false, value: false, price: false };
+    }
   }
 
-  async function renderShot() {
-    const T = {
-      bg: themeColor('bg-surface-0', 'backgroundColor', '#121215'),
-      panel: themeColor('bg-surface-100', 'backgroundColor', '#191a1f'),
-      tile: themeColor('bg-surface-200', 'backgroundColor', '#202227'),
-      stroke: themeColor('stroke-default stroke-standard', 'borderTopColor', 'rgba(208, 217, 251, 0.12)'),
-      line: themeColor('stroke-muted stroke-standard', 'borderTopColor', 'rgba(208, 217, 251, 0.08)'),
-      text: themeColor('content-emphasis', 'color', '#f7f7f8'),
-      body: themeColor('content-default', 'color', '#d5d7dd'),
-      muted: themeColor('content-muted', 'color', '#bcbec8'),
-      green: themeColor('content-system-success', 'color', '#39c582'),
-      red: themeColor('content-system-alert', 'color', '#df281f'),
-      blue: themeColor('content-link', 'color', '#335fff'),
-    };
-    const font = getComputedStyle(s.root).fontFamily || 'sans-serif';
-    try { await document.fonts.ready; } catch {}
-    const give = filled('give');
-    const get = filled('get');
-    const rows = Math.max(Math.ceil(Math.max(give.length, 1) / 4), Math.ceil(Math.max(get.length, 1) / 4));
-    const f = 38 + (rows * 78 - 6) + 12 + 66 + 16;
-    const H = 104 + f + 16 + 72 + 20 + 32 + 32;
-    const W = 800;
+  async function renderShot(show) {
+    const T = { bg: '#16181c', card: '#1c1f24', tile: '#24282e', line: 'rgba(200, 215, 235, 0.17)', text: '#e8eaee', text2: '#a3abb5', text3: '#8b939d', green: '#3ddc6c', red: '#ff5a64', value: '#38b0ff' };
+    const W = 880;
+    const CARD = 400;
+    const TILE = 334 / 4;
+    const GAP = 10;
+    const byValue = showing.value;
+    const under = { name: show.name, value: show.value && byValue, price: show.price };
+    const sides = ['give', 'get'].map(side => {
+      const all = filled(side);
+      return { label: lt(SIDES[side]), items: all.filter(e => e.kind === 'item'), adds: all.filter(e => e.kind !== 'item'), t: totals(side) };
+    });
+    const [tg, tr] = sides.map(x => x.t);
+    const both = tg.count && tr.count;
+    const lines = (under.name ? 1 : 0) + (under.value ? 1 : 0) + (under.price ? 1 : 0);
+    const captions = lines ? 8 + lines * 14 : 8;
+    const rows = Math.max(1, ...sides.map(x => Math.ceil(x.items.length / 4)));
+    const gridH = rows * (TILE + captions) + (rows - 1) * GAP;
+    const cardH = 58 + gridH + 31 + 76 + Math.max(...sides.map(x => x.adds.length)) * 22 + 14;
+    const H = 96 + cardH + 16 + 92 + 66;
     const canvas = document.createElement('canvas');
     canvas.width = W * 2;
-    canvas.height = H * 2;
-    const ctx = canvas.getContext('2d');
-    ctx.scale(2, 2);
-    ctx.fillStyle = T.bg;
-    ctx.fillRect(0, 0, W, H);
-    const glow = ctx.createLinearGradient(0, 0, 0, 200);
-    glow.addColorStop(0, withAlpha(T.blue, 0.05));
-    glow.addColorStop(1, 'transparent');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, W, 200);
-    ctx.fillStyle = withAlpha(T.text, 0.02);
-    for (let x = 0; x < W; x += 24) for (let y = 0; y < H; y += 24) {
-      ctx.beginPath();
-      ctx.arc(x, y, 0.5, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    const type = (t, x, y, size, color, weight = 400, align = 'left') => {
-      ctx.font = `${weight} ${size}px ${font}`;
-      ctx.fillStyle = color;
-      ctx.textAlign = align;
-      ctx.fillText(t, x, y);
-      ctx.textAlign = 'left';
-      return ctx.measureText(t).width;
+    canvas.height = Math.ceil(H * 2);
+    const g = canvas.getContext('2d');
+    g.scale(2, 2);
+    const font = (size, weight) => `${weight} ${size}px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif`;
+    const width = (t, size, weight) => {
+      g.font = font(size, weight);
+      return g.measureText(t).width;
     };
-    const measure = (t, size, weight) => {
-      ctx.font = `${weight} ${size}px ${font}`;
-      return ctx.measureText(t).width;
+    const type = (t, x, y, size, color, weight, align = 'left') => {
+      g.font = font(size, weight);
+      g.fillStyle = color;
+      g.textAlign = align;
+      g.fillText(t, x, y);
+      g.textAlign = 'left';
+      return g.measureText(t).width;
+    };
+    const fit = (t, max, size, weight) => {
+      if (width(t, size, weight) <= max) return t;
+      let out = t;
+      while (out.length > 1 && width(out + '…', size, weight) > max) out = out.slice(0, -1);
+      return out.trimEnd() + '…';
+    };
+    const shrink = (t, max, size, weight, min) => {
+      while (size > min && width(t, size, weight) > max) size -= 0.5;
+      return size;
     };
     const box = (x, y, w, h, r, fill, stroke) => {
-      ctx.beginPath();
-      ctx.roundRect(x, y, w, h, r);
+      g.beginPath();
+      g.roundRect(x, y, w, h, r);
       if (fill) {
-        ctx.fillStyle = fill;
-        ctx.fill();
+        g.fillStyle = fill;
+        g.fill();
       }
       if (stroke) {
-        ctx.strokeStyle = stroke;
-        ctx.lineWidth = 1;
-        ctx.stroke();
+        g.strokeStyle = stroke;
+        g.lineWidth = 1;
+        g.stroke();
       }
     };
     const robux = (x, y, size, color) => {
-      const c = size / 2;
-      const r = size * 0.46;
-      ctx.save();
-      ctx.translate(x + c, y + c);
-      ctx.strokeStyle = color;
-      ctx.lineWidth = size * 0.12;
-      ctx.lineJoin = 'round';
-      ctx.beginPath();
-      for (let i = 0; i < 6; i++) {
-        const a = Math.PI / 3 * i - Math.PI / 2;
-        ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r);
-      }
-      ctx.closePath();
-      ctx.stroke();
-      const q = size * 0.17;
-      ctx.beginPath();
-      ctx.roundRect(-q, -q, q * 2, q * 2, size * 0.05);
-      ctx.stroke();
-      ctx.restore();
+      g.save();
+      g.translate(x, y);
+      g.scale(size / 24, size / 24);
+      g.fillStyle = color;
+      g.fill(robuxPath);
+      g.restore();
     };
-    const fit = (t, max, size, weight) => {
-      if (measure(t, size, weight) <= max) return t;
-      let out = t;
-      while (out.length > 1 && measure(out + '…', size, weight) > max) out = out.slice(0, -1);
-      return out.trimEnd() + '…';
-    };
-    const logo = await loadImage(LOGO);
+    const sign = (d) => (d > 0 ? '+' : d < 0 ? '−' : '');
+    const whole = (n) => formatNumber(Math.round(n));
+    const toneOf = (d) => (d > 0 ? T.green : d < 0 ? T.red : T.text);
     const thumbs = new Map();
-    await Promise.all([...give, ...get].filter(e => e.kind === 'item' && e.thumb && !thumbs.has(e.thumb)).map(async e => {
-      thumbs.set(e.thumb, null);
-      thumbs.set(e.thumb, await loadImage(e.thumb));
-    }));
-    let y = 32;
-    if (logo) ctx.drawImage(logo, 32, y + 4, 28, 28);
-    type(lt('Trade Calculator'), logo ? 68 : 32, y + 25, 20, T.text, 800);
-    type(new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), W - 32, y + 25, 11, T.muted, 500, 'right');
-    y += 56;
-    ctx.fillStyle = T.line;
-    ctx.fillRect(32, y, W - 64, 1);
-    y += 16;
-    const panel = (x, label, accent, list, t) => {
-      box(x, y, 360, f, 12, T.panel, withAlpha(accent, 0.22));
-      const tint = ctx.createLinearGradient(x, y, x, y + 60);
-      tint.addColorStop(0, withAlpha(accent, 0.06));
-      tint.addColorStop(1, 'transparent');
-      box(x, y, 360, 60, 12, tint);
-      type(label.toUpperCase(), x + 14, y + 21, 10, accent, 800);
-      type(ltn(list.length, '{n} item', '{n} items'), x + 346, y + 21, 9, T.muted, 500, 'right');
-      for (let i = 0; i < Math.max(list.length, 4); i++) {
-        const tx = x + 14 + (i % 4) * 78;
-        const ty = y + 38 + Math.floor(i / 4) * 78;
-        box(tx, ty, 72, 72, 8, T.tile, T.line);
-        const e = list[i];
+    const [logo, flag] = await Promise.all([
+      loadImage(LOGO),
+      sides.some(x => x.adds.some(e => e.kind === 'usd')) ? loadFlag(cash().code) : null,
+      ...[...new Set(sides.flatMap(x => x.items.map(e => e.thumb)).filter(Boolean))].map(async u => { thumbs.set(u, await loadImage(u)); }),
+    ]);
+    g.fillStyle = T.bg;
+    g.fillRect(0, 0, W, H);
+    if (logo) g.drawImage(logo, 32, 32, 30, 30);
+    type(lt('Trade Calculator'), logo ? 72 : 32, 54, 21, T.text, 760);
+    type(new Date().toLocaleDateString(window.RoUtilityI18n.locale(), { month: 'short', day: 'numeric', year: 'numeric' }), W - 32, 53, 13, T.text2, 500, 'right');
+    const top = 96;
+    sides.forEach(({ label, items, adds, t }, n) => {
+      const x = n ? 448 : 32;
+      const left = x + 18;
+      const right = x + CARD - 18;
+      box(x, top, CARD, cardH, 18, T.card, T.line);
+      type(label, left, top + 37, 17, T.text, 720);
+      type(ltn(items.length, '{n} item', '{n} items'), right, top + 37, 13, T.text2, 500, 'right');
+      for (let i = 0; i < Math.max(items.length, 4); i++) {
+        const tx = left + (i % 4) * (TILE + GAP);
+        const ty = top + 58 + Math.floor(i / 4) * (TILE + captions + GAP);
+        box(tx, ty, TILE, TILE, 12, T.tile);
+        const e = items[i];
         if (!e) continue;
-        if (e.kind === 'item') {
-          const img = thumbs.get(e.thumb);
-          if (img) {
-            ctx.save();
-            box(tx + 4, ty + 4, 64, 64, 6);
-            ctx.clip();
-            ctx.drawImage(img, tx + 4, ty + 4, 64, 64);
-            ctx.restore();
-          }
-          if (e.serial) {
-            const tag = '#' + formatNumber(e.serial);
-            const w = measure(tag, 7, 700) + 8;
-            box(tx + 4, ty + 4, w, 12, 4, withAlpha(T.bg, 0.8));
-            type(tag, tx + 8, ty + 12.5, 7, T.text, 700);
-          }
-          type(fit(e.name, 70, 7.5, 600), tx + 36, ty + 72 + 10, 7.5, T.body, 600, 'center');
-        } else if (e.kind === 'robux') {
-          robux(tx + 27, ty + 18, 18, T.text);
-          type(formatNumber(e.amount), tx + 36, ty + 54, 9, T.text, 700, 'center');
-        } else {
-          type(cash().symbol, tx + 36, ty + 32, 16, T.green, 800, 'center');
-          type(usdText(e.amount), tx + 36, ty + 48, 9, T.green, 700, 'center');
+        const img = thumbs.get(e.thumb);
+        if (img) g.drawImage(img, tx + TILE * 0.1, ty + TILE * 0.1, TILE * 0.8, TILE * 0.8);
+        if (e.serial) {
+          const tag = '#' + formatNumber(e.serial);
+          box(tx + 5, ty + 5, width(tag, 9, 700) + 10, 15, 7.5, 'rgba(0, 0, 0, 0.55)');
+          type(tag, tx + 10, ty + 15.7, 9, '#ffffff', 700);
         }
+        let cy = ty + TILE + 15;
+        const caption = (text, color, weight) => {
+          type(fit(text, TILE, 11, weight), tx + TILE / 2, cy, 11, color, weight, 'center');
+          cy += 14;
+        };
+        if (under.name) caption(e.name, T.text, 600);
+        if (under.value) caption(shortValue(entryWorth(e)), T.text2, 650);
+        if (under.price) caption(e.usd ? usdText(e.usd) : lt('No price'), T.text2, 650);
       }
-      const m = y + f - 66 - 4;
-      ctx.fillStyle = T.line;
-      ctx.fillRect(x + 14, m - 4, 332, 1);
-      type(lt('Total RAP'), x + 14, m + 16, 10, T.muted, 400);
-      const rapText = formatNumber(Math.round(t.rap));
-      const rw = type(rapText, x + 346, m + 16, 10, T.text, 700, 'right');
-      robux(x + 346 - rw - 15, m + 7, 11, T.text);
-      type(lt('Price Est.'), x + 14, m + 34, 10, T.muted, 400);
-      const price = usdText(t.usd);
-      const sign = price.match(/^(MX\$|R\$|C\$|A\$|\$|€|£|¥|₩|₹|₺)/);
-      const pw = type(sign ? price.slice(sign[0].length) : price, x + 346, m + 34, 10, T.text, 700, 'right');
-      if (sign) type(sign[0], x + 346 - pw - 1, m + 34, 10, '#3fc679', 700, 'right');
-    };
-    const tg = totals('give');
-    const tr = totals('get');
-    panel(32, lt(SIDES.give), T.blue, give, tg);
-    panel(408, lt(SIDES.get), T.green, get, tr);
-    ctx.save();
-    ctx.translate(394, y + f / 2 - 8);
-    ctx.strokeStyle = withAlpha(T.text, 0.2);
-    ctx.lineWidth = 1.2;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.beginPath();
-    ctx.moveTo(1, 5); ctx.lineTo(11, 5); ctx.moveTo(8.5, 2.5); ctx.lineTo(11, 5); ctx.lineTo(8.5, 7.5);
-    ctx.moveTo(11, 11); ctx.lineTo(1, 11); ctx.moveTo(3.5, 8.5); ctx.lineTo(1, 11); ctx.lineTo(3.5, 13.5);
-    ctx.stroke();
-    ctx.restore();
-    y += f + 16;
-    const v = verdictFor(tg, tr);
-    const toneColor = v.tone === 'content-system-success' ? T.green : v.tone === 'content-system-alert' ? T.red : null;
-    box(32, y, 736, 72, 12, T.panel, toneColor ? withAlpha(toneColor, 0.25) : T.line);
-    if (toneColor) box(32, y, 736, 72, 12, withAlpha(toneColor, 0.04));
-    const both = tg.count && tr.count;
-    const dRap = Math.round(tr.rap - tg.rap);
-    const dUsd = tr.usd - tg.usd;
-    const tone = (d) => (!both ? withAlpha(T.text, 0.35) : d > 0 ? T.green : d < 0 ? T.red : T.muted);
-    const cells = [
-      [lt('RAP Diff.'), both ? signed(dRap, formatNumber) : '-', tone(dRap), both],
-      [lt('Price Diff.'), both ? signed(dUsd, usdText) : '-', tone(dUsd), false],
-      [lt('Verdict'), v.text, toneColor || T.muted, false],
-    ];
-    cells.forEach(([label, value, color, icon], i) => {
-      const x = 32 + (736 / 3) * i + 16;
-      type(label.toUpperCase(), x, y + 25, 9, T.muted, 400);
-      if (icon) {
-        const lead = /^[+\-−]/.test(value) ? type(value[0], x, y + 49, 15, color, 800) + 3 : 0;
-        robux(x + lead, y + 37, 14, color);
-        type(lead ? value.slice(1) : value, x + lead + 19, y + 49, 15, color, 800);
-      } else type(value, x, y + 49, 15, color, 800);
+      let y = top + 58 + gridH + 16;
+      g.fillStyle = T.line;
+      g.fillRect(left, y, CARD - 36, 1);
+      y += 15;
+      const lead = type(byValue ? lt('Value') : lt('Price'), left, y + 10, 12.5, T.text2, 550);
+      const rapLabel = type(lt('RAP'), right, y + 10, 12.5, T.text2, 550, 'right');
+      if (byValue && t.byRap) type(fit(lt('incl. RAP for unvalued'), CARD - 60 - lead - rapLabel, 11, 500), left + lead + 8, y + 10, 11, T.text3, 500);
+      const rap = whole(t.rap);
+      const rw = type(rap, right, y + 38, 16, T.text, 700, 'right');
+      robux(right - rw - 21, y + 24, 16, T.text2);
+      if (byValue) {
+        robux(left, y + 21, 20, T.value);
+        type(whole(t.value), left + 25, y + 40, 24, T.value, 760);
+        const pw = type(lt('Price'), left, y + 58, 12, T.text2, 550);
+        type(usdText(t.usd), left + pw + 8, y + 58, 13, T.text, 680);
+      } else type(usdText(t.usd), left, y + 40, 24, T.text, 760);
+      adds.forEach((e, i) => {
+        const ay = y + (byValue ? 80 : 62) + i * 22;
+        const plus = items.length ? '+' : '';
+        let ax = left;
+        if (e.kind === 'robux') {
+          if (plus) ax += type(plus, ax, ay, 13, T.text2, 650) + 1;
+          robux(ax, ay - 12, 15, T.text2);
+          type(formatNumber(e.amount), ax + 20, ay, 13, T.text2, 650);
+          return;
+        }
+        if (flag) {
+          g.save();
+          box(ax, ay - 11, 18, 13, 3);
+          g.clip();
+          g.drawImage(flag, ax, ay - 11, 18, 13);
+          g.restore();
+          ax += 24;
+        }
+        type(plus + usdText(e.amount), ax, ay, 13, T.text2, 650);
+      });
     });
-    y += 92;
-    if (logo) {
-      ctx.globalAlpha = 0.25;
-      ctx.drawImage(logo, 32, y - 8, 16, 16);
-      ctx.globalAlpha = 1;
+    const y = top + cardH + 16;
+    const v = verdictFor(tg, tr);
+    const tone = v.tone === 'content-system-success' ? T.green : v.tone === 'content-system-alert' ? T.red : null;
+    box(32, y, 816, 92, 18, T.card, tone ? null : T.line);
+    if (tone) {
+      g.globalAlpha = 0.08;
+      box(32, y, 816, 92, 18, tone);
+      g.globalAlpha = 0.45;
+      box(32, y, 816, 92, 18, null, tone);
+      g.globalAlpha = 1;
     }
-    type('RoUtility', 32 + (logo ? 21 : 0), y + 4, 11, withAlpha(T.text, 0.18), 700);
-    type(new Date().toLocaleString(), W - 32, y + 4, 9, withAlpha(T.text, 0.14), 400, 'right');
+    type(lt('Verdict'), 54, y + 32, 13, T.text2, 600);
+    const titleSize = shrink(v.text, both ? 230 : 760, 22, 740, 13);
+    const tw = type(v.text, 54, y + 62, titleSize, both ? T.text : T.text2, 740);
+    if (both) {
+      const dVal = Math.round(tr.value - tg.value);
+      const dRap = Math.round(tr.rap - tg.rap);
+      const dUsd = tr.usd - tg.usd;
+      const price = sign(dUsd) + usdText(Math.abs(dUsd));
+      const cells = [];
+      if (byValue) cells.push([lt('Price difference'), price]);
+      cells.push([lt('RAP difference'), whole(Math.abs(dRap)), sign(dRap)]);
+      let edge = 826;
+      for (const [label, text, lead] of cells.reverse()) {
+        const iconic = lead !== undefined;
+        const lw = iconic ? width(lead, 17, 720) : 0;
+        const cx = edge - Math.max(width(label, 12.5, 550), width(text, 17, 720) + (iconic ? lw + 21 : 0));
+        type(label, cx, y + 36, 12.5, T.text2, 550);
+        if (iconic) {
+          type(lead, cx, y + 62, 17, T.text, 720);
+          robux(cx + lw + 1, y + 47, 16, T.text2);
+          type(text, cx + lw + 21, y + 62, 17, T.text, 720);
+        } else type(text, cx, y + 62, 17, T.text, 720);
+        edge = cx - 32;
+      }
+      const d = byValue ? dVal : dUsd;
+      const color = toneOf(d);
+      const hx = 54 + Math.max(220, tw + 32);
+      const lead = byValue ? sign(d) : '';
+      const main = byValue ? whole(Math.abs(d)) : price;
+      const size = shrink(lead + main, edge - hx - (byValue ? 31 : 0), 28, 780, 14);
+      let x = hx;
+      if (byValue) {
+        x += type(lead, x, y + 60, size, color, 780) + 2;
+        robux(x, y + 38, 24, color);
+        x += 29;
+      }
+      x += type(main, x, y + 60, size, color, 780) + 12;
+      const share = percentsOn() ? pct(d, byValue ? tg.value : tg.usd) : '';
+      if (share && d) {
+        const text = (d > 0 ? '▲ ' : '▼ ') + share.slice(1);
+        if (x + width(text, 15, 650) <= edge + 12) type(text, x, y + 58, 15, color, 650);
+      }
+    }
+    type('routility.io', 32, y + 122, 12.5, T.text3, 700);
+    type(new Date().toLocaleString(window.RoUtilityI18n.locale()), W - 32, y + 122, 11.5, T.text3, 500, 'right');
     return new Promise(r => canvas.toBlob(r, 'image/png'));
   }
 
@@ -1294,7 +1310,7 @@
 
   function shotModal(blob) {
     closeShot();
-    const url = URL.createObjectURL(blob);
+    let url = URL.createObjectURL(blob);
     const backdrop = el('div', 'routility-injected routility-shot-backdrop');
     backdrop.dataset.url = url;
     const dialog = el('div', 'routility-shot-dialog bg-surface-100 stroke-muted stroke-standard radius-large shadow-transient-high padding-large flex flex-col gap-medium');
@@ -1312,6 +1328,39 @@
     img.src = url;
     img.alt = lt('Trade screenshot');
     dialog.appendChild(img);
+    const show = shotLabels();
+    const under = el('div', 'flex items-center gap-small routility-shot-under');
+    under.appendChild(el('span', 'text-label-medium content-default', lt('Show under each item')));
+    let turn = 0;
+    const toggle = (key, label) => {
+      const b = fbutton(label, 'routility-shot-toggle', async () => {
+        show[key] = !show[key];
+        paint();
+        try { localStorage.setItem(SHOT_KEY, JSON.stringify(show)); } catch {}
+        const mine = ++turn;
+        const next = await renderShot(show).catch(() => null);
+        if (!next || mine !== turn || !backdrop.isConnected) return;
+        const old = url;
+        blob = next;
+        url = URL.createObjectURL(next);
+        backdrop.dataset.url = url;
+        img.src = url;
+        URL.revokeObjectURL(old);
+      });
+      const paint = () => {
+        b.setAttribute('aria-pressed', String(show[key]));
+        b.classList.toggle('bg-action-emphasis', show[key]);
+        b.classList.toggle('content-action-emphasis', show[key]);
+        b.classList.toggle('bg-action-standard', !show[key]);
+        b.classList.toggle('content-action-standard', !show[key]);
+      };
+      paint();
+      under.appendChild(b);
+    };
+    toggle('name', lt('Name'));
+    if (showing.value) toggle('value', lt('Value'));
+    toggle('price', lt('Price'));
+    dialog.appendChild(under);
     const actions = el('div', 'flex items-center gap-small');
     const download = () => {
       const a = document.createElement('a');
@@ -1350,7 +1399,7 @@
     const old = btn.label.textContent;
     btn.label.textContent = lt('Capturing…');
     let blob = null;
-    try { blob = await renderShot(); } catch {}
+    try { blob = await renderShot(shotLabels()); } catch {}
     btn.disabled = false;
     btn.label.textContent = old;
     if (!blob) return flash(btn, lt('Couldn’t capture'));

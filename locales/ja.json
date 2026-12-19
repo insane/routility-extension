@@ -2091,10 +2091,8 @@
  "Price Chart in Your Currency": "あなたの通貨での価格チャート",
  "Price Chart Opens In": "価格チャートの表示先",
  "Price Data": "価格データ",
- "Price Diff.": "価格差",
  "Price difference": "価格差",
  "Price est.": "推定価格",
- "Price Est.": "推定価格",
  "Price on Profiles": "プロフィールの価格",
  "Price:": "価格:",
  "Price: {give} vs {get}": "価格: {give} 対 {get}",
@@ -2157,7 +2155,6 @@
  "RAP {rap}": "RAP {rap}",
  "RAP and Price": "RAPと価格",
  "RAP and Value": "RAPと価値",
- "RAP Diff.": "RAP 差",
  "RAP difference": "RAP の差",
  "RAP on Profiles": "プロフィールのRAP",
  "RAP, RoUtility Value and price on every item in a trade, totals for each side, and the RAP, Value and price difference pills between the two sides.": "トレード内の各アイテムのRAP・RoUtility価値・価格、両側の合計、両側のRAP・価値・価格の差分ピル。",
@@ -4128,5 +4125,7 @@
  "Protected: former Roblox staff": "保護：元 Roblox スタッフ",
  "Star Creator": "スタークリエイター",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "Roblox Star Creator（RobloxのVideo Starsプログラムのメンバー）の名前の横に流れ星を表示します。プロフィール、フレンド、検索で表示されます。",
- "Roblox Star Creator": "Roblox スタークリエイター"
+ "Roblox Star Creator": "Roblox スタークリエイター",
+ "incl. RAP for unvalued": "未評価はRAPで計算",
+ "Show under each item": "各アイテムの下に表示"
 }

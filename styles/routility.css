@@ -3702,10 +3702,18 @@ html.routility-trade-filtering .trade-row:not([data-routility-match]) {
 }
 
 .routility-shot-dialog {
-  width: min(560px, 100%);
+  width: min(690px, 100%);
   max-height: calc(100vh - 32px);
   overflow: auto;
   animation: routility-shot-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.routility-shot-under {
+  flex-wrap: wrap;
+}
+
+.routility-shot-under > .routility-shot-toggle {
+  height: 32px;
 }
 
 .routility-shot-preview {

@@ -2219,10 +2219,8 @@
  "Price Chart in Your Currency": "Gráfico de precios en tu moneda",
  "Price Chart Opens In": "El gráfico de precios abre en",
  "Price Data": "Datos de precios",
- "Price Diff.": "Dif. de precio",
  "Price difference": "Diferencia de precio",
  "Price est.": "Precio est.",
- "Price Est.": "Precio est.",
  "Price on Profiles": "Precio en Perfiles",
  "Price:": "Precio:",
  "Price: {give} vs {get}": "Precio: {give} vs {get}",
@@ -2285,7 +2283,6 @@
  "RAP {rap}": "RAP {rap}",
  "RAP and Price": "RAP y Precio",
  "RAP and Value": "RAP y Valor",
- "RAP Diff.": "Dif. de RAP",
  "RAP difference": "Diferencia de RAP",
  "RAP on Profiles": "RAP en Perfiles",
  "RAP, RoUtility Value and price on every item in a trade, totals for each side, and the RAP, Value and price difference pills between the two sides.": "RAP, Valor de RoUtility y precio en cada objeto de un intercambio, totales de cada lado y las píldoras de diferencia de RAP, Valor y precio entre los dos lados.",
@@ -4291,5 +4288,7 @@
  "Protected: former Roblox staff": "Protegido: ex empleado de Roblox",
  "Star Creator": "Star Creator",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "Una estrella fugaz junto al nombre de los Roblox Star Creators, los miembros del programa Video Stars de Roblox, en perfiles, amigos y búsqueda.",
- "Roblox Star Creator": "Roblox Star Creator"
+ "Roblox Star Creator": "Roblox Star Creator",
+ "incl. RAP for unvalued": "incl. RAP de los sin valorar",
+ "Show under each item": "Mostrar debajo de cada artículo"
 }

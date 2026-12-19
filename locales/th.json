@@ -2091,10 +2091,8 @@
  "Price Chart in Your Currency": "กราฟราคาเป็นสกุลเงินของคุณ",
  "Price Chart Opens In": "เปิดกราฟราคาใน",
  "Price Data": "ข้อมูลราคา",
- "Price Diff.": "ส่วนต่างราคา",
  "Price difference": "ส่วนต่างราคา",
  "Price est.": "ราคาประมาณ",
- "Price Est.": "ราคาประมาณ",
  "Price on Profiles": "ราคาในโปรไฟล์",
  "Price:": "ราคา:",
  "Price: {give} vs {get}": "ราคา: {give} กับ {get}",
@@ -2157,7 +2155,6 @@
  "RAP {rap}": "RAP {rap}",
  "RAP and Price": "RAP และราคา",
  "RAP and Value": "RAP และมูลค่า",
- "RAP Diff.": "ส่วนต่าง RAP",
  "RAP difference": "ส่วนต่าง RAP",
  "RAP on Profiles": "RAP ในโปรไฟล์",
  "RAP, RoUtility Value and price on every item in a trade, totals for each side, and the RAP, Value and price difference pills between the two sides.": "RAP มูลค่า RoUtility และราคาของทุกไอเท็มในการเทรด ยอดรวมแต่ละฝั่ง และป้ายส่วนต่าง RAP มูลค่า และราคาระหว่างสองฝั่ง",
@@ -4128,5 +4125,7 @@
  "Protected: former Roblox staff": "ได้รับการคุ้มครอง: อดีตพนักงาน Roblox",
  "Star Creator": "Star Creator",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "ดาวตกข้างชื่อของ Roblox Star Creator ซึ่งเป็นสมาชิกโปรแกรม Video Stars ของ Roblox บนโปรไฟล์ เพื่อน และการค้นหา",
- "Roblox Star Creator": "Roblox Star Creator"
+ "Roblox Star Creator": "Roblox Star Creator",
+ "incl. RAP for unvalued": "รวม RAP ของไอเทมที่ยังไม่มีมูลค่า",
+ "Show under each item": "แสดงใต้ไอเทมแต่ละชิ้น"
 }

@@ -2475,10 +2475,8 @@
  "Price Chart in Your Currency": "График цены в твоей валюте",
  "Price Chart Opens In": "График цены открывается в",
  "Price Data": "Данные о ценах",
- "Price Diff.": "Разн. цены",
  "Price difference": "Разница в цене",
  "Price est.": "Оценка цены",
- "Price Est.": "Оценка цены",
  "Price on Profiles": "Цена в профилях",
  "Price:": "Цена:",
  "Price: {give} vs {get}": "Цена: {give} против {get}",
@@ -2541,7 +2539,6 @@
  "RAP {rap}": "RAP {rap}",
  "RAP and Price": "RAP и цена",
  "RAP and Value": "RAP и ценность",
- "RAP Diff.": "Разн. RAP",
  "RAP difference": "Разница в RAP",
  "RAP on Profiles": "RAP в профилях",
  "RAP, RoUtility Value and price on every item in a trade, totals for each side, and the RAP, Value and price difference pills between the two sides.": "RAP, ценность RoUtility и цена у каждого предмета в обмене, итоги каждой стороны и плашки разницы RAP, ценности и цены между сторонами.",
@@ -4617,5 +4614,7 @@
  "Protected: former Roblox staff": "Защищён: бывший сотрудник Roblox",
  "Star Creator": "Star Creator",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "Падающая звезда рядом с именами Roblox Star Creators, участников программы Video Stars от Roblox, в профилях, друзьях и поиске.",
- "Roblox Star Creator": "Roblox Star Creator"
+ "Roblox Star Creator": "Roblox Star Creator",
+ "incl. RAP for unvalued": "вкл. RAP для неоценённых",
+ "Show under each item": "Показывать под каждым предметом"
 }

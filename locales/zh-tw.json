@@ -2091,10 +2091,8 @@
  "Price Chart in Your Currency": "以你的貨幣顯示價格圖表",
  "Price Chart Opens In": "價格圖表開啟方式",
  "Price Data": "價格資料",
- "Price Diff.": "價差",
  "Price difference": "價格差額",
  "Price est.": "估價",
- "Price Est.": "估價",
  "Price on Profiles": "個人檔案上的價格",
  "Price:": "價格：",
  "Price: {give} vs {get}": "價格：{give} 對 {get}",
@@ -2157,7 +2155,6 @@
  "RAP {rap}": "RAP {rap}",
  "RAP and Price": "RAP 和價格",
  "RAP and Value": "RAP 和價值",
- "RAP Diff.": "RAP 差",
  "RAP difference": "RAP 差額",
  "RAP on Profiles": "個人檔案上的 RAP",
  "RAP, RoUtility Value and price on every item in a trade, totals for each side, and the RAP, Value and price difference pills between the two sides.": "交易中每件物品的 RAP、RoUtility 價值和價格，雙方的合計，以及雙方之間的 RAP、價值和價格差額標籤。",
@@ -4128,5 +4125,7 @@
  "Protected: former Roblox staff": "受保護：前 Roblox 員工",
  "Star Creator": "明星創作者",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "在 Roblox 明星創作者（Roblox Video Stars 計畫成員）的名字旁顯示流星，顯示於個人檔案、好友和搜尋中。",
- "Roblox Star Creator": "Roblox 明星創作者"
+ "Roblox Star Creator": "Roblox 明星創作者",
+ "incl. RAP for unvalued": "未估價物品以 RAP 計算",
+ "Show under each item": "在每個物品下方顯示"
 }

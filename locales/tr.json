@@ -2219,10 +2219,8 @@
  "Price Chart in Your Currency": "Senin para biriminde fiyat grafiği",
  "Price Chart Opens In": "Fiyat grafiğinin açılacağı yer",
  "Price Data": "Fiyat verisi",
- "Price Diff.": "Fiyat farkı",
  "Price difference": "Fiyat farkı",
  "Price est.": "Tahmini fiyat",
- "Price Est.": "Tahmini fiyat",
  "Price on Profiles": "Profillerde Fiyat",
  "Price:": "Fiyat:",
  "Price: {give} vs {get}": "Fiyat: {give} - {get}",
@@ -2285,7 +2283,6 @@
  "RAP {rap}": "RAP {rap}",
  "RAP and Price": "RAP ve Fiyat",
  "RAP and Value": "RAP ve Değer",
- "RAP Diff.": "RAP farkı",
  "RAP difference": "RAP farkı",
  "RAP on Profiles": "Profillerde RAP",
  "RAP, RoUtility Value and price on every item in a trade, totals for each side, and the RAP, Value and price difference pills between the two sides.": "Takastaki her eşyada RAP, RoUtility Değeri ve fiyat, her tarafın toplamı ve iki taraf arasındaki RAP, Değer ve fiyat fark hapları.",
@@ -4290,5 +4287,7 @@
  "Protected: former Roblox staff": "Korumalı: eski Roblox çalışanı",
  "Star Creator": "Star Creator",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "Roblox'un Video Stars programının üyeleri olan Roblox Star Creator'ların adlarının yanında bir kayan yıldız; profillerde, arkadaşlarda ve aramada.",
- "Roblox Star Creator": "Roblox Star Creator"
+ "Roblox Star Creator": "Roblox Star Creator",
+ "incl. RAP for unvalued": "değersizler için RAP dahil",
+ "Show under each item": "Her eşyanın altında göster"
 }

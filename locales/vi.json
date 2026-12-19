@@ -2091,10 +2091,8 @@
  "Price Chart in Your Currency": "Biểu đồ giá theo tiền tệ của bạn",
  "Price Chart Opens In": "Biểu đồ giá mở bằng",
  "Price Data": "Dữ liệu giá",
- "Price Diff.": "Chênh lệch giá",
  "Price difference": "Chênh lệch giá",
  "Price est.": "Giá ước tính",
- "Price Est.": "Giá ước tính",
  "Price on Profiles": "Giá trên Hồ Sơ",
  "Price:": "Giá:",
  "Price: {give} vs {get}": "Giá: {give} so với {get}",
@@ -2157,7 +2155,6 @@
  "RAP {rap}": "RAP {rap}",
  "RAP and Price": "RAP và Giá",
  "RAP and Value": "RAP và Giá Trị",
- "RAP Diff.": "Chênh lệch RAP",
  "RAP difference": "Chênh lệch RAP",
  "RAP on Profiles": "RAP trên Hồ Sơ",
  "RAP, RoUtility Value and price on every item in a trade, totals for each side, and the RAP, Value and price difference pills between the two sides.": "RAP, Giá trị RoUtility và giá của mọi vật phẩm trong giao dịch, tổng mỗi bên, và các nhãn chênh lệch RAP, Giá trị và giá giữa hai bên.",
@@ -4128,5 +4125,7 @@
  "Protected: former Roblox staff": "Được bảo vệ: cựu nhân viên Roblox",
  "Star Creator": "Star Creator",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "Một ngôi sao băng bên cạnh tên của Roblox Star Creator, thành viên chương trình Video Stars của Roblox, trên hồ sơ, bạn bè và tìm kiếm.",
- "Roblox Star Creator": "Roblox Star Creator"
+ "Roblox Star Creator": "Roblox Star Creator",
+ "incl. RAP for unvalued": "gồm RAP cho món chưa định giá",
+ "Show under each item": "Hiện dưới mỗi vật phẩm"
 }

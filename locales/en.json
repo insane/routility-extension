@@ -2445,10 +2445,8 @@
  "Price Chart in Your Currency": "Price Chart in Your Currency",
  "Price Chart Opens In": "Price Chart Opens In",
  "Price Data": "Price Data",
- "Price Diff.": "Price Diff.",
  "Price difference": "Price difference",
  "Price est.": "Price est.",
- "Price Est.": "Price Est.",
  "Price High to Low": "Price High to Low",
  "Price Low to High": "Price Low to High",
  "Price on Profiles": "Price on Profiles",
@@ -2521,7 +2519,6 @@
  "RAP {rap}": "RAP {rap}",
  "RAP and Price": "RAP and Price",
  "RAP and Value": "RAP and Value",
- "RAP Diff.": "RAP Diff.",
  "RAP difference": "RAP difference",
  "RAP on Profiles": "RAP on Profiles",
  "RAP, RoUtility Value and price on every item in a trade, totals for each side, and the RAP, Value and price difference pills between the two sides.": "RAP, RoUtility Value and price on every item in a trade, totals for each side, and the RAP, Value and price difference pills between the two sides.",
@@ -4291,5 +4288,7 @@
  "Protected: former Roblox staff": "Protected: former Roblox staff",
  "Star Creator": "Star Creator",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.",
- "Roblox Star Creator": "Roblox Star Creator"
+ "Roblox Star Creator": "Roblox Star Creator",
+ "incl. RAP for unvalued": "incl. RAP for unvalued",
+ "Show under each item": "Show under each item"
 }

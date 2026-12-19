@@ -2091,10 +2091,8 @@
  "Price Chart in Your Currency": "Grafik Harga dalam Mata Uangmu",
  "Price Chart Opens In": "Grafik Harga Dibuka Dalam",
  "Price Data": "Data Harga",
- "Price Diff.": "Selisih Harga",
  "Price difference": "Selisih harga",
  "Price est.": "Perk. harga",
- "Price Est.": "Perk. Harga",
  "Price on Profiles": "Harga di Profil",
  "Price:": "Harga:",
  "Price: {give} vs {get}": "Harga: {give} vs {get}",
@@ -2157,7 +2155,6 @@
  "RAP {rap}": "RAP {rap}",
  "RAP and Price": "RAP dan Harga",
  "RAP and Value": "RAP dan Nilai",
- "RAP Diff.": "Selisih RAP",
  "RAP difference": "Selisih RAP",
  "RAP on Profiles": "RAP di Profil",
  "RAP, RoUtility Value and price on every item in a trade, totals for each side, and the RAP, Value and price difference pills between the two sides.": "RAP, Nilai RoUtility, dan harga di setiap item dalam trade, total tiap sisi, serta pil selisih RAP, Nilai, dan harga di antara kedua sisi.",
@@ -4128,5 +4125,7 @@
  "Protected: former Roblox staff": "Dilindungi: mantan staf Roblox",
  "Star Creator": "Star Creator",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "Bintang jatuh di samping nama Roblox Star Creator, anggota program Video Stars Roblox, di profil, teman, dan pencarian.",
- "Roblox Star Creator": "Roblox Star Creator"
+ "Roblox Star Creator": "Roblox Star Creator",
+ "incl. RAP for unvalued": "termasuk RAP untuk yang belum dinilai",
+ "Show under each item": "Tampilkan di bawah setiap item"
 }

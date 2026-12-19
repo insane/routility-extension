@@ -2091,10 +2091,8 @@
  "Price Chart in Your Currency": "내 통화 가격 차트",
  "Price Chart Opens In": "가격 차트 열기 위치",
  "Price Data": "가격 데이터",
- "Price Diff.": "가격 차이",
  "Price difference": "가격 차이",
  "Price est.": "예상 가격",
- "Price Est.": "예상 가격",
  "Price on Profiles": "프로필의 가격",
  "Price:": "가격:",
  "Price: {give} vs {get}": "가격: {give} 대 {get}",
@@ -2157,7 +2155,6 @@
  "RAP {rap}": "RAP {rap}",
  "RAP and Price": "RAP와 가격",
  "RAP and Value": "RAP와 가치",
- "RAP Diff.": "RAP 차이",
  "RAP difference": "RAP 차이",
  "RAP on Profiles": "프로필의 RAP",
  "RAP, RoUtility Value and price on every item in a trade, totals for each side, and the RAP, Value and price difference pills between the two sides.": "거래의 모든 아이템에 RAP, RoUtility 가치, 가격을 표시하고, 양쪽 합계와 RAP, 가치, 가격 차이 알약을 보여 줘요.",
@@ -4128,5 +4125,7 @@
  "Protected: former Roblox staff": "보호됨: 전 Roblox 직원",
  "Star Creator": "스타 크리에이터",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "Roblox Video Stars 프로그램 멤버인 Roblox 스타 크리에이터의 이름 옆에 별똥별을 표시합니다. 프로필, 친구, 검색에 표시됩니다.",
- "Roblox Star Creator": "Roblox 스타 크리에이터"
+ "Roblox Star Creator": "Roblox 스타 크리에이터",
+ "incl. RAP for unvalued": "미평가 아이템은 RAP 포함",
+ "Show under each item": "각 아이템 아래에 표시"
 }
