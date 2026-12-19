@@ -7,6 +7,17 @@
   },
   "releases": [
     {
+      "version": "1.6.4",
+      "date": "2026-12-20",
+      "summary": "The Trade Calculator's image now looks like the one on routility.io, with each side's value on it.",
+      "changes": [
+        { "type": "new", "text": "Trade Calculator: choose to show the name, value or price under each item in the image, and it remembers your pick." },
+        { "type": "improved", "text": "Trade Calculator: the Screenshot image matches the one on routility.io, with each side's value, the value difference and a red or green verdict bar." },
+        { "type": "fixed", "text": "Friends (Home): the last friend in the row is no longer cut off at some window sizes." },
+        { "type": "fixed", "text": "Liquid Glass: the square panels on item and inventory pages have round corners, and doubled glass panels are gone." }
+      ]
+    },
+    {
       "version": "1.6.3",
       "date": "2026-12-19",
       "summary": "UAIDs show on completed and closed trades, and RoUtility's item links go straight to the catalog page.",

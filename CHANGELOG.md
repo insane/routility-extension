@@ -7,6 +7,29 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.6.4 (December 20, 2026)
+
+The Trade Calculator's image now looks like the one on routility.io, with each side's value on it.
+
+**New**
+
+```diff
++ Trade Calculator: choose to show the name, value or price under each item in the image, and it remembers your pick.
+```
+
+**Improved**
+
+```diff
++ Trade Calculator: the Screenshot image matches the one on routility.io, with each side's value, the value difference and a red or green verdict bar.
+```
+
+**Fixed**
+
+```diff
+- Friends (Home): the last friend in the row is no longer cut off at some window sizes.
+- Liquid Glass: the square panels on item and inventory pages have round corners, and doubled glass panels are gone.
+```
+
 ## 1.6.3 (December 19, 2026)
 
 UAIDs show on completed and closed trades, and RoUtility's item links go straight to the catalog page.
