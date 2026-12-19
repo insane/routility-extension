@@ -5935,6 +5935,15 @@ li.avatar-card[data-routility-revealed="pending"] .avatar-card-caption::before {
   animation: routility-sk-pulse 1.2s ease-in-out infinite;
 }
 
+html:not(.routility-2017) .friends-carousel-list-container > div {
+  min-width: 0;
+}
+
+html:not(.routility-2017) .friends-carousel-list-container > div > .friends-carousel-tile {
+  margin-left: 0;
+  margin-right: 0;
+}
+
 [data-testid="friends-carousel-tile-labels"] .routility-admin-badge,
 .routility-friend-name-row .routility-admin-badge,
 .friends-carousel-tile-name .routility-admin-badge {
