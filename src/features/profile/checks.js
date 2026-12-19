@@ -356,6 +356,18 @@
     else box.insertBefore(own, box.querySelector(':scope > .routility-user-badge, :scope > .icon-regular-roblox-plus, :scope > span:not(.routility-injected)'));
   }
 
+  function placeAdmin(box, on) {
+    const own = box.querySelector(':scope > .routility-admin-made');
+    if (!on) return own?.remove();
+    if (own) return;
+    const icon = el('span', 'routility-injected routility-admin-made grow-0 shrink-0 basis-auto icon icon-filled-tilt size-[var(--icon-size-large)] content-system-contrast');
+    icon.setAttribute('role', 'img');
+    icon.setAttribute('aria-label', lt('Roblox admin'));
+    const check = box.querySelector(':scope > .routility-check-made');
+    if (check) check.after(icon);
+    else box.insertBefore(icon, box.querySelector(':scope > .routility-user-badge, :scope > .routility-name-holder'));
+  }
+
   function paintGroup(name) {
     const m = shown(groupMark);
     const img = name.querySelector('[data-rblx-verified-badge-icon] img');
@@ -414,11 +426,14 @@
         if (!scope) continue;
         if ([...scope.querySelectorAll('.icon-filled-verified-backplate')].some(p => !p.parentElement.classList.contains('routility-check-made'))) {
           scope.querySelector('.routility-check-made')?.remove();
+          placeAdmin(scope, false);
           continue;
         }
-        const m = shown(markFor(page[1], false));
+        const raw = markFor(page[1], false);
+        const m = shown(raw);
         if (scope === classic) place(scope, m, madeFont);
         else place(scope, m, madeFont, name);
+        placeAdmin(scope, !!raw && raw.k === 'grey' && !scope.querySelector('.icon-filled-tilt:not(.routility-admin-made)'));
       }
     }
     if (groupName) {
@@ -480,7 +495,7 @@
 
   function draw() {
     if (!opts) return;
-    if (opts.gold || opts.grey) run();
+    if (marks && (opts.gold || opts.grey)) run();
     runStars();
   }
 
