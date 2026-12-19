@@ -7,6 +7,15 @@
   },
   "releases": [
     {
+      "version": "1.6.3",
+      "date": "2026-12-19",
+      "summary": "UAIDs show on completed and closed trades, and RoUtility's item links go straight to the catalog page.",
+      "changes": [
+        { "type": "improved", "text": "Trades: the open button on items and RoUtility's other item links go straight to the item's page in the RoUtility catalog." },
+        { "type": "fixed", "text": "UAID (Trades): hovering an item in a completed or closed trade shows its UAID, and it's always that exact copy's." }
+      ]
+    },
+    {
       "version": "1.6.2",
       "date": "2026-12-19",
       "summary": "More polish for see-through themes like Liquid Glass: glass notifications and settings, light edges on cards and rounder pictures.",

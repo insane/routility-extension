@@ -7,6 +7,22 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.6.3 (December 19, 2026)
+
+UAIDs show on completed and closed trades, and RoUtility's item links go straight to the catalog page.
+
+**Improved**
+
+```diff
++ Trades: the open button on items and RoUtility's other item links go straight to the item's page in the RoUtility catalog.
+```
+
+**Fixed**
+
+```diff
+- UAID (Trades): hovering an item in a completed or closed trade shows its UAID, and it's always that exact copy's.
+```
+
 ## 1.6.2 (December 19, 2026)
 
 More polish for see-through themes like Liquid Glass: glass notifications and settings, light edges on cards and rounder pictures.
