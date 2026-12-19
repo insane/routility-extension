@@ -19,6 +19,24 @@
     return null;
   }
 
+  function tradeOf(card) {
+    const key = Object.keys(card).find(k => k.startsWith('__reactFiber'));
+    let f = key ? card[key] : null;
+    for (let i = 0; f && i < 14; i++, f = f.return) {
+      const t = f.memoizedProps && f.memoizedProps.trade;
+      if (t && t.participantAOffer && t.participantBOffer) return t;
+    }
+    return null;
+  }
+
+  function holders(card, owner) {
+    const t = tradeOf(card);
+    if (!t || /^(open|inbound|outbound)$/i.test(t.status || '')) return { ids: [owner], exact: false };
+    const other = [t.participantAOffer, t.participantBOffer].map(o => o.user?.id).find(id => Number(id) > 0 && String(id) !== String(owner));
+    const ids = /^completed$/i.test(t.status || '') ? [other, owner] : [owner, other];
+    return { ids: ids.filter(id => Number(id) > 0), exact: true };
+  }
+
   document.addEventListener('mouseover', (e) => {
     const card = e.target && e.target.closest ? e.target.closest(CARD) : null;
     if (!card) return;
@@ -29,7 +47,10 @@
       return;
     }
     li.dataset.rtInst = hit.item.collectibleItemInstanceId;
-    li.dataset.rtOwner = String(hit.owner);
+    const now = holders(card, hit.owner);
+    li.dataset.rtOwner = now.ids.join(',');
+    if (now.exact) li.dataset.rtExact = '1';
+    else delete li.dataset.rtExact;
     li.dataset.rtAsset = String(hit.item.itemTarget.targetId);
   }, true);
 })();

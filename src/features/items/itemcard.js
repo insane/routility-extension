@@ -45,12 +45,20 @@
     }
   }
 
-  async function findUaid(owner, asset, inst) {
+  async function findUaid(owners, asset, inst, exact) {
+    for (const owner of owners) {
+      const v = await findWith(owner, asset, inst, exact);
+      if (v) return v;
+    }
+    return null;
+  }
+
+  async function findWith(owner, asset, inst, exact) {
+    if (found.has(inst)) return found.get(inst);
     const list = await getJson(`https://inventory.roblox.com/v1/users/${owner}/items/Asset/${asset}`);
     const copies = (list && list.data) || [];
-    if (copies.length === 1) return String(copies[0].instanceId);
     if (!copies.length) return null;
-    if (found.has(inst)) return found.get(inst);
+    if (copies.length === 1 && !exact) return String(copies[0].instanceId);
     if (!typeOf.has(asset)) typeOf.set(asset, getJson(`https://economy.roblox.com/v2/assets/${asset}/details`).then(d => d && d.AssetTypeId));
     const type = await typeOf.get(asset);
     if (!type) return null;
@@ -71,7 +79,7 @@
     const inst = tag && tag.dataset.rtInst;
     if (!inst) return null;
     if (!uaids.has(inst)) {
-      const job = findUaid(tag.dataset.rtOwner, tag.dataset.rtAsset, inst);
+      const job = findUaid(tag.dataset.rtOwner.split(','), tag.dataset.rtAsset, inst, tag.dataset.rtExact === '1');
       uaids.set(inst, job);
       job.then(v => { if (!v && uaids.get(inst) === job) uaids.delete(inst); });
     }
