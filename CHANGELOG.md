@@ -23,6 +23,7 @@ UAIDs show on completed and closed trades, and RoUtility's item links go straigh
 - UAID (Trades): hovering an item in a completed or closed trade shows its UAID, and it's always that exact copy's.
 - Liquid Glass: profiles no longer show a square behind the avatar or an extra glass edge around the bio and worn items, and the avatar editor lost its square edge.
 - Admin logo: Roblox admins keep it on their profile when Roblox's own profile header fails to load.
+- Communities: RoUtility's labels under a community's name no longer get stuck reloading when Roblox's load late.
 ```
 
 ## 1.6.2 (December 19, 2026)

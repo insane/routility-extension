@@ -107,7 +107,7 @@
   }
 
   function pillClass() {
-    const native = document.querySelector('.profile-insights-container .profile-insight-pill-button');
+    const native = document.querySelector('.profile-insights-container .profile-insight-pill-button:not(.routility-injected)');
     return native ? native.className : 'flex items-center bg-surface-300 radius-circle text-caption-medium padding-x-medium padding-y-xsmall cursor-pointer profile-insight-pill-button';
   }
 

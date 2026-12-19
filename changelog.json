@@ -14,7 +14,8 @@
         { "type": "improved", "text": "Trades: the open button on items and RoUtility's other item links go straight to the item's page in the RoUtility catalog." },
         { "type": "fixed", "text": "UAID (Trades): hovering an item in a completed or closed trade shows its UAID, and it's always that exact copy's." },
         { "type": "fixed", "text": "Liquid Glass: profiles no longer show a square behind the avatar or an extra glass edge around the bio and worn items, and the avatar editor lost its square edge." },
-        { "type": "fixed", "text": "Admin logo: Roblox admins keep it on their profile when Roblox's own profile header fails to load." }
+        { "type": "fixed", "text": "Admin logo: Roblox admins keep it on their profile when Roblox's own profile header fails to load." },
+        { "type": "fixed", "text": "Communities: RoUtility's labels under a community's name no longer get stuck reloading when Roblox's load late." }
       ]
     },
     {
