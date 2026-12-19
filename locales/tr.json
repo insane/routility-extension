@@ -2056,7 +2056,7 @@
  "Open {page} once and its sections show up here.": "{page} sayfasını bir kez aç, bölümleri burada görünsün.",
  "Open asset {id}": "{id} varlığını aç",
  "Open in {tab}": "{tab} içinde aç",
- "Open in a new tab": "Yeni sekmede aç",
+ "Open on RoUtility": "RoUtility’de aç",
  "Open in Store": "Mağaza'da aç",
  "Open in Trade Calculator": "Takas hesaplayıcısında aç",
  "Open Link": "Bağlantıyı aç",

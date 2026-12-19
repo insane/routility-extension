@@ -1928,7 +1928,7 @@
  "Open {page} once and its sections show up here.": "{page}을(를) 한 번 열면 그 섹션이 여기에 표시됩니다.",
  "Open asset {id}": "에셋 {id} 열기",
  "Open in {tab}": "{tab}에서 열기",
- "Open in a new tab": "새 탭에서 열기",
+ "Open on RoUtility": "RoUtility에서 열기",
  "Open in Store": "스토어에서 열기",
  "Open in Trade Calculator": "거래 계산기에서 열기",
  "Open Link": "링크 열기",

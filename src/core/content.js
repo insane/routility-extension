@@ -28,7 +28,7 @@
 
   function usdLine(item) {
     const line = el('a', 'item-price-value icon-text-wrapper clearfix icon-robux-price-container routility-injected routility-usd');
-    line.href = `https://routility.io/items/${item.id}`;
+    line.href = `https://routility.io/catalog/${item.id}`;
     line.target = '_blank';
     line.rel = 'noopener';
     line.appendChild(window.RoUtilityUI.usdIcon('routility-logo'));

@@ -350,7 +350,7 @@
     const show = () => {
       const it = items[s.index];
       sub.textContent = modal.classList.contains('routility-it-ov') ? '' : it.name || '';
-      ext.href = `https://routility.io/items/${it.id}`;
+      ext.href = `https://routility.io/catalog/${it.id}`;
       s.page = 0;
       s.token++;
       list.textContent = '';

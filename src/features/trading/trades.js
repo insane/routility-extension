@@ -134,7 +134,7 @@
     const link = card.querySelector('a[href*="/catalog/"], a[href*="/bundles/"]');
     if (!thumb || !link) return;
     const id = link.getAttribute('href').match(/\/catalog\/(\d+)/)?.[1] || (price && price.id);
-    const href = id ? `https://routility.io/items/${id}` : link.href;
+    const href = id ? `https://routility.io/catalog/${id}` : link.href;
     let b = thumb.querySelector(':scope > .routility-open-item');
     if (b && b.dataset.href === href) return;
     b?.remove();
@@ -142,8 +142,8 @@
     b.setAttribute('role', 'link');
     b.tabIndex = 0;
     b.dataset.href = href;
-    b.setAttribute('aria-label', lt('Open in a new tab'));
-    b.dataset.rtTip = lt('Open in a new tab');
+    b.setAttribute('aria-label', lt('Open on RoUtility'));
+    b.dataset.rtTip = lt('Open on RoUtility');
     b.innerHTML = OPEN_SVG;
     const stop = (e) => { e.preventDefault(); e.stopPropagation(); };
     for (const type of ['pointerdown', 'mousedown', 'mouseup']) b.addEventListener(type, (e) => e.stopPropagation(), true);
