@@ -7,6 +7,23 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.6.5 (December 21, 2026)
+
+Protected accounts get a shield on their profile instead of a gold check, and Roblox's blue badge stays blue.
+
+**Improved**
+
+```diff
++ Protected Shield: accounts Roblox protects get Roblox's shield icon after their name on their profile, next to the blue check, instead of a gold check. Hover it to see why.
++ Protected Shield: Home, search and friend lists keep Roblox's blue check as it is, so profiles load fewer checks.
+```
+
+**Fixed**
+
+```diff
+- Grey Check (Home): Roblox admins without a blue check get the grey check in the friends row too.
+```
+
 ## 1.6.4 (December 20, 2026)
 
 The Trade Calculator's image now looks like the one on routility.io, with each side's value on it.

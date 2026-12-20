@@ -7,6 +7,16 @@
   },
   "releases": [
     {
+      "version": "1.6.5",
+      "date": "2026-12-21",
+      "summary": "Protected accounts get a shield on their profile instead of a gold check, and Roblox's blue badge stays blue.",
+      "changes": [
+        { "type": "improved", "text": "Protected Shield: accounts Roblox protects get Roblox's shield icon after their name on their profile, next to the blue check, instead of a gold check. Hover it to see why." },
+        { "type": "improved", "text": "Protected Shield: Home, search and friend lists keep Roblox's blue check as it is, so profiles load fewer checks." },
+        { "type": "fixed", "text": "Grey Check (Home): Roblox admins without a blue check get the grey check in the friends row too." }
+      ]
+    },
+    {
       "version": "1.6.4",
       "date": "2026-12-20",
       "summary": "The Trade Calculator's image now looks like the one on routility.io, with each side's value on it.",
