@@ -7,6 +7,17 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.6.6 (December 21, 2026)
+
+The grey check and the gold check on communities are gone, so names look the way Roblox shows them.
+
+**Improved**
+
+```diff
++ Name Badges: Roblox admins and Roblox's own accounts no longer get a grey check, and community pages no longer get a grey or gold check. The Grey Check setting is gone.
++ Admin Badge: Roblox admins still get Roblox's admin logo on their profile, and it now follows the Admin Badge setting.
+```
+
 ## 1.6.5 (December 20, 2026)
 
 Protected accounts get a shield on their profile instead of a gold check, and Roblox's blue badge stays blue.
