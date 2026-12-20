@@ -4112,14 +4112,9 @@
  "days": {"other": "天"},
  "across {n} games": {"other": "来自 {n} 个游戏"},
  "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "“你玩得最多”旁边的 Wrapped 按钮，用幻灯片回顾你的一年：你的徽章、热门游戏、Roblox 性格、花费的 Robux、交易和好友，最后生成一张可以分享的图片。",
- "Grey Check": "灰色认证",
- "A grey check next to accounts and communities run by Roblox, like Roblox admins and Roblox’s own communities, the way official accounts are marked on other sites. Hover it to see why.": "在由 Roblox 运营的账号和社群旁显示灰色勾号，例如 Roblox 管理员和 Roblox 自己的社群，就像其他网站标记官方账号一样。悬停即可查看原因。",
- "Official: run by Roblox": "官方：由 Roblox 运营",
- "Official: Roblox admin": "官方：Roblox 管理员",
  "Protected: {program}": "受保护：{program}",
  "Protected: owns {game}": "受保护：拥有 {game}",
  "Protected account": "受保护账号",
- "Licensed: an official brand community on Roblox": "授权：Roblox 上的官方品牌社群",
  "Protected: former Roblox staff": "受保护：前 Roblox 员工",
  "Star Creator": "明星创作者",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "在 Roblox 明星创作者（Roblox Video Stars 计划成员）的名字旁显示流星，显示在个人资料、好友和搜索中。",
@@ -4127,5 +4122,5 @@
  "incl. RAP for unvalued": "未估价物品按 RAP 计算",
  "Show under each item": "在每个物品下方显示",
  "Protected Shield": "保护盾牌",
- "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Licensed brand communities get a gold check on their community page. Hover it to see why.": "在 Roblox 保护的账号的个人资料中，名字后面会显示一个盾牌，如果有蓝色勾号则显示在其旁边。RoUtility 会检查 Roblox 是否禁止将其用户名用作显示名称，这正是 Roblox 保护名称的方式。Official Group of Roblox、Video Stars、Roblox Interns、Community Feedback Program 和 Community Safety Council 的成员也会获得。授权品牌社群会在社群页面显示金色勾号。将鼠标悬停可查看原因。"
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "在 Roblox 保护的账号的个人资料中，名字后面会显示一个盾牌，如果有蓝色勾号则显示在其旁边。RoUtility 会检查 Roblox 是否禁止将其用户名用作显示名称，这正是 Roblox 保护名称的方式。Official Group of Roblox、Video Stars、Roblox Interns、Community Feedback Program 和 Community Safety Council 的成员也会获得。将鼠标悬停可查看原因。"
 }

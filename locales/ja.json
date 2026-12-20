@@ -4112,14 +4112,9 @@
  "days": {"other": "日"},
  "across {n} games": {"other": "{n}個のゲームで"},
  "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "「よく遊んだゲーム」の横に表示されるWrappedボタンで、1年をスライドショーで振り返れます。バッジ、よく遊んだゲーム、Robloxタイプ、使ったRobux、トレード、フレンドを見て、最後にシェアできる画像が出ます。",
- "Grey Check": "グレーチェック",
- "A grey check next to accounts and communities run by Roblox, like Roblox admins and Roblox’s own communities, the way official accounts are marked on other sites. Hover it to see why.": "Roblox admin や Roblox 自身のコミュニティなど、Roblox が運営するアカウントとコミュニティの横にグレーのチェックを表示します。ほかのサイトの公式アカウントの表示と同じです。カーソルを合わせると理由が表示されます。",
- "Official: run by Roblox": "公式：Roblox が運営",
- "Official: Roblox admin": "公式：Roblox admin",
  "Protected: {program}": "保護：{program}",
  "Protected: owns {game}": "保護：{game} のオーナー",
  "Protected account": "保護されたアカウント",
- "Licensed: an official brand community on Roblox": "ライセンス：Roblox 上の公式ブランドコミュニティ",
  "Protected: former Roblox staff": "保護：元 Roblox スタッフ",
  "Star Creator": "スタークリエイター",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "Roblox Star Creator（RobloxのVideo Starsプログラムのメンバー）の名前の横に流れ星を表示します。プロフィール、フレンド、検索で表示されます。",
@@ -4127,5 +4122,5 @@
  "incl. RAP for unvalued": "未評価はRAPで計算",
  "Show under each item": "各アイテムの下に表示",
  "Protected Shield": "保護シールド",
- "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Licensed brand communities get a gold check on their community page. Hover it to see why.": "Robloxが保護しているアカウントのプロフィールで、名前の後ろ（青いチェックがあればその隣）に盾を表示します。RoUtilityは、そのユーザー名がRobloxで表示名として使えないようブロックされているかを確認します。これがRobloxの名前の保護の仕組みです。Official Group of Roblox、Video Stars、Roblox Interns、Community Feedback Program、Community Safety Councilのメンバーにも付きます。ライセンスを受けたブランドコミュニティには、コミュニティページで金のチェックが付きます。カーソルを合わせると理由が表示されます。"
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "Robloxが保護しているアカウントのプロフィールで、名前の後ろ（青いチェックがあればその隣）に盾を表示します。RoUtilityは、そのユーザー名がRobloxで表示名として使えないようブロックされているかを確認します。これがRobloxの名前の保護の仕組みです。Official Group of Roblox、Video Stars、Roblox Interns、Community Feedback Program、Community Safety Councilのメンバーにも付きます。カーソルを合わせると理由が表示されます。"
 }

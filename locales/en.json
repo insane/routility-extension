@@ -4275,14 +4275,9 @@
  "days": {"one": "day", "other": "days"},
  "across {n} games": {"one": "across {n} game", "other": "across {n} games"},
  "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.",
- "Grey Check": "Grey Check",
- "A grey check next to accounts and communities run by Roblox, like Roblox admins and Roblox’s own communities, the way official accounts are marked on other sites. Hover it to see why.": "A grey check next to accounts and communities run by Roblox, like Roblox admins and Roblox’s own communities, the way official accounts are marked on other sites. Hover it to see why.",
- "Official: run by Roblox": "Official: run by Roblox",
- "Official: Roblox admin": "Official: Roblox admin",
  "Protected: {program}": "Protected: {program}",
  "Protected: owns {game}": "Protected: owns {game}",
  "Protected account": "Protected account",
- "Licensed: an official brand community on Roblox": "Licensed: an official brand community on Roblox",
  "Protected: former Roblox staff": "Protected: former Roblox staff",
  "Star Creator": "Star Creator",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.",
@@ -4290,5 +4285,5 @@
  "incl. RAP for unvalued": "incl. RAP for unvalued",
  "Show under each item": "Show under each item",
  "Protected Shield": "Protected Shield",
- "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Licensed brand communities get a gold check on their community page. Hover it to see why.": "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Licensed brand communities get a gold check on their community page. Hover it to see why."
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why."
 }

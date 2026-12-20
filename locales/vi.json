@@ -4112,14 +4112,9 @@
  "days": {"other": "ngày"},
  "across {n} games": {"other": "trong {n} game"},
  "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "Nút Wrapped cạnh Chơi nhiều nhất, trình chiếu năm của bạn dưới dạng slideshow: huy hiệu, game hàng đầu, tính cách Roblox, Robux đã tiêu, giao dịch và bạn bè, kết thúc bằng một hình ảnh bạn có thể chia sẻ.",
- "Grey Check": "Dấu tích xám",
- "A grey check next to accounts and communities run by Roblox, like Roblox admins and Roblox’s own communities, the way official accounts are marked on other sites. Hover it to see why.": "Dấu tích xám cạnh các tài khoản và cộng đồng do Roblox điều hành, như quản trị viên Roblox và các cộng đồng của chính Roblox, giống cách tài khoản chính thức được đánh dấu trên các trang khác. Di chuột vào để xem lý do.",
- "Official: run by Roblox": "Chính thức: do Roblox điều hành",
- "Official: Roblox admin": "Chính thức: quản trị viên Roblox",
  "Protected: {program}": "Được bảo vệ: {program}",
  "Protected: owns {game}": "Được bảo vệ: sở hữu {game}",
  "Protected account": "Tài khoản được bảo vệ",
- "Licensed: an official brand community on Roblox": "Được cấp phép: cộng đồng thương hiệu chính thức trên Roblox",
  "Protected: former Roblox staff": "Được bảo vệ: cựu nhân viên Roblox",
  "Star Creator": "Star Creator",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "Một ngôi sao băng bên cạnh tên của Roblox Star Creator, thành viên chương trình Video Stars của Roblox, trên hồ sơ, bạn bè và tìm kiếm.",
@@ -4127,5 +4122,5 @@
  "incl. RAP for unvalued": "gồm RAP cho món chưa định giá",
  "Show under each item": "Hiện dưới mỗi vật phẩm",
  "Protected Shield": "Khiên bảo vệ",
- "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Licensed brand communities get a gold check on their community page. Hover it to see why.": "Một tấm khiên sau tên trên trang cá nhân của các tài khoản được Roblox bảo vệ, cạnh dấu tích xanh nếu họ có. RoUtility kiểm tra xem Roblox có chặn dùng tên người dùng của họ làm tên hiển thị không, đó là cách Roblox bảo vệ tên. Thành viên của Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program và Community Safety Council cũng có. Các cộng đồng thương hiệu được cấp phép có dấu tích vàng trên trang cộng đồng. Di chuột lên để xem lý do."
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "Một tấm khiên sau tên trên trang cá nhân của các tài khoản được Roblox bảo vệ, cạnh dấu tích xanh nếu họ có. RoUtility kiểm tra xem Roblox có chặn dùng tên người dùng của họ làm tên hiển thị không, đó là cách Roblox bảo vệ tên. Thành viên của Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program và Community Safety Council cũng có. Di chuột lên để xem lý do."
 }

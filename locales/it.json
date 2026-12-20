@@ -4275,14 +4275,9 @@
  "days": {"one": "giorno", "other": "giorni"},
  "across {n} games": {"one": "in {n} gioco", "other": "in {n} giochi"},
  "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "Un pulsante Wrapped accanto a I più giocati che mostra il tuo anno come una presentazione: i tuoi badge, i giochi preferiti, la tua personalità su Roblox, i Robux spesi, gli scambi e gli amici, con un’immagine da condividere alla fine.",
- "Grey Check": "Spunta grigia",
- "A grey check next to accounts and communities run by Roblox, like Roblox admins and Roblox’s own communities, the way official accounts are marked on other sites. Hover it to see why.": "Una spunta grigia accanto ad account e community gestiti da Roblox, come gli admin di Roblox e le community di Roblox, come vengono segnati gli account ufficiali su altri siti. Passaci sopra per vedere il motivo.",
- "Official: run by Roblox": "Ufficiale: gestito da Roblox",
- "Official: Roblox admin": "Ufficiale: admin di Roblox",
  "Protected: {program}": "Protetto: {program}",
  "Protected: owns {game}": "Protetto: possiede {game}",
  "Protected account": "Account protetto",
- "Licensed: an official brand community on Roblox": "Con licenza: una community ufficiale di un marchio su Roblox",
  "Protected: former Roblox staff": "Protetto: ex staff di Roblox",
  "Star Creator": "Star Creator",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "Una stella cadente accanto al nome dei Roblox Star Creator, i membri del programma Video Stars di Roblox, su profili, amici e ricerca.",
@@ -4290,5 +4285,5 @@
  "incl. RAP for unvalued": "incl. RAP per i non valutati",
  "Show under each item": "Mostra sotto ogni oggetto",
  "Protected Shield": "Scudo di protezione",
- "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Licensed brand communities get a gold check on their community page. Hover it to see why.": "Uno scudo dopo il nome sul profilo degli account che Roblox protegge, accanto alla spunta blu se ce l'hanno. RoUtility controlla se Roblox impedisce di usare il loro nome utente come nome visualizzato, che è il modo in cui protegge i nomi. Lo ricevono anche i membri di Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program e Community Safety Council. Le community di marchi con licenza hanno una spunta dorata sulla pagina della community. Passaci sopra per vedere il motivo."
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "Uno scudo dopo il nome sul profilo degli account che Roblox protegge, accanto alla spunta blu se ce l'hanno. RoUtility controlla se Roblox impedisce di usare il loro nome utente come nome visualizzato, che è il modo in cui protegge i nomi. Lo ricevono anche i membri di Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program e Community Safety Council. Passaci sopra per vedere il motivo."
 }

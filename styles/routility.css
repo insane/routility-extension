@@ -12871,73 +12871,13 @@ html.routility-classic-verified :has(> .icon-filled-verified-backplate) {
   margin-inline: 0.12em;
 }
 
-.routility-check-gold > .icon-filled-verified-backplate {
-  color: #F5B700 !important;
-}
-
-.routility-check-grey > .icon-filled-verified-backplate {
-  color: #8A94A3 !important;
-}
-
-html.routility-classic-verified .routility-check-gold > .icon-filled-verified-backplate {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3CclipPath id='c'%3E%3Crect width='28' height='28'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='5.88818' width='22.89' height='22.89' transform='rotate(15 5.88818 0)' fill='%23F5B700'/%3E%3Cpath d='M20.543 8.7508l.006.006c.601.601.601 1.575 0 2.176l-8.732 8.732-4.367-4.368c-.6-.601-.6-1.575 0-2.175l.007-.007c.601-.601 1.574-.601 2.176 0l2.184 2.185 6.55-6.549c.601-.601 1.575-.601 2.176 0z' fill='white'/%3E%3C/g%3E%3C/svg%3E") !important;
-}
-
-html.routility-classic-verified .routility-check-grey > .icon-filled-verified-backplate {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3CclipPath id='c'%3E%3Crect width='28' height='28'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='5.88818' width='22.89' height='22.89' transform='rotate(15 5.88818 0)' fill='%238A94A3'/%3E%3Cpath d='M20.543 8.7508l.006.006c.601.601.601 1.575 0 2.176l-8.732 8.732-4.367-4.368c-.6-.601-.6-1.575 0-2.175l.007-.007c.601-.601 1.574-.601 2.176 0l2.184 2.185 6.55-6.549c.601-.601 1.575-.601 2.176 0z' fill='white'/%3E%3C/g%3E%3C/svg%3E") !important;
-}
-
-.routility-check-pending {
-  visibility: hidden !important;
-}
-
-html.routility-check-hold :is(.profile-header-details-community-name, .profile-header-details-owner-name, #profile-header-title-container-name ~ *, .routility-classic .routility-name-badges) :is([data-rblx-verified-badge-icon], span:has(> .icon-filled-verified-backplate)):not(.routility-check-ready, .routility-check-made) {
-  visibility: hidden !important;
-}
-
-html.routility-check-hold .routility-classic .routility-name-badges:not(.routility-check-ready) > :is(.icon-filled-verified-backplate, .icon-filled-verified-check) {
-  visibility: hidden !important;
-}
-
-.routility-check-img {
-  display: inline-block;
-  margin-left: 0.25em;
-}
-
-.routility-check-img > img {
-  display: block;
-  width: 1em;
-  height: 1em;
-}
-
-.profile-header-details-community-name > .routility-check-img {
-  vertical-align: middle;
-}
-
-:is(.avatar-name-container, .player-search-card-name, .routility-search-title) > .routility-check-img {
-  display: inline-flex;
-  flex-shrink: 0;
-  margin-left: 0;
-}
-
-:is(.avatar-name-container, .player-search-card-name, .routility-search-title) > .routility-check-img > img {
-  width: 16px;
-  height: 16px;
-}
-
-[data-testid="friends-carousel-tile-labels"] > div > .routility-check-made > .icon {
-  width: 16px;
-  height: 16px;
-}
-
 .rt-m-admin {
   width: 1.15em !important;
   height: 1.15em !important;
   flex-shrink: 0;
 }
 
-.rt-m-verified,
-.rt-m-check-grey {
+.rt-m-verified {
   display: inline-block;
   flex-shrink: 0;
   width: 1.15em;
@@ -12960,10 +12900,6 @@ html.routility-check-hold .routility-classic .routility-name-badges:not(.routili
   background-color: currentColor;
   -webkit-mask: url("chrome-extension://__MSG_@@extension_id__/assets/icons/star-creator.png") center / contain no-repeat;
   mask: url("chrome-extension://__MSG_@@extension_id__/assets/icons/star-creator.png") center / contain no-repeat;
-}
-
-.rt-m-check-grey {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3CclipPath id='c'%3E%3Crect width='28' height='28'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='5.88818' width='22.89' height='22.89' transform='rotate(15 5.88818 0)' fill='%238A94A3'/%3E%3Cpath d='M20.543 8.7508l.006.006c.601.601.601 1.575 0 2.176l-8.732 8.732-4.367-4.368c-.6-.601-.6-1.575 0-2.175l.007-.007c.601-.601 1.574-.601 2.176 0l2.184 2.185 6.55-6.549c.601-.601 1.575-.601 2.176 0z' fill='white'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .rt-m-classic-verified {
@@ -14717,7 +14653,7 @@ nav span.flex.gap-xsmall.items-center > .routility-star-badge {
   margin-left: 0;
 }
 
-.routility-friend-name-row > :is(.routility-check, .routility-check-img, [data-rblx-verified-badge-icon]) {
+.routility-friend-name-row > [data-rblx-verified-badge-icon] {
   margin: 0 0 0 4px !important;
 }
 

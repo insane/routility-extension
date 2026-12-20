@@ -87,10 +87,6 @@
     else stand();
   }
   if (location.hostname === 'www.roblox.com' && /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:catalog|bundles)\/\d+/i.test(RoUtilityPath())) root.classList.add('routility-hi-path');
-  if (location.hostname === 'www.roblox.com' && /^\/(?:users\/\d+\/profile|communities\/\d+|groups\/\d+)/i.test(RoUtilityPath())) {
-    root.classList.add('routility-check-hold');
-    setTimeout(() => { if (!window.RoUtilityChecks) root.classList.remove('routility-check-hold'); }, 8000);
-  }
   if (location.hostname === 'www.roblox.com' && /^\/trades\/?$/i.test(RoUtilityPath())) {
     root.classList.add('routility-trade-hold', 'routility-trade-filter-wait', 'routility-trade-allow-wait');
     setTimeout(() => root.classList.remove('routility-trade-filter-wait', 'routility-trade-allow-wait'), 5000);

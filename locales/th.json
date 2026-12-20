@@ -4112,14 +4112,9 @@
  "days": {"other": "วัน"},
  "across {n} games": {"other": "จาก {n} เกม"},
  "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "ปุ่ม Wrapped ข้างเกมที่เล่นมากที่สุด ที่พาย้อนดูปีของคุณแบบสไลด์โชว์: ตรา เกมยอดนิยม บุคลิก Roblox Robux ที่ใช้ การเทรด และเพื่อน แล้วจบด้วยรูปที่แชร์ได้",
- "Grey Check": "เครื่องหมายสีเทา",
- "A grey check next to accounts and communities run by Roblox, like Roblox admins and Roblox’s own communities, the way official accounts are marked on other sites. Hover it to see why.": "เครื่องหมายสีเทาข้างบัญชีและคอมมูนิตี้ที่ Roblox ดูแล เช่น แอดมินของ Roblox และคอมมูนิตี้ของ Roblox เอง เหมือนการทำเครื่องหมายบัญชีทางการบนเว็บอื่น วางเมาส์เพื่อดูเหตุผล",
- "Official: run by Roblox": "ทางการ: ดูแลโดย Roblox",
- "Official: Roblox admin": "ทางการ: แอดมินของ Roblox",
  "Protected: {program}": "ได้รับการคุ้มครอง: {program}",
  "Protected: owns {game}": "ได้รับการคุ้มครอง: เป็นเจ้าของ {game}",
  "Protected account": "บัญชีที่ได้รับการคุ้มครอง",
- "Licensed: an official brand community on Roblox": "ลิขสิทธิ์: คอมมูนิตี้แบรนด์ทางการบน Roblox",
  "Protected: former Roblox staff": "ได้รับการคุ้มครอง: อดีตพนักงาน Roblox",
  "Star Creator": "Star Creator",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "ดาวตกข้างชื่อของ Roblox Star Creator ซึ่งเป็นสมาชิกโปรแกรม Video Stars ของ Roblox บนโปรไฟล์ เพื่อน และการค้นหา",
@@ -4127,5 +4122,5 @@
  "incl. RAP for unvalued": "รวม RAP ของไอเทมที่ยังไม่มีมูลค่า",
  "Show under each item": "แสดงใต้ไอเทมแต่ละชิ้น",
  "Protected Shield": "โล่ป้องกัน",
- "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Licensed brand communities get a gold check on their community page. Hover it to see why.": "โล่หลังชื่อในโปรไฟล์ของบัญชีที่ Roblox ปกป้อง ถัดจากเครื่องหมายถูกสีฟ้าหากมี RoUtility จะตรวจว่า Roblox บล็อกไม่ให้ใช้ชื่อผู้ใช้ของพวกเขาเป็นชื่อที่แสดงหรือไม่ ซึ่งเป็นวิธีที่ Roblox ปกป้องชื่อ สมาชิกของ Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program และ Community Safety Council ก็ได้รับเช่นกัน ชุมชนแบรนด์ที่ได้รับอนุญาตจะได้เครื่องหมายถูกสีทองในหน้าชุมชน วางเมาส์เหนือเพื่อดูเหตุผล"
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "โล่หลังชื่อในโปรไฟล์ของบัญชีที่ Roblox ปกป้อง ถัดจากเครื่องหมายถูกสีฟ้าหากมี RoUtility จะตรวจว่า Roblox บล็อกไม่ให้ใช้ชื่อผู้ใช้ของพวกเขาเป็นชื่อที่แสดงหรือไม่ ซึ่งเป็นวิธีที่ Roblox ปกป้องชื่อ สมาชิกของ Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program และ Community Safety Council ก็ได้รับเช่นกัน วางเมาส์เหนือเพื่อดูเหตุผล"
 }

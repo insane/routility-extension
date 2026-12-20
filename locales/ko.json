@@ -4112,14 +4112,9 @@
  "days": {"other": "일"},
  "across {n} games": {"other": "{n}개 게임에서"},
  "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "자주 한 게임 옆의 Wrapped 버튼으로 한 해를 슬라이드쇼로 돌아봐요. 배지, 자주 한 게임, Roblox 성향, 사용한 Robux, 거래, 친구를 보여 주고 마지막에 공유할 수 있는 이미지가 나와요.",
- "Grey Check": "그레이 체크",
- "A grey check next to accounts and communities run by Roblox, like Roblox admins and Roblox’s own communities, the way official accounts are marked on other sites. Hover it to see why.": "Roblox 관리자와 Roblox 자체 커뮤니티처럼 Roblox가 운영하는 계정과 커뮤니티 옆에 그레이 체크를 표시해요. 다른 사이트에서 공식 계정을 표시하는 방식과 같아요. 마우스를 올리면 이유가 보여요.",
- "Official: run by Roblox": "공식: Roblox 운영",
- "Official: Roblox admin": "공식: Roblox 관리자",
  "Protected: {program}": "보호됨: {program}",
  "Protected: owns {game}": "보호됨: {game} 소유",
  "Protected account": "보호된 계정",
- "Licensed: an official brand community on Roblox": "라이선스: Roblox 공식 브랜드 커뮤니티",
  "Protected: former Roblox staff": "보호됨: 전 Roblox 직원",
  "Star Creator": "스타 크리에이터",
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "Roblox Video Stars 프로그램 멤버인 Roblox 스타 크리에이터의 이름 옆에 별똥별을 표시합니다. 프로필, 친구, 검색에 표시됩니다.",
@@ -4127,5 +4122,5 @@
  "incl. RAP for unvalued": "미평가 아이템은 RAP 포함",
  "Show under each item": "각 아이템 아래에 표시",
  "Protected Shield": "보호 방패",
- "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Licensed brand communities get a gold check on their community page. Hover it to see why.": "Roblox가 보호하는 계정의 프로필에서 이름 뒤에 방패를 표시합니다. 파란 체크가 있으면 그 옆에 표시됩니다. RoUtility는 Roblox가 해당 사용자 이름을 표시 이름으로 쓰지 못하게 막는지 확인하며, 이것이 Roblox가 이름을 보호하는 방식입니다. Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program, Community Safety Council 멤버도 받습니다. 라이선스 브랜드 커뮤니티는 커뮤니티 페이지에 금색 체크가 표시됩니다. 마우스를 올리면 이유를 볼 수 있습니다."
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "Roblox가 보호하는 계정의 프로필에서 이름 뒤에 방패를 표시합니다. 파란 체크가 있으면 그 옆에 표시됩니다. RoUtility는 Roblox가 해당 사용자 이름을 표시 이름으로 쓰지 못하게 막는지 확인하며, 이것이 Roblox가 이름을 보호하는 방식입니다. Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program, Community Safety Council 멤버도 받습니다. 마우스를 올리면 이유를 볼 수 있습니다."
 }
