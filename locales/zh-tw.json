@@ -4112,9 +4112,7 @@
  "days": {"other": "天"},
  "across {n} games": {"other": "來自 {n} 個遊戲"},
  "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "「你玩最多」旁邊的 Wrapped 按鈕，用投影片回顧你的一年：你的徽章、熱門遊戲、Roblox 個性、花費的 Robux、交易和好友，最後產生一張可以分享的圖片。",
- "Gold Check": "金色認證",
  "Grey Check": "灰色認證",
- "A gold check in place of the blue one next to accounts Roblox protects, on profiles, friends, search and the top bar. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too, and so do licensed brand communities. Hover it to see why.": "在 Roblox 保護的帳號旁以金色勾勾取代藍色勾勾，顯示於個人檔案、好友、搜尋和頂端列。RoUtility 會檢查 Roblox 是否禁止將其使用者名稱用作顯示名稱，這正是 Roblox 保護名稱的方式。Official Group of Roblox、Video Stars、Roblox Interns、Community Feedback Program 和 Community Safety Council 的成員也會獲得，授權品牌社群同樣如此。將滑鼠移到上面即可查看原因。",
  "A grey check next to accounts and communities run by Roblox, like Roblox admins and Roblox’s own communities, the way official accounts are marked on other sites. Hover it to see why.": "在由 Roblox 經營的帳號和社群旁顯示灰色勾勾，例如 Roblox 管理員和 Roblox 自己的社群，就像其他網站標示官方帳號一樣。滑過即可查看原因。",
  "Official: run by Roblox": "官方：由 Roblox 經營",
  "Official: Roblox admin": "官方：Roblox 管理員",
@@ -4127,5 +4125,7 @@
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "在 Roblox 明星創作者（Roblox Video Stars 計畫成員）的名字旁顯示流星，顯示於個人檔案、好友和搜尋中。",
  "Roblox Star Creator": "Roblox 明星創作者",
  "incl. RAP for unvalued": "未估價物品以 RAP 計算",
- "Show under each item": "在每個物品下方顯示"
+ "Show under each item": "在每個物品下方顯示",
+ "Protected Shield": "保護盾牌",
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Licensed brand communities get a gold check on their community page. Hover it to see why.": "在 Roblox 保護的帳號的個人檔案中，名字後面會顯示一個盾牌，如果有藍色勾號則顯示在其旁邊。RoUtility 會檢查 Roblox 是否禁止將其使用者名稱用作顯示名稱，這正是 Roblox 保護名稱的方式。Official Group of Roblox、Video Stars、Roblox Interns、Community Feedback Program 和 Community Safety Council 的成員也會獲得。授權品牌社群會在社群頁面顯示金色勾號。將滑鼠停留在上面可查看原因。"
 }

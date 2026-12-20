@@ -4274,9 +4274,7 @@
  "days": {"one": "gün", "other": "gün"},
  "across {n} games": {"one": "{n} oyunda", "other": "{n} oyunda"},
  "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "En Çok Oynadıkların’ın yanında, yılını slayt gösterisi olarak oynatan bir Wrapped düğmesi: rozetlerin, en çok oynadığın oyunlar, Roblox kişiliğin, harcanan Robux, takaslar ve arkadaşlar; sonunda paylaşabileceğin bir resim.",
- "Gold Check": "Altın Tik",
  "Grey Check": "Gri Tik",
- "A gold check in place of the blue one next to accounts Roblox protects, on profiles, friends, search and the top bar. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too, and so do licensed brand communities. Hover it to see why.": "Roblox'un koruduğu hesapların yanında mavi yerine altın bir onay işareti; profillerde, arkadaşlarda, aramada ve üst çubukta. RoUtility, Roblox'un kullanıcı adlarını görünen ad olarak kullanmayı engelleyip engellemediğini kontrol eder; Roblox adları böyle korur. Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program ve Community Safety Council üyeleri ile lisanslı marka toplulukları da alır. Nedenini görmek için üzerine gel.",
  "A grey check next to accounts and communities run by Roblox, like Roblox admins and Roblox’s own communities, the way official accounts are marked on other sites. Hover it to see why.": "Roblox yöneticileri ve Roblox’un kendi toplulukları gibi Roblox’un yönettiği hesap ve toplulukların yanında gri tik; diğer sitelerde resmi hesapların işaretlendiği gibi. Nedenini görmek için üzerine gel.",
  "Official: run by Roblox": "Resmi: Roblox tarafından yönetiliyor",
  "Official: Roblox admin": "Resmi: Roblox yöneticisi",
@@ -4289,5 +4287,7 @@
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "Roblox'un Video Stars programının üyeleri olan Roblox Star Creator'ların adlarının yanında bir kayan yıldız; profillerde, arkadaşlarda ve aramada.",
  "Roblox Star Creator": "Roblox Star Creator",
  "incl. RAP for unvalued": "değersizler için RAP dahil",
- "Show under each item": "Her eşyanın altında göster"
+ "Show under each item": "Her eşyanın altında göster",
+ "Protected Shield": "Koruma Kalkanı",
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Licensed brand communities get a gold check on their community page. Hover it to see why.": "Roblox'un koruduğu hesapların profilinde, adın arkasında, mavi tikleri varsa onun yanında bir kalkan. RoUtility, Roblox'un kullanıcı adlarının görünen ad olarak kullanılmasını engelleyip engellemediğini kontrol eder; Roblox adları böyle korur. Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program ve Community Safety Council üyeleri de alır. Lisanslı marka toplulukları, topluluk sayfalarında altın bir tik alır. Nedenini görmek için üzerine gel."
 }

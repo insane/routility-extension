@@ -4599,9 +4599,7 @@
  "days": {"one": "dzień", "few": "dni", "many": "dni", "other": "dnia"},
  "across {n} games": {"one": "w {n} grze", "few": "w {n} grach", "many": "w {n} grach", "other": "w {n} gry"},
  "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "Przycisk Wrapped obok Najczęściej granych, który pokazuje twój rok jako pokaz slajdów: odznaki, najczęstsze gry, twoją osobowość na Roblox, wydane Robux, wymiany i znajomych, a na końcu obraz do udostępnienia.",
- "Gold Check": "Złoty znaczek",
  "Grey Check": "Szary znaczek",
- "A gold check in place of the blue one next to accounts Roblox protects, on profiles, friends, search and the top bar. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too, and so do licensed brand communities. Hover it to see why.": "Złoty znaczek zamiast niebieskiego obok kont chronionych przez Roblox, na profilach, u znajomych, w wyszukiwaniu i na górnym pasku. RoUtility sprawdza, czy Roblox blokuje ich nazwę użytkownika jako nazwę wyświetlaną, bo tak Roblox chroni nazwy. Dostają go też członkowie Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program i Community Safety Council oraz licencjonowane społeczności marek. Najedź kursorem, by zobaczyć powód.",
  "A grey check next to accounts and communities run by Roblox, like Roblox admins and Roblox’s own communities, the way official accounts are marked on other sites. Hover it to see why.": "Szary znaczek obok kont i społeczności prowadzonych przez Roblox, takich jak administratorzy Roblox i własne społeczności Roblox, tak jak oznacza się oficjalne konta na innych stronach. Najedź na niego, aby zobaczyć dlaczego.",
  "Official: run by Roblox": "Oficjalne: prowadzone przez Roblox",
  "Official: Roblox admin": "Oficjalne: administrator Roblox",
@@ -4614,5 +4612,7 @@
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "Spadająca gwiazda obok nazw Roblox Star Creators, członków programu Video Stars Roblox, na profilach, u znajomych i w wyszukiwaniu.",
  "Roblox Star Creator": "Roblox Star Creator",
  "incl. RAP for unvalued": "w tym RAP dla niewycenionych",
- "Show under each item": "Pokaż pod każdym przedmiotem"
+ "Show under each item": "Pokaż pod każdym przedmiotem",
+ "Protected Shield": "Tarcza ochrony",
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Licensed brand communities get a gold check on their community page. Hover it to see why.": "Tarcza za nazwą na profilach kont chronionych przez Roblox, obok niebieskiego znaczka, jeśli go mają. RoUtility sprawdza, czy Roblox blokuje użycie ich nazwy użytkownika jako nazwy wyświetlanej, bo tak Roblox chroni nazwy. Dostają ją też członkowie Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program i Community Safety Council. Licencjonowane społeczności marek dostają złoty znaczek na stronie społeczności. Najedź na nią, aby zobaczyć powód."
 }

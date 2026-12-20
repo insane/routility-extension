@@ -4112,9 +4112,7 @@
  "days": {"other": "hari"},
  "across {n} games": {"other": "di {n} game"},
  "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "Tombol Wrapped di samping Paling Sering Dimainkan yang menampilkan tahunmu sebagai slideshow: lencanamu, game teratas, kepribadian Roblox, Robux yang dibelanjakan, trade dan teman, diakhiri gambar yang bisa kamu bagikan.",
- "Gold Check": "Centang Emas",
  "Grey Check": "Centang Abu-abu",
- "A gold check in place of the blue one next to accounts Roblox protects, on profiles, friends, search and the top bar. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too, and so do licensed brand communities. Hover it to see why.": "Centang emas sebagai ganti yang biru di samping akun yang dilindungi Roblox, di profil, teman, pencarian, dan bilah atas. RoUtility memeriksa apakah Roblox memblokir nama pengguna mereka sebagai nama tampilan, karena begitulah Roblox melindungi nama. Anggota Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program, dan Community Safety Council juga mendapatkannya, begitu pula komunitas merek berlisensi. Arahkan kursor untuk melihat alasannya.",
  "A grey check next to accounts and communities run by Roblox, like Roblox admins and Roblox’s own communities, the way official accounts are marked on other sites. Hover it to see why.": "Centang abu-abu di samping akun dan komunitas yang dijalankan Roblox, seperti admin Roblox dan komunitas milik Roblox sendiri, seperti akun resmi ditandai di situs lain. Arahkan kursor untuk melihat alasannya.",
  "Official: run by Roblox": "Resmi: dijalankan Roblox",
  "Official: Roblox admin": "Resmi: admin Roblox",
@@ -4127,5 +4125,7 @@
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "Bintang jatuh di samping nama Roblox Star Creator, anggota program Video Stars Roblox, di profil, teman, dan pencarian.",
  "Roblox Star Creator": "Roblox Star Creator",
  "incl. RAP for unvalued": "termasuk RAP untuk yang belum dinilai",
- "Show under each item": "Tampilkan di bawah setiap item"
+ "Show under each item": "Tampilkan di bawah setiap item",
+ "Protected Shield": "Perisai Terlindungi",
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Licensed brand communities get a gold check on their community page. Hover it to see why.": "Perisai setelah nama di profil akun yang dilindungi Roblox, di sebelah centang biru jika mereka punya. RoUtility memeriksa apakah Roblox memblokir nama pengguna mereka untuk dipakai sebagai nama tampilan, begitulah cara Roblox melindungi nama. Anggota Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program, dan Community Safety Council juga mendapatkannya. Komunitas merek berlisensi mendapat centang emas di halaman komunitasnya. Arahkan kursor ke sana untuk melihat alasannya."
 }

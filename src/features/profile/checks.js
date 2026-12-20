@@ -13,6 +13,7 @@
   const PROGRAMS_KEY = 'routilityCheckPrograms';
   const DAY = 24 * 60 * 60 * 1000;
   const SLOTS = '.avatar-name-container, .player-search-card-name, .routility-search-title';
+  const TILE_ROWS = '[data-testid="friends-carousel-tile-labels"] > div:first-child';
   const STAR_GROUP = '4199740';
   const STAR_SPOTS = [
     ['#friends-web-app li.avatar-card, .routility-friends-grid li.avatar-card, li.routility-rf-card', '.avatar-name-container'],
@@ -35,8 +36,6 @@
   let groupLists = null;
   let saveTimer = 0;
   const waiting = new Map();
-  const deep = [];
-  let deepRunning = 0;
   let flushTimer = 0;
   const imgs = new Map();
 
@@ -69,6 +68,10 @@
     if (m.r === 'staff') return lt('Protected: former Roblox staff');
     if (m.r === 'licensed') return lt('Licensed: an official brand community on Roblox');
     return '';
+  }
+
+  function listed(m) {
+    return m && m.k === 'gold' ? null : shown(m);
   }
 
   function shown(m) {
@@ -202,7 +205,7 @@
     if (KNOWN[id]) return setMark(id, { k: 'gold', r: KNOWN[id], deep: 1 });
     if (marks[id] && Date.now() - marks[id].at < DAY && marks[id].deep) return;
     if (waiting.get(id)?.asked) return;
-    waiting.set(id, { verified: true, asked: true });
+    waiting.set(id, { asked: true });
     const rolesP = json(`https://groups.roblox.com/v2/users/${id}/groups/roles`).catch(() => null);
     const official = id === '1' ? Promise.resolve({ k: 'grey', r: 'roblox', deep: 1 }) : request({ type: 'robloxAdmins', ids: [id] }, r => r && Array.isArray(r.admins)).then(r => r && r.admins.map(String).includes(id) ? { k: 'grey', r: 'admin', deep: 1 } : null, () => null);
     const program = rolesP.then(r => {
@@ -212,17 +215,6 @@
     const big = json(`https://users.roblox.com/v1/users/${id}`).catch(() => null).then(u => userCheck(id, rolesP, u)).then(m => m.k ? m : null);
     const m = await first([official, program.then(async g => g && !(await official) ? g : null), big.then(async b => b && !(await official) && !(await program) ? b : null)]);
     setMark(id, m);
-  }
-
-  function pumpDeep() {
-    while (deepRunning < 2 && deep.length) {
-      const id = deep.shift();
-      deepRunning++;
-      json(`https://users.roblox.com/v1/users/${id}`).catch(() => null).then(u => userCheck(id, null, u)).then(m => setMark(id, m), () => waiting.delete(id)).finally(() => {
-        deepRunning--;
-        pumpDeep();
-      });
-    }
   }
 
   async function flush() {
@@ -240,28 +232,21 @@
       return;
     }
     const staff = new Set(admins.admins.map(String));
-    for (const [id, w] of batch) {
+    for (const [id] of batch) {
       if (id === '1') setMark(id, { k: 'grey', r: 'roblox', deep: 1 });
       else if (staff.has(id)) setMark(id, { k: 'grey', r: 'admin', deep: 1 });
       else if (KNOWN[id]) setMark(id, { k: 'gold', r: KNOWN[id], deep: 1 });
       else if (prog[id]) setMark(id, { k: 'gold', r: 'program', v: prog[id], deep: 1 });
-      else if (w.verified) {
-        deep.push(id);
-        pumpDeep();
-      } else setMark(id, { k: '' });
+      else setMark(id, { k: '' });
     }
     if (waiting.size) flushTimer = setTimeout(flush, 50);
   }
 
-  function markFor(id, verified) {
+  function markFor(id, full) {
     const m = marks[id];
-    if (m && Date.now() - m.at < DAY && (m.deep || !verified)) return m;
-    const w = waiting.get(id);
-    if (w) {
-      if (verified && !w.verified && !w.asked) w.verified = true;
-      return undefined;
-    }
-    waiting.set(id, { verified, asked: false });
+    if (m && Date.now() - m.at < DAY && (m.deep || !full)) return m;
+    if (waiting.has(id)) return undefined;
+    waiting.set(id, { asked: false });
     if (!flushTimer) flushTimer = setTimeout(flush, 50);
     return undefined;
   }
@@ -336,11 +321,11 @@
     return made;
   }
 
-  function madeFont(m) {
+  function madeFont(m, size = 'large') {
     const made = el('span', 'routility-injected routility-check-made relative flex items-center justify-center shrink-0');
     made.append(
-      el('span', 'grow-0 shrink-0 basis-auto icon icon-filled-verified-backplate size-[var(--icon-size-large)] content-system-emphasis'),
-      el('span', 'grow-0 shrink-0 basis-auto icon icon-filled-verified-check size-[var(--icon-size-large)] absolute'),
+      el('span', `grow-0 shrink-0 basis-auto icon icon-filled-verified-backplate size-[var(--icon-size-${size})] content-system-emphasis`),
+      el('span', `grow-0 shrink-0 basis-auto icon icon-filled-verified-check size-[var(--icon-size-${size})] absolute`),
     );
     made.lastElementChild.style.color = 'white';
     tag(made, m);
@@ -354,6 +339,22 @@
     own = made(m);
     if (after) after.after(own);
     else box.insertBefore(own, box.querySelector(':scope > .routility-user-badge, :scope > .icon-regular-roblox-plus, :scope > span:not(.routility-injected)'));
+  }
+
+  function placeProtected(box, m, after) {
+    let own = box.querySelector(':scope > .routility-protected');
+    if (!m) return own?.remove();
+    if (!own) {
+      own = el('span', 'routility-injected routility-protected grow-0 shrink-0 basis-auto icon icon-regular-shield-check size-[var(--icon-size-large)] content-system-contrast');
+      own.setAttribute('role', 'img');
+    }
+    if (own.dataset.rtTip !== tip(m)) {
+      own.dataset.rtTip = tip(m);
+      own.setAttribute('aria-label', own.dataset.rtTip);
+    }
+    if (after) {
+      if (after.nextElementSibling !== own) after.after(own);
+    } else if (own.parentElement !== box) box.insertBefore(own, box.querySelector(':scope > .routility-user-badge, :scope > .routility-name-holder'));
   }
 
   function placeAdmin(box, on) {
@@ -389,9 +390,9 @@
       if (host.classList.contains('routility-check-made')) continue;
       const id = userOf(host);
       if (!id) continue;
-      const raw = markFor(id, true);
+      const raw = markFor(id);
       hold(host, waitingOn(id, raw));
-      const m = shown(raw);
+      const m = listed(raw);
       if (m) tag(host, m);
       else untag(host);
       if (host.classList.contains('routility-name-badges')) tipOnPlate(host, plate, m);
@@ -402,9 +403,9 @@
       const wrap = img.closest('[data-rblx-verified-badge-icon]');
       const id = userOf(wrap);
       if (!id) continue;
-      const raw = markFor(id, true);
+      const raw = markFor(id);
       hold(wrap, waitingOn(id, raw));
-      const m = shown(raw);
+      const m = listed(raw);
       recolor(img, m);
       if (m) tag(wrap, m);
       else untag(wrap);
@@ -416,7 +417,16 @@
       }
       const id = userOf(box);
       if (!id) continue;
-      place(box, shown(markFor(id, false)), madeImg, box.querySelector(':scope > a, :scope > .routility-search-name'));
+      place(box, listed(markFor(id)), madeImg, box.querySelector(':scope > a, :scope > .routility-search-name'));
+    }
+    for (const row of document.querySelectorAll(TILE_ROWS)) {
+      if (row.querySelector(':scope > .friend-tile-verified-badge')) {
+        row.querySelector(':scope > .routility-check-made')?.remove();
+        continue;
+      }
+      const id = userOf(row);
+      if (!id) continue;
+      place(row, listed(markFor(id)), (m) => madeFont(m, 'medium'), row.querySelector(':scope > .text-truncate-end'));
     }
     const page = path.match(/^\/users\/(\d+)\/profile\/?$/i);
     if (page) {
@@ -424,13 +434,19 @@
       const name = document.querySelector('#profile-header-title-container-name');
       for (const scope of [classic, name && name.parentElement]) {
         if (!scope) continue;
-        if ([...scope.querySelectorAll('.icon-filled-verified-backplate')].some(p => !p.parentElement.classList.contains('routility-check-made'))) {
-          scope.querySelector('.routility-check-made')?.remove();
+        const raw = markFor(page[1], true);
+        const blue = [...scope.querySelectorAll('.icon-filled-verified-backplate')].filter(p => !p.closest('.routility-check-made')).map(p => {
+          let n = p;
+          while (n.parentElement !== scope) n = n.parentElement;
+          return n;
+        });
+        placeProtected(scope, raw && raw.k === 'gold' && opts.gold ? raw : null, blue[blue.length - 1] || (scope === classic ? null : name));
+        if (blue.length) {
+          scope.querySelector(':scope > .routility-check-made')?.remove();
           placeAdmin(scope, false);
           continue;
         }
-        const raw = markFor(page[1], false);
-        const m = shown(raw);
+        const m = listed(raw);
         if (scope === classic) place(scope, m, madeFont);
         else place(scope, m, madeFont, name);
         placeAdmin(scope, !!raw && raw.k === 'grey' && !scope.querySelector('.icon-filled-tilt:not(.routility-admin-made)'));

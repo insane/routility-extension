@@ -4275,9 +4275,7 @@
  "days": {"one": "Tag", "other": "Tage"},
  "across {n} games": {"one": "in {n} Spiel", "other": "in {n} Spielen"},
  "A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.": "Ein Wrapped-Button neben Deine meistgespielten, der dein Jahr als Diashow zeigt: deine Abzeichen, Top-Spiele, deine Roblox-Persönlichkeit, ausgegebene Robux, Trades und Freunde, mit einem Bild zum Teilen am Ende.",
- "Gold Check": "Goldener Haken",
  "Grey Check": "Grauer Haken",
- "A gold check in place of the blue one next to accounts Roblox protects, on profiles, friends, search and the top bar. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too, and so do licensed brand communities. Hover it to see why.": "Ein goldener Haken statt des blauen neben Konten, die Roblox schützt, auf Profilen, bei Freunden, in der Suche und in der oberen Leiste. RoUtility prüft, ob Roblox ihren Benutzernamen als Anzeigenamen sperrt, denn so schützt Roblox Namen. Mitglieder der Official Group of Roblox, der Video Stars, der Roblox Interns, des Community Feedback Program und des Community Safety Council bekommen ihn auch, ebenso lizenzierte Marken-Communities. Fahre darüber, um den Grund zu sehen.",
  "A grey check next to accounts and communities run by Roblox, like Roblox admins and Roblox’s own communities, the way official accounts are marked on other sites. Hover it to see why.": "Ein grauer Haken neben Konten und Communities, die Roblox selbst betreibt, wie Roblox-Admins und Roblox’ eigene Communities, so wie offizielle Konten auf anderen Seiten markiert sind. Fahre darüber, um den Grund zu sehen.",
  "Official: run by Roblox": "Offiziell: von Roblox betrieben",
  "Official: Roblox admin": "Offiziell: Roblox-Admin",
@@ -4290,5 +4288,7 @@
  "A shooting star next to the names of Roblox Star Creators, the members of Roblox’s Video Stars program, on profiles, friends and search.": "Ein Sternschnuppe-Abzeichen neben den Namen von Roblox Star Creators, den Mitgliedern des Video-Stars-Programms von Roblox, auf Profilen, bei Freunden und in der Suche.",
  "Roblox Star Creator": "Roblox Star Creator",
  "incl. RAP for unvalued": "inkl. RAP für Unbewertete",
- "Show under each item": "Unter jedem Item anzeigen"
+ "Show under each item": "Unter jedem Item anzeigen",
+ "Protected Shield": "Schutzschild",
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Licensed brand communities get a gold check on their community page. Hover it to see why.": "Ein Schild hinter dem Namen auf den Profilen von Konten, die Roblox schützt, neben dem blauen Haken, falls sie einen haben. RoUtility prüft, ob Roblox ihren Benutzernamen als Anzeigenamen sperrt, denn so schützt Roblox Namen. Mitglieder der Official Group of Roblox, der Video Stars, der Roblox Interns, des Community Feedback Program und des Community Safety Council bekommen es auch. Lizenzierte Marken-Communities bekommen einen goldenen Haken auf ihrer Community-Seite. Fahre darüber, um den Grund zu sehen."
 }

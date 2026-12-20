@@ -12925,6 +12925,11 @@ html.routility-check-hold .routility-classic .routility-name-badges:not(.routili
   height: 16px;
 }
 
+[data-testid="friends-carousel-tile-labels"] > div > .routility-check-made > .icon {
+  width: 16px;
+  height: 16px;
+}
+
 .rt-m-admin {
   width: 1.15em !important;
   height: 1.15em !important;
@@ -12932,7 +12937,6 @@ html.routility-check-hold .routility-classic .routility-name-badges:not(.routili
 }
 
 .rt-m-verified,
-.rt-m-check-gold,
 .rt-m-check-grey {
   display: inline-block;
   flex-shrink: 0;
@@ -12956,10 +12960,6 @@ html.routility-check-hold .routility-classic .routility-name-badges:not(.routili
   background-color: currentColor;
   -webkit-mask: url("chrome-extension://__MSG_@@extension_id__/assets/icons/star-creator.png") center / contain no-repeat;
   mask: url("chrome-extension://__MSG_@@extension_id__/assets/icons/star-creator.png") center / contain no-repeat;
-}
-
-.rt-m-check-gold {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3CclipPath id='c'%3E%3Crect width='28' height='28'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Crect x='5.88818' width='22.89' height='22.89' transform='rotate(15 5.88818 0)' fill='%23F5B700'/%3E%3Cpath d='M20.543 8.7508l.006.006c.601.601.601 1.575 0 2.176l-8.732 8.732-4.367-4.368c-.6-.601-.6-1.575 0-2.175l.007-.007c.601-.601 1.574-.601 2.176 0l2.184 2.185 6.55-6.549c.601-.601 1.575-.601 2.176 0z' fill='white'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .rt-m-check-grey {
