@@ -12,7 +12,7 @@
       "summary": "Protected accounts get a shield on their profile instead of a gold check, and Roblox's blue badge stays blue.",
       "changes": [
         { "type": "improved", "text": "Protected Shield: accounts Roblox protects get Roblox's shield icon after their name on their profile, next to the blue check, instead of a gold check. Hover it to see why." },
-        { "type": "improved", "text": "Protected Shield: Home, search and friend lists keep Roblox's blue check as it is, so profiles load fewer checks." },
+        { "type": "improved", "text": "Protected Shield: Home, search and friend lists keep Roblox's blue check as it is and no longer check every name." },
         { "type": "fixed", "text": "Grey Check (Home): Roblox admins without a blue check get the grey check in the friends row too." }
       ]
     },
