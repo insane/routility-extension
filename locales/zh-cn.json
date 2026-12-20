@@ -4122,5 +4122,13 @@
  "incl. RAP for unvalued": "未估价物品按 RAP 计算",
  "Show under each item": "在每个物品下方显示",
  "Protected Shield": "保护盾牌",
- "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "在 Roblox 保护的账号的个人资料中，名字后面会显示一个盾牌，如果有蓝色勾号则显示在其旁边。RoUtility 会检查 Roblox 是否禁止将其用户名用作显示名称，这正是 Roblox 保护名称的方式。Official Group of Roblox、Video Stars、Roblox Interns、Community Feedback Program 和 Community Safety Council 的成员也会获得。将鼠标悬停可查看原因。"
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "在 Roblox 保护的账号的个人资料中，名字后面会显示一个盾牌，如果有蓝色勾号则显示在其旁边。RoUtility 会检查 Roblox 是否禁止将其用户名用作显示名称，这正是 Roblox 保护名称的方式。Official Group of Roblox、Video Stars、Roblox Interns、Community Feedback Program 和 Community Safety Council 的成员也会获得。将鼠标悬停可查看原因。",
+ "Rename": "重命名",
+ "Rename this outfit": "重命名这套装扮",
+ "Delete this outfit from your account": "从你的账户中删除这套装扮",
+ "Outfit name": "装扮名称",
+ "Roblox didn’t rename this outfit": "Roblox 没有重命名这套装扮",
+ "Delete {name}?": "删除 {name}？",
+ "This outfit will be deleted from your account. You can’t undo this.": "这套装扮将从你的账户中删除，无法撤销。",
+ "Roblox didn’t delete this outfit": "Roblox 没有删除这套装扮"
 }

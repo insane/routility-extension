@@ -2770,6 +2770,7 @@
     let data = null;
     let loaded = false;
     const expect = outfitSeen(userId);
+    const mine = document.querySelector('meta[name="user-data"]')?.dataset.userid === String(userId);
     (async () => {
       const list = [];
       let token = '';
@@ -2944,7 +2945,7 @@
         prev: idx > 0 ? () => openOutfit(data[idx - 1], fromAll) : null,
         next: idx < data.length - 1 ? () => openOutfit(data[idx + 1], fromAll) : null,
       };
-      const { body, sub } = modal(o.name, lt('Loading outfit'), fromAll ? () => openAll(allScroll) : null, nav);
+      const { body, sub, title } = modal(o.name, lt('Loading outfit'), fromAll ? () => openAll(allScroll) : null, nav);
       const grid = el('div', 'routility-outfit-detail');
       const side = el('div', 'routility-outfit-side');
       const big = el('div', 'routility-outfit-big');
@@ -2957,6 +2958,7 @@
       body.parentElement.classList.add('routility-outfit-modal-detail');
       const acts = el('div', 'routility-outfit-acts');
       side.append(big, card, acts);
+      if (mine) side.appendChild(ownActions(o, title, sub));
       const items = el('ul', 'routility-outfit-items');
       for (let i = 0; i < 6; i++) items.appendChild(el('li', 'routility-outfit-item routility-outfit-item-sk'));
       grid.append(side, items);
@@ -3179,6 +3181,98 @@
       return box;
     }
 
+    function refreshRows() {
+      document.querySelectorAll('.routility-outfits, .routility-outfits-btn').forEach(n => n.remove());
+      if (!data.length) {
+        data = null;
+        outfitSeen(userId, false);
+        return;
+      }
+      p.outfits();
+    }
+
+    function ownActions(o, title, sub) {
+      const BTN = 'foundation-web-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center justify-center stroke-none padding-y-none select-none radius-medium text-label-medium height-1000 padding-x-medium width-full routility-outfit-act';
+      const row = el('div', 'routility-outfit-own');
+      const edit = el('button', BTN + ' bg-action-standard content-action-standard', lt('Rename'));
+      edit.type = 'button';
+      edit.dataset.rtTip = lt('Rename this outfit');
+      const del = el('button', BTN + ' bg-action-standard content-action-standard routility-outfit-delete', lt('Delete'));
+      del.type = 'button';
+      del.dataset.rtTip = lt('Delete this outfit from your account');
+      row.append(edit, del);
+      const note = (text) => {
+        const keep = sub.textContent;
+        sub.textContent = text;
+        sub.classList.add('routility-outfit-error');
+        setTimeout(() => {
+          if (sub.textContent !== text) return;
+          sub.textContent = keep;
+          sub.classList.remove('routility-outfit-error');
+        }, 4000);
+      };
+      let input = null;
+      const stop = () => {
+        input?.replaceWith(title);
+        input = null;
+        edit.textContent = lt('Rename');
+        del.disabled = false;
+      };
+      const save = async () => {
+        const name = input.value.trim();
+        if (!name || name === o.name) return stop();
+        edit.disabled = input.disabled = true;
+        edit.textContent = lt('Saving');
+        const r = await window.RoUtilityUI.robloxSend(`https://avatar.roblox.com/v4/outfits/${o.id}`, { updateTypes: ['UpdateName'], outfitDefinition: { updateOutfitModel: { name } } }, 'PATCH');
+        const d = r && r.ok ? await r.json().catch(() => ({})) : null;
+        edit.disabled = false;
+        if (!d) {
+          input.disabled = false;
+          edit.textContent = lt('Save');
+          input.focus();
+          return note(lt('Roblox didn’t rename this outfit'));
+        }
+        const out = d.outfit || d.Outfit || {};
+        o.name = typeof out.name === 'string' && out.name ? out.name : name;
+        title.textContent = o.name;
+        stop();
+        refreshRows();
+      };
+      edit.addEventListener('click', () => {
+        if (input) return save();
+        input = el('input', 'form-control input-field routility-outfit-rename');
+        input.type = 'text';
+        input.value = o.name;
+        input.setAttribute('aria-label', lt('Outfit name'));
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); save(); }
+          if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); stop(); }
+        });
+        title.replaceWith(input);
+        edit.textContent = lt('Save');
+        del.disabled = true;
+        input.focus();
+        input.select();
+      });
+      del.addEventListener('click', async () => {
+        const ok = await window.RoUtilityUI.confirmDialog({ title: lt('Delete {name}?', { name: o.name }), text: lt('This outfit will be deleted from your account. You can’t undo this.'), confirm: lt('Delete') });
+        if (!ok || !row.isConnected) return;
+        edit.disabled = del.disabled = true;
+        del.textContent = lt('Deleting');
+        const r = await window.RoUtilityUI.robloxSend(`https://avatar.roblox.com/v1/outfits/${o.id}/delete`, {}, 'POST');
+        if (!r || !r.ok) {
+          edit.disabled = del.disabled = false;
+          del.textContent = lt('Delete');
+          return note(lt('Roblox didn’t delete this outfit'));
+        }
+        data = data.filter(x => x.id !== o.id);
+        refreshRows();
+        if (data) openAll();
+        else closeOutfitModal();
+      });
+      return row;
+    }
+
     function outfitActions(acts, o, assets) {
       const BTN = 'foundation-web-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center justify-center stroke-none padding-y-none select-none radius-medium text-label-medium height-1000 padding-x-medium bg-action-standard content-action-standard width-full routility-outfit-act';
       if (settings.avatarSandbox !== false) {
@@ -3340,7 +3434,12 @@
         if (closeOutfitModal === shut) closeOutfitModal = () => {};
       };
       const onKey = (e) => {
-        if (e.key === 'Escape') { e.stopPropagation(); shut(); return; }
+        if (e.key === 'Escape') {
+          if (e.target.classList && e.target.classList.contains('routility-outfit-rename')) return;
+          e.stopPropagation();
+          shut();
+          return;
+        }
         if (!nav || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || '') || e.target.isContentEditable) return;
         const go = e.key === 'ArrowLeft' ? nav.prev : e.key === 'ArrowRight' ? nav.next : null;
         if (go) { e.preventDefault(); e.stopPropagation(); go(); }

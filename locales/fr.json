@@ -4285,5 +4285,13 @@
  "incl. RAP for unvalued": "RAP inclus si non évalué",
  "Show under each item": "Afficher sous chaque objet",
  "Protected Shield": "Bouclier de protection",
- "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "Un bouclier après le nom sur le profil des comptes que Roblox protège, à côté du badge bleu s'ils en ont un. RoUtility vérifie si Roblox empêche d'utiliser leur nom d'utilisateur comme nom d'affichage, c'est ainsi qu'il protège les noms. Les membres de l'Official Group of Roblox, des Video Stars, des Roblox Interns, du Community Feedback Program et du Community Safety Council l'ont aussi. Survolez-le pour voir pourquoi."
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "Un bouclier après le nom sur le profil des comptes que Roblox protège, à côté du badge bleu s'ils en ont un. RoUtility vérifie si Roblox empêche d'utiliser leur nom d'utilisateur comme nom d'affichage, c'est ainsi qu'il protège les noms. Les membres de l'Official Group of Roblox, des Video Stars, des Roblox Interns, du Community Feedback Program et du Community Safety Council l'ont aussi. Survolez-le pour voir pourquoi.",
+ "Rename": "Renommer",
+ "Rename this outfit": "Renommer cette tenue",
+ "Delete this outfit from your account": "Supprimer cette tenue de ton compte",
+ "Outfit name": "Nom de la tenue",
+ "Roblox didn’t rename this outfit": "Roblox n’a pas renommé cette tenue",
+ "Delete {name}?": "Supprimer {name} ?",
+ "This outfit will be deleted from your account. You can’t undo this.": "Cette tenue sera supprimée de ton compte. Tu ne pourras pas l’annuler.",
+ "Roblox didn’t delete this outfit": "Roblox n’a pas supprimé cette tenue"
 }

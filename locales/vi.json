@@ -4122,5 +4122,13 @@
  "incl. RAP for unvalued": "gồm RAP cho món chưa định giá",
  "Show under each item": "Hiện dưới mỗi vật phẩm",
  "Protected Shield": "Khiên bảo vệ",
- "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "Một tấm khiên sau tên trên trang cá nhân của các tài khoản được Roblox bảo vệ, cạnh dấu tích xanh nếu họ có. RoUtility kiểm tra xem Roblox có chặn dùng tên người dùng của họ làm tên hiển thị không, đó là cách Roblox bảo vệ tên. Thành viên của Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program và Community Safety Council cũng có. Di chuột lên để xem lý do."
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "Một tấm khiên sau tên trên trang cá nhân của các tài khoản được Roblox bảo vệ, cạnh dấu tích xanh nếu họ có. RoUtility kiểm tra xem Roblox có chặn dùng tên người dùng của họ làm tên hiển thị không, đó là cách Roblox bảo vệ tên. Thành viên của Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program và Community Safety Council cũng có. Di chuột lên để xem lý do.",
+ "Rename": "Đổi tên",
+ "Rename this outfit": "Đổi tên bộ trang phục này",
+ "Delete this outfit from your account": "Xóa bộ trang phục này khỏi tài khoản",
+ "Outfit name": "Tên bộ trang phục",
+ "Roblox didn’t rename this outfit": "Roblox chưa đổi tên bộ trang phục này",
+ "Delete {name}?": "Xóa {name}?",
+ "This outfit will be deleted from your account. You can’t undo this.": "Bộ trang phục này sẽ bị xóa khỏi tài khoản của bạn. Bạn không thể hoàn tác.",
+ "Roblox didn’t delete this outfit": "Roblox chưa xóa bộ trang phục này"
 }

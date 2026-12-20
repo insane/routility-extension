@@ -9972,6 +9972,37 @@ a.routility-outfit-act:hover {
   text-decoration: none;
 }
 
+.routility-outfit-own {
+  display: flex;
+  gap: 8px;
+}
+
+.routility-outfit-own > .routility-outfit-act {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.routility-outfit-own > .routility-outfit-act:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.routility-outfit-own > .routility-outfit-delete:not(:disabled):hover {
+  color: var(--color-system-alert, #f74b52);
+}
+
+input.routility-outfit-rename {
+  width: 100%;
+  max-width: 360px;
+  height: 36px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.routility-outfit-error {
+  color: var(--color-system-alert, #f74b52) !important;
+}
+
 .routility-outfit-items {
   list-style: none;
   margin: 0;
@@ -17992,4 +18023,12 @@ html.routility-settings-mode .menu-vertical .routility-menu-exp .menu-option-con
 
 .private-message-page div:has(> .private-message-row) {
   overflow: hidden;
+}
+
+#item-details .description-content {
+  overflow-wrap: anywhere;
+}
+
+.foundation-web-dialog-overlay.routility-confirm-modal {
+  z-index: 2100;
 }

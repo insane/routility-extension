@@ -4284,5 +4284,13 @@
  "incl. RAP for unvalued": "değersizler için RAP dahil",
  "Show under each item": "Her eşyanın altında göster",
  "Protected Shield": "Koruma Kalkanı",
- "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "Roblox'un koruduğu hesapların profilinde, adın arkasında, mavi tikleri varsa onun yanında bir kalkan. RoUtility, Roblox'un kullanıcı adlarının görünen ad olarak kullanılmasını engelleyip engellemediğini kontrol eder; Roblox adları böyle korur. Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program ve Community Safety Council üyeleri de alır. Nedenini görmek için üzerine gel."
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "Roblox'un koruduğu hesapların profilinde, adın arkasında, mavi tikleri varsa onun yanında bir kalkan. RoUtility, Roblox'un kullanıcı adlarının görünen ad olarak kullanılmasını engelleyip engellemediğini kontrol eder; Roblox adları böyle korur. Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program ve Community Safety Council üyeleri de alır. Nedenini görmek için üzerine gel.",
+ "Rename": "Yeniden Adlandır",
+ "Rename this outfit": "Bu kıyafeti yeniden adlandır",
+ "Delete this outfit from your account": "Bu kıyafeti hesabından sil",
+ "Outfit name": "Kıyafet adı",
+ "Roblox didn’t rename this outfit": "Roblox bu kıyafeti yeniden adlandırmadı",
+ "Delete {name}?": "{name} silinsin mi?",
+ "This outfit will be deleted from your account. You can’t undo this.": "Bu kıyafet hesabından silinecek. Bunu geri alamazsın.",
+ "Roblox didn’t delete this outfit": "Roblox bu kıyafeti silmedi"
 }

@@ -4122,5 +4122,13 @@
  "incl. RAP for unvalued": "รวม RAP ของไอเทมที่ยังไม่มีมูลค่า",
  "Show under each item": "แสดงใต้ไอเทมแต่ละชิ้น",
  "Protected Shield": "โล่ป้องกัน",
- "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "โล่หลังชื่อในโปรไฟล์ของบัญชีที่ Roblox ปกป้อง ถัดจากเครื่องหมายถูกสีฟ้าหากมี RoUtility จะตรวจว่า Roblox บล็อกไม่ให้ใช้ชื่อผู้ใช้ของพวกเขาเป็นชื่อที่แสดงหรือไม่ ซึ่งเป็นวิธีที่ Roblox ปกป้องชื่อ สมาชิกของ Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program และ Community Safety Council ก็ได้รับเช่นกัน วางเมาส์เหนือเพื่อดูเหตุผล"
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "โล่หลังชื่อในโปรไฟล์ของบัญชีที่ Roblox ปกป้อง ถัดจากเครื่องหมายถูกสีฟ้าหากมี RoUtility จะตรวจว่า Roblox บล็อกไม่ให้ใช้ชื่อผู้ใช้ของพวกเขาเป็นชื่อที่แสดงหรือไม่ ซึ่งเป็นวิธีที่ Roblox ปกป้องชื่อ สมาชิกของ Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program และ Community Safety Council ก็ได้รับเช่นกัน วางเมาส์เหนือเพื่อดูเหตุผล",
+ "Rename": "เปลี่ยนชื่อ",
+ "Rename this outfit": "เปลี่ยนชื่อชุดนี้",
+ "Delete this outfit from your account": "ลบชุดนี้ออกจากบัญชีของคุณ",
+ "Outfit name": "ชื่อชุด",
+ "Roblox didn’t rename this outfit": "Roblox ไม่ได้เปลี่ยนชื่อชุดนี้",
+ "Delete {name}?": "ลบ {name} ไหม",
+ "This outfit will be deleted from your account. You can’t undo this.": "ชุดนี้จะถูกลบออกจากบัญชีของคุณ และย้อนกลับไม่ได้",
+ "Roblox didn’t delete this outfit": "Roblox ไม่ได้ลบชุดนี้"
 }

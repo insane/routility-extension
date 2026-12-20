@@ -4285,5 +4285,13 @@
  "incl. RAP for unvalued": "incl. RAP dos sem valor",
  "Show under each item": "Mostrar abaixo de cada item",
  "Protected Shield": "Escudo de proteção",
- "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "Um escudo depois do nome no perfil das contas que o Roblox protege, ao lado do selo azul se tiverem um. O RoUtility verifica se o Roblox bloqueia o nome de usuário delas como nome de exibição, que é como ele protege nomes. Membros do Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program e Community Safety Council também ganham. Passe o mouse por cima para ver o motivo."
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "Um escudo depois do nome no perfil das contas que o Roblox protege, ao lado do selo azul se tiverem um. O RoUtility verifica se o Roblox bloqueia o nome de usuário delas como nome de exibição, que é como ele protege nomes. Membros do Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program e Community Safety Council também ganham. Passe o mouse por cima para ver o motivo.",
+ "Rename": "Renomear",
+ "Rename this outfit": "Renomear este visual",
+ "Delete this outfit from your account": "Excluir este visual da sua conta",
+ "Outfit name": "Nome do visual",
+ "Roblox didn’t rename this outfit": "O Roblox não renomeou este visual",
+ "Delete {name}?": "Excluir {name}?",
+ "This outfit will be deleted from your account. You can’t undo this.": "Este visual será excluído da sua conta. Não dá para desfazer.",
+ "Roblox didn’t delete this outfit": "O Roblox não excluiu este visual"
 }

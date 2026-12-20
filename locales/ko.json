@@ -4122,5 +4122,13 @@
  "incl. RAP for unvalued": "미평가 아이템은 RAP 포함",
  "Show under each item": "각 아이템 아래에 표시",
  "Protected Shield": "보호 방패",
- "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "Roblox가 보호하는 계정의 프로필에서 이름 뒤에 방패를 표시합니다. 파란 체크가 있으면 그 옆에 표시됩니다. RoUtility는 Roblox가 해당 사용자 이름을 표시 이름으로 쓰지 못하게 막는지 확인하며, 이것이 Roblox가 이름을 보호하는 방식입니다. Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program, Community Safety Council 멤버도 받습니다. 마우스를 올리면 이유를 볼 수 있습니다."
+ "A shield after the name on the profiles of accounts Roblox protects, next to the blue check if they have one. RoUtility checks whether Roblox blocks their username from being used as a display name, which is how it protects names. Members of the Official Group of Roblox, Video Stars, Roblox Interns, the Community Feedback Program and the Community Safety Council get it too. Hover it to see why.": "Roblox가 보호하는 계정의 프로필에서 이름 뒤에 방패를 표시합니다. 파란 체크가 있으면 그 옆에 표시됩니다. RoUtility는 Roblox가 해당 사용자 이름을 표시 이름으로 쓰지 못하게 막는지 확인하며, 이것이 Roblox가 이름을 보호하는 방식입니다. Official Group of Roblox, Video Stars, Roblox Interns, Community Feedback Program, Community Safety Council 멤버도 받습니다. 마우스를 올리면 이유를 볼 수 있습니다.",
+ "Rename": "이름 변경",
+ "Rename this outfit": "이 코디 이름 변경",
+ "Delete this outfit from your account": "계정에서 이 코디 삭제",
+ "Outfit name": "코디 이름",
+ "Roblox didn’t rename this outfit": "Roblox가 이 코디의 이름을 바꾸지 않았습니다",
+ "Delete {name}?": "{name}을(를) 삭제할까요?",
+ "This outfit will be deleted from your account. You can’t undo this.": "이 코디가 계정에서 삭제됩니다. 되돌릴 수 없습니다.",
+ "Roblox didn’t delete this outfit": "Roblox가 이 코디를 삭제하지 않았습니다"
 }
