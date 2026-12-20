@@ -7,6 +7,16 @@
   },
   "releases": [
     {
+      "version": "1.6.7",
+      "date": "2026-12-21",
+      "summary": "You can rename and delete your own outfits from the Outfits window on your profile.",
+      "changes": [
+        { "type": "new", "text": "Outfits: on your own profile, each outfit has Rename and Delete buttons. Delete asks first." },
+        { "type": "fixed", "text": "Hidden items: long links in an item’s description wrap instead of running off the page." },
+        { "type": "fixed", "text": "Confirm windows show on top of RoUtility’s own windows, so you can click them." }
+      ]
+    },
+    {
       "version": "1.6.6",
       "date": "2026-12-21",
       "summary": "The grey check and the gold check on communities are gone, so names look the way Roblox shows them.",

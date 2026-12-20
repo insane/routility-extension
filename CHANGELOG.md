@@ -7,6 +7,23 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.6.7 (December 21, 2026)
+
+You can rename and delete your own outfits from the Outfits window on your profile.
+
+**New**
+
+```diff
++ Outfits: on your own profile, each outfit has Rename and Delete buttons. Delete asks first.
+```
+
+**Fixed**
+
+```diff
+- Hidden items: long links in an item’s description wrap instead of running off the page.
+- Confirm windows show on top of RoUtility’s own windows, so you can click them.
+```
+
 ## 1.6.6 (December 21, 2026)
 
 The grey check and the gold check on communities are gone, so names look the way Roblox shows them.
