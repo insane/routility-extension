@@ -2184,6 +2184,23 @@ html.routility-2017 .item-details-info-content .price-row-container .item-purcha
   line-height: 100% !important;
 }
 
+html.routility-2017 .item-details-info-content .item-details-section {
+  container: routility-item-details / inline-size;
+}
+
+@container routility-item-details (max-width: 500px) {
+  html.routility-2017 .item-details-info-content .price-row-container .price-info.row-content {
+    padding-right: 0 !important;
+  }
+
+  html.routility-2017 .item-details-info-content .price-row-container .item-purchase-btns-container {
+    position: static !important;
+    flex: none !important;
+    align-self: flex-start !important;
+    margin: 12px 0 0 !important;
+  }
+}
+
 html.routility-2017 .item-details-info-content .price-row-container .item-purchase-btns-container button.btn-primary-lg {
   padding: 9px !important;
   border-color: var(--c17-border) !important;
@@ -2720,6 +2737,10 @@ html.routility-2017 #avatar-web-app .item-card .relative.radius-medium {
 }
 
 html.routility-2017 #content :is(.icon-robux-16x16, .icon-robux-gray-16x16, .icon-robux-white-16x16, .icon-robux-20x20, .icon-robux-28x28):not(:last-child) {
+  margin-right: 5px !important;
+}
+
+html.routility-2017 #content :is(.item-price-value, .reseller-price-container, .icon-text-wrapper, .text-robux-tile, .text-robux, .text-robux-lg) > :is(.icon-robux-16x16, .icon-robux-gray-16x16, .icon-robux-white-16x16, .icon-robux-20x20, .icon-robux-28x28) {
   margin-right: 5px !important;
 }
 

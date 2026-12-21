@@ -538,7 +538,7 @@ html.routility-2017.routility-2020 .catalog-item-container .item-card-price .tex
 html.routility-2017.routility-2020 #content .catalog-item-container .item-card-price .icon-robux-16x16 {
   width: 20px !important;
   height: 20px !important;
-  margin: 0 -2px 2px 0 !important;
+  margin: 0 4px 2px 0 !important;
   background: url("https://images.rbxcdn.com/e3fed0d20e85a51518b2756e66343a5e-economy_small_dark.svg") 0 -20px / auto auto no-repeat !important;
   filter: none !important;
   transform: none !important;

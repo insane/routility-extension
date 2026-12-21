@@ -18036,3 +18036,11 @@ html.routility-settings-mode .menu-vertical .routility-menu-exp .menu-option-con
 .foundation-web-dialog-overlay.routility-confirm-modal {
   z-index: 2100;
 }
+
+.item-card-price > .icon-robux-16x16 {
+  margin-right: 2px !important;
+}
+
+.reseller-price-container > :is(.icon-robux-16x16, .icon-robux-28x28) {
+  margin-right: 5px;
+}
