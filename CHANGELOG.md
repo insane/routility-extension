@@ -7,6 +7,16 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.7.0 (December 22, 2026)
+
+Trade ads have a new Special Serials tag for what you’re looking for.
+
+**New**
+
+```diff
++ Trade Ads: Special Serials is a new Looking For tag, after Rares, for ads that want items with special serial numbers.
+```
+
 ## 1.6.9 (December 21, 2026)
 
 Community pages fit next to the collapsed sidebar.
