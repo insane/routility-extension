@@ -10,12 +10,12 @@
   const STATE_LAYER = 'absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)] group-disabled/interactable:bg-none';
   const CHIP_ON = ['bg-inverse-surface-0', 'content-inverse-emphasis'];
   const CHIP_OFF = ['bg-shift-300', 'content-action-utility'];
-  const TAG_NAME = { any: LT('Any'), demand: LT('Demand'), rares: LT('Rares'), rap: 'RAP', wishlist: LT('Wishlist'), robux: 'Robux', upgrade: LT('Upgrade'), downgrade: LT('Downgrade'), adds: LT('Adds'), projecteds: LT('Projecteds') };
-  const TAG_TIP = { any: LT('Open to any offer'), demand: LT('Wants items with demand'), rares: LT('Wants rare items'), rap: LT('Wants RAP items (unvalued limiteds that trade at RAP)'), wishlist: LT('Wants items from their wishlist'), robux: LT('Wants Robux'), upgrade: LT('Wants fewer, bigger items'), downgrade: LT('Wants more, smaller items'), adds: LT('Wants adds on top'), projecteds: LT('Open to projected items') };
+  const TAG_NAME = { any: LT('Any'), demand: LT('Demand'), rares: LT('Rares'), serials: LT('Special Serials'), rap: 'RAP', wishlist: LT('Wishlist'), robux: 'Robux', upgrade: LT('Upgrade'), downgrade: LT('Downgrade'), adds: LT('Adds'), projecteds: LT('Projecteds') };
+  const TAG_TIP = { any: LT('Open to any offer'), demand: LT('Wants items with demand'), rares: LT('Wants rare items'), serials: LT('Wants items with special serial numbers'), rap: LT('Wants RAP items (unvalued limiteds that trade at RAP)'), wishlist: LT('Wants items from their wishlist'), robux: LT('Wants Robux'), upgrade: LT('Wants fewer, bigger items'), downgrade: LT('Wants more, smaller items'), adds: LT('Wants adds on top'), projecteds: LT('Open to projected items') };
   const VIEWS = [['browse', LT('Browse')], ['post', LT('Post an Ad')], ['mine', LT('My Ads')]];
   const TIERS = [['all', LT('All')], ['top', LT('Top')], ['mid', LT('Mid')], ['low', LT('Low')]];
   const SORTS = [['newest', LT('Newest')], ['rap-desc', LT('Highest RAP')], ['rap-asc', LT('Lowest RAP')]];
-  const TAGS = ['any', 'demand', 'rares', 'rap', 'wishlist', 'robux', 'upgrade', 'downgrade', 'adds', 'projecteds'];
+  const TAGS = ['any', 'demand', 'rares', 'serials', 'rap', 'wishlist', 'robux', 'upgrade', 'downgrade', 'adds', 'projecteds'];
   const REASONS = [LT('Scam / bait trade'), LT('Fake items (doesn’t own)'), LT('Spam / advertising'), LT('Offensive content'), LT('Other')];
 
   let settings = {};

@@ -292,7 +292,7 @@ async function siteFetch(path, opts) {
   }
 }
 
-const AD_TAGS = ['any', 'adds', 'upgrade', 'downgrade', 'demand', 'rares', 'rap', 'wishlist', 'robux', 'projecteds'];
+const AD_TAGS = ['any', 'adds', 'upgrade', 'downgrade', 'demand', 'rares', 'serials', 'rap', 'wishlist', 'robux', 'projecteds'];
 
 function adEntries(list, looking) {
   const out = [];
