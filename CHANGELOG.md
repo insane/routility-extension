@@ -7,6 +7,16 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.6.9 (December 21, 2026)
+
+Community pages fit next to the collapsed sidebar.
+
+**Fixed**
+
+```diff
+- Collapsed sidebar: on community pages, the Communities list sits right next to the sidebar instead of covering the community banner, and the avatar editor no longer leaves a gap.
+```
+
 ## 1.6.8 (December 21, 2026)
 
 Robux prices no longer touch their icon, and Friends Today on Home is spaced like the other rows.

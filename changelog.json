@@ -7,6 +7,17 @@
   },
   "releases": [
     {
+      "version": "1.6.9",
+      "date": "2026-12-21",
+      "summary": "Community pages fit next to the collapsed sidebar.",
+      "changes": [
+        {
+          "type": "fixed",
+          "text": "Collapsed sidebar: on community pages, the Communities list sits right next to the sidebar instead of covering the community banner, and the avatar editor no longer leaves a gap."
+        }
+      ]
+    },
+    {
       "version": "1.6.8",
       "date": "2026-12-21",
       "summary": "Robux prices no longer touch their icon, and Friends Today on Home is spaced like the other rows.",
