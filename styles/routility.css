@@ -14296,6 +14296,10 @@ ul.routility-list-ordered {
   flex-wrap: wrap;
 }
 
+[data-radix-popper-content-wrapper]:has(.friend-tile-dropdown) {
+  z-index: 1020 !important;
+}
+
 .friend-tile-dropdown .routility-hc-embed {
   display: grid;
   grid-template-columns: 1fr 1fr;
