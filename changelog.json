@@ -14,6 +14,10 @@
         {
           "type": "new",
           "text": "Trade Ads: Special Serials is a new Looking For tag, after Rares, for ads that want items with special serial numbers."
+        },
+        {
+          "type": "fixed",
+          "text": "Friends on Home: the card that opens when you hover a friend slides under the top bar as you scroll instead of covering it."
         }
       ]
     },

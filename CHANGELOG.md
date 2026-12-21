@@ -17,6 +17,12 @@ Trade ads have a new Special Serials tag for what you’re looking for.
 + Trade Ads: Special Serials is a new Looking For tag, after Rares, for ads that want items with special serial numbers.
 ```
 
+**Fixed**
+
+```diff
+- Friends on Home: the card that opens when you hover a friend slides under the top bar as you scroll instead of covering it.
+```
+
 ## 1.6.9 (December 21, 2026)
 
 Community pages fit next to the collapsed sidebar.
