@@ -7,6 +7,18 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.6.8 (December 21, 2026)
+
+Robux prices no longer touch their icon, and Friends Today on Home is spaced like the other rows.
+
+**Fixed**
+
+```diff
+- Robux icons: there’s a gap between the Robux icon and the number on catalog cards, resellers and item prices in every theme, including the 2020 theme.
+- 2017 and 2020 themes: on a narrow item page, like at 125% zoom, the Buy buttons move under the price instead of covering it.
+- Friends Today (Home): leaves the same space under it as the other Home rows, and the empty message lines up with the title.
+```
+
 ## 1.6.7 (December 21, 2026)
 
 You can rename and delete your own outfits from the Outfits window on your profile.

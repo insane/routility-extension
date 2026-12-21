@@ -7,6 +7,16 @@
   },
   "releases": [
     {
+      "version": "1.6.8",
+      "date": "2026-12-21",
+      "summary": "Robux prices no longer touch their icon, and Friends Today on Home is spaced like the other rows.",
+      "changes": [
+        { "type": "fixed", "text": "Robux icons: there’s a gap between the Robux icon and the number on catalog cards, resellers and item prices in every theme, including the 2020 theme." },
+        { "type": "fixed", "text": "2017 and 2020 themes: on a narrow item page, like at 125% zoom, the Buy buttons move under the price instead of covering it." },
+        { "type": "fixed", "text": "Friends Today (Home): leaves the same space under it as the other Home rows, and the empty message lines up with the title." }
+      ]
+    },
+    {
       "version": "1.6.7",
       "date": "2026-12-21",
       "summary": "You can rename and delete your own outfits from the Outfits window on your profile.",
