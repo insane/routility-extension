@@ -10502,6 +10502,10 @@ html.routility-nav-collapsed .left-nav nav > ul > li {
   html.routility-nav-collapsed .container-main {
     margin-left: 72px !important;
   }
+
+  html.routility-nav-collapsed:not(.routility-old-nav) :is(#wrap.logged-in, body.logged-in) {
+    --left-nav-reserved-width: 72px;
+  }
 }
 
 .rt-m-rail {
