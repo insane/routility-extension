@@ -140,16 +140,30 @@
         for (let attempt = 1; attempt < 4 && pending.length; attempt++) {
           await new Promise(r => setTimeout(r, 1200));
           pending = await headshotPass(out, pending);
-          document.querySelectorAll('img[data-routility-head]').forEach((img) => {
-            const src = out.get(Number(img.dataset.routilityHead));
-            if (!src || src === 'blocked') return;
-            img.src = src;
-            delete img.dataset.routilityHead;
-          });
+          paintFaces(out);
         }
       })().catch(() => {});
     }
     return out;
+  }
+
+  function paintFaces(faces) {
+    document.querySelectorAll('img[data-routility-head]').forEach((img) => {
+      const src = faces.get(Number(img.dataset.routilityHead));
+      if (!src) return;
+      if (src === 'blocked') img.closest('.avatar-card-image')?.classList.add('icon-blocked');
+      else img.src = src;
+      delete img.dataset.routilityHead;
+    });
+  }
+
+  function loadFaces(thumbs, ids) {
+    const need = ids.filter(id => !thumbs.has(id));
+    if (!need.length) return;
+    headshots(need).then((got) => {
+      for (const [id, src] of got) thumbs.set(id, src);
+      paintFaces(got);
+    }).catch(() => {});
   }
 
   async function presence(ids) {
@@ -239,6 +253,8 @@
     list.textContent = '';
     for (const f of all.slice(s.page * PAGE, s.page * PAGE + PAGE)) list.appendChild(card(f, s.thumbs.get(f.id), s.live.get(f.id)));
     holder.textContent = '';
+    if (!all.length) list.appendChild(el('li', 'routility-injected routility-ff-empty text-secondary', lt('No friends match your search.')));
+    loadFaces(s.thumbs, all.slice(s.page * PAGE, (s.page + 2) * PAGE).map(f => f.id));
     if (pages <= 1) return;
     const ul = el('ul', 'pager');
     ul.appendChild(pagerButton('prev', s.page === 0, () => { s.page--; renderPage(s, list, holder); list.scrollIntoView({ block: 'nearest' }); }));
@@ -356,10 +372,14 @@
       return;
     }
     const ids = friends.map(f => f.id);
-    const [thumbs, live] = await Promise.all([headshots(ids), presence(ids)]);
-    if (state !== s) return;
-    Object.assign(s, { friends, thumbs, live });
+    s.friends = friends;
     ensure();
+    const live = await presence(ids);
+    if (state !== s) return;
+    s.live = live;
+    const list = document.querySelector('.routility-friend-list');
+    const holder = document.querySelector('.routility-friend-pager');
+    if (list && holder && list.dataset.state === 'ready') renderPage(s, list, holder);
   }
 
   let reveal = null;
@@ -391,23 +411,32 @@
     try { chrome.storage.local.set({ [DELETED_KEY]: deletedNames }); } catch {}
   }
 
-  const goneIds = new Set();
+  const goneIds = { friends: new Set(), following: new Set() };
 
-  function hideGone(id) {
-    goneIds.add(String(id));
+  function hideGone(id, tab = 'friends') {
+    goneIds[tab].add(String(id));
+    paintGone();
+  }
+
+  function paintGone() {
+    const ids = friendsTab() ? goneIds.friends : /^#!\/following\b/.test(location.hash) ? goneIds.following : new Set();
     let style = document.getElementById('routility-gone-style');
+    if (!ids.size) return style?.remove();
     if (!style) {
       style = el('style', 'routility-injected');
       style.id = 'routility-gone-style';
       document.head.appendChild(style);
     }
-    style.textContent = [...goneIds].map(x => `#friends-web-app li.avatar-card[id="${x}"]`).join(', ') + ' { display: none !important; }';
+    style.textContent = [...ids].map(x => `#friends-web-app li.avatar-card[id="${x}"]`).join(', ') + ' { display: none !important; }';
   }
 
   function clearGone() {
-    goneIds.clear();
-    document.getElementById('routility-gone-style')?.remove();
+    goneIds.friends.clear();
+    goneIds.following.clear();
+    paintGone();
   }
+
+  window.addEventListener('hashchange', paintGone);
 
   let menuWatch = false;
   let menuPin = null;
@@ -469,9 +498,7 @@
       if (await unfriend(id)) {
         delete link.dataset.rtState;
         if (document.getElementById('avatar-card-dropdown-menu')?.getClientRects().length) btn.click();
-        hideGone(id);
-        loads.clear();
-        if (ff && ff.friends) ff.friends = ff.friends.filter(x => x.id !== id);
+        forget(id);
         menuCard = null;
         return;
       }
@@ -850,7 +877,10 @@
   function forget(id) {
     hideGone(id);
     loads.clear();
-    if (ff && ff.friends) ff.friends = ff.friends.filter(x => x.id !== id);
+    if (!ff || !ff.friends) return;
+    ff.friends = ff.friends.filter(x => x.id !== id);
+    document.querySelector('.routility-ff-list')?.removeAttribute('data-key');
+    ffRender();
   }
 
   async function blockUser(id) {
@@ -881,7 +911,7 @@
     return b;
   }
 
-  function confirmBlock(id, name) {
+  function confirmBlock(id, name, from) {
     document.querySelector('.routility-block-modal')?.remove();
     const overlay = el('div', 'foundation-web-dialog-overlay padding-medium foundation-web-portal-zindex bg-common-backdrop routility-injected routility-block-modal');
     overlay.dataset.state = 'open';
@@ -908,6 +938,7 @@
       if (busy) return;
       overlay.remove();
       document.removeEventListener('keydown', esc, true);
+      if (from?.isConnected) from.focus();
     };
     const esc = (e) => { if (e.key === 'Escape') { e.stopPropagation(); shut(); } };
     cancel.addEventListener('click', shut);
@@ -941,7 +972,7 @@
     closeCardMenu();
     const theme = document.body.classList.contains('light-theme') ? ' light-theme' : document.body.classList.contains('dark-theme') ? ' dark-theme' : '';
     const pop = el('div', 'popover bottom fade in routility-injected routility-card-pop' + theme);
-    pop.setAttribute('role', 'tooltip');
+    pop.setAttribute('role', 'presentation');
     const list = el('ul', 'dropdown-menu');
     list.setAttribute('role', 'menu');
     const item = (label, cls, onPick) => {
@@ -975,7 +1006,7 @@
     item(lt('Block'), 'friend-block', () => {
       const name = cardName(card);
       closeCardMenu();
-      confirmBlock(id, name);
+      confirmBlock(id, name, btn);
     });
     const content = el('div', 'popover-content');
     content.appendChild(list);
@@ -986,6 +1017,7 @@
     cm.btn = btn;
     btn.setAttribute('aria-expanded', 'true');
     placeCardPop();
+    window.RoUtilityUI.keyNav(pop, 'a[role="menuitem"]');
     list.querySelector('a')?.focus();
   }
 
@@ -1276,11 +1308,22 @@
 
   async function plusSet(ids) {
     const out = new Set();
-    for (let i = 0; i < ids.length; i += 100) {
-      const res = await robloxPost('https://apis.roblox.com/user-profile-api/v1/user/profiles/get-profiles', { userIds: ids.slice(i, i + 100), fields: ['hasRobloxSubscription'] });
-      for (const p of (res && res.profileDetails) || []) if (p.hasRobloxSubscription) out.add(Number(p.userId));
-    }
-    return out;
+    const queue = chunks(ids, 100);
+    let failed = false;
+    const worker = async () => {
+      while (queue.length && !failed) {
+        const part = queue.shift();
+        let res = null;
+        for (let tries = 0; tries < 3 && !res; tries++) {
+          if (tries) await pause(1500 * tries);
+          res = await robloxPost('https://apis.roblox.com/user-profile-api/v1/user/profiles/get-profiles', { userIds: part, fields: ['hasRobloxSubscription'] });
+        }
+        if (!res || !Array.isArray(res.profileDetails)) failed = true;
+        else for (const p of res.profileDetails) if (p.hasRobloxSubscription) out.add(Number(p.userId));
+      }
+    };
+    await Promise.all([worker(), worker(), worker()]);
+    return failed ? null : out;
   }
 
   async function adminSet(ids, onPart) {
@@ -1323,6 +1366,7 @@
     if (!f.friends) return false;
     if (f.active === 'plus') return !!f.plus;
     if (f.active === 'admin') return !!f.admin;
+    if (f.active === 'online') return f.liveReady;
     return true;
   }
 
@@ -1344,18 +1388,19 @@
       holder = el('div', 'pager-holder routility-injected routility-ff-pager');
       pane.append(list, holder);
     }
-    const key = [f.active, f.query, f.page, ffReady(), !!f.loadFailed, f.active === 'admin' && f.admin ? f.admin.size : '', f.active === 'admin' ? adminStatus(f) : ''].join('|');
+    const key = [f.active, f.query, f.page, ffReady(), f.liveReady, !!f.loadFailed, f.active === 'admin' && f.admin ? f.admin.size : '', f.active === 'admin' ? adminStatus(f) : ''].join('|');
     if (list.dataset.key === key) return;
     list.dataset.key = key;
     list.textContent = '';
     holder.textContent = '';
-    if (f.loadFailed && !f.friends) {
+    if (f.loadFailed && !ffReady()) {
       const li = el('li', 'routility-injected routility-ff-empty text-secondary', lt('Couldn’t load your friends right now.'));
       const again = el('button', 'btn-control-sm routility-ff-retry', lt('Try Again'));
       again.type = 'button';
       again.addEventListener('click', () => {
         again.disabled = true;
         ffLoad(f.active);
+        ffRender();
       });
       li.appendChild(again);
       list.appendChild(li);
@@ -1383,6 +1428,7 @@
       if (f.plus && f.plus.has(fr.id)) li.querySelector('.avatar-name-container').appendChild(plusIcon());
       list.appendChild(li);
     }
+    loadFaces(f.thumbs, all.slice(f.page * PAGE, (f.page + 2) * PAGE).map(x => x.id));
     if (checking) list.appendChild(el('li', 'routility-injected routility-ff-empty routility-ff-checking text-secondary', checking));
     if (!document.hidden) list.classList.add('routility-reveal');
     if (pages <= 1) return;
@@ -1402,10 +1448,12 @@
         const friends = await load(f.userId);
         if (!friends) f.friendsJob = null;
         if (ff !== f || !friends) return;
-        const ids = friends.map(x => x.id);
-        const [thumbs, live] = await Promise.all([headshots(ids), presence(ids)]);
-        if (ff !== f) return;
-        Object.assign(f, { friends, thumbs, live });
+        f.friends = friends;
+        f.liveJob = presence(friends.map(x => x.id)).catch(() => new Map()).then((live) => {
+          for (const [k, v] of live) f.live.set(k, v);
+          f.liveReady = true;
+          if (ff === f) ffRender();
+        });
       })();
     }
     return f.friendsJob;
@@ -1422,7 +1470,7 @@
       return;
     }
     const ids = f.friends.map(x => x.id);
-    if (key === 'plus' && !f.plusJob) f.plusJob = plusSet(ids).then(s => { if (ff === f) f.plus = s; });
+    if (key === 'plus' && !f.plusJob) f.plusJob = plusSet(ids).then(s => { if (s) f.plus = s; else f.plusJob = null; });
     if (key === 'admin' && !f.adminJob) {
       f.adminJob = adminSet(ids, (part, done, total) => {
         if (ff !== f) return;
@@ -1436,7 +1484,10 @@
         f.adminLeft = null;
       });
     }
-    if (key === 'plus') await f.plusJob;
+    if (key === 'plus') {
+      await f.plusJob;
+      if (ff === f && f.active === key && !f.plus) f.loadFailed = true;
+    }
     if (key === 'admin') await f.adminJob;
     if (ff === f) ffRender();
   }
@@ -1446,6 +1497,7 @@
     if (!f) return;
     f.active = key;
     f.page = 0;
+    f.loadFailed = false;
     document.documentElement.classList.toggle('routility-ff-on', !!key);
     const box = document.querySelector('#friends-web-app .chip-filters-container');
     box?.querySelectorAll('.routility-ff-chip').forEach(b => chipClasses(b, b.dataset.filter === key));
@@ -1547,12 +1599,23 @@
     } catch {}
   }
 
-  async function unfriend(id) {
+  async function stopPause(ms, job) {
+    const until = Date.now() + ms;
+    while (Date.now() < until && !(job && job.stop)) await pause(Math.min(200, Math.max(1, until - Date.now())));
+  }
+
+  async function unfriend(id, job) {
     for (let i = 0; i < 4; i++) {
       try {
         const r = await fetch(`https://friends.roblox.com/v1/users/${id}/unfriend`, { method: 'POST', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, fmCsrf ? { 'x-csrf-token': fmCsrf } : {}) });
         if (r.status === 403 && r.headers.get('x-csrf-token')) { fmCsrf = r.headers.get('x-csrf-token'); continue; }
-        if (r.status === 429) { await pause(3000 * (i + 1)); continue; }
+        if (r.status === 429) {
+          if (job) job.limited = true;
+          await stopPause(3000 * (i + 1), job);
+          if (job && job.stop) return false;
+          continue;
+        }
+        if (job) job.limited = false;
         if (r.ok) await byMe(id);
         return r.ok;
       } catch {
@@ -1562,12 +1625,18 @@
     return false;
   }
 
-  async function unfollow(id) {
+  async function unfollow(id, job) {
     for (let i = 0; i < 4; i++) {
       try {
         const r = await fetch(`https://friends.roblox.com/v1/users/${id}/unfollow`, { method: 'POST', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, fmCsrf ? { 'x-csrf-token': fmCsrf } : {}) });
         if (r.status === 403 && r.headers.get('x-csrf-token')) { fmCsrf = r.headers.get('x-csrf-token'); continue; }
-        if (r.status === 429) { await pause(3000 * (i + 1)); continue; }
+        if (r.status === 429) {
+          if (job) job.limited = true;
+          await stopPause(3000 * (i + 1), job);
+          if (job && job.stop) return false;
+          continue;
+        }
+        if (job) job.limited = false;
         return r.ok;
       } catch {
         await pause(1000);
@@ -1610,9 +1679,8 @@
           const u = byId.get(id);
           return { id, name: (u && u.name) || '', displayName: (u && (u.displayName || u.name)) || '', hasVerifiedBadge: !!(u && u.hasVerifiedBadge), deleted: !u };
         });
-        const [thumbs, live] = await Promise.all([headshots(unique), presence(unique)]);
+        const live = await presence(unique);
         if (ff !== f) return;
-        for (const [k, v] of thumbs) f.thumbs.set(k, v);
         for (const [k, v] of live) f.live.set(k, v);
         f.following = list;
       })();
@@ -1687,8 +1755,15 @@
     document.documentElement.classList.add('routility-modal-open');
     if (!document.hidden) modal.classList.add('routility-reveal');
     let busy = false;
+    let job = null;
+    const stop = () => {
+      if (!job || job.stop) return;
+      job.stop = true;
+      remove.disabled = true;
+      remove.textContent = lt('Stopping');
+    };
     const shut = () => {
-      if (busy) return;
+      if (busy) return stop();
       backdrop.remove();
       document.documentElement.classList.remove('routility-modal-open');
       document.removeEventListener('keydown', onKey, true);
@@ -1698,12 +1773,17 @@
     close.addEventListener('click', shut);
     backdrop.addEventListener('mousedown', (e) => { if (e.target === backdrop) shut(); });
 
-    await (following ? ensureFollowing(f) : ensureFriends(f));
+    const fetchPeople = async () => {
+      await (following ? ensureFollowing(f) : ensureFriends(f));
+      if (!following) await f.liveJob;
+    };
+    await fetchPeople();
     if (!backdrop.isConnected || ff !== f) return;
     const selected = new Set();
     const failed = new Set();
     let confirm = false;
     let confirmTimer = 0;
+    let armedAt = 0;
     let note = '';
     let shown = [];
     const online = (x) => [1, 2, 3].includes((f.live.get(x.id) || {}).userPresenceType);
@@ -1713,10 +1793,11 @@
       const total = (people() || []).length;
       count.textContent = following ? lt('{n} following', { n: formatNumber(total) }) : ltn(total, '{n} friend', '{n} friends', { n: formatNumber(total) });
       selInfo.textContent = note || (n ? lt('{n} selected', { n: formatNumber(n) }) : following ? lt('Select people to unfollow them') : lt('Select friends to unfriend them'));
-      selInfo.classList.toggle('routility-cm-note-bad', !!note && failed.size > 0);
-      remove.disabled = !n || busy;
+      selInfo.classList.toggle('routility-cm-note-bad', !busy && !!note && failed.size > 0);
+      remove.disabled = busy ? job.stop : !n;
       remove.classList.toggle('routility-cm-confirm', confirm);
-      if (!busy) remove.textContent = following ? (confirm ? ltn(n, 'Unfollow {n} Person?', 'Unfollow {n} People?', { n: formatNumber(n) }) : lt('Unfollow Selected')) : confirm ? ltn(n, 'Unfriend {n} Friend?', 'Unfriend {n} Friends?', { n: formatNumber(n) }) : lt('Unfriend Selected');
+      if (busy) remove.textContent = job.stop ? lt('Stopping') : lt('Stop');
+      else remove.textContent = following ? (confirm ? ltn(n, 'Unfollow {n} Person?', 'Unfollow {n} People?', { n: formatNumber(n) }) : lt('Unfollow Selected')) : confirm ? ltn(n, 'Unfriend {n} Friend?', 'Unfriend {n} Friends?', { n: formatNumber(n) }) : lt('Unfriend Selected');
       pickAll.disabled = busy || !shown.length;
       pickAll.textContent = shown.length && shown.every(x => selected.has(x.id)) ? lt('Clear') : lt('Select All');
     };
@@ -1747,8 +1828,10 @@
         again.addEventListener('click', async () => {
           again.disabled = true;
           again.textContent = lt('Loading…');
-          await (following ? ensureFollowing(f) : ensureFriends(f));
-          if (backdrop.isConnected) paint();
+          await fetchPeople();
+          if (!backdrop.isConnected) return;
+          paint();
+          faces();
         });
         li.appendChild(again);
         list.appendChild(li);
@@ -1775,10 +1858,11 @@
         });
         const icon = el('span', 'routility-cm-icon routility-fm-face thumbnail-2d-container');
         const src = f.thumbs.get(x.id);
-        if (src) {
+        if (src !== 'blocked') {
           const img = el('img');
           img.alt = '';
-          img.src = src;
+          if (src) img.src = src;
+          else img.dataset.routilityHead = String(x.id);
           icon.appendChild(img);
         }
         const text = el('a', 'routility-cm-text');
@@ -1816,45 +1900,66 @@
       note = '';
       paint();
     });
-    remove.addEventListener('click', async () => {
-      if (!selected.size || busy) return;
+    remove.addEventListener('click', async (e) => {
+      if (busy) {
+        if (e.detail <= 1) stop();
+        return;
+      }
+      if (!selected.size) return;
       if (!confirm) {
         confirm = true;
+        armedAt = Date.now();
         paintFoot();
         clearTimeout(confirmTimer);
         confirmTimer = setTimeout(() => { confirm = false; paintFoot(); }, 4000);
         return;
       }
+      if (e.detail > 1 || Date.now() - armedAt < 600) return;
       clearTimeout(confirmTimer);
       confirm = false;
       busy = true;
+      const run = job = { stop: false, limited: false };
+      let limits = 0;
       note = '';
       failed.clear();
       const queue = [...selected];
       const gone = [];
       paint();
-      for (let i = 0; i < queue.length; i++) {
-        remove.textContent = following ? lt('Unfollowing {done} of {total}', { done: formatNumber(i + 1), total: formatNumber(queue.length) }) : lt('Unfriending {done} of {total}', { done: formatNumber(i + 1), total: formatNumber(queue.length) });
-        if (await (following ? unfollow(queue[i]) : unfriend(queue[i]))) gone.push(queue[i]);
-        else failed.add(queue[i]);
-        await pause(400);
+      for (let i = 0; i < queue.length && !run.stop && limits < 3; i++) {
+        selInfo.textContent = note = following ? lt('Unfollowing {done} of {total}', { done: formatNumber(i + 1), total: formatNumber(queue.length) }) : lt('Unfriending {done} of {total}', { done: formatNumber(i + 1), total: formatNumber(queue.length) });
+        run.limited = false;
+        if (await (following ? unfollow(queue[i], run) : unfriend(queue[i], run))) {
+          gone.push(queue[i]);
+          limits = 0;
+        } else {
+          if (run.stop && run.limited) break;
+          failed.add(queue[i]);
+          limits = run.limited ? limits + 1 : 0;
+        }
+        if (!run.stop) await pause(400);
       }
       const goneSet = new Set(gone);
       if (following) f.following = (f.following || []).filter(x => !goneSet.has(x.id));
       else f.friends = (f.friends || []).filter(x => !goneSet.has(x.id));
       for (const id of gone) {
         selected.delete(id);
-        hideGone(id);
+        hideGone(id, following ? 'following' : 'friends');
       }
+      if (gone.length) loads.clear();
       document.querySelector('.routility-ff-list')?.removeAttribute('data-key');
       ffRender();
       busy = false;
+      job = null;
       note = following
         ? (failed.size ? lt('Unfollowed {n}, {failed} didn’t work. They’re still selected, try again.', { n: formatNumber(gone.length), failed: formatNumber(failed.size) }) : ltn(gone.length, 'Unfollowed {n} person.', 'Unfollowed {n} people.', { n: formatNumber(gone.length) }))
         : (failed.size ? lt('Unfriended {n}, {failed} didn’t work. They’re still selected, try again.', { n: formatNumber(gone.length), failed: formatNumber(failed.size) }) : ltn(gone.length, 'Unfriended {n} friend.', 'Unfriended {n} friends.', { n: formatNumber(gone.length) }));
+      if (limits >= 3) note += ' ' + lt('Roblox says to slow down. Try again in a minute.');
+      else if (run.stop) note = lt('Stopped.') + ' ' + note;
       paint();
     });
+    const faces = () => loadFaces(f.thumbs, (people() || []).map(x => x.id));
     paint();
+    faces();
   }
 
   const SNAP_KEY = (me) => 'routilityFriendSnap:' + me;
@@ -2150,7 +2255,7 @@
     const id = myId();
     if (!id || (userId && userId !== id) || (ff && ff.userId === id)) return;
     stopFriendFilters();
-    ff = { userId: id, active: null, friends: null, thumbs: new Map(), live: new Map(), plus: null, admin: null, page: 0, query: '', filters: !opts || opts.filters !== false, manage: !!(opts && opts.manage), unfriends: !!(opts && opts.unfriends), gone: null };
+    ff = { userId: id, active: null, friends: null, thumbs: new Map(), live: new Map(), liveReady: false, plus: null, admin: null, page: 0, query: '', filters: !opts || opts.filters !== false, manage: !!(opts && opts.manage), unfriends: !!(opts && opts.unfriends), gone: null };
     ff.observer = new MutationObserver(onFrame(ffPlace));
     ff.observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true });
     ffPlace();

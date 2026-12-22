@@ -57,6 +57,10 @@
   }
 
 
+  function wrappedYear(now = new Date()) {
+    return now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+  }
+
   function scanBadges(me, onTick) {
     const scan = { count: 0, perPlace: new Map(), done: false, capped: false, partial: false };
     const seen = new Set();
@@ -143,14 +147,16 @@
 
   async function tradesThisYear(year) {
     const from = new Date(year, 0, 1).getTime();
+    const to = new Date(year + 1, 0, 1).getTime();
     let cursor = '';
     let n = 0;
     for (let page = 0; page < 10; page++) {
       const d = await json(`https://trades.roblox.com/v1/trades/completed?limit=100&sortOrder=Desc${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);
       if (!d || !Array.isArray(d.data)) return page ? { n, more: true } : null;
       for (const t of d.data) {
-        if (new Date(t.created).getTime() < from) return { n, more: false };
-        n++;
+        const at = new Date(t.created).getTime();
+        if (at < from) return { n, more: false };
+        if (at < to) n++;
       }
       cursor = d.nextPageCursor || '';
       if (!cursor) return { n, more: false };
@@ -158,8 +164,7 @@
     return { n, more: true };
   }
 
-  async function gather(me) {
-    const year = new Date().getFullYear();
+  async function gather(me, year = wrappedYear()) {
     const key = 'routilityPlaytime:' + me;
     const [st, user, head, friends, totals, trades] = await Promise.all([
       chrome.storage.local.get(key),
@@ -169,6 +174,7 @@
       json(`https://economy.roblox.com/v2/users/${me}/transaction-totals?timeFrame=Year&transactionType=summary`),
       tradesThisYear(year),
     ]);
+    if (!user) return null;
     const days = ((st[key] || {}).days) || {};
     const per = new Map();
     let total = 0;
@@ -194,7 +200,7 @@
     }
     return {
       year,
-      user: { name: (user && user.name) || '', display: (user && (user.displayName || user.name)) || '', head: head && head.data && head.data[0] && head.data[0].imageUrl, created: (user && user.created) || '' },
+      user: { name: user.name || '', display: user.displayName || user.name || '', head: head && head.data && head.data[0] && head.data[0].imageUrl, created: user.created || '' },
       minutes: total,
       games: per.size,
       first,
@@ -242,6 +248,16 @@
       let t = s;
       while (t.length > 1 && g.measureText(t + '…').width > max) t = t.slice(0, -1);
       return t + '…';
+    };
+    const wrap = (s, max, f) => {
+      g.font = f;
+      const lines = [''];
+      for (const { segment, isWordLike } of new Intl.Segmenter(undefined, { granularity: 'word' }).segment(s)) {
+        const last = lines[lines.length - 1];
+        if (last && isWordLike && g.measureText(last + segment).width > max) lines.push(segment);
+        else lines[lines.length - 1] = last + segment;
+      }
+      return lines;
     };
     const round = (x, y, w, h, r) => {
       g.beginPath();
@@ -334,8 +350,9 @@
     const ICON = 56;
     const ROW = ICON + 14;
     if (!shown.length) {
-      text(lt('Play anything with Roblox open in Chrome and your top games show up here.'), PAD, y + 28, font(500, 14), C.muted);
-      y += 48;
+      const lines = wrap(lt('Play anything with Roblox open in your browser and your top games show up here.'), W - PAD * 2, font(500, 14));
+      lines.forEach((line, i) => text(line, PAD, y + 28 + i * 20, font(500, 14), C.muted));
+      y += 28 + lines.length * 20;
     }
     const most = shown.length ? shown[0].min : 1;
     shown.forEach((t, i) => {
@@ -378,7 +395,7 @@
     }
     tiles.push(
       { icon: 'robux', label: lt('Robux Spent'), sub: lt('Past 12 months'), value: d.spent == null ? '-' : compact(d.spent) },
-      { icon: 'trades', label: lt('Trades'), sub: lt('This year'), value: d.trades ? compact(d.trades.n) + (d.trades.more ? '+' : '') : '-' },
+      { icon: 'trades', label: lt('Trades'), sub: d.year === new Date().getFullYear() ? lt('This year') : String(d.year), value: d.trades ? compact(d.trades.n) + (d.trades.more ? '+' : '') : '-' },
       { icon: 'friends', label: lt('Friends'), sub: lt('Right now'), value: d.friends == null ? '-' : compact(d.friends) },
     );
     const GAP = 12;
@@ -458,7 +475,8 @@
 
   async function open(me) {
     document.querySelector('.routility-wrapped-backdrop')?.remove();
-    const year = new Date().getFullYear();
+    const year = wrappedYear();
+    const past = year !== new Date().getFullYear();
     const backdrop = el('div', 'routility-modal-backdrop routility-injected routility-wrapped-backdrop');
     const modal = el('div', 'routility-modal routility-wrapped-modal');
     modal.setAttribute('role', 'dialog');
@@ -507,11 +525,18 @@
     closeBtn.addEventListener('click', shut);
     backdrop.addEventListener('mousedown', (e) => { if (e.target === backdrop) shut(); });
 
-    const data = await gather(me).catch(() => null);
+    const data = await gather(me, year).catch(() => null);
     if (!alive) return;
     if (!data) {
       stage.textContent = '';
-      stage.appendChild(el('p', 'text-body-medium content-muted', lt('Couldn’t load your year. Try again in a moment.')));
+      const card = el('div', 'routility-wr-card routility-wr-final');
+      const again = button(lt('Try Again'));
+      again.addEventListener('click', () => {
+        shut();
+        open(me);
+      });
+      card.append(el('p', 'routility-wr-sub', lt('Couldn’t load your year. Try again in a moment.')), again);
+      stage.appendChild(card);
       return;
     }
     const joined = data.user.created ? new Date(data.user.created) : null;
@@ -522,6 +547,7 @@
     let storyJob = null;
     const live = new Set();
     let at = 0;
+    const badgesFailed = () => scan.done && scan.partial && !scan.count;
     const tick = () => {
       if (!alive) return;
       for (const f of live) f();
@@ -529,7 +555,7 @@
     scan = scanBadges(me, tick);
     scan.job.then(() => {
       if (!alive) return;
-      data.badges = { count: scan.count, places: scan.perPlace.size, more: scan.capped || scan.partial };
+      data.badges = badgesFailed() ? null : { count: scan.count, places: scan.perPlace.size, more: scan.capped || scan.partial };
       storyJob = badgeStory(scan, data.top).catch(() => ({ top: [], genres: [], title: '' })).then((x) => {
         story = data.story = x;
         if (alive && at >= 2) render();
@@ -543,7 +569,7 @@
       const step = () => {
         const target = scan.count;
         if (shownN < target) shownN = Math.min(target, shownN + Math.max(1, Math.ceil((target - shownN) / 8)));
-        num.textContent = formatNumber(shownN) + (scan.done && (scan.capped || scan.partial) ? '+' : '');
+        num.textContent = badgesFailed() ? '-' : formatNumber(shownN) + (scan.done && (scan.capped || scan.partial) ? '+' : '');
         unit.textContent = ltn(shownN, 'badge', 'badges');
         if (alive && num.isConnected && (shownN < target || !scan.done)) setTimeout(step, 30);
       };
@@ -572,6 +598,7 @@
         card.appendChild(sub);
         const paint = () => {
           if (!scan.done) sub.textContent = lt('Counting your badges…');
+          else if (badgesFailed()) sub.textContent = lt('Couldn’t load your badges right now. Try again in a minute.');
           else if (!scan.count) sub.textContent = lt('No badges yet. Play a few games and come back!');
           else sub.textContent = ltn(scan.perPlace.size, 'across {n} game', 'across {n} games', { n: formatNumber(scan.perPlace.size) }) + (scan.capped ? ' ' + lt('(we stopped counting at {n})', { n: formatNumber(BADGE_CAP) }) : '');
         };
@@ -580,7 +607,7 @@
         return card;
       },
       () => {
-        const card = slideBase(data.top.length ? lt('Most played this year') : lt('Your top games'));
+        const card = slideBase(data.top.length ? (past ? lt('Most Played') : lt('Most played this year')) : lt('Your top games'));
         if (data.top.length) {
           card.appendChild(gameList(data.top, r => ({ n: r.min, label: playtime(r.min) })));
           card.appendChild(el('p', 'routility-wr-sub', lt('Tracked by RoUtility while you play.')));
@@ -588,7 +615,7 @@
         else if (story.top.length) {
           card.appendChild(gameList(story.top, r => ({ n: r.n, label: ltn(r.n, '{n} badge', '{n} badges', { n: formatNumber(r.n) }) })));
           card.appendChild(el('p', 'routility-wr-sub', lt('Ranked by the badges you earned in each.')));
-        } else card.appendChild(el('p', 'routility-wr-sub', lt('Play anything with Roblox open in Chrome and your top games show up here.')));
+        } else card.appendChild(el('p', 'routility-wr-sub', lt('Play anything with Roblox open in your browser and your top games show up here.')));
         return card;
       },
       () => {
@@ -615,13 +642,14 @@
       () => {
         const card = slideBase(lt('Your {year}', { year }));
         const grid = el('div', 'routility-wr-tiles');
-        const tile = (value, label) => {
+        const tile = (value, label, sub) => {
           const t = el('div', 'routility-wr-tile');
           t.append(el('span', 'routility-wr-tile-num', value), el('span', 'routility-wr-tile-label', label));
+          if (sub) t.appendChild(el('span', 'text-body-small content-muted', sub));
           grid.appendChild(t);
         };
         tile(data.minutes >= 60 ? formatNumber(Math.round(data.minutes / 60)) : formatNumber(Math.round(data.minutes)), data.minutes >= 60 ? lt('Hours Played') : lt('Minutes Played'));
-        tile(data.spent == null ? '-' : formatNumber(data.spent), lt('Robux Spent'));
+        tile(data.spent == null ? '-' : formatNumber(data.spent), lt('Robux Spent'), lt('Past 12 months'));
         tile(data.trades ? formatNumber(data.trades.n) + (data.trades.more ? '+' : '') : '-', lt('Trades'));
         tile(data.friends == null ? '-' : formatNumber(data.friends), lt('Friends'));
         card.appendChild(grid);
@@ -696,5 +724,5 @@
     });
   }
 
-  window.RoUtilityWrapped = { open, gather, draw };
+  window.RoUtilityWrapped = { open, gather, draw, year: wrappedYear };
 })();

@@ -140,7 +140,16 @@
     const d = await load(id);
     if (!active || userId() !== id) return;
     if (d.status === 'private') { note.textContent = lt('This inventory is private.'); return; }
-    if (!d.items.length) { note.textContent = d.status === 'ok' ? lt('No limiteds yet.') : lt('Couldn’t load limiteds. Try again.'); return; }
+    if (!d.items.length) {
+      note.textContent = d.status === 'ok' ? lt('No limiteds yet.') : lt('Couldn’t load limiteds. Try again.');
+      if (d.status !== 'ok') {
+        const again = el('button', 'btn-control-sm routility-inv-lim-retry', lt('Try Again'));
+        again.type = 'button';
+        again.addEventListener('click', () => render());
+        note.appendChild(again);
+      }
+      return;
+    }
     const items = d.items.slice().sort((a, b) => b.rap - a.rap);
     page = Math.min(page, Math.ceil(items.length / PER) - 1);
     const shown = items.slice(page * PER, page * PER + PER);

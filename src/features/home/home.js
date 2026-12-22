@@ -170,8 +170,13 @@
     item.focus({ preventScroll: true });
   }
 
+  function continueHead(head) {
+    return /\/charts\/v2\/Continue(?:[/?#]|$)/.test(head?.querySelector('a[href*="/charts/v2/"]')?.getAttribute('href') || '');
+  }
+
   function personalRow(li) {
     const section = li.closest('.game-sort-carousel-wrapper, .games-list-container');
+    if (continueHead(section?.querySelector('.home-sort-header-container'))) return true;
     const title = section?.querySelector('.home-sort-header-container [data-testid="text-icon-row-text"]')?.textContent.trim() || '';
     return /^(Continue|Favorites|Friends Playing)$/i.test(title);
   }
@@ -415,6 +420,7 @@
     let games = [];
     let row = null;
     let loaded = false;
+    let missed = false;
     const expect = Math.min(6, Number(lastRows().fp) || 0);
 
     const load = async () => {
@@ -424,6 +430,7 @@
       if (!data) {
         if (!loaded) {
           loaded = true;
+          missed = true;
           render();
         }
         return;
@@ -453,6 +460,7 @@
       ]);
       if (p !== page) return;
       loaded = true;
+      missed = false;
       render();
       setTimeout(() => {
         if (p !== page) return;
@@ -557,6 +565,21 @@
       dialog.focus({ preventScroll: true });
     };
 
+    const paintPlayers = (info, g) => {
+      const n = players.get(g.universeId);
+      if (!info || n == null) return;
+      let count = info.querySelector('.routility-fp-players');
+      if (!count) {
+        count = el('span', 'routility-fp-players');
+        count.append(el('span', 'info-label icon-playing-counts-gray'), el('span', 'info-label playing-counts-label'));
+        info.appendChild(count);
+      }
+      const label = count.querySelector('.playing-counts-label');
+      const text = compact.format(n);
+      if (label.textContent !== text) label.textContent = text;
+      count.dataset.rtTip = ltn(n, '{n} playing', '{n} playing', { n: formatNumber(n) });
+    };
+
     const tile = (g) => {
       const li = el('li', 'list-item game-card game-tile');
       const box = el('div', 'game-card-container');
@@ -596,17 +619,12 @@
       const open = (e) => {
         e.preventDefault();
         e.stopPropagation();
-        openModal(g);
+        openModal(games.find(x => x.universeId === g.universeId) || g);
       };
       info.addEventListener('click', open);
       info.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
       if (g.friends.length > 3) info.appendChild(el('span', 'text-label-small content-muted routility-fp-more', `+${g.friends.length - 3}`));
-      if (players.has(g.universeId)) {
-        const count = el('span', 'routility-fp-players');
-        count.append(el('span', 'info-label icon-playing-counts-gray'), el('span', 'info-label playing-counts-label', compact.format(players.get(g.universeId))));
-        count.dataset.rtTip = ltn(players.get(g.universeId), '{n} playing', '{n} playing', { n: formatNumber(players.get(g.universeId)) });
-        info.appendChild(count);
-      }
+      paintPlayers(info, g);
       a.appendChild(info);
       box.appendChild(a);
       li.appendChild(box);
@@ -631,7 +649,7 @@
     const render = () => {
       const list = games.filter(g => settings.notInterested === false || !hidden.includes(g.universeId));
       const friendsRow = document.querySelector('.game-home-page-container .friend-carousel-container');
-      if (loaded) saveRows('fp', list.length);
+      if (loaded && !missed) saveRows('fp', list.length);
       if ((loaded ? !list.length : !expect) || !friendsRow) {
         row?.remove();
         row = null;
@@ -661,7 +679,7 @@
         ul.textContent = '';
         if (!loaded) for (let i = 0; i < expect; i++) ul.appendChild(skeletonTile());
         else for (const g of list) ul.appendChild(tile(g));
-      }
+      } else if (loaded) list.forEach((g, i) => paintPlayers(ul.children[i]?.querySelector('.game-card-friend-info'), g));
       if (row.previousElementSibling !== friendsRow) {
         friendsRow.after(row);
         if (document.documentElement.classList.contains('routility-layout-on')) applyLayout();
@@ -700,6 +718,8 @@
     let log;
     let row = null;
     let expanded = false;
+    let listSig = '';
+    let drawnDay = '';
 
     const anchor = () => document.getElementById('routility-recently-updated') || document.getElementById('routility-friends-playing') || document.querySelector('.game-home-page-container .friend-carousel-container');
     const nameOf = (e) => names.get(e.id) || e.display || e.name || '';
@@ -761,9 +781,17 @@
       const text = el('span', 'routility-ft-text text-body-medium');
       text.appendChild(fillTemplate(templates[e.t] || templates.online, { name: who, game }));
       const when = el('span', 'routility-ft-when text-body-small content-muted', ago(e.at));
+      when.dataset.at = String(e.at);
       when.dataset.rtTip = new Date(e.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       li.append(face, text, when);
       return li;
+    };
+
+    const refreshTimes = () => {
+      for (const when of row.querySelectorAll('.routility-ft-when')) {
+        const text = ago(Number(when.dataset.at));
+        if (when.textContent !== text) when.textContent = text;
+      }
     };
 
     const render = () => {
@@ -775,7 +803,9 @@
       }
       const today = window.RoUtilityFriendsToday.dayOf(Date.now());
       const events = log && log.day === today ? (log.events || []).slice().reverse() : [];
+      drawnDay = today;
       if (!row) {
+        listSig = '';
         row = el('div', 'game-sort-carousel-wrapper routility-injected routility-reveal routility-ft');
         row.id = 'routility-friends-today';
         row.appendChild(header());
@@ -790,8 +820,11 @@
       }
       const ul = row.querySelector('.routility-ft-list');
       const shown = expanded ? events.slice(0, 50) : events.slice(0, SHOW);
-      if (shown.length) ul.replaceChildren(...shown.map(item));
+      const sig = JSON.stringify([!!log, shown.map(e => [e, nameOf(e), heads.get(e.id) || ''])]);
+      if (sig === listSig) refreshTimes();
+      else if (shown.length) ul.replaceChildren(...shown.map(item));
       else ul.replaceChildren(el('li', 'routility-ft-empty text-body-medium content-muted', log ? lt('No friend activity yet today. It shows up here while you have Roblox open.') : lt('Watching your friends. Activity shows up here within a couple of minutes.')));
+      listSig = sig;
       const more = row.querySelector('.routility-ft-more');
       more.hidden = events.length <= SHOW;
       more.textContent = expanded ? lt('Show Less') : lt('Show All {n}', { n: formatNumber(Math.min(events.length, 50)) });
@@ -809,7 +842,11 @@
       render();
     };
     chrome.storage.onChanged.addListener(onStore);
-    const timer = setInterval(() => { if (p === page && row) render(); }, 30000);
+    const timer = setInterval(() => {
+      if (p !== page || !row) return;
+      if (row.isConnected && drawnDay === window.RoUtilityFriendsToday.dayOf(Date.now())) refreshTimes();
+      else render();
+    }, 30000);
     p.placeFT = () => { if (log !== undefined && (!row || !row.isConnected)) render(); };
     p.ftStop = () => {
       chrome.storage.onChanged.removeListener(onStore);
@@ -829,7 +866,7 @@
     btn.type = 'button';
     const logo = el('span', 'routility-pt-verify-logo');
     logo.setAttribute('aria-hidden', 'true');
-    btn.append(logo, el('span', null, lt('{year} Wrapped', { year: new Date().getFullYear() })));
+    btn.append(logo, el('span', null, lt('{year} Wrapped', { year: window.RoUtilityWrapped.year() })));
     btn.addEventListener('click', () => window.RoUtilityWrapped?.open(id));
     return btn;
   }
@@ -867,7 +904,7 @@
     };
     const apply = () => {
       if (p !== page || !last || !last.size) return;
-      const sec = pageSections().list.find(s => /^Continue$/i.test(s.title));
+      const sec = pageSections().list.find(s => s.key === 'Continue#1');
       if (!sec) return;
       const links = [...sec.node.querySelectorAll('a.game-card-link[id]')];
       const items = links.map(a => a.closest('li')).filter(Boolean);
@@ -908,10 +945,11 @@
     let seen = {};
     let row = null;
     let loaded = false;
+    let whole = true;
     const expect = Math.min(6, Number(lastRows().ru) || 0);
 
     const continueIds = () => {
-      const sec = pageSections().list.find(s => /^Continue$/i.test(s.title));
+      const sec = pageSections().list.find(s => s.key === 'Continue#1');
       if (!sec) return [];
       return [...sec.node.querySelectorAll('a.game-card-link[id]')].map(a => a.id).filter(id => /^\d+$/.test(id));
     };
@@ -938,7 +976,8 @@
         }
         if (p !== page) return;
         cached = { at: Date.now(), me, games: list };
-        try { localStorage.setItem(RU_CACHE, JSON.stringify(cached)); } catch {}
+        whole = !!fav && pages.every(Boolean);
+        if (whole) try { localStorage.setItem(RU_CACHE, JSON.stringify(cached)); } catch {}
       }
       if (!chrome.runtime?.id) return;
       const cutoff = Date.now() - RU_DAYS * 86400000;
@@ -954,7 +993,7 @@
       seen = st;
       if (need.length) {
         cached.icons = Object.fromEntries(games.filter(g => icons.has(g.universeId)).map(g => [g.universeId, icons.get(g.universeId)]));
-        try { localStorage.setItem(RU_CACHE, JSON.stringify(cached)); } catch {}
+        if (whole) try { localStorage.setItem(RU_CACHE, JSON.stringify(cached)); } catch {}
       }
       if (p !== page) return;
       loaded = true;
@@ -1015,7 +1054,7 @@
     const render = () => {
       const list = games.filter(g => settings.notInterested === false || !hidden.includes(g.universeId));
       const after = anchor();
-      if (loaded) saveRows('ru', list.length);
+      if (loaded && whole) saveRows('ru', list.length);
       if ((loaded ? !list.length : !expect) || !after) {
         row?.remove();
         row = null;
@@ -1095,16 +1134,24 @@
 
     const tiles = () => [...document.querySelectorAll('#content a.game-card-link[id]')].filter(a => /^\d+$/.test(a.id));
 
+    const failed = new Map();
+    const unknown = () => [...new Set(tiles().map(a => a.id))].filter(id => !known[id] && !(failed.get(id) > Date.now()));
+
     const fetchMissing = async () => {
       if (loading) return;
-      const need = [...new Set(tiles().map(a => a.id))].filter(id => !known[id]);
+      const need = unknown();
       if (!need.length) return;
       loading = true;
       await Promise.all(chunks(need, 50).map(async (part) => {
         const d = await json(`https://games.roblox.com/v1/games?universeIds=${part.join(',')}`);
         if (p !== page) return;
         const now = Date.now();
-        for (const g of (d && d.data) || []) known[String(g.id)] = [g.genre_l1 || '', g.genre_l2 || '', now];
+        if (!d) {
+          for (const id of part) failed.set(id, now + 60000);
+          setTimeout(() => { if (p === page) fetchMissing(); }, 61000);
+          return;
+        }
+        for (const g of d.data || []) known[String(g.id)] = [g.genre_l1 || '', g.genre_l2 || '', now];
         for (const id of part) if (!known[id]) known[id] = ['', '', now];
         apply();
       }));
@@ -1115,7 +1162,7 @@
         const trimmed = keys.length > 4000 ? Object.fromEntries(keys.sort((a, b) => known[b][2] - known[a][2]).slice(0, 4000).map(k => [k, known[k]])) : known;
         chrome.storage.local.set({ [GENRE_KEY]: trimmed });
       }, 1500);
-      if (p === page && tiles().some(a => !known[a.id])) fetchMissing();
+      if (p === page && unknown().length) fetchMissing();
     };
 
     const choose = (next) => {
@@ -1204,12 +1251,14 @@
       const key = JSON.stringify([l1, l2, pick, open]);
       if (drops.length && drops.every(d => d.parentElement === host) && key === lastKey) return;
       lastKey = key;
+      const held = drops.findIndex(d => d.contains(document.activeElement));
       drops.forEach(d => d.remove());
       drops = [];
       if (!l1.length) return;
       drops.push(dropdown('l1', lt('Genre'), pick.l1 || lt('All Genres'), [['', lt('All Genres')], ...l1.map(g => [g, g])], pick.l1, (v) => choose({ l1: v, l2: '' })));
       if (pick.l1 && l2.length > 1) drops.push(dropdown('l2', pick.l1, pick.l2 || lt('All {genre}', { genre: pick.l1 }), [['', lt('All {genre}', { genre: pick.l1 })], ...l2.map(g => [g, g])], pick.l2, (v) => choose({ l1: pick.l1, l2: v })));
       host.append(...drops);
+      if (held >= 0) (drops[held] || drops[0]).querySelector('button').focus({ preventScroll: true });
     };
 
     const paintBar = () => {
@@ -1227,6 +1276,7 @@
         return;
       }
       if (!bar) bar = el('div', 'routility-injected routility-genre-bar');
+      const held = bar.contains(document.activeElement) ? document.activeElement.textContent : null;
       bar.textContent = '';
       const top = el('div', 'routility-genre-row');
       top.appendChild(genreChip(lt('All Genres'), !pick.l1, () => choose({ l1: '', l2: '' })));
@@ -1239,6 +1289,7 @@
         bar.appendChild(sub);
       }
       if (head.nextElementSibling !== bar) head.after(bar);
+      if (held != null) [...bar.querySelectorAll('button')].find(b => b.textContent === held)?.focus({ preventScroll: true });
     };
 
     const apply = () => {
@@ -1325,13 +1376,24 @@
       if (!head || child.matches('.friend-carousel-container')) continue;
       const title = (head.querySelector('[data-testid="text-icon-row-text"]') || head).textContent.trim();
       if (!title) continue;
-      const own = child.id === 'routility-friends-playing' || child.querySelector(':scope #routility-friends-playing') ? 'Friends Playing' : child.id === 'routility-recently-updated' || child.querySelector(':scope #routility-recently-updated') ? 'Recently Updated' : '';
-      const base = own || title;
+      const own = child.id === 'routility-friends-playing' || child.querySelector(':scope #routility-friends-playing') ? 'Friends Playing' : child.id === 'routility-recently-updated' || child.querySelector(':scope #routility-recently-updated') ? 'Recently Updated' : child.id === 'routility-friends-today' || child.querySelector(':scope #routility-friends-today') ? 'Friends Today' : '';
+      const base = own || (continueHead(head) ? 'Continue' : title);
       const n = (seen.get(base) || 0) + 1;
       seen.set(base, n);
-      list.push({ node: child, title, key: `${base}#${n}` });
+      list.push({ node: child, title, key: `${base}#${n}`, old: base === title ? '' : `${title}#1` });
     }
     return { host, list };
+  }
+
+  function migrated(list, lay) {
+    let { order, hidden } = lay;
+    const swap = (keys, s) => (keys.includes(s.key) ? keys.filter(k => k !== s.old) : keys.map(k => (k === s.old ? s.key : k)));
+    for (const s of list) {
+      if (!s.old || list.some(x => x.key === s.old)) continue;
+      if (order.includes(s.old)) order = swap(order, s);
+      if (hidden.includes(s.old)) hidden = swap(hidden, s);
+    }
+    return order === lay.order && hidden === lay.hidden ? lay : { order, hidden };
   }
 
   function arranged(list, lay) {
@@ -1361,7 +1423,7 @@
       const thumbs = sectionThumbs(s.node);
       return { key: s.key, title: s.title, grid: !!s.node.querySelector('.game-grid, .hover-game-tile'), thumbs: thumbs.length >= 3 || !prev.thumbs ? thumbs : prev.thumbs };
     });
-    const merged = [...next, ...old.filter(x => !next.some(y => y.key === x.key))].slice(0, 60);
+    const merged = [...next, ...old.filter(x => !list.some(y => y.key === x.key || y.old === x.key))].slice(0, 60);
     const patch = { ...seenSaved, [kind]: merged };
     if (kind === 'home') {
       const friends = [...document.querySelectorAll('.friend-carousel-container .avatar-card-image img[src]')].map(i => i.src).filter(src => /rbxcdn\.com\//.test(src)).slice(0, 12);
@@ -1385,8 +1447,12 @@
       editButton(null);
       return;
     }
-    const lay = layouts[kind];
     const { host, list } = pageSections();
+    const lay = migrated(list, layouts[kind]);
+    if (lay !== layouts[kind]) {
+      layouts = { ...layouts, [kind]: lay };
+      if (chrome.runtime?.id) chrome.storage.local.set({ [LAYOUT_KEY]: layouts });
+    }
     if (host && host.dataset.routilityArrange !== kind) host.dataset.routilityArrange = kind;
     const sorted = arranged(list, lay);
     const sig = sorted.map(s => s.key + (lay.hidden.includes(s.key) ? '-' : '')).join('|') + (editing ? 'e' : '');
@@ -1418,7 +1484,18 @@
     const j = i + dir;
     if (i < 0 || j < 0 || j >= keys.length) return;
     [keys[i], keys[j]] = [keys[j], keys[i]];
+    const arrows = () => [...(pageSections().list.find(s => s.key === key)?.node.querySelectorAll('.routility-home-tools .routility-home-arrow') || [])];
+    const spot = arrows()[0]?.getBoundingClientRect().top;
     saveLayout(kind, { ...layouts[kind], order: keys });
+    const [up, down] = arrows();
+    if (!up || !down || spot == null) return;
+    const hold = () => {
+      if (up.isConnected) window.scrollBy({ top: up.getBoundingClientRect().top - spot, behavior: 'instant' });
+    };
+    hold();
+    requestAnimationFrame(hold);
+    const [same, other] = dir < 0 ? [up, down] : [down, up];
+    (same.disabled ? other : same).focus({ preventScroll: true });
   }
 
   function smallButton(label, onClick, emphasis) {
@@ -1841,6 +1918,7 @@
     const key = 'routilityPlaytime:' + id;
     let range = ptRange();
     let token = 0;
+    const items = new Map();
     const picker = window.RoUtilityUI.dropdown(PT_RANGES.map(([value, label]) => ({ value, label: lt(label) })), range, (v) => {
       range = v;
       try { localStorage.setItem('routilityPlayRange', v); } catch {}
@@ -1894,18 +1972,24 @@
         list.textContent = '';
         const any = data && data.days && Object.keys(data.days).length;
         const none = { day: lt('Nothing played today.'), week: lt('Nothing played in the past 7 days.'), month: lt('Nothing played in the past 30 days.') }[range] || lt('Nothing played yet.');
-        list.appendChild(el('div', 'routility-pt-empty text-body-small content-muted', any ? none : lt('Play any experience with a Roblox tab open in Chrome and your time shows up here.')));
+        list.appendChild(el('div', 'routility-pt-empty text-body-small content-muted', any ? none : lt('Play any experience with a Roblox tab open in your browser and your time shows up here.')));
         arrows();
         return;
       }
       if (!list.querySelector('a.routility-pt-item')) skeleton(Math.min(top.length, 5));
       const info = await ptInfo(top.map(t => t[0]));
       if (my !== token || !panel.isConnected) return;
-      const keep = list.scrollLeft;
-      list.textContent = '';
-      for (const [uni, min] of top) {
+      const nodes = top.map(([uni, min]) => {
         const g = info[uni] || {};
         const place = g.place || (data.place && data.place[uni]);
+        const quick = !!place && settings.homeQuickPlay !== false;
+        const text = ptTime(min);
+        const sig = JSON.stringify([g.name, place, g.icon, quick]);
+        const have = items.get(uni);
+        if (have && have.sig === sig) {
+          if (have.label.textContent !== text) have.label.textContent = text;
+          return have.item;
+        }
         const item = el('a', 'routility-pt-item');
         if (place) item.href = `https://www.roblox.com/games/${place}`;
         item.dataset.rtTip = g.name || lt('Experience');
@@ -1918,13 +2002,19 @@
           img.src = g.icon;
           icon.appendChild(img);
         }
-        if (place && settings.homeQuickPlay !== false) icon.appendChild(playButton(place));
+        if (quick) icon.appendChild(playButton(place));
         const time = el('span', 'routility-pt-time text-body-small content-muted');
-        time.append(el('span', 'routility-pt-clock'), el('span', null, ptTime(min)));
+        const label = el('span', null, text);
+        time.append(el('span', 'routility-pt-clock'), label);
         item.append(icon, el('span', 'routility-pt-name text-label-medium content-emphasis', g.name || lt('Experience')), time);
-        list.appendChild(item);
+        items.set(uni, { item, label, sig });
+        return item;
+      });
+      if (nodes.length !== list.children.length || nodes.some((n, i) => list.children[i] !== n)) {
+        const keep = list.scrollLeft;
+        list.replaceChildren(...nodes);
+        list.scrollLeft = keep;
       }
-      list.scrollLeft = keep;
       arrows();
     };
     skeleton(5);

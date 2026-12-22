@@ -2241,7 +2241,7 @@
       tax = SB_PARTS[subs[0]];
       parts = true;
     }
-    if (!tax) return null;
+    if (!tax) return { items: [], next: '' };
     const only = all ? SB_WEARABLE : new Set(subs);
     const out = [];
     const seen = new Set();
@@ -2313,6 +2313,7 @@
     return { items: out, next };
   }
 
+  let sbAsk = 0;
   function sbInventory(req) {
     let u;
     try { u = new URL(req.url); } catch { return null; }
@@ -2350,8 +2351,9 @@
     if (view.all && subs.length && !heads && !other) {
       if (token && !token.startsWith('rtsb.')) return null;
       const body = { avatarInventoryItems: [], nextPageToken: null };
+      const ask = token ? 0 : ++sbAsk;
       const wait = sbReady().then(() => sbSearch(subs, token ? token.slice(5) : '', 0, true)).then((r) => {
-        if (!token) window.postMessage({ type: 'routility-sandbox-result', count: r ? r.items.length : 0, filtered: true }, ORIGIN);
+        if (ask && ask === sbAsk) window.postMessage({ type: 'routility-sandbox-result', count: r ? r.items.length : 0, failed: !r, filtered: true }, ORIGIN);
         if (!r) return;
         const stamp = new Date().toISOString();
         body.avatarInventoryItems = r.items.map(x => ({ itemId: Number(x.id), itemCategory: { itemType: 1, itemSubType: Number(x.assetType) }, itemName: x.name || '', availabilityStatus: 'Available', acquisitionTime: stamp }));
@@ -2373,8 +2375,9 @@
     if (!heads && !subs.every(s => SB_TAX[s] || SB_PARTS[s])) return null;
     if (token && !token.startsWith('rtsb.')) return null;
     const body = { avatarInventoryItems: [], nextPageToken: null };
+    const ask = token ? 0 : ++sbAsk;
     const wait = sbReady().then(() => sbSearch(subs, token ? token.slice(5) : '', heads)).then((r) => {
-      if (!token) window.postMessage({ type: 'routility-sandbox-result', count: r ? r.items.length : 0, filtered: sbFiltered(subs, heads) }, ORIGIN);
+      if (ask && ask === sbAsk) window.postMessage({ type: 'routility-sandbox-result', count: r ? r.items.length : 0, failed: !r, filtered: sbFiltered(subs, heads) }, ORIGIN);
       if (!r) return;
       const stamp = new Date().toISOString();
       if (heads) {

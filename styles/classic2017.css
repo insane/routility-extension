@@ -76,6 +76,10 @@ html.routility-2017 {
   --c17-divider: #e3e3e3;
 }
 
+html.routility-2017:not(.routility-2020):not(.routility-2017-themed) {
+  --routility-round: 0.25;
+}
+
 html.routility-2017.routility-2017-themed,
 html.routility-2017.routility-2017-themed :is(body, .light-theme, .dark-theme) {
   --c17-page: var(--color-surface-0);
@@ -1204,6 +1208,11 @@ html.routility-2017 :is(.btn-control-xs, .btn-control-sm, .btn-control-md, .btn-
   border-color: var(--c17-border) !important;
   background-color: var(--c17-card) !important;
   color: var(--c17-text) !important;
+}
+
+html.routility-2017:not(.routility-2020) :is(.btn-control-xs, .btn-control-sm, .btn-control-md, .btn-control-lg, .event-follow-button):not(.disabled):not([disabled]):hover,
+html.routility-2017 .foundation-web-button.bg-action-standard:not(.disabled):not([disabled]):hover {
+  background-image: linear-gradient(var(--c17-hover), var(--c17-hover)) !important;
 }
 
 html.routility-2017 :is(.btn-primary-xs, .btn-primary-sm, .btn-primary-md, .btn-primary-lg, .btn-growth-xs, .btn-growth-sm, .btn-growth-md, .btn-growth-lg, .btn-secondary-xs, .btn-secondary-sm, .btn-secondary-md, .btn-secondary-lg, .btn-control-xs, .btn-control-sm, .btn-control-md, .btn-control-lg):is(.disabled, [disabled]) {
@@ -3120,6 +3129,10 @@ html.routility-2017 #routility-2017-classics .routility-classics-year {
   margin: 0 auto 0 12px;
 }
 
+html.routility-2017 #routility-2017-classics.routility-classics-wait > .horizontal-scroller {
+  opacity: 0.5;
+}
+
 html.routility-2017 #routility-2017-classics .routility-classics-year .input-dropdown-btn {
   min-width: 84px;
 }
@@ -3190,6 +3203,15 @@ html.routility-2017 .routility-classic .section.routility-classic-friends > .sec
 html.routility-2017 .routility-classic .routility-classic-friends .routility-classic-people > li.friend {
   height: auto !important;
   margin-bottom: 0 !important;
+}
+
+html.routility-2017:not(.routility-2020) .routility-pane,
+html.routility-2017:not(.routility-2020) .routility-pane .routility-set {
+  --rt-set-card: var(--c17-card);
+}
+
+html.routility-2017:not(.routility-2020) .routility-pane .routility-set-hero {
+  background: var(--c17-card);
 }
 
 html.routility-2017:not(.routility-2020) .routility-av-buy .routility-av-buy-btn {

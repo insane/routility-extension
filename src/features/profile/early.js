@@ -253,7 +253,6 @@
         `friends.roblox.com/v1/users/${target}/friends/count`,
         `friends.roblox.com/v1/users/${target}/followers/count`,
         `friends.roblox.com/v1/users/${target}/followings/count`,
-        `premiumfeatures.roblox.com/v1/users/${target}/validate-membership`,
         `avatar.roblox.com/v1/users/${target}/currently-wearing`,
         `accountinformation.roblox.com/v1/users/${target}/roblox-badges`,
         `badges.roblox.com/v1/users/${target}/badges?limit=${lim}&sortOrder=Desc`,

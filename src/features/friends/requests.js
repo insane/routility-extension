@@ -294,20 +294,24 @@
       return;
     }
     s.gone.add(r.id);
+    handled.add(String(r.id));
+    hideHandled();
     s.matches = s.matches.filter(x => x.id !== r.id);
     li.classList.add('routility-rf-gone');
     setTimeout(() => render(s, true), 180);
   }
 
-  async function ignoreMatches(s) {
+  async function ignoreMatches(s, e) {
     if (s.bulk || !s.matches.length) return;
     if (!s.confirm) {
       s.confirm = true;
+      s.armedAt = Date.now();
       paintActions(s);
       clearTimeout(s.confirmTimer);
       s.confirmTimer = setTimeout(() => { s.confirm = false; paintActions(s); }, 4000);
       return;
     }
+    if (e.detail > 1 || Date.now() - s.armedAt < 600) return;
     clearTimeout(s.confirmTimer);
     s.confirm = false;
     const queue = s.matches.slice();
@@ -323,6 +327,7 @@
         const r = queue[i++];
         if (await decline(s, r.id)) {
           s.gone.add(r.id);
+          handled.add(String(r.id));
           s.matches = s.matches.filter(x => x.id !== r.id);
           ok++;
         } else bad++;
@@ -332,6 +337,7 @@
       }
     };
     await Promise.all(Array.from({ length: 2 }, worker));
+    hideHandled();
     if (rf !== s) return;
     s.bulk = null;
     s.note = bad ? lt('Ignored {n}, {failed} didn’t work, try again', { n: formatNumber(ok), failed: formatNumber(bad) }) : ltn(ok, 'Ignored {n} request', 'Ignored {n} requests', { n: formatNumber(ok) });
@@ -814,7 +820,7 @@
 
   function removeAll() {
     document.documentElement.classList.remove('routility-rf-on');
-    document.querySelectorAll('.routility-rf-actions, .routility-rf-list, .routility-rf-pager, .routility-rf-count, .routility-rf-scan').forEach(n => n.remove());
+    document.querySelectorAll('.routility-rf-actions, .routility-rf-list, .routility-rf-pager, .routility-rf-count, .routility-rf-scan, .routility-rf-done').forEach(n => n.remove());
     document.querySelectorAll('#friends-web-app .container-header.routility-rf-header').forEach(n => n.classList.remove('routility-rf-header'));
   }
 
@@ -844,7 +850,7 @@
       const box = el('div', 'routility-injected routility-rf-actions');
       const bulk = el('button', 'btn-control-xs btn-min-width routility-rf-action routility-rf-ignore', lt('Ignore Matches'));
       bulk.type = 'button';
-      bulk.addEventListener('click', () => ignoreMatches(s));
+      bulk.addEventListener('click', (e) => ignoreMatches(s, e));
       const btn = el('button', 'btn-control-xs btn-min-width routility-rf-action routility-rf-btn');
       btn.type = 'button';
       btn.setAttribute('aria-haspopup', 'dialog');
@@ -856,6 +862,7 @@
     paintActions(s);
     if (s.on) render(s, true);
     else markNative(s);
+    checkDone(s);
   }
 
   async function setup() {
@@ -880,6 +887,7 @@
     closePanel(s);
     clearTimeout(s.confirmTimer);
     clearTimeout(s.searchTimer);
+    clearTimeout(s.doneTimer);
     s.observer?.disconnect();
     window.removeEventListener('hashchange', s.onHash);
     rf = null;
@@ -896,12 +904,46 @@
       style.id = 'routility-req-done-style';
       document.head.appendChild(style);
     }
-    style.textContent = [...handled].map(x => `#friends-web-app li.avatar-card[id="${x}"]`).join(', ') + ' { display: none !important; }';
+    style.textContent = `#friends-web-app li.avatar-card:is(${[...handled].map(x => `[id="${x}"]`).join(', ')}):has(.accept-friend):not(.trusted-friend-requests-section *) { display: none !important; }`;
+  }
+
+  function doneIds() {
+    const pane = document.querySelector('#friends-web-app .tab-pane.active');
+    const cards = pane ? [...pane.querySelectorAll('li.avatar-card')].filter(li => /^\d+$/.test(li.id) && li.querySelector('.accept-friend') && !li.closest('.trusted-friend-requests-section, .routility-rf-list')) : [];
+    return cards.length && cards.every(li => handled.has(li.id)) ? cards.map(li => li.id).join(',') : '';
+  }
+
+  function checkDone(s) {
+    const key = s.on || !onRequestsTab() ? '' : doneIds();
+    if (!key) {
+      clearTimeout(s.doneTimer);
+      s.doneTimer = 0;
+      document.querySelector('.routility-rf-done')?.remove();
+      return;
+    }
+    if (s.refilled !== key) {
+      s.refilled = key;
+      window.postMessage({ type: 'routility-friend-refill' }, location.origin);
+    }
+    if (s.doneTimer || document.querySelector('.routility-rf-done')) return;
+    s.doneTimer = setTimeout(() => {
+      s.doneTimer = 0;
+      if (rf !== s || s.on || !onRequestsTab() || !doneIds()) return;
+      const h = document.querySelector('#friends-web-app .tab-pane.active .friends-content:not(.trusted-friend-requests-section)');
+      if (!h || h.querySelector('.routility-rf-done')) return;
+      const box = el('div', 'routility-injected routility-rf-empty routility-rf-done');
+      box.setAttribute('role', 'status');
+      const again = el('button', 'btn-control-xs btn-min-width routility-rf-action', lt('Reload'));
+      again.type = 'button';
+      again.addEventListener('click', () => location.reload());
+      box.append(el('div', 'text-secondary', lt('You answered every request on this page.')), again);
+      h.appendChild(box);
+    }, 1200);
   }
 
   document.addEventListener('click', async (e) => {
     const btn = e.target.closest?.('#friends-web-app li.avatar-card :is(.accept-friend, .ignore-friend)');
-    if (!btn || !rf || btn.closest('.routility-rf-list')) return;
+    if (!btn || !rf || btn.closest('.routility-rf-list, .trusted-friend-requests-section')) return;
     const li = btn.closest('li.avatar-card');
     const id = li && Number(li.id);
     if (!id) return;
@@ -926,6 +968,7 @@
     handled.add(String(id));
     hideHandled();
     buttons.forEach(b => { b.disabled = false; });
+    if (rf) checkDone(rf);
   }, true);
 
   let fresh = 0;

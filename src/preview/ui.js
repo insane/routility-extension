@@ -335,7 +335,7 @@ export async function thumbPreview(canvas) {
 }
 
 async function thumbBuild(scene, canvas) {
-  const data = await avatarOnce();
+  const data = await myAvatar();
   const kind = data.playerAvatarType === 'R15' ? 'R15' : 'R6';
   const assets = (data.assets || []).map(a => ({ id: String(a.id), type: a.assetType && a.assetType.id, meta: a.meta }));
   const avatar = await buildAvatar(scene, { kind, colors: data.bodyColor3s, scales: data.scales, assets });

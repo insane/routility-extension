@@ -50,8 +50,9 @@
   async function load(s) {
     if (!s.cid) {
       const cat = await getJson(`https://catalog.roblox.com/v1/catalog/items/${s.itemId}/details?itemType=Asset`);
-      s.cid = cat && cat.collectibleItemId ? cat.collectibleItemId : '';
-      s.limited = !!(cat && (cat.itemRestrictions || []).some(r => /^(Limited|LimitedUnique|Collectible)$/.test(r)));
+      if (!cat) return undefined;
+      s.cid = cat.collectibleItemId || '';
+      s.limited = (cat.itemRestrictions || []).some(r => /^(Limited|LimitedUnique|Collectible)$/.test(r));
     }
     if (!s.cid || !s.limited || !me()) return null;
     const [mine, sellers, params] = await Promise.all([
@@ -59,7 +60,7 @@
       getJson(`https://apis.roblox.com/marketplace-sales/v1/item/${s.cid}/resellers?limit=30`),
       getJson(`https://apis.roblox.com/marketplace-sales/v1/item/${s.cid}/get-resale-parameters`),
     ]);
-    if (!mine) return null;
+    if (!mine) return undefined;
     const copies = (mine.itemInstances || []).filter(i => i && !i.isHeld);
     const others = ((sellers && sellers.data) || []).filter(x => String(x.seller && x.seller.sellerId) !== me()).map(x => Number(x.price)).filter(n => n > 0).sort((a, b) => a - b);
     const p = { fee: Number.isFinite(Number(params && params.resalePercentageFee)) ? Number(params.resalePercentageFee) : 30, minFee: Number(params && params.minimumFee) || 1, floor: Number(params && params.priceFloor) || 0 };
@@ -109,21 +110,33 @@
 
   async function openPop(s) {
     if (s.pop) return closePop();
-    if (s.opening) return;
-    s.opening = true;
-    let data;
-    let wars;
-    try {
-      [data, wars] = await Promise.all([load(s), getWars()]);
-    } finally {
-      s.opening = false;
-    }
-    if (st !== s || s.pop) return;
     const pop = el('div', 'routility-injected routility-alert-pop routility-war-pop bg-surface-100 stroke-muted stroke-standard radius-large shadow-transient-high');
     pop.setAttribute('role', 'dialog');
     pop.setAttribute('aria-label', lt('Price War'));
     pop.appendChild(el('div', 'text-title-medium content-emphasis', lt('Price War')));
     pop.appendChild(el('div', 'text-body-small content-muted routility-alert-sub', lt('Keeps your copy the cheapest. Every 5 minutes it lowers your price when someone lists under you, and never goes under your lowest price.')));
+    const loading = el('div', 'routility-war-loading');
+    loading.append(el('span'), el('span'));
+    pop.appendChild(loading);
+    pop.setAttribute('aria-busy', 'true');
+    document.body.appendChild(pop);
+    s.pop = pop;
+    const place = () => {
+      const r = s.link.getBoundingClientRect();
+      const w = pop.offsetWidth;
+      pop.style.left = Math.round(Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, r.left))) + 'px';
+      pop.style.top = Math.round(r.bottom + window.scrollY + 8) + 'px';
+    };
+    place();
+    s.untrack = window.RoUtilityUI.trackPopover(pop, s.link, place, () => closePop());
+    s.outside = (e) => { if (!e.target.closest?.('.routility-war-pop, .routility-war-link') && !e.target.closest?.('.dropdown-menu')) closePop(); };
+    s.esc = (e) => { if (e.key === 'Escape') closePop(); };
+    document.addEventListener('mousedown', s.outside, true);
+    document.addEventListener('keydown', s.esc, true);
+    const [data, wars] = await Promise.all([load(s), getWars()]);
+    if (st !== s || s.pop !== pop) return;
+    loading.remove();
+    pop.removeAttribute('aria-busy');
     const rows = [];
     if (!data) {
       pop.appendChild(el('div', 'text-body-small content-muted', lt('Couldn’t load your copies right now. Try again in a minute.')));
@@ -222,20 +235,6 @@
       actions.appendChild(button(lt('Close'), false, () => closePop()));
     }
     pop.appendChild(actions);
-    document.body.appendChild(pop);
-    s.pop = pop;
-    const place = () => {
-      const r = s.link.getBoundingClientRect();
-      const w = pop.offsetWidth;
-      pop.style.left = Math.round(Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, r.left))) + 'px';
-      pop.style.top = Math.round(r.bottom + window.scrollY + 8) + 'px';
-    };
-    place();
-    s.untrack = window.RoUtilityUI.trackPopover(pop, s.link, place, () => closePop());
-    s.outside = (e) => { if (!e.target.closest?.('.routility-war-pop, .routility-war-link') && !e.target.closest?.('.dropdown-menu')) closePop(); };
-    s.esc = (e) => { if (e.key === 'Escape') closePop(); };
-    document.addEventListener('mousedown', s.outside, true);
-    document.addEventListener('keydown', s.esc, true);
   }
 
   async function paint(s) {
@@ -247,13 +246,19 @@
 
   async function place(s) {
     if (s.link && s.link.isConnected) return;
-    if (s.placing) return;
+    if (s.placing || (s.owned === undefined && Date.now() < s.retryAt)) return;
     const caption = [...document.querySelectorAll('.price-container-text .price-info .font-caption-body')].find(n => n.querySelector('a[href="#resellers"]'));
     if (!caption) return;
     s.placing = true;
     try {
       if (s.owned === undefined) {
         const data = await load(s);
+        if (data === undefined) {
+          s.tries++;
+          s.retryAt = s.tries < 3 ? Date.now() + 5000 * s.tries : Infinity;
+          if (s.tries < 3) setTimeout(() => { if (st === s) place(s); }, 5000 * s.tries + 50);
+          return;
+        }
         s.owned = !!(data && data.copies.length);
       }
     } finally {
@@ -275,7 +280,7 @@
 
   function setup(itemId) {
     teardown();
-    const s = st = { itemId: String(itemId), link: null, pop: null };
+    const s = st = { itemId: String(itemId), link: null, pop: null, tries: 0, retryAt: 0 };
     s.observer = new MutationObserver(window.RoUtilityUI.onFrame(() => { if (st === s) place(s); }));
     s.observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true });
     s.onStorage = (changes, area) => { if (area === 'local' && changes[KEY] && st === s) paint(s); };

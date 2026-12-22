@@ -1326,9 +1326,10 @@ html.routility-classic-on:not(.routility-with-btr-profile) #content > .profile-p
   position: absolute;
   top: calc(50% - 24px);
   z-index: 3;
-  display: none;
+  display: block;
   width: 48px;
   height: 48px;
+  opacity: 0;
   border: 2px solid transparent;
   border-radius: 50%;
   text-align: center;
@@ -1349,8 +1350,36 @@ html.routility-classic-on:not(.routility-with-btr-profile) #content > .profile-p
   margin: 8px auto;
 }
 
-.routility-classic .switcher:hover .carousel-control {
-  display: block;
+.routility-classic .switcher:is(:hover, :focus-within) .carousel-control {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .routility-classic .carousel-control {
+    opacity: 1;
+  }
+}
+
+.routility-classic :is(.carousel-control, .toggle-content, .routility-classic-more, .routility-classic-menu a, .routility-classic-menu button):focus-visible {
+  outline: 2px solid var(--color-system-emphasis, #335fff);
+  outline-offset: 2px;
+}
+
+.routility-classic-more[aria-busy="true"] {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+:is(.routility-classic, .routility-btr-friends) .routility-part-wait {
+  display: flex;
+  gap: 12px;
+  padding: 6px 0;
+  overflow: hidden;
+}
+
+.routility-part-wait > .routility-sk {
+  width: 90px;
+  height: 90px;
 }
 
 .routility-classic .group-list {

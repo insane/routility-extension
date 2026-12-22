@@ -255,7 +255,7 @@
     };
     const ignore = li && li.isConnected && [...li.querySelectorAll('button')].find(b => b.textContent.trim() === lt('Ignore') || /^ignore$/i.test(b.textContent.trim()));
     if (ignore) act(lt('Ignore'), null, async () => {
-      if (!ignore.isConnected || ignore.disabled) return false;
+      if (!ignore.isConnected || ignore.disabled || cardUserId(li) !== String(n.fromUserId)) return false;
       ignore.click();
       return true;
     });
@@ -288,7 +288,8 @@
     return { name, user, img: img && img.src ? img.src : '' };
   }
 
-  function openNote(n, li, fallback) {
+  function openNote(n, card, fallback) {
+    const li = card && cardUserId(card) === String(n.fromUserId) ? card : null;
     const who = cardWho(li) || fallback || { name: '', user: '', img: '' };
     const d = dialog(lt('Friend Request Message'));
     const head = el('div', 'routility-note-from');
@@ -318,6 +319,7 @@
   function noteEl(n, li) {
     const box = el('div', 'routility-injected routility-req-note');
     box.dataset.noteId = String(n.id);
+    box.dataset.from = String(n.fromUserId);
     box.tabIndex = 0;
     box.setAttribute('role', 'button');
     const shown = clean(String(n.text || ''));
@@ -358,7 +360,10 @@
     for (const li of cards) {
       const id = cardUserId(li);
       const n = id && notes.get(id);
-      if (!n || li.querySelector('.routility-req-note')) continue;
+      const old = li.querySelector('.routility-req-note');
+      if (old && old.dataset.from === id && n) continue;
+      old?.remove();
+      if (!n) continue;
       const after = li.querySelector('.routility-req-sent') || li.querySelector('.avatar-card-label');
       if (after) after.after(noteEl(n, li));
     }
@@ -590,7 +595,7 @@
   function start() {
     if (observer) return;
     observer = new MutationObserver(onFrame(tick));
-    observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true });
+    observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['id'] });
     const header = document.querySelector('#header');
     if (header) observer.observe(header, { childList: true, subtree: true });
     document.addEventListener('click', onAddClick, true);

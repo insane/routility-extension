@@ -822,6 +822,10 @@ html.routility-forum-topbar #navigation-robux-container {
   animation: routility-sk-pulse 1.2s ease-in-out infinite;
 }
 
+.routility-forum-avatar-sk.routility-forum-avatar-none {
+  animation: none;
+}
+
 .routility-forum-avatar-img {
   position: absolute;
   inset: 0;

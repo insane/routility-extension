@@ -85,11 +85,23 @@
   const listed = () => items().filter(li => !li.classList.contains('routility-av-lim-tab'));
   const rbxNames = {};
 
-  function pickIn(heading, index) {
-    const open = () => heading.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, view: window }));
-    const close = () => heading.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, view: window }));
+  let goSeq = 0;
+  let hovered = null;
+  const leave = (heading) => {
+    heading.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, view: window }));
+    if (hovered === heading) hovered = null;
+  };
+
+  function pickIn(heading, index, seq) {
+    const open = () => {
+      if (hovered && hovered !== heading) leave(hovered);
+      hovered = heading;
+      heading.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, view: window }));
+    };
+    const close = () => leave(heading);
     open();
     setTimeout(() => {
+      if (seq !== goSeq) return;
       const list = listed();
       const target = list[index];
       if (!target) return close();
@@ -100,8 +112,10 @@
       const other = list.find(li => li !== target);
       if (other) fire(other);
       setTimeout(() => {
+        if (seq !== goSeq) return;
         open();
         setTimeout(() => {
+          if (seq !== goSeq) return;
           const again = listed()[index];
           if (again) fire(again);
           close();
@@ -111,21 +125,23 @@
     }, 150);
   }
 
-  function go(key, tries = 0) {
+  function go(key, tries = 0, seq = ++goSeq) {
+    if (seq !== goSeq) return;
     const c = CATS.find(x => x[0] === key) || CATS[0];
     view.cat = c[0];
     saveView();
     paintCats();
     const heading = document.getElementById(c[2]);
     if (!heading) {
-      if (tries < 40) setTimeout(() => go(key, tries + 1), 250);
+      if (tries < 40) setTimeout(() => go(key, tries + 1, seq), 250);
       return;
     }
     defaultAt = Date.now();
-    if (c[3] >= 0) return pickIn(heading, c[3]);
+    if (c[3] >= 0) return pickIn(heading, c[3], seq);
     const acc = document.getElementById(ACC);
-    if (acc) pickIn(acc, 0);
+    if (acc) pickIn(acc, 0, seq);
     setTimeout(() => {
+      if (seq !== goSeq) return;
       fire(heading);
       defaultAt = Date.now();
     }, acc ? 900 : 0);
@@ -147,12 +163,12 @@
     banner.parts.src.replaceChildren(chip(lt('Marketplace'), view.src === 'market', () => setSrc('market')), chip(lt('My Items'), view.src === 'mine', () => setSrc('mine')));
   }
 
-  function setFilter(next) {
+  function setFilter(next, still) {
     const f = Object.assign({}, filter(), next);
     state = Object.assign({}, state || {}, { filter: f });
     send('filter', { filter: f });
     paint();
-    go(view.cat);
+    if (!still) go(view.cat);
   }
 
   function build() {
@@ -191,10 +207,19 @@
     const showAll = el('button', 'text-link routility-sb-showall', lt('Show All Items'));
     showAll.type = 'button';
     showAll.addEventListener('click', () => setFilter({ mode: 'all' }));
-    empty.append(el('span', 'text-body-small content-muted', lt('Nothing in this category matches your filter.')), showAll);
+    const emptyText = el('span', 'text-body-small content-muted', lt('Nothing in this category matches your filter.'));
+    emptyText.setAttribute('role', 'status');
+    const retry = el('button', 'text-link routility-sb-showall', lt('Try Again'));
+    retry.type = 'button';
+    retry.hidden = true;
+    retry.addEventListener('click', () => {
+      empty.hidden = true;
+      go(view.cat);
+    });
+    empty.append(emptyText, showAll, retry);
     const src = el('div', 'routility-injected routility-sb-src bg-shift-100');
     const cats = el('div', 'routility-injected routility-sb-cats');
-    root.parts = { chips, sort, empty, undo, redo, src, cats };
+    root.parts = { chips, sort, empty, emptyText, showAll, retry, undo, redo, src, cats };
     return root;
   }
 
@@ -217,7 +242,7 @@
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
       const q = input.value.trim().slice(0, 50);
-      if (q !== (filter().q || '')) setFilter({ q });
+      if (q !== (filter().q || '')) setFilter({ q }, view.src === 'mine');
     }, 450);
   }
 
@@ -285,10 +310,33 @@
   }
 
   const loadFits = () => new Promise(r => chrome.storage.local.get(FITS, d => r(Array.isArray(d[FITS]) ? d[FITS] : [])));
-  const storeFits = (list) => new Promise(r => chrome.storage.local.set({ [FITS]: list.slice(0, 50) }, r));
+  const MAX_FITS = 50;
+  const fitsFull = () => lt('You can keep up to 50 saved fits. Delete one to save another.');
+  const storeFits = (list) => new Promise(r => chrome.storage.local.set({ [FITS]: list.slice(0, MAX_FITS) }, r));
 
+  let toastTimer = 0;
+  function toast(text, undo) {
+    document.querySelector('.routility-toast')?.remove();
+    clearTimeout(toastTimer);
+    const box = el('div', 'routility-injected routility-toast flex items-center gap-large bg-system-contrast content-inverse-emphasis radius-medium padding-x-large padding-y-medium shadow-transient-high text-body-medium');
+    box.setAttribute('role', 'status');
+    box.appendChild(el('span', null, text));
+    if (undo) {
+      const btn = el('button', 'routility-toast-undo text-label-medium content-inverse-emphasis', lt('Undo'));
+      btn.type = 'button';
+      btn.addEventListener('click', () => {
+        box.remove();
+        undo();
+      });
+      box.appendChild(btn);
+    }
+    document.body.appendChild(box);
+    toastTimer = setTimeout(() => box.remove(), 5000);
+  }
+
+  let shutModal = null;
   function modal(title, cls) {
-    document.querySelector('.routility-sb-modal')?.remove();
+    shutModal?.();
     const overlay = el('div', 'foundation-web-dialog-overlay padding-medium foundation-web-portal-zindex bg-common-backdrop routility-injected routility-sb-modal');
     overlay.dataset.state = 'open';
     const dialog = el('div', 'relative radius-large bg-surface-100 stroke-muted stroke-standard foundation-web-dialog-content shadow-transient-high routility-sb-dialog ' + (cls || ''));
@@ -312,7 +360,9 @@
     const shut = () => {
       overlay.remove();
       document.removeEventListener('keydown', onKey, true);
+      if (shutModal === shut) shutModal = null;
     };
+    shutModal = shut;
     close.addEventListener('click', shut);
     overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) shut(); });
     document.addEventListener('keydown', onKey, true);
@@ -327,8 +377,15 @@
   }
 
   async function saveFit(trigger) {
+    if (trigger.disabled) return;
+    trigger.disabled = true;
     const [fit, list] = await Promise.all([snapshot(), loadFits()]);
-    if (!fit) return;
+    trigger.disabled = false;
+    if (!fit) return toast(lt('Couldn’t save right now. Try again.'));
+    if (list.length >= MAX_FITS) {
+      await openFits();
+      return toast(fitsFull());
+    }
     const fallback = lt('Fit {n}', { n: list.length + 1 });
     const m = modal(lt('Save Fit'), 'routility-sb-save-dialog');
     const field = el('div', 'foundation-web-input flex items-center width-full relative clip group/interactable stroke-standard bg-none height-1000 radius-medium padding-x-medium stroke-contrast-alpha focus-within:stroke-system-emphasis');
@@ -350,7 +407,13 @@
       if (ok.disabled) return;
       ok.disabled = true;
       const entry = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: input.value.trim() || fallback, at: Date.now(), thumb: '', fit };
-      await storeFits([entry].concat(await loadFits()));
+      const kept = await loadFits();
+      if (kept.length >= MAX_FITS) {
+        note.textContent = fitsFull();
+        ok.disabled = false;
+        return;
+      }
+      await storeFits([entry].concat(kept));
       m.shut();
       const label = trigger.querySelector('span');
       label.textContent = lt('Saved');
@@ -416,8 +479,20 @@
         del.dataset.rtTip = lt('Delete');
         del.innerHTML = TRASH_SVG;
         del.addEventListener('click', async () => {
-          await storeFits((await loadFits()).filter(x => x.id !== f.id));
+          del.disabled = true;
+          const had = await loadFits();
+          const at = had.findIndex(x => x.id === f.id);
+          await storeFits(had.filter(x => x.id !== f.id));
           draw();
+          if (at < 0) return;
+          toast(lt('Deleted'), async () => {
+            const now = await loadFits();
+            if (now.some(x => x.id === f.id)) return;
+            if (now.length >= MAX_FITS) return toast(fitsFull());
+            now.splice(Math.min(at, now.length), 0, had[at]);
+            await storeFits(now);
+            draw();
+          });
         });
         row.append(wearBtn, del);
         li.append(fitThumb(f), meta, row);
@@ -763,8 +838,17 @@
   window.addEventListener('message', (e) => {
     if (e.source !== window || !e.data || e.data.type !== 'routility-sandbox-result' || !banner) return;
     chipsFor = !!e.data.filtered;
-    banner.parts.chips.hidden = !chipsFor;
-    banner.parts.empty.hidden = !(e.data.count === 0 && e.data.filtered && filter().mode !== 'all');
+    const p = banner.parts;
+    const mine = view.src === 'mine';
+    p.chips.hidden = !chipsFor || mine;
+    const f = filter();
+    const failed = !!e.data.failed;
+    const none = !failed && e.data.count === 0;
+    const byMode = none && chipsFor && f.mode !== 'all';
+    p.emptyText.textContent = failed ? lt('Couldn’t load the Marketplace. Try again in a minute.') : byMode ? lt('Nothing in this category matches your filter.') : lt('No items match "{query}".', { query: f.q || '' });
+    p.showAll.hidden = !byMode;
+    p.retry.hidden = !failed;
+    p.empty.hidden = mine || !(failed || byMode || (none && f.q));
   });
 
   document.addEventListener('input', (e) => {

@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { el, request, onFrame, verifiedBadge, formatNumber } = window.RoUtilityUI;
+  const { el, request, onFrame, verifiedBadge, formatNumber, chunks } = window.RoUtilityUI;
   const { lt, ltn } = window.RoUtilityI18n;
   const STATE_LAYER = 'absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)] group-disabled/interactable:bg-none';
   let state = null;
@@ -29,6 +29,14 @@
       wrap.appendChild(pic);
     }
     return wrap;
+  }
+
+  function fillFace(face, src) {
+    if (!src || face.firstChild) return;
+    const img = el('img');
+    img.alt = '';
+    img.src = src;
+    face.appendChild(img);
   }
 
   function closePop() {
@@ -65,12 +73,8 @@
       const layer = el('div', STATE_LAYER);
       layer.setAttribute('aria-hidden', 'true');
       const face = el('span', 'routility-mutual-face routility-mutual-face-lg');
-      if (s.pics[f.id]) {
-        const img = el('img');
-        img.alt = '';
-        img.src = s.pics[f.id];
-        face.appendChild(img);
-      }
+      face.dataset.user = f.id;
+      fillFace(face, s.pics[f.id]);
       const text = el('span', 'routility-mutual-text');
       const name = el('span', 'routility-mutual-name');
       name.appendChild(el('span', 'text-overflow', f.displayName || f.name));
@@ -110,7 +114,7 @@
     const label = ltn(s.mutual.length, '{n} Mutual', '{n} Mutual', { n: formatNumber(s.mutual.length) });
     const friendsChip = document.querySelector(`a[href*="/users/${s.userId}/friends#!/friends"].radius-circle:not(.routility-mutual-chip)`);
     const row = friendsChip?.parentElement;
-    const following = row && [...row.children].find(c => /Following$/.test(c.textContent.trim()));
+    const following = row && (row.querySelector(':scope > a[href$="/friends#!/following"]') || [...row.children].find(c => /Following$/.test(c.textContent.trim())));
     if (following && !row.querySelector('.routility-mutual-chip')) {
       const chip = el('a', 'relative clip group/interactable focus-visible:outline-focus disabled:outline-none cursor-pointer relative flex justify-center items-center radius-circle stroke-none padding-left-medium padding-right-medium height-800 text-label-medium bg-shift-300 content-action-utility routility-injected routility-mutual-chip');
       chip.href = `/users/${s.userId}/friends#!/friends`;
@@ -145,11 +149,18 @@
     const set = new Set(theirs);
     const mutual = mine.filter(f => set.has(String(f.id))).sort((a, b) => (a.displayName || a.name).localeCompare(b.displayName || b.name));
     if (!mutual.length) return;
-    const pics = (await request({ type: 'getHeadshots', ids: mutual.slice(0, 100).map(f => f.id) })) || {};
+    const [first, ...rest] = chunks(mutual.map(f => f.id), 100);
+    const pics = (await request({ type: 'getHeadshots', ids: first })) || {};
     if (state !== s) return;
     s.pics = pics;
     s.mutual = mutual;
     ensure();
+    for (const ids of rest) {
+      const more = await request({ type: 'getHeadshots', ids });
+      if (state !== s) return;
+      Object.assign(s.pics, more || {});
+      document.querySelectorAll('.routility-mutual-pop .routility-mutual-face[data-user]').forEach(face => fillFace(face, s.pics[face.dataset.user]));
+    }
   }
 
   function teardown() {

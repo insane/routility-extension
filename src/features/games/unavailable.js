@@ -125,7 +125,7 @@
     const p = places && places[0];
     if (!p || !p.universeId) return false;
     const uid = p.universeId;
-    const [play, favs, votes, thumbs, icon, badges, passes] = await Promise.all([
+    const [play, favs, votes, thumbs, icon, badges, passes, game] = await Promise.all([
       getJson(`https://games.roblox.com/v1/games/multiget-playability-status?universeIds=${uid}`),
       getJson(`https://games.roblox.com/v1/games/${uid}/favorites/count`),
       getJson(`https://games.roblox.com/v1/games/votes?universeIds=${uid}`),
@@ -133,6 +133,7 @@
       getJson(`https://thumbnails.roblox.com/v1/games/icons?universeIds=${uid}&size=512x512&format=Png`),
       getJson(`https://badges.roblox.com/v1/universes/${uid}/badges?limit=50&sortOrder=Asc`),
       getJson(`https://apis.roblox.com/game-passes/v1/universes/${uid}/game-passes?passView=Full&pageSize=50`),
+      window.RoUtilityUI.gameDetails(uid),
     ]);
     const b = (badges && badges.data) || [];
     const g = (passes && passes.gamePasses) || [];
@@ -156,7 +157,9 @@
     const carousel = h('div', 'game-details-carousel-container', shot || ico
       ? h('div', null, h('span', 'thumbnail-2d-container carousel-item carousel-item-active' + (shot ? '' : ' routility-ug-icon-only'), img(shot ? shot.imageUrl : ico)))
       : h('div', 'carousel-image-empty-placeholder'));
-    const creator = h('div', 'game-creator', [h('span', 'text-label', lt('By')), ' ', h('a', 'text-name text-overflow', '@' + (p.builder || '?'), { href: p.builderId ? `https://www.roblox.com/users/${p.builderId}/profile` : '#' })]);
+    const group = game && game.creator && game.creator.type === 'Group' && game.creator.id ? game.creator : null;
+    const maker = group ? [group.name || p.builder || '?', `https://www.roblox.com/communities/${group.id}`] : ['@' + (p.builder || '?'), p.builderId ? `https://www.roblox.com/users/${p.builderId}/profile` : '#'];
+    const creator = h('div', 'game-creator', [h('span', 'text-label', lt('By')), ' ', h('a', 'text-name text-overflow', maker[0], { href: maker[1] })]);
     const playBtn = h('button', PLAY_BTN, [h('div', 'absolute inset-[0]', null, { 'aria-hidden': 'true' }), h('span', 'flex items-center min-width-0 gap-small', h('span', 'padding-y-xsmall text-truncate-end text-no-wrap', h('span', 'icon-common-play')))], { type: 'button', disabled: '', 'aria-label': lt('Play'), style: 'text-decoration: none; display: flex;' });
     const actions = h('ul', 'favorite-follow-vote-share', [
       h('li', 'game-favorite-button-container', h('div', 'tooltip-container', h('div', 'favorite-button', h('a', null, [h('div', 'icon-favorite'), h('div', 'icon-label', favCount == null ? lt('Favorite') : formatNumber(favCount))])))),

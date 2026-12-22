@@ -32,13 +32,15 @@
   const POSTS_PER_PAGE = 20;
   const POPULAR = 30;
   const READ_KEY = 'routilityForumRead';
-  const TIME = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' });
-  const CLOCK = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit' });
-  const DAY = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
-  const DAY_YEAR = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  const FULL = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-  const DMY = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-  const LONG_DATE = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const DATE_STYLES = {
+    time: { hour: 'numeric', minute: '2-digit' },
+    clock: { hour: '2-digit', minute: '2-digit' },
+    day: { month: 'short', day: 'numeric' },
+    dayYear: { month: 'short', day: 'numeric', year: 'numeric' },
+    full: { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' },
+    dmy: { day: '2-digit', month: 'short', year: 'numeric' },
+  };
+  const formatters = new Map();
   const PRESENCE = { 1: ['online', 'Online'], 2: ['game', 'In game'], 3: ['studio', 'In Studio'] };
   const groupCache = new Map();
   const plusCache = new Map();
@@ -94,15 +96,23 @@
     return fallback;
   }
 
+  function formatDate(kind, date) {
+    const locale = window.RoUtilityI18n.locale();
+    const lang = locale === 'en' ? (kind === 'dmy' ? 'en-GB' : 'en-US') : locale;
+    const key = kind + ':' + lang;
+    if (!formatters.has(key)) formatters.set(key, new Intl.DateTimeFormat(lang, DATE_STYLES[kind]));
+    return formatters.get(key).format(date);
+  }
+
   function when(iso) {
     const d = new Date(iso);
     if (!Number.isFinite(d.getTime())) return null;
     const now = new Date();
     const sameDay = d.toDateString() === now.toDateString();
     const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).toDateString() === d.toDateString();
-    const day = sameDay ? lt('Today') : yesterday ? lt('Yesterday') : d.getFullYear() === now.getFullYear() ? DAY.format(d) : DAY_YEAR.format(d);
-    const clock = CLOCK.format(d);
-    return { day, clock, label: sameDay ? clock : yesterday ? day + ', ' + clock : day, full: FULL.format(d) };
+    const day = sameDay ? lt('Today') : yesterday ? lt('Yesterday') : d.getFullYear() === now.getFullYear() ? formatDate('day', d) : formatDate('dayYear', d);
+    const clock = formatDate('clock', d);
+    return { day, clock, label: sameDay ? clock : yesterday ? day + ', ' + clock : day, full: formatDate('full', d) };
   }
 
   function readState() {
@@ -194,17 +204,21 @@
     return null;
   }
 
-  async function avatars(ids) {
-    const out = new Map();
+  async function avatars(ids, kind, onImage) {
+    const out = new Set();
+    const head = kind === 'headshot';
     let pending = ids;
     for (let attempt = 0; attempt < 3 && pending.length; attempt++) {
       if (attempt) await new Promise(r => setTimeout(r, 1500));
-      const head = pref('forumAvatars') === 'headshot';
       const res = await robloxJson('https://thumbnails.roblox.com/v1/batch', pending.map(id => ({ requestId: id, targetId: Number(id), type: head ? 'AvatarHeadShot' : 'Avatar', size: head ? '150x150' : '100x100', format: 'Webp', isCircular: false })));
       const retry = [];
       for (const item of (res && res.data) || []) {
-        if (item.state === 'Completed' && item.imageUrl) out.set(String(item.requestId), item.imageUrl);
-        else if (item.state === 'Pending') retry.push(String(item.requestId));
+        const id = String(item.requestId);
+        const src = item.state === 'Completed' ? item.imageUrl : item.state === 'Blocked' ? window.RoUtilityUI.blockedThumb(item) : '';
+        if (/^https:/.test(src || '')) {
+          out.add(id);
+          onImage(id, src);
+        } else if (item.state === 'Pending') retry.push(id);
       }
       pending = retry;
     }
@@ -313,7 +327,7 @@
 
   function dmy(iso) {
     const d = new Date(iso);
-    return Number.isFinite(d.getTime()) ? DMY.format(d) : '';
+    return Number.isFinite(d.getTime()) ? formatDate('dmy', d) : '';
   }
 
   function sk(width, height) {
@@ -356,24 +370,42 @@
     return head;
   }
 
+  function stillAvatar(a) {
+    a.querySelector('.routility-forum-avatar-sk')?.classList.add('routility-forum-avatar-none');
+  }
+
+  function setAvatar(a, src) {
+    let img = a.querySelector('.routility-forum-avatar-img');
+    if (!img) {
+      img = el('img', 'routility-forum-avatar-img');
+      img.alt = '';
+      img.decoding = 'async';
+      img.addEventListener('load', () => img.classList.add('routility-loaded'));
+      img.addEventListener('error', () => {
+        img.remove();
+        stillAvatar(a);
+      });
+      a.appendChild(img);
+    }
+    img.src = src;
+  }
+
+  function loadAvatars(nodes, ids) {
+    const kind = pref('forumAvatars');
+    const live = (a) => a.isConnected && pref('forumAvatars') === kind;
+    avatars(ids, kind, (id, src) => {
+      for (const a of nodes) if (a.dataset.userId === id && live(a)) setAvatar(a, src);
+    }).then(done => {
+      for (const a of nodes) if (!done.has(a.dataset.userId) && live(a)) stillAvatar(a);
+    });
+  }
+
   function swapAvatars() {
     if (!s || !s.root) return;
     const nodes = [...s.root.querySelectorAll('.routility-forum-avatar')].filter(a => a.dataset.userId);
     const ids = [...new Set(nodes.map(a => a.dataset.userId))];
     if (!ids.length) return;
-    avatars(ids).then(map => {
-      for (const a of nodes) {
-        const src = map.get(a.dataset.userId);
-        if (!src || !a.isConnected) continue;
-        let img = a.querySelector('.routility-forum-avatar-img');
-        if (!img) {
-          img = el('img', 'routility-forum-avatar-img routility-loaded');
-          img.alt = '';
-          a.appendChild(img);
-        }
-        img.src = src;
-      }
-    });
+    loadAvatars(nodes, ids);
   }
 
   function closeCustomize() {
@@ -758,7 +790,7 @@
 
   function clockText() {
     const now = new Date();
-    return DAY.format(now) + ', ' + TIME.format(now);
+    return formatDate('day', now) + ', ' + formatDate('time', now);
   }
 
   function tickClock() {
@@ -829,6 +861,7 @@
       cards.appendChild(table);
     }
     b.appendChild(cards);
+    restoreScroll();
     const token = s.token;
     api('/forums').then(res => {
       if (!s || s.token !== token) return;
@@ -1067,6 +1100,7 @@
         for (const t of threads) tbody.appendChild(threadRow(t, Object.assign({ views }, opts), st));
         if (!document.hidden) tbody.classList.add('routility-reveal');
         pagerSlot.replaceChildren(pager(Math.min(page, Math.max(pages, 1)), Math.max(pages, 1), opts.hrefFor));
+        restoreScroll();
       },
       fail(text) {
         tbody.textContent = '';
@@ -1371,19 +1405,7 @@
   function fillAuthors(table, posts, token) {
     const ids = [...new Set(posts.map(p => String(p.userId)).filter(id => /^\d+$/.test(id)))];
     if (!ids.length) return;
-    avatars(ids).then(map => {
-      if (!s || s.token !== token) return;
-      table.querySelectorAll('.routility-forum-avatar').forEach(a => {
-        const src = map.get(a.dataset.userId);
-        if (!src) return;
-        const img = el('img', 'routility-forum-avatar-img');
-        img.alt = '';
-        img.decoding = 'async';
-        img.addEventListener('load', () => img.classList.add('routility-loaded'), { once: true });
-        img.src = src;
-        a.appendChild(img);
-      });
-    });
+    loadAvatars([...table.querySelectorAll('.routility-forum-avatar')].filter(a => a.dataset.userId), ids);
     for (const id of ids) {
       robloxUser(id).then(u => {
         if (!s || s.token !== token) return;
@@ -1475,6 +1497,9 @@
     titleBox.appendChild(titleSk);
     b.appendChild(titleBox);
     const actions = el('div', 'routility-forum-actions routility-forum-thread-actions');
+    const actionSk = sk(104, 40);
+    actionSk.style.margin = '0';
+    actions.appendChild(actionSk);
     b.appendChild(actions);
     const table = el('table', 'routility-forum-table routility-forum-posts');
     const cols = el('colgroup');
@@ -1494,6 +1519,7 @@
     const fail = (text) => {
       titleBox.replaceChildren();
       titleBox.hidden = true;
+      actions.textContent = '';
       pagerSlot.textContent = '';
       bottom.textContent = '';
       table.replaceWith(emptyCard({ icon: 'regular-speech-bubble-align-center', title: lt('Thread not available'), text, actions: [homeButton()] }));
@@ -1523,7 +1549,12 @@
         head.push(lock);
       }
       titleBox.replaceChildren(...head);
-      if (!th.locked && !hiddenTitle) actions.appendChild(fbutton(lt('Reply'), true, () => navigate(withQuery('/forum/post', { thread: r.id }), { title, forumId: th.forumId }), 'regular-speech-bubble-align-center', 'large'));
+      actions.textContent = '';
+      if (!th.locked && !hiddenTitle) {
+        const reply = () => fbutton(lt('Reply'), true, () => navigate(withQuery('/forum/post', { thread: r.id }), { title, forumId: th.forumId }), 'regular-speech-bubble-align-center', 'large');
+        actions.appendChild(reply());
+        if (posts.length) bottom.appendChild(reply());
+      }
       const nav = { prev: th.prevId != null ? String(th.prevId) : '', next: th.nextId != null ? String(th.nextId) : '' };
       tbody.replaceChildren(threadBar(nav));
       if (!posts.length) {
@@ -1545,8 +1576,9 @@
       markThreadRead(String(th.id != null ? th.id : r.id));
       fillAuthors(table, posts, token);
       const target = location.hash && document.getElementById(location.hash.slice(1));
+      const back = restoreScroll();
       if (target) {
-        target.scrollIntoView({ block: 'center' });
+        if (!back) target.scrollIntoView({ block: 'center' });
         target.classList.add('routility-forum-post-new');
       }
     });
@@ -1779,11 +1811,22 @@
     ensureNav();
   }
 
+  function restoreScroll() {
+    const y = s.restoreY;
+    s.restoreY = 0;
+    if (y) window.scrollTo(0, y);
+    return !!y;
+  }
+
   function navigate(href, compose) {
     const url = new URL(href, location.origin + '/forum/');
     const state = { routilityForum: true };
     if (compose) state.compose = Object.assign({ thread: url.searchParams.get('thread') }, compose);
-    if (url.href !== location.href) history.pushState(state, '', url.pathname + url.search + url.hash);
+    s.restoreY = 0;
+    if (url.href !== location.href) {
+      history.replaceState(Object.assign({}, history.state, { routilityForumY: Math.round(window.scrollY) }), '');
+      history.pushState(state, '', url.pathname + url.search + url.hash);
+    }
     window.scrollTo(0, 0);
     render();
   }
@@ -1801,7 +1844,7 @@
     if (!ROOT.test(RoUtilityPath()) || s) return;
     const content = document.querySelector('#content');
     if (!content) return;
-    s = { token: null, user: undefined, signin: null, sending: false };
+    s = { token: null, user: undefined, signin: null, sending: false, restoreY: 0 };
     s.root = el('div', 'routility-injected routility-forum');
     s.root.appendChild(header());
     const box = el('div', 'routility-forum-notice');
@@ -1815,9 +1858,12 @@
     content.appendChild(s.root);
     document.documentElement.classList.add('routility-forum-ready');
     setInterval(tickClock, 15000);
-    window.addEventListener('popstate', () => {
-      if (ROOT.test(RoUtilityPath())) render();
+    window.addEventListener('popstate', (e) => {
+      if (!s || !ROOT.test(RoUtilityPath())) return;
+      s.restoreY = Number(e.state && e.state.routilityForumY) || 0;
+      render();
     });
+    for (const type of ['wheel', 'touchmove', 'keydown']) window.addEventListener(type, () => { if (s) s.restoreY = 0; }, { passive: true });
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area === 'local' && changes[AUTH_KEY] && s && !s.signin) loadMe();
     });

@@ -162,7 +162,7 @@
     closeBox.appendChild(x);
     const title = el('h2', 'text-heading-small routility-tc-title', lt('Outfit Rotator'));
     title.id = 'routility-rot-title';
-    const intro = el('p', 'text-body-medium content-muted routility-rot-intro', lt('Switches your avatar between the characters you pick, on a timer. It runs while a Roblox tab is open in Chrome and waits while the avatar editor is open, so it never fights your edits.'));
+    const intro = el('p', 'text-body-medium content-muted routility-rot-intro', lt('Switches your avatar between the characters you pick, on a timer. It runs while a Roblox tab is open in your browser and waits while the avatar editor is open, so it never fights your edits.'));
 
     const saved = (await (s.savedJob || ask({ type: 'rotatorState' }))) || { on: false, ids: [], every: '15', order: 'order' };
     if (state !== s) return;

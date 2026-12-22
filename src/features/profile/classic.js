@@ -191,6 +191,17 @@
     return img;
   }
 
+  function pressable(node, run) {
+    node.tabIndex = 0;
+    node.setAttribute('role', 'button');
+    node.addEventListener('click', run);
+    node.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      run();
+    });
+  }
+
   function header(title, more) {
     const head = el('div', 'container-header');
     head.appendChild(el('h3', null, title));
@@ -238,7 +249,7 @@
   }
 
   function nativeMore() {
-    return nativeHeader()?.querySelector('button[aria-label="Open contextual menu"]');
+    return nativeHeader()?.querySelector('#user-profile-header-contextual-menu-button, button[aria-label="Open contextual menu"]');
   }
 
   function nativeButtons() {
@@ -286,21 +297,41 @@
     if (more && more.getAttribute('aria-expanded') === 'true') more.click();
     await wait(50);
     document.documentElement.classList.remove(PROXY_CLASS);
+    return !!target;
   }
 
-  function closeMenu() {
-    document.querySelector('.routility-classic-menu')?.remove();
+  function closeMenu(focus) {
+    const menu = document.querySelector('.routility-classic-menu');
+    if (!menu) return;
+    const button = menu.parentElement?.querySelector('.routility-classic-more');
+    menu.remove();
+    button?.setAttribute('aria-expanded', 'false');
+    if (focus) button?.focus();
   }
+
+  let menuBusy = false;
 
   async function toggleMenu(button) {
+    if (menuBusy) return;
     if (document.querySelector('.routility-classic-menu')) return closeMenu();
-    const items = await readMenu();
-    if (!items.length || !state) return;
+    const s = state;
+    let items = [];
+    menuBusy = true;
+    button.setAttribute('aria-busy', 'true');
+    try {
+      items = await readMenu();
+    } finally {
+      menuBusy = false;
+      button.removeAttribute('aria-busy');
+    }
+    if (!items.length || !s || state !== s || !button.isConnected) return;
     const menu = el('ul', 'dropdown-menu routility-classic-menu');
     menu.setAttribute('role', 'menu');
     for (const item of items) {
       const li = el('li');
+      li.setAttribute('role', 'none');
       const b = el(item.href ? 'a' : 'button', null, item.label);
+      b.setAttribute('role', 'menuitem');
       if (item.href) b.href = item.href;
       else {
         b.type = 'button';
@@ -310,6 +341,8 @@
       menu.appendChild(li);
     }
     button.parentElement.appendChild(menu);
+    button.setAttribute('aria-expanded', 'true');
+    window.RoUtilityUI.keyNav(menu, 'a, button', true);
   }
 
   function adoptForeign(s) {
@@ -332,10 +365,15 @@
     if (native) for (const child of native.children) host.appendChild(child.cloneNode(true));
   }
 
+  function nativeAbout() {
+    return document.querySelector('#content > .profile-platform-container .user-profile-header pre.description-content');
+  }
+
   function syncAbout(s) {
-    const native = document.querySelector('#content > .profile-platform-container .user-profile-header pre.description-content');
+    const native = nativeAbout();
     if (!native || !s.data || !s.data.user) return;
     const text = native.textContent;
+    if (s.aboutStale === text) return;
     if (text.trim() === (s.data.user.description || '').trim()) return;
     const body = s.root.querySelector('.routility-about-body');
     if (body && body.querySelector('textarea')) return;
@@ -716,7 +754,7 @@
   }
 
   function buildHeader(s) {
-    const { user, counts, premium } = s.data;
+    const { user, counts } = s.data;
     const sec = el('div', 'section profile-header');
     const card = el('div', 'section-content profile-header-content');
     const top = el('div', 'profile-header-top');
@@ -803,6 +841,8 @@
     const more = el('button', 'routility-classic-more');
     more.type = 'button';
     more.setAttribute('aria-label', lt('More'));
+    more.setAttribute('aria-haspopup', 'menu');
+    more.setAttribute('aria-expanded', 'false');
     const ns = 'http://www.w3.org/2000/svg';
     const dots = document.createElementNS(ns, 'svg');
     dots.setAttribute('viewBox', '0 0 24 24');
@@ -855,9 +895,11 @@
     content.appendChild(pre);
     const toggle = el('span', 'toggle-content text-link cursor-pointer', lt('Read More'));
     toggle.hidden = true;
-    toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', 'false');
+    pressable(toggle, () => {
       const open = pre.classList.toggle('routility-expanded');
       toggle.textContent = open ? lt('Show Less') : lt('Read More');
+      toggle.setAttribute('aria-expanded', String(open));
     });
     content.appendChild(toggle);
     new ResizeObserver(() => { toggle.hidden = !pre.classList.contains('routility-expanded') && pre.scrollHeight <= pre.clientHeight + 2; }).observe(pre);
@@ -919,6 +961,7 @@
         area.focus();
         return;
       }
+      s.aboutStale = nativeAbout()?.textContent;
       s.data.user.description = r.description;
       try { sessionStorage.removeItem(PROFILE_CACHE); } catch {}
       close(false);
@@ -947,8 +990,17 @@
     if (s.data.ownLate) {
       s.data.ownLate.then((d) => {
         if (!body.isConnected || !d || typeof d.description !== 'string' || d.description === user.description) return;
+        const before = user.description || '';
         user.description = d.description;
+        const area = body.querySelector('textarea');
+        if (area) {
+          if (area.value !== before || area.disabled) return;
+          area.value = d.description;
+          area.dispatchEvent(new Event('input'));
+          return;
+        }
         aboutContent(body, d.description);
+        if (s.columns) noDescription(s, body);
       });
     }
     sec.appendChild(body);
@@ -1010,7 +1062,20 @@
       report.href = '#';
       report.setAttribute('role', 'button');
       report.appendChild(el('span', 'text-error', lt('Report Abuse')));
-      report.addEventListener('click', (e) => { e.preventDefault(); runMenuItem('Report abuse'); });
+      report.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (menuBusy) return;
+        closeMenu();
+        menuBusy = true;
+        runMenuItem('Report abuse').catch(() => false).then((ran) => {
+          menuBusy = false;
+          const more = s.root.querySelector('.routility-classic-more');
+          if (ran || state !== s || !more || more.hidden) return;
+          more.scrollIntoView({ block: 'center' });
+          if (!document.querySelector('.routility-classic-menu')) toggleMenu(more);
+        });
+      });
       bar.appendChild(report);
     }
     footer.appendChild(bar);
@@ -1056,6 +1121,8 @@
     const b = el('button', 'profile-view-selector ' + (active ? 'btn-secondary-xs' : 'btn-control-xs') + ' btn-generic-' + kind + '-xs');
     b.type = 'button';
     b.dataset.rtTip = kind === 'grid' ? lt('Grid View') : lt('Slideshow View');
+    b.setAttribute('aria-label', b.dataset.rtTip);
+    b.setAttribute('aria-pressed', String(active));
     b.appendChild(el('span', 'icon-' + kind + (active ? ' selected' : '')));
     b.addEventListener('click', onClick);
     return b;
@@ -1103,10 +1170,9 @@
       };
       for (const [side, d] of [['left', -1], ['right', 1]]) {
         const c = el('a', 'carousel-control ' + side);
-        c.setAttribute('role', 'button');
         c.setAttribute('aria-label', d < 0 ? lt('Previous') : lt('Next'));
         c.appendChild(el('span', 'icon-carousel-' + side));
-        c.addEventListener('click', () => go(d));
+        pressable(c, () => go(d));
         sw.appendChild(c);
       }
     }
@@ -1260,7 +1326,13 @@
     const count = Math.max(1, Math.ceil(ids.length / WEAR_PAGE));
     s.wearPage = Math.min(page, count - 1);
     list.textContent = '';
-    if (!ids.length) list.appendChild(el('li', 'text-secondary routility-classic-wear-empty', s.data.wearingFailed ? (s.recovering ? lt('Roblox is limiting requests right now. Trying again.') : lt('Couldn’t load what’s being worn.')) : lt('Nothing equipped.')));
+    if (!ids.length && s.data.wait.has('wearing')) {
+      for (let i = 0; i < WEAR_PAGE; i++) {
+        const li = el('li', 'accoutrement-item routility-classic-accoutrement');
+        li.appendChild(el('span', 'routility-sk routility-classic-thumb'));
+        list.appendChild(li);
+      }
+    } else if (!ids.length) list.appendChild(el('li', 'text-secondary routility-classic-wear-empty', s.data.wearingFailed ? (s.recovering ? lt('Roblox is limiting requests right now. Trying again.') : lt('Couldn’t load what’s being worn.')) : lt('Nothing equipped.')));
     for (const id of ids.slice(s.wearPage * WEAR_PAGE, s.wearPage * WEAR_PAGE + WEAR_PAGE)) {
       const li = el('li', 'accoutrement-item routility-classic-accoutrement');
       const a = link(`/catalog/${id}`, 'routility-classic-thumb');
@@ -1319,8 +1391,14 @@
       sec.querySelector('.container-header h3')?.after(window.RoUtilityUI.hiddenNote());
       body.appendChild(hiddenFriends(s, list));
     } else if (!friends.length && !s.data.hiddenSlots) sec.hidden = true;
-    else if (s.data.friendsPrivate) sec.querySelector('.container-header h3')?.after(window.RoUtilityUI.hiddenNote('private'));
+    else if (s.data.friendsPrivate) privateNote(sec);
     return sec;
+  }
+
+  function privateNote(sec) {
+    if (sec.dataset.private) return;
+    sec.dataset.private = '1';
+    sec.querySelector('.container-header h3')?.after(window.RoUtilityUI.hiddenNote('private'));
   }
 
   function friendSkeleton() {
@@ -1333,17 +1411,18 @@
   }
 
   async function fillHiddenFriends(s) {
-    if (!s.data.hiddenSlots || s.data.friendsHidden) return;
+    const run = s.hiddenRun = (s.hiddenRun || 0) + 1;
+    if (!s.data.hiddenSlots || s.data.friendsHidden || (!s.modern && !s.friendsDrawn)) return;
     const clear = () => {
       s.root.querySelectorAll('.routility-classic-people .routility-friend-skeleton').forEach(n => n.remove());
       const sec = s.root.querySelector('.routility-classic-friends');
       if (sec && !sec.querySelector('.routility-classic-people .friend')) sec.hidden = true;
     };
     const st = await new Promise(r => chrome.storage.local.get('routilitySettings', r));
-    if (state !== s) return;
+    if (state !== s || s.hiddenRun !== run) return;
     if ((st.routilitySettings || {}).hiddenFriends === false) return clear();
     const data = await window.RoUtilityFriends.missing(s.userId);
-    if (state !== s) return;
+    if (state !== s || s.hiddenRun !== run) return;
     clear();
     if (!data || !data.friends.length) return;
     const extra = data.friends.slice(0, s.data.hiddenSlots);
@@ -1589,6 +1668,88 @@
     return sec;
   }
 
+  function visitsText(s) {
+    if (s.data.failed.has('games') && !s.recovering) return lt('Couldn’t load');
+    return s.data.wait.has('games') || s.data.failed.has('games') || s.countingVisits ? '\u00a0' : formatNumber(s.data.visits) + (s.data.visitsNext ? '+' : '');
+  }
+
+  function paintVisits(s) {
+    const value = s.root.querySelector('.routility-visits-stat .text-lead');
+    if (value) value.textContent = visitsText(s);
+  }
+
+  async function moreVisits(s) {
+    if (s.modern) return;
+    const d = s.data;
+    if (d.visitsNext && !s.countingVisits) {
+      s.countingVisits = true;
+      paintVisits(s);
+      for (let page = 0; page < 9 && d.visitsNext; page++) {
+        const res = await json(`https://games.roblox.com/v2/users/${s.userId}/games?accessFilter=Public&limit=50&sortOrder=Asc&cursor=${encodeURIComponent(d.visitsNext)}`).catch(() => null);
+        if (state !== s) return;
+        if (!res || !Array.isArray(res.data)) break;
+        d.visits += res.data.reduce((sum, g) => sum + (Number(g.placeVisits) || 0), 0);
+        d.visitsNext = res.nextPageCursor || '';
+      }
+      s.countingVisits = false;
+    }
+    paintVisits(s);
+  }
+
+  function buildFavorites(s) {
+    const favorites = buildGames(lt('Favorites'), seeAll(`/users/${s.userId}/favorites`, lt('Favorites')), s.data.favorites, s.thumbs, (s.columns ? 'section ' : '') + 'favorite-games-container routility-classic-favorites');
+    if (!s.columns) return favorites;
+    const cards = favorites.querySelector('.game-cards');
+    const panel = el('div', 'section-content');
+    cards.replaceWith(panel);
+    panel.appendChild(cards);
+    panel.appendChild(window.RoUtilityUI.pager(cards, 2));
+    if (!s.data.favorites.length) {
+      favorites.hidden = false;
+      favorites.classList.add('routility-classic-favorites-empty');
+      panel.replaceChildren(el('p', 'text-secondary routility-classic-empty', lt('No favorites yet.')));
+    }
+    return favorites;
+  }
+
+  const PARTS = {
+    friends: { key: 'find', also: 'friendsCount', cls: 'home-friends routility-classic-friends', title: LT('Friends'), build: buildFriends },
+    groups: { key: 'groups', cls: 'routility-classic-groups', title: LT('Groups'), build: buildGroups },
+    favorites: { key: 'favs', cls: 'favorite-games-container routility-classic-favorites', title: LT('Favorites'), build: buildFavorites },
+    robloxBadges: { key: 'robloxBadges', cls: 'routility-classic-roblox-badges', title: LT('Roblox Badges'), build: buildRobloxBadges },
+    badges: { key: 'badges', cls: 'routility-classic-badges', title: LT('Badges'), build: buildBadges },
+  };
+
+  function failText(s) {
+    return s.recovering ? lt('Roblox is limiting requests right now. Trying again.') : lt('Couldn’t load');
+  }
+
+  function buildPart(s, name) {
+    const part = PARTS[name];
+    const failed = s.data.failed.has(part.key);
+    if (!failed && !s.data.wait.has(part.key) && !s.data.wait.has(part.also)) return part.build(s);
+    const sec = el('div', 'section ' + part.cls);
+    sec.appendChild(header(lt(part.title)));
+    const body = el('div', 'section-content remove-panel');
+    if (failed) body.appendChild(el('p', 'text-secondary routility-classic-empty', failText(s)));
+    else {
+      const row = el('div', 'routility-part-wait');
+      for (let i = 0; i < 6; i++) row.appendChild(el('span', 'routility-sk' + (name === 'friends' ? ' routility-sk-circle' : '')));
+      body.appendChild(row);
+    }
+    sec.appendChild(body);
+    return sec;
+  }
+
+  function replacePart(s, name) {
+    const old = s.root.querySelector('.' + PARTS[name].cls.split(' ').pop()) || (name === 'friends' ? s.btrFriends : null);
+    if (!old) return;
+    const fresh = buildPart(s, name);
+    old.replaceWith(fresh);
+    if (old === s.btrFriends) s.btrFriends = fresh;
+    applyThumbs(s, fresh);
+  }
+
   function buildStats(s) {
     const sec = el('div', 'section profile-statistics');
     sec.appendChild(header(lt('Statistics')));
@@ -1601,7 +1762,9 @@
       return li;
     };
     list.appendChild(stat(lt('Join Date'), joinDate(s.data.user.created)));
-    list.appendChild(stat(lt('Place Visits'), formatNumber(s.data.visits)));
+    const visits = stat(lt('Place Visits'), visitsText(s));
+    visits.classList.add('routility-visits-stat');
+    list.appendChild(visits);
     if (s.data.forumPosts != null) list.appendChild(stat(lt('Forum Posts'), formatNumber(s.data.forumPosts)));
     else if (s.data.forumLate) {
       s.data.forumLate.then((n) => {
@@ -1650,12 +1813,12 @@
     const about = tabs.panes.about;
     about.appendChild(buildAbout(s));
     about.appendChild(buildWearing(s));
-    about.appendChild(buildFriends(s));
+    about.appendChild(buildPart(s, 'friends'));
     if (!data.user.isBanned) about.appendChild(buildCollections(s));
-    about.appendChild(buildGroups(s));
-    about.appendChild(buildGames(lt('Favorites'), seeAll(`/users/${s.userId}/favorites`, lt('Favorites')), data.favorites, s.thumbs, 'favorite-games-container routility-classic-favorites'));
-    about.appendChild(buildRobloxBadges(s));
-    about.appendChild(buildBadges(s));
+    about.appendChild(buildPart(s, 'groups'));
+    about.appendChild(buildPart(s, 'favorites'));
+    about.appendChild(buildPart(s, 'robloxBadges'));
+    about.appendChild(buildPart(s, 'badges'));
     about.appendChild(buildStats(s));
     root.appendChild(tabs.wrap);
   }
@@ -1721,19 +1884,8 @@
     const left = el('div', 'routility-column routility-column-left');
     const right = el('div', 'routility-column routility-column-right');
     s.panes = { creations: el('div', 'routility-column-creations') };
-    left.append(buildRobloxBadges(s), buildBadges(s), buildGroups(s));
-    const favorites = buildGames(lt('Favorites'), seeAll(`/users/${s.userId}/favorites`, lt('Favorites')), data.favorites, s.thumbs, 'section favorite-games-container routility-classic-favorites');
-    const cards = favorites.querySelector('.game-cards');
-    const panel = el('div', 'section-content');
-    cards.replaceWith(panel);
-    panel.appendChild(cards);
-    panel.appendChild(window.RoUtilityUI.pager(cards, 2));
-    if (!data.favorites.length) {
-      favorites.hidden = false;
-      favorites.classList.add('routility-classic-favorites-empty');
-      panel.replaceChildren(el('p', 'text-secondary routility-classic-empty', lt('No favorites yet.')));
-    }
-    right.append(buildFriends(s), favorites);
+    left.append(buildPart(s, 'robloxBadges'), buildPart(s, 'badges'), buildPart(s, 'groups'));
+    right.append(buildPart(s, 'friends'), buildPart(s, 'favorites'));
     if (s.columns) {
       grid.classList.add('routility-columns-games', 'routility-columns-wait');
       setTimeout(() => grid.classList.remove('routility-columns-wait'), 5000);
@@ -1773,11 +1925,17 @@
     return ((res && res.data) || []).filter(d => d.itemType === 'Asset').slice(0, 6).map(d => ({ id: d.id, name: d.name, href: `/catalog/${d.id}`, thumb: 'asset:' + d.id }));
   }
 
-  async function loadCreations(s) {
+  function loadCreations(s) {
     if (s.creationsLoaded) return;
     s.creationsLoaded = true;
     const pane = s.panes.creations;
     pane.appendChild(el('span', 'spinner spinner-default routility-classic-spinner'));
+    if (!s.data.wait.has('games')) drawCreations(s);
+  }
+
+  async function drawCreations(s) {
+    const run = s.creationsRun = (s.creationsRun || 0) + 1;
+    const pane = s.panes.creations;
     const base = (s.data.games || []).map(x => ({ universeId: x.id, placeId: x.rootPlace?.id, name: x.name, description: x.description || '', visits: Number(x.placeVisits) || 0 }));
     const [games, models, items] = await Promise.all([gameDetails(base), s.columns ? [] : creatorModels(s.userId), creatorItems(s.userId)]);
     const reqs = [];
@@ -1787,9 +1945,11 @@
     }
     for (const m of [...models, ...items]) reqs.push({ requestId: m.thumb, targetId: m.id, type: 'Asset', size: '420x420' });
     const t = await thumbnails(reqs);
-    if (state !== s) return;
+    if (state !== s || s.creationsRun !== run) return;
     t.forEach((v, k) => s.thumbs.set(k, v));
     pane.textContent = '';
+    s.root.querySelectorAll('.routility-column-right > .routility-classic-clothing').forEach(n => n.remove());
+    const failed = s.data.failed.has('games');
     const slides = games.map(g => ({
       thumb: 'gameicon:' + g.universeId,
       name: g.name,
@@ -1806,7 +1966,7 @@
     if (s.columns && !games.length) {
       const empty = el('div', 'section routility-classic-creations-empty');
       const box = el('div', 'section-content');
-      box.appendChild(el('p', 'text-secondary routility-classic-empty', lt('No experiences yet.')));
+      box.appendChild(el('p', 'text-secondary routility-classic-empty' + (failed ? ' routility-creations-failed' : ''), failed ? failText(s) : lt('No experiences yet.')));
       empty.append(header(lt('Experiences')), box);
       pane.appendChild(empty);
     }
@@ -1818,6 +1978,7 @@
       applyThumbs(s, clothing);
     }
     if (s.columns) s.root.querySelector('.routility-columns')?.classList.add('routility-columns-games');
+    else if (failed) pane.prepend(el('p', 'section-content-off routility-classic-empty routility-creations-failed', failText(s)));
     else if (!games.length && !models.length && !items.length) pane.appendChild(el('p', 'section-content-off routility-classic-empty', lt('No creations yet.')));
     s.root.querySelector('.routility-columns')?.classList.remove('routility-columns-wait');
     applyThumbs(s, pane);
@@ -1856,7 +2017,7 @@
     } catch {}
   }
 
-  async function profileData(userId, columns) {
+  async function profileData(userId, columns, modern) {
     if (window.RoUtilityFun && window.RoUtilityFun.ready) await window.RoUtilityFun.ready;
     const fake = window.RoUtilityFun && window.RoUtilityFun.badges && window.RoUtilityFun.badges();
     const key = userId + (columns ? ':columns' : '') + (fake ? ':fb:' + Object.keys(fake).filter(k => fake[k]).join(',') : '');
@@ -1871,66 +2032,213 @@
     };
     const hit = cachedData(key, changed);
     if (hit) return withOwn(hit);
-    const data = await withOwn(await loadData(userId, columns));
-    if (data) keepData(key, data);
+    const data = await withOwn(await loadData(userId, columns, modern));
+    if (data && !data.wait.size && !data.failed.size) keepData(key, data);
     return data;
   }
 
-  async function loadData(userId, columns) {
+  const LATE = 1500;
+  const COUNTS = { friendsCount: 'friends', followers: 'followers', followings: 'followings' };
+
+  function partUrls(userId, columns) {
     const base = 'https://';
-    const forumJob = forumPosts(userId).catch(() => null);
-    const historyJob = quick(`${base}users.roblox.com/v1/users/${userId}/username-history?limit=50&sortOrder=Desc`).catch(() => null);
     const hideCheck = encodeURIComponent(btoa(JSON.stringify([{ name: 'vieweeUserId', type: 'UserId', value: String(userId) }])));
-    const [forum, user, history, friendsCount, followers, followings, premium, wearing, robloxBadges, badges, favs, games, find, groups, socials, hideGate] = await Promise.all([
+    const limit = columns ? 50 : 10;
+    return {
+      friendsCount: `${base}friends.roblox.com/v1/users/${userId}/friends/count`,
+      followers: `${base}friends.roblox.com/v1/users/${userId}/followers/count`,
+      followings: `${base}friends.roblox.com/v1/users/${userId}/followings/count`,
+      wearing: `${base}avatar.roblox.com/v1/users/${userId}/currently-wearing`,
+      robloxBadges: `${base}accountinformation.roblox.com/v1/users/${userId}/roblox-badges`,
+      badges: `${base}badges.roblox.com/v1/users/${userId}/badges?limit=${limit}&sortOrder=Desc`,
+      favs: `${base}games.roblox.com/v2/users/${userId}/favorite/games?limit=${limit}&sortOrder=Desc`,
+      games: `${base}games.roblox.com/v2/users/${userId}/games?accessFilter=Public&limit=50&sortOrder=Asc`,
+      find: `${base}friends.roblox.com/v1/users/${userId}/friends/find?limit=50`,
+      groups: `${base}groups.roblox.com/v1/users/${userId}/groups/roles?includeLocked=true`,
+      socials: `${base}accountinformation.roblox.com/v1/users/${userId}/promotion-channels?alwaysReturnUrls=true`,
+      hideGate: `${base}apis.roblox.com/access-management/v1/upsell-feature-access?featureName=MustHideConnections&extraParameters=${hideCheck}`,
+    };
+  }
+
+  function broken(res) {
+    return !res || !res.status || res.status === 429 || res.status >= 500 || (res.status < 300 && res.body == null);
+  }
+
+  function absorb(data, key, res, userId, columns) {
+    const body = res && res.body;
+    const list = (body && body.data) || [];
+    data.raw[key] = res;
+    if (COUNTS[key]) data.counts[COUNTS[key]] = body?.count ?? null;
+    else if (key === 'wearing') {
+      data.wearing = (body && body.assetIds) || [];
+      data.wearingFailed = !!res && !body;
+    } else if (key === 'robloxBadges') data.robloxBadges = Array.isArray(body) ? body : [];
+    else if (key === 'badges') data.badges = list;
+    else if (key === 'favs') data.favorites = list.slice(0, columns ? 50 : 6).map(x => ({ universeId: x.id, placeId: x.rootPlace?.id, name: x.name }));
+    else if (key === 'games') {
+      data.games = list;
+      data.visits = list.reduce((sum, g) => sum + (Number(g.placeVisits) || 0), 0);
+      data.visitsNext = (body && body.nextPageCursor) || '';
+    } else if (key === 'groups') data.groups = list.filter(g => g.group).sort((a, b) => (!!b.isPrimaryGroup - !!a.isPrimaryGroup) || ((Number(b.group.owner?.userId) === Number(userId)) - (Number(a.group.owner?.userId) === Number(userId)))).slice(0, 100);
+    else if (key === 'socials') data.socials = body || {};
+  }
+
+  async function friendState(data) {
+    const { find, hideGate } = data.raw;
+    const items = (find && find.body && find.body.PageItems) || [];
+    const count = data.counts.friends || 0;
+    const ids = await liveFirst(items.map(f => Number(f.id)).filter(id => Number.isSafeInteger(id) && id > 0));
+    const friendsHidden = !!find && find.status === 403 && count > 0;
+    return {
+      friends: ids.map(id => ({ id, name: '', displayName: '' })),
+      friendsHidden,
+      friendsPrivate: !friendsHidden && count > 0 && hideGate?.body?.access === 'Granted',
+      hiddenSlots: Math.max(0, Math.min(9 - ids.length, items.filter(f => !(Number(f.id) > 0)).length)),
+    };
+  }
+
+  function hide(data, key, value) {
+    if (!(key in data)) Object.defineProperty(data, key, { value, enumerable: false });
+  }
+
+  async function loadData(userId, columns, modern) {
+    const forumJob = forumPosts(userId).catch(() => null);
+    const historyJob = quick(`https://users.roblox.com/v1/users/${userId}/username-history?limit=50&sortOrder=Desc`).catch(() => null);
+    const jobs = Object.entries(partUrls(userId, columns)).map(([key, url]) => [key, jsonStatus(url, key === 'find' ? 3 : 1).catch(() => null)]);
+    const late = new Promise(r => setTimeout(() => r(undefined), modern ? 8000 : LATE));
+    const [forum, user, history, ...parts] = await Promise.all([
       Promise.race([forumJob, new Promise(r => setTimeout(() => r(undefined), 500))]),
-      json(`${base}users.roblox.com/v1/users/${userId}`),
+      json(`https://users.roblox.com/v1/users/${userId}`),
       Promise.race([historyJob, new Promise(r => setTimeout(() => r(undefined), 1200))]),
-      quick(`${base}friends.roblox.com/v1/users/${userId}/friends/count`),
-      quick(`${base}friends.roblox.com/v1/users/${userId}/followers/count`),
-      quick(`${base}friends.roblox.com/v1/users/${userId}/followings/count`),
-      quick(`${base}premiumfeatures.roblox.com/v1/users/${userId}/validate-membership`),
-      quick(`${base}avatar.roblox.com/v1/users/${userId}/currently-wearing`),
-      quick(`${base}accountinformation.roblox.com/v1/users/${userId}/roblox-badges`),
-      quick(`${base}badges.roblox.com/v1/users/${userId}/badges?limit=${columns ? 50 : 10}&sortOrder=Desc`),
-      quick(`${base}games.roblox.com/v2/users/${userId}/favorite/games?limit=${columns ? 50 : 10}&sortOrder=Desc`),
-      quick(`${base}games.roblox.com/v2/users/${userId}/games?accessFilter=Public&limit=50&sortOrder=Asc`),
-      jsonStatus(`${base}friends.roblox.com/v1/users/${userId}/friends/find?limit=50`, 3),
-      quick(`${base}groups.roblox.com/v1/users/${userId}/groups/roles?includeLocked=true`),
-      quick(`${base}accountinformation.roblox.com/v1/users/${userId}/promotion-channels?alwaysReturnUrls=true`),
-      quick(`${base}apis.roblox.com/access-management/v1/upsell-feature-access?featureName=MustHideConnections&extraParameters=${hideCheck}`).catch(() => null),
+      ...jobs.map(([, job]) => Promise.race([job, late])),
     ]);
     if (!user || !user.name) return null;
-    const friendIds = await liveFirst(((find.body && find.body.PageItems) || []).map(f => Number(f.id)).filter(id => Number.isSafeInteger(id) && id > 0));
-    const friendsHidden = find.status === 403 && (friendsCount?.count || 0) > 0;
-    const friendsPrivate = !friendsHidden && (friendsCount?.count || 0) > 0 && hideGate?.access === 'Granted';
-    const hiddenSlots = Math.max(0, Math.min(9 - friendIds.length, ((find.body && find.body.PageItems) || []).filter(f => !(Number(f.id) > 0)).length));
-    const favorites = ((favs && favs.data) || []).slice(0, columns ? 50 : 6).map(x => ({ universeId: x.id, placeId: x.rootPlace?.id, name: x.name }));
-    const out = {
-      user,
-      history: (history && history.data) || [],
-      premium: premium === true,
-      counts: { friends: friendsCount?.count ?? null, followers: followers?.count ?? null, followings: followings?.count ?? null },
-      wearing: (wearing && wearing.assetIds) || [],
-      wearingFailed: !wearing,
-      robloxBadges: Array.isArray(robloxBadges) ? robloxBadges : [],
-      badges: (badges && badges.data) || [],
-      favorites,
-      games: (games && games.data) || [],
-      visits: ((games && games.data) || []).reduce((sum, g) => sum + (Number(g.placeVisits) || 0), 0),
-      friends: friendIds.map(id => ({ id, name: '', displayName: '' })),
-      friendsHidden,
-      friendsPrivate,
-      hiddenSlots,
-      groups: ((groups && groups.data) || []).filter(g => g.group).sort((a, b) => (!!b.isPrimaryGroup - !!a.isPrimaryGroup) || ((Number(b.group.owner?.userId) === Number(userId)) - (Number(a.group.owner?.userId) === Number(userId)))).slice(0, 100),
-      socials: socials || {},
-      forumPosts: forum === undefined ? null : forum,
-    };
+    const out = { user, history: (history && history.data) || [], counts: {}, forumPosts: forum === undefined ? null : forum };
+    hide(out, 'raw', {});
+    hide(out, 'wait', new Map());
+    hide(out, 'failed', new Set());
+    jobs.forEach(([key, job], i) => {
+      const res = parts[i];
+      if (res === undefined) out.wait.set(key, job);
+      else if (broken(res) && key !== 'hideGate') out.failed.add(key);
+      absorb(out, key, res, userId, columns);
+    });
+    Object.assign(out, await friendState(out));
     if (history === undefined) Object.defineProperty(out, 'historyLate', { value: historyJob.then(h => (h && h.data) || null), enumerable: false });
     if (forum === undefined) {
       Object.defineProperty(out, 'forumLate', { value: forumJob, enumerable: false });
       forumJob.then((n) => { if (n != null) out.forumPosts = n; });
     }
     return out;
+  }
+
+  function partReqs(s, key) {
+    const d = s.data;
+    if (key === 'wearing') return d.wearing.map(id => ({ requestId: 'asset:' + id, targetId: id, type: 'Asset', size: '420x420' }));
+    if (key === 'find') return d.friends.map(f => ({ requestId: 'head:' + f.id, targetId: f.id, type: 'AvatarHeadShot', size: '150x150' }));
+    if (key === 'favs') return d.favorites.map(g => ({ requestId: 'game:' + g.universeId, targetId: g.universeId, type: 'GameIcon', size: '256x256' }));
+    if (key === 'groups') return d.groups.map(g => ({ requestId: 'group:' + g.group.id, targetId: g.group.id, type: 'GroupIcon', size: '420x420' }));
+    if (key !== 'badges') return [];
+    return (s.columns ? d.badges : d.badges.slice(0, 6)).map((b) => {
+      const img = Number(b.displayIconImageId || b.iconImageId);
+      return img > 0 ? { requestId: 'badge:' + b.id, targetId: img, type: 'Asset', size: '420x420' } : { requestId: 'badge:' + b.id, targetId: b.id, type: 'BadgeIcon', size: '150x150' };
+    });
+  }
+
+  async function partThumbs(s, key) {
+    const t = await thumbnails(partReqs(s, key));
+    if (state !== s) return;
+    t.forEach((v, k) => s.thumbs.set(k, v));
+    fillThumbs(s);
+  }
+
+  async function redrawFriends(s, key) {
+    const d = s.data;
+    if (d.wait.has('find') || d.failed.has('find') || d.wait.has('friendsCount')) return;
+    const box = s.root.querySelector('.routility-classic-friends') || s.btrFriends;
+    if (key === 'friendsCount' && s.friendsDrawn && d.raw.find?.status !== 403) {
+      const title = box?.querySelector('.container-header h3');
+      if (title) title.textContent = lt('Friends ({count})', { count: formatNumber(d.counts.friends || 0) });
+      return;
+    }
+    const run = s.friendsRun = (s.friendsRun || 0) + 1;
+    const next = await friendState(d);
+    if (state !== s || s.friendsRun !== run) return;
+    Object.assign(d, next);
+    s.friendsDrawn = true;
+    replacePart(s, 'friends');
+    placeBtrFriends(s);
+    s.presenceAt = 0;
+    refreshPresence(s);
+    fillHiddenFriends(s);
+    fillFriendNames(s);
+    partThumbs(s, 'find');
+  }
+
+  function applyPart(s, key, res) {
+    const d = s.data;
+    d.wait.delete(key);
+    d.failed.delete(key);
+    absorb(d, key, res, s.userId, s.columns);
+    if (COUNTS[key]) paintCounts(s);
+    if (s.modern) return;
+    if (key === 'friendsCount' || key === 'find') redrawFriends(s, key);
+    else if (key === 'hideGate') {
+      const sec = s.root.querySelector('.routility-classic-friends');
+      if (res?.body?.access !== 'Granted' || d.friendsHidden || !(d.counts.friends > 0)) return;
+      d.friendsPrivate = true;
+      if (sec && s.friendsDrawn) privateNote(sec);
+    } else if (key === 'wearing') {
+      renderWearPage(s, 0);
+      fillWorn(s);
+      partThumbs(s, key);
+    } else if (key === 'games') {
+      moreVisits(s);
+      if (s.creationsLoaded) drawCreations(s);
+    } else if (key === 'socials') {
+      const head = s.root.querySelector('.profile-about > .container-header');
+      const links = socialLinks(d.socials);
+      if (head && links && !head.querySelector('.profile-social-networks')) head.appendChild(links);
+    } else {
+      const name = Object.keys(PARTS).find(n => PARTS[n].key === key);
+      if (!name) return;
+      replacePart(s, name);
+      if (key === 'favs') fillFavorites(s);
+      if (key !== 'robloxBadges') partThumbs(s, key);
+    }
+  }
+
+  function paintFailed(s) {
+    if (s.modern) return;
+    for (const key of s.data.failed) {
+      if (key === 'wearing') renderWearPage(s, 0);
+      if (key === 'games') {
+        paintVisits(s);
+        const note = s.root.querySelector('.routility-creations-failed');
+        if (note) note.textContent = failText(s);
+      }
+      const name = Object.keys(PARTS).find(n => PARTS[n].key === key);
+      if (name) replacePart(s, name);
+    }
+  }
+
+  async function settleLate(s) {
+    const d = s.data;
+    await Promise.all([...d.wait].map(async ([key, job]) => {
+      const res = await job;
+      if (state !== s || !d.wait.has(key)) return;
+      if (!broken(res)) return applyPart(s, key, res);
+      d.wait.delete(key);
+      if (key === 'hideGate') return;
+      absorb(d, key, res, s.userId, s.columns);
+      d.failed.add(key);
+      s.recovering = true;
+      paintFailed(s);
+      if (s.modern) return;
+      if (key === 'friendsCount') redrawFriends(s, 'find');
+      if (key === 'games' && s.creationsLoaded) drawCreations(s);
+    }));
+    if (state === s && d.failed.size) recover(s);
   }
 
   async function linkTerminatedFriends(s) {
@@ -1943,12 +2251,19 @@
     }
   }
 
-  async function fillLater(s) {
+  function fillLater(s) {
+    moreVisits(s);
+    fillFriendNames(s);
+    fillFavorites(s);
+    fillWorn(s);
+  }
+
+  async function fillFriendNames(s) {
     const ids = s.data.friends.map(f => f.id);
-    const [named, favorites, profiles] = await Promise.all([
-      ids.length ? post('https://users.roblox.com/v1/users', { userIds: ids, excludeBannedUsers: false }) : null,
-      gameDetails(s.data.favorites),
-      ids.length ? post('https://apis.roblox.com/user-profile-api/v1/user/profiles/get-profiles', { userIds: ids, fields: ['names.combinedName'] }) : null,
+    if (!ids.length) return;
+    const [named, profiles] = await Promise.all([
+      post('https://users.roblox.com/v1/users', { userIds: ids, excludeBannedUsers: false }),
+      post('https://apis.roblox.com/user-profile-api/v1/user/profiles/get-profiles', { userIds: ids, fields: ['names.combinedName'] }),
     ]);
     if (state !== s) return;
     const byId = new Map(((named && named.data) || []).map(u => [u.id, u]));
@@ -1973,10 +2288,19 @@
       name.classList.remove('routility-sk-text');
       if (f.hasVerifiedBadge && !name.parentElement.querySelector('.routility-verified')) name.after(window.RoUtilityUI.verifiedBadge());
     });
+    linkTerminatedFriends(s);
+  }
+
+  async function fillFavorites(s) {
+    const favorites = await gameDetails(s.data.favorites);
+    if (state !== s) return;
     s.data.favorites = favorites;
     s.root.querySelectorAll('.routility-classic-favorites .game-card-info').forEach((info, i) => { if (favorites[i]) fillGameInfo(info, favorites[i]); });
-    linkTerminatedFriends(s);
+  }
+
+  async function fillWorn(s) {
     const worn = s.data.wearing.slice(0, 40);
+    if (!worn.length) return;
     for (const wait of [0, 5000, 15000]) {
       if (wait) await pause(wait);
       if (state !== s) return;
@@ -2084,12 +2408,14 @@
     placeRoot();
     s.onDoc = (e) => { if (!e.target.closest?.('.routility-classic-more-wrap')) closeMenu(); };
     document.addEventListener('click', s.onDoc);
+    s.onKey = (e) => { if (e.key === 'Escape') closeMenu(true); };
+    document.addEventListener('keydown', s.onKey);
 
     let data = null;
     for (let i = 0; i < 2 && !data && state === s; i++) {
       if (i) await pause(1500);
       try {
-        data = await Promise.race([profileData(userId, s.columns), new Promise(r => setTimeout(() => r(null), i ? 15000 : 20000))]);
+        data = await Promise.race([profileData(userId, s.columns, s.modern), new Promise(r => setTimeout(() => r(null), i ? 15000 : 20000))]);
       } catch {
         data = null;
       }
@@ -2100,15 +2426,12 @@
       return;
     }
     s.data = data;
+    hide(data, 'raw', {});
+    hide(data, 'wait', new Map());
+    hide(data, 'failed', new Set());
+    s.friendsDrawn = !['find', 'friendsCount'].some(k => data.wait.has(k)) && !data.failed.has('find');
     const reqs = [{ requestId: 'avatar:' + userId, targetId: userId, type: 'Avatar', size: '420x420' }, { requestId: 'headshot:' + userId, targetId: userId, type: 'AvatarHeadShot', size: '150x150' }];
-    for (const id of data.wearing) reqs.push({ requestId: 'asset:' + id, targetId: id, type: 'Asset', size: '420x420' });
-    for (const f of data.friends) reqs.push({ requestId: 'head:' + f.id, targetId: f.id, type: 'AvatarHeadShot', size: '150x150' });
-    for (const g of data.favorites) reqs.push({ requestId: 'game:' + g.universeId, targetId: g.universeId, type: 'GameIcon', size: '256x256' });
-    for (const b of s.columns ? data.badges : data.badges.slice(0, 6)) {
-      const img = Number(b.displayIconImageId || b.iconImageId);
-      reqs.push(img > 0 ? { requestId: 'badge:' + b.id, targetId: img, type: 'Asset', size: '420x420' } : { requestId: 'badge:' + b.id, targetId: b.id, type: 'BadgeIcon', size: '150x150' });
-    }
-    for (const g of data.groups) reqs.push({ requestId: 'group:' + g.group.id, targetId: g.group.id, type: 'GroupIcon', size: '420x420' });
+    for (const key of ['wearing', 'find', 'favs', 'badges', 'groups']) reqs.push(...partReqs(s, key));
     const thumbsReady = Promise.all([thumbnails(reqs), s.terminated ? bannedAvatar(userId) : null]).then(([t, drawn]) => {
       t.forEach((v, k) => s.thumbs.set(k, v));
       if (!drawn) return;
@@ -2119,43 +2442,27 @@
         s.renderedHead = true;
       }
     });
-    s.recovering = data.wearingFailed || Object.values(data.counts).some(n => n == null);
+    s.recovering = data.failed.size > 0;
     render(s);
+    settleLate(s);
     await thumbsReady;
     if (state !== s) return;
     fillThumbs(s);
-    if (s.recovering) recover(s);
   }
 
   async function recover(s) {
-    const base = 'https://';
-    const keys = { friends: 'friends/count', followers: 'followers/count', followings: 'followings/count' };
+    const urls = partUrls(s.userId, s.columns);
     for (const wait of [6000, 15000, 40000]) {
       await pause(wait);
       if (state !== s) return;
-      const d = s.data;
-      const missing = Object.keys(keys).filter(k => d.counts[k] == null);
-      const [worn, ...counts] = await Promise.all([
-        d.wearingFailed ? json(`${base}avatar.roblox.com/v1/users/${s.userId}/currently-wearing`) : null,
-        ...missing.map(k => json(`${base}friends.roblox.com/v1/users/${s.userId}/${keys[k]}`)),
-      ]);
+      const keys = [...s.data.failed];
+      const found = await Promise.all(keys.map(key => jsonStatus(urls[key], 2)));
       if (state !== s) return;
-      missing.forEach((k, i) => { if (counts[i] && counts[i].count != null) d.counts[k] = counts[i].count; });
-      paintCounts(s);
-      if (worn && Array.isArray(worn.assetIds)) {
-        d.wearing = worn.assetIds;
-        d.wearingFailed = false;
-        const t = await thumbnails(worn.assetIds.map(id => ({ requestId: 'asset:' + id, targetId: id, type: 'Asset', size: '420x420' })));
-        if (state !== s) return;
-        t.forEach((v, k) => s.thumbs.set(k, v));
-        s.assetInfo = await wornInfo(worn.assetIds.slice(0, 40));
-        if (state !== s) return;
-        if (!s.modern) renderWearPage(s, 0);
-      }
-      if (!d.wearingFailed && !Object.values(d.counts).some(n => n == null)) break;
+      keys.forEach((key, i) => { if (s.data.failed.has(key) && !broken(found[i])) applyPart(s, key, found[i]); });
+      if (!s.data.failed.size) break;
     }
     s.recovering = false;
-    if (state === s && !s.modern && s.data.wearingFailed) renderWearPage(s, 0);
+    paintFailed(s);
   }
 
   function paintCounts(s) {
@@ -2197,6 +2504,7 @@
     clearInterval(state.presenceTimer);
     document.removeEventListener('visibilitychange', state.onVisible);
     document.removeEventListener('click', state.onDoc);
+    document.removeEventListener('keydown', state.onKey);
     state.root?.remove();
     state.btrFriends?.remove();
     window.removeEventListener('routility-trusted-change', state.onTrusted);
@@ -2237,6 +2545,11 @@
       s.data.counts.friends = total;
       s.data.friends = ids.map(id => known.get(id));
       s.data.hiddenSlots = 0;
+      s.hiddenRun = (s.hiddenRun || 0) + 1;
+      s.friendsRun = (s.friendsRun || 0) + 1;
+      s.friendsDrawn = true;
+      s.data.wait.delete('find');
+      s.data.failed.delete('find');
       const href = `/users/${s.userId}/friends#!/friends`;
       const stat = s.root.querySelector(`a.text-name[href="${href}"]`);
       if (stat && total != null) stat.textContent = short(total);
@@ -2252,7 +2565,7 @@
         const head = s.root.querySelector('.routility-modern-friends .routility-modern-count');
         if (head) head.textContent = `(${formatNumber(total || s.data.friends.length)})`;
       }
-      keepData(s.userId + (s.columns ? ':columns' : ''), s.data);
+      if (!s.data.wait.size && !s.data.failed.size) keepData(s.userId + (s.columns ? ':columns' : ''), s.data);
       s.presenceAt = 0;
       refreshPresence(s);
     } finally {

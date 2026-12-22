@@ -11,6 +11,8 @@
   let on = false;
   let observer = null;
   let timer = 0;
+  let fails = 0;
+  let retryAt = 0;
 
   const onCatalog = () => /^\/catalog\/?$/i.test(RoUtilityPath());
 
@@ -29,6 +31,7 @@
 
   async function ask() {
     timer = 0;
+    if (!on || !onCatalog()) return;
     const now = Date.now();
     const want = [];
     for (const card of document.querySelectorAll('.catalog-item-container')) {
@@ -39,17 +42,22 @@
     for (let i = 0; i < want.length; i += 100) {
       const part = want.slice(i, i + 100);
       part.forEach(k => asking.add(k));
+      let ok = false;
       try {
         const res = await fetch(API, { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items: part.map(k => ({ itemType: k.split(':')[0], id: Number(k.split(':')[1]) })) }) });
         const data = res.ok ? (await res.json()).data || [] : null;
         if (data) {
+          ok = true;
           const t = Date.now();
           part.forEach(k => cache.set(k, { t, stock: null }));
           for (const d of data) cache.set((d.itemType === 'Bundle' ? 'Bundle:' : 'Asset:') + d.id, { t, stock: stockOf(d) });
         }
       } catch {}
       part.forEach(k => asking.delete(k));
+      fails = ok ? 0 : fails + 1;
+      retryAt = ok ? 0 : Date.now() + Math.min(60000, 2000 * 2 ** fails);
       paint();
+      if (!ok) break;
     }
   }
 
@@ -78,7 +86,7 @@
       tag.appendChild(badge);
       host.appendChild(tag);
     }
-    if (missing && !timer) timer = setTimeout(ask, 150);
+    if (missing && !timer) timer = setTimeout(ask, Math.max(150, retryAt - Date.now()));
   }
 
   function start() {

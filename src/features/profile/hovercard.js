@@ -5,6 +5,7 @@
   const { lt, ltn } = window.RoUtilityI18n;
   const SKIP = '.routility-hovercard, #header, .rbx-header, #navigation, .rbx-left-col, .friends-carousel-container, .friend-carousel-container, .navbar-search, [role="dialog"], .modal, .routility-search-menu';
   const OPEN_DELAY = 450;
+  const TILE_DELAY = 120;
   const TTL = 2 * 60 * 1000;
   const cache = new Map();
   let on = true;
@@ -66,19 +67,31 @@
       ]);
       if (!user || !user.id) return null;
       const friend = (mine || []).some(f => String(f.id) === String(id));
-      const since = friend ? await friendsSince(id) : null;
-      return {
-        since,
+      const out = {
+        since: null,
+        sinceJob: null,
         user,
         head: (heads || {})[id] || '',
         presence: pres.get(String(id)) || null,
         friends: friends && typeof friends.count === 'number' ? friends.count : null,
         followers: followers && typeof followers.count === 'number' ? followers.count : null,
-        friend: (mine || []).some(f => String(f.id) === String(id)),
+        friend,
       };
+      if (friend) {
+        out.sinceJob = friendsSince(id).then((since) => {
+          out.since = since;
+          out.sinceJob = null;
+          return since;
+        });
+      }
+      return out;
     })();
-    cache.set(id, { at: Date.now(), job });
-    job.then(d => { if (!d) cache.delete(id); });
+    const entry = { at: Date.now(), job, data: null };
+    cache.set(id, entry);
+    job.then((d) => {
+      entry.data = d;
+      if (!d) cache.delete(id);
+    });
     return job;
   }
 
@@ -120,6 +133,12 @@
     return body;
   }
 
+  function sinceLine(since) {
+    const meta = el('div', 'routility-hc-meta routility-hc-since', lt('Friends since {date}, {age}', { date: new Date(since).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }), age: age(since) }));
+    meta.dataset.rtTip = window.RoUtilityUI.exactTime(since);
+    return meta;
+  }
+
   function filled(id, d) {
     const u = d.user;
     const body = el('div', 'routility-hc-body routility-hc-in');
@@ -158,11 +177,11 @@
     if (counts.length) body.appendChild(el('div', 'routility-hc-meta', counts.join(', ')));
     const j = joined(u.created);
     if (j) body.appendChild(el('div', 'routility-hc-meta', j));
-    if (d.since) {
-      const when = new Date(d.since);
-      const meta = el('div', 'routility-hc-meta routility-hc-since', lt('Friends since {date}, {age}', { date: when.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }), age: age(d.since) }));
-      meta.dataset.rtTip = window.RoUtilityUI.exactTime(d.since);
-      body.appendChild(meta);
+    if (d.since) body.appendChild(sinceLine(d.since));
+    else if (d.sinceJob) {
+      const wait = el('span', 'routility-sk routility-hc-sk-line routility-hc-sk-mid');
+      body.appendChild(wait);
+      d.sinceJob.then(since => (since ? wait.replaceWith(sinceLine(since)) : wait.remove()));
     }
     const bio = (u.description || '').trim();
     if (bio) body.appendChild(el('div', 'routility-hc-bio', bio));
@@ -277,25 +296,36 @@
     if (d.friends !== null) cells.push(stat(lt('Friends'), formatNumber(d.friends)));
     if (d.followers !== null) cells.push(stat(lt('Followers'), formatNumber(d.followers)));
     if (!isNaN(new Date(d.user.created))) cells.push(stat(lt('Joined'), day(d.user.created), age(d.user.created)));
-    if (d.since) cells.push(stat(lt('Friends Since'), day(d.since), window.RoUtilityUI.exactTime(d.since)));
+    const since = v => stat(lt('Friends Since'), day(v), window.RoUtilityUI.exactTime(v));
+    if (d.since) cells.push(since(d.since));
+    else if (d.sinceJob) {
+      const wait = skeletonStat();
+      cells.push(wait);
+      d.sinceJob.then(v => (v ? wait.replaceWith(since(v)) : wait.remove()));
+    }
     return cells;
   }
 
   function skeletonStats() {
-    return [0, 1, 2, 3].map(() => {
-      const cell = el('div', 'routility-hc-stat');
-      cell.append(el('span', 'routility-sk routility-hc-sk-label'), el('span', 'routility-sk routility-hc-sk-value'));
-      return cell;
-    });
+    return [0, 1, 2, 3].map(skeletonStat);
   }
 
+  function skeletonStat() {
+    const cell = el('div', 'routility-hc-stat');
+    cell.append(el('span', 'routility-sk routility-hc-sk-label'), el('span', 'routility-sk routility-hc-sk-value'));
+    return cell;
+  }
+
+  const onHome = () => /^\/(home)?\/?$/i.test(RoUtilityPath());
   let tileId = null;
+  let tileTimer = 0;
   document.addEventListener('mouseover', (e) => {
-    const tile = on && e.target.closest?.('.friends-carousel-tile');
+    const tile = on && onHome() && e.target.closest?.('.friends-carousel-tile');
     const id = tile && tileUser(tile);
     if (!id || id === tileId) return;
     tileId = id;
-    load(id);
+    clearTimeout(tileTimer);
+    tileTimer = setTimeout(() => { if (tile.matches(':hover')) load(id); }, TILE_DELAY);
     queueMicrotask(check);
   }, true);
 
@@ -330,19 +360,18 @@
       box.append(...stats(d));
       box.classList.add('routility-hc-in');
     };
-    const job = load(id);
-    let ready = null;
-    job.then(d => { ready = d; });
-    Promise.resolve().then(() => {
-      if (ready) return fill(ready);
-      box.append(...skeletonStats());
-      job.then((d) => {
-        if (!box.isConnected || menu.dataset.routilityHc !== id) return;
-        if (d) return fill(d);
-        menu.dataset.routilityHcFail = id;
-        box.remove();
-      });
+    const follow = () => load(id).then((d) => {
+      if (!box.isConnected || menu.dataset.routilityHc !== id) return;
+      if (d) return fill(d);
+      menu.dataset.routilityHcFail = id;
+      box.remove();
     });
+    const hit = cache.get(id);
+    if (hit && hit.data && Date.now() - hit.at < TTL) fill(hit.data);
+    else {
+      box.append(...skeletonStats());
+      setTimeout(() => { if (box.isConnected) follow(); }, TILE_DELAY);
+    }
     const actions = menu.querySelector('.in-game-friend-card--iarc > .in-game-friend-card-actions');
     if (actions) {
       box.classList.add('routility-hc-embed-game');
@@ -351,7 +380,7 @@
   }
 
   function check() {
-    if (!on || !tileId || !/^\/(home)?\/?$/i.test(RoUtilityPath())) return;
+    if (!on || !tileId || !onHome()) return;
     for (const menu of document.querySelectorAll('.friend-tile-dropdown')) {
       const id = menuOwner(menu);
       if (id && menu.dataset.routilityHcFail !== id && (menu.dataset.routilityHc !== id || !menu.querySelector('.routility-hc-embed'))) {

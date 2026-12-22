@@ -142,15 +142,31 @@
     if (!plainHeaders(opts.headers)) return managed(url, opts, opts.signal || null);
     const { signal, ...rest } = opts;
     const key = [rest.method || 'GET', url, rest.credentials || '', rest.cache || '', rest.headers ? JSON.stringify(rest.headers) : ''].join('|');
-    let p = inflight.get(key);
-    if (p) stats.deduped++;
+    if (signal && signal.aborted) return Promise.reject(abortError(signal));
+    let job = inflight.get(key);
+    if (job) stats.deduped++;
     else {
-      p = managed(url, rest, null);
-      inflight.set(key, p);
-      const clear = () => { if (inflight.get(key) === p) inflight.delete(key); };
-      p.then(clear, clear);
+      const ctl = new AbortController();
+      job = { ctl, waiting: 0, p: managed(url, { ...rest, signal: ctl.signal }, ctl.signal) };
+      inflight.set(key, job);
+      const clear = () => { if (inflight.get(key) === job) inflight.delete(key); };
+      job.p.then(clear, clear);
     }
-    return withSignal(p.then(r => r.clone()), signal);
+    job.waiting++;
+    const out = withSignal(job.p.then(r => r.clone()), signal);
+    if (signal) follow(job, key, signal);
+    return out;
+  }
+
+  function follow(job, key, signal) {
+    const stop = () => {
+      if (--job.waiting) return;
+      if (inflight.get(key) === job) inflight.delete(key);
+      job.ctl.abort(abortError(signal));
+    };
+    signal.addEventListener('abort', stop, { once: true });
+    const done = () => signal.removeEventListener('abort', stop);
+    job.p.then(done, done);
   }
 
   function thumbGet(url) {

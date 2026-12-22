@@ -313,6 +313,49 @@
     apply();
   }
 
+  function setOpen(li, on) {
+    li.classList.toggle('routility-rx-open', on);
+    li.firstElementChild.setAttribute('aria-expanded', String(on));
+  }
+
+  const nodesIn = (list) => [...list.children].filter(li => li.classList.contains('routility-rx-node') && !li.hidden);
+
+  function treeStep(li, down) {
+    const open = (n) => (n.classList.contains('routility-rx-open') ? nodesIn(n.lastElementChild) : []);
+    const parent = (n) => n.parentElement.closest('.routility-rx-node');
+    if (down) {
+      if (open(li).length) return open(li)[0];
+      for (let n = li; n; n = parent(n)) {
+        const list = nodesIn(n.parentElement);
+        const next = list[list.indexOf(n) + 1];
+        if (next) return next;
+      }
+      return null;
+    }
+    const list = nodesIn(li.parentElement);
+    let prev = list[list.indexOf(li) - 1];
+    if (!prev) return parent(li);
+    while (open(prev).length) prev = open(prev).pop();
+    return prev;
+  }
+
+  function treeKeys(e) {
+    if (!/^Arrow(Up|Down|Left|Right)$/.test(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
+    const li = e.target.closest('.routility-rx-node');
+    if (!li) return;
+    e.preventDefault();
+    const kids = li.lastElementChild.children.length > 0;
+    const on = li.classList.contains('routility-rx-open');
+    let to = null;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') to = treeStep(li, e.key === 'ArrowDown');
+    else if (e.key === 'ArrowRight') {
+      if (kids && !on) setOpen(li, true);
+      else if (kids) to = nodesIn(li.lastElementChild)[0];
+    } else if (kids && on) setOpen(li, false);
+    else to = li.parentElement.closest('.routility-rx-node');
+    if (to) to.firstElementChild.focus();
+  }
+
   function renderTree(treeList, propsPane, model, scan, focusFlag) {
     treeList.textContent = '';
     let selected = null;
@@ -342,12 +385,12 @@
       li.appendChild(row);
       const kids = el('ul', 'routility-rx-kids');
       li.appendChild(kids);
-      if (inst.children.length) li.classList.add('routility-rx-open');
+      if (inst.children.length) setOpen(li, true);
       row.addEventListener('click', (e) => {
-        if (e.target.closest('.routility-rx-caret') && inst.children.length) li.classList.toggle('routility-rx-open');
+        if (e.target.closest('.routility-rx-caret') && inst.children.length) setOpen(li, !li.classList.contains('routility-rx-open'));
         select(row, inst);
       });
-      row.addEventListener('dblclick', () => { if (inst.children.length) li.classList.toggle('routility-rx-open'); });
+      row.addEventListener('dblclick', () => { if (inst.children.length) setOpen(li, !li.classList.contains('routility-rx-open')); });
       parent.appendChild(li);
       for (const c of inst.children) add(c, depth + 1, kids);
       return row;
@@ -365,18 +408,22 @@
   }
 
   function open(s) {
-    document.querySelector('.routility-rx-backdrop')?.remove();
+    const opener = document.activeElement;
+    document.querySelector('.routility-rx-backdrop')?.routilityShut();
     const backdrop = el('div', 'routility-modal-backdrop routility-injected routility-rx-backdrop');
     const modal = el('div', 'routility-modal routility-rx');
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', lt('Explorer'));
+    modal.tabIndex = -1;
     const head = el('div', 'routility-modal-head routility-rx-head');
     const title = el('div', 'routility-rx-title');
     title.appendChild(el('h2', 'routility-modal-title', lt('Explorer')));
     title.appendChild(el('span', 'text-body-medium content-muted routility-rx-item', s.name));
     const summary = el('span', 'routility-rx-summary');
     title.appendChild(summary);
-    const tabs = el('div', 'routility-rx-tabs');
+    const many = s.variants.length > 2;
+    const tabs = el('div', 'routility-rx-tabs' + (many ? ' routility-rx-tabs-row' : ''));
     const download = el('button', 'foundation-web-button relative clip group/interactable cursor-pointer flex items-center justify-center gap-small stroke-none padding-y-none select-none radius-medium text-label-medium height-800 padding-x-medium bg-action-standard content-action-standard routility-rx-download');
     download.type = 'button';
     const dlLayer = el('div', STATE_LAYER);
@@ -386,8 +433,8 @@
     const close = el('button', 'routility-modal-icon routility-modal-close');
     close.type = 'button';
     close.setAttribute('aria-label', lt('Close'));
-    close.appendChild(svg(['M6 6l12 12', 'M18 6L6 18'], 'currentColor', 20));
-    head.append(title, tabs, download, close);
+    close.appendChild(el('span', 'icon icon-regular-x'));
+    head.append(title, ...(many ? [] : [tabs]), download, close);
     const body = el('div', 'routility-rx-body');
     const treePane = el('div', 'routility-rx-pane routility-rx-tree');
     const treeHead = el('div', 'routility-rx-pane-head');
@@ -403,15 +450,16 @@
         const kids = [...li.querySelectorAll(':scope > .routility-rx-kids > .routility-rx-node')].map(walk);
         const hit = !q || li.dataset.text.includes(q) || kids.some(Boolean);
         li.hidden = !hit;
-        if (q && kids.some(Boolean)) li.classList.add('routility-rx-open');
+        if (q && kids.some(Boolean)) setOpen(li, true);
         return hit;
       };
       treeList.querySelectorAll(':scope > .routility-rx-node').forEach(walk);
     };
     treeFilter.addEventListener('input', filterTree);
+    treeList.addEventListener('keydown', treeKeys);
     const propsPane = el('div', 'routility-rx-pane routility-rx-propspane');
     body.append(treePane, propsPane);
-    modal.append(head, body);
+    modal.append(head, ...(many ? [tabs] : []), body);
     backdrop.appendChild(modal);
     document.body.appendChild(backdrop);
     document.documentElement.classList.add('routility-modal-open');
@@ -420,18 +468,34 @@
       backdrop.remove();
       document.documentElement.classList.remove('routility-modal-open');
       document.removeEventListener('keydown', onKey, true);
+      if (opener && opener !== document.body && opener.isConnected) opener.focus({ preventScroll: true });
     };
-    const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); shut(); } };
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); shut(); return; }
+      if (e.key !== 'Tab') return;
+      const all = [...modal.querySelectorAll('button, a[href], input')];
+      const usable = (n) => !n.disabled && n.offsetParent !== null;
+      const first = all.find(usable);
+      const last = all.reverse().find(usable);
+      const at = document.activeElement;
+      const out = !modal.contains(at) || at === modal;
+      if (!e.shiftKey && at !== last && !out) return;
+      if (e.shiftKey && at !== first && !out) return;
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    };
     backdrop.routilityShut = shut;
     document.addEventListener('keydown', onKey, true);
     close.addEventListener('click', shut);
     backdrop.addEventListener('mousedown', (e) => { if (e.target === backdrop) shut(); });
+    modal.focus({ preventScroll: true });
 
     let current = null;
     const show = async (v) => {
       current = v;
-      tabs.querySelectorAll('button').forEach(b => {
-        const on = b.dataset.label === v.label;
+      tabs.querySelectorAll('button').forEach((b, i) => {
+        const on = s.variants[i] === v;
+        if (on && many) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         b.classList.toggle('bg-inverse-surface-0', on);
         b.classList.toggle('content-inverse-emphasis', on);
         b.classList.toggle('bg-shift-300', !on);
@@ -441,6 +505,7 @@
       treeList.textContent = '';
       for (let i = 0; i < 4; i++) treeList.appendChild(el('li', 'routility-rx-skel routility-sk'));
       propsPane.textContent = '';
+      paintSummary(summary, null);
       download.disabled = true;
       const r = await loadVariant(s, v);
       if (current !== v || !backdrop.isConnected) return;
@@ -448,6 +513,20 @@
       if (r.error) {
         treeList.textContent = '';
         treeList.appendChild(el('li', 'routility-rx-msg text-body-small content-muted', lt(r.error)));
+        if (r.retry) {
+          const holder = el('li', 'routility-rx-retry');
+          const again = el('button', 'foundation-web-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center justify-center stroke-none padding-y-none select-none radius-medium text-label-medium height-800 padding-x-medium bg-action-standard content-action-standard');
+          again.type = 'button';
+          const layer = el('div', STATE_LAYER);
+          layer.setAttribute('aria-hidden', 'true');
+          again.append(layer, el('span', 'padding-y-xsmall text-no-wrap', lt('Try again')));
+          again.addEventListener('click', () => {
+            modal.focus({ preventScroll: true });
+            show(v);
+          });
+          holder.appendChild(again);
+          treeList.appendChild(holder);
+        }
         return;
       }
       if (!r.scan && window.RoUtilityScan) r.scan = window.RoUtilityScan.scan(r.model);
@@ -472,7 +551,6 @@
       for (const v of s.variants) {
         const b = el('button', 'relative clip group/interactable cursor-pointer flex justify-center items-center radius-circle stroke-none padding-left-medium padding-right-medium height-800 text-label-medium bg-shift-300 content-action-utility');
         b.type = 'button';
-        b.dataset.label = v.label;
         const layer = el('div', STATE_LAYER);
         layer.setAttribute('aria-hidden', 'true');
         b.append(layer, el('span', 'padding-y-xsmall text-no-wrap', lt(v.label)));

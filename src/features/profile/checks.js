@@ -40,7 +40,7 @@
         }
         return r.ok ? await r.json() : null;
       } catch {
-        return null;
+        break;
       }
     }
     throw new Error('busy');
@@ -77,19 +77,25 @@
       if (st && Date.now() - st.at < DAY / 2 && st.stars) return st;
       const stars = {};
       let cursor = '';
+      let whole = false;
       for (let page = 0; page < 30; page++) {
-        const d = await json(`https://groups.roblox.com/v1/groups/${STAR_GROUP}/users?limit=100&sortOrder=Asc${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);
+        const d = await json(`https://groups.roblox.com/v1/groups/${STAR_GROUP}/users?limit=100&sortOrder=Asc${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`).catch(() => null);
         if (!d || !Array.isArray(d.data)) break;
         for (const u of d.data) if (u.user) stars[u.user.userId] = 1;
         cursor = d.nextPageCursor;
+        whole = !cursor || page === 29;
         if (!cursor) break;
+      }
+      if (!whole) {
+        setTimeout(() => { programs = null; }, 60000);
+        return { stars, partial: true };
       }
       const out = { at: Date.now(), stars };
       chrome.storage.local.set({ [PROGRAMS_KEY]: out });
       return out;
     })().catch(() => {
       setTimeout(() => { programs = null; }, 60000);
-      return { stars: {} };
+      return { stars: {}, partial: true };
     });
     return programs;
   }
@@ -101,24 +107,32 @@
   };
 
   function ownGames(id, bar) {
-    return json(`https://games.roblox.com/v2/users/${id}/games?accessFilter=2&limit=50&sortOrder=Desc`).then(p => top([p], bar), () => null);
+    return json(`https://games.roblox.com/v2/users/${id}/games?accessFilter=2&limit=50&sortOrder=Desc`).then(p => top([p], bar));
   }
 
   async function groupGames(id, rolesP, bar) {
     const roles = await (rolesP || json(`https://groups.roblox.com/v2/users/${id}/groups/roles`));
     const owned = ((roles && roles.data) || []).filter(g => g.role && g.role.rank === 255).sort((a, b) => (b.group.memberCount || 0) - (a.group.memberCount || 0)).map(g => g.group.id).slice(0, 5);
-    return top(await Promise.all(owned.map(g => json(`https://games.roblox.com/v2/groups/${g}/gamesV2?accessFilter=2&limit=50&sortOrder=Desc`).catch(() => null))), bar);
+    const pages = await Promise.allSettled(owned.map(g => json(`https://games.roblox.com/v2/groups/${g}/gamesV2?accessFilter=2&limit=50&sortOrder=Desc`)));
+    const best = top(pages.map(p => p.value), bar);
+    if (!best && pages.some(p => p.status === 'rejected')) throw new Error('busy');
+    return best;
   }
 
   function followers(id, bar) {
-    return json(`https://friends.roblox.com/v1/users/${id}/followers/count`).then(d => d && d.count >= bar ? { k: 'gold', r: 'followers', v: d.count, deep: 1 } : null, () => null);
+    return json(`https://friends.roblox.com/v1/users/${id}/followers/count`).then(d => d && d.count >= bar ? { k: 'gold', r: 'followers', v: d.count, deep: 1 } : null);
   }
 
   function first(list) {
-    return new Promise(resolve => {
+    return new Promise((resolve, reject) => {
       let left = list.length;
-      const done = () => { if (--left === 0) resolve({ k: '', deep: 1 }); };
-      for (const p of list) p.then(m => (m ? resolve(m) : done()), done);
+      let failed = false;
+      const done = () => {
+        if (--left > 0) return;
+        if (failed) reject(new Error('busy'));
+        else resolve({ k: '', deep: 1 });
+      };
+      for (const p of list) p.then(m => (m ? resolve(m) : done()), () => { failed = true; done(); });
     });
   }
 
@@ -162,7 +176,7 @@
     const bar = verified ? BAR.verified : BAR.other;
     return first([
       ownGames(id, bar.visits),
-      groupGames(id, rolesP, bar.visits).catch(() => null),
+      groupGames(id, rolesP, bar.visits),
       bar.followers ? followers(id, bar.followers) : Promise.resolve(null),
     ]);
   }
@@ -172,14 +186,25 @@
     if (marks[id] && Date.now() - marks[id].at < DAY && marks[id].deep) return;
     if (asking === id) return;
     asking = id;
-    const rolesP = json(`https://groups.roblox.com/v2/users/${id}/groups/roles`).catch(() => null);
-    const official = id === '1' ? Promise.resolve({ k: 'grey', r: 'roblox', deep: 1 }) : request({ type: 'robloxAdmins', ids: [id] }, r => r && Array.isArray(r.admins)).then(r => r && r.admins.map(String).includes(id) ? { k: 'grey', r: 'admin', deep: 1 } : null, () => null);
+    const rolesP = json(`https://groups.roblox.com/v2/users/${id}/groups/roles`);
+    const official = id === '1' ? Promise.resolve({ k: 'grey', r: 'roblox', deep: 1 }) : request({ type: 'robloxAdmins', ids: [id] }, r => r && Array.isArray(r.admins)).then((r) => {
+      if (!r || !Array.isArray(r.admins)) throw new Error('busy');
+      return r.admins.map(String).includes(id) ? { k: 'grey', r: 'admin', deep: 1 } : null;
+    });
+    const isOfficial = official.catch(() => null);
     const program = rolesP.then(r => {
       const g = ((r && r.data) || []).find(x => PROGRAMS[x.group.id]);
       return g ? { k: 'gold', r: 'program', v: String(g.group.id), deep: 1 } : null;
     });
-    const big = json(`https://users.roblox.com/v1/users/${id}`).catch(() => null).then(u => userCheck(id, rolesP, u)).then(m => m.k ? m : null);
-    const m = await first([official, program.then(async g => g && !(await official) ? g : null), big.then(async b => b && !(await official) && !(await program) ? b : null)]);
+    const inProgram = program.catch(() => null);
+    const big = json(`https://users.roblox.com/v1/users/${id}`).then(u => userCheck(id, rolesP, u)).then(m => m.k ? m : null);
+    let m = null;
+    try {
+      m = await first([official, program.then(async g => g && !(await isOfficial) ? g : null), big.then(async b => b && !(await isOfficial) && !(await inProgram) ? b : null)]);
+    } catch {
+      if (asking === id) asking = '';
+      return;
+    }
     setMark(id, m);
   }
 
@@ -315,7 +340,11 @@
           }
         }, () => {});
       }
-      loadPrograms().then(p => { stars = p.stars || {}; paint(); });
+      loadPrograms().then((p) => {
+        if (p.partial) Object.keys(p.stars).forEach(id => starHits.add(id));
+        else stars = p.stars || {};
+        paint();
+      });
     }
     if (!opts.gold) document.querySelectorAll('.routility-protected').forEach(n => n.remove());
     if (!opts.admin) document.querySelectorAll('.routility-admin-made').forEach(n => n.remove());

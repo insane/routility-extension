@@ -133,7 +133,10 @@
     host.textContent = '';
     if (state.volHost) state.volHost.textContent = '';
     const s = chartSeries();
-    if (!s || !s.pts.length) return;
+    if (!s || !s.pts.length) {
+      if (state.rap && state.rap.failed) host.appendChild(el('p', 'text-secondary routility-chart-note', lt('Couldn’t load the chart. Try again in a moment.')));
+      return;
+    }
     const width = host.clientWidth || 916;
     const days = currentRangeDays();
     const last = s.pts[s.pts.length - 1].ts;
@@ -298,7 +301,7 @@
         const points = d ? conv(d.priceDataPoints) : [];
         const vol = d ? conv(d.volumeDataPoints) : [];
         s.rap = points.length ? { points, vol, volByTs: new Map(vol.map(p => [p.ts, p.v])) } : { failed: true };
-        draw();
+        applyMode();
       });
   }
 
@@ -327,6 +330,7 @@
         e.stopPropagation();
         toggle?.click();
         state.range = opt;
+        if (state.rap && state.rap.failed) state.rap = null;
         if (label) label.textContent = lt(opt.label);
         applyMode();
       });
@@ -340,10 +344,12 @@
     if (!state || !state.container) return;
     const usd = state.mode === 'usd' && state.points.length >= 2;
     const custom = !usd && !!state.range;
-    state.container.classList.toggle('routility-usd-mode', usd);
-    state.container.classList.toggle('routility-range-mode', custom);
     if (custom && !state.rap) loadRap();
-    if (usd || custom) draw();
+    const loading = custom && !!state.rap.loading;
+    state.container.classList.toggle('routility-usd-mode', usd);
+    state.container.classList.toggle('routility-range-mode', custom && !loading);
+    state.container.classList.toggle('routility-range-loading', loading);
+    if (usd || (custom && !loading)) draw();
   }
 
   function fixOriginalPrice() {
@@ -361,7 +367,7 @@
     if (!container) return;
     if (!container.querySelector('.price-chart-range-dropdown')) {
       container.querySelectorAll('.routility-injected').forEach(n => n.remove());
-      container.classList.remove('routility-usd-mode', 'routility-range-mode');
+      container.classList.remove('routility-usd-mode', 'routility-range-mode', 'routility-range-loading');
       state.container = null;
       return;
     }
@@ -393,6 +399,7 @@
       state.mode,
       (mode) => {
         state.mode = mode;
+        if (state.rap && state.rap.failed) state.rap = null;
         try { chrome.storage.local.set({ routilityChartMode: mode }); } catch {}
         applyMode();
       },
@@ -432,7 +439,7 @@
     state.resize?.disconnect();
     state.rangeObs?.disconnect();
     state.pageObs?.disconnect();
-    state.container?.classList.remove('routility-usd-mode', 'routility-range-mode');
+    state.container?.classList.remove('routility-usd-mode', 'routility-range-mode', 'routility-range-loading');
     document.querySelectorAll('.routility-range-opt').forEach(n => n.remove());
     state = null;
   }

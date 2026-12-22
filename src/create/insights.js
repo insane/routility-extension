@@ -2,9 +2,11 @@
   'use strict';
 
   const { el, onFrame, formatNumber } = window.RoUtilityUI;
-  const { lt, LT } = window.RoUtilityI18n;
+  const { lt, ltn, LT } = window.RoUtilityI18n;
   const settings = { createIds: true, createTier: true, createO18: true, createBenchmark: true, createLaunches: true, createFees: true, createHolds: true };
   const cache = new Map();
+  const empty = new Set();
+  let visitAt = Date.now();
   let lastUrl = '';
 
   function get(url) {
@@ -16,17 +18,22 @@
     return get('https://users.roblox.com/v1/users/authenticated').then(d => (d && d.id ? String(d.id) : null));
   }
 
+  function drop(node, name) {
+    if (node.isConnected) empty.add(name);
+    node.remove();
+  }
+
   const O18_RATE = 0.0054;
 
   function o18Line(universeId) {
-    if (document.querySelector('.routility-ci-o18')) return;
+    if (empty.has('o18') || document.querySelector('.routility-ci-o18')) return;
     const native = [...document.querySelectorAll('[class*="subtitleContainer"]:not(.routility-injected)')];
     if (!native.length) return;
     const holder = native[native.length - 1].parentElement;
     const mark = el('span', 'routility-injected routility-ci-o18 routility-ci-hold');
     holder.appendChild(mark);
     get(`https://apis.roblox.com/creator-devex/v1/universe/${universeId}/o18-eligibility`).then((d) => {
-      if (!d || !d.o18Eligibility || !mark.isConnected) { mark.remove(); return; }
+      if (!d || !d.o18Eligibility || !mark.isConnected) { drop(mark, 'o18'); return; }
       const row = native[native.length - 1].cloneNode(true);
       row.classList.add('routility-injected', 'routility-ci-o18');
       const text = row.firstElementChild;
@@ -69,18 +76,17 @@
   }
 
   function benchmarkCard(universeId) {
-    if (document.querySelector('.routility-ci-bench')) return;
+    if (empty.has('bench') || document.querySelector('.routility-ci-bench')) return;
     const title = [...document.querySelectorAll('span')].find(n => n.children.length === 0 && n.textContent.trim() === 'Realtime');
     const head = title && title.closest('[class*="sectionHeader"]');
     if (!head) return;
-    const card = el('section', 'routility-injected routility-ci-bench');
-    card.dataset.pending = '1';
+    const card = el('section', 'routility-injected routility-ci-bench routility-ci-hold');
     head.before(card);
     Promise.all(METRICS.map(([m]) => get(`https://apis.roblox.com/universe-analytics-insights/v2/universes/${universeId}/insights/benchmark-scorecard?metric=${m}`))).then((all) => {
       if (!card.isConnected) return;
       const rows = METRICS.map((m, i) => [m, all[i]]).filter(([, d]) => d && d.percentileMap && d.percentileMap['50'] !== undefined);
-      if (!rows.length) { card.remove(); return; }
-      delete card.dataset.pending;
+      if (!rows.length) { drop(card, 'bench'); return; }
+      card.classList.remove('routility-ci-hold');
       const genre = rows.map(([, d]) => d.availableBenchmarks && d.availableBenchmarks[0] && d.availableBenchmarks[0].genre).find(Boolean);
       const top = el('div', 'routility-ci-bench-head');
       top.appendChild(el('h2', 'routility-ci-bench-title', lt('Compared to similar experiences')));
@@ -115,7 +121,7 @@
   }
 
   function launchesChip() {
-    if (document.querySelector('.routility-ci-launch')) return;
+    if (empty.has('launch') || document.querySelector('.routility-ci-launch')) return;
     const create = [...document.querySelectorAll('a, button')].find(n => /^Create Experience/.test(n.textContent.trim()));
     const link = document.querySelector('a[href*="/dashboard/creations/experiences/"]');
     if (!create || !link) return;
@@ -128,7 +134,7 @@
     else create.after(part);
     get(`https://develop.roblox.com/v1/universes/${id}/activation-eligibility`).then((d) => {
       const n = d && Number(d.remainingPublicPublishCount);
-      if (!part.isConnected || !Number.isFinite(n) || n < 0) { part.remove(); return; }
+      if (!part.isConnected || !Number.isFinite(n) || n < 0) { drop(part, 'launch'); return; }
       part.classList.remove('routility-ci-hold');
       const text = n === 1 ? lt('1 public launch left') : lt('{n} public launches left', { n: formatNumber(n) });
       if (tier) {
@@ -143,14 +149,14 @@
   }
 
   function feesStrip() {
-    if (document.querySelector('.routility-ci-fees')) return;
+    if (empty.has('fees') || document.querySelector('.routility-ci-fees')) return;
     const label = [...document.querySelectorAll('span')].find(n => n.children.length === 0 && n.textContent.trim() === 'Folder');
     const host = label && (label.closest('[class*="gridContainer"]') || label.closest('[class*="width:50%"]')?.parentElement);
     if (!host) return;
     const strip = el('div', 'routility-injected routility-ci-fees routility-ci-hold');
     host.before(strip);
     Promise.all([get('https://itemconfiguration.roblox.com/v1/collectibles/commission-rates'), get('https://itemconfiguration.roblox.com/v1/collectibles/metadata')]).then(([r, m]) => {
-      if (!strip.isConnected || !r) { strip.remove(); return; }
+      if (!strip.isConnected || !r) { drop(strip, 'fees'); return; }
       strip.classList.remove('routility-ci-hold');
       strip.appendChild(el('span', 'routility-ci-fees-title', lt('When your Limited resells')));
       const parts = [[lt('Seller'), r.sellerFeesPercentage], [lt('You'), r.creatorFeesPercentage], ['Roblox', r.marketplaceFeesPercentage]];
@@ -179,7 +185,7 @@
   }
 
   function holdsCard() {
-    if (document.querySelector('.routility-ci-holds')) return;
+    if (empty.has('holds') || document.querySelector('.routility-ci-holds')) return;
     const wrap = document.querySelector('[data-testid="virtual-transactions-id"]');
     const date = wrap && [...wrap.querySelectorAll('button')].find(x => /\d+\/\d+\/\d{4}\s*-/.test(x.textContent));
     const row = date && date.parentElement;
@@ -187,12 +193,13 @@
     const card = el('div', 'routility-injected routility-ci-holds routility-ci-hold');
     row.prepend(card);
     me().then(async (id) => {
-      if (!id || !card.isConnected) { card.remove(); return; }
-      const end = Date.now();
+      if (!id || !card.isConnected) { drop(card, 'holds'); return; }
+      const end = visitAt;
       const start = end - 45 * 86400000;
       let robux = 0;
       let count = 0;
       let cursor = '';
+      let whole = false;
       for (let i = 0; i < 10; i++) {
         const d = await get(`https://apis.roblox.com/transaction-records-api/v2/users/${id}/transactions?ledgerReason=SaleOfGood&limit=100&startTimeMillis=${start}&endTimeMillis=${end}${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);
         if (!d || !Array.isArray(d.transactions)) break;
@@ -202,19 +209,22 @@
           count++;
         }
         cursor = d.hasMore ? d.nextCursor || '' : '';
-        if (!cursor) break;
+        if (!cursor) {
+          whole = !d.hasMore;
+          break;
+        }
       }
       if (!card.isConnected) return;
-      if (!count) { card.remove(); return; }
+      if (!count) { drop(card, 'holds'); return; }
       card.classList.remove('routility-ci-hold');
       const left = el('div', 'routility-ci-holds-main');
       const top = el('div', 'routility-ci-holds-top');
       top.appendChild(el('span', 'routility-ci-holds-label', lt('Pending from sales')));
       const amount = el('span', 'routility-ci-holds-amount');
-      amount.append(robuxIcon(), document.createTextNode(formatNumber(robux)));
+      amount.append(robuxIcon(), document.createTextNode(formatNumber(robux) + (whole ? '' : '+')));
       top.appendChild(amount);
       left.appendChild(top);
-      left.appendChild(el('span', 'routility-ci-muted', count === 1 ? lt('From 1 sale that’s still pending') : lt('From {n} sales that are still pending', { n: formatNumber(count) })));
+      left.appendChild(el('span', 'routility-ci-muted', !whole ? ltn(count, 'From at least {n} sale that’s still pending', 'From at least {n} sales that are still pending', { n: formatNumber(count) }) : count === 1 ? lt('From 1 sale that’s still pending') : lt('From {n} sales that are still pending', { n: formatNumber(count) })));
       card.appendChild(left);
     });
   }
@@ -277,6 +287,8 @@
   function route() {
     if (location.href !== lastUrl) {
       lastUrl = location.href;
+      empty.clear();
+      visitAt = Date.now();
       clear();
     }
     const path = RoUtilityPath();

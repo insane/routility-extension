@@ -246,6 +246,7 @@
 
     let looks = [];
     let picked = null;
+    const tiles = new Map();
     const live = () => state === s && s.modal === overlay;
 
     const showDetail = () => {
@@ -259,13 +260,17 @@
       name.maxLength = 50;
       name.value = look.name;
       name.setAttribute('aria-label', lt('Look Name'));
-      name.addEventListener('change', async () => {
+      name.addEventListener('change', () => {
         const v = name.value.trim().slice(0, 50) || look.name;
         name.value = v;
         if (v === look.name) return;
         look.name = v;
-        await saveLooks(looks);
-        if (live()) paint();
+        const tile = tiles.get(look.id);
+        if (tile) {
+          tile.name.textContent = v;
+          tile.btn.setAttribute('aria-label', v);
+        }
+        saveLooks(looks);
       });
       const actions = el('div', 'routility-fo-actions');
       const wearBtn = button(lt('Wear'), 'bg-action-emphasis content-action-emphasis');
@@ -339,6 +344,7 @@
       count.textContent = ltn(looks.length, '{n} saved look', '{n} saved looks');
       saveBtn.disabled = looks.length >= MAX;
       grid.textContent = '';
+      tiles.clear();
       if (!looks.length) {
         grid.appendChild(el('li', 'text-body-medium content-muted routility-rot-empty', lt('No saved looks yet. Put on the items you like, then press Save Current Look.')));
       }
@@ -359,10 +365,16 @@
           if (img.complete && img.naturalWidth) img.classList.add('routility-loaded');
         }
         if (look.buy.length) frame.appendChild(el('span', 'routility-fo-badge text-label-small', ltn(look.buy.length, '{n} to buy', '{n} to buy')));
-        btn.append(frame, el('span', 'routility-rot-name text-body-small content-default', look.name));
+        const label = el('span', 'routility-rot-name text-body-small content-default', look.name);
+        btn.append(frame, label);
+        tiles.set(look.id, { li, btn, name: label });
         btn.addEventListener('click', () => {
           picked = picked === look.id ? null : look.id;
-          paint();
+          for (const [id, t] of tiles) {
+            t.li.classList.toggle('routility-rot-on', id === picked);
+            t.btn.setAttribute('aria-pressed', String(id === picked));
+          }
+          showDetail();
         });
         li.appendChild(btn);
         grid.appendChild(li);

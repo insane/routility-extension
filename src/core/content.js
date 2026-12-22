@@ -157,10 +157,6 @@
         if (!cursor) break;
       }
       if (window.RoUtilityFun) copies.push(...window.RoUtilityFun.copies(itemId));
-      if (!copies.length || copies.some(Boolean)) return copies;
-      const scans = await new Promise(r => chrome.storage.local.get('routilityScans2', st => r((st.routilityScans2 || {})[me])));
-      const mine = ((scans && scans.packed) || []).filter(e => String(e[0]) === String(itemId));
-      if (mine.length === copies.length) return mine.map(e => e[3] || null);
       return copies;
     })();
     ownedCopies.set(itemId, pending);
@@ -264,17 +260,11 @@
   });
 
   const itemExtras = { trades: true, stats: true, tags: true, calc: true, similar: true, usd: true, value: true, demand: true, copies: true, change: true, owned: true };
-  let similarItems = null;
 
-  function similarList(item) {
-    if (!similarItems) similarItems = window.RoUtilityUI.request({ type: 'calcItems' }, r => Array.isArray(r));
-    return similarItems.then(list => {
-      const target = item.usd;
-      if (!(target > 0) || !list) return [];
-      return list.filter(i => i.id !== String(item.id) && i.usd > 0)
-        .map(i => [Math.abs(Math.log(i.usd / target)), i]).sort((a, b) => a[0] - b[0]).slice(0, 7).map(([, i]) => i)
-        .sort((a, b) => b.usd - a.usd);
-    });
+  async function similarList(item) {
+    if (!(item.usd > 0)) return [];
+    const list = await window.RoUtilityUI.request({ type: 'similarItems', id: item.id, usd: item.usd }, r => Array.isArray(r));
+    return Array.isArray(list) ? list : [];
   }
 
   function similarCard(i) {

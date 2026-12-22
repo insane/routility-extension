@@ -274,6 +274,7 @@
     const modal = el('div', 'routility-modal routility-it-modal');
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', opts.title || lt('Recent Trades'));
     const head = el('div', 'routility-modal-head');
     const title = el('h2', 'routility-modal-title', opts.title || lt('Recent Trades'));
     const sub = el('span', 'routility-modal-count');
@@ -286,7 +287,7 @@
     const close = el('button', 'routility-modal-icon routility-modal-close');
     close.type = 'button';
     close.setAttribute('aria-label', lt('Close'));
-    close.appendChild(svg('M6 6l12 12M18 6L6 18'));
+    close.appendChild(el('span', 'icon icon-regular-x'));
     head.append(title, ext, close);
     const picker = el('div', 'routility-it-items-pick');
     const tabs = el('div', 'routility-it-tabs');

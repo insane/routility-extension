@@ -28,8 +28,9 @@ if (!window.RoUtilityPath) {
   };
   const LOCALE_KEY = 'routilityLocale';
   const CACHE_KEY = 'routilityI18nDict';
-  const VERSION = chrome.runtime.getManifest().version;
-  const PACKED = !!chrome.runtime.getManifest().update_url;
+  const MANIFEST = chrome.runtime.getManifest();
+  const VERSION = MANIFEST.version;
+  const PACKED = !!(MANIFEST.update_url || MANIFEST.browser_specific_settings);
 
   let lang = 'en';
   let dict = null;

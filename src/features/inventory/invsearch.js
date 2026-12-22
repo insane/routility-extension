@@ -50,7 +50,7 @@
   const EXPLORER = ':is(#inventory-container, #favorites-container) :is(assets-explorer, .rbx-tab-content > .current-items)';
 
   function crumbs() {
-    return [...document.querySelectorAll(':is(#inventory-container, #favorites-container) .assets-explorer-title .breadcrumb-container li > span:not([class*="icon"])')].map(s => s.textContent.trim()).filter(Boolean);
+    return [...document.querySelectorAll(':is(#inventory-container, #favorites-container) .assets-explorer-title .breadcrumb-container:not(.routility-inv-lim-crumb) li > span:not([class*="icon"])')].map(s => s.textContent.trim()).filter(Boolean);
   }
 
   async function currentType() {
@@ -70,11 +70,19 @@
     const s = state;
     const out = [];
     let cursor = '';
-    for (let page = 0; page < 20; page++) {
+    for (let page = 0, tries = 0; page < 20; page++) {
       let res = null;
       try {
         res = await fetch(`https://badges.roblox.com/v1/users/${s.userId}/badges?limit=100&sortOrder=${order}${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`, { credentials: 'include' });
       } catch {}
+      if (res && res.status === 429 && tries < 4) {
+        tries++;
+        page--;
+        await new Promise(w => setTimeout(w, 1500 * tries));
+        if (state !== s) return { failed: true };
+        continue;
+      }
+      tries = 0;
       if (!res) return { failed: true };
       if (res.status === 403) return { private: true };
       if (!res.ok) return { failed: true };
@@ -86,7 +94,7 @@
       cursor = data.nextPageCursor;
       if (!cursor) break;
     }
-    return { list: out, complete: !cursor };
+    return { list: out, complete: !cursor, read: out.length };
   }
 
   async function loadFavorites(typeId) {
@@ -139,7 +147,7 @@
     await Promise.all(Array.from({ length: Math.min(3, types.length) }, worker));
     if (stop) return stop;
     const out = lists.flat();
-    return { list: out, complete, missed };
+    return { list: out, complete, missed, read: out.length };
   }
 
   async function loadAll(typeId, asc) {
@@ -189,7 +197,7 @@
           byAsset.set(key, { id: key, name: a.assetName || a.name || '', count: 1, serials: a.serialNumber ? [a.serialNumber] : [] });
         }
       }
-      return { list: [...byAsset.values()], complete: !cursor };
+      return { list: [...byAsset.values()], complete: !cursor, read: out.length };
     })();
     s.items.set(key, job);
     const result = await job;
@@ -403,8 +411,11 @@
     img.alt = '';
     img.dataset.assetId = (item.badge ? 'b' : '') + item.id;
     img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
-    const cached = state.thumbs.get(item.id);
-    if (cached) img.src = cached;
+    const cached = state.thumbs.get(img.dataset.assetId);
+    if (cached) {
+      img.classList.add('loaded');
+      img.src = cached;
+    }
     span.appendChild(img);
     thumbBox.appendChild(span);
     if (item.serials.length === 1 && item.count === 1) thumbBox.appendChild(el('span', 'routility-inv-serial', '#' + formatNumber(item.serials[0])));
@@ -552,10 +563,15 @@
       if (list) list.before(host);
       else explorer.appendChild(host);
     }
-    host.textContent = '';
     const r = s.result;
+    const progress = s.loaded ? ltn(s.loaded, '{count} item checked', '{count} items checked', { count: formatNumber(s.loaded) }) : '';
+    if (r.loading && host.querySelector('.routility-inv-sk')) {
+      host.querySelector('.routility-inv-status').textContent = progress;
+      return;
+    }
+    host.textContent = '';
     if (r.loading) {
-      host.appendChild(el('p', 'text-secondary routility-inv-status', s.loaded ? ltn(s.loaded, '{count} item checked', '{count} items checked', { count: formatNumber(s.loaded) }) : ''));
+      host.appendChild(el('p', 'text-secondary routility-inv-status', progress));
       const sk = el('ul', 'hlist item-cards item-cards-embed routility-inv-sk');
       for (let i = 0; i < 12; i++) {
         const li = el('li', 'list-item item-card');
@@ -571,7 +587,7 @@
     const squashed = words.join('');
     let hits = r.list.filter(i => words.every(w => i.name.toLowerCase().includes(w) || i.id === w) || shortMatch(squashed, i));
     const count = s.query ? ltn(hits.length, '{count} result', '{count} results', { count: formatNumber(hits.length) }) : ltn(hits.length, '{count} item', '{count} items', { count: formatNumber(hits.length) });
-    host.appendChild(el('p', 'text-secondary routility-inv-status', hits.length ? (r.missed ? lt('{results} (some categories couldn’t load)', { results: count }) : r.complete ? count : lt('{results} (first 2,000 items)', { results: count })) : s.query ? lt('No items match "{query}".', { query: s.query }) : lt('Nothing here yet.')));
+    host.appendChild(el('p', 'text-secondary routility-inv-status', hits.length ? (r.missed ? lt('{results} (some categories couldn’t load)', { results: count }) : r.complete ? count : lt('{results} (first {n} items)', { results: count, n: formatNumber(r.read) })) : s.query ? lt('No items match "{query}".', { query: s.query }) : lt('Nothing here yet.')));
     if (!hits.length) return;
     if (s.sort !== 'newest' && s.sort !== 'oldest') {
       const missing = s.sort === 'name' ? [] : hits.map(i => 'id:' + i.id).filter(k => window.RoUtilityUI.priceNow(k) === undefined);
@@ -595,8 +611,18 @@
       const more = el('button', 'btn-control-sm routility-inv-more', lt('Show more'));
       more.type = 'button';
       more.addEventListener('click', () => {
+        if (state !== s) return;
+        const next = hits.slice(s.shown, s.shown + PAGE);
         s.shown += PAGE;
-        render();
+        for (const i of next) {
+          const li = card(i);
+          grid.appendChild(li);
+          if (li.dataset.asset) applyMeta(li, s.meta.get(li.dataset.asset));
+        }
+        fillThumbs(grid);
+        fillMeta(grid);
+        window.RoUtilityInventory?.refresh();
+        if (hits.length <= s.shown) more.remove();
       });
       host.appendChild(more);
     }

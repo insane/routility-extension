@@ -16,57 +16,23 @@
     return window.RoUtilityUI.request(msg);
   }
 
-  const STORE_KEY = 'routilityProfileValues4';
   const TTL = 10 * 60 * 1000;
-
-  let writes = Promise.resolve();
-
-  function update(key, change) {
-    writes = writes.then(() => new Promise(done => chrome.storage.local.get(key, (s) => {
-      chrome.storage.local.set({ [key]: change(s[key] || {}) }, done);
-    })));
-  }
 
   function remember(userId, summary) {
     cache.set(userId, { summary, at: Date.now() });
-    update(STORE_KEY, (all) => {
-      all[userId] = { summary, at: Date.now() };
-      return Object.fromEntries(Object.entries(all).filter(([, v]) => Date.now() - v.at < TTL).slice(-200));
-    });
     return summary;
   }
 
   function recall(userId) {
     const hit = cache.get(userId);
-    if (hit && Date.now() - hit.at < TTL) return Promise.resolve(hit.summary);
-    return new Promise(resolve => chrome.storage.local.get(STORE_KEY, (s) => {
-      const v = (s[STORE_KEY] || {})[userId];
-      resolve(v && Date.now() - v.at < TTL ? v.summary : null);
-    }));
+    return hit && Date.now() - hit.at < TTL ? hit.summary : null;
   }
-
 
   const scans = new Map();
 
   const scanning = new Map();
 
-  const SCAN_KEY = 'routilityScans2';
-
-  function storeScan(userId, assets, complete) {
-    const packed = assets.map(a => [a.assetId, a.name, Number(a.recentAveragePrice) || 0, a.serialNumber ?? null]);
-    update(SCAN_KEY, (all) => {
-      all[userId] = { at: Date.now(), complete, packed };
-      return Object.fromEntries(Object.entries(all).filter(([, v]) => Date.now() - v.at < TTL).sort((a, b) => a[1].at - b[1].at).slice(-8));
-    });
-  }
-
-  function storedScan(userId) {
-    return new Promise(resolve => chrome.storage.local.get(SCAN_KEY, (st) => {
-      const v = (st[SCAN_KEY] || {})[userId];
-      if (!v || Date.now() - v.at >= TTL) return resolve(null);
-      resolve({ at: v.at, complete: v.complete, assets: v.packed.map(([assetId, name, recentAveragePrice, serialNumber]) => ({ assetId, name, recentAveragePrice, serialNumber })) });
-    }));
-  }
+  const fetched = new Map();
 
   async function priced(userId, assets, complete, at) {
     const ids = [...new Set(assets.map(a => String(a.assetId)).filter(id => !id.startsWith('b')))];
@@ -91,9 +57,11 @@
     const hit = scans.get(userId);
     if (hit && Date.now() - hit.at < TTL) return Promise.resolve(hit);
     if (!scanning.has(userId)) {
-      const job = storedScan(userId)
-        .then(stored => stored ? priced(userId, stored.assets, stored.complete, stored.at) : runScan(userId))
-        .finally(() => scanning.delete(userId));
+      const raw = fetched.get(userId);
+      const job = (raw && Date.now() - raw.at < TTL ? priced(userId, raw.assets, raw.complete, raw.at) : runScan(userId)).finally(() => {
+        scanning.delete(userId);
+        progress.delete(userId);
+      });
       scanning.set(userId, job);
     }
     return scanning.get(userId);
@@ -107,8 +75,9 @@
     if (r.status === 'invalid') return { invalid: true };
     if (r.status !== 'ok') return null;
     const assets = r.items.map(x => ({ assetId: x.id, name: x.name, recentAveragePrice: x.rap, serialNumber: x.serial }));
-    storeScan(userId, assets, r.complete);
-    return priced(userId, assets, r.complete, Date.now());
+    const at = Date.now();
+    fetched.set(userId, { assets, complete: r.complete, at });
+    return priced(userId, assets, r.complete, at);
   }
 
   async function summarize(userId) {
@@ -139,7 +108,7 @@
   }
 
   async function realSummary(userId) {
-    const known = await recall(userId);
+    const known = recall(userId);
     if (known) return known;
     const s = await scan(userId);
     if (!s) return null;
@@ -355,7 +324,7 @@
     const close = el('button', 'routility-modal-icon routility-modal-close');
     close.type = 'button';
     close.setAttribute('aria-label', lt('Close'));
-    close.appendChild(svgIcon('M6 6l12 12M18 6L6 18'));
+    close.appendChild(el('span', 'icon icon-regular-x'));
     if (Number(summary.count) > 0) title.appendChild(el('span', 'routility-modal-count', ltn(summary.count, '{n} limited', '{n} limiteds', { n: formatNumber(summary.count) })));
     head.append(title, ext, close);
     const tools = el('div', 'routility-modal-tools');
@@ -434,7 +403,7 @@
       for (const g of next) frag.appendChild(itemCard(g, thumbs));
       grid.appendChild(frag);
       shown += next.length;
-      note.textContent = list.length ? '' : lt('No items match.');
+      note.textContent = list.length ? '' : all.length ? lt('No items match.') : lt('No limiteds yet.');
       loadThumbs();
     };
 
@@ -658,6 +627,9 @@
 
   function teardown() {
     teardownTrade();
+    cache.clear();
+    scans.clear();
+    fetched.clear();
     if (!state) return;
     state.observer?.disconnect();
     state = null;

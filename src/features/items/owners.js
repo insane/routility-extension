@@ -52,7 +52,38 @@
     }));
   }
 
-  function ownerRow(row, headshots, me) {
+  function setFace(li, src) {
+    const thumb = li.querySelector('.thumbnail-2d-container');
+    if (!thumb || !src || thumb.firstChild) return;
+    const img = el('img');
+    img.src = src;
+    img.alt = '';
+    thumb.appendChild(img);
+  }
+
+  async function loadFaces(shown) {
+    const known = shown.filter(x => x.row.owner_id != null && x.row.owner_name);
+    if (!known.length) return;
+    const heads = (await send({ type: 'getHeadshots', ids: [...new Set(known.map(x => String(x.row.owner_id)))] })) || {};
+    for (const x of known) setFace(x.li, heads[String(x.row.owner_id)]);
+  }
+
+  async function nameFriends(s, hidden, me) {
+    const copies = await friendCopies(s);
+    if (state !== s) return;
+    const named = [];
+    for (const x of hidden) {
+      const f = copies.get(String(x.row.uaid));
+      if (!f || !x.li.isConnected) continue;
+      const row = Object.assign({}, x.row, { owner_id: String(f.id), owner_name: f.name, friend: true });
+      const li = ownerRow(row, me);
+      x.li.replaceWith(li);
+      named.push({ row, li });
+    }
+    await loadFaces(named);
+  }
+
+  function ownerRow(row, me) {
     const li = el('li', 'reseller-item list-item routility-owner-row');
     const ownerId = row.owner_id != null ? String(row.owner_id) : '';
     const known = /^\d+$/.test(ownerId) && !!row.owner_name;
@@ -60,15 +91,7 @@
 
     const avatar = el(known ? 'a' : 'span', 'list-header reseller-item-avatar');
     if (known) avatar.href = profile;
-    const thumb = el('span', 'thumbnail-2d-container avatar-headshot-md');
-    const src = known && headshots[ownerId];
-    if (src) {
-      const img = el('img');
-      img.src = src;
-      img.alt = '';
-      thumb.appendChild(img);
-    }
-    avatar.appendChild(thumb);
+    avatar.appendChild(el('span', 'thumbnail-2d-container avatar-headshot-md'));
     li.appendChild(avatar);
 
     const info = el('div', 'resale-info');
@@ -112,11 +135,8 @@
     if (!s.friendJob) {
       s.friendJob = (async () => {
         const map = new Map();
-        const friends = await Promise.race([
-          window.RoUtilityItemExtras?.friendOwners ? window.RoUtilityItemExtras.friendOwners(s.itemId) : [],
-          new Promise(w => setTimeout(() => w(null), 10000)),
-        ]);
-        if (!friends) {
+        const friends = window.RoUtilityItemExtras?.friendOwners ? await window.RoUtilityItemExtras.friendOwners(s.itemId) : [];
+        if (!friends.length) {
           s.friendJob = null;
           return map;
         }
@@ -154,15 +174,6 @@
     s.spinner.hidden = false;
     if (s.page === 0 && !s.friendJob) friendCopies(s).catch(() => {});
     const data = await send({ type: 'getOwners', id: s.itemId, filter: s.filter, page: s.page });
-    if (data && data.uaids.some(row => row.owner_id == null)) {
-      const copies = await friendCopies(s);
-      data.uaids = data.uaids.map((row) => {
-        const f = row.owner_id == null && copies.get(String(row.uaid));
-        return f ? Object.assign({}, row, { owner_id: String(f.id), owner_name: f.name, friend: true }) : row;
-      });
-    }
-    const ids = data ? [...new Set(data.uaids.filter(r => r.owner_id != null).map(r => String(r.owner_id)))] : [];
-    const headshots = ids.length ? (await send({ type: 'getHeadshots', ids })) || {} : {};
     if (state !== s || token !== s.token) return;
     s.spinner.hidden = true;
     s.loading = false;
@@ -178,7 +189,11 @@
       chipLabel(s);
     }
     const me = myUserId();
-    for (const row of data.uaids) s.list.appendChild(ownerRow(row, headshots, me));
+    const shown = data.uaids.map(row => ({ row, li: ownerRow(row, me) }));
+    s.list.append(...shown.map(x => x.li));
+    loadFaces(shown).catch(() => {});
+    const hidden = shown.filter(x => x.row.owner_id == null);
+    if (hidden.length) nameFriends(s, hidden, me).catch(() => {});
     s.page += 1;
     s.more.hidden = !data.hasMore;
     s.empty.textContent = lt('No owners to show.');

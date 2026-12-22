@@ -161,6 +161,20 @@
   display: none !important;
 }
 
+.routility-range-loading [id^="line_chart_"],
+.routility-range-loading [id^="vertical_bar_chart_"] {
+  opacity: 0.4;
+}
+
+.routility-chart-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  margin: 0;
+  text-align: center;
+}
+
 .routility-chart-volume rect {
   fill: #bdbebe;
 }
@@ -1485,8 +1499,9 @@ html:not(.routility-2017) #game-detail-page ul.game-stat-container:has(> li.game
   white-space: nowrap;
 }
 
-:is(assets-explorer, .current-items).routility-inv-searching ul.item-cards:not(.routility-inv-grid):not(.routility-inv-sk),
-:is(assets-explorer, .current-items).routility-inv-searching .pager-holder,
+html.routility-inv-lim-on :is(.routility-inv-toolbar, .routility-inv-results),
+:is(assets-explorer, .current-items).routility-inv-searching ul.item-cards:not(.routility-inv-grid):not(.routility-inv-sk):not(.routility-inv-lim-list),
+:is(assets-explorer, .current-items).routility-inv-searching .pager-holder:not(.routility-inv-lim-pager),
 :is(assets-explorer, .current-items).routility-inv-searching .section-content-off {
   display: none !important;
 }
@@ -4993,8 +5008,14 @@ html[data-routility-subplace] .routility-recent-servers {
 }
 
 .routility-play-region-count::before {
-  content: "\00B7";
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 10px;
   margin-right: 6px;
+  vertical-align: -1px;
+  background: currentColor;
+  opacity: 0.5;
 }
 
 .routility-play-region-caret {
@@ -5600,7 +5621,7 @@ li.rbx-public-game-server-item {
 }
 
 .rt-m-tile-faces > .rt-m-circle {
-  box-shadow: 0 0 0 1.5px var(--rt-set-card, #232527);
+  box-shadow: 0 0 0 1.5px var(--color-surface-100, #232527);
 }
 
 .rt-m-tile-faces > .rt-m-circle + .rt-m-circle {
@@ -7094,6 +7115,15 @@ html:not(.routility-rf-on) .routility-rf-ignore {
   border-top: 1px solid var(--color-stroke-muted, rgba(208, 217, 251, 0.08));
 }
 
+.routility-cm-empty.routility-cm-partial {
+  padding: 8px 8px 16px;
+}
+
+.routility-cm-foot > .routility-cm-stop {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
 .routility-cm-leave.routility-cm-confirm {
   box-shadow: 0 0 0 2px rgba(223, 40, 31, 0.5);
 }
@@ -7176,6 +7206,15 @@ html:not(.routility-rf-on) .routility-rf-ignore {
   color: #ff8a82 !important;
 }
 
+.light-theme .routility-rf-error {
+  background: rgba(223, 40, 31, 0.1);
+  color: #c72d28;
+}
+
+.light-theme .routility-cm-note-bad {
+  color: #c72d28 !important;
+}
+
 .routility-cm-sk-bar {
   position: relative;
   overflow: hidden;
@@ -7193,18 +7232,31 @@ html:not(.routility-rf-on) .routility-rf-ignore {
 }
 
 .routility-set-applied {
+  position: sticky;
+  bottom: 64px;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-height: 40px;
   padding: 10px 14px;
-  border-radius: calc(8px * var(--routility-round, 1));
-  background: var(--color-shift-200, rgba(208, 217, 251, 0.08));
+  border: 1px solid var(--rt-set-line);
+  border-radius: calc(12px * var(--routility-round, 1));
+  background: linear-gradient(var(--color-surface-100, transparent), var(--color-surface-100, transparent)), linear-gradient(var(--color-surface-0, transparent), var(--color-surface-0, transparent)), #191a1f;
   color: var(--color-content-default, #d5d7dd);
 }
 
-.routility-set-reload {
+.light-theme .routility-set-applied {
+  background-color: #fff;
+}
+
+.routility-set-applied > button {
   flex: 0 0 auto;
+}
+
+.routility-finding > .routility-find-rest {
+  display: none !important;
 }
 
 .profile-insight-pill-button.routility-injected:focus:not(:focus-visible),
@@ -7607,6 +7659,23 @@ table.routility-tx-filtered > tbody > tr:not(.routility-tx-row):has(> td),
 .routility-war-row .routility-war-field {
   width: 150px;
   height: 34px;
+}
+
+.routility-war-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.routility-war-loading > span {
+  height: 14px;
+  border-radius: calc(6px * var(--routility-round, 1));
+  background: rgba(127, 127, 127, 0.25);
+  animation: routility-shimmer 1.2s ease-in-out infinite;
+}
+
+.routility-war-loading > span:last-child {
+  width: 60%;
 }
 
 .routility-war-status:empty {
@@ -12195,7 +12264,7 @@ html.routility-skeleton .game-home-page-container:has(> .game-home-page-loading-
 }
 
 .routility-clm-note {
-  padding: 0 24px 8px;
+  padding: 4px 0 8px;
 }
 
 .routility-clm-row.routility-clm-off {
@@ -12737,7 +12806,7 @@ html.routility-nav-hold #wrap.logged-in.left-nav-new-width #container-main {
 .routility-transfer-bar { height: 4px; border-radius: 999px; background: var(--color-shift-300); overflow: hidden; }
 .routility-transfer-fill { height: 100%; border-radius: inherit; background: var(--color-content-emphasis); transition: width .4s ease; }
 .routility-transfer-fill.routility-transfer-out { background: var(--color-system-alert); }
-.routility-gift { box-sizing: border-box; width: 100%; }
+.routility-gift { box-sizing: border-box; width: 100%; outline: none; }
 .routility-gift-avatar { display: block; flex-shrink: 0; }
 .routility-gift-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .routility-gift-name { max-width: 100%; min-height: 1.4em; }
@@ -12759,6 +12828,7 @@ html.routility-nav-hold #wrap.logged-in.left-nav-new-width #container-main {
 :is(html.routility-streamer, html.routility-streamer-account, html.routility-streamer-name, html.routility-streamer-avatar, html.routility-streamer-payment, html.routility-streamer-values) :is(.routility-session-ip, .routility-modal-ip .text-body-medium) { filter: blur(6px); transition: filter 0.15s ease; }
 :is(html.routility-streamer, html.routility-streamer-account, html.routility-streamer-name, html.routility-streamer-avatar, html.routility-streamer-payment, html.routility-streamer-values) :is(.routility-devices-list > li:hover .routility-session-ip, .routility-modal-ip:hover .text-body-medium) { filter: none; }
 .routility-cm-count { margin: -4px 0 12px; white-space: nowrap; }
+.routility-cm-titlebox > .routility-cm-count { margin: 0; }
 .routility-cm-created,
 .routility-cm-joined { cursor: default; }
 .rt-m-poster { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-width: 130px; font-size: 12px; line-height: 15px; text-align: left; }
@@ -13159,9 +13229,41 @@ html.routility-settings-mode .menu-vertical .routility-menu-group.routility-menu
   100% { box-shadow: inset 0 0 0 2px transparent; }
 }
 
+.routility-pane,
+.routility-pane .routility-set {
+  --rt-set-line: var(--color-stroke-default, rgba(127, 127, 127, 0.3));
+  --rt-set-card: transparent;
+  --rt-set-radius: var(--radius-large, 16px);
+}
+
+.routility-pane .routility-set-card:not(.routility-set-card-plain),
+.routility-pane .routility-set-hero,
+.routility-pane .routility-set-cat,
+.routility-pane .routility-set-discord,
+.routility-pane .routility-set-preset,
+.routility-pane .routility-set-presets-foot {
+  border-radius: var(--rt-set-radius);
+}
+
+.routility-pane .routility-set-hero {
+  background: none;
+}
+
+html.routility-settings-mode .routility-pane .routility-set-head h2 {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+html.routility-settings-mode .routility-pane .routility-set-group-head {
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-top: 8px;
+  padding: 0;
+}
+
 .routility-pane .routility-set-row {
-  gap: 18px;
-  padding: 14px 18px;
+  gap: 20px;
+  padding: 16px 20px;
 }
 
 .routility-pane .routility-set-mock {
@@ -13174,8 +13276,8 @@ html.routility-settings-mode .menu-vertical .routility-menu-group.routility-menu
 
 html.routility-settings-mode .routility-pane .routility-set-group-head > .text-title-medium {
   color: var(--color-content-emphasis);
-  font-size: 18px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 500;
   line-height: 24px;
 }
 
@@ -13184,13 +13286,15 @@ html.routility-settings-mode .routility-pane .routility-set-group {
 }
 
 html.routility-settings-mode .routility-pane .routility-set-row .routility-set-text {
-  gap: 6px;
+  gap: 4px;
 }
 
-html.routility-settings-mode .routility-pane .routility-set-row .routility-set-text > h3 {
-  font-size: 16px;
+html.routility-settings-mode .routility-pane .routility-set-row .routility-set-text > h3,
+html.routility-settings-mode .routility-pane .routility-set-preset h3 {
+  padding: 0;
+  font-size: 14px;
   font-weight: 700;
-  line-height: 22px;
+  line-height: 20px;
 }
 
 html.routility-settings-mode .routility-pane .routility-set-row .routility-set-text > p {
@@ -14563,6 +14667,11 @@ a.routility-spend-link:hover {
   overflow: hidden;
 }
 
+.routility-tx-row .icon-blocked,
+.routility-spend-thumb.icon-blocked {
+  background-size: contain;
+}
+
 .routility-spend-thumb.routility-spend-round {
   border-radius: 50%;
 }
@@ -15214,6 +15323,7 @@ html.routility-fh-page:not(.routility-fh-ready) #content::after {
 }
 
 .foundation-web-dialog-overlay.routility-palette {
+  z-index: 2100;
   align-items: flex-start;
   padding-top: 12vh;
 }
@@ -15977,6 +16087,10 @@ html.routility-ps-page:not(.routility-ps-ready) #content::after {
   padding: 24px 4px;
 }
 
+.routility-ps-retry {
+  margin-top: 12px;
+}
+
 .routility-sb-nav-icon,
 .routility-oldnav-icon.routility-sb-nav-icon,
 .routility-sb-icon {
@@ -16465,6 +16579,10 @@ html.routility-sandbox #avatar-web-app :is(li, .rbx-tab):has(> :is([id="heading.
   display: none;
 }
 
+.routility-sb-showall[hidden] {
+  display: none;
+}
+
 .routility-sb-showall {
   padding: 0;
   border: 0;
@@ -16643,6 +16761,10 @@ html.routility-with-foreign-filter .routility-av-filter-btn {
   color: var(--color-system-alert, #df281f);
 }
 
+.routility-qt-dialog [hidden] {
+  display: none !important;
+}
+
 .routility-qt-go {
   flex: 0 0 auto;
 }
@@ -16734,7 +16856,8 @@ html.routility-with-foreign-filter .routility-av-filter-btn {
   .routility-mass-opt-label { flex-basis: 100%; }
 }
 .routility-ads-grid:has(> .routility-ads-card, > .routility-ads-sk-card) { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); column-gap: 12px; row-gap: 18px; align-items: start; }
-.routility-ads-grid > .routility-ads-card { width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; float: none !important; }
+.routility-ads-grid-retry { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.routility-ads-grid > .routility-ads-card { animation: none; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; float: none !important; }
 .routility-ads-grid > .routility-ads-card > .item-card-container { width: 100% !important; height: auto !important; margin: 0 !important; overflow: visible !important; }
 .routility-ads-card .item-card-caption { padding-top: 6px; }
 .routility-ads-card .item-card-price { min-width: 0; }
@@ -16847,7 +16970,9 @@ a.routility-tp-name:hover { text-decoration: underline; }
 .routility-tp-likely { padding: 1px 6px; border-radius: 6px; white-space: nowrap; background: var(--color-shift-200, rgba(208, 217, 251, 0.08)); }
 .routility-tp-swap { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
 .routility-tp-arrow { font-size: 16px; }
-.routility-tp-items { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.routility-tp-items { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.routility-tp-cash { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.routility-tp-retry { margin: 12px auto 0; }
 .routility-tp-item { display: inline-flex; box-sizing: border-box; width: 44px; height: 44px; padding: 4px; border-radius: calc(8px * var(--routility-round, 1)); overflow: hidden; background: var(--color-shift-200, rgba(208, 217, 251, 0.08)); }
 .routility-tp-item img { width: 100%; height: 100%; object-fit: contain; }
 .routility-tp-nums { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
@@ -17124,6 +17249,10 @@ html.routility-inv-lim-on ul.menu-vertical > li.menu-option.active:not(.routilit
   display: none;
 }
 
+.routility-inv-lim-retry {
+  margin-left: 12px;
+}
+
 .routility-inv-lim-count:not(:empty) {
   margin-left: 8px;
   color: var(--color-content-muted, #8b8d96);
@@ -17284,6 +17413,9 @@ html.routility-av-lim-on #avatar-web-app .tab-horizontal-submenu li.active:not(.
 .routility-mass-q-running .routility-mass-q-status { color: var(--color-content-emphasis, #fff); }
 .routility-mass-q-running .routility-mass-q-status::before { background: var(--color-action-emphasis-background, #335fff); opacity: 1; animation: routility-mass-q-pulse 1.2s ease-in-out infinite; }
 .routility-mass-q-done .routility-mass-q-status::before { background: var(--color-system-success, #39c582); opacity: 1; }
+.routility-mass-q-failed .routility-mass-q-foot { flex-wrap: wrap; }
+.routility-mass-q-failed .routility-mass-q-status { white-space: normal; color: var(--color-system-alert, #df281f); }
+.routility-mass-q-status::before { flex: none; }
 .routility-mass-q-bar { flex: 1; height: 4px; border-radius: 2px; overflow: hidden; background: var(--color-shift-300, rgba(208, 217, 251, 0.12)); }
 .routility-mass-q-bar > span { display: block; width: 0; height: 100%; background: var(--color-action-emphasis-background, #335fff); transition: width 0.3s; }
 @keyframes routility-mass-q-pulse { 50% { opacity: 0.35; } }
@@ -18069,4 +18201,16 @@ ul.hlist.avatar-cards > li.avatar-card > .avatar-card-container {
 
 .user-transactions-container .balance-label > span > .icon-robux-16x16 {
   margin-right: 4px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .routility-injected:not(.routility-tx-spin),
+  .routility-injected :not(.routility-tx-spin, .routility-rf-scan-fill, .foundation-web-loading-spinner, .foundation-web-loading-spinner *),
+  .routility-injected::before,
+  .routility-injected :not(.routility-pv-bar)::before,
+  .routility-injected:not(.routility-pending)::after,
+  .routility-injected :not(.routility-pending)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

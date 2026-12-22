@@ -1,9 +1,10 @@
 (function () {
   'use strict';
 
-  const { el, onFrame, formatUSD, formatNumber, toCash, cash } = window.RoUtilityUI;
+  const { el, onFrame, formatUSD, formatNumber, toCash, cash, dropdown } = window.RoUtilityUI;
   const { lt, ltn, LT } = window.RoUtilityI18n;
-  const COLUMNS = ['Date', 'Time', 'Type', 'Pending', 'Source', 'Source Type', 'Source ID', 'Item', 'Item Type', 'Item ID', 'Experience', 'Place ID', 'Robux', 'USD'];
+  const COLUMNS = ['Date', 'Time', 'Type', 'Pending', 'Source', 'Source Type', 'Source ID', 'Item', 'Item Type', 'Item ID', 'Experience', 'Place ID', 'Robux'];
+  const SAVED = 2;
   const VERBS = { Sale: LT('Sold {item}'), Purchase: LT('Purchased {item}') };
   const THUMB_TYPES = { User: 'AvatarHeadShot', Group: 'GroupIcon', Asset: 'Asset', GamePass: 'GamePass', DeveloperProduct: 'DeveloperProduct', Bundle: 'BundleThumbnail' };
   const STATUSES = [['any', LT('All')], ['pending', LT('Pending')], ['completed', LT('Completed')]];
@@ -192,10 +193,16 @@
   function cacheFor(info) {
     if (caches.has(info.key)) return caches.get(info.key);
     const me = document.querySelector('meta[name="user-data"]')?.dataset.userid || '';
-    const c = { base: info.base, dbKey: `${me}|${info.key}`, rows: [], ids: new Map(), headCursor: '', headDone: false, tail: '', done: false, failed: false, busy: null, phase: null, hadSaved: false, rescan: false, saveTimer: null };
+    const c = { base: info.base, dbKey: `${me}|${info.key}`, rows: [], ids: new Map(), headCursor: '', headDone: false, tail: '', done: false, failed: false, busy: null, phase: null, hadSaved: false, rescan: false, saveTimer: null, old: null, edge: 0 };
     c.loaded = dbGet(c.dbKey).then((saved) => {
       if (!saved || !Array.isArray(saved.rows) || !saved.rows.length) return;
+      if (saved.v !== SAVED) {
+        c.old = saved.rows;
+        return;
+      }
       c.rows = saved.rows;
+      c.old = saved.old || null;
+      c.edge = saved.edge || 0;
       for (const x of c.rows) c.ids.set(x.uid, x);
       c.tail = saved.tail || '';
       c.done = !!saved.done;
@@ -207,7 +214,22 @@
 
   function saveSoon(c) {
     clearTimeout(c.saveTimer);
-    c.saveTimer = setTimeout(() => dbPut(c.dbKey, { rows: c.rows, tail: c.tail, done: c.done, at: Date.now() }), 2500);
+    c.saveTimer = setTimeout(() => {
+      if (c.hadSaved && !c.rescan && !c.headDone) return;
+      dbPut(c.dbKey, { v: SAVED, rows: c.rows, tail: c.tail, done: c.done, old: c.old, edge: c.edge, at: Date.now() });
+    }, 2500);
+  }
+
+  function known(c) {
+    return c.old ? c.rows.concat(c.old.filter(x => !c.ids.has(x.uid))) : c.rows;
+  }
+
+  function absorb(c) {
+    if (!c.old) return;
+    const all = known(c);
+    c.old = null;
+    for (const x of all) c.ids.set(x.uid, x);
+    c.rows = all.sort((a, b) => b._t - a._t);
   }
 
   function merge(c, list) {
@@ -285,6 +307,11 @@
           c.failed = true;
           c.failStatus = status;
           c.failPhase = phase;
+          if (status >= 500 && c.old && c.rows.length) {
+            c.edge = c.rows[c.rows.length - 1]._t;
+            absorb(c);
+            saveSoon(c);
+          }
           break;
         }
         const next = data.nextPageCursor || '';
@@ -307,6 +334,12 @@
         } else {
           c.tail = next;
           if (!next) c.done = true;
+        }
+        if (c.done) {
+          absorb(c);
+          c.edge = 0;
+        } else if (c.edge && (fresh || phase === 'deep')) {
+          for (const x of data.data) c.edge = Math.min(c.edge, Date.parse(x.created) || c.edge);
         }
         saveSoon(c);
         onPage && onPage();
@@ -351,7 +384,7 @@
   }
 
   function toCsv(rows, rate) {
-    const lines = [COLUMNS.join(',')];
+    const lines = [[...COLUMNS, cash().code].join(',')];
     for (const x of rows) {
       const d = new Date(x.created);
       const ok = !Number.isNaN(d.getTime());
@@ -408,7 +441,8 @@
     await c.loaded;
     progress();
     await pump(c, s, () => true, progress);
-    s.stopped = wasStopped;
+    const partial = !c.done || !c.headDone;
+    s.stopped = s.stopped || wasStopped;
     if (st !== s) return;
     const rows = filter ? c.rows.filter(x => matches(filter, x)) : c.rows;
     if (rows.length) {
@@ -419,6 +453,7 @@
       ? lt('Couldn’t export right now. Try again in a minute.')
       : c.failed
         ? ltn(c.rows.length, 'Roblox stopped answering at {n} row. The file has those.', 'Roblox stopped answering at {n} rows. The file has those.', { n: formatNumber(c.rows.length) })
+        : partial ? ltn(c.rows.length, 'Stopped at {n} row. The file has those.', 'Stopped at {n} rows. The file has those.', { n: formatNumber(c.rows.length) })
         : filter ? ltn(rows.length, '{n} row matching exported', '{n} rows matching exported', { n: formatNumber(rows.length) }) : ltn(rows.length, '{n} row exported', '{n} rows exported', { n: formatNumber(rows.length) });
     note.classList.toggle('text-error', !c.rows.length || c.failed);
     btn.classList.remove('routility-pending');
@@ -455,48 +490,8 @@
   }
 
   function statusDropdown(s) {
-    const group = el('div', 'input-group-btn dropdown btn-group');
-    const btn = el('button', 'input-dropdown-btn dropdown-toggle btn btn-default');
-    btn.type = 'button';
-    btn.setAttribute('aria-haspopup', 'true');
-    btn.setAttribute('aria-expanded', 'false');
-    const label = el('span', 'rbx-selection-label', lt('All'));
-    btn.append(label, el('span', 'icon-down-16x16'));
-    const menu = el('ul', 'dropdown-menu');
-    menu.setAttribute('role', 'menu');
-    const close = () => {
-      group.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    };
-    for (const [value, text] of STATUSES) {
-      const li = el('li', value === 'any' ? 'active' : '');
-      li.setAttribute('role', 'presentation');
-      const a = el('a', null, lt(text));
-      a.href = '#';
-      a.setAttribute('role', 'menuitem');
-      a.tabIndex = -1;
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        s.status = value;
-        label.textContent = lt(text);
-        menu.querySelectorAll('li').forEach(n => n.classList.toggle('active', n === li));
-        close();
-      });
-      li.appendChild(a);
-      menu.appendChild(li);
-    }
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = !group.classList.contains('open');
-      document.querySelectorAll('.routility-tx-filters .btn-group.open').forEach(g => g.classList.remove('open'));
-      group.classList.toggle('open', open);
-      btn.setAttribute('aria-expanded', String(open));
-    });
-    s.closeMenus = close;
-    group.append(btn, menu);
-    s.statusLabel = label;
-    s.statusMenu = menu;
-    return group;
+    s.statusDrop = dropdown(STATUSES.map(([value, label]) => ({ value, label: lt(label) })), s.status, (v) => { s.status = v; });
+    return s.statusDrop;
   }
 
   function placeFilters(s, bar) {
@@ -532,8 +527,7 @@
       clear.disabled = false;
     }
     const chosen = STATUSES.find(x => x[0] === s.status) || STATUSES[0];
-    s.statusLabel.textContent = lt(chosen[1]);
-    s.statusMenu.querySelectorAll('li').forEach((n, i) => n.classList.toggle('active', STATUSES[i][0] === chosen[0]));
+    s.statusDrop.setValue(chosen[0]);
     const num = (i) => {
       const t = i.value.replace(/[^\d]/g, '');
       return t ? Number(t) : null;
@@ -558,8 +552,7 @@
       source.value = '';
       item.value = '';
       s.status = 'any';
-      s.statusLabel.textContent = lt('All');
-      s.statusMenu.querySelectorAll('li').forEach((n, i) => n.classList.toggle('active', i === 0));
+      s.statusDrop.setValue('any');
       clearFilter(s);
     });
   }
@@ -639,6 +632,10 @@
 
   function setThumb(box, url) {
     box.classList.remove('shimmer');
+    if (url === 'blocked') {
+      box.classList.add('icon-blocked');
+      return;
+    }
     if (box.querySelector('img')) return;
     const img = el('img');
     img.src = url;
@@ -649,10 +646,12 @@
   async function loadThumbs(s) {
     const boxes = [...document.querySelectorAll('.routility-tx-row [data-rt-thumb]')].filter(b => !b.querySelector('img'));
     const want = [...new Set(boxes.map(b => b.dataset.rtThumb))].filter(k => !thumbs.has(k));
+    const more = want.length > 100;
+    want.length = Math.min(want.length, 100);
     for (const b of boxes) if (thumbs.get(b.dataset.rtThumb)) setThumb(b, thumbs.get(b.dataset.rtThumb));
     if (!want.length) return;
     want.forEach(k => thumbs.set(k, null));
-    const body = want.slice(0, 100).map((k, i) => {
+    const body = want.map((k, i) => {
       const [type, id] = k.split(':');
       return { requestId: String(i), type, targetId: Number(id), size: type === 'GroupIcon' ? '150x150' : type === 'AvatarHeadShot' ? '48x48' : '150x150', format: 'webp' };
     });
@@ -662,12 +661,14 @@
       const k = want[Number(d.requestId)];
       if (d.state === 'Completed' && d.imageUrl) thumbs.set(k, d.imageUrl);
       else if (d.state === 'Pending') retry.push(k);
+      else thumbs.set(k, d.imageUrl || 'blocked');
     }
     retry.forEach(k => thumbs.delete(k));
     if (!res) want.forEach(k => thumbs.delete(k));
     if (st !== s) return;
     for (const b of document.querySelectorAll('.routility-tx-row [data-rt-thumb]')) if (thumbs.get(b.dataset.rtThumb)) setThumb(b, thumbs.get(b.dataset.rtThumb));
-    if (retry.length) setTimeout(() => { if (st === s) loadThumbs(s); }, 2000);
+    if (more && res) loadThumbs(s);
+    else if (retry.length) setTimeout(() => { if (st === s) loadThumbs(s); }, 2000);
   }
 
   function rowFor(x) {
@@ -834,7 +835,7 @@
         ? lt('{found} in your saved {type} (back to {date}). Checking which pending ones have completed…', vars)
         : lt('{found} in your saved {type} (back to {date}). Checking for new ones since your last visit…', vars);
       action = [lt('Stop'), () => { s.stopped = true; render(s); }];
-    } else if (c.done && !c.busy) text = lt('{found} in all {total} {type}.', vars);
+    } else if (c.done && c.headDone && !c.busy) text = lt('{found} in all {total} {type}.', vars);
     else if (c.failed) {
       text = back ? lt('Roblox stopped answering. {found} in the {total} most recent (back to {date}).', vars) : lt('Roblox stopped answering. {found} in the {total} most recent.', vars);
       action = [lt('Try Again'), () => { c.failed = false; s.stopped = false; fill(s); }];
@@ -847,7 +848,7 @@
     } else if (searching) {
       text = back ? lt('Searching… {found} so far in the {total} most recent (back to {date}). Roblox only sends about 500 a minute, so older ones take a while.', vars) : lt('Searching… {found} so far in the {total} most recent. Roblox only sends about 500 a minute, so older ones take a while.', vars);
       action = [lt('Stop'), () => { s.stopped = true; render(s); }];
-    } else if (c.done) text = lt('{found} in all {total} {type}.', vars);
+    } else if (c.done && c.headDone) text = lt('{found} in all {total} {type}.', vars);
     else text = back ? lt('{found} in the {total} most recent (back to {date}). The next page searches further back.', vars) : lt('{found} in the {total} most recent. The next page searches further back.', vars);
     line.textContent = '';
     line.hidden = false;
@@ -909,15 +910,12 @@
     if (!s.usd && !s.exportOn && !s.filtersOn && !s.gross) return;
     s.observer = new MutationObserver(onFrame(() => tick(s)));
     s.observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true, characterData: true });
-    s.outside = (e) => { if (!e.target.closest || !e.target.closest('.routility-tx-filters .btn-group')) s.closeMenus && s.closeMenus(); };
-    document.addEventListener('click', s.outside);
     tick(s);
   }
 
   function teardown() {
     if (!st) return;
     st.observer?.disconnect();
-    document.removeEventListener('click', st.outside);
     st = null;
     document.querySelectorAll('.routility-tx-usd, .routility-tx-gross, .routility-tx-net, .routility-tx-export-wrap, .routility-tx-filters, .routility-tx-status, .routility-tx-row, .routility-tx-pager').forEach(n => n.remove());
     document.querySelectorAll('.routility-tx-filtered').forEach(n => n.classList.remove('routility-tx-filtered'));
@@ -928,5 +926,5 @@
     return cacheFor({ base: `https://apis.roblox.com/transaction-records/v1/users/${me}/transactions?transactionType=Purchase&itemPricingType=PaidAndLimited&limit=100`, key: 'Purchase|PaidAndLimited', type: 'Purchase' });
   }
 
-  window.RoUtilityTransactions = { setup, teardown, purchases, scan: pump };
+  window.RoUtilityTransactions = { setup, teardown, purchases, known, scan: pump };
 })();

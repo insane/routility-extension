@@ -41,8 +41,19 @@
     return null;
   }
 
+  async function look(url, init) {
+    try {
+      const r = await fetch(url, { credentials: 'include', ...init });
+      if (r.status === 400 || r.status === 404) return null;
+      return r.ok ? await r.json() : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
   async function shareUser(code) {
     const res = await fetchCsrf('https://apis.roblox.com/sharelinks/v1/resolve-link', { linkId: code, linkType: 'Profile' });
+    if (res === undefined) return undefined;
     const id = res && (res.profileLinkResolutionResponseData?.userId || res.profileLinkResolutionResponseData?.profileId);
     return id ? String(id) : null;
   }
@@ -54,21 +65,24 @@
         const r = await fetch(url, { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json', 'x-csrf-token': csrf }, body: JSON.stringify(body) });
         const t = r.headers.get('x-csrf-token');
         if (r.status === 403 && t && t !== csrf) { csrf = t; continue; }
-        return r.ok ? await r.json() : null;
+        if (r.status === 400 || r.status === 404) return null;
+        return r.ok ? await r.json() : undefined;
       } catch {
-        return null;
+        return undefined;
       }
     }
-    return null;
+    return undefined;
   }
 
   async function byId(id) {
-    const d = await json(`https://users.roblox.com/v1/users/${id}`);
+    const d = await look(`https://users.roblox.com/v1/users/${id}`);
+    if (d === undefined) return undefined;
     return d && d.id ? { id: String(d.id), name: d.name, display: d.displayName || d.name, banned: !!d.isBanned } : null;
   }
 
   async function byName(name) {
-    const d = await json('https://users.roblox.com/v1/usernames/users', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ usernames: [name], excludeBannedUsers: false }) });
+    const d = await look('https://users.roblox.com/v1/usernames/users', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ usernames: [name], excludeBannedUsers: false }) });
+    if (d === undefined) return undefined;
     const u = d && d.data && d.data[0];
     return u ? { id: String(u.id), name: u.name, display: u.displayName || u.name } : null;
   }
@@ -76,11 +90,14 @@
   async function resolve(q) {
     if (q.share) {
       const id = await shareUser(q.share);
-      return id ? byId(id) : null;
+      return id ? byId(id) : id;
     }
     if (q.id) {
-      const u = q.name ? (await byName(q.name)) : null;
-      return u || byId(q.id);
+      if (!q.name) return byId(q.id);
+      const [named, numbered] = await Promise.all([byName(q.name), byId(q.id)]);
+      if (named === undefined || numbered === undefined) return undefined;
+      if (named && numbered && named.id !== numbered.id) return { both: [numbered, named] };
+      return numbered || named;
     }
     return byName(q.name);
   }
@@ -145,6 +162,17 @@
     s.field.classList.toggle('routility-qt-bad', !!msg);
   }
 
+  async function showBoth(list) {
+    const mine = s;
+    const fill = faces => mine.both.replaceChildren(...list.map(u => chip({ ...u, display: '@' + u.name }, faces[u.id], u)));
+    fill({});
+    mine.bothBox.hidden = false;
+    mine.both.firstChild.focus();
+    const faces = await request({ type: 'getHeadshots', ids: list.map(u => u.id) }).catch(() => null);
+    if (s !== mine || mine.bothBox.hidden || !faces) return;
+    [...mine.both.querySelectorAll('img')].forEach((img, i) => { if (faces[list[i].id]) img.src = faces[list[i].id]; });
+  }
+
   function busy(b) {
     if (!s) return;
     s.busy = b;
@@ -168,6 +196,17 @@
       setError('');
       u = await resolve(q);
       if (s !== mine) return;
+      if (u === undefined) {
+        busy(false);
+        setError(lt('Couldn’t check right now. Try again in a moment.'));
+        s.input.focus();
+        return;
+      }
+      if (u && u.both) {
+        busy(false);
+        showBoth(u.both);
+        return;
+      }
       if (!u) {
         busy(false);
         setError(lt('No one goes by that name.'));
@@ -199,7 +238,7 @@
     location.href = `/users/${u.id}/trade`;
   }
 
-  function chip(u, face) {
+  function chip(u, face, target = u) {
     const b = el('button', 'foundation-web-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center stroke-none select-none radius-circle text-label-medium bg-action-standard content-action-standard height-800 gap-xsmall routility-qt-chip');
     b.type = 'button';
     b.title = '@' + u.name;
@@ -209,7 +248,7 @@
     img.alt = '';
     if (face) img.src = face;
     b.append(layer, img, el('span', 'text-truncate-end text-no-wrap', u.display || u.name));
-    b.addEventListener('click', () => submit(u));
+    b.addEventListener('click', () => submit(target));
     return b;
   }
 
@@ -261,7 +300,11 @@
     recentBox.hidden = true;
     const chips = el('div', 'flex flex-wrap gap-xsmall');
     recentBox.append(el('span', 'text-label-medium content-muted', lt('Recent')), chips);
-    body.append(row, error, recentBox);
+    const bothBox = el('div', 'flex flex-col gap-xsmall padding-top-small');
+    bothBox.hidden = true;
+    const both = el('div', 'flex flex-wrap gap-xsmall');
+    bothBox.append(el('span', 'text-label-medium content-muted', lt('That number matches two people. Pick the one you mean.')), both);
+    body.append(row, error, bothBox, recentBox);
     dialog.append(head, body);
     overlay.appendChild(dialog);
     const onKey = (e) => {
@@ -277,12 +320,15 @@
         submit();
       }
     });
-    input.addEventListener('input', () => setError(''));
+    input.addEventListener('input', () => {
+      setError('');
+      bothBox.hidden = true;
+    });
     go.addEventListener('click', () => submit());
     x.addEventListener('click', close);
     overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) close(); });
     document.addEventListener('keydown', onKey, true);
-    s = { overlay, input, field, go, error, recent: recentBox, chips, onKey, busy: false };
+    s = { overlay, input, field, go, error, recent: recentBox, chips, both, bothBox, onKey, busy: false };
     document.body.appendChild(overlay);
     input.focus();
     fillRecent();

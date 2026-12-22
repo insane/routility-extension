@@ -3,7 +3,6 @@
 
   const { el, onFrame, formatNumber, dropdown, json, chunks } = window.RoUtilityUI;
   const { lt, LT } = window.RoUtilityI18n;
-  const TTL = 10 * 60 * 1000;
   const PAGE = 25;
   const SORTS = [
     { value: 'default', label: LT('Default Order') },
@@ -21,15 +20,7 @@
   const DIFFICULTY = [[90, LT('Freebie')], [80, LT('Cakewalk')], [50, LT('Easy')], [30, LT('Moderate')], [20, LT('Challenging')], [10, LT('Hard')], [5, LT('Extreme')], [1, LT('Insane')], [0, LT('Impossible')]];
   let state = null;
 
-  function cacheKey(universeId, me) {
-    return `routilityBadges2:${me}:${universeId}`;
-  }
-
   async function load(universeId, me) {
-    try {
-      const hit = JSON.parse(sessionStorage.getItem(cacheKey(universeId, me)) || 'null');
-      if (hit && Date.now() - hit.at < TTL) return hit;
-    } catch {}
     const ids = [];
     const list = [];
     let cursor = '';
@@ -49,9 +40,7 @@
     const pages = await Promise.all(chunks(ids, 100).map(part => json(`https://badges.roblox.com/v1/users/${me}/badges/awarded-dates?badgeIds=${part.join(',')}`)));
     if (pages.some(data => !data)) return null;
     for (const data of pages) for (const a of data.data || []) earned[String(a.badgeId)] = a.awardedDate;
-    const result = { at: Date.now(), total: ids.length, earned, list };
-    try { sessionStorage.setItem(cacheKey(universeId, me), JSON.stringify(result)); } catch {}
-    return result;
+    return { total: ids.length, earned, list };
   }
 
   function date(iso) {

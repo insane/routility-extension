@@ -37,6 +37,32 @@
     return { ids: ids.filter(id => Number(id) > 0), exact: true };
   }
 
+  function rowTrade(row) {
+    const at = Object.keys(row).find(k => k.startsWith('__reactFiber'));
+    const own = at ? row[at] : null;
+    for (const f of [own, own && own.return]) {
+      const t = f && f.memoizedProps && f.memoizedProps.trade;
+      if (!t || typeof t !== 'object') continue;
+      const safe = Number.isSafeInteger(t.id) ? String(t.id) : /^\d+$/.test(typeof t.id === 'string' ? t.id : '') ? t.id : '';
+      const key = /^\d+$/.test(String(f.key ?? '')) ? String(f.key) : '';
+      if (key && safe && key !== safe) return null;
+      const id = key || safe;
+      if (!id) return null;
+      const u = t.user || {};
+      return { id, names: [u.displayName, u.name].filter(Boolean), created: t.created, expiration: t.expiration, active: !!t.isActive };
+    }
+    return null;
+  }
+
+  document.addEventListener('routility-trade-rows', (e) => {
+    const rows = e.target instanceof HTMLElement ? [e.target] : document.querySelectorAll('.trade-row');
+    for (const row of rows) {
+      const t = rowTrade(row);
+      if (t) row.dataset.rtTrade = JSON.stringify(t);
+      else delete row.dataset.rtTrade;
+    }
+  }, true);
+
   document.addEventListener('mouseover', (e) => {
     const card = e.target && e.target.closest ? e.target.closest(CARD) : null;
     if (!card) return;

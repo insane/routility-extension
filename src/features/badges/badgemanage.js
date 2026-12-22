@@ -20,15 +20,27 @@
   }
 
   async function getJson(url) {
-    try {
-      const r = await fetch(url, { credentials: 'include' });
-      return r.ok ? await r.json() : null;
-    } catch {
-      return null;
+    for (let i = 0; i < 4; i++) {
+      try {
+        const r = await fetch(url, { credentials: 'include' });
+        if (r.status === 429) {
+          await pause(2000 * (i + 1));
+          continue;
+        }
+        return r.ok ? await r.json() : null;
+      } catch {
+        await pause(1000);
+      }
     }
+    return null;
   }
 
-  async function removeBadge(id) {
+  async function rest(ms, halted) {
+    for (let left = ms; left > 0 && !halted(); left -= 250) await pause(Math.min(250, left));
+  }
+
+  async function removeBadge(id, halted) {
+    let limited = false;
     for (let i = 0; i < 4; i++) {
       try {
         const r = await fetch(`https://badges.roblox.com/v1/user/badges/${id}`, { method: 'DELETE', credentials: 'include', headers: csrf ? { 'x-csrf-token': csrf } : {} });
@@ -37,15 +49,18 @@
           continue;
         }
         if (r.status === 429) {
-          await pause(3000 * (i + 1));
+          limited = true;
+          await rest(3000 * (i + 1), halted);
+          if (halted()) return 'limited';
           continue;
         }
-        return r.ok;
+        return r.ok ? 'ok' : 'fail';
       } catch {
+        limited = false;
         await pause(1000);
       }
     }
-    return false;
+    return limited ? 'limited' : 'fail';
   }
 
   function toggle(label, checked, onChange) {
@@ -167,6 +182,8 @@
     const remove = el('button', 'btn-alert-md btn-min-width routility-cm-leave', lt('Delete Selected'));
     remove.type = 'button';
     remove.disabled = true;
+    const stop = el('button', 'btn-secondary-md routility-cm-stop', lt('Stop'));
+    stop.type = 'button';
     foot.append(selInfo, remove);
 
     modal.append(head, autoRow(), tools, body, foot);
@@ -177,8 +194,17 @@
 
     let busy = false;
     let removedAny = false;
+    let stopped = false;
+    let armedAt = 0;
+    const halt = () => {
+      stopped = true;
+      stop.disabled = true;
+      stop.textContent = lt('Stopping');
+    };
+    stop.addEventListener('click', halt);
+    const halted = () => stopped || !backdrop.isConnected;
     const shut = () => {
-      if (busy) return;
+      if (busy) return halt();
       backdrop.remove();
       document.documentElement.classList.remove('routility-modal-open');
       document.removeEventListener('keydown', onKey, true);
@@ -186,6 +212,7 @@
       if (removedAny) location.reload();
     };
     const onKey = (e) => {
+      if (!backdrop.isConnected) return document.removeEventListener('keydown', onKey, true);
       if (e.key !== 'Escape') return;
       if (modal.querySelector('.dropdown-menu[style*="block"]')) return;
       e.stopPropagation();
@@ -217,7 +244,7 @@
     const gameName = b => places.get(b.place) || '';
     const paintFoot = () => {
       const n = selected.size;
-      count.textContent = loading ? '' : ltn(badges.length, '{n} badge', '{n} badges', { n: formatNumber(badges.length) });
+      count.textContent = loading ? '' : ltn(badges.length, '{n} badge', '{n} badges', { n: formatNumber(badges.length) + (loadFailed && badges.length ? '+' : '') });
       selInfo.textContent = note || (n ? lt('{n} selected', { n: formatNumber(n) }) : lt('Select badges to delete them'));
       selInfo.classList.toggle('routility-cm-note-bad', !!note && failed.size > 0);
       remove.disabled = !n || busy;
@@ -305,9 +332,17 @@
       list.querySelectorAll(':scope > .routility-cm-row-sk, :scope > .routility-cm-empty').forEach(n => n.remove());
       sentinel = null;
       seen.disconnect();
-      if (!shown.length && !loading) {
+      if (loadFailed && !loading) {
+        const li = el('li', 'routility-cm-empty text-body-medium content-muted' + (badges.length ? ' routility-cm-partial' : ''), badges.length ? lt('Some badges didn’t load.') : lt('Couldn’t load your badges right now. Try again in a minute.'));
+        const again = el('button', 'btn-control-sm routility-ff-retry', lt('Try Again'));
+        again.type = 'button';
+        again.disabled = busy;
+        again.addEventListener('click', () => { if (!busy && !loading) load(); });
+        li.appendChild(again);
+        list.prepend(li);
+      } else if (!shown.length && !loading) {
         const q = search.value.trim();
-        list.appendChild(el('li', 'routility-cm-empty text-body-medium content-muted', loadFailed && !badges.length ? lt('Couldn’t load your badges right now. Try again in a minute.') : !badges.length ? lt('You don’t have any badges yet.') : q ? lt('No badges match your search.') : lt('No badges match this filter.')));
+        list.appendChild(el('li', 'routility-cm-empty text-body-medium content-muted', !badges.length ? lt('You don’t have any badges yet.') : q ? lt('No badges match your search.') : lt('No badges match this filter.')));
       }
       if (shown.length > drawn) {
         sentinel = el('li', 'routility-cm-row routility-cm-row-sk');
@@ -386,26 +421,38 @@
       refreshChecks();
       paintFoot();
     });
-    remove.addEventListener('click', async () => {
+    remove.addEventListener('click', async (e) => {
       if (!selected.size || busy) return;
       if (!confirm) {
         confirm = true;
+        armedAt = Date.now();
         paintFoot();
         clearTimeout(confirmTimer);
         confirmTimer = setTimeout(() => { confirm = false; paintFoot(); }, 4000);
         return;
       }
+      if (e.detail > 1 || Date.now() - armedAt < 600) return;
       clearTimeout(confirmTimer);
       confirm = false;
       busy = true;
+      stopped = false;
+      stop.disabled = false;
+      stop.textContent = lt('Stop');
+      remove.before(stop);
+      stop.focus({ preventScroll: true });
       note = '';
       failed.clear();
       const queue = [...selected];
       const gone = new Set();
       refreshChecks();
-      for (let i = 0; i < queue.length; i++) {
+      let i = 0;
+      let streak = 0;
+      for (; i < queue.length && !halted() && streak < 3; i++) {
         remove.textContent = lt('Deleting {done} of {total}', { done: formatNumber(i + 1), total: formatNumber(queue.length) });
-        if (await removeBadge(queue[i])) gone.add(queue[i]);
+        const res = await removeBadge(queue[i], halted);
+        if (res === 'limited' && halted()) break;
+        streak = res === 'limited' ? streak + 1 : 0;
+        if (res === 'ok') gone.add(queue[i]);
         else failed.add(queue[i]);
         await pause(350);
       }
@@ -413,11 +460,16 @@
       for (const id of gone) selected.delete(id);
       if (gone.size) removedAny = true;
       busy = false;
+      const early = i < queue.length;
+      if (document.activeElement === stop || document.activeElement === document.body) close.focus({ preventScroll: true });
+      stop.remove();
       note = failed.size ? lt('Deleted {n}, {failed} didn’t work. They’re still selected, try again.', { n: formatNumber(gone.size), failed: formatNumber(failed.size) }) : ltn(gone.size, 'Deleted {n} badge.', 'Deleted {n} badges.', { n: formatNumber(gone.size) });
+      if (streak >= 3) note = lt('Stopped because Roblox is limiting requests. Try again in a few minutes.') + ' ' + note;
+      else if (early) note = lt('Stopped.') + ' ' + note;
       paintGames();
       const top = body.scrollTop;
       version++;
-      paint();
+      paint(true);
       body.scrollTop = top;
     });
     paint();
@@ -441,34 +493,40 @@
     };
 
     let cursor = '';
-    for (let page = 0; page < 200 && backdrop.isConnected; page++) {
-      const d = await getJson(`https://badges.roblox.com/v1/users/${me}/badges?limit=100&sortOrder=Desc${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);
-      if (!d || !Array.isArray(d.data)) {
-        loadFailed = true;
-        break;
-      }
-      const fresh = new Set();
-      for (const b of d.data) {
-        const place = b.awarder && b.awarder.type === 'Place' ? String(b.awarder.id) : '';
-        badges.push({ id: String(b.id), name: b.displayName || b.name || '', rate: Number(b.statistics && b.statistics.winRatePercentage) || 0, place });
-        if (place && !places.has(place)) {
-          places.set(place, '');
-          fresh.add(place);
+    const load = async () => {
+      loading = true;
+      loadFailed = false;
+      paint(true);
+      for (let page = 0; page < 200 && backdrop.isConnected; page++) {
+        const d = await getJson(`https://badges.roblox.com/v1/users/${me}/badges?limit=100&sortOrder=Desc${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);
+        if (!d || !Array.isArray(d.data)) {
+          loadFailed = true;
+          break;
         }
+        const fresh = new Set();
+        for (const b of d.data) {
+          const place = b.awarder && b.awarder.type === 'Place' ? String(b.awarder.id) : '';
+          badges.push({ id: String(b.id), name: b.displayName || b.name || '', rate: Number(b.statistics && b.statistics.winRatePercentage) || 0, place });
+          if (place && !places.has(place)) {
+            places.set(place, '');
+            fresh.add(place);
+          }
+        }
+        nameQueue.push(...fresh);
+        nameGames();
+        if (page === 0 || page % 3 === 0) {
+          paintGames();
+          paint(true);
+        }
+        cursor = d.nextPageCursor || '';
+        if (!cursor) break;
       }
-      nameQueue.push(...fresh);
-      nameGames();
-      if (page === 0 || page % 3 === 0) {
-        paintGames();
-        paint(true);
-      }
-      cursor = d.nextPageCursor || '';
-      if (!cursor) break;
-    }
-    loading = false;
-    if (!backdrop.isConnected) return;
-    paintGames();
-    paint(true);
+      loading = false;
+      if (!backdrop.isConnected) return;
+      paintGames();
+      paint(true);
+    };
+    load();
   }
 
   function place() {

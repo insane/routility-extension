@@ -4,6 +4,23 @@
   const RELOADS = new Set(['FriendshipRequested', 'FriendshipDeclined', 'FriendshipCreated']);
   const onRequests = () => /^#!\/friend-requests\b/.test(location.hash || '');
   const told = new WeakSet();
+  const held = new Map();
+  let refillUntil = 0;
+
+  function replay() {
+    const list = [...held.values()];
+    held.clear();
+    refillUntil = 0;
+    for (const run of list) {
+      try { run(); } catch {}
+    }
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.source !== window || e.origin !== location.origin || !e.data || e.data.type !== 'routility-friend-refill' || !onRequests()) return;
+    if (held.size) replay();
+    else refillUntil = Date.now() + 10000;
+  });
   const fromFriendsPage = () => /-Friends\.js/.test(new Error().stack || '');
 
   function wrapClient(client) {
@@ -20,6 +37,10 @@
             told.add(event);
             window.postMessage({ type: 'routility-friend-request' }, location.origin);
           }
+          if (event.Type !== 'FriendshipRequested') {
+            held.set(own, () => handler.apply(this, arguments));
+            if (Date.now() < refillUntil) replay();
+          }
           return;
         }
         return handler.apply(this, arguments);
@@ -30,6 +51,7 @@
     if (typeof unsubscribe === 'function') {
       client.Unsubscribe = function (name, handler) {
         const own = wrapped.get(handler);
+        held.delete(own);
         return own ? unsubscribe.call(this, name, own) : unsubscribe.apply(this, arguments);
       };
     }

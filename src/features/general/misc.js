@@ -54,10 +54,8 @@
   let menuObserver = null;
 
   function addMenuItem() {
-    const menu = document.querySelector('[role="dialog"][aria-label="Settings"] .nav-foundation-menu');
-    if (!menu || menu.querySelector('.routility-menu-link')) return;
-    const settingsItem = [...menu.querySelectorAll('a[role="menuitem"]')].find(a => /\/my\/account\/?$/.test(a.getAttribute('href') || ''));
-    if (!settingsItem) return;
+    const settingsItem = [...document.querySelectorAll('[role="dialog"] .nav-foundation-menu a[role="menuitem"]')].find(a => /\/my\/account\/?$/.test(a.getAttribute('href') || ''));
+    if (!settingsItem || settingsItem.closest('.nav-foundation-menu').querySelector('.routility-menu-link')) return;
     const item = settingsItem.cloneNode(true);
     item.classList.add('routility-injected', 'routility-menu-link');
     item.href = 'https://www.roblox.com/my/account#!/routility';
@@ -614,11 +612,16 @@
     try { return localStorage.getItem(PS_KEY) === '1'; } catch { return false; }
   }
 
+  function taggedServers() {
+    const tagged = document.querySelectorAll('#running-game-instances-container [data-routility-sv="private"]');
+    return tagged.length === 1 ? tagged[0].querySelector('h3') : null;
+  }
+
   function privateServers() {
     const s = page;
     const place = () => {
       if (page !== s) return;
-      const h3 = [...document.querySelectorAll('#running-game-instances-container h3')].find(h => h.textContent.trim() === 'Your private servers');
+      const h3 = [...document.querySelectorAll('#running-game-instances-container h3')].find(h => h.textContent.trim() === 'Your private servers') || taggedServers();
       if (!h3) return;
       const head = h3.parentElement;
       const section = head.parentElement;
@@ -642,7 +645,7 @@
       btn.setAttribute('aria-expanded', String(!hidden));
     };
     s.observer = new MutationObserver(onFrame(place));
-    s.observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true });
+    s.observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-routility-sv'] });
     place();
   }
 
@@ -912,7 +915,7 @@
     const resync = async () => {
       const fresh = await fetch(QS_URL + '/settings-and-options', { credentials: 'include' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
       if (!fresh) return;
-      qsData = fresh;
+      qsData = Object.assign({}, qsData, fresh);
       for (const c of controls) {
         const d = fresh[c.key];
         if (!d || !d.currentValue) continue;
@@ -929,6 +932,7 @@
         row.classList.remove('routility-quick-bad');
         row.classList.add('routility-quick-busy');
         let ok = true;
+        let widened = '';
         const online = controls.find(c => c.key === 'whoCanSeeMyOnlineStatus');
         if (key === 'whoCanJoinMeInExperiences' && online) {
           const need = QS_ONLINE_RANK[QS_JOIN_RANK.indexOf(value)];
@@ -938,8 +942,9 @@
             orow?.classList.add('routility-quick-busy');
             ok = await qsSave('whoCanSeeMyOnlineStatus', need);
             if (ok) {
+              widened = online.saved;
               online.saved = need;
-              qsToast(lt('Also changed Online Status to {value} so those people can join you.', { value: qsLabel(need) }));
+              online.dd.setValue(need);
             }
             orow?.classList.remove('routility-quick-busy');
           }
@@ -947,21 +952,35 @@
         if (ok) ok = await qsSave(key, value);
         if (ok) {
           control.saved = value;
+          if (qsData && qsData[key]) qsData[key] = { ...qsData[key], currentValue: value };
+          if (widened) qsToast(lt('Also changed Online Status to {value} so those people can join you.', { value: qsLabel(online.saved) }));
           const join = key === 'whoCanSeeMyOnlineStatus' && QS_JOIN_FOR[value];
           const joins = controls.find(c => c.key === 'whoCanJoinMeInExperiences');
           if (join && joins && QS_JOIN_RANK.indexOf(joins.saved) < QS_JOIN_RANK.indexOf(join)) {
             joins.dd.closest('.routility-quick-row')?.classList.add('routility-quick-busy');
             if (await qsSave('whoCanJoinMeInExperiences', join)) {
               joins.saved = join;
+              joins.dd.setValue(join);
               qsToast(lt('Also changed Joins to {value} to match who can see you online.', { value: qsLabel(join) }));
             } else qsToast(lt('Couldn’t update Joins to match. Try changing it again.'), true);
             joins.dd.closest('.routility-quick-row')?.classList.remove('routility-quick-busy');
           }
           await resync();
         } else {
+          const noCheck = window.RoUtilityUI.checkMissing();
+          if (widened) {
+            const orow = online.dd.closest('.routility-quick-row');
+            orow?.classList.add('routility-quick-busy');
+            if (await qsSave('whoCanSeeMyOnlineStatus', widened)) {
+              online.saved = widened;
+              widened = '';
+            }
+            online.dd.setValue(online.saved);
+            orow?.classList.remove('routility-quick-busy');
+          }
           dd.setValue(control.saved);
           row.classList.add('routility-quick-bad');
-          qsToast(window.RoUtilityUI.checkMissing() ? lt('Roblox wants to check it’s you, but can’t show the check on this page. Change {setting} from Home instead.', { setting: lt(label) }) : lt('Couldn’t save {setting}. Roblox didn’t accept the change, try again.', { setting: lt(label) }), true);
+          qsToast(widened ? lt('Couldn’t save {setting}, but Online Status is now {value}. Change it back here if you don’t want that.', { setting: lt(label), value: qsLabel(online.saved) }) : noCheck ? lt('Roblox wants to check it’s you, but can’t show the check on this page. Change {setting} from Home instead.', { setting: lt(label) }) : lt('Couldn’t save {setting}. Roblox didn’t accept the change, try again.', { setting: lt(label) }), true);
         }
         row.classList.remove('routility-quick-busy');
         paintSum();
@@ -1129,6 +1148,7 @@
     const pages = first.totalPages || 1;
     for (let p = 0; p < pages && ids.length < limit; p++) {
       const page = p === 0 ? first : await pmGet(`${PM}?messageTab=Inbox&pageNumber=${p}&pageSize=20`);
+      if (!page) ids.partial = true;
       if (!page || !(page.collection || []).length) break;
       for (const m of page.collection || []) if (want(m)) ids.push(m.id);
       onPage(p + 1, pages);
@@ -1216,7 +1236,7 @@
       const done = ids && ids.length ? await pmApply('/mark-read', ids, (done, total) => lt('Reading {done} of {total}', { done, total }), read) : 0;
       pmBusy = false;
       archive.disabled = false;
-      const all = ids && done === ids.length;
+      const all = ids && !ids.partial && done === ids.length;
       label.textContent = all ? lt('All Read') : lt('Some Didn’t Work');
       read.disabled = all;
       if (all) { try { sessionStorage.setItem('routilityPmAllRead', String(Date.now())); } catch {} }
@@ -1247,7 +1267,10 @@
           lost = true;
           break;
         }
-        if (!ids.length) break;
+        if (!ids.length) {
+          if (ids.partial) ok = false;
+          break;
+        }
         ids.forEach(x => seen.add(x));
         const done = await pmApply('/archive', ids, (d, t) => (total ? lt('Archiving ({archived} done) {done} of {total}', { archived: formatNumber(total), done: d, total: t }) : lt('Archiving {done} of {total}', { done: d, total: t })), archive);
         total += done;
@@ -1286,7 +1309,7 @@
 
   function tagDevices() {
     if (RoUtilityPath() !== '/my/account' || document.querySelector('.routility-devices-list')) return;
-    const head = [...document.querySelectorAll('.text-title-large')].find(n => /^Devices where you/.test(n.textContent.trim()));
+    const head = document.querySelector('#session-management .text-title-large') || [...document.querySelectorAll('.text-title-large')].find(n => /^Devices where you/.test(n.textContent.trim()));
     head?.closest('ul')?.classList.add('routility-devices-list');
   }
 

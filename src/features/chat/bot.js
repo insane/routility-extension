@@ -33,7 +33,6 @@
   }
 
   async function loadItems() {
-    if (items) return items;
     const list = await window.RoUtilityUI.request({ type: 'calcItems' }, r => Array.isArray(r));
     const next = (list || []).map(i => ({ ...i, n: norm(i.name), a: norm(i.acr), f: norm(i.name).replace(FILLER, ' ').replace(/\s+/g, ' ').trim() }));
     if (next.length) items = next;
@@ -512,17 +511,17 @@
 
   let sayChain = Promise.resolve();
 
-  function botSay(list, quick) {
-    sayChain = sayChain.then(() => sayNow(list, quick)).catch(() => {});
+  function botSay(list, since) {
+    sayChain = sayChain.then(() => sayNow(list, since)).catch(() => {});
     return sayChain;
   }
 
-  async function sayNow(list, quick) {
+  async function sayNow(list, since) {
     for (const m of list) {
-      if (!quick) await wait(260);
+      if (!since) await wait(260);
       typing = true;
       render();
-      await wait(Math.min(1400, 650 + (m.text || '').length * 7 + (m.cards || []).length * 250));
+      await wait(since ? Math.max(0, 250 - (Date.now() - since)) : Math.min(1400, 650 + (m.text || '').length * 7 + (m.cards || []).length * 250));
       typing = false;
       const last = state.msgs[state.msgs.length - 1];
       if (last && last.from === 'bot' && last.text === m.text && Date.now() - last.t < 30000) { render(); continue; }
@@ -541,8 +540,13 @@
     save();
     const canned = CANNED[clean.toLowerCase()];
     sayChain = sayChain.then(async () => {
+      const since = Date.now();
+      typing = true;
+      render();
       const reply = canned ? canned() : await brain(clean).catch(() => [{ text: lt('Something went wrong on my end. Try that again in a moment.') }]);
-      await sayNow(reply);
+      typing = false;
+      if (!reply.length) return render();
+      await sayNow(reply, since);
     }).catch(() => {});
     return sayChain;
   }
@@ -703,7 +707,8 @@
     let picks = [];
     let mode = '';
     let active = 0;
-    const clear = () => { picks = []; mode = ''; active = 0; sug.textContent = ''; };
+    let moved = false;
+    const clear = () => { picks = []; mode = ''; active = 0; moved = false; sug.textContent = ''; };
     const mark = () => [...sug.children].forEach((b, i) => b.classList.toggle('routility-bot-suggest-on', i === active));
     const split = () => {
       const m = ta.value.match(/^(\/\S+\s+)([\s\S]*)$/);
@@ -764,18 +769,19 @@
       }
       mark();
     };
-    ta.addEventListener('focus', () => { loadItems(); loadFeatures(); });
+    ta.addEventListener('focus', () => { if (!items) loadItems(); loadFeatures(); });
     ta.addEventListener('input', () => { grow(); suggest(); });
     ta.addEventListener('blur', clear);
     ta.addEventListener('keydown', (e) => {
       e.stopPropagation();
       if (picks.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
         e.preventDefault();
+        moved = true;
         active = (active + (e.key === 'ArrowDown' ? 1 : -1) + picks.length) % picks.length;
         mark();
         return;
       }
-      if (picks.length && (e.key === 'Tab' || (e.key === 'Enter' && mode === 'cmd'))) { e.preventDefault(); accept(picks[active]); return; }
+      if (picks.length && (e.key === 'Tab' || (e.key === 'Enter' && !e.shiftKey && !e.isComposing && (mode === 'cmd' || moved)))) { e.preventDefault(); accept(picks[active]); return; }
       if (e.key === 'Escape' && picks.length) { e.preventDefault(); clear(); return; }
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
         e.preventDefault();
@@ -976,8 +982,6 @@
     return null;
   }
 
-  const history = new Map();
-
   function spark(id) {
     const box = el('div', 'routility-bot-spark routility-bot-spark-loading');
     const draw = (points) => {
@@ -1012,14 +1016,7 @@
       label.append(el('span', 'text-caption-small content-muted', lt('30 Days')), el('span', 'text-caption-small routility-bot-spark-pct', dir === 'flat' ? lt('Steady') : pctText(Math.round(change * 10) / 10)));
       box.append(label, svg);
     };
-    if (history.has(id)) draw(history.get(id));
-    else {
-      window.RoUtilityUI.request({ type: 'getHistory', id }, r => r && 'points' in r).then(r => {
-        const pts = (r && r.points) || [];
-        history.set(id, pts);
-        draw(pts);
-      });
-    }
+    window.RoUtilityUI.request({ type: 'getHistory', id }, r => r && 'points' in r).then(r => draw((r && r.points) || []));
     return box;
   }
 
@@ -1028,7 +1025,7 @@
       const next = { ...(st.routilitySettings || {}), [f.key]: on };
       chrome.storage.local.set({ routilitySettings: next }, () => {
         settings = next;
-        botSay([{ text: on ? lt('Done, {feature} is on. Reload the page to see it everywhere.', { feature: lt(f.title) }) : lt('Done, {feature} is off. Reload the page to see it everywhere.', { feature: lt(f.title) }), chips: [{ label: lt('Reload'), act: 'url', value: RoUtilityPath() + location.search + location.hash }] }]);
+        botSay([{ text: on ? lt('Done, {feature} is on. Reload the page to see it everywhere.', { feature: lt(f.title) }) : lt('Done, {feature} is off. Reload the page to see it everywhere.', { feature: lt(f.title) }), chips: [{ label: lt('Reload'), act: 'url', value: RoUtilityPath() + location.search + location.hash }] }], Date.now());
       });
     });
   }
@@ -1040,6 +1037,17 @@
     const b = el('div', 'react-chat-message-bubble react-chat-message-bubble-incoming flex items-center gap-xxsmall padding-x-medium padding-y-small routility-bot-typing');
     for (let k = 0; k < 3; k++) b.appendChild(el('span', 'inline-block size-[6px] radius-circle bg-system-neutral'));
     li.appendChild(b);
+    return li;
+  }
+
+  const bubbles = new WeakMap();
+
+  function bubbleFor(m, key) {
+    const hit = bubbles.get(m);
+    if (hit && hit.key === key) return hit.li;
+    const li = bubble(m);
+    li.addEventListener('animationend', (e) => { if (e.target === li) li.classList.remove('routility-bot-new'); });
+    bubbles.set(m, { li, key });
     return li;
   }
 
@@ -1078,8 +1086,9 @@
       const day = el('li', 'flex justify-center padding-x-medium');
       day.appendChild(el('span', 'text-caption-small content-muted text-center', lt('Only you can see this chat. Nothing is sent to Roblox.')));
       ul.appendChild(day);
-      state.msgs.forEach((m, n) => {
-        const li = bubble(m);
+      const key = (features ? 1 : 0) + ':' + (items ? 1 : 0) + ':' + JSON.stringify(settings);
+      state.msgs.forEach((m) => {
+        const li = bubbleFor(m, key);
         if (m.t > shown) li.classList.add('routility-bot-new');
         ul.appendChild(li);
       });
@@ -1131,8 +1140,10 @@
         const ours = state.msgs.length ? state.msgs[state.msgs.length - 1].t : 0;
         if (v.msgs && theirs !== ours && !typing) {
           Object.assign(state, { msgs: v.msgs, unread: v.unread });
-          if (v.msgs.some(m => m.cards && m.cards.length)) Promise.all([loadItems(), loadFeatures()]).then(render);
-          render();
+          const last = v.msgs[v.msgs.length - 1];
+          const cards = m => !!(m && m.cards && m.cards.length);
+          if (cards(last) || (!items && v.msgs.some(cards))) Promise.all([loadItems(), loadFeatures()]).then(render);
+          else render();
         }
       }
     });

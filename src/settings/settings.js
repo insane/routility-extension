@@ -152,25 +152,56 @@
     inner.classList.add('routility-select-current');
     show();
 
-    const close = () => {
+    const close = (refocus) => {
       if (!popover) return;
       popover.remove();
       popover = null;
       btn.setAttribute('aria-expanded', 'false');
       document.removeEventListener('mousedown', outside, true);
-      document.removeEventListener('keydown', esc, true);
+      document.removeEventListener('keydown', keys, true);
       window.removeEventListener('scroll', onScroll, true);
       window.removeEventListener('resize', place);
+      if (refocus === true) btn.focus({ preventScroll: true });
     };
     const place = () => {
       if (!popover) return;
       const r = btn.getBoundingClientRect();
+      const menu = popover.querySelector('.foundation-web-menu');
+      const at = menu ? menu.scrollTop : 0;
+      if (menu) menu.style.maxHeight = menu.style.overflowY = '';
       popover.style.cssText = `position: fixed; left: ${r.left}px; top: ${r.bottom + 4}px; min-width: ${r.width}px; width: max-content; max-width: calc(100vw - 16px); z-index: 1050;`;
       const w = popover.offsetWidth;
       if (w > r.width) popover.style.left = Math.max(8, r.right - w) + 'px';
+      if (!menu) return;
+      const below = innerHeight - r.bottom - 12;
+      const above = r.top - 12;
+      const up = popover.offsetHeight > below && above > below;
+      const extra = popover.offsetHeight - menu.offsetHeight;
+      const room = Math.max(120, Math.floor((up ? above : below) - extra));
+      if (menu.offsetHeight > room) {
+        menu.style.maxHeight = room + 'px';
+        menu.style.overflowY = 'auto';
+      }
+      if (up) popover.style.top = r.top - 4 - popover.offsetHeight + 'px';
+      menu.scrollTop = at;
     };
     const outside = (e) => { if (!popover.contains(e.target) && !btn.contains(e.target)) close(); };
-    const esc = (e) => { if (e.key === 'Escape') close(); };
+    const keys = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        close(true);
+      } else if (e.key === 'Tab') {
+        close(true);
+      } else if (/^(ArrowDown|ArrowUp|Home|End)$/.test(e.key)) {
+        e.preventDefault();
+        e.stopPropagation();
+        const list = [...popover.querySelectorAll('[role="option"]')];
+        const i = list.indexOf(document.activeElement);
+        const n = e.key === 'Home' ? 0 : e.key === 'End' ? list.length - 1 : e.key === 'ArrowDown' ? Math.min(list.length - 1, i + 1) : Math.max(0, i - 1);
+        list[n].focus();
+      }
+    };
     const onScroll = (e) => {
       if (!popover || (e.target instanceof Node && popover.contains(e.target))) return;
       const r = btn.getBoundingClientRect();
@@ -178,6 +209,12 @@
       place();
     };
 
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.addEventListener('keydown', (e) => {
+      if (popover || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+      e.preventDefault();
+      btn.click();
+    });
     btn.addEventListener('click', () => {
       if (popover) return close();
       popover = el('div', 'routility-popover');
@@ -190,6 +227,8 @@
       for (const opt of options) {
         const item = el('button', 'relative clip group/interactable focus-visible:outline-focus disabled:outline-none foundation-web-menu-item flex items-center content-default text-truncate-split focus-visible:hover:outline-none cursor-pointer stroke-none bg-none text-align-x-left width-full text-body-large padding-x-large padding-y-medium gap-x-large radius-medium');
         item.type = 'button';
+        item.tabIndex = -1;
+        item.setAttribute('role', 'option');
         item.setAttribute('aria-selected', String(opt.value === selected));
         item.setAttribute('data-state', opt.value === selected ? 'checked' : 'unchecked');
         item.appendChild(stateLayer());
@@ -200,7 +239,7 @@
         item.addEventListener('click', () => {
           selected = opt.value;
           show();
-          close();
+          close(true);
           onChange(opt.value);
         });
         group.appendChild(item);
@@ -212,9 +251,14 @@
       place();
       btn.setAttribute('aria-expanded', 'true');
       document.addEventListener('mousedown', outside, true);
-      document.addEventListener('keydown', esc, true);
+      document.addEventListener('keydown', keys, true);
       window.addEventListener('scroll', onScroll, true);
       window.addEventListener('resize', place);
+      const pick = popover.querySelector('[aria-selected="true"]') || popover.querySelector('[role="option"]');
+      if (pick) {
+        pick.focus({ preventScroll: true });
+        menu.scrollTop = pick.offsetTop - (menu.clientHeight - pick.offsetHeight) / 2;
+      }
     });
     return wrap;
   }
@@ -1171,7 +1215,7 @@
           { key: 'richSearch', title: LT('Extra Results in the Search Box'), desc: LT('Extra results at the top of the Roblox search box.') },
           { key: 'searchSlash', title: LT('Press / to Search'), desc: LT('Jump to the search box from anywhere on Roblox. Use the arrow keys to move through results.') },
         ] },
-        { title: LT('What Shows Up'), note: LT('Needs Rich Search Results'), rows: [
+        { title: LT('What Shows Up'), note: LT('Needs Extra Results in the Search Box'), rows: [
           { key: 'searchPeople', parent: 'richSearch', title: LT('People'), desc: LT('Matching players with their avatar and verified badge.') },
           { key: 'searchFriends', parent: 'richSearch', title: LT('Friends First'), desc: LT('Friends whose name contains what you type, shown first.') },
           { key: 'searchGames', parent: 'richSearch', title: LT('Top Game'), desc: LT('The best matching experience with its rating and players.') },
@@ -1212,7 +1256,7 @@
       groups: [
         { title: LT('Home'), rows: [
           { key: 'homeGreeting', title: LT('Classic Greeting'), desc: LT('“Hello, your name!” with your avatar at the top of Home, the way Roblox used to welcome you back.') },
-          { key: 'playtime', parent: 'homeGreeting', title: LT('Playtime Tracker'), desc: LT('Your most played experiences next to the greeting, for today, 7 days, 30 days or all time, and your playtime on each experience’s page. Counts a minute whenever you’re in an experience while a Roblox tab is open in Chrome. Click Back Up to save it to your RoUtility account, so it comes back if you reinstall.') },
+          { key: 'playtime', parent: 'homeGreeting', title: LT('Playtime Tracker'), desc: LT('Your most played experiences next to the greeting, for today, 7 days, 30 days or all time, and your playtime on each experience’s page. Counts a minute whenever you’re in an experience while a Roblox tab is open in your browser. Click Sync to save it to your RoUtility account, so it comes back if you reinstall.') },
           { key: 'wrapped', title: LT('Wrapped'), desc: LT('A Wrapped button next to Your Most Played that plays your year as a slideshow: your badges, top games, Roblox personality, Robux spent, trades and friends, ending on a picture you can share.') },
           { key: 'friendsPlaying', title: LT('Friends Playing'), desc: LT('A row on Home with the experiences your friends are in right now, most friends first, with their avatars on each tile. Updates every minute.') },
           { key: 'recentlyUpdated', title: LT('Recently Updated'), desc: LT('A Home row with your favorite and recently played experiences, newest update first. A dot marks the ones that changed since you last opened them.') },
@@ -1643,7 +1687,7 @@
         { title: LT('Purchases'), rows: [
           { key: 'fakeBuy', title: LT('Fake Purchases'), desc: LT('Buy items, bundles, game passes and developer products like normal, through Roblox’s own purchase window and Purchase Completed screen. Your balance goes down and the item shows as owned, in your inventory too, but no Robux are spent and nothing is added to your account. Hats and other accessories also show up in the Avatar editor, and you can put them on there. Only you see them on your avatar. Real item purchases are blocked while this is on.') },
           { custom: 'funItems', parent: 'fakeBuy', title: LT('Your Fake Items'), desc: LT('Everything you’ve fake bought. Remove one to get its Robux back.') },
-          { key: 'funOutfits', parent: 'fakeBuy', title: LT('Fun Outfits'), desc: LT('A Fun Outfits button in the avatar editor’s Creations: save looks with items you don’t own yet, wear them again in Fun Mode, and see what they’d cost to buy for real.') },
+          { key: 'funOutfits', parent: 'fakeBuy', title: LT('Fun Outfits'), desc: LT('A Fun Outfits button in the avatar editor’s Creations: save looks with items you don’t own yet, wear them again while Fake Purchases is on, and see what they’d cost to buy for real.') },
         ] },
         { title: LT('Name Badges'), rows: [
           { key: 'fakeBadges', title: LT('Custom Name Badges'), desc: LT('Pick the badges next to your own name. They show everywhere Roblox shows badges, like your profile, the top bar, friends lists and search.') },
@@ -3197,7 +3241,8 @@
     const label = (s, list) => {
       const base = s.key.replace(/#\d+$/, '');
       const n = Number(s.key.match(/#(\d+)$/)?.[1] || 1);
-      return list.filter(x => x.key.replace(/#\d+$/, '') === base).length > 1 ? `${base} (${n})` : base;
+      const name = s.title || base;
+      return list.filter(x => x.key.replace(/#\d+$/, '') === base).length > 1 ? `${name} (${n})` : name;
     };
 
     const iconButton = (name, up, disabled, onClick) => {
@@ -3503,7 +3548,7 @@
     return box;
   }
 
-  const NEW_SINCE = { show: '1.4.6', catalogCopies: '1.4.6', catalogVerified: '1.4.0', qsFriendList: '1.5.4', qsPastNames: '1.5.4', qsBio: '1.5.4' };
+  const NEW_SINCE = { qsFriendList: '1.5.4', qsPastNames: '1.5.4', qsBio: '1.5.4', chatLayout: '1.5.7', experiments: '1.5.8', txGross: '1.5.10', starCreator: '1.6.2', goldCheck: '1.6.5' };
   const NEW_DAYS = 14;
   let fresh = new Set();
   let freshLoad = null;
@@ -3600,7 +3645,7 @@
   const PRESETS = [
     { key: 'values', title: LT('Just Values'), desc: LT('Prices and RAP on items, inventories, profiles and trades, plus the price chart and the trade calculator. Everything else stays off.') },
     { key: 'recommended', title: LT('Recommended'), desc: LT('The default setup: values plus the most useful upgrades all over Roblox.') },
-    { key: 'everything', title: LT('Everything'), desc: LT('Every feature on, except Fun Mode, Streamer Mode, themes and the other things you only turn on on purpose.') },
+    { key: 'everything', title: LT('Everything'), desc: LT('Every feature on, except the Fun settings, Streamer Mode, themes and the other things you only turn on on purpose.') },
   ];
 
   const LANGUAGE_ROW = { key: 'language', title: LT('Language'), desc: LT('The language RoUtility uses. Same as Roblox follows the language picked in your Roblox settings.'), options: [['auto', LT('Same as Roblox')], ['en', 'English'], ['es', 'Español'], ['pt', 'Português (Brasil)'], ['fr', 'Français'], ['de', 'Deutsch'], ['it', 'Italiano'], ['ja', '日本語'], ['ko', '한국어'], ['zh-cn', '简体中文'], ['zh-tw', '繁體中文'], ['id', 'Bahasa Indonesia'], ['th', 'ไทย'], ['vi', 'Tiếng Việt'], ['tr', 'Türkçe'], ['ru', 'Русский'], ['pl', 'Polski']] };
@@ -3754,6 +3799,22 @@
     return chip;
   }
 
+  const NOTE_KEY = 'routilitySettingsNote';
+
+  function takeNote() {
+    let note = null;
+    try {
+      note = JSON.parse(sessionStorage.getItem(NOTE_KEY));
+      sessionStorage.removeItem(NOTE_KEY);
+    } catch {}
+    if (!note) return '';
+    if (note.did === 'reset') return lt('Everything is back to the defaults. Your price alerts and hidden games are kept.');
+    if (note.did !== 'import') return '';
+    const count = Number(note.count) || 0;
+    const base = note.lists ? ltn(count, 'Loaded {n} setting, plus your layouts and saved lists.', 'Loaded {n} settings, plus your layouts and saved lists.') : ltn(count, 'Loaded {n} setting.', 'Loaded {n} settings.');
+    return note.play ? `${base} ${lt('Your playtime history was added too.')}` : base;
+  }
+
   function infoPane(section, cache, settings, stored, save) {
     const total = Object.values(PAGES).reduce((n, p) => n + keysOf(p).length, 0);
     const on = Object.values(PAGES).reduce((n, p) => n + keysOf(p).filter(k => settings[k]).length, 0);
@@ -3855,10 +3916,24 @@
       if (state.canUndo || state.welcome) {
         const foot = el('div', 'routility-set-presets-foot');
         if (state.canUndo) {
-          foot.appendChild(el('span', 'text-body-small content-muted', lt('Changed your mind? Undo brings back your settings from before the last preset.')));
-          foot.appendChild(button(lt('Undo'), (btn) => {
+          const undoText = lt('Changed your mind? Undo brings back your settings from before the last preset.');
+          foot.appendChild(el('span', 'text-body-small content-muted', state.undoAll ? `${undoText} ${lt('It also undoes every setting you’ve changed since then.')}` : undoText));
+          foot.appendChild(button(lt('Undo'), (btn, text) => {
+            if (state.undoAll && text.textContent !== lt('Sure?')) {
+              text.textContent = lt('Sure?');
+              setTimeout(() => { if (!btn.disabled) text.textContent = lt('Undo'); }, 3000);
+              return;
+            }
             btn.disabled = true;
-            chrome.runtime.sendMessage({ type: 'undoPreset' }, () => { void chrome.runtime.lastError; location.reload(); });
+            chrome.runtime.sendMessage({ type: 'undoPreset', sure: !!state.undoAll }, (res) => {
+              void chrome.runtime.lastError;
+              if (res && res.ok) return location.reload();
+              text.textContent = lt('Didn’t Apply, Try Again');
+              setTimeout(() => {
+                btn.disabled = false;
+                text.textContent = lt('Undo');
+              }, 2500);
+            });
           }));
         } else {
           foot.appendChild(el('span', 'text-body-small content-muted', lt('Not sure? Recommended is already on, so you can close this and start using Roblox.')));
@@ -4018,6 +4093,10 @@
     const buttons = el('div', 'flex items-center gap-small');
     const status = row(lt('Your Settings'), lt('Save them to a file, load them on another browser, or start over. The file also holds your left menu and home layouts, chat size, price alerts, hidden games and playtime history.'), buttons, true);
     const say = (text) => { status.description.textContent = text; };
+    const finish = (note) => {
+      try { sessionStorage.setItem(NOTE_KEY, JSON.stringify(note)); } catch {}
+      location.reload();
+    };
     const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
     const shortText = (v) => typeof v === 'string' && v.length <= 40;
     const PREFS = {
@@ -4062,6 +4141,7 @@
         const mine = st.routilitySettings || {};
         const settings = {};
         for (const k of Object.keys(DEFAULTS)) settings[k] = k in mine && typeof mine[k] === typeof DEFAULTS[k] ? mine[k] : DEFAULTS[k];
+        if (Object.hasOwn(FIAT_SYMBOLS, mine.calcRateCurrency)) settings.calcRateCurrency = mine.calcRateCurrency;
         const out = { routility: 2, settings, prefs };
         if (playKey && st[playKey] && isObj(st[playKey].days)) out.playtime = { userId: me, days: st[playKey].days, place: st[playKey].place || {} };
         const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
@@ -4087,6 +4167,8 @@
       if (!incoming || typeof incoming !== 'object') return say(lt('That file isn’t a RoUtility settings file.'));
       const clean = {};
       for (const [k, v] of Object.entries(incoming)) if (k in DEFAULTS && typeof v === typeof DEFAULTS[k]) clean[k] = v;
+      const count = Object.keys(clean).length;
+      if ('calcRate' in clean) clean.calcRateCurrency = Object.hasOwn(FIAT_SYMBOLS, incoming.calcRateCurrency) ? incoming.calcRateCurrency : 'USD';
       const prefs = {};
       const given = parsed && isObj(parsed.prefs) ? parsed.prefs : {};
       for (const [k, test] of Object.entries(PREFS)) {
@@ -4105,9 +4187,7 @@
         const extra = playKey ? { [playKey]: mergePlay(st[playKey], play) } : {};
         chrome.storage.local.set({ routilitySettings: { ...(st.routilitySettings || {}), ...clean }, ...prefs, ...extra }, () => {
           if (chrome.runtime.lastError) return say(lt('Couldn’t load that file. Chrome didn’t save it, try again.'));
-          const count = Object.keys(clean).length;
-          const base = Object.keys(prefs).length ? ltn(count, 'Loaded {n} setting, plus your layouts and saved lists.', 'Loaded {n} settings, plus your layouts and saved lists.') : ltn(count, 'Loaded {n} setting.', 'Loaded {n} settings.');
-          say(play ? `${base} ${lt('Your playtime history was added too.')}` : base);
+          finish({ did: 'import', count, lists: !!Object.keys(prefs).length, play: !!play });
         });
       });
     });
@@ -4121,7 +4201,8 @@
       }
       text.textContent = lt('Reset');
       chrome.storage.local.get(null, (all) => chrome.storage.local.remove([...RESET_PREFS, ...Object.keys(all).filter(k => k.startsWith('routilityFun:'))], () => {
-        chrome.storage.local.set({ routilitySettings: { ...DEFAULTS } }, () => say(lt('Everything is back to the defaults. Your price alerts and hidden games are kept.')));
+        if (chrome.runtime.lastError) return say(lt('Couldn’t save it. Try again.'));
+        chrome.storage.local.set({ routilitySettings: { ...DEFAULTS } }, () => (chrome.runtime.lastError ? say(lt('Couldn’t save it. Try again.')) : finish({ did: 'reset' })));
       }));
     }));
     status.classList.add('routility-set-row');
@@ -4156,12 +4237,13 @@
     const both = (...parts) => parts.filter(Boolean).flatMap(x => [x, lt(x)]).join(' ').toLowerCase();
     const seen = new Set();
     searchMemo = [];
+    const free = new Map(ALL_ROWS.filter(d => d.key && d.title && !d.parent).map(d => [d.key, d]));
     for (const tab of TABS) {
       const page = PAGES[tab.key];
       if (!page) continue;
       for (const g of page.groups) for (const def of g.rows) {
         const id = def.key || (def.exp ? 'exp:' + def.exp.id : def.custom);
-        if (!def.title || def.custom === 'showLink' || seen.has(id)) continue;
+        if (!def.title || def.custom === 'showLink' || seen.has(id) || (def.parent && free.has(def.key))) continue;
         seen.add(id);
         const parent = def.parent && ALL_ROWS.find(x => x.key === def.parent);
         searchMemo.push({
@@ -4233,12 +4315,11 @@
     field.addEventListener('mousedown', (e) => { if (e.target !== input) { e.preventDefault(); input.focus(); } });
     const results = el('div', 'flex flex-col gap-xlarge routility-set-results');
     results.hidden = true;
-    const hidden = [];
     const render = () => {
       const words = queryWords(input.value);
       results.textContent = '';
       results.hidden = !words.length;
-      for (const n of hidden) n.hidden = !!words.length;
+      results.parentElement?.classList.toggle('routility-finding', !!words.length);
       if (!words.length) return;
       const rows = [];
       let found = 0;
@@ -4295,7 +4376,7 @@
     return {
       field,
       results,
-      hideWhileSearching: (n) => hidden.push(n),
+      hideWhileSearching: (n) => n.classList.add('routility-find-rest'),
       search: (query) => {
         input.value = query;
         render();
@@ -4307,32 +4388,40 @@
     const settings = { ...DEFAULTS, ...(stored.routilitySettings || {}) };
     fiat.settings = settings;
     if (stored.routilityFiatRates) fiat.rates = stored.routilityFiatRates.rates || null;
-    let applied = null;
-    const showApplied = () => {
-      if (applied && applied.isConnected) return;
-      applied = el('div', 'routility-injected routility-set-applied');
-      applied.appendChild(el('span', 'text-body-medium', lt('Saved. Roblox pages you already have open pick this up when they reload.')));
-      const btn = el('button', 'btn-secondary-md btn-min-width routility-set-reload', lt('Reload Other Tabs'));
-      btn.type = 'button';
-      btn.addEventListener('click', () => {
+    let bar = null;
+    let barTurn = 0;
+    const showBar = (text, offer) => {
+      const turn = ++barTurn;
+      if (!bar) {
+        bar = el('div', 'routility-injected routility-set-applied');
+        const words = el('span', 'text-body-medium');
+        words.setAttribute('role', 'status');
+        bar.appendChild(words);
+        section.appendChild(bar);
+      }
+      bar.firstChild.textContent = text;
+      bar.querySelector('button')?.remove();
+      if (!offer) return;
+      bar.appendChild(button(lt('Reload Other Tabs'), (btn) => {
         btn.disabled = true;
         window.RoUtilityUI.request({ type: 'reloadRobloxTabs' }, r => r && typeof r.n === 'number').then((r) => {
-          applied.firstChild.textContent = r ? ltn(r.n, 'Reloaded {n} tab.', 'Reloaded {n} tabs.') : lt('Couldn’t reload the other tabs.');
-          btn.remove();
+          if (turn !== barTurn) return;
+          bar.firstChild.textContent = r ? ltn(r.n, 'Reloaded {n} tab.', 'Reloaded {n} tabs.') : lt('Couldn’t reload the other tabs.');
+          if (r) btn.remove();
+          else btn.disabled = false;
         });
-      });
-      applied.appendChild(btn);
-      const head = section.firstElementChild;
-      if (head) head.after(applied);
-      else section.prepend(applied);
+      }));
     };
     let typed = null;
     let typedTimer = 0;
     const write = (patch) => chrome.storage.local.get('routilitySettings', (st) => {
-      if (chrome.runtime.lastError) return;
+      if (chrome.runtime.lastError) return showBar(lt('Couldn’t save it. Try again.'));
       chrome.storage.local.set({ routilitySettings: { ...settings, ...(st.routilitySettings || {}), ...patch } }, () => {
-        if ('oldLeftNav' in patch) location.reload();
-        if ('currency' in patch) chrome.runtime.sendMessage({ type: 'fiatRates' }, () => { void chrome.runtime.lastError; location.reload(); });
+        if (chrome.runtime.lastError) return showBar(lt('Couldn’t save it. Try again.'));
+        if ('oldLeftNav' in patch) return location.reload();
+        if ('currency' in patch) return chrome.runtime.sendMessage({ type: 'fiatRates' }, () => { void chrome.runtime.lastError; location.reload(); });
+        if (Object.keys(patch).some(k => !/^forum(Style|Density|Avatars|Stat)/.test(k))) showBar(lt('Saved. Roblox pages you already have open pick this up when they reload.'), true);
+        else if (bar) showBar(lt('Saved.'));
       });
     });
     const save = (patch, typing) => {
@@ -4345,8 +4434,6 @@
         write({ ...typed, ...patch });
         typed = null;
       }
-      if ('oldLeftNav' in patch || 'currency' in patch) return;
-      if (Object.keys(patch).some(k => !/^forum(Style|Density|Avatars|Stat)/.test(k))) showApplied();
     };
 
     const root = el('div', 'tab-pane active routility-pane routility-injected');
@@ -4663,6 +4750,8 @@
       fillMocks(section);
     }
 
+    const note = takeNote();
+    if (note) showBar(note, true);
     root.appendChild(section);
     return root;
   }

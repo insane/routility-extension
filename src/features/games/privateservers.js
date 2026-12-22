@@ -20,11 +20,11 @@
 
   function status(sv) {
     const end = new Date(sv.expirationDate).getTime();
-    const days = Math.ceil((end - Date.now()) / DAY);
+    const days = Math.round((new Date(end).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / DAY);
     if (!sv.active) return { text: lt('Inactive'), tone: 'off' };
     if (!Number.isFinite(end) || end - Date.now() > 3650 * DAY) return { text: lt('Active'), tone: 'on' };
-    if (sv.willRenew) return { text: days <= 1 ? lt('Renews today') : ltn(days, 'Renews in {n} day', 'Renews in {n} days', { n: days }), tip: fmtDate(sv.expirationDate), tone: days <= 3 ? 'soon' : 'on' };
-    return { text: days <= 1 ? lt('Ends today') : ltn(days, 'Ends in {n} day', 'Ends in {n} days', { n: days }), tip: fmtDate(sv.expirationDate), tone: 'soon' };
+    if (sv.willRenew) return { text: days <= 0 ? lt('Renews today') : days === 1 ? lt('Renews tomorrow') : ltn(days, 'Renews in {n} day', 'Renews in {n} days', { n: days }), tip: fmtDate(sv.expirationDate), tone: days <= 3 ? 'soon' : 'on' };
+    return { text: days <= 0 ? lt('Ends today') : days === 1 ? lt('Ends tomorrow') : ltn(days, 'Ends in {n} day', 'Ends in {n} days', { n: days }), tip: fmtDate(sv.expirationDate), tone: 'soon' };
   }
 
   async function loadTab(tab) {
@@ -40,11 +40,21 @@
     return out;
   }
 
+  function paintIcon(icon) {
+    const src = s.icons.get(icon.dataset.universe);
+    if (!src || icon.firstChild) return;
+    const img = el('img');
+    img.alt = '';
+    img.src = src;
+    icon.appendChild(img);
+  }
+
   async function loadIcons(list) {
     const need = [...new Set(list.map(x => String(x.universeId)))].filter(id => !s.icons.has(id));
     for (let i = 0; i < need.length; i += 100) {
       const r = await json(`https://thumbnails.roblox.com/v1/games/icons?universeIds=${need.slice(i, i + 100).join(',')}&returnPolicy=PlaceHolder&size=150x150&format=Webp&isCircular=false`);
       for (const t of (r && r.data) || []) s.icons.set(String(t.targetId), t.imageUrl || '');
+      s.list.querySelectorAll('.routility-ps-icon').forEach(paintIcon);
     }
   }
 
@@ -104,13 +114,8 @@
     icon.href = `/games/${sv.placeId}`;
     icon.setAttribute('aria-hidden', 'true');
     icon.tabIndex = -1;
-    const src = s.icons.get(String(sv.universeId));
-    if (src) {
-      const img = el('img');
-      img.alt = '';
-      img.src = src;
-      icon.appendChild(img);
-    }
+    icon.dataset.universe = String(sv.universeId);
+    paintIcon(icon);
     const text = el('div', 'routility-ps-text');
     text.appendChild(el('span', 'text-title-medium content-emphasis text-truncate-end', sv.name || lt('Private Server')));
     const game = el('a', 'text-body-medium content-default text-truncate-end routility-ps-game', sv.universeName || lt('Experience'));
@@ -155,12 +160,21 @@
     if (!s) return;
     for (const t of TABS) s.tabs[t.key].classList.toggle('active', s.tab === t.key);
     const data = s.data[s.tab];
+    if (!data) s.count.textContent = '';
     if (data === undefined) {
       s.list.replaceChildren(...Array.from({ length: 4 }, () => el('li', 'routility-sk routility-ps-row-sk')));
       return;
     }
     if (data === null) {
-      s.list.replaceChildren(el('li', 'text-body-medium content-muted routility-ps-empty', lt('Couldn’t load your private servers. Try again in a moment.')));
+      const fail = el('li', 'text-body-medium content-muted routility-ps-empty', lt('Couldn’t load your private servers. Try again in a moment.'));
+      const again = el('button', 'foundation-web-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center justify-center stroke-none select-none radius-medium text-label-medium height-1000 padding-x-medium bg-action-standard content-action-standard routility-ps-retry');
+      again.type = 'button';
+      const layer = el('div', 'absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)]');
+      layer.setAttribute('aria-hidden', 'true');
+      again.append(layer, el('span', 'text-no-wrap', lt('Try Again')));
+      again.addEventListener('click', () => load(s.tab));
+      fail.appendChild(again);
+      s.list.replaceChildren(fail);
       return;
     }
     const q = s.q.trim().toLowerCase();
@@ -184,11 +198,10 @@
     const tab = TABS.find(t => t.key === key).tab;
     const list = await loadTab(tab);
     if (s !== mine) return;
-    if (list) await loadIcons(list);
-    if (s !== mine) return;
     s.data[key] = list;
     s.loading.delete(key);
     render();
+    if (list) loadIcons(list);
   }
 
   function build() {

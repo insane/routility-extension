@@ -458,18 +458,26 @@
     return LIM.job;
   }
 
-  function limThumbs(ids) {
-    const need = ids.filter(id => !LIM.pics.has(id));
+  async function limThumbs(ids, paint) {
+    for (let round = 0; round < 3; round++) {
+      const need = ids.filter(id => !LIM.pics.get(id));
+      if (!need.length) return;
+      if (round) await wait(1500);
+      await Promise.all(limThumbJobs(need));
+      paint();
+    }
+  }
+
+  function limThumbJobs(need) {
     const jobs = [];
     for (let i = 0; i < need.length; i += 100) {
       const part = need.slice(i, i + 100);
-      part.forEach(id => LIM.pics.set(id, ''));
       jobs.push(fetch('https://thumbnails.roblox.com/v1/batch', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify(part.map(id => ({ requestId: id, type: 'Asset', targetId: Number(id), size: '150x150', format: 'webp' }))) })
         .then(r => (r.ok ? r.json() : null))
         .then((d) => { for (const t of (d && d.data) || []) if (t.imageUrl) LIM.pics.set(String(t.targetId), t.imageUrl); })
         .catch(() => {}));
     }
-    return Promise.all(jobs);
+    return jobs;
   }
 
   function limWornIds() {
@@ -605,7 +613,7 @@
       state.lastGrowth = Date.now();
       schedule();
     }
-    limThumbs(items.map(x => x.id)).then(() => {
+    limThumbs(items.map(x => x.id), () => {
       for (const img of document.querySelectorAll('.routility-av-lim-list img[data-for]')) if (!img.src && LIM.pics.get(img.dataset.for)) img.src = LIM.pics.get(img.dataset.for);
     });
   }
@@ -767,9 +775,9 @@
       await wait(60);
       sub = [...document.querySelectorAll('.tab-horizontal-submenu li')].find(l => l.textContent.trim() === subName);
     }
-    if (!sub) return false;
-    press(sub);
+    if (sub) press(sub);
     tab.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, view: window }));
+    if (!sub) return false;
     return true;
   }
 
@@ -827,7 +835,7 @@
   let remember = null;
 
   function setupRemember() {
-    if (remember) return;
+    if (remember || new URLSearchParams(location.search).has('sandbox')) return;
     const r = { restored: false, last: '', restoring: false };
     remember = r;
     let saved = null;
@@ -873,6 +881,27 @@
     document.documentElement.classList.remove('routility-av-restoring');
   }
 
+  async function shutDialog(dialog, noKey) {
+    const isOpen = () => dialog.isConnected && dialog.dataset.state === 'open';
+    const ways = [
+      () => [...dialog.querySelectorAll('button')].find(b => b.textContent.trim() === 'Cancel'),
+      () => dialog.querySelector('.foundation-web-dialog-close-container button'),
+    ];
+    for (const way of ways) {
+      const button = isOpen() && way();
+      if (!button) continue;
+      button.click();
+      for (let i = 0; i < 10 && isOpen(); i++) await wait(50);
+    }
+    if (noKey || !isOpen()) return;
+    dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true }));
+    for (let i = 0; i < 10 && isOpen(); i++) await wait(50);
+  }
+
+  async function shutOpened(before, saving) {
+    for (const d of document.querySelectorAll(DIALOG + '[data-state=open]')) if (!before.has(d) && d !== saving) await shutDialog(d, !!saving);
+  }
+
   async function advanced(change) {
     const w = wear;
     if (!w || w.advancedBusy) return false;
@@ -883,6 +912,8 @@
     let ok = false;
     let back = null;
     let thaw = null;
+    let before = null;
+    let asked = null;
     try {
       const activeLink = () => document.querySelector('#avatar-web-app .tab-pane.active .advanced-link');
       let link = activeLink();
@@ -900,6 +931,7 @@
         }
       }
       if (link) {
+        before = new Set(document.querySelectorAll(DIALOG + '[data-state=open]'));
         link.click();
         let dialog = null;
         for (let i = 0; i < 30 && !dialog; i++) {
@@ -922,6 +954,7 @@
               await wait(60);
               confirm = [...document.querySelectorAll('[role=dialog][data-state=open]')].find(d => !known.has(d) && d !== dialog);
             }
+            asked = confirm;
             const yes = confirm && [...confirm.querySelectorAll('button')].find(b => b.textContent.trim() === 'Save');
             if (yes) {
               yes.click();
@@ -932,9 +965,10 @@
             }
           }
           const stillOpen = () => dialog.isConnected && dialog.dataset.state === 'open';
-          for (let i = 0; i < (ok ? 8 : 40) && stillOpen(); i++) await wait(50);
-          if (stillOpen()) [...dialog.querySelectorAll('button')].find(b => b.textContent.trim() === 'Cancel')?.click();
+          for (let i = 0; i < (ok ? 8 : button && !asked ? 40 : 0) && stillOpen(); i++) await wait(50);
+          if (asked && !ok) await shutDialog(asked);
         }
+        await shutOpened(before, ok ? asked : null);
       }
       if (back && await openSection(back.tabId, back.sub)) {
         for (let i = 0; i < 30; i++) {
@@ -947,6 +981,7 @@
       }
     } finally {
       thaw?.();
+      if (before) await shutOpened(before, ok ? asked : null).catch(() => {});
       setTimeout(() => root.classList.remove('routility-av-adv-auto'), 400);
       if (wear === w) {
         w.advancedBusy = false;
@@ -1276,15 +1311,40 @@
     }
     const ids = new Set(w.assets.map(a => a.id));
     for (const id of [...w.pending]) if (!ids.has(id)) w.pending.delete(id);
-    const missing = w.assets.map(a => a.id).filter(id => !w.thumbs.has(id));
-    const [thumbMap, found] = await Promise.all([
-      missing.length ? request({ type: 'getAssetThumbs', ids: missing }).catch(() => null) : null,
-      w.values ? prices(w.assets.map(a => 'id:' + a.id)).catch(() => []) : [],
-    ]);
+    loadWearThumbs(w, token);
+    const priced = loadWearPrices(w, token);
+    await Promise.race([priced, wait(400)]);
     if (wear !== w || token !== w.token) return;
-    for (const id of missing) w.thumbs.set(id, (thumbMap || {})[id] || '');
-    w.prices = new Map(w.assets.map((a, i) => [a.id, (found || [])[i] || null]));
     renderWearing();
+    await priced;
+    if (wear === w && token === w.token) renderWearing();
+  }
+
+  async function loadWearThumbs(w, token) {
+    for (let round = 0; round < 3; round++) {
+      const missing = w.assets.map(a => a.id).filter(id => !w.thumbs.get(id));
+      if (!missing.length) return;
+      if (round) await wait(1500);
+      if (wear !== w || token !== w.token) return;
+      const found = (await request({ type: 'getAssetThumbs', ids: missing }).catch(() => null)) || {};
+      if (wear !== w) return;
+      for (const id of missing) if (found[id]) w.thumbs.set(id, found[id]);
+      if (token !== w.token) return;
+      if (round === 2) for (const id of missing) if (!w.thumbs.get(id)) w.thumbs.set(id, '');
+      renderWearing();
+    }
+  }
+
+  async function loadWearPrices(w, token) {
+    if (!w.values) return;
+    const ids = w.assets.map(a => a.id);
+    for (let round = 0; round < 3; round++) {
+      const found = await prices(ids.map(id => 'id:' + id)).catch(() => []);
+      if (wear !== w || token !== w.token) return;
+      const old = w.prices;
+      w.prices = new Map(ids.map((id, i) => [id, found[i] === undefined ? old?.get(id) || null : found[i]]));
+      if (ids.every((id, i) => found[i] !== undefined)) return;
+    }
   }
 
   function wearHost() {
@@ -1528,7 +1588,7 @@
     const panel = wearHost();
     if (!panel) return;
     const assets = w.assets;
-    const key = JSON.stringify([assets && assets.map(a => a.id + (w.thumbs.get(a.id) ? 't' : '') + (w.prices?.get(a.id) ? 'p' : '')), [...w.pending], w.failed, !!w.advancedBusy, w.error || '']);
+    const key = JSON.stringify([assets && assets.map(a => a.id + (w.thumbs.get(a.id) ? 't' : w.thumbs.has(a.id) ? 'b' : '') + (w.prices?.get(a.id) ? 'p' : '')), [...w.pending], w.failed, !!w.advancedBusy, w.error || '']);
     if (w.rendered === key) return;
     w.rendered = key;
     panel.textContent = '';

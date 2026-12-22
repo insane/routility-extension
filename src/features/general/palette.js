@@ -4,8 +4,6 @@
   if (location.hostname !== 'www.roblox.com') return;
   const { el, json, request } = window.RoUtilityUI;
   const { lt, LT } = window.RoUtilityI18n;
-  const FRIENDS_KEY = 'routilityPaletteFriends';
-  const FRIENDS_TTL = 30 * 60000;
   const LIMIT = 8;
   const FIELD_LAYER = 'absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)] group-disabled/interactable:bg-none';
   const PAGES = [
@@ -38,7 +36,6 @@
   let s = null;
   let features = null;
   let friends = null;
-  let friendsJob = null;
   const faces = new Map();
 
   const me = () => document.querySelector('meta[name="user-data"]')?.dataset.userid || '';
@@ -55,32 +52,14 @@
   }
 
   async function loadFeatures() {
-    if (features) return features;
+    if (features) return;
     const list = (await request({ type: 'botFeatures' }).catch(() => null)) || [];
-    features = Array.isArray(list) ? list : [];
-    return features;
+    if (Array.isArray(list) && list.length) features = list;
   }
 
   async function loadFriends() {
-    if (friends) return friends;
-    if (friendsJob) return friendsJob;
-    friendsJob = (async () => {
-      const id = me();
-      if (!id) return [];
-      try {
-        const cached = JSON.parse(sessionStorage.getItem(FRIENDS_KEY) || 'null');
-        if (cached && cached.me === id && Date.now() - cached.at < FRIENDS_TTL) return (friends = cached.list);
-      } catch {}
-      const ids = (await window.RoUtilityUI.friendIds(id).catch(() => null)) || [];
-      const list = [];
-      const parts = [];
-      for (let i = 0; i < ids.length; i += 100) parts.push(ids.slice(i, i + 100));
-      const pages = await Promise.all(parts.map(part => json('https://users.roblox.com/v1/users', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ userIds: part.map(Number), excludeBannedUsers: false }) })));
-      for (const r of pages) for (const u of (r && r.data) || []) list.push({ id: String(u.id), name: u.name || '', display: u.displayName || u.name || '' });
-      try { sessionStorage.setItem(FRIENDS_KEY, JSON.stringify({ me: id, at: Date.now(), list })); } catch {}
-      return (friends = list);
-    })().finally(() => { friendsJob = null; });
-    return friendsJob;
+    const list = await window.RoUtilitySearch.myFriends().catch(() => []);
+    friends = list.map(f => ({ id: f.id, name: f.name || '', display: f.displayName || f.name || '' }));
   }
 
   function pageHref(p) {
@@ -194,9 +173,16 @@
     s.list.children[s.at]?.scrollIntoView({ block: 'nearest' });
   }
 
+  function rowKey(r) {
+    return r ? [r.kind, r.key || r.id || r.action || r.href].join(':') : '';
+  }
+
   function render() {
     if (!s) return;
+    const picked = rowKey(s.rows[s.at]);
     s.rows = results(s.input.value);
+    const kept = picked ? s.rows.findIndex(r => rowKey(r) === picked) : -1;
+    if (kept >= 0) s.at = kept;
     if (s.at >= s.rows.length) s.at = Math.max(0, s.rows.length - 1);
     s.list.replaceChildren(...s.rows.map(row));
     if (!s.rows.length) s.list.appendChild(el('li', 'routility-palette-empty text-body-medium content-muted', lt('No results for “{query}”', { query: s.input.value.trim() })));
@@ -229,7 +215,7 @@
   function close() {
     if (!s) return;
     s.overlay.remove();
-    document.removeEventListener('keydown', s.onKey, true);
+    window.removeEventListener('keydown', s.onKey, true);
     if (s.back && s.back.isConnected) s.back.focus({ preventScroll: true });
     s = null;
   }
@@ -266,10 +252,10 @@
     dialog.append(field, list, foot);
     overlay.appendChild(dialog);
     const onKey = (e) => {
-      if (!s) return;
+      if (!s || e.isComposing || e.keyCode === 229) return;
       if (e.key === 'Escape') {
         e.preventDefault();
-        e.stopPropagation();
+        e.stopImmediatePropagation();
         close();
       } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
@@ -286,14 +272,17 @@
     input.addEventListener('input', () => {
       if (!s) return;
       s.at = 0;
+      s.rows = [];
       render();
     });
-    document.addEventListener('keydown', onKey, true);
+    window.addEventListener('keydown', onKey, true);
     document.body.appendChild(overlay);
     if (typeof prefill === 'string' && prefill.trim()) input.value = prefill.trim();
     input.focus();
     render();
-    Promise.all([loadFeatures(), loadFriends()]).then(() => { if (s && s.input.value.trim()) render(); });
+    const late = () => { if (s && s.input.value.trim()) render(); };
+    loadFeatures().then(late);
+    loadFriends().then(late);
   }
 
   function onShortcut(e) {

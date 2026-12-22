@@ -8,7 +8,9 @@
   const ICON_YOU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-3-3"/><path d="M17 17H4l3 3"/></svg>';
   const ICON_THEM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>';
 
+  const afterFee = robux => Math.floor((Number(robux) || 0) * 0.7);
   let on = true;
+  let rate = 0.0038;
   let catalog = null;
   const details = new Map();
   let mine = null;
@@ -107,11 +109,20 @@
   }
 
   function loadWithYou(pid) {
-    return myTrades().then(parts => parts
-      .flatMap(({ type, list }) => list
-        .filter(t => String(t.user && t.user.id) === pid)
-        .map(t => ({ id: String(t.id), at: Date.parse(t.created) || 0, type, status: String(t.status || '') })))
-      .sort((x, y) => y.at - x.at));
+    return myTrades().then((parts) => {
+      const out = parts
+        .flatMap(({ type, list }) => list
+          .filter(t => String(t.user && t.user.id) === pid)
+          .map(t => ({ id: String(t.id), at: Date.parse(t.created) || 0, type, status: String(t.status || '') })))
+        .sort((x, y) => y.at - x.at);
+      out.failed = parts.some(x => x.list.failed);
+      return out;
+    });
+  }
+
+  function countText(list) {
+    if (list.failed && !list.length) return '-';
+    return formatNumber(list.length) + (list.failed ? '+' : '');
   }
 
   function tradeDetail(id) {
@@ -265,7 +276,7 @@
     return (t.got || []).reduce((n, x) => n + thenOf(x, map), 0) - (t.gave || []).reduce((n, x) => n + thenOf(x, map), 0);
   }
 
-  function itemsRow(list, map, cap) {
+  function itemsRow(list, map, cap, robux) {
     const row = el('span', 'routility-tp-items');
     const shown = cap && list.length > cap ? list.slice(0, cap - 1) : list;
     for (const x of shown) {
@@ -289,7 +300,15 @@
       more.dataset.rtTip = list.slice(shown.length).map(x => x.name).join('\n');
       row.appendChild(more);
     }
-    if (!list.length) row.appendChild(el('span', 'text-body-small content-muted', lt('Nothing')));
+    if (robux > 0) {
+      const cash = el('span', 'routility-tp-cash text-label-medium content-emphasis');
+      const icon = el('span', 'icon-robux-16x16');
+      icon.setAttribute('aria-hidden', 'true');
+      cash.append(icon, el('span', null, formatNumber(robux)));
+      cash.dataset.rtTip = ltn(robux, '{n} Robux', '{n} Robux', { n: formatNumber(robux) });
+      row.appendChild(cash);
+    }
+    if (!list.length && !(robux > 0)) row.appendChild(el('span', 'text-body-small content-muted', lt('Nothing')));
     return row;
   }
 
@@ -395,10 +414,12 @@
       const [yours, theirs] = String(d.participantBOffer.user && d.participantBOffer.user.id) === me() ? [d.participantBOffer, d.participantAOffer] : [d.participantAOffer, d.participantBOffer];
       const gave = detailItems(yours, map, then);
       const got = detailItems(theirs, map, then);
-      swap.replaceChildren(itemsRow(gave, map), el('span', 'routility-tp-arrow content-muted', '→'), itemsRow(got, map));
+      const paid = Number(yours.robux) || 0;
+      const earned = afterFee(theirs.robux);
+      swap.replaceChildren(itemsRow(gave, map, 0, paid), el('span', 'routility-tp-arrow content-muted', '→'), itemsRow(got, map, 0, earned));
       const sum = (list, key) => list.reduce((n, x) => n + (Number(x[key]) || 0), 0);
-      nums.replaceChildren(signed(got.reduce((n, x) => n + thenOf(x), 0) - gave.reduce((n, x) => n + thenOf(x), 0), 'value', [...gave, ...got].some(x => !thenOf(x))));
-      const usd = signed(sum(got, 'usd') - sum(gave, 'usd'), 'usd');
+      nums.replaceChildren(signed(got.reduce((n, x) => n + thenOf(x), 0) - gave.reduce((n, x) => n + thenOf(x), 0) + earned - paid, 'value', [...gave, ...got].some(x => !thenOf(x))));
+      const usd = signed(sum(got, 'usd') - sum(gave, 'usd') + (earned - paid) * rate, 'usd', [...gave, ...got].some(x => !x.usd));
       usd.className = 'text-body-small content-muted routility-tp-usd';
       nums.appendChild(usd);
       fillImages(li);
@@ -454,8 +475,19 @@
     panes.all.appendChild(skeletonRows(6));
     if (!own) {
       panes.you.appendChild(skeletonRows(4));
-      loadWithYou(pid).then((list) => {
-        buttons.you.count.textContent = formatNumber(list.length);
+      const loadYou = () => loadWithYou(pid).then((list) => {
+        buttons.you.count.textContent = countText(list);
+        if (list.failed && !list.length) {
+          const box = el('div', 'text-body-medium content-muted routility-tp-empty', lt('Couldn’t load trades. Try again in a moment.'));
+          const again = el('button', 'foundation-web-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center justify-center stroke-none select-none radius-medium text-label-medium padding-x-medium height-1000 bg-action-standard content-action-standard routility-tp-retry', lt('Retry'));
+          again.type = 'button';
+          again.addEventListener('click', () => {
+            panes.you.replaceChildren(skeletonRows(4));
+            loadYou();
+          });
+          box.appendChild(again);
+          return panes.you.replaceChildren(box);
+        }
         if (!list.length) return panes.you.replaceChildren(el('div', 'text-body-medium content-muted routility-tp-empty', lt('You haven’t traded with them yet.')));
         const ul = el('ul', 'routility-clean-list routility-tp-list');
         const rows = list.map(withYouRow);
@@ -476,6 +508,7 @@
         if (!panes.you.hidden) run();
         else fillYou = run;
       });
+      loadYou();
     }
     const map = await catalogMap();
     const first = await loadTheirs(pid, 1);
@@ -536,15 +569,26 @@
     row.dataset.key = key;
     const you = pill(ICON_YOU, lt('Trading with you'));
     const them = pill(ICON_THEM, lt('Their trades'));
-    you.addEventListener('click', () => openTrades(pid, partnerName(h1), 'you'));
+    let youFailed = false;
+    const fillYou = () => loadWithYou(pid).then((list) => {
+      youFailed = !!list.failed;
+      if (list.failed && !list.length) {
+        you.info.replaceChildren(document.createTextNode(lt('Couldn’t load')));
+        you.more.textContent = lt('Retry') + ' ›';
+        return;
+      }
+      const done = list.filter(t => t.type === 'completed').length;
+      you.info.replaceChildren(document.createTextNode(list.length ? ltn(list.length, '{n} trade', '{n} trades', { n: countText(list) }) + ', ' + ltn(done, '{n} went through', '{n} went through', { n: formatNumber(done) }) : lt('None yet')));
+      you.more.textContent = list.length ? lt('See All') + ' ›' : '';
+    });
+    you.addEventListener('click', () => {
+      openTrades(pid, partnerName(h1), 'you');
+      if (youFailed) fillYou();
+    });
     them.addEventListener('click', () => openTrades(pid, partnerName(h1), 'all'));
     row.append(you, them);
     h1.after(row);
-    loadWithYou(pid).then(list => {
-      const done = list.filter(t => t.type === 'completed').length;
-      you.info.replaceChildren(document.createTextNode(list.length ? ltn(list.length, '{n} trade', '{n} trades', { n: formatNumber(list.length) }) + ', ' + ltn(done, '{n} went through', '{n} went through', { n: formatNumber(done) }) : lt('None yet')));
-      you.more.textContent = list.length ? lt('See All') + ' ›' : '';
-    });
+    fillYou();
     loadTheirs(pid, 1).then(async d => {
       if (!d) {
         them.info.replaceChildren(document.createTextNode(lt('Couldn’t load')));
@@ -611,7 +655,7 @@
     if (!on || !live || !RoUtilityPath().includes('/users/' + pid + '/')) return;
     document.querySelectorAll('.routility-tp-section').forEach(x => x.remove());
     if (!total && !early.length) {
-      if (d) profileEmpty = pid;
+      if (d && !early.failed) profileEmpty = pid;
       else {
         profileRetry = { pid, at: Date.now() + 15000 };
         setTimeout(ensureProfile, 15500);
@@ -644,10 +688,10 @@
     if (n && sees.usd && n.price != null && Number.isFinite(Number(n.price))) stats.appendChild(stat(lt('Net Cash'), signed(Number(n.price), 'usd'), () => open('all')));
     if (!own) {
       const count = el('span', 'text-heading-small content-emphasis');
-      if (early) count.textContent = formatNumber(early.length);
+      if (early) count.textContent = countText(early);
       else {
         count.appendChild(el('span', 'routility-sk routility-tp-sk'));
-        youP.then((list) => { count.textContent = formatNumber(list.length); });
+        youP.then((list) => { count.textContent = countText(list); });
       }
       stats.appendChild(stat(lt('With You'), count, () => open('you')));
     }
@@ -674,6 +718,7 @@
   if (location.hostname === 'www.roblox.com') {
     chrome.storage.local.get('routilitySettings', (st) => {
       on = (st.routilitySettings || {}).tradePartnerHistory !== false;
+      rate = window.RoUtilityUI.robuxRate(st.routilitySettings || {});
       if (on) observer.observe(document.documentElement, { childList: true, subtree: true });
       ensure();
       ensureProfile();
@@ -681,6 +726,7 @@
     chrome.storage.onChanged.addListener((c, area) => {
       if (area !== 'local' || !c.routilitySettings) return;
       on = (c.routilitySettings.newValue || {}).tradePartnerHistory !== false;
+      rate = window.RoUtilityUI.robuxRate(c.routilitySettings.newValue || {});
       if (on) observer.observe(document.documentElement, { childList: true, subtree: true });
       else observer.disconnect();
       document.querySelectorAll('.routility-tp-section').forEach(x => x.remove());

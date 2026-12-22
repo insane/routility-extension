@@ -87,6 +87,24 @@
     return [...document.querySelectorAll('[role="dialog"]')].find(d => d.querySelector('[data-testid="send-robux-search-row"]')) || null;
   }
 
+  function setupFailed() {
+    const r = s.init;
+    if (!r) return false;
+    if (r.ok) return !(r.data && r.data.transferRequestId);
+    return !r.challenge && (r.status === 0 || r.status === 429 || r.status >= 500);
+  }
+
+  async function prepare(mine) {
+    mine.init = null;
+    if (mine.recheck && mine.step === 'amount') mine.recheck();
+    const res = await initiate(mine.who.id);
+    if (s !== mine) return;
+    mine.init = res;
+    const l = limits();
+    if (l.balance != null) showBalance(l.balance);
+    if (mine.recheck && mine.step === 'amount') mine.recheck();
+  }
+
   function limits() {
     const d = s.init && s.init.ok ? s.init.data : null;
     return {
@@ -99,6 +117,7 @@
 
   function problem() {
     const a = s.amount;
+    if (setupFailed()) return s.init.status === 429 ? lt('Roblox says to slow down. Try again in a minute.') : (s.init.ok && apiError(s.init)) || lt('Couldn’t reach Roblox. Try again.');
     if (s.init && !s.init.ok) return apiError(s.init) || lt('Roblox won’t let you send Robux to this person right now.');
     if (!(a > 0)) return '';
     const l = limits();
@@ -147,6 +166,14 @@
     panel.appendChild(row);
     const err = el('span', 'text-body-small content-system-alert text-align-x-center routility-gift-error');
     panel.appendChild(err);
+    const retry = button(lt('Try Again'), 'standard', 'text-label-medium height-1000 padding-x-medium');
+    const mine = s;
+    retry.addEventListener('click', () => {
+      if (s !== mine || s.busy || s.step !== 'amount' || !setupFailed()) return;
+      input.focus({ preventScroll: true });
+      prepare(s);
+    });
+    panel.appendChild(retry);
     const chips = el('div', 'flex wrap justify-center gap-small');
     for (const n of PRESETS) {
       const chip = button(robux(n), 'standard', 'text-label-medium height-1000 padding-x-medium');
@@ -171,6 +198,9 @@
       const p = problem();
       err.textContent = p;
       err.hidden = !p;
+      retry.style.display = setupFailed() ? '' : 'none';
+      next.lastChild.firstChild.textContent = s.init ? lt('Next') : lt('Loading…');
+      next.setAttribute('aria-busy', String(!s.init));
       next.disabled = !!p || !(s.amount > 0) || !limits().ready;
       next.classList.toggle('opacity-[0.5]', next.disabled);
     }
@@ -186,7 +216,7 @@
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter') next.click(); });
     s.recheck = check;
     check();
-    if (!s.amount) setTimeout(() => input.focus({ preventScroll: true }), 50);
+    setTimeout(() => input.focus({ preventScroll: true }), 50);
   }
 
   function confirmStep(panel) {
@@ -281,7 +311,11 @@
     if (!panel) return;
     panel.replaceChildren();
     panel.dataset.step = s.step;
-    if (s.step === 'confirm') confirmStep(panel);
+    if (s.step === 'confirm') {
+      confirmStep(panel);
+      panel.tabIndex = -1;
+      panel.focus({ preventScroll: true });
+    }
     else if (s.step === 'done') doneStep(panel);
     else amountStep(panel);
   }
@@ -353,7 +387,7 @@
     return host;
   }
 
-  async function open(who, host) {
+  function open(who, host) {
     s = Object.assign({ who, amount: 0, step: 'amount', init: null, busy: false, thumb: '', username: '' }, host);
     const mine = s;
     render();
@@ -372,12 +406,7 @@
         if (d.displayName) s.who.name = d.displayName;
         document.querySelectorAll('.routility-gift-name').forEach((n) => { n.textContent = s.who.name; });
       }).catch(() => {});
-    const res = await initiate(who.id);
-    if (s !== mine) return;
-    s.init = res;
-    const l = limits();
-    if (l.balance != null) showBalance(l.balance);
-    if (s.recheck && s.step === 'amount') s.recheck();
+    prepare(mine);
   }
 
   function profileItem(target) {

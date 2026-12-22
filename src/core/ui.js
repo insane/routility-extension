@@ -84,7 +84,7 @@
       btn.setAttribute('aria-expanded', 'false');
       if (live) {
         document.removeEventListener('click', live.outside, true);
-        document.removeEventListener('keydown', live.keys, true);
+        window.removeEventListener('keydown', live.keys, true);
         live = null;
       }
       if (openDropdown === close) openDropdown = null;
@@ -115,6 +115,7 @@
       }
       const outside = (e) => { if (!wrap.contains(e.target)) close(); };
       const keys = (e) => {
+        if (!wrap.isConnected) return close();
         if (e.key === 'Escape') {
           e.preventDefault();
           e.stopPropagation();
@@ -131,7 +132,7 @@
         }
       };
       document.addEventListener('click', outside, true);
-      document.addEventListener('keydown', keys, true);
+      window.addEventListener('keydown', keys, true);
       live = { outside, keys };
       openDropdown = close;
       const pick = items().find(b => b.dataset.value === String(current)) || items()[0];
@@ -1099,8 +1100,7 @@
     try {
       const r = await request({ type: 'pricesVersion' }, x => !!(x && x.at));
       if (!r || !r.at) return;
-      if (!liveAt || r.at === liveAt) { liveAt = r.at; return; }
-      liveAt = r.at;
+      if (r.at === liveAt) return;
       const keys = [...priceCache.keys()].filter(k => !(priceCache.get(k) instanceof Promise));
       const ids = keys.filter(k => k.startsWith('id:')).map(k => k.slice(3));
       const names = keys.filter(k => k.startsWith('name:')).map(k => k.slice(5));
@@ -1108,18 +1108,18 @@
       const changed = {};
       if (keys.length) {
         const res = await request({ type: 'getPrices', ids, names, bundles }, x => !!(x && x.ready));
-        if (res && res.ready) {
-          const next = new Map();
-          for (const id of ids) next.set('id:' + id, res.ids[id] || null);
-          for (const n of names) next.set('name:' + n, res.names[n] || null);
-          for (const b of bundles) next.set('bundle:' + b, (res.bundles || {})[b] || null);
-          for (const [k, v] of next) {
-            const dir = priceDir(priceNow(k), v);
-            if (dir) changed[k] = dir;
-            priceCache.set(k, v);
-          }
+        if (!res || !res.ready) return;
+        const next = new Map();
+        for (const id of ids) next.set('id:' + id, res.ids[id] || null);
+        for (const n of names) next.set('name:' + n, res.names[n] || null);
+        for (const b of bundles) next.set('bundle:' + b, (res.bundles || {})[b] || null);
+        for (const [k, v] of next) {
+          const dir = priceDir(priceNow(k), v);
+          if (dir) changed[k] = dir;
+          priceCache.set(k, v);
         }
       }
+      liveAt = r.at;
       window.dispatchEvent(new CustomEvent('routility-prices-updated', { detail: { changed } }));
     } finally {
       liveBusy = false;
@@ -1408,11 +1408,14 @@
     return b;
   }
 
+  let cancelConfirm = null;
+
   function confirmDialog(opts) {
     const steps = Array.isArray(opts.steps) && opts.steps.length ? opts.steps : [opts];
     const danger = opts.danger !== false;
     return new Promise((resolve) => {
-      document.querySelector('.routility-confirm-modal')?.remove();
+      if (cancelConfirm) cancelConfirm();
+      const back = document.activeElement;
       const overlay = el('div', 'foundation-web-dialog-overlay padding-medium foundation-web-portal-zindex bg-common-backdrop routility-injected routility-block-modal routility-confirm-modal');
       overlay.dataset.state = 'open';
       const dialog = el('div', 'relative radius-large bg-surface-100 stroke-muted stroke-standard foundation-web-dialog-content shadow-transient-high routility-block-dialog');
@@ -1443,13 +1446,29 @@
         yes.lastChild.textContent = st.confirm;
         overlay.dataset.step = String(at + 1);
       };
+      const cancel = () => done(false);
       const done = (ok) => {
         overlay.remove();
-        document.removeEventListener('keydown', key, true);
+        window.removeEventListener('keydown', key, true);
+        if (cancelConfirm === cancel) cancelConfirm = null;
+        const now = document.activeElement;
+        if (back && back !== document.body && back.isConnected && (!now || now === document.body)) back.focus({ preventScroll: true });
         resolve(ok);
       };
       const key = (e) => {
-        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(false); }
+        if (!overlay.isConnected) return done(false);
+        if (document.querySelector('.routility-palette')) return;
+        e.stopPropagation();
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          done(false);
+        } else if (e.key === 'Tab') {
+          e.preventDefault();
+          (document.activeElement === no ? yes : no).focus();
+        } else if ((e.key === 'Enter' || e.key === ' ') && !dialog.contains(document.activeElement)) {
+          e.preventDefault();
+          no.focus();
+        }
       };
       no.addEventListener('click', () => done(false));
       yes.addEventListener('click', () => {
@@ -1462,7 +1481,8 @@
         done(true);
       });
       overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) done(false); });
-      document.addEventListener('keydown', key, true);
+      window.addEventListener('keydown', key, true);
+      cancelConfirm = cancel;
       show();
       document.body.appendChild(overlay);
       no.focus();

@@ -22,8 +22,8 @@
   const spentOf = x => Math.abs(Number(x.currency && x.currency.amount) || 0);
   const tx = () => window.RoUtilityTransactions;
 
-  function oldest(c) {
-    const last = c.rows[c.rows.length - 1];
+  function oldest(rows) {
+    const last = rows[rows.length - 1];
     const d = last && new Date(last.created);
     return d && !Number.isNaN(d.getTime()) ? d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '';
   }
@@ -235,7 +235,7 @@
       const box = el('span', 'thumbnail-2d-container routility-spend-thumb' + (g.round ? ' routility-spend-round' : '') + (thumbs.get(g.thumb) ? '' : ' shimmer'));
       if (g.thumb) {
         box.dataset.rtThumb = g.thumb;
-        if (thumbs.get(g.thumb)) box.appendChild(img(thumbs.get(g.thumb)));
+        if (thumbs.get(g.thumb)) set(box, thumbs.get(g.thumb));
       }
       line.appendChild(box);
     }
@@ -336,13 +336,13 @@
     if (c.done) return true;
     const since = cutoff(s.range);
     const last = c.rows[c.rows.length - 1];
-    return !!(since && last && last._t < since);
+    return !!(since && last && (c.edge || last._t) < since);
   }
 
   function paintStatus(s) {
     const c = s.cache;
     const n = c.rows.length;
-    const vars = { n: formatNumber(n), date: oldest(c) };
+    const vars = { n: formatNumber(n), date: oldest(c.rows) };
     const scanning = !!c.busy && !s.stopped;
     let text;
     let action = null;
@@ -357,9 +357,9 @@
       text = n ? ltn(n, 'Reading your purchases… {n} so far, back to {date}.', 'Reading your purchases… {n} so far, back to {date}.', vars) : lt('Reading your purchases…');
       s.status.dataset.rtTip = lt('Roblox only sends about 500 purchases a minute, so a long history takes a few minutes. Close this to pause, and it carries on from there next time.');
       action = stop;
-    } else if (c.done) {
+    } else if (c.done && c.headDone) {
       text = ltn(n, 'Counted from your {n} purchase.', 'Counted from all {n} of your purchases.', vars);
-    } else if (covered(s)) {
+    } else if (covered(s) && c.headDone) {
       text = lt('Every purchase in this date range is counted.');
     } else if (c.failed && n && c.failPhase === 'deep' && (c.failStatus >= 500 || (!c.failStatus && navigator.onLine))) {
       text = ltn(n, 'Roblox doesn’t go back further than {date}, so this counts your {n} purchase since then.', 'Roblox doesn’t go back further than {date}, so this counts your {n} purchases since then.', vars);
@@ -398,6 +398,7 @@
       const k = want[Number(d.requestId)];
       if (d.state === 'Completed' && d.imageUrl) thumbs.set(k, d.imageUrl);
       else if (d.state === 'Pending') retry.push(k);
+      else thumbs.set(k, d.imageUrl || 'blocked');
     }
     retry.forEach(k => thumbs.delete(k));
     if (!res) want.forEach(k => thumbs.delete(k));
@@ -408,7 +409,8 @@
 
   function set(box, url) {
     box.classList.remove('shimmer');
-    if (!box.querySelector('img')) box.appendChild(img(url));
+    if (url === 'blocked') box.classList.add('icon-blocked');
+    else if (!box.querySelector('img')) box.appendChild(img(url));
   }
 
   function kick(s) {
@@ -475,7 +477,8 @@
     if (!list || gs !== g) return;
     let total = 0;
     let count = 0;
-    for (const x of g.cache.rows) {
+    const rows = tx().known(g.cache);
+    for (const x of rows) {
       const p = x.details && x.details.place;
       if (p && String(p.universeId) === g.universeId) {
         total += spentOf(x);
@@ -499,8 +502,8 @@
     const num = li.querySelector('.routility-spent-num');
     const text = formatNumber(total);
     if (num.textContent !== text) num.textContent = text;
-    const vars = { n: formatNumber(count), date: oldest(g.cache) };
-    const tip = [ltn(count, '{n} purchase in this experience', '{n} purchases in this experience', vars), g.cache.done ? lt('Counted from all your purchases.') : lt('Counted from your purchases back to {date}. Spending on My Transactions can read older ones.', vars)].join(', ');
+    const vars = { n: formatNumber(count), date: oldest(rows) };
+    const tip = [ltn(count, '{n} purchase in this experience', '{n} purchases in this experience', vars), g.cache.done && !g.cache.failed ? lt('Counted from all your purchases.') : lt('Counted from your purchases back to {date}. Spending on My Transactions can read older ones.', vars)].join(', ');
     if (li.dataset.rtTip !== tip) li.dataset.rtTip = tip;
   }
 
@@ -510,18 +513,22 @@
     if (!id || !universeId || !tx() || !tx().purchases) return;
     const g = gs = { universeId: String(universeId), cache: tx().purchases(), stopped: false, filter: null, live: () => gs === g };
     g.observer = new MutationObserver(() => {
-      if (gs === g && g.cache.rows.length && !document.querySelector('.game-stat-container > .routility-spent-stat')) placeGame(g);
+      if (gs === g && (g.cache.rows.length || g.cache.old) && !document.querySelector('.game-stat-container > .routility-spent-stat')) placeGame(g);
     });
     g.observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true });
     await g.cache.loaded;
-    if (gs !== g || !g.cache.rows.length) return;
+    if (gs !== g || !(g.cache.rows.length || g.cache.old)) return;
     placeGame(g);
     chrome.storage.local.get(CHECK_KEY, (st) => {
       if (chrome.runtime.lastError || gs !== g) return;
       const seen = (st && st[CHECK_KEY]) || {};
       if (Date.now() - (seen[id] || 0) < 10 * 60000 || g.cache.headDone) return;
       chrome.storage.local.set({ [CHECK_KEY]: { ...seen, [id]: Date.now() } });
-      tx().scan(g.cache, g, () => false, () => placeGame(g)).then(() => placeGame(g));
+      const joining = () => {
+        const { rows, old } = g.cache;
+        return !!old && !(rows.length && rows[rows.length - 1]._t <= old[0]._t);
+      };
+      tx().scan(g.cache, g, joining, () => placeGame(g)).then(() => placeGame(g));
     });
   }
 

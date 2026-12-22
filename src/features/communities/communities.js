@@ -44,6 +44,31 @@
     return null;
   }
 
+  async function rest(ms, halted) {
+    for (let left = ms; left > 0 && !halted(); left -= 250) await wait(Math.min(250, left));
+  }
+
+  async function leaveGroup(id, meId, halted) {
+    let limited = false;
+    for (let i = 0; i < 3; i++) {
+      try {
+        const r = await fetch(`https://groups.roblox.com/v1/groups/${id}/users/${meId}`, { method: 'DELETE', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, csrf ? { 'x-csrf-token': csrf } : {}) });
+        if (r.status === 403 && r.headers.get('x-csrf-token')) { csrf = r.headers.get('x-csrf-token'); continue; }
+        if (r.status === 429) {
+          limited = true;
+          await rest(2000 * (i + 1), halted);
+          if (halted()) return 'limited';
+          continue;
+        }
+        return r.ok ? 'ok' : 'fail';
+      } catch {
+        limited = false;
+        await wait(1000);
+      }
+    }
+    return limited ? 'limited' : 'fail';
+  }
+
   function groupId() {
     const m = RoUtilityPath().match(/^\/communities\/(\d+)/i);
     if (m) return m[1];
@@ -407,6 +432,8 @@
     const leave = el('button', 'btn-alert-md btn-min-width routility-cm-leave', lt('Leave Selected'));
     leave.type = 'button';
     leave.disabled = true;
+    const stop = el('button', 'btn-secondary-md routility-cm-stop', lt('Stop'));
+    stop.type = 'button';
     foot.append(selInfo, leave);
 
     modal.append(head, tools, body, foot);
@@ -414,7 +441,18 @@
     document.body.appendChild(backdrop);
     document.documentElement.classList.add('routility-modal-open');
     if (!document.hidden) modal.classList.add('routility-reveal');
+    let busy = false;
+    let stopped = false;
+    let armedAt = 0;
+    const halt = () => {
+      stopped = true;
+      stop.disabled = true;
+      stop.textContent = lt('Stopping');
+    };
+    stop.addEventListener('click', halt);
+    const halted = () => stopped || !backdrop.isConnected;
     const shut = () => {
+      if (busy) return halt();
       backdrop.remove();
       document.documentElement.classList.remove('routility-modal-open');
       document.removeEventListener('keydown', onKey, true);
@@ -442,7 +480,6 @@
     const selected = new Set();
     let confirm = false;
     let confirmTimer = 0;
-    let busy = false;
     let note = '';
     const failed = new Set();
 
@@ -527,30 +564,40 @@
     };
 
     search.addEventListener('input', paint);
-    leave.addEventListener('click', async () => {
+    leave.addEventListener('click', async (e) => {
       if (!selected.size || busy) return;
       if (!confirm) {
         confirm = true;
+        armedAt = Date.now();
         paintFoot();
         clearTimeout(confirmTimer);
         confirmTimer = setTimeout(() => { confirm = false; paintFoot(); }, 4000);
         return;
       }
+      if (e.detail > 1 || Date.now() - armedAt < 600) return;
       clearTimeout(confirmTimer);
       confirm = false;
       busy = true;
+      stopped = false;
+      stop.disabled = false;
+      stop.textContent = lt('Stop');
+      leave.before(stop);
+      stop.focus({ preventScroll: true });
       note = '';
       failed.clear();
       const queue = [...selected];
-      let done = 0;
+      let i = 0;
+      let streak = 0;
       const gone = [];
       paint();
-      for (const id of queue) {
-        leave.textContent = lt('Leaving {done} of {total}', { done: formatNumber(done + 1), total: formatNumber(queue.length) });
-        const r = await send('DELETE', `https://groups.roblox.com/v1/groups/${id}/users/${meId}`);
-        if (r && r.ok) gone.push(id);
+      for (; i < queue.length && !halted() && streak < 3; i++) {
+        const id = queue[i];
+        leave.textContent = lt('Leaving {done} of {total}', { done: formatNumber(i + 1), total: formatNumber(queue.length) });
+        const res = await leaveGroup(id, meId, halted);
+        if (res === 'limited' && halted()) break;
+        streak = res === 'limited' ? streak + 1 : 0;
+        if (res === 'ok') gone.push(id);
         else failed.add(id);
-        done++;
         await wait(350);
       }
       groups = groups.filter(g => !gone.includes(g.id));
@@ -559,7 +606,12 @@
         document.querySelectorAll(`.groups-list-item[href*="/communities/${id}/"], .groups-list-item[href$="/communities/${id}"]`).forEach(n => n.classList.add('routility-cm-left'));
       }
       busy = false;
+      const early = i < queue.length;
+      if (document.activeElement === stop || document.activeElement === document.body) close.focus({ preventScroll: true });
+      stop.remove();
       note = failed.size ? lt('Left {n}, {failed} didn\u2019t work. They\u2019re still selected, try again.', { n: formatNumber(gone.length), failed: formatNumber(failed.size) }) : ltn(gone.length, 'Left {n} community.', 'Left {n} communities.', { n: formatNumber(gone.length) });
+      if (streak >= 3) note = lt('Stopped because Roblox is limiting requests. Try again in a few minutes.') + ' ' + note;
+      else if (early) note = lt('Stopped.') + ' ' + note;
       paint();
     });
     paint();
@@ -813,7 +865,7 @@
     if (document.querySelector('.routility-hg')?.dataset.gid !== String(gid)) document.querySelectorAll('.routility-hg').forEach(n => n.remove());
     const h = [...document.querySelectorAll('h2')].find(x => /^(Experiences|Games)$/.test(x.textContent.trim()));
     const anchor = h?.closest('.section');
-    const announce = [...document.querySelectorAll('h2')].find(x => x.textContent.trim() === 'Announcements')?.closest('section, .section, [class*="section"]');
+    const announce = (document.querySelector('#group-announcements h2') || [...document.querySelectorAll('h2')].find(x => x.textContent.trim() === 'Announcements'))?.closest('section, .section, [class*="section"]');
     if (!anchor && !announce) return;
     const list = await loadHidden(gid);
     if (!list.length || document.querySelector('.routility-hg') || groupId() !== String(gid)) return;

@@ -85,16 +85,31 @@
     document.querySelector('.routility-ads-backdrop')?.remove();
     document.body.appendChild(backdrop);
     document.documentElement.classList.add('routility-modal-open');
+    const opener = document.activeElement;
     const shut = () => {
       backdrop.remove();
       document.documentElement.classList.remove('routility-modal-open');
       document.removeEventListener('keydown', onKey, true);
+      if (opener && opener !== document.body && opener.isConnected) opener.focus({ preventScroll: true });
     };
-    const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); shut(); } };
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); shut(); return; }
+      if (e.key !== 'Tab') return;
+      const stops = [...modal.querySelectorAll('button, a[href], input')].filter(n => !n.disabled && n.offsetParent !== null);
+      if (!stops.length) return;
+      const first = stops[0];
+      const last = stops[stops.length - 1];
+      const at = document.activeElement;
+      if (e.shiftKey ? at === first || !modal.contains(at) : at === last || !modal.contains(at)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    };
     document.addEventListener('keydown', onKey, true);
     closeBtn.addEventListener('click', shut);
     backdrop.addEventListener('mousedown', (e) => { if (e.target === backdrop) shut(); });
     if (!document.hidden) modal.classList.add('routility-reveal');
+    closeBtn.focus({ preventScroll: true });
     return { backdrop, modal, body, foot, shut };
   }
 
@@ -347,7 +362,7 @@
     item.type = 'button';
     item.setAttribute('role', 'menuitem');
     item.append(layer(), el('span', 'grow-0 shrink-0 basis-auto icon icon-regular-person size-[var(--icon-size-medium)]'), el('span', 'foundation-web-menu-item-title text-no-wrap content-emphasis', lt('Contact')));
-    item.addEventListener('click', (e) => { e.preventDefault(); closeAdMenu(); openContact(ad, card); });
+    item.addEventListener('click', (e) => { e.preventDefault(); closeAdMenu(); btn.focus({ preventScroll: true }); openContact(ad, card); });
     group.appendChild(item);
     menu.appendChild(group);
     pop.appendChild(menu);
@@ -360,7 +375,7 @@
     place();
     btn.setAttribute('aria-expanded', 'true');
     const outside = (e) => { if (!pop.contains(e.target) && !btn.contains(e.target)) closeAdMenu(); };
-    const key = (e) => { if (e.key === 'Escape') closeAdMenu(); };
+    const key = (e) => { if (e.key === 'Escape') { closeAdMenu(); btn.focus({ preventScroll: true }); } };
     document.addEventListener('mousedown', outside, true);
     document.addEventListener('keydown', key, true);
     adMenu = { pop, btn, outside, key };
@@ -446,7 +461,12 @@
   async function removeAd(ad, card) {
     const res = await request({ type: 'tradeAdsWrite', action: 'delete', id: String(ad.id) }, () => true);
     if (res && res.status >= 200 && res.status < 300) {
-      card.remove();
+      if (card.isConnected) {
+        card.remove();
+        s.total = Math.max(0, (s.total || 0) - 1);
+        paintCount();
+        if (s.view === 'mine' && !s.total) s.root.querySelector('.routility-ads-list').replaceChildren(noAds());
+      }
       return notice(lt('Your ad was deleted.'), 'success');
     }
     notice((res && res.data && res.data.error) || lt('Couldn’t delete that ad. Try again.'), 'alert');
@@ -459,6 +479,10 @@
     return box;
   }
 
+  function noAds() {
+    return empty(lt('No active trade ads'), lt('You haven’t posted anything yet. Ads stay up for 14 days, and you can have 5 at once.'), fbutton(lt('Post a Trade Ad'), 'bg-action-emphasis content-action-emphasis', () => go('post')));
+  }
+
   async function load() {
     const job = (s.job || 0) + 1;
     s.job = job;
@@ -466,11 +490,15 @@
     const pagerBox = s.root.querySelector('.routility-ads-pager');
     pagerBox.textContent = '';
     s.total = null;
+    s.signIn = false;
     paintCount();
     list.replaceChildren(skeletonCard(), skeletonCard(), skeletonCard(), skeletonCard());
     const res = await request({ type: 'tradeAdsList', params: { mine: s.view === 'mine', page: s.page, tier: s.tier, sort: s.sort, q: s.q } }, r => r && r.status !== 0);
     if (!s || s.job !== job) return;
-    if (s.view === 'mine' && res && (res.status === 401 || res.status === 403)) return list.replaceChildren(empty(lt('Sign in on routility.io'), lt('Your ads are tied to your routility.io account. Sign in there, then come back.'), linkButton(lt('Open routility.io'), SITE + '/trade-ads/mine')));
+    if (s.view === 'mine' && res && (res.status === 401 || res.status === 403)) {
+      s.signIn = true;
+      return list.replaceChildren(empty(lt('Sign in on routility.io'), lt('Your ads are tied to your routility.io account. Sign in there, then come back.'), linkButton(lt('Open routility.io'), SITE + '/trade-ads/mine')));
+    }
     if (!res || res.status !== 200 || !res.data || !Array.isArray(res.data.ads)) return list.replaceChildren(empty(lt('Couldn’t load trade ads'), lt('Refresh the page to try again.')));
     const ads = res.data.ads;
     if (res.data.counts && typeof res.data.counts === 'object') {
@@ -479,7 +507,7 @@
     }
     s.total = s.view === 'mine' ? ads.length : Number(res.data.total) || ads.length;
     paintCount();
-    if (!ads.length) return list.replaceChildren(s.view === 'mine' ? empty(lt('No active trade ads'), lt('You haven’t posted anything yet. Ads stay up for 14 days, and you can have 5 at once.'), fbutton(lt('Post a Trade Ad'), 'bg-action-emphasis content-action-emphasis', () => go('post'))) : empty(lt('No trade ads found'), s.q || s.tier !== 'all' ? lt('Try another search or tier.') : lt('Be the first to post one.')));
+    if (!ads.length) return list.replaceChildren(s.view === 'mine' ? noAds() : empty(lt('No trade ads found'), s.q || s.tier !== 'all' ? lt('Try another search or tier.') : lt('Be the first to post one.')));
     list.replaceChildren(...ads.map(adCard));
     if (s.view === 'mine') return;
     if (s.page === 0) s.pageSize = ads.length;
@@ -569,7 +597,6 @@
       thumbBox.appendChild(tags);
     }
     if (opts.serial) thumbBox.appendChild(el('span', 'routility-calc-serial text-label-small', '#' + formatNumber(opts.serial)));
-    if (opts.count > 1) thumbBox.appendChild(el('span', 'routility-ads-qty text-label-small', '×' + opts.count));
     const cap = el('div', 'item-card-caption');
     cap.appendChild(el('div', 'item-card-name text-overflow', it.name));
     const rap = el('div', 'text-overflow item-card-price routility-calc-price');
@@ -592,19 +619,42 @@
     card.dataset.key = opts.key || '';
     b.addEventListener('click', opts.onClick);
     card.appendChild(b);
-    if (opts.onMinus && opts.count > 0) {
-      const minus = el('button', 'routility-ads-minus');
-      minus.type = 'button';
-      minus.textContent = '−';
-      minus.disabled = !!opts.lockMinus;
-      minus.setAttribute('aria-label', lt('Remove one'));
-      minus.dataset.rtTip = lt('Remove one');
-      minus.addEventListener('click', (e) => {
-        e.stopPropagation();
-        opts.onMinus();
-      });
-      card.appendChild(minus);
-    }
+    let qty = null;
+    let minus = null;
+    card.setCount = (count, lock) => {
+      if (count > 1) {
+        if (!qty) {
+          qty = el('span', 'routility-ads-qty text-label-small');
+          thumbBox.appendChild(qty);
+        }
+        qty.textContent = '×' + count;
+      } else if (qty) {
+        qty.remove();
+        qty = null;
+      }
+      if (!opts.onMinus) return;
+      if (count > 0) {
+        if (!minus) {
+          minus = el('button', 'routility-ads-minus');
+          minus.type = 'button';
+          minus.textContent = '−';
+          minus.setAttribute('aria-label', lt('Remove one'));
+          minus.dataset.rtTip = lt('Remove one');
+          minus.addEventListener('click', (e) => {
+            e.stopPropagation();
+            opts.onMinus();
+          });
+          card.appendChild(minus);
+        }
+        minus.disabled = !!lock;
+      } else if (minus) {
+        const held = document.activeElement === minus;
+        minus.remove();
+        minus = null;
+        if (held) b.focus({ preventScroll: true });
+      }
+    };
+    card.setCount(opts.count || 0, opts.lockMinus);
     return card;
   }
 
@@ -616,6 +666,23 @@
       b.setAttribute('aria-pressed', String(on));
       b.disabled = !!busy || card.dataset.hold === '1' || (!on && full);
     }
+  }
+
+  function syncCounts(grid, countOf, full, busy) {
+    for (const card of grid.querySelectorAll('.routility-ads-card')) {
+      const count = countOf(card.dataset.key);
+      card.classList.toggle('routility-ads-card-on', count > 0);
+      const b = card.querySelector('button');
+      b.setAttribute('aria-pressed', String(count > 0));
+      b.disabled = !!busy || full;
+      card.setCount(count, busy);
+    }
+  }
+
+  function itemsNote(retry) {
+    const box = el('div', 'routility-ads-grid-note routility-ads-grid-retry text-body-small content-muted');
+    box.append(el('span', null, lt('Couldn’t load your items right now.')), fbutton(lt('Try Again'), 'bg-action-standard content-action-standard', retry, 'height-800'));
+    return box;
   }
 
   function skTile() {
@@ -819,6 +886,7 @@
       const full = goods(st[side.key]).length >= 4;
       if (side.key === 'off') {
         if (st.mine === null) return side.grid.replaceChildren(...Array.from({ length: 12 }, skTile));
+        if (st.mine.failed) return side.grid.replaceChildren(itemsNote(loadMine));
         if (st.mine.hidden) return side.grid.replaceChildren(el('div', 'routility-ads-grid-note text-body-small content-muted', lt('Your inventory is private, so your limiteds can’t be listed. Make it visible to everyone in Roblox privacy settings.')));
         const list = st.mine.items.map(x => ({ x, it: itemInfo(x.assetId, x.name) })).filter(({ it }) => match(it.name, it.acr)).sort((a, b) => (b.it.usd || 0) - (a.it.usd || 0));
         if (!list.length) return side.grid.replaceChildren(el('div', 'routility-ads-grid-note text-body-small content-muted', st.mine.items.length ? lt('No limiteds match that.') : lt('You don’t have any limiteds to offer.')));
@@ -870,9 +938,15 @@
       if (!st.user) {
         post.disabled = false;
         post.label.textContent = lt('Sign In on routility.io');
+        st.signHint = true;
         return hint(lt('Ads are posted with your routility.io account. Sign in there, then come back to this tab.'));
       }
       post.label.textContent = st.sending ? lt('Posting') : lt('Post Trade Ad');
+      if (st.signHint) {
+        st.signHint = false;
+        st.lastError = '';
+        hint('');
+      }
       const bad = p !== null && (p < 50 || p > 200);
       if (bad) hint(lt('Your offer is worth {pct}% of what you’re asking. It has to be between 50% and 200%.', { pct: p }), true);
       else if (hintEl.classList.contains('routility-ads-hint-alert') && !st.lastError) hint('');
@@ -896,7 +970,7 @@
       paintSlots(sides.look);
       paintTags();
       syncCards(sides.off.grid, k => st.off.some(e => e.uaid === k), goods(st.off).length >= 4);
-      paintGrid(sides.look);
+      syncCounts(sides.look.grid, id => st.look.filter(e => e.kind === 'item' && e.assetId === id).length, goods(st.look).length >= 4);
       paintPost();
     }
 
@@ -930,6 +1004,15 @@
       hint(msg, true);
     });
 
+    function loadMine() {
+      st.mine = null;
+      paintGrid(sides.off);
+      Promise.all([myCollectibles(), s.itemsJob]).then(([mine]) => {
+        st.mine = mine;
+        paint();
+      });
+    }
+
     const recheck = () => routilityMe().then(u => { st.user = u; paintPost(); });
     window.addEventListener('focus', () => { if (s && s.view === 'post' && !st.user) recheck(); });
 
@@ -939,14 +1022,7 @@
       paint();
       recheck();
       s.itemsJob.then(() => paintGrid(sides.look));
-      Promise.all([myCollectibles(), s.itemsJob]).then(([mine]) => {
-        st.mine = mine;
-        if (mine.failed) {
-          root.started = false;
-          hint(lt('Couldn’t load all your items right now. Open Post again to retry.'), true);
-        }
-        paint();
-      });
+      loadMine();
     };
     return root;
   }
@@ -1195,6 +1271,7 @@
       if (q.state === 'waiting') return lt('Waiting');
       if (q.state === 'running') return q.job ? lt('Sent {sent}, skipped {skipped}', { sent: formatNumber(q.job.sent), skipped: formatNumber(q.job.skipped) }) : lt('Starting');
       if (q.state === 'canceled') return lt('Canceled, sent {sent}', counts);
+      if (q.state === 'failed') return q.reason;
       return lt('Done, sent {sent}, skipped {skipped}', counts);
     }
 
@@ -1280,11 +1357,12 @@
     }
 
     function addToQueue() {
-      if (st.job || start.disabled) return false;
+      if (st.job || !st.ready) return false;
       const r = range();
       const snap = snapshot();
       if (st.queue.some(q => q.state === 'waiting' && JSON.stringify(q.snap) === JSON.stringify(snap))) return false;
       const adds = !!pctFill();
+      st.ran = '';
       st.queue.push({ snap, state: 'waiting', adds, range: r && typeof r === 'object' ? lt('{from} to {to}', { from: st.rangeFrom, to: st.rangeTo }) : adds ? lt('Adds to {pct}', { pct: pctText() }) : '' });
       st.off = [];
       st.look = [];
@@ -1301,20 +1379,23 @@
     async function runQueue() {
       st.queueStop = false;
       for (const q of st.queue) {
-        if (q.state !== 'waiting') continue;
+        if (q.state !== 'waiting' || !st.queue.includes(q)) continue;
         if (st.queueStop) break;
         q.state = 'running';
-        loadSetup(q.snap);
-        const p = run();
-        q.job = st.job;
+        const gone = loadSetup(q.snap, true);
+        st.ran = JSON.stringify(snapshot());
+        const p = run(false, null, gone);
+        const job = st.job;
+        q.job = job;
         paintQueue();
         await p;
-        q.sent = q.job ? q.job.sent : 0;
-        q.skipped = q.job ? q.job.skipped : 0;
-        q.state = q.canceled ? 'canceled' : 'done';
+        q.sent = job.sent;
+        q.skipped = job.skipped;
+        q.reason = job.reason || '';
+        q.state = q.canceled ? 'canceled' : job.halt && !job.sent && !st.resume ? 'waiting' : job.reason ? 'failed' : 'done';
         q.job = null;
         paintQueue();
-        if (status.classList.contains('routility-ads-hint-alert') && !q.canceled) break;
+        if (job.halt) break;
       }
       st.queueStop = false;
       paintStart();
@@ -1815,6 +1896,7 @@
       const full = goods(st[side.key]).length >= 4;
       if (side.key === 'off') {
         if (st.mine === null) return side.grid.replaceChildren(...Array.from({ length: 12 }, skTile));
+        if (st.mine.failed) return side.grid.replaceChildren(itemsNote(loadMine));
         if (st.mine.hidden) return side.grid.replaceChildren(el('div', 'routility-ads-grid-note text-body-small content-muted', lt('Your inventory is private, so your limiteds can’t be listed. Make it visible to everyone in Roblox privacy settings.')));
         const list = st.mine.items.map(x => ({ x, it: itemInfo(x.assetId, x.name) })).filter(({ it }) => match(it.name, it.acr)).sort((a, b) => (b.it.usd || 0) - (a.it.usd || 0));
         if (!list.length) return side.grid.replaceChildren(el('div', 'routility-ads-grid-note text-body-small content-muted', st.mine.items.length ? lt('No limiteds match that.') : lt('You don’t have any limiteds to offer.')));
@@ -1873,12 +1955,12 @@
     function paintTest() {
       queueMicrotask(() => {
         test.hidden = !!st.job;
-        test.disabled = start.disabled;
+        test.disabled = !st.ready;
         savedPick.btn.disabled = !!st.job;
         results.querySelectorAll('button').forEach(b => { b.disabled = !!st.job || !!st.cancelling; });
         const can = !!(st.resume && !st.job && st.resume.sig === runSig());
         cont.hidden = !can;
-        cont.disabled = start.disabled;
+        cont.disabled = !st.ready;
         start.classList.toggle('bg-action-emphasis', !can || !!st.job);
         start.classList.toggle('content-action-emphasis', !can || !!st.job);
         start.classList.toggle('bg-action-standard', can && !st.job);
@@ -1888,7 +1970,8 @@
 
     function paintStart() {
       paintStartBase();
-      queueBtn.disabled = !!st.job || start.disabled;
+      st.ready = !st.job && !start.disabled;
+      queueBtn.disabled = !st.ready;
       midBtn.disabled = queueBtn.disabled;
       const waiting = st.queue.filter(q => q.state === 'waiting').length;
       if (st.job || !waiting || (st.allow && st.allow.canTrade === false)) return;
@@ -1971,7 +2054,7 @@
       paintSlots(sides.off);
       paintSlots(sides.look);
       syncCards(sides.off.grid, k => st.off.some(e => e.uaid === k), goods(st.off).length >= 4, st.job);
-      paintGrid(sides.look);
+      syncCounts(sides.look.grid, id => st.look.filter(e => e.assetId === id).length, goods(st.look).length >= 4, st.job);
       paintOpts();
       paintStart();
       root.classList.toggle('routility-mass-busy', !!st.job);
@@ -2388,8 +2471,8 @@
       st.setups = list;
     }
 
-    function loadSetup(x) {
-      if (st.job) return;
+    function loadSetup(x, quiet) {
+      if (st.job) return [];
       const have = st.mine && !st.mine.failed ? new Set(st.mine.items.map(i => String(i.uaid))) : null;
       const off = (Array.isArray(x.off) ? x.off : []).filter(e => e && ((e.kind === 'robux' && Number(e.amount) > 0) || (e.kind === 'item' && e.uaid && e.assetId)));
       const missing = have ? off.filter(e => e.kind === 'item' && !have.has(String(e.uaid))) : [];
@@ -2428,7 +2511,12 @@
       sides.off.amount.input.value = robux ? formatNumber(robux.amount) : '';
       sides.look.amount.input.value = st.ask > 0 ? formatNumber(st.ask) : '';
       paint();
+      if (quiet) {
+        paintLeft();
+        return missing;
+      }
       hint(missing.length ? lt('Loaded {name}. {items} isn’t in your inventory anymore, so it was left out.', { name: x.name, items: missing.map(e => itemInfo(e.assetId).name).join(', ') }) : lt('Loaded {name}.', { name: x.name }), missing.length > 0);
+      return missing;
     }
 
     async function partnersIn(type, pages, job) {
@@ -2679,6 +2767,8 @@
       23: LT('Roblox wants to check it’s really you. Send one trade from Roblox’s trade window and finish the check, then press Continue.'),
       30: LT('This trade needs Roblox Plus to include Robux.'),
     };
+
+    const OFFER_STOPS = new Set([15, 17, 18, 30]);
 
     async function tsvPost(url, data) {
       let token = massCsrf;
@@ -2943,7 +3033,7 @@
           return job.misses >= 5 ? { stop: lt('Roblox refused 5 trades in a row, so sending stopped. Check your offer and try again.') } : null;
         }
       }
-      if (STOPS[code]) { done('failed', lt('Refused')); if (code === 23) needYou(); return { stop: lt(STOPS[code]) }; }
+      if (STOPS[code]) { done('failed', lt('Refused')); if (code === 23) needYou(); return { stop: lt(STOPS[code]), offer: OFFER_STOPS.has(code) }; }
       job.skipped++;
       job.misses = (job.misses || 0) + 1;
       if (code === 22) {
@@ -2968,7 +3058,7 @@
       return null;
     }
 
-    async function run(dry, resume) {
+    async function run(dry, resume, gone) {
       const job = { stop: false, sent: resume ? resume.sent : 0, skipped: resume ? resume.skipped : 0, dry: !!dry, done: new Set(resume ? resume.done : []) };
       const startSent = job.sent;
       st.resume = null;
@@ -2978,8 +3068,10 @@
       progress.hidden = false;
       picks();
       setStatus(lt('Checking your items'));
-      const finish = (text, alert, again) => {
+      const finish = (text, alert, again, halt) => {
         if (st.job !== job) return;
+        job.reason = alert ? text : '';
+        job.halt = !!halt;
         st.job = null;
         if (again && !dry) st.resume = { done: [...job.done], sent: job.sent, skipped: job.skipped, sig: runSig() };
         window.removeEventListener('beforeunload', guard);
@@ -2994,12 +3086,14 @@
       bar.hidden = false;
       fill.style.width = '0%';
       window.addEventListener('beforeunload', guard);
+      if (gone && gone.length) return finish(lt('You don’t have {item} anymore. Remove it and pick again.', { item: gone.map(e => itemInfo(e.assetId).name).join(', ') }), true);
+      if (!st.off.some(e => e.kind === 'item')) return finish(lt('Pick at least one of your items, and at least one item you want, a value range for their items, or Ask for adds. Roblox needs an item on each side of a trade.'), true);
       const mine = await window.RoUtilityUI.collectibles(myId(), { pages: 20 });
       if (job.stop) return finish(lt('Stopped. Nothing was sent.'));
       const have = new Map((mine.items || []).map(x => [String(x.key), x]));
       for (const e of st.off.filter(x => x.kind === 'item')) {
         const x = have.get(String(e.uaid));
-        if (!CIID.test(String(e.uaid)) || mine.status !== 'ok') return finish(lt('Couldn’t check your items with Roblox. Refresh the page and try again.'), true);
+        if (!CIID.test(String(e.uaid)) || mine.status !== 'ok' || (!x && !mine.complete)) return finish(lt('Couldn’t check your items with Roblox. Refresh the page and try again.'), true, false, true);
         if (!x) return finish(lt('You don’t have {item} anymore. Remove it and pick again.', { item: itemInfo(e.assetId).name }), true);
         if (x.onHold) return finish(lt('{item} is on hold, so it can’t be traded yet.', { item: itemInfo(e.assetId).name }), true);
       }
@@ -3008,7 +3102,7 @@
       const today = await countToday(job);
       if (job.stop) return finish(lt('Stopped. Nothing was sent.'));
       if (today.count !== null) st.today = today.count;
-      if (!dry && st.today !== null && st.today >= DAILY) return finish(lt('You’ve sent about {max} trades in the last 24 hours, which is Roblox’s limit. Try again later.', { max: DAILY }), true);
+      if (!dry && st.today !== null && st.today >= DAILY) return finish(lt('You’ve sent about {max} trades in the last 24 hours, which is Roblox’s limit. Try again later.', { max: DAILY }), true, false, true);
       job.cap = !dry && st.today !== null ? Math.min(st.max, startSent + DAILY - st.today) : st.max;
       setStatus(lt('Checking who to skip'));
       const lists = await Promise.all([
@@ -3029,6 +3123,7 @@
       setStatus(lt('Finding people'));
       let seen = 0;
       let stopText = '';
+      let stopOffer = false;
       for await (const c of candidates(job)) {
         if (job.stop || job.sent >= job.cap) break;
         if (skip.has(c.id)) continue;
@@ -3036,7 +3131,7 @@
         seen++;
         setStatus('');
         const r = await tryOne(c, job, addRow(c));
-        if (r && r.stop) { stopText = r.stop; break; }
+        if (r && r.stop) { stopText = r.stop; stopOffer = !!r.offer; break; }
         if (r && r.stopped) break;
         job.done.add(c.id);
         if (job.stop || job.sent >= job.cap) break;
@@ -3052,17 +3147,26 @@
       const summary = dry
         ? ltn(job.sent, 'Test run: {sent} person would get this trade, {skipped} skipped. Nothing was sent.', 'Test run: {sent} people would get this trade, {skipped} skipped. Nothing was sent.', { sent: formatNumber(job.sent), skipped: formatNumber(job.skipped) })
         : ltn(job.sent, 'Sent {sent} trade, skipped {skipped}.', 'Sent {sent} trades, skipped {skipped}.', { sent: formatNumber(job.sent), skipped: formatNumber(job.skipped) });
-      if (stopText) return finish(stopText + ' ' + summary, true, true);
+      if (stopText) return finish(stopText + ' ' + summary, true, true, !stopOffer);
       if (job.stop) return finish(lt('Stopped.') + ' ' + summary, false, job.sent < job.cap);
       if (!seen) return finish(st.source === 'owners' ? lt('Nobody who owns that was online in that time. Try a longer time or Trade Ads.') : lt('No trade ads offer that right now. Try Item Owners.'), true);
       if (job.sent < job.cap) return finish(lt('Ran out of people to send to.') + ' ' + summary);
-      if (!dry && job.cap < st.max) return finish(summary + ' ' + lt('That’s your {max} trades for today.', { max: DAILY }));
+      if (!dry && job.cap < st.max) return finish(summary + ' ' + lt('That’s your {max} trades for today.', { max: DAILY }), false, false, true);
       finish(summary);
     }
 
     function guard(e) {
       e.preventDefault();
       e.returnValue = '';
+    }
+
+    function loadMine() {
+      st.mine = null;
+      paintGrid(sides.off);
+      Promise.all([myCollectibles(), s.itemsJob]).then(([mine]) => {
+        st.mine = mine;
+        paint();
+      });
     }
 
     start.addEventListener('click', async () => {
@@ -3074,7 +3178,7 @@
         return;
       }
       if (st.queue.some(q => q.state === 'waiting')) {
-        if (!start.disabled) addToQueue();
+        if (st.ready && JSON.stringify(snapshot()) !== st.ran) addToQueue();
         const n = st.queue.filter(q => q.state === 'waiting').length;
         const go = await window.RoUtilityUI.confirmDialog({
           title: ltn(n, 'Run {n} mass send?', 'Run {n} mass sends?', { n: formatNumber(n) }),
@@ -3119,14 +3223,7 @@
         if (today.count !== null) st.today = today.count;
         if (!st.job) paintStart();
       });
-      Promise.all([myCollectibles(), s.itemsJob]).then(([mine]) => {
-        st.mine = mine;
-        if (mine.failed) {
-          root.started = false;
-          hint(lt('Couldn’t load all your items right now. Open Mass Send again to retry.'), true);
-        }
-        paint();
-      });
+      loadMine();
     };
     return root;
   }
@@ -3353,6 +3450,10 @@
       }
       s.items = items;
       s.byId = new Map(items.map(i => [String(i.id), i]));
+    });
+    window.addEventListener('focus', () => {
+      if (s.view !== 'mine' || !s.signIn) return;
+      routilityMe().then(u => { if (u && s.view === 'mine' && s.signIn) load(); });
     });
     pageTitle((mass ? lt('Mass Send') : lt('Trade Ads')) + ' - Roblox');
     s.root = build(mass);

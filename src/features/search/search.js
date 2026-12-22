@@ -4,7 +4,8 @@
   const { el, json, presence, chunks } = window.RoUtilityUI;
   const { lt } = window.RoUtilityI18n;
   const DEBOUNCE = 180;
-  const cache = new Map();
+  const NAMES_TTL = 60000;
+  const names = new Map();
   let enabled = false;
   let prefs = { people: true, friends: true, games: true, items: true, slash: true };
 
@@ -78,20 +79,24 @@
     return out;
   }
 
-  async function latePics(pics) {
-    let left = pics.pending || [];
-    for (const wait of [700, 1500, 3000]) {
-      if (!left.length) break;
-      await new Promise(r => setTimeout(r, wait));
-      const more = await thumbs(left);
-      for (const [k, v] of more) {
-        pics.set(k, v);
-        fillThumb(k, v);
-      }
-      left = more.pending;
+  function settleThumb(r, key, src) {
+    const pic = r.made.get(key)?.querySelector('.routility-search-thumb');
+    if (!pic) return;
+    pic.classList.remove('routility-sk');
+    if (src && !pic.querySelector('img') && !pic.classList.contains('icon-blocked')) thumbImg(pic, src);
+  }
+
+  async function loadPics(r, reqs) {
+    let left = reqs;
+    for (const wait of [0, 700, 1500, 3000]) {
+      if (!left.length) return;
+      if (wait) await new Promise(done => setTimeout(done, wait));
+      const pics = await thumbs(left);
+      const pending = new Set(pics.pending.map(x => x.requestId));
+      for (const x of left) if (!pending.has(x.requestId)) settleThumb(r, x.requestId, pics.get(x.requestId));
+      left = pics.pending;
     }
-    pics.pending = [];
-    for (const r of left) document.querySelectorAll(`.routility-search-thumb[data-rt-thumb="${r.requestId}"]`).forEach(n => n.classList.remove('routility-sk'));
+    for (const x of left) settleThumb(r, x.requestId, '');
   }
 
   function thumbImg(pic, src) {
@@ -105,13 +110,6 @@
     img.addEventListener('load', () => img.classList.add('routility-loaded'));
     img.src = src;
     pic.appendChild(img);
-  }
-
-  function fillThumb(key, src) {
-    for (const pic of document.querySelectorAll(`.routility-search-thumb[data-rt-thumb="${key}"]`)) {
-      pic.classList.remove('routility-sk');
-      if (!pic.querySelector('img') && !pic.classList.contains('icon-blocked')) thumbImg(pic, src);
-    }
   }
 
   async function exactUser(name) {
@@ -131,59 +129,73 @@
     return { id: String(u.id), name: u.name, displayName: u.displayName || u.name, verified: !!u.hasVerifiedBadge, friend: false, terminated: banned, formerly };
   }
 
-  async function lookup(query) {
+  function namesFor(query) {
     const key = query + '|' + Object.values(prefs).map(Number).join('');
-    if (cache.has(key)) return cache.get(key);
+    const hit = names.get(key);
+    if (hit && Date.now() - hit.at < NAMES_TTL) return hit.job;
     const sid = crypto.randomUUID();
     const q = encodeURIComponent(query);
-    const job = (async () => {
-      const [people, all, items, friends, gone] = await Promise.all([
-        prefs.people ? json(`https://apis.roblox.com/search-api/omni-search?verticalType=user&searchQuery=${q}&pageToken=&globalSessionId=${sid}&sessionId=${sid}`) : null,
-        prefs.games ? json(`https://apis.roblox.com/search-api/omni-search?searchQuery=${q}&pageToken=&sessionId=${sid}&pageType=all`) : null,
-        prefs.items ? window.RoUtilityUI.request({ type: 'searchItems', query, limit: 2 }) : [],
-        prefs.friends || prefs.people ? myFriends() : [],
-        prefs.people ? exactUser(query.trim()) : null,
-      ]);
-      const friendIdSet = new Set(friends.map(f => f.id));
-      const users = (((people && people.searchResults) || []).find(g => g.contentGroupType === 'User')?.contents || [])
-        .filter(u => u.contentId > 0)
-        .map(u => ({ id: String(u.contentId), name: u.username, displayName: u.displayName, verified: !!u.hasVerifiedBadge, friend: friendIdSet.has(String(u.contentId)) }));
-      const exact = users.filter(u => u.name.toLowerCase() === query.toLowerCase());
-      if (gone) {
-        const listed = users.find(u => u.id === gone.id);
-        if (listed) {
-          listed.formerly = gone.formerly;
-          if (!exact.includes(listed)) exact.unshift(listed);
-        } else {
-          exact.unshift({ ...gone, friend: friendIdSet.has(gone.id) });
-        }
-      }
-      const fromFriends = prefs.friends ? friendMatches(friends, query) : [];
-      const seen = new Set();
-      const ranked = [];
-      for (const u of [...exact, ...fromFriends, ...users]) {
-        if (seen.has(u.id) || ranked.length >= 4) continue;
-        seen.add(u.id);
-        ranked.push(u);
-      }
-      const game = (((all && all.searchResults) || []).find(g => g.contentGroupType === 'Game')?.contents || [])[0] || null;
-      const limiteds = Array.isArray(items) ? items : [];
-      const reqs = [
-        ...ranked.map(u => ({ requestId: 'u' + u.id, targetId: Number(u.id), type: 'AvatarHeadShot' })),
-        ...(game ? [{ requestId: 'g' + game.universeId, targetId: game.universeId, type: 'GameIcon' }] : []),
-        ...limiteds.map(i => ({ requestId: 'i' + i.id, targetId: Number(i.id), type: 'Asset' })),
-      ];
-      const [pics, pres] = await Promise.all([
-        thumbs(reqs),
-        presence(ranked.map(u => u.id)),
-      ]);
-      latePics(pics);
-      const failed = (prefs.people && (!people || gone === false)) || (prefs.games && !all);
-      return { query, users: ranked, game, items: limiteds, pics, presence: pres, failed };
-    })();
-    cache.set(key, job);
-    job.then((r) => { if (!r || r.failed) cache.delete(key); }, () => cache.delete(key));
+    const job = Promise.all([
+      prefs.people ? json(`https://apis.roblox.com/search-api/omni-search?verticalType=user&searchQuery=${q}&pageToken=&globalSessionId=${sid}&sessionId=${sid}`) : null,
+      prefs.games ? json(`https://apis.roblox.com/search-api/omni-search?searchQuery=${q}&pageToken=&sessionId=${sid}&pageType=all`) : null,
+      prefs.people ? exactUser(query.trim()) : null,
+    ]).then(([people, all, gone]) => ({ people, all, gone, failed: (prefs.people && (!people || gone === false)) || (prefs.games && !all) }));
+    const entry = { at: Date.now(), job };
+    const drop = () => { if (names.get(key) === entry) names.delete(key); };
+    names.delete(key);
+    names.set(key, entry);
+    if (names.size > 40) names.delete(names.keys().next().value);
+    job.then((n) => { if (n.failed) drop(); }, drop);
     return job;
+  }
+
+  function rankUsers(r, friends, pin) {
+    const { people, gone } = r.found;
+    const friendIdSet = new Set(friends.map(f => f.id));
+    const users = (((people && people.searchResults) || []).find(g => g.contentGroupType === 'User')?.contents || [])
+      .filter(u => u.contentId > 0)
+      .map(u => ({ id: String(u.contentId), name: u.username, displayName: u.displayName, verified: !!u.hasVerifiedBadge, friend: friendIdSet.has(String(u.contentId)) }));
+    const exact = users.filter(u => u.name.toLowerCase() === r.query.toLowerCase());
+    if (gone) {
+      const listed = users.find(u => u.id === gone.id);
+      if (listed) {
+        listed.formerly = gone.formerly;
+        if (!exact.includes(listed)) exact.unshift(listed);
+      } else {
+        exact.unshift({ ...gone, friend: friendIdSet.has(gone.id) });
+      }
+    }
+    const fromFriends = prefs.friends ? friendMatches(friends, r.query) : [];
+    const seen = new Set();
+    const ranked = [];
+    for (const u of [...exact, ...fromFriends, ...users]) {
+      if (seen.has(u.id)) continue;
+      seen.add(u.id);
+      ranked.push(u);
+    }
+    const at = pin ? r.users.findIndex(u => u.id === pin) : -1;
+    if (at >= 0) {
+      const from = ranked.findIndex(u => u.id === pin);
+      const kept = from >= 0 ? ranked.splice(from, 1)[0] : r.users[at];
+      ranked.splice(at, 0, kept);
+    }
+    return ranked.slice(0, 4);
+  }
+
+  async function lookup(query) {
+    let friends = null;
+    const friendsJob = prefs.friends || prefs.people ? myFriends().catch(() => []) : Promise.resolve([]);
+    friendsJob.then((list) => { friends = list; });
+    const [found, items] = await Promise.all([
+      namesFor(query),
+      prefs.items ? window.RoUtilityUI.request({ type: 'searchItems', query, limit: 2 }) : [],
+    ]);
+    const { all, failed } = found;
+    const game = (((all && all.searchResults) || []).find(g => g.contentGroupType === 'Game')?.contents || [])[0] || null;
+    const r = { query, found, users: [], game, items: Array.isArray(items) ? items : [], failed, presence: null, made: new Map(), asked: new Set(), friendsLate: friends ? null : friendsJob };
+    r.users = rankUsers(r, friends || []);
+    r.gameOnTop = gameFirst(r);
+    return r;
   }
 
   function input() {
@@ -195,14 +207,12 @@
     return box ? box.querySelector('ul.dropdown-menu') : null;
   }
 
-  function row(href, pics, key, round, title, extras, sub) {
+  function row(href, r, key, round, title, extras, sub) {
     const li = el('li', 'navbar-search-option rbx-clickable-li routility-injected routility-search-row');
     const a = el('a', 'routility-search-link');
     a.href = href;
     const pic = el('span', 'routility-search-thumb' + (round ? ' round' : ''));
-    pic.dataset.rtThumb = key;
-    if (pics.get(key)) thumbImg(pic, pics.get(key));
-    else if ((pics.pending || []).some(r => r.requestId === key)) pic.classList.add('routility-sk');
+    pic.classList.add('routility-sk');
     a.appendChild(pic);
     const text = el('span', 'routility-search-text');
     const line = el('span', 'routility-search-title');
@@ -212,6 +222,8 @@
     text.appendChild(sub);
     a.appendChild(text);
     li.appendChild(a);
+    li.dataset.rtRow = key;
+    r.made.set(key, li);
     return li;
   }
 
@@ -260,42 +272,76 @@
     return g === q || g.startsWith(q) || (q.length >= 4 && g.includes(q)) || (g.length >= 4 && q.startsWith(g));
   }
 
+  function userSub(u, p) {
+    const playing = p && p.userPresenceType === 2;
+    const where = playing ? (p.lastLocation ? lt('Playing {game}', { game: p.lastLocation }) : lt('In an experience')) : null;
+    return el('span', 'routility-search-sub' + (u.terminated ? ' routility-search-termed' : ''), (u.terminated ? lt('Terminated, @{name}', { name: u.name }) : u.formerly ? '@' + u.name : where || (u.friend ? lt('You are friends') : '@' + u.name)) + (u.formerly ? ', ' + lt('formerly {name}', { name: u.formerly }) : ''));
+  }
+
+  function paintUser(li, u, p) {
+    li.querySelector('.routility-search-sub').replaceWith(userSub(u, p));
+    li.querySelectorAll('.routility-search-dot, .routility-search-join').forEach(n => n.remove());
+    if (p && [1, 2, 3].includes(p.userPresenceType)) li.querySelector('.routility-search-thumb').appendChild(el('span', 'routility-search-dot routility-search-dot-' + (p.userPresenceType === 2 ? 'game' : p.userPresenceType === 3 ? 'studio' : 'online')));
+    const place = p && p.userPresenceType === 2 && (p.placeId || p.rootPlaceId);
+    if (!place) return;
+    const join = el('a', 'routility-search-join');
+    join.href = `https://www.roblox.com/games/start?placeId=${place}${p.gameId ? '&gameInstanceId=' + p.gameId : ''}`;
+    join.setAttribute('aria-label', lt('Join {name}', { name: u.displayName || u.name }));
+    join.dataset.rtTip = lt('Join their server');
+    join.appendChild(el('span', 'routility-search-join-icon'));
+    join.addEventListener('mousedown', e => e.stopPropagation());
+    li.appendChild(join);
+  }
+
+  function enrich(r) {
+    const reqs = [
+      ...r.users.map(u => ({ requestId: 'u' + u.id, targetId: Number(u.id), type: 'AvatarHeadShot' })),
+      ...(r.game ? [{ requestId: 'g' + r.game.universeId, targetId: r.game.universeId, type: 'GameIcon' }] : []),
+      ...r.items.map(i => ({ requestId: 'i' + i.id, targetId: Number(i.id), type: 'Asset' })),
+    ].filter(x => !r.asked.has(x.requestId));
+    reqs.forEach(x => r.asked.add(x.requestId));
+    loadPics(r, reqs);
+    presence(r.users.map(u => u.id)).then((map) => {
+      r.presence = map;
+      for (const u of r.users) {
+        const li = r.made.get('u' + u.id);
+        if (li && map.get(u.id)) paintUser(li, u, map.get(u.id));
+      }
+    });
+  }
+
   function build(r) {
     const rows = [];
+    const added = [];
     for (const u of r.users) {
+      const key = 'u' + u.id;
       const p = r.presence && r.presence.get(u.id);
-      const playing = p && p.userPresenceType === 2;
-      const where = playing ? (p.lastLocation ? lt('Playing {game}', { game: p.lastLocation }) : lt('In an experience')) : null;
-      const sub = el('span', 'routility-search-sub' + (u.terminated ? ' routility-search-termed' : ''), (u.terminated ? lt('Terminated, @{name}', { name: u.name }) : u.formerly ? '@' + u.name : where || (u.friend ? lt('You are friends') : '@' + u.name)) + (u.formerly ? ', ' + lt('formerly {name}', { name: u.formerly }) : ''));
-      const tick = u.verified ? window.RoUtilityUI.verifiedBadge() : null;
-      if (tick) delete tick.dataset.rtTip;
-      const extras = tick ? [tick] : [];
-      const li = row(u.terminated ? `/users/${u.id}/profile#routility-user=${u.id}` : `/users/${u.id}/profile`, r.pics, 'u' + u.id, true, u.displayName || u.name, extras, sub);
-      li.dataset.userId = u.id;
-      if (p && [1, 2, 3].includes(p.userPresenceType)) li.querySelector('.routility-search-thumb').appendChild(el('span', 'routility-search-dot routility-search-dot-' + (p.userPresenceType === 2 ? 'game' : p.userPresenceType === 3 ? 'studio' : 'online')));
-      const place = playing && (p.placeId || p.rootPlaceId);
-      if (place) {
-        const join = el('a', 'routility-search-join');
-        join.href = `https://www.roblox.com/games/start?placeId=${place}${p.gameId ? '&gameInstanceId=' + p.gameId : ''}`;
-        join.setAttribute('aria-label', lt('Join {name}', { name: u.displayName || u.name }));
-        join.dataset.rtTip = lt('Join their server');
-        join.appendChild(el('span', 'routility-search-join-icon'));
-        join.addEventListener('mousedown', e => e.stopPropagation());
-        li.appendChild(join);
+      let li = r.made.get(key);
+      if (li) {
+        paintUser(li, u, p);
+      } else {
+        const tick = u.verified ? window.RoUtilityUI.verifiedBadge() : null;
+        if (tick) delete tick.dataset.rtTip;
+        li = row(u.terminated ? `/users/${u.id}/profile#routility-user=${u.id}` : `/users/${u.id}/profile`, r, key, true, u.displayName || u.name, tick ? [tick] : [], userSub(u, p));
+        li.dataset.userId = u.id;
+        added.push(li);
       }
       rows.push(li);
     }
-    const userRows = rows.filter(li => li.dataset.userId);
-    if (userRows.length && prefs.admin) {
-      window.RoUtilityUI.request({ type: 'robloxAdmins', ids: userRows.map(li => li.dataset.userId) }, x => x && Array.isArray(x.admins)).then(res => {
+    if (added.length && prefs.admin) {
+      window.RoUtilityUI.request({ type: 'robloxAdmins', ids: added.map(li => li.dataset.userId) }, x => x && Array.isArray(x.admins)).then(res => {
         const yes = new Set(((res && res.admins) || []).map(String));
-        for (const li of userRows) {
+        for (const li of added) {
           const line = li.querySelector('.routility-search-title');
           if (yes.has(li.dataset.userId) && line && !line.querySelector('.routility-admin-badge')) line.appendChild(window.RoUtilityUI.adminBadge());
         }
       });
     }
-    if (r.game) {
+    const made = r.game && r.made.get('g' + r.game.universeId);
+    if (made) {
+      if (r.gameOnTop) rows.unshift(made);
+      else rows.push(made);
+    } else if (r.game) {
       const g = r.game;
       const votes = (g.totalUpVotes || 0) + (g.totalDownVotes || 0);
       const sub = el('span', 'routility-search-sub routility-search-stats game-card-info');
@@ -305,12 +351,16 @@
       }
       sub.appendChild(el('span', 'info-label icon-playing-counts-gray'));
       sub.appendChild(el('span', null, short(g.playerCount || 0)));
-      const gameRow = row(g.canonicalUrlPath || `/games/${g.rootPlaceId}`, r.pics, 'g' + g.universeId, false, g.name, [], sub);
+      const gameRow = row(g.canonicalUrlPath || `/games/${g.rootPlaceId}`, r, 'g' + g.universeId, false, g.name, [], sub);
       if (prefs.play && Number(g.rootPlaceId) > 0) playButton(gameRow, Number(g.rootPlaceId));
-      if (gameFirst(r)) rows.unshift(gameRow);
+      if (r.gameOnTop) rows.unshift(gameRow);
       else rows.push(gameRow);
     }
     for (const i of r.items) {
+      if (r.made.has('i' + i.id)) {
+        rows.push(r.made.get('i' + i.id));
+        continue;
+      }
       const sub = el('span', 'routility-search-sub routility-search-value');
       const usd = el('span', 'routility-search-pill routility-search-pill-usd');
       usd.append(window.RoUtilityUI.usdIcon('routility-value-logo'), el('span', null, window.RoUtilityUI.formatUSD(i.usd)));
@@ -328,7 +378,7 @@
         rap.append(el('span', 'icon-robux-16x16 routility-rap-icon'), el('span', null, window.RoUtilityUI.formatNumber(i.rap)));
         sub.appendChild(rap);
       }
-      rows.push(row(`/catalog/${i.id}`, r.pics, 'i' + i.id, false, i.name, [], sub));
+      rows.push(row(`/catalog/${i.id}`, r, 'i' + i.id, false, i.name, [], sub));
     }
     return rows;
   }
@@ -342,12 +392,14 @@
       if (!current.rows || current.query !== q) ours.forEach(n => n.remove());
       return;
     }
-    if (ours.length === current.rows.length && ours.every((n, i) => n === current.rows[i]) && m.firstElementChild === current.rows[0]) return;
+    if (ours.length === current.rows.length && ours.every((n, i) => n === current.rows[i]) && (!ours.length || m.firstElementChild === current.rows[0])) return;
+    const before = ourRows();
+    const picked = before[sel]?.dataset.rtRow;
     ours.forEach(n => { if (!current.rows.includes(n)) n.remove(); });
-    const first = m.firstElementChild;
-    for (const r of current.rows) m.insertBefore(r, first);
+    current.rows.forEach((r, i) => { if (m.children[i] !== r) m.insertBefore(r, m.children[i] || null); });
     m.classList.toggle('routility-search-menu', current.rows.length > 0);
-    sel = ourRows().length ? 0 : -1;
+    const after = ourRows();
+    if (!before.length || sel >= 0) sel = after.length ? Math.max(0, after.findIndex(n => picked && n.dataset.rtRow === picked)) : -1;
     paint();
   }
 
@@ -380,7 +432,7 @@
   }
 
   function onKey(e) {
-    if (e.target?.id !== 'navbar-search-input' || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target?.id !== 'navbar-search-input' || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.keyCode === 229) return;
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') document.documentElement.classList.add('routility-search-kbd');
     const m = menu();
     const rows = ourRows();
@@ -470,9 +522,18 @@
       const r = await lookup(q).catch(() => null);
       if (my !== token) return;
       if ((!r || r.failed) && tries > 0) timer = setTimeout(() => run(tries - 1), 900);
-      if (!r || (r.failed && tries > 0 && !r.users.length && !r.game && !r.items.length)) return;
-      current = { query: q, rows: build(r) };
+      if ((!r || (r.failed && !r.users.length && !r.game && !r.items.length)) && tries > 0) return;
+      current = { query: q, rows: r ? build(r) : [] };
       place();
+      if (!r) return;
+      enrich(r);
+      r.friendsLate?.then((friends) => {
+        if (my !== token || current.query !== q || !friends.length) return;
+        r.users = rankUsers(r, friends, ourRows()[sel]?.dataset.userId);
+        current = { query: q, rows: build(r) };
+        place();
+        enrich(r);
+      });
     };
     timer = setTimeout(() => run(2), DEBOUNCE);
   }

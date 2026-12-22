@@ -244,9 +244,27 @@ html.routility-modal-open body {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+.routility-rx:focus {
+  outline: none;
+}
+.routility-rx-head > .routility-modal-close,
+.routility-rx-download {
+  flex: 0 0 auto;
+}
 .routility-rx-tabs {
   display: flex;
   gap: 6px;
+}
+.routility-rx-tabs-row {
+  flex: 0 0 auto;
+  padding: 8px 16px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  background: #1e1e1e;
+  border-bottom: 1px solid var(--rx-line);
+}
+.routility-rx-tabs-row > button {
+  flex: 0 0 auto;
 }
 .routility-rx-body {
   display: grid;
@@ -329,6 +347,10 @@ html.routility-modal-open body {
 }
 .routility-rx-row:hover {
   background: var(--rx-hover);
+}
+.routility-rx-row:focus-visible {
+  outline: 2px solid #6aa9ff;
+  outline-offset: -2px;
 }
 .routility-rx-row.routility-rx-selected {
   background: var(--rx-sel);
@@ -433,6 +455,9 @@ html.routility-modal-open body {
 .routility-rx-msg {
   padding: 14px 12px;
   color: var(--rx-dim) !important;
+}
+.routility-rx-retry {
+  padding: 0 12px;
 }
 .routility-rx-download:disabled {
   opacity: 0.5;
@@ -877,7 +902,7 @@ a.routility-it-user:hover .routility-it-name {
   margin: 0;
 }
 
-.routility-it-section .routility-it-more[hidden] {
+.routility-it-more[hidden] {
   display: none;
 }
 

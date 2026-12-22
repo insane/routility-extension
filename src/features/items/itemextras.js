@@ -31,8 +31,17 @@
     if (days < 1) return lt('today');
     if (days < 30) return ltn(days, '{n} day ago', '{n} days ago');
     if (days < 365) { const m = Math.max(1, Math.floor(days / 30.44)); return ltn(m, '{n} month ago', '{n} months ago'); }
-    const y = Math.floor(days / 365.25);
+    const y = Math.max(1, Math.floor(days / 365.25));
     return ltn(y, '{n} year ago', '{n} years ago');
+  }
+
+  function rowOf(rows, name) {
+    const names = [name, lt(name)];
+    const hit = rows.find(r => names.includes(r.querySelector('.row-label')?.textContent.trim()));
+    if (hit || (name !== 'Created' && name !== 'Type')) return hit;
+    const type = rows.filter(r => r.querySelector('#type-content')).pop();
+    if (!type || name === 'Type') return type;
+    return rows.slice(rows.indexOf(type) + 1).find(r => r.querySelector('#tradable-content'));
   }
 
   async function acquired(s) {
@@ -41,18 +50,21 @@
     const key = `routilityAcquired:${s.me}:${s.itemId}`;
     const hit = cached(key);
     if (hit !== undefined) return hit;
-    const [owned, details] = await Promise.all([json(`https://inventory.roblox.com/v1/users/${s.me}/items/Asset/${s.itemId}/is-owned`), json(`https://economy.roblox.com/v2/assets/${s.itemId}/details`)]);
+    const [owned, details, mine] = await Promise.all([json(`https://inventory.roblox.com/v1/users/${s.me}/items/Asset/${s.itemId}/is-owned`), json(`https://economy.roblox.com/v2/assets/${s.itemId}/details`), json(`https://inventory.roblox.com/v1/users/${s.me}/items/Asset/${s.itemId}?limit=100`)]);
     if (owned !== true) {
       if (owned === false) remember(key, null);
       return null;
     }
     const type = details && Number(details.AssetTypeId);
     if (!type) return null;
+    const total = !mine ? 1 : mine.nextPageCursor ? Infinity : (mine.data || []).length || 1;
     const copies = [];
     let cursor = '';
+    let ended = false;
+    let failed = false;
     for (let i = 0; i < 30 && st === s; i++) {
       const page = await json(`https://inventory.roblox.com/v2/users/${s.me}/inventory/${type}?limit=100&sortOrder=Desc${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);
-      if (!page) break;
+      if (!page) { failed = true; break; }
       for (const x of page.data || []) {
         if (Number(x.assetId) !== s.itemId) continue;
         const tradable = !!(x.collectibleItemId || x.serialNumber);
@@ -60,10 +72,13 @@
         if (when) copies.push(when);
       }
       cursor = page.nextPageCursor;
-      if (copies.length || !cursor) break;
+      ended = !cursor;
+      if (ended || copies.length >= total) break;
     }
-    const result = copies.length ? { when: copies.sort()[0], copies: copies.length } : null;
-    remember(key, result);
+    if (st !== s) return null;
+    const exact = ended || (!!mine && copies.length >= total);
+    const result = copies.length ? { when: copies.sort((a, b) => Date.parse(a) - Date.parse(b))[0], copies: exact ? copies.length : 1 } : null;
+    if (!failed && mine) remember(key, result);
     return result;
   }
 
@@ -157,7 +172,7 @@
     const details = document.querySelector('#item-details');
     if (!details || details.querySelector('.routility-size-row')) return;
     const rows = [...details.querySelectorAll(':scope > .item-info-row-container')];
-    const after = details.querySelector('.routility-acquired-row') || rows.find(r => r.querySelector('.row-label')?.textContent.trim() === 'Created') || rows.find(r => r.querySelector('.row-label')?.textContent.trim() === 'Type');
+    const after = details.querySelector('.routility-acquired-row') || rowOf(rows, 'Created') || rowOf(rows, 'Type');
     if (!after) return;
     const n = v => v.toFixed(1);
     const row = el('div', 'clearfix item-info-row-container routility-injected routility-size-row');
@@ -193,7 +208,7 @@
     const details = document.querySelector('#item-details');
     if (!details || details.querySelector('.routility-lastsale-row')) return;
     const rows = [...details.querySelectorAll(':scope > .item-info-row-container')];
-    const after = details.querySelector('.routility-size-row') || details.querySelector('.routility-acquired-row') || rows.find(r => r.querySelector('.row-label')?.textContent.trim() === 'Updated') || rows.find(r => r.querySelector('.row-label')?.textContent.trim() === 'Created') || rows.find(r => r.querySelector('.row-label')?.textContent.trim() === 'Type');
+    const after = details.querySelector('.routility-size-row') || details.querySelector('.routility-acquired-row') || rowOf(rows, 'Updated') || rowOf(rows, 'Created') || rowOf(rows, 'Type');
     if (!after) return;
     const row = el('div', 'clearfix item-info-row-container routility-injected routility-lastsale-row');
     row.appendChild(el('div', 'font-header-1 text-subheader text-label text-overflow row-label', lt('Last On Sale')));
@@ -243,7 +258,7 @@
     const details = document.querySelector('#item-details');
     if (!details || details.querySelector('.routility-uploader-row')) return;
     const rows = [...details.querySelectorAll(':scope > .item-info-row-container')];
-    const after = rows.find(r => r.querySelector('.row-label')?.textContent.trim() === 'Created') || rows.find(r => r.querySelector('.row-label')?.textContent.trim() === 'Type');
+    const after = rowOf(rows, 'Created') || rowOf(rows, 'Type');
     if (!after) return;
     const row = el('div', 'clearfix item-info-row-container routility-injected routility-uploader-row');
     const label = el('div', 'font-header-1 text-subheader text-label text-overflow row-label', lt('Uploaded By'));
@@ -293,7 +308,7 @@
       restocks: Number(m.totalRestockedQuantity) > 0 ? { n: Number(m.totalRestockedQuantity), when: m.lastRestockedTime || null } : null,
       fee: resale && Number(resale.resalePercentageFee) > 0 ? { pct: Number(resale.resalePercentageFee), floor: Number(resale.priceFloor) || 0 } : null
     };
-    remember(key, result);
+    if (!result.left && !result.ends) remember(key, result);
     return result;
   }
 
@@ -356,7 +371,7 @@
     const details = document.querySelector('#item-details');
     if (!details) return;
     const native = [...details.querySelectorAll(':scope > .item-info-row-container')];
-    const label = t => native.find(r => r.querySelector('.row-label')?.textContent.trim() === t);
+    const label = t => rowOf(native, t);
     const resellable = label('Resellable');
     const noResale = resellable && /^No$/i.test([...resellable.children].slice(1).map(c => c.textContent.trim()).join(''));
     const rows = saleRows(s).filter(r => !(noResale && r[0] === 'fee'));
@@ -385,7 +400,7 @@
     const details = document.querySelector('#item-details');
     if (!details || details.querySelector('.routility-acquired-row')) return;
     const rows = [...details.querySelectorAll(':scope > .item-info-row-container')];
-    const after = rows.find(r => r.querySelector('.row-label')?.textContent.trim() === 'Created') || rows.find(r => r.querySelector('.row-label')?.textContent.trim() === 'Type');
+    const after = rowOf(rows, 'Created') || rowOf(rows, 'Type');
     if (!after) return;
     const row = el('div', 'clearfix item-info-row-container routility-injected routility-acquired-row');
     row.appendChild(el('div', 'font-header-1 text-subheader text-label text-overflow row-label', lt('Acquired')));
@@ -454,8 +469,8 @@
     const owners = [];
     for (let i = 0; i < unique.length; i += 100) {
       const named = await robloxPost('https://users.roblox.com/v1/users', { userIds: unique.slice(i, i + 100), excludeBannedUsers: false });
-      if (st !== s) return null;
-      const byId = new Map(((named && named.data) || []).map(u => [Number(u.id), u]));
+      if (st !== s || !named || !Array.isArray(named.data)) return null;
+      const byId = new Map(named.data.map(u => [Number(u.id), u]));
       for (const id of unique.slice(i, i + 100)) {
         const u = byId.get(id);
         owners.push({ id, name: (u && u.name) || '', displayName: (u && (u.displayName || u.name)) || '', verified: !!(u && u.hasVerifiedBadge) });
@@ -552,6 +567,10 @@
       chip.append(el('span', 'padding-y-xsmall text-no-wrap', lt('No friends own this')));
       return;
     }
+    if (s.phase === 'failed') {
+      chip.append(el('span', 'padding-y-xsmall text-no-wrap', lt('Couldn’t check friends, try again')));
+      return;
+    }
     const stack = el('span', 'routility-mutual-stack routility-friendsown-sk');
     for (let i = 0; i < 3; i++) stack.appendChild(el('span', 'routility-friendsown-sk-face'));
     chip.append(stack, el('span', 'routility-friendsown-sk-text'));
@@ -565,13 +584,13 @@
       s.pics = pics || {};
     }
     s.owners = owners || [];
-    s.phase = 'done';
+    s.phase = owners ? 'done' : 'failed';
     s.ownersDone?.(s.owners);
     if (s.chip) renderChip(s, s.chip);
   }
 
   function startScan(s) {
-    if (s.phase !== 'idle') return;
+    if (s.phase !== 'idle' && s.phase !== 'failed') return;
     s.phase = 'busy';
     if (s.chip) renderChip(s, s.chip);
     scanOwners(s).then(owners => finish(s, owners));
@@ -585,7 +604,8 @@
     const chip = s.chip = chipShell();
     renderChip(s, chip);
     chip.addEventListener('click', () => {
-      if (s.phase === 'done' && s.owners && s.owners.length) openPop(s, chip);
+      if (s.phase === 'failed') startScan(s);
+      else if (s.phase === 'done' && s.owners && s.owners.length) openPop(s, chip);
     });
     host.classList.add('routility-friendsown-host');
     const owners = host.querySelector('.routility-owners-chip');
@@ -674,7 +694,7 @@
   function friendOwners(itemId) {
     const s = st;
     if (!s || !s.opts.friends || s.opts.bundle || s.itemId !== Number(itemId)) return Promise.resolve([]);
-    return s.ownersReady;
+    return s.ownersReady.then(() => s.owners || []);
   }
 
   window.RoUtilityItemExtras = { setup, teardown, classicFace, friendOwners };

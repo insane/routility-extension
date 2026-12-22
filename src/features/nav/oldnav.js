@@ -250,6 +250,12 @@
         const at = order.indexOf(keyOf(li));
         return { li, rank: at >= 0 ? at : 1000 + i };
       }).sort((a, b) => a.rank - b.rank).map(x => x.li);
+      const at = ranked.findIndex(li => li.classList.contains('routility-nav-collapse'));
+      if (at >= 0) {
+        const [collapse] = ranked.splice(at, 1);
+        const last = ranked[ranked.length - 1];
+        ranked.splice(ranked.length - (last && last.classList.contains('rbx-upgrade-now') ? 1 : 0), 0, collapse);
+      }
       if (ranked.some((li, i) => li !== items[i])) ul.append(...ranked);
     }
     for (const li of ul.children) {

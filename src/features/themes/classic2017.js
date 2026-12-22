@@ -9,6 +9,8 @@
   const OUTFITS = LT('Outfits');
   const NEW = LT('New');
   const SHOP = LT('Avatar Shop');
+  const PREVIOUS = LT('Previous');
+  const NEXT = LT('Next');
   let on = false;
   let y2020 = false;
 
@@ -48,24 +50,33 @@
   const GAMES_PAGE = /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?charts\/?$/i;
   let classicsOn = true;
   let classicData = null;
+  let classicDataYear = '';
   let classicLoading = false;
   let classicFailed = 0;
   let classicFresh = false;
   const classicKey = () => 'routility2017Classics3:' + classicYear;
 
   let classicAsked = false;
+  let classicRetry = 0;
+
+  function showClassics(games, year) {
+    classicData = games;
+    classicDataYear = year;
+    document.getElementById('routility-2017-classics')?.remove();
+    tick();
+  }
 
   function cachedClassics() {
     if (classicAsked) return;
     classicAsked = true;
     const key = classicKey();
+    const year = classicYear;
     chrome.storage.local.get(key, (st) => {
+      if (year !== classicYear) return;
       const c = st[key];
-      if (!classicData && c && Array.isArray(c.games) && c.games.length) {
-        classicData = c.games;
-        tick();
-      }
-      if (!c || Date.now() - (c.at || 0) > 600000) loadClassics();
+      const saved = !!c && Array.isArray(c.games) && c.games.length > 0;
+      if (saved && classicDataYear !== year) showClassics(c.games, year);
+      if (!saved || Date.now() - (c.at || 0) > 600000) loadClassics();
       else classicFresh = true;
     });
   }
@@ -92,9 +103,19 @@
       ]).catch(() => []);
     }));
     classicLoading = false;
+    if (year !== classicYear) {
+      classicAsked = false;
+      tick();
+      return;
+    }
     const all = (i) => parts.flatMap(p => (p && p[i] && p[i].data) || []);
     if (!all(0).length) {
       classicFailed = Date.now();
+      clearTimeout(classicRetry);
+      classicRetry = setTimeout(() => {
+        classicAsked = false;
+        tick();
+      }, 31000);
       return;
     }
     const vote = new Map(all(1).map(v => [v.id, v]));
@@ -102,16 +123,14 @@
     const games = new Map(all(0).map(g => [g.id, g]));
     const blocked = new Set(parts.flatMap(p => (p && Array.isArray(p[3]) ? p[3] : [])).filter(x => x && x.isPlayable === false).map(x => x.universeId));
     for (const id of blocked) games.delete(id);
-    if (year !== classicYear) return;
-    classicData = list.map(id => games.get(id)).filter(Boolean).map(g => {
+    const found = list.map(id => games.get(id)).filter(Boolean).map(g => {
       const v = vote.get(g.id);
       const total = v ? v.upVotes + v.downVotes : 0;
       return { name: g.name, placeId: g.rootPlaceId, playing: g.playing || 0, rating: total ? Math.round(v.upVotes / total * 100) : null, icon: icon.get(g.id) || '' };
     });
     classicFresh = true;
-    chrome.storage.local.set({ [classicKey()]: { at: Date.now(), games: classicData } });
-    document.getElementById('routility-2017-classics')?.remove();
-    tick();
+    chrome.storage.local.set({ [classicKey()]: { at: Date.now(), games: found } });
+    showClassics(found, year);
   }
 
   function classicTile(g) {
@@ -150,6 +169,7 @@
     const max = () => Math.max(0, inner.scrollWidth - win.clientWidth);
     const sync = () => {
       const left = -parseFloat(inner.style.left || '0');
+      let refocus = false;
       for (const [cls, show] of [['prev', left > 0], ['next', left < max() - 1]]) {
         let b = scroller.querySelector(`:scope > .scroller-new.${cls}`);
         if (show && !b) {
@@ -157,6 +177,12 @@
           b.className = 'scroller-new ' + cls;
           b.setAttribute('role', 'button');
           b.tabIndex = 0;
+          b.setAttribute('aria-label', lt(cls === 'next' ? NEXT : PREVIOUS));
+          b.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            e.preventDefault();
+            b.click();
+          });
           b.appendChild(document.createElement('span'));
           b.addEventListener('click', () => {
             const cur = -parseFloat(inner.style.left || '0');
@@ -165,8 +191,12 @@
             sync();
           });
           scroller.appendChild(b);
-        } else if (!show && b) b.remove();
+        } else if (!show && b) {
+          refocus = b === document.activeElement;
+          b.remove();
+        }
       }
+      if (refocus) scroller.querySelector(':scope > .scroller-new')?.focus({ preventScroll: true });
     };
     return sync;
   }
@@ -179,15 +209,24 @@
     }
     const first = document.querySelector('.games-list-container:not(#routility-2017-classics)');
     if (!first) return;
-    if (!classicData) {
-      cachedClassics();
-      return;
+    if (!classicFresh) cachedClassics();
+    if (!classicData) return;
+    if (existing) {
+      const wait = classicDataYear !== classicYear;
+      existing.classList.toggle('routility-classics-wait', wait);
+      existing.setAttribute('aria-busy', String(wait));
+      if (existing.dataset.year !== classicYear) {
+        existing.dataset.year = classicYear;
+        existing.querySelector('.routility-classics-year')?.setValue(classicYear);
+      }
     }
     if (existing && existing.nextElementSibling === first) return;
     const { el } = window.RoUtilityUI;
     const row = existing || el('div', 'games-list-container routility-injected');
     if (!existing) {
       row.id = 'routility-2017-classics';
+      row.dataset.year = classicYear;
+      row.classList.toggle('routility-classics-wait', classicDataYear !== classicYear);
       row.style.order = '0';
       const head = el('div', 'home-sort-header-container');
       const sec = el('div');
@@ -427,13 +466,11 @@
     const year = String((changes.routilitySettings.newValue || {}).classicYear || '2017');
     if (year !== classicYear) {
       classicYear = year;
-      classicData = null;
       classicFresh = false;
       classicAsked = false;
       classicFailed = 0;
-      document.getElementById('routility-2017-classics')?.remove();
+      clearTimeout(classicRetry);
     }
-    if (on && classicsOn && !classicData) cachedClassics();
     tick();
   });
 })();

@@ -103,7 +103,7 @@
     if (days < 1) return 'today';
     if (days < 30) return ltn(days, '{n}d', '{n}d');
     if (days < 365) return ltn(Math.max(1, Math.floor(days / 30.44)), '{n}mo', '{n}mo');
-    return ltn(Math.floor(days / 365.25), '{n}y', '{n}y');
+    return ltn(Math.max(1, Math.floor(days / 365.25)), '{n}y', '{n}y');
   }
 
   function longDate(iso) {

@@ -583,7 +583,7 @@ chrome.runtime.onInstalled.addListener((details) => {
     chrome.tabs.create({ url: 'https://www.roblox.com/my/account#!/routility' });
   }
   chrome.storage.local.get(null, (all) => {
-    const old = Object.keys(all).filter(k => k.startsWith('routilityHistory:'));
+    const old = Object.keys(all).filter(k => k.startsWith('routilityHistory:') || k.startsWith('routilityProfileValues') || k.startsWith('routilityScans'));
     if (old.length) chrome.storage.local.remove(old);
     const s = all.routilitySettings;
     if (s && s.calcRobux === 'none') chrome.storage.local.set({ routilitySettings: Object.assign({}, s, { calcRobux: 'devex', calcRobuxRap: false }) });
@@ -697,16 +697,30 @@ async function presetState() {
     if (Object.keys(map).every(k => effective(k) === map[k])) { current = name; break; }
   }
   const valuesOff = VALUE_KEYS.every(k => effective(k) === false);
-  return { current, valuesOff, canUndo: !!st.routilityPresetBackup, welcome: !!st.routilityWelcome };
+  return { current, valuesOff, canUndo: !!st.routilityPresetBackup, undoAll: !!st.routilityPresetBackup && !undoParts(st.routilityPresetBackup), welcome: !!st.routilityWelcome };
+}
+
+function undoParts(b) {
+  return b && b.v === 2 && b.was && b.now ? b : null;
+}
+
+async function patchWithUndo(patch) {
+  const st = await chrome.storage.local.get('routilitySettings');
+  const cur = st.routilitySettings || {};
+  const was = {};
+  const now = {};
+  for (const [k, v] of Object.entries(patch)) {
+    if (cur[k] === v) continue;
+    now[k] = v;
+    if (k in cur) was[k] = cur[k];
+  }
+  await chrome.storage.local.set({ routilitySettings: { ...cur, ...patch }, routilityPresetBackup: { v: 2, was, now }, routilityWelcome: false });
 }
 
 async function setValues(on) {
   const defs = await settingsDefaults();
   if (!Object.keys(defs).length) return { ok: false };
-  const st = await chrome.storage.local.get('routilitySettings');
-  const cur = st.routilitySettings || {};
-  const patch = Object.fromEntries(VALUE_KEYS.map(k => [k, on ? defs[k] !== false : false]));
-  await chrome.storage.local.set({ routilitySettings: { ...cur, ...patch }, routilityPresetBackup: cur, routilityWelcome: false });
+  await patchWithUndo(Object.fromEntries([...VALUE_KEYS, 'showUsd', 'showRap'].map(k => [k, on ? defs[k] !== false : false])));
   return { ok: true };
 }
 
@@ -714,16 +728,25 @@ async function applyPreset(name) {
   if (!['values', 'recommended', 'everything'].includes(name)) return { ok: false };
   const defs = await settingsDefaults();
   if (!Object.keys(defs).length) return { ok: false };
-  const st = await chrome.storage.local.get('routilitySettings');
-  const cur = st.routilitySettings || {};
-  await chrome.storage.local.set({ routilitySettings: { ...cur, ...presetMap(name, defs) }, routilityPresetBackup: cur, routilityWelcome: false });
+  await patchWithUndo(presetMap(name, defs));
   return { ok: true };
 }
 
-async function undoPreset() {
-  const st = await chrome.storage.local.get('routilityPresetBackup');
+async function undoPreset(sure) {
+  const st = await chrome.storage.local.get(['routilitySettings', 'routilityPresetBackup']);
   if (!st.routilityPresetBackup) return { ok: false };
-  await chrome.storage.local.set({ routilitySettings: st.routilityPresetBackup });
+  const parts = undoParts(st.routilityPresetBackup);
+  if (!parts && !sure) return { ok: false };
+  let next = st.routilityPresetBackup;
+  if (parts) {
+    next = { ...(st.routilitySettings || {}) };
+    for (const [k, v] of Object.entries(parts.now)) {
+      if (next[k] !== v) continue;
+      if (k in parts.was) next[k] = parts.was[k];
+      else delete next[k];
+    }
+  }
+  await chrome.storage.local.set({ routilitySettings: next });
   await chrome.storage.local.remove('routilityPresetBackup');
   return { ok: true };
 }
@@ -865,7 +888,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
   if (msg.type === 'undoPreset') {
-    undoPreset().then(sendResponse, () => sendResponse({ ok: false }));
+    undoPreset(msg.sure === true).then(sendResponse, () => sendResponse({ ok: false }));
     return true;
   }
   if (msg.type === 'dismissWelcome') {
@@ -945,6 +968,20 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === 'calcItems') {
     getItems().then(items => {
       sendResponse(Object.values(items).map(i => ({ id: String(i.id), name: i.name || '', acr: i.acr || '', usd: Number.isFinite(i.usd) ? i.usd : 0, rap: i.rap || 0, value: Number(i.value) > 0 ? Number(i.value) : 0, bundleId: i.bundleId ? String(i.bundleId) : '', demand: i.demand || '', trend: i.trend || '', rare: !!i.rare, ultra: !!i.ultra, projected: !!i.projected, confidence: Number(i.confidence) || 0, confReason: i.confidenceReason || '', hoarded: !!i.hoarded, hoardShare: Number(i.hoardShare) || 0, thumb: i.thumb || '', type: Number(i.type) || 0 })));
+    });
+    return true;
+  }
+
+  if (msg.type === 'similarItems') {
+    const id = String(msg.id || '');
+    const target = Number(msg.usd);
+    if (!(target > 0)) { sendResponse([]); return; }
+    getItems().then(items => {
+      const all = Object.values(items);
+      sendResponse(all.length ? all.filter(i => String(i.id) !== id && Number.isFinite(i.usd) && i.usd > 0)
+        .map(i => [Math.abs(Math.log(i.usd / target)), i]).sort((a, b) => a[0] - b[0]).slice(0, 7)
+        .map(([, i]) => ({ id: String(i.id), name: i.name || '', usd: i.usd, rap: i.rap || 0, value: Number(i.value) > 0 ? Number(i.value) : 0, thumb: i.thumb || '' }))
+        .sort((a, b) => b.usd - a.usd) : null);
     });
     return true;
   }
@@ -1368,7 +1405,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
   if (msg.type === 'socialState') {
     const stale = msg.me && String(msg.me) !== String(meCache.id);
-    (stale ? signedInUser(true) : Promise.resolve()).then(socialState).then(sendResponse, () => sendResponse(null));
+    (stale ? signedInUser(true) : Promise.resolve(true)).then(ok => (ok ? socialState() : { me: null, minor: null, verified: false })).then(sendResponse, () => sendResponse(null));
     return true;
   }
 
@@ -1498,15 +1535,21 @@ async function syncNotifyAlarm() {
   if (!on && existing) chrome.alarms.clear(NOTIFY_ALARM);
 }
 
-let authCooldown = 0;
+const authCooldown = new Map();
+
+function authKey(url) {
+  const u = new URL(url);
+  return u.host + u.pathname.replace(/\/(?:\d+|[0-9a-f]{8}-[0-9a-f-]{27})(?=\/|$)/gi, '/#');
+}
 
 async function authJson(url) {
-  if (Date.now() < authCooldown) return { status: 429, data: null };
+  const bucket = authKey(url);
+  if (Date.now() < (authCooldown.get(bucket) || 0)) return { status: 429, data: null };
   try {
     const res = await fetch(url, { credentials: 'include', cache: 'no-store' });
     if (res.status === 429) {
       const wait = Number(res.headers.get('Retry-After'));
-      authCooldown = Date.now() + (Number.isFinite(wait) && wait > 0 ? wait * 1000 : 60000);
+      authCooldown.set(bucket, Date.now() + (Number.isFinite(wait) && wait > 0 ? wait * 1000 : 60000));
       return { status: 429, data: null };
     }
     if (!res.ok) return { status: res.status, data: null };
@@ -1519,8 +1562,11 @@ async function authJson(url) {
 async function signedInUser(fresh) {
   if (!fresh && meCache.id && Date.now() - meCache.at < 10 * 60 * 1000) return meCache.id;
   const r = await authJson('https://users.roblox.com/v1/users/authenticated');
-  meCache = { id: r.data && r.data.id ? String(r.data.id) : null, at: Date.now() };
-  return meCache.id;
+  if (r.status === 200 || r.status === 401) {
+    meCache = { id: r.data && r.data.id ? String(r.data.id) : null, at: Date.now() };
+    return meCache.id;
+  }
+  return !fresh && Date.now() - meCache.at < 30 * 60 * 1000 ? meCache.id : null;
 }
 
 const CLOUD_KEY_NAME = 'RoUtility';
@@ -1682,11 +1728,20 @@ function wholeUsd(n) {
   return fiatBg.symbol + Math.round(n * fiatBg.rate).toLocaleString('en-US');
 }
 
+let openJobs = 0;
+
+function track(job) {
+  openJobs++;
+  const done = () => { openJobs--; };
+  job.then(done, done);
+  return job;
+}
+
 const serialJobs = new Map();
 
 function serial(name, fn) {
   const prev = serialJobs.get(name) || Promise.resolve();
-  const job = prev.then(fn, fn);
+  const job = track(prev.then(fn, fn));
   serialJobs.set(name, job.catch(() => {}));
   return job;
 }
@@ -1774,7 +1829,7 @@ function sendHook(cfg, kind, embed, image) {
     return { error: lt('Discord kept saying slow down. Try again in a minute.') };
   }).catch(() => ({ error: lt('Couldn’t send it. Try again.') }));
   hookChain = job;
-  return job;
+  return track(job);
 }
 
 const hookText = (v) => String(v || '').replace(/[\\`*_~|>#[\]()]/g, '\\$&');
@@ -2327,7 +2382,7 @@ async function ensureLiveNow() {
     liveBackoff = 1000;
     clearInterval(livePing);
     livePing = setInterval(() => { try { ws.send('ping'); } catch {} }, 20000);
-    notifySettings().then(catchUpLimiteds);
+    track(notifySettings().then(catchUpLimiteds));
   };
   ws.onmessage = (e) => {
     const text = String(e.data || '');
@@ -2335,7 +2390,7 @@ async function ensureLiveNow() {
     let ev;
     try { ev = JSON.parse(text); } catch { return; }
     if (!ev || ev.type === 'pong' || !ev.id) return;
-    notifySettings().then(s2 => handleLimitedEvents([ev], s2));
+    track(notifySettings().then(s2 => handleLimitedEvents([ev], s2)));
   };
   ws.onclose = () => {
     clearInterval(livePing);
@@ -2438,6 +2493,29 @@ chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === BADGE_ALARM) badgeAutoTick();
   if (alarm.name === MASS_ALARM) massCancelTick();
   if (alarm.name === WAR_ALARM) warTick();
+  if (updateReady) Promise.allSettled([notifyRunning, playRunning, rotRunning, badgeRunning, massRunning, warRunning]).then(applyUpdate);
+});
+
+let updateReady = false;
+
+function jobsRunning() {
+  return openJobs > 0 || !!(notifyRunning || playRunning || playSyncing || rotRunning || badgeRunning || massRunning || warRunning || itemsInFlight || datacentersLoading || fiatFetching || notesTimer || friendLogTimer);
+}
+
+async function applyUpdate() {
+  if (!updateReady || jobsRunning()) return;
+  const [tabs, shown] = await Promise.all([
+    chrome.tabs.query({}).catch(() => null),
+    new Promise(r => chrome.notifications.getAll(r)).catch(() => null),
+  ]);
+  if (!tabs || !shown || Object.keys(shown).length || jobsRunning()) return;
+  if (tabs.some(t => [t.url, t.pendingUrl].some(u => /^https:\/\/([a-z0-9-]+\.)*roblox\.com\//i.test(u || '')))) return;
+  chrome.runtime.reload();
+}
+
+if (!FIREFOX) chrome.runtime.onUpdateAvailable.addListener(() => {
+  updateReady = true;
+  applyUpdate();
 });
 
 const MASS_ALARM = 'routility-mass-cancel';
@@ -2551,7 +2629,7 @@ function warTick() {
       const mine = await authJson(`${base}/resellable-instances?ownerType=User&ownerId=${me}&limit=500`);
       if (!mine.data) continue;
       const [sellers, params] = await Promise.all([authJson(`${base}/resellers?limit=30`), authJson(`${base}/get-resale-parameters`)]);
-      if (!sellers.data) continue;
+      if (!sellers.data || params.status === 429) continue;
       const floorMin = Number(params.data && params.data.priceFloor) || 0;
       const others = (sellers.data.data || []).filter(x => String(x.seller && x.seller.sellerId) !== me).map(x => Number(x.price)).filter(n => n > 0).sort((a, b) => a - b);
       const cheapest = others[0] || 0;
@@ -3216,7 +3294,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
   if (Object.keys(changes).some(k => k.startsWith('routilityFriendLog:') || k.startsWith('routilityFriendLogGone:'))) {
     clearTimeout(friendLogTimer);
-    friendLogTimer = setTimeout(() => friendLogSync(false), 3000);
+    friendLogTimer = setTimeout(() => { friendLogTimer = 0; friendLogSync(false); }, 3000);
   }
   const st = changes.routilitySettings;
   if (!st) return;
@@ -3231,7 +3309,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
   if (Object.keys(changes).some(k => k.startsWith('routilityNotes:'))) {
     clearTimeout(notesTimer);
-    notesTimer = setTimeout(() => notesSync(false), 3000);
+    notesTimer = setTimeout(() => { notesTimer = 0; notesSync(false); }, 3000);
   }
   const st = changes.routilitySettings;
   if (!st) return;

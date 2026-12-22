@@ -174,6 +174,10 @@
     return true;
   }
 
+  function lock(on) {
+    for (const n of s.root.querySelectorAll('.routility-calc-currency input, .routility-calc-currency button, .routility-calc-side-head button, .routility-calc-swap, .routility-calc-clear')) n.disabled = on;
+  }
+
   function changed() {
     renderSides();
     renderSummary();
@@ -681,11 +685,12 @@
     const btn = el('button', 'relative clip group/interactable cursor-pointer flex items-center gap-small stroke-standard stroke-contrast-alpha bg-none height-800 radius-medium padding-x-medium content-emphasis text-label-small routility-calc-select');
     btn.type = 'button';
     btn.setAttribute('aria-haspopup', 'menu');
+    btn.setAttribute('aria-expanded', 'false');
     btn.appendChild(layer());
     btn.appendChild(el('span', null, lt(options.find(o => o[0] === value)[1])));
     btn.appendChild(el('span', 'icon routility-calc-icon routility-calc-icon-chevron size-400 content-emphasis'));
     btn.addEventListener('click', () => {
-      closeMenu();
+      if (s.menu) return closeMenu();
       const pop = el('div', 'routility-injected routility-calc-pop');
       const menu = el('div', 'foundation-web-menu bg-surface-100 stroke-standard stroke-default shadow-transient-high radius-large padding-small');
       menu.setAttribute('role', 'menu');
@@ -696,27 +701,50 @@
         item.setAttribute('aria-checked', String(v === value));
         item.appendChild(layer());
         item.appendChild(el('span', 'grow-1 content-emphasis', lt(label)));
-        item.addEventListener('click', () => { closeMenu(); onPick(v); });
+        item.addEventListener('click', () => {
+          closeMenu();
+          onPick(v);
+          s.browser.querySelector('.routility-calc-select')?.focus({ preventScroll: true });
+        });
         menu.appendChild(item);
       }
       pop.appendChild(menu);
       document.body.appendChild(pop);
-      const r = btn.getBoundingClientRect();
-      pop.style.left = Math.round(r.left) + 'px';
-      pop.style.top = Math.round(r.bottom + 6) + 'px';
+      const place = () => {
+        const r = btn.getBoundingClientRect();
+        pop.style.left = Math.round(Math.max(8, Math.min(document.documentElement.clientWidth - pop.offsetWidth - 8, r.left))) + 'px';
+        pop.style.top = Math.round(r.bottom + 6) + 'px';
+      };
+      place();
+      btn.setAttribute('aria-expanded', 'true');
       s.menu = pop;
+      s.menuBtn = btn;
+      s.menuUntrack = window.RoUtilityUI.trackPopover(pop, btn, place, closeMenu);
+      s.onMenuKey = (e) => {
+        if (e.key === 'Tab') return closeMenu(true);
+        if (e.key !== 'Escape') return;
+        e.stopPropagation();
+        closeMenu(true);
+      };
       s.onOutside = (e) => { if (!pop.contains(e.target) && !btn.contains(e.target)) closeMenu(); };
       document.addEventListener('mousedown', s.onOutside, true);
+      document.addEventListener('keydown', s.onMenuKey, true);
+      window.RoUtilityUI.keyNav(menu, '.foundation-web-menu-item');
+      (menu.querySelector('[aria-checked="true"]') || menu.querySelector('button')).focus({ preventScroll: true });
     });
     wrap.appendChild(btn);
     return wrap;
   }
 
-  function closeMenu() {
+  function closeMenu(refocus) {
     if (!s || !s.menu) return;
+    s.menuUntrack();
     s.menu.remove();
     s.menu = null;
+    s.menuBtn.setAttribute('aria-expanded', 'false');
     document.removeEventListener('mousedown', s.onOutside, true);
+    document.removeEventListener('keydown', s.onMenuKey, true);
+    if (refocus === true) s.menuBtn.focus({ preventScroll: true });
   }
 
   function renderOptions() {
@@ -752,13 +780,14 @@
     bar.textContent = '';
     const glass = el('span', 'grow-0 shrink-0 basis-auto icon icon-regular-magnifying-glass size-[var(--icon-size-medium)] content-emphasis');
     const field = finput(s.mode === 'player' ? lt('Roblox username or user ID') : lt('Search items by name'), { lead: glass, extra: 'routility-calc-search' });
-    field.input.value = s.mode === 'player' ? s.player.query : s.query;
+    field.input.value = s.mode === 'player' ? s.typed ?? s.player.query : s.query;
     let timer = null;
     let token = 0;
     field.input.addEventListener('input', () => {
       clearTimeout(timer);
       const v = field.input.value;
       if (s.mode === 'player') {
+        s.typed = v;
         const q = v.trim();
         const mine = ++token;
         if (q.length < 2 || /^\d+$/.test(q)) return closeSuggest();
@@ -793,7 +822,8 @@
         if (sg) { closeSuggest(); return; }
         if (field.input.value) {
           field.input.value = '';
-          if (s.mode !== 'player') { s.query = ''; s.page = 0; renderGrid(); }
+          if (s.mode === 'player') s.typed = '';
+          else { s.query = ''; s.page = 0; renderGrid(); }
         }
       }
     });
@@ -949,6 +979,7 @@
     if (!text) return;
     const p = { query: text, loading: true, items: null, error: '', name: '' };
     s.player = p;
+    s.typed = knownName || text;
     s.page = 0;
     renderGrid();
     let id = /^\d+$/.test(text) ? text : null;
@@ -968,6 +999,7 @@
     }
     const out = [];
     const inv = await window.RoUtilityUI.collectibles(id, { pages: 20 });
+    await s.itemsJob;
     if (s.player !== p) return;
     if (inv.status === 'private') {
       Object.assign(p, { loading: false, error: lt('{name}’s inventory is private.', { name }) });
@@ -1005,6 +1037,7 @@
   }
 
   function writeHash() {
+    if (!s.restored) return;
     const parts = [];
     for (const side of ['give', 'get']) {
       const v = encodeSide(side);
@@ -1424,7 +1457,7 @@
       for (const side of ['give', 'get']) s.sides[side] = { slots: startSlots(), entries: [] };
       s.selected = null;
       changed();
-    }, '', 'trash'));
+    }, 'routility-calc-clear', 'trash'));
     const copyBtn = fbutton(lt('Copy text'), 'bg-action-standard content-action-standard', async () => {
       let ok = false;
       try {
@@ -1477,26 +1510,31 @@
     renderSides();
     renderSummary();
     renderGrid();
-    const items = await request({ type: 'calcItems' }, r => Array.isArray(r));
-    if (!s) return;
-    if (!items || !items.length) {
+    lock(true);
+    s.itemsJob = request({ type: 'calcItems' }, r => Array.isArray(r)).then(items => {
+      if (!Array.isArray(items) || !items.length) return;
+      s.items = items;
+      s.byId = new Map(items.map(i => [String(i.id), i]));
+    });
+    await s.itemsJob;
+    lock(false);
+    if (!s.items.length) {
       s.loadFailed = true;
       return renderGrid();
     }
-    s.items = items;
-    s.byId = new Map(items.map(i => [String(i.id), i]));
     const incoming = location.hash;
     let last = '';
     try { if (settings.calcRemember !== false) last = localStorage.getItem(LAST_KEY) || ''; } catch {}
     readHash(HAS_TRADE.test(incoming) ? incoming : last);
+    s.restored = true;
     cleanUrl();
     writeHash();
     const player = new URLSearchParams(incoming.replace(/^#/, '')).get('player');
     if (player && /^\d+$/.test(player)) {
       s.mode = 'player';
       s.player = { query: player };
-      renderToolbar();
       loadPlayer(player);
+      renderToolbar();
     }
     renderSides();
     renderSummary();
@@ -1516,8 +1554,8 @@
       if (player && /^\d+$/.test(player)) {
         s.mode = 'player';
         s.player = { query: player };
-        renderToolbar();
         loadPlayer(player);
+        renderToolbar();
       }
     });
   }

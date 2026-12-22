@@ -183,10 +183,12 @@
   }
 
   let offersToken = 0;
+  let exactRobux = null;
 
   async function scanOffers() {
     const token = ++offersToken;
     const offers = [...document.querySelectorAll('.trade-list-detail-offer, .trade-request-window-offer')];
+    lastRequest = null;
     if (!offers.length) return;
     const cardsPerOffer = offers.map(offerCards);
     offers.forEach((o, i) => {
@@ -194,6 +196,7 @@
       if (o.dataset.rtSig === sig) return;
       o.dataset.rtSig = sig;
       delete o.dataset.rtDone;
+      if (o.matches('.trade-list-detail-offer')) renderOwnership(o, '', []);
       setTimeout(() => { if (o.dataset.rtSig === sig) o.dataset.rtDone = '1'; }, 400);
     });
     cardsPerOffer.forEach(cards => cards.forEach(card => openButton(card)));
@@ -206,6 +209,7 @@
     const robuxRaw = [0, 0];
     const nativeRobux = [0, 0];
     const detail = offers.length === 2 && !offers[0].matches('.trade-request-window-offer');
+    let exactKey = '';
     if (detail) {
       offers.forEach((o, i) => {
         const seen = domRobux(o);
@@ -213,6 +217,16 @@
         nativeRobux[i] = seen;
         robuxUsd[i] = seen * robuxRate;
       });
+      const row = document.querySelector('.trade-row.selected');
+      const own = rowTrade(row);
+      exactKey = [own ? own.id : row?.querySelector('.text-lead')?.textContent.trim(), ...offers.map(o => o.dataset.rtSig), ...robuxRaw].join('#');
+      if (exactRobux && exactRobux.key === exactKey) {
+        exactRobux.raw.forEach((v, i) => {
+          robuxRaw[i] = v;
+          nativeRobux[i] = exactRobux.native[i];
+          robuxUsd[i] = v * robuxRate;
+        });
+      }
     } else if (offers.length === 2) {
       const boxes = [...document.querySelectorAll('.trade-request-window .robux-input-group input')];
       offers.forEach((o, i) => {
@@ -232,6 +246,11 @@
         priced: list.filter(Boolean).length,
         missing: list.filter(p => !p).length,
       }));
+
+      if (offers.length === 2 && offers[0].matches('.trade-request-window-offer')) {
+        lastRequest = { totals: totals.map((t, i) => ({ ...t, usd: t.usd + robuxUsd[i] })), rap: [nativeTotal(offers[0]), nativeTotal(offers[1])], items: cardsPerOffer.map(list => list.length) };
+        sendSummary();
+      }
 
       if (!totals.some(t => t.priced > 0)) {
         offers.forEach(o => o.querySelectorAll('.routility-injected:not(.routility-open-item)').forEach(n => n.remove()));
@@ -260,11 +279,7 @@
         else offer.querySelector('.routility-trade-val')?.remove();
       });
 
-      if (offers.length === 2 && offers[0].matches('.trade-request-window-offer')) {
-        const withRobux = totals.map((t, i) => ({ ...t, usd: t.usd + robuxUsd[i] }));
-        tradeWarning(offers, withRobux);
-        lastRequest = { totals: withRobux, rap: [nativeTotal(offers[0]), nativeTotal(offers[1])], items: cardsPerOffer.map(list => list.length) };
-      }
+      if (lastRequest) tradeWarning(offers, lastRequest.totals);
       if (offers.length === 2 && valuesOn) diffPills(offers, totals, robuxUsd, [robuxRaw[0] - nativeRobux[0], robuxRaw[1] - nativeRobux[1]]);
     };
     paint();
@@ -284,6 +299,7 @@
       nativeRobux[i] = native[i];
       robuxUsd[i] = v * robuxRate;
     });
+    exactRobux = { key: exactKey, raw: [...robuxRaw], native: [...nativeRobux] };
     paint();
   }
 
@@ -312,7 +328,7 @@
     if (show.price && (totals[0].priced || totals[1].priced)) {
       const icon = pillIcon('usd');
       const tip = lt('Price: {give} vs {get}', { give: usdAmount(usdGive), get: usdAmount(usdGet) });
-      box.appendChild(pill(icon, usdGive, usdGet, usdAmount, tip));
+      box.appendChild(markUnsure(pill(icon, usdGive, usdGet, usdAmount, tip), unsure));
     }
     if (box.children.length) host.appendChild(box);
   }
@@ -343,6 +359,36 @@
     } catch {
       return null;
     }
+  }
+
+  function rowTrades(rows) {
+    for (const row of rows) delete row.dataset.rtTrade;
+    const one = rows.length === 1 ? rows[0] : null;
+    (one || document).dispatchEvent(new CustomEvent('routility-trade-rows', { bubbles: true }));
+    return rows.map((row) => {
+      try {
+        const t = JSON.parse(row.dataset.rtTrade || 'null');
+        return t && /^\d+$/.test(t.id) ? { ...t, own: true } : null;
+      } catch {
+        return null;
+      }
+    });
+  }
+
+  function rowTrade(row) {
+    return row && row.isConnected ? rowTrades([row])[0] : null;
+  }
+
+  async function rowEntries(rows, type) {
+    const got = rowTrades(rows);
+    if (got.every(Boolean)) return got;
+    const list = await ensureList(type, rows.length);
+    return rowTrades(rows).map((own, i) => {
+      if (own) return own;
+      const name = rows[i].querySelector('.text-lead')?.textContent.trim();
+      const e = list[i];
+      return e && e.names.includes(name) && list.filter(x => x.names.includes(name)).length === 1 ? e : null;
+    });
   }
 
   function currentTradeType() {
@@ -378,11 +424,15 @@
   function loadStoredDetails() {
     if (!storedDetails) {
       storedDetails = new Promise(resolve => chrome.storage.local.get(DETAILS_KEY, (s) => {
-        for (const [id, v] of Object.entries(s[DETAILS_KEY] || {})) if (!tradeDetails.has(id)) tradeDetails.set(id, v);
+        for (const [id, v] of Object.entries(s[DETAILS_KEY] || {})) if (!tradeDetails.has(id)) tradeDetails.set(id, slimDetail(v));
         resolve();
       }));
     }
     return storedDetails;
+  }
+
+  function slimDetail(v) {
+    return { give: v.give || [], get: v.get || [], robuxGive: Number(v.robuxGive) || 0, robuxGet: Number(v.robuxGet) || 0 };
   }
 
   const detailFails = new Map();
@@ -390,7 +440,7 @@
   function saveDetails() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
-      const keep = [...tradeDetails].filter(([, v]) => v).slice(-3000);
+      const keep = [...tradeDetails].filter(([, v]) => v).slice(-3000).map(([id, v]) => [id, slimDetail(v)]);
       chrome.storage.local.set({ [DETAILS_KEY]: Object.fromEntries(keep) });
     }, 1000);
   }
@@ -406,8 +456,7 @@
           const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
           const [mine, theirs] = String(b.user?.id) === me ? [b, a] : [a, b];
           const keys = o => (o.items || []).map(offerPriceKey).filter(Boolean);
-          const rap = o => (o.items || []).reduce((s, it) => s + (Number(it.recentAveragePrice) || 0), 0);
-          tradeDetails.set(id, { give: keys(mine), get: keys(theirs), rapGive: rap(mine), rapGet: rap(theirs), robuxGive: Number(mine.robux) || 0, robuxGet: afterFee(theirs.robux) });
+          tradeDetails.set(id, { give: keys(mine), get: keys(theirs), robuxGive: Number(mine.robux) || 0, robuxGet: afterFee(theirs.robux) });
           saveDetails();
         } else if (Date.now() >= robloxCooldown) {
           const n = (detailFails.get(id) || 0) + 1;
@@ -470,16 +519,48 @@
     return node;
   }
 
+  function markUnsure(node, missing) {
+    if (!missing) return node;
+    node.classList.remove('routility-pill-win', 'routility-pill-overpay');
+    node.prepend(el('span', null, '≈'));
+    node.dataset.rtTip += ', ' + ltn(missing, '{n} unpriced', '{n} unpriced');
+    return node;
+  }
+
+  async function rapsFor(id, keys, found) {
+    const raps = found.map(p => (p && Number(p.rap)) || 0);
+    if (raps.every(Boolean)) return raps;
+    const map = await catalogMap();
+    keys.forEach((k, i) => {
+      if (raps[i]) return;
+      const bundle = /^bundle:(\d+)/.exec(k);
+      const c = k.startsWith('id:') ? map.get(k.slice(3)) : bundle && map.lookup ? map.lookup({ bundle: true, targetId: bundle[1] }) : null;
+      raps[i] = (c && Number(c.rap)) || 0;
+    });
+    if (raps.every(Boolean)) return raps;
+    const d = await rawDetail(id);
+    if (!d || !d.participantAOffer || !d.participantBOffer) return raps;
+    const seen = new Map([...(d.participantAOffer.items || []), ...(d.participantBOffer.items || [])].map(it => [offerPriceKey(it), Number(it.recentAveragePrice) || 0]));
+    return raps.map((r, i) => r || seen.get(keys[i]) || 0);
+  }
+
   async function annotateRow(row, entry) {
+    const round = pillRound;
     const detail = await loadDetail(entry.id);
     if (!detail || !row.isConnected) return;
     const [give, get] = await Promise.all([prices(detail.give), prices(detail.get)]);
     if ([...give, ...get].some(p => p === undefined)) { setTimeout(schedule, 2500); return; }
-    if (!row.isConnected) return;
+    const raps = await rapsFor(entry.id, [...detail.give, ...detail.get], [...give, ...get]);
+    if (!row.isConnected || (entry.own && rowTrade(row)?.id !== entry.id)) return;
+    if (round !== pillRound) return schedule();
+    const giveRaps = raps.slice(0, give.length);
+    const getRaps = raps.slice(give.length);
+    const add = list => list.reduce((s, n) => s + n, 0);
     row.querySelectorAll('.routility-row-pills').forEach(n => n.remove());
 
     const box = el('div', 'routility-injected routility-row-pills');
     box.dataset.tradeId = entry.id;
+    box.dataset.round = String(round);
     const rap = window.RoUtilityUI.formatNumber;
     const vis = { value: showing.value, rap: showing.rap, usd: showing.usd };
     const pair = listPair.split('-').filter(k => vis[k]);
@@ -487,25 +568,25 @@
     const valued = [...give, ...get].some(p => itemValue(p) > 0);
     const rbGive = Number(detail.robuxGive) || 0;
     const rbGet = Number(detail.robuxGet) || 0;
-    const rapGive = (Number(detail.rapGive) || 0) + rbGive;
-    const rapGet = (Number(detail.rapGet) || 0) + rbGet;
-    const hasRap = Number.isFinite(detail.rapGive) && Number.isFinite(detail.rapGet) && (rapGive || rapGet);
+    const rapGive = add(giveRaps) + rbGive;
+    const rapGet = add(getRaps) + rbGet;
+    const hasRap = rapGive || rapGet;
     const wantValue = pair.includes('value') && valued;
     const wantRap = (pair.includes('rap') || (pair.includes('value') && !valued && vis.rap)) && hasRap;
     if (wantRap) {
-      box.appendChild(pill(pillIcon('robux'), rapGive, rapGet, rap, lt('RAP: {give} vs {get}', { give: rap(rapGive), get: rap(rapGet) })));
+      box.appendChild(markUnsure(pill(pillIcon('robux'), rapGive, rapGet, rap, lt('RAP: {give} vs {get}', { give: rap(rapGive), get: rap(rapGet) })), raps.filter(n => !n).length));
     }
     if (wantValue) {
-      const sum = list => list.reduce((s, p) => s + worthOf(p), 0);
-      const giveVal = sum(give) + rbGive;
-      const getVal = sum(get) + rbGet;
-      box.appendChild(worthPill(giveVal, getVal, lt('Value: {give} vs {get}', { give: rap(giveVal), get: rap(getVal) })));
+      const sum = (list, rapList) => list.reduce((s, p, i) => s + (worthOf(p) || rapList[i]), 0);
+      const giveVal = sum(give, giveRaps) + rbGive;
+      const getVal = sum(get, getRaps) + rbGet;
+      box.appendChild(markUnsure(worthPill(giveVal, getVal, lt('Value: {give} vs {get}', { give: rap(giveVal), get: rap(getVal) })), [...give, ...get].filter((p, i) => !worthOf(p) && !raps[i]).length));
     }
     if (pair.includes('usd') && [...give, ...get].some(Boolean)) {
       const sum = list => list.reduce((s, p) => s + (p ? p.usd : 0), 0);
       const giveUsd = sum(give) + rbGive * robuxRate;
       const getUsd = sum(get) + rbGet * robuxRate;
-      box.appendChild(pill(pillIcon('usd'), giveUsd, getUsd, usdAmount, lt('Price: {give} vs {get}', { give: usdAmount(giveUsd), get: usdAmount(getUsd) })));
+      box.appendChild(markUnsure(pill(pillIcon('usd'), giveUsd, getUsd, usdAmount, lt('Price: {give} vs {get}', { give: usdAmount(giveUsd), get: usdAmount(getUsd) })), [...give, ...get].filter(p => !p).length));
     }
     if (!box.children.length) return;
     (row.querySelector('.trade-row-container') || row).appendChild(box);
@@ -569,13 +650,23 @@
     return names.some(Boolean) ? names : null;
   }
 
-  async function sameOffers(id, shown) {
+  function sameRobux(offers, sides) {
+    return offers.every((o, i) => {
+      const seen = domRobux(o);
+      const robux = Number(sides[i].robux) || 0;
+      return seen === robux || seen === afterFee(robux);
+    });
+  }
+
+  async function sameOffers(id, shown, robux) {
     const d = await rawDetail(id);
     if (!d || !d.participantAOffer || !d.participantBOffer) return false;
     const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
     const sides = String(d.participantBOffer.user?.id) === me ? [d.participantBOffer, d.participantAOffer] : [d.participantAOffer, d.participantBOffer];
     const got = sides.map(o => (o.items || []).map(it => String(it.itemName || '').trim().toLowerCase()).sort().join('|'));
-    return got[0] === shown[0] && got[1] === shown[1];
+    if (got[0] !== shown[0] || got[1] !== shown[1]) return false;
+    const offers = robux ? [...document.querySelectorAll('.trade-list-detail-offer')] : [];
+    return !robux || (offers.length === 2 && sameRobux(offers, sides));
   }
 
   async function selectedTradeId() {
@@ -583,20 +674,25 @@
     const i = rows.findIndex(r => r.classList.contains('selected'));
     if (i < 0) return null;
     const type = currentTradeType();
+    const own = rowTrade(rows[i]);
+    if (own) {
+      const seen = shownOffers();
+      return !seen || await sameOffers(own.id, seen) ? own.id : null;
+    }
     const entries = await ensureList(type, i + 1);
     const entry = entries[i];
     const name = rows[i].querySelector('.text-lead')?.textContent.trim();
     const shown = shownOffers();
     if (!shown) return entry && entry.names.includes(name) ? entry.id : null;
-    const key = type + '|' + name + '|' + shown.join('#');
+    const key = type + '|' + name + '|' + shown.join('#') + '|' + [...document.querySelectorAll('.trade-list-detail-offer')].map(domRobux).join('|');
     if (pickedTrades.has(key)) return pickedTrades.get(key);
-    if (entry && entry.names.includes(name) && await sameOffers(entry.id, shown)) {
+    if (entry && entry.names.includes(name) && await sameOffers(entry.id, shown, true)) {
       pickedTrades.set(key, entry.id);
       return entry.id;
     }
     const more = await ensureList(type, Math.max(i + 1, 300));
     for (const e of more.filter(e => e !== entry && e.names.includes(name)).slice(0, 8)) {
-      if (await sameOffers(e.id, shown)) {
+      if (await sameOffers(e.id, shown, true)) {
         pickedTrades.set(key, e.id);
         return e.id;
       }
@@ -730,7 +826,7 @@
   function declineRow(row, entry, type) {
     const status = row.querySelector('.trade-row-details .text-date-hint:not(.trade-sent-date)');
     let btn = row.querySelector('.routility-row-decline');
-    if (!status || (type !== 'Inbound' && type !== 'Outbound') || row.dataset.routilityDeclined === entry.id) {
+    if (!status || !entry.own || (type !== 'Inbound' && type !== 'Outbound') || row.dataset.routilityDeclined === entry.id) {
       btn?.remove();
       return;
     }
@@ -745,6 +841,7 @@
       e.preventDefault();
       e.stopPropagation();
       if (btn.disabled) return;
+      if (rowTrade(row)?.id !== entry.id) return schedule();
       const name = row.querySelector('.text-lead')?.textContent.trim() || '';
       const ok = await window.RoUtilityUI.confirmDialog({
         title: lt('Are you sure?'),
@@ -752,9 +849,12 @@
         confirm: out ? lt('Cancel Trade') : lt('Decline Trade'),
         cancel: lt('Keep Trade'),
       });
-      if (!ok || !row.isConnected) return;
+      if (!ok) return;
+      if (rowTrade(row)?.id !== entry.id) return schedule();
       btn.disabled = true;
-      if (await declineTrade(entry.id)) {
+      const gone = await declineTrade(entry.id);
+      if (rowTrade(row)?.id !== entry.id) return schedule();
+      if (gone) {
         row.dataset.routilityDeclined = entry.id;
         row.classList.add('routility-row-gone');
         status.textContent = out ? lt('Cancelled') : lt('Declined');
@@ -826,11 +926,13 @@
     });
     field.appendChild(input);
     box.appendChild(field);
-    box.appendChild(el('div', 'text-body-small content-muted routility-trade-filter-note'));
+    box.appendChild(el('div', 'text-body-small content-muted routility-trade-filter-note', filterNote));
     chips.after(box);
   }
 
   let filterToken = 0;
+  let filterType = '';
+  let filterNote = '';
   let filterBusy = false;
 
   async function warmFilter() {
@@ -906,18 +1008,23 @@
 
   async function applyFilter() {
     const token = ++filterToken;
-    const note = document.querySelector('.routility-trade-filter-note');
+    filterType = currentTradeType();
+    const say = (text) => {
+      filterNote = text;
+      const note = document.querySelector('.routility-trade-filter-note');
+      if (note) note.textContent = text;
+    };
     const root = document.documentElement;
     if (!filterQuery) {
       filterBusy = false;
       root.classList.remove('routility-trade-filtering');
       document.querySelectorAll('.trade-row').forEach(r => { delete r.dataset.routilityHidden; delete r.dataset.routilityMatch; });
-      if (note) note.textContent = '';
+      say('');
       return;
     }
     root.classList.add('routility-trade-filtering');
     const words = filterQuery.split(/\s+/);
-    const type = currentTradeType();
+    const type = filterType;
     const label = (shown, count, more) => {
       const vars = { n: formatNumber(shown), query: filterQuery, count: formatNumber(count) };
       if (more) {
@@ -934,13 +1041,15 @@
     let refetched = false;
     const paint = () => {
       const rows = [...document.querySelectorAll('.trade-row')];
+      const own = rowTrades(rows);
+      const spots = new Map(entries.map((e, i) => [e.id, i]));
       let next = 0;
       let reach = -1;
-      for (const row of rows) {
+      for (const [r, row] of rows.entries()) {
         const name = rowName(row);
-        let k = next;
-        while (k < entries.length && k < next + 10 && !entries[k].names.includes(name)) k++;
-        const entry = k < entries.length && entries[k].names.includes(name) ? entries[k] : null;
+        let k = own[r] ? spots.get(own[r].id) ?? entries.length : next;
+        if (!own[r]) while (k < entries.length && k < next + 10 && !entries[k].names.includes(name)) k++;
+        const entry = k < entries.length && (own[r] || entries[k].names.includes(name)) ? entries[k] : null;
         if (entry) {
           next = k + 1;
           reach = k;
@@ -976,7 +1085,8 @@
         if (!refetched) {
           refetched = true;
           const rows = [...document.querySelectorAll('.trade-row')].slice(0, 20);
-          if (!rows.every((row, i) => entries[i] && entries[i].names.includes(rowName(row)))) {
+          const own = rowTrades(rows);
+          if (!rows.every((row, i) => entries[i] && (own[i] ? own[i].id === entries[i].id : entries[i].names.includes(rowName(row))))) {
             tradeLists.delete(type);
             entries = await ensureList(type, 100);
             if (token !== filterToken) return;
@@ -1011,7 +1121,7 @@
               hits.add(entry.id);
               repaint();
             }
-            if (note) note.textContent = label(hits.size, checked + done, true);
+            say(label(hits.size, checked + done, true));
           }));
           if (token !== filterToken) return;
           todo = missed;
@@ -1032,7 +1142,7 @@
       }
     }
     if (token !== filterToken) return;
-    if (note) note.textContent = label(hits.size, checked, false);
+    say(label(hits.size, checked, false));
   }
 
   function onTradeKeys(e) {
@@ -1107,9 +1217,10 @@
       return { name: it.itemName || (c && c.name) || '', usd: c && c.usd > 0 ? c.usd : 0, value: c ? c.value : 0, rap: Number(it.recentAveragePrice) || (c ? c.rap : 0), thumb: c ? c.thumb : '', thumbKey: (k.bundle ? 'b' : '') + k.targetId };
     });
     const usd = items.reduce((n, i) => n + i.usd, 0);
+    const missing = items.filter(i => !i.usd).length;
     const head = el('div', 'flex items-center justify-between gap-medium');
     head.appendChild(el('span', 'text-label-small content-muted', label));
-    head.appendChild(el('span', 'text-label-medium content-emphasis', `${usdAmount(usd)}${offer.robux > 0 ? ' + R$ ' + formatNumber(offer.robux) : ''}`));
+    head.appendChild(el('span', 'text-label-medium content-emphasis', `${usdAmount(usd)}${missing ? '+' : ''}${offer.robux > 0 ? ' + R$ ' + formatNumber(offer.robux) : ''}`));
     box.appendChild(head);
     const row = el('div', 'flex items-center gap-xsmall flex-wrap');
     for (const i of items) {
@@ -1133,7 +1244,7 @@
     }
     if (!items.length && !(offer.robux > 0)) row.appendChild(el('span', 'text-body-small content-muted', lt('Nothing')));
     box.appendChild(row);
-    return { node: box, usd: usd + (received ? afterFee(offer.robux) : Number(offer.robux) || 0) * robuxRate };
+    return { node: box, missing, usd: usd + (received ? afterFee(offer.robux) : Number(offer.robux) || 0) * robuxRate };
   }
 
   async function openPreview(row, entry) {
@@ -1179,7 +1290,9 @@
     if (give.usd > 0 || get.usd > 0) {
       const line = el('div', 'flex items-center justify-between gap-medium routility-tp-foot');
       line.appendChild(el('span', 'text-label-small content-muted', lt('Difference')));
-      line.appendChild(el('span', 'text-label-medium ' + (Math.abs(diff) < 0.005 ? 'content-emphasis' : diff > 0 ? 'content-system-success' : 'content-system-alert'), `${diff > 0 ? '+' : diff < 0 ? '-' : ''}${usdAmount(Math.abs(diff))}`));
+      const unsure = give.missing + get.missing;
+      if (unsure) line.firstChild.textContent += ', ' + ltn(unsure, '{n} unpriced', '{n} unpriced');
+      line.appendChild(el('span', 'text-label-medium ' + (unsure || Math.abs(diff) < 0.005 ? 'content-emphasis' : diff > 0 ? 'content-system-success' : 'content-system-alert'), `${unsure ? '≈ ' : ''}${diff > 0 ? '+' : diff < 0 ? '-' : ''}${usdAmount(Math.abs(diff))}`));
       pop.appendChild(line);
     }
     place();
@@ -1195,10 +1308,8 @@
       if (!row.matches(':hover')) return;
       const rows = [...document.querySelectorAll('.trade-row')];
       const i = rows.indexOf(row);
-      const entries = await ensureList(currentTradeType(), i + 1);
-      const entry = entries[i];
-      const name = row.querySelector('.text-lead')?.textContent.trim();
-      if (!entry || !entry.names.includes(name) || !row.matches(':hover')) return;
+      const entry = rowTrade(row) || (await rowEntries(rows, currentTradeType()))[i];
+      if (!entry || !row.matches(':hover')) return;
       openPreview(row, entry);
     }, 450);
   }
@@ -1243,19 +1354,55 @@
     return [...document.querySelectorAll('[role="dialog"][data-state="open"]')].find(d => d.querySelector('h2')?.textContent.trim() === 'Send offer') || null;
   }
 
+  function reviewCheck(dialog) {
+    const id = 'routility-send-review';
+    const check = el('div', 'checkbox routility-send-check');
+    const input = el('input');
+    input.type = 'checkbox';
+    input.id = id;
+    const label = el('label', 'checkbox-label text-label', lt('I’ve reviewed this trade'));
+    label.htmlFor = id;
+    check.append(input, label);
+    dialog.dataset.routilityLocked = '1';
+    input.addEventListener('change', () => {
+      if (input.checked) delete dialog.dataset.routilityLocked;
+      else dialog.dataset.routilityLocked = '1';
+    });
+    return check;
+  }
+
   function sendSummary() {
     const dialog = sendDialog();
-    if (!dialog || !summaryOn || !lastRequest || dialog.querySelector('.routility-send-summary')) return;
+    if (!dialog || !summaryOn) return;
     const head = dialog.querySelector('h2')?.parentElement;
     if (!head) return;
+    const old = dialog.querySelector('.routility-send-summary');
+    if (!old) {
+      if (document.querySelectorAll('.trade-request-window-offer').length !== 2) return;
+      const wait = el('div', 'routility-injected routility-send-summary padding-x-xlarge padding-bottom-large');
+      wait.dataset.key = '';
+      wait.appendChild(el('div', 'routility-send-verdict routility-send-even text-body-small', lt('Loading…')));
+      if (warnOn) wait.appendChild(reviewCheck(dialog));
+      head.after(wait);
+      scanOffers();
+      return;
+    }
+    const key = lastRequest ? JSON.stringify(lastRequest) : '';
+    if (!key || old.dataset.key === key) return;
+    old.remove();
+    delete dialog.dataset.routilityLocked;
     const { totals, rap, items } = lastRequest;
     const rapFmt = window.RoUtilityUI.formatNumber;
-    const usdKnown = totals[0].priced > 0 || totals[1].priced > 0;
+    const missing = totals[0].missing + totals[1].missing;
+    const anyPriced = totals[0].priced > 0 || totals[1].priced > 0;
+    const usdKnown = anyPriced && !missing;
+    const rapKnown = rap[0] !== null && rap[1] !== null;
     const give = usdKnown ? totals[0].usd : rap[0] || 0;
     const get = usdKnown ? totals[1].usd : rap[1] || 0;
-    const fmt = usdKnown ? usdAmount : rapFmt;
+    const fmt = usdKnown ? usdAmount : n => rapFmt(n) + ' RAP';
     const anyValued = show.value && (totals[0].valued || 0) + (totals[1].valued || 0) > 0;
     const box = el('div', 'routility-injected routility-send-summary padding-x-xlarge padding-bottom-large');
+    box.dataset.key = key;
     const sides = el('div', 'routility-send-sides');
     const side = (label, i) => {
       const card = el('div', 'routility-send-side');
@@ -1289,14 +1436,15 @@
     const base = diff < 0 ? get : give;
     const pct = base > 0 ? Math.round(Math.abs(diff) / base * 100) : null;
     const amounts = { give: fmt(-diff), get: fmt(diff), pct: pct > 999 ? '>999' : pct };
-    const over = give > 0 ? (give - get) / Math.max(get, 0.01) : 0;
+    const overBy = (a, b) => (a > 0 ? (a - b) / Math.max(b, 0.01) : 0);
+    const over = Math.max(overBy(give, get), anyPriced ? overBy(totals[0].usd, totals[1].usd) : 0);
     const tone = Math.abs(diff) < (usdKnown ? 0.005 : 1) ? 'even' : diff < 0 ? 'over' : 'win';
     const verdict = el('div', `routility-send-verdict routility-send-${tone} text-body-small`);
     verdict.textContent = tone === 'even' ? lt('Both sides are worth about the same')
       : tone === 'over' ? (pct === null ? lt('You’re giving {give} more', amounts) : lt('You’re giving {give} more ({pct}%)', amounts))
         : (pct === null ? lt('You’re getting {get} more', amounts) : lt('You’re getting {get} more ({pct}%)', amounts));
-    if (totals[0].missing || totals[1].missing) verdict.dataset.rtTip = lt('Items without a RoUtility price aren’t counted');
-    box.appendChild(verdict);
+    if (usdKnown || rapKnown) box.appendChild(verdict);
+    if (missing) box.appendChild(el('div', 'text-body-small content-muted', rapKnown ? ltn(missing, '{n} unpriced, so this compares RAP', '{n} unpriced, so this compares RAP') : ltn(missing, '{n} unpriced', '{n} unpriced')));
     if (anyValued) {
       const vd = totals[1].value - totals[0].value;
       const row = el('div', 'routility-send-valdiff text-body-small content-muted');
@@ -1305,23 +1453,14 @@
       row.dataset.rtTip = lt('Only items with a RoUtility value are counted');
       box.appendChild(row);
     }
-    if (warnOn && tone === 'over' && over >= warnAt) {
-      const id = 'routility-send-review';
-      const check = el('div', 'checkbox routility-send-check');
-      const input = el('input');
-      input.type = 'checkbox';
-      input.id = id;
-      const label = el('label', 'checkbox-label text-label', lt('I’ve reviewed this trade'));
-      label.htmlFor = id;
-      check.append(input, label);
-      box.appendChild(check);
-      dialog.dataset.routilityLocked = '1';
-      input.addEventListener('change', () => {
-        if (input.checked) delete dialog.dataset.routilityLocked;
-        else dialog.dataset.routilityLocked = '1';
-      });
-    }
+    if (warnOn && over > 0 && over >= warnAt) box.appendChild(reviewCheck(dialog));
     head.after(box);
+  }
+
+  function onRowClick(e) {
+    if (!e.target.closest?.('.trade-row')) return;
+    setTimeout(schedule, 400);
+    setTimeout(schedule, 1500);
   }
 
   function guardSend(e) {
@@ -1338,19 +1477,20 @@
 
   let dialogWatch = null;
 
+  let pillRound = 0;
+
   async function scanRows() {
     const rows = [...document.querySelectorAll('.trade-row')];
     if (!rows.length) return;
     const type = currentTradeType();
-    const entries = await ensureList(type, rows.length);
+    const entries = await rowEntries(rows, type);
     if (type !== currentTradeType()) return;
     const view = scrollParent(rows[0])?.getBoundingClientRect() || { top: 0, bottom: innerHeight };
     const plan = rows.map((row, i) => {
       const entry = entries[i];
-      const name = row.querySelector('.text-lead')?.textContent.trim();
       const old = row.querySelector('.routility-row-pills');
-      const known = !!entry && entry.names.includes(name);
-      const done = known && old && old.dataset.tradeId === entry.id;
+      const known = !!entry;
+      const done = known && old && old.dataset.tradeId === entry.id && old.dataset.round === String(pillRound);
       const rect = known && !done && !tradeDetails.has(entry.id) ? row.getBoundingClientRect() : null;
       return { row, entry, known, done, rect };
     });
@@ -1569,6 +1709,7 @@
   function onSearchInput(e) {
     const input = e.target;
     if (input instanceof HTMLInputElement && input.closest('.trade-request-window .robux-input-group')) {
+      lastRequest = null;
       clearTimeout(suggestTimer);
       suggestTimer = setTimeout(schedule, 250);
       return;
@@ -1926,12 +2067,16 @@
     const items = offer.items || [];
     const keys = items.map(offerPriceKey);
     const got = keys.some(Boolean) ? await prices(keys) : [];
+    if (got.some(p => p === undefined)) return null;
+    let guessed = 0;
     let usd = (received ? afterFee(offer.robux) : Number(offer.robux) || 0) * robuxRate;
     items.forEach((it, i) => {
       const p = got[i];
-      usd += p && Number.isFinite(p.usd) ? p.usd : (Number(it.recentAveragePrice) || 0) * robuxRate;
+      const priced = !!p && Number.isFinite(p.usd);
+      if (!priced) guessed++;
+      usd += priced ? p.usd : (Number(it.recentAveragePrice) || 0) * robuxRate;
     });
-    return usd;
+    return { usd, guessed };
   }
 
   const histories = new Map();
@@ -1945,6 +2090,7 @@
     const items = offer.items || [];
     const keys = items.map(offerPriceKey);
     const got = keys.some(Boolean) ? await prices(keys) : [];
+    if (got.some(p => p === undefined)) return null;
     const robux = (received ? afterFee(offer.robux) : Number(offer.robux) || 0) * robuxRate;
     let now = robux;
     let then = robux;
@@ -1968,6 +2114,7 @@
     const items = offer.items || [];
     const keys = items.map(offerPriceKey);
     const got = keys.some(Boolean) ? await prices(keys) : [];
+    if (got.some(p => p === undefined)) return null;
     const robux = received ? afterFee(offer.robux) : Number(offer.robux) || 0;
     const out = { value: robux, usd: robux * robuxRate, rap: robux, count: items.length, projected: [], weak: [] };
     items.forEach((it, i) => {
@@ -2016,16 +2163,19 @@
       const at = entry.created || Date.parse(d.created) || 0;
       if (!at) return { hit: false };
       const [give, get] = await Promise.all([offerThenNow(mine, at), offerThenNow(theirs, at, true)]);
+      if (!give || !get) return { hit: false, failed: true };
       const drop = (get.then - give.then) - (get.now - give.now);
       return { hit: drop >= 0.5 && drop >= 0.03 * Math.max(give.now, get.now), drop };
     }
     if (kind === 'check') {
       const [give, get] = await Promise.all([offerStats(mine), offerStats(theirs, true)]);
+      if (!give || !get) return { hit: false, failed: true };
       return { hit: true, give, get, ...verdict(give, get) };
     }
     if (kind === 'overpay') {
       const [give, get] = await Promise.all([offerValue(mine), offerValue(theirs, true)]);
-      return { hit: give > get * 1.005 && give - get >= 0.01, give, get };
+      if (!give || !get) return { hit: false, failed: true };
+      return { hit: give.usd > get.usd * 1.005 && give.usd - get.usd >= 0.01, give: give.usd, get: get.usd, guess: give.guessed + get.guessed > 0 };
     }
     const [a, b] = await Promise.all([missingFor(mine), missingFor(theirs)]);
     const lost = [...a, ...b].map(m => m.name).filter(Boolean);
@@ -2244,14 +2394,15 @@
         : ltn(list.length, '{hits} of {n} outbound trade matches.', '{hits} of {n} outbound trades match.', matchVars))
         + (failed ? ' ' + ltn(failed, '{n} couldn’t be checked.', '{n} couldn’t be checked.', { n: formatNumber(failed) }) : '');
       const ul = checkUl || el('ul', 'routility-clean-list');
-      const picked = new Set(hits.map(h => h.id));
+      const picked = new Set(hits.filter(h => !h.guess).map(h => h.id));
       let paintGo = () => {};
       for (const h of checkUl ? [] : hits) {
         const li = el('li', 'routility-clean-item');
         li.dataset.id = h.id;
         const tick = el('input', 'routility-cm-check routility-clean-tick');
         tick.type = 'checkbox';
-        tick.checked = true;
+        tick.checked = !h.guess;
+        li.classList.toggle('routility-clean-skip', !!h.guess);
         tick.setAttribute('aria-label', lt('Select {name}', { name: h.name }));
         tick.addEventListener('change', () => {
           if (tick.checked) picked.add(h.id);
@@ -2272,7 +2423,9 @@
         if (a.kind === 'unowned') info = h.lost.join(', ');
         if (a.kind === 'dropped') info = lt('{drop} worse since you sent it', { drop: formatUSD(h.drop) });
         if (a.kind === 'old') info = lt('Sent {when}', { when: relative(Date.now() - h.age) });
-        li.append(names, el('span', 'text-caption-medium content-default routility-clean-item-info' + (a.kind === 'overpay' || a.kind === 'dropped' ? ' routility-clean-loss' : ''), info));
+        const infoEl = el('span', 'text-caption-medium content-default routility-clean-item-info' + (a.kind === 'overpay' || a.kind === 'dropped' ? ' routility-clean-loss' : ''), (h.guess ? '≈ ' : '') + info);
+        if (h.guess) infoEl.dataset.rtTip = lt('Some items have no price, so this uses their RAP');
+        li.append(names, infoEl);
         ul.appendChild(li);
       }
       if (!checkUl) body.appendChild(ul);
@@ -2337,6 +2490,7 @@
       };
       if (all) foot.appendChild(all);
       foot.appendChild(go);
+      paintGo();
     }
 
     menu();
@@ -2354,7 +2508,7 @@
     ensureFilter();
     if (filterQuery) {
       const rows = document.querySelectorAll('.trade-row').length;
-      if (rows !== lastFilterRows && !filterBusy) {
+      if (currentTradeType() !== filterType || (rows !== lastFilterRows && !filterBusy)) {
         lastFilterRows = rows;
         applyFilter();
       }
@@ -2363,6 +2517,11 @@
 
   window.addEventListener('routility-prices-updated', async (e) => {
     const changed = (e.detail && e.detail.changed) || {};
+    catalog = null;
+    catalogList = null;
+    histories.clear();
+    pillRound++;
+    if (observer) schedule();
     if (!Object.keys(changed).length) return;
     const offers = () => [...document.querySelectorAll('.trade-list-detail-offer, .trade-request-window-offer')];
     const spots = (offer) => [
@@ -3214,6 +3373,7 @@
     document.addEventListener('mouseout', onRowOut);
     document.addEventListener('scroll', closePreview, true);
     document.addEventListener('click', guardSend, true);
+    document.addEventListener('click', onRowClick);
     document.addEventListener('input', onSearchInput, true);
     document.addEventListener('keydown', onSearchKey, true);
     document.addEventListener('focusout', onSearchBlur, true);
@@ -3243,7 +3403,9 @@
     let row = null;
     while (!row && Date.now() < until && /^\/trades\/?$/i.test(RoUtilityPath())) {
       const rows = [...document.querySelectorAll('.trade-row')];
-      if (currentTradeType() === 'Inbound' && rows[i]) row = rows[i];
+      const own = rowTrades(rows);
+      const found = own.some(Boolean) ? rows[own.findIndex(t => t && t.id === id)] : rows[i];
+      if (currentTradeType() === 'Inbound' && found) row = found;
       else {
         if (rows.length) rows[rows.length - 1].scrollIntoView({ block: 'end' });
         await pause(300);
@@ -3280,6 +3442,8 @@
     dialogWatch?.disconnect();
     dialogWatch = null;
     document.removeEventListener('click', guardSend, true);
+    document.removeEventListener('click', onRowClick);
+    lastRequest = null;
     document.removeEventListener('input', onSearchInput, true);
     document.removeEventListener('keydown', onSearchKey, true);
     document.removeEventListener('focusout', onSearchBlur, true);
