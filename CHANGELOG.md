@@ -7,6 +7,18 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.8.0 (December 22, 2026)
+
+Plan trades to a limited you want, walk through anyone’s limiteds in 3D, and see what they owned on past days.
+
+**New**
+
+```diff
++ Dream Item: pick a limited you want and see up to three trades that could get you there from what you own, with people who might say yes. Open Trade fills in both sides, and nothing is sent until you press Send. It’s in the menu next to Trades.
++ Museum: a 3D room with someone’s limiteds that you can walk around, opened from an icon next to their value on profiles. Pick what’s on show in your own, and copy a link to share it.
++ Time Machine: see what someone owned and what it was worth on past days, back to May 2026, and what changed that week. It’s next to the Museum icon on profiles.
+```
+
 ## 1.7.1 (December 22, 2026)
 
 RoUtility’s settings match Roblox’s new settings page, plus a big round of fixes all over the extension.
