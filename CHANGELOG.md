@@ -9,14 +9,15 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 
 ## 1.8.0 (December 22, 2026)
 
-Plan trades to a limited you want, walk through anyone’s limiteds in 3D, and see what they owned on past days.
+Plan trades to a limited you want, walk through anyone’s limiteds in 3D, see what they owned on past days, and drag limiteds into a rebuilt RoUtility bot.
 
 **New**
 
 ```diff
 + Dream Item: pick a limited you want and see up to three trades that could get you there from what you own, with people who might say yes. Open Trade fills in both sides, and nothing is sent until you press Send. It’s in the menu next to Trades.
-+ Museum: a 3D room with someone’s limiteds that you can walk around, opened from an icon next to their value on profiles. Pick what’s on show in your own, and copy a link to share it.
++ Museum: a 3D room with someone’s limiteds that you can walk around, fire and smoke included, opened from an icon next to their value on profiles. Pick what’s on show in your own, and copy a link to share it.
 + Time Machine: see what someone owned and what it was worth on past days, back to May 2026, and what changed that week. It’s next to the Museum icon on profiles.
++ RoUtility bot in chat: rebuilt from the ground up. Drag any limited or player from the page into the chat to look them up or build a trade on a scale that tips to the better side. Limiteds spin in 3D, /battle puts you against another player, /me shows your trader rank, and /mystery, /play and /8ball are there for fun.
 ```
 
 ## 1.7.1 (December 22, 2026)
