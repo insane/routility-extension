@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { el, formatNumber, formatUSD, request, valueTag, shows, collectibles, catalogFor, pause } = window.RoUtilityUI;
+  const { el, formatNumber, formatUSD, request, valueTag, shows, collectibles, catalogFor, itemModel } = window.RoUtilityUI;
   const { lt, ltn, LT } = window.RoUtilityI18n;
   const W = window.RoUtilityWindow;
   const showing = shows('Profile');
@@ -12,22 +12,6 @@
 
   const me = () => document.querySelector('meta[name="user-data"]')?.dataset.userid || '';
   const worth = (i) => i.value || i.rap || 0;
-
-  async function model(item, signal) {
-    if (item.bundle) return null;
-    for (let i = 0; i < 6 && !signal.aborted; i++) {
-      const r = await fetch(`https://thumbnails.roblox.com/v1/assets-thumbnail-3d?assetId=${item.id}`, { credentials: 'include', signal });
-      if (!r.ok && r.status !== 429) return null;
-      const d = r.ok ? await r.json() : null;
-      if (d && d.state === 'Completed' && d.imageUrl) {
-        const info = await fetch(d.imageUrl, { credentials: 'omit', signal });
-        return info.ok ? info.json() : null;
-      }
-      if (d && /Blocked|Error/.test(d.state || '')) return null;
-      await pause(900 * (i + 1));
-    }
-    return null;
-  }
 
   async function ownedSince(userId, item) {
     if (!item.type || item.bundle) return '';
@@ -104,13 +88,17 @@
       card.appendChild(line);
       return line;
     };
-    if (showing.value && worth(item)) row(lt('Value'), valueTag(worth(item), { tip: false }));
+    if (showing.value && worth(item)) {
+      const v = el('span', 'routility-tm-num routility-mu-value');
+      v.append(el('span', 'routility-val-icon'), document.createTextNode(formatNumber(worth(item))));
+      row(lt('Value'), v);
+    }
+    if (showing.usd && item.usd) row(lt('Price'), el('span', 'routility-mu-price', '~' + formatUSD(item.usd)));
     if (showing.rap && item.rap) {
       const rap = el('span', 'routility-tm-num');
       rap.append(el('span', 'icon-robux-16x16'), document.createTextNode(formatNumber(item.rap)));
       row(lt('RAP'), rap);
     }
-    if (showing.usd && item.usd) row(lt('Price'), el('span', null, formatUSD(item.usd)));
     if (item.serial) row(lt('Serial'), el('span', null, '#' + formatNumber(item.serial)));
     const when = el('span', null, '');
     const line = row(lt('Owned since'), when);
@@ -235,8 +223,8 @@
         room = lib.openRoom({
           host: stage,
           title,
-          items: shown.map(i => ({ ...i, lines: [showing.value && worth(i) ? formatNumber(worth(i)) : '', showing.usd && i.usd ? formatUSD(i.usd) : ''].filter(Boolean) })),
-          load: model,
+          items: shown.map(i => ({ ...i, lines: [showing.value && worth(i) ? { label: lt('Value'), text: formatNumber(worth(i)), robux: true } : null, showing.usd && i.usd ? { label: lt('Price'), text: '~' + formatUSD(i.usd) } : null].filter(Boolean) })),
+          load: itemModel,
           onReady: () => wait.remove(),
           onPick: (n) => {
             hide();

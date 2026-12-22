@@ -381,7 +381,7 @@ const tmpScale = new THREE.Vector3();
 let quadCorners = null;
 
 const PARTICLE_VERTEX = `attribute vec2 corner; attribute vec3 iPos; attribute vec3 iVel; attribute vec4 iCol; attribute vec2 iSize; attribute vec4 iMisc;
-  uniform float orient; uniform float zoff; uniform vec2 grid;
+  uniform float orient; uniform float zoff; uniform float scl; uniform vec2 grid;
   varying vec2 vUv; varying vec2 vUv2; varying float vB; varying float vA; varying vec4 vC;
   vec2 cell(float f) { float n = grid.x * grid.y; f = mod(f, n); float col = mod(f, grid.x); float row = floor(f / grid.x);
     return (vec2(col, row) + vec2(corner.x + 0.5, 0.5 - corner.y)) / grid; }
@@ -390,13 +390,14 @@ const PARTICLE_VERTEX = `attribute vec2 corner; attribute vec3 iPos; attribute v
     if (vA <= 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
     vC = iCol;
     float r = -iMisc.x, cs = cos(r), sn = sin(r);
-    vec2 c = corner * iSize;
+    vec2 c = corner * iSize * scl;
+    float lift = zoff * scl;
     vec2 rc = vec2(cs * c.x - sn * c.y, sn * c.x + cs * c.y);
     vec4 wp = modelMatrix * vec4(iPos, 1.0);
     vec3 toCam = normalize(cameraPosition - wp.xyz);
     if (orient < 0.5) {
       vec4 mv = viewMatrix * wp;
-      float d = max(0.05, -mv.z), nd = max(0.05, d - zoff), k = nd / d;
+      float d = max(0.05, -mv.z), nd = max(0.05, d - lift), k = nd / d;
       mv.xyz *= k;
       mv.xy += rc * k;
       gl_Position = projectionMatrix * mv;
@@ -409,7 +410,7 @@ const PARTICLE_VERTEX = `attribute vec2 corner; attribute vec3 iPos; attribute v
         if (orient < 2.5) { up = v; right = normalize(cross(up, toCam) + vec3(1e-5, 0.0, 0.0)); }
         else { right = normalize(abs(v.y) < 0.99 ? cross(v, vec3(0.0, 1.0, 0.0)) : cross(v, vec3(1.0, 0.0, 0.0))); up = cross(right, v); }
       }
-      vec3 p = wp.xyz + right * rc.x + up * rc.y + toCam * zoff;
+      vec3 p = wp.xyz + right * rc.x + up * rc.y + toCam * lift;
       gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0);
     }
     vUv = cell(iMisc.z);
@@ -584,6 +585,7 @@ class ParticleEffect {
         sparkle: { value: c.sparkle ? 1 : 0 },
         orient: { value: c.orient },
         zoff: { value: c.zoff },
+        scl: { value: 1 },
         grid: { value: new THREE.Vector2(c.flip ? c.flip.gx : 1, c.flip ? c.flip.gy : 1) },
         blendFrames: { value: c.flip && c.flip.blend ? 1 : 0 },
       },
@@ -746,7 +748,7 @@ class ParticleEffect {
     const on = this.host.visible !== false;
     this.points.visible = on;
     const parent = this.points.parent;
-    if (parent) {
+    if (parent && !this.solo) {
       parent.updateWorldMatrix(true, false);
       this.inv.copy(parent.matrixWorld).invert();
     } else this.inv.identity();
@@ -1685,6 +1687,37 @@ export async function buildAvatar(scene, opts) {
   }
   scene.frameBox(box);
   return avatar;
+}
+
+export async function buildItem(id) {
+  const { model } = await loadModel(id, 'avatar_meshpart_accessory');
+  const top = model.roots.find(n => /Accessory|Hat|Tool/.test(n.className)) || model.roots[0];
+  const handle = top && top.children.find(c => c.name === 'Handle');
+  if (!handle || !descendants(handle).some(n => EFFECT_CLASS.test(n.className))) return null;
+  const mesh = await partMesh(handle);
+  if (!mesh || !mesh.userData.fx) return null;
+  const att = top.className !== 'Tool' && handle.children.find(c => c.className === 'Attachment' && /Attachment$/.test(c.name));
+  const turn = new THREE.Matrix4();
+  if (att) turn.extractRotation(cf(prop(att, 'CFrame'))).invert();
+  const matrix = turn.multiply(mesh.userData.local);
+  mesh.matrixAutoUpdate = false;
+  mesh.matrix.copy(matrix);
+  mesh.matrixWorldNeedsUpdate = true;
+  mesh.castShadow = mesh.receiveShadow = true;
+  const host = new THREE.Group();
+  host.matrixAutoUpdate = false;
+  host.matrix.copy(matrix);
+  host.userData = { local: mesh.userData.local, inst: handle };
+  const effects = [];
+  for (const f of mesh.userData.fx) {
+    try {
+      const fx = new ParticleEffect(f.inst, host, f.local, f.size);
+      fx.solo = true;
+      fx.points.raycast = () => {};
+      effects.push(fx);
+    } catch {}
+  }
+  return effects.length ? { mesh, effects } : null;
 }
 
 export async function warm(kind, assets) {

@@ -115,3 +115,8 @@ html.routility-2017 .routility-dream { padding-right: 16px; padding-left: 16px; 
 .routility-col-icon { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; }
 .routility-col-icon > .icon { width: 16px; height: 16px; }
 .routility-classic-pills .routility-col-icon { width: 24px; height: 24px; }
+.routility-mu-card .routility-mu-value, .routility-mu-card .routility-mu-price { font-weight: 700; }
+.routility-mu-card .routility-mu-value { color: #5cb0ff; }
+.routility-mu-card .routility-mu-price { color: #6fdc7f; }
+html:has(.routility-mu-stage) *, html:has(.routility-mu-stage) *::before, html:has(.routility-mu-stage) *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.routility-themed .routility-modal.routility-col-modal:has(.routility-mu-stage) { background: linear-gradient(var(--color-surface-100), var(--color-surface-100)), var(--color-surface-0) !important; }
