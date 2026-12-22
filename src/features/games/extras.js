@@ -3201,14 +3201,16 @@
       del.type = 'button';
       del.dataset.rtTip = lt('Delete this outfit from your account');
       row.append(edit, del);
+      let keep = '';
+      let noteTimer = null;
       const note = (text) => {
-        const keep = sub.textContent;
+        if (!sub.classList.contains('routility-outfit-error')) keep = sub.textContent;
+        clearTimeout(noteTimer);
         sub.textContent = text;
         sub.classList.add('routility-outfit-error');
-        setTimeout(() => {
-          if (sub.textContent !== text) return;
-          sub.textContent = keep;
+        noteTimer = setTimeout(() => {
           sub.classList.remove('routility-outfit-error');
+          if (sub.textContent === text) sub.textContent = keep;
         }, 4000);
       };
       let input = null;
@@ -3265,8 +3267,10 @@
           del.textContent = lt('Delete');
           return note(lt('Roblox didn’t delete this outfit'));
         }
+        const here = row.isConnected;
         data = data.filter(x => x.id !== o.id);
         refreshRows();
+        if (!here) return;
         if (data) openAll();
         else closeOutfitModal();
       });
