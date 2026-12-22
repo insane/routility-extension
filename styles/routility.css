@@ -18052,3 +18052,21 @@ html.routility-settings-mode .menu-vertical .routility-menu-exp .menu-option-con
 .reseller-price-container > :is(.icon-robux-16x16, .icon-robux-28x28) {
   margin-right: 5px;
 }
+
+ul.hlist.avatar-cards:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+ul.hlist.avatar-cards::before,
+ul.hlist.avatar-cards::after {
+  content: none;
+}
+
+ul.hlist.avatar-cards > li.avatar-card > .avatar-card-container {
+  height: 100%;
+}
+
+.user-transactions-container .balance-label > span > .icon-robux-16x16 {
+  margin-right: 4px !important;
+}
