@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { el, onFrame, formatUSD, shortUSD, formatNumber } = window.RoUtilityUI;
+  const { el, onFrame, formatUSD, shortUSD, formatNumber, itemModel, collectibles, catalogFor } = window.RoUtilityUI;
   const { lt, ltn, LT } = window.RoUtilityI18n;
   const KEY = 'routilityBot';
   const NAME = 'RoUtility';
@@ -10,7 +10,7 @@
   const MAX = 60;
 
   const OTHERS_KEY = 'routilityOtherExtensions';
-  const state = { msgs: [], onboarded: false, open: false, collapsed: false, unread: false, told: [] };
+  const state = { msgs: [], onboarded: false, open: false, collapsed: false, unread: false, told: [], best: {}, news: false };
   let others = [];
   let telling = false;
   let onboarding = false;
@@ -20,12 +20,14 @@
   let shell = null;
   let typing = false;
   let shown = Infinity;
+  const BORN = Date.now();
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const norm = s => String(s || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9$+.\s]/g, ' ').replace(/\s+/g, ' ').trim();
 
   function save() {
-    chrome.storage.local.set({ [KEY]: { msgs: state.msgs.slice(-MAX), onboarded: state.onboarded, open: state.open, collapsed: state.collapsed, unread: state.unread, told: state.told } });
+    chrome.storage.local.set({ [KEY]: { msgs: state.msgs.slice(-MAX), onboarded: state.onboarded, open: state.open, collapsed: state.collapsed, unread: state.unread, told: state.told, best: state.best, news: state.news } });
   }
 
   function robuxRate() {
@@ -104,15 +106,22 @@
   }
 
   const COMMANDS = [
-    { name: 'value', alias: ['v', 'worth', 'price'], args: LT('item'), desc: LT('What a limited is worth') },
-    { name: 'trade', alias: ['t', 'calc'], args: LT('give {for} get'), desc: LT('Is a trade a win or a loss') },
-    { name: 'compare', alias: ['c', 'vs'], args: LT('item {or} item'), desc: LT('Which of two items is worth more') },
-    { name: 'player', alias: ['p', 'user', 'who'], args: LT('username'), desc: LT('What a player’s limiteds are worth') },
-    { name: 'me', alias: ['inventory', 'inv'], args: '', desc: LT('What your limiteds are worth') },
-    { name: 'top', alias: ['richest'], args: '', desc: LT('The most valuable limiteds') },
-    { name: 'projected', alias: [], args: '', desc: LT('Limiteds with a pushed-up RAP') },
-    { name: 'setting', alias: ['s', 'find', 'feature'], args: LT('what you want'), desc: LT('Find a RoUtility setting') },
-    { name: 'help', alias: ['commands'], args: '', desc: LT('Everything I can do') },
+    { name: 'value', icon: 'robux', alias: ['v', 'worth', 'price'], args: LT('item'), desc: LT('See a limited in 3D with its price') },
+    { name: 'trade', icon: 'hand-two-arrows-horizontal', alias: ['t', 'calc'], args: LT('give {for} get'), desc: LT('Put a trade on the scale') },
+    { name: 'compare', icon: 'magnifying-glass', alias: ['c', 'vs'], args: LT('item {or} item'), desc: LT('Two limiteds, round by round') },
+    { name: 'player', icon: 'person', alias: ['p', 'user', 'who'], args: LT('username'), desc: LT('A player’s rank and best limiteds') },
+    { name: 'battle', icon: 'two-people', alias: ['fight', 'b'], args: LT('username'), desc: LT('Your inventory against theirs') },
+    { name: 'me', icon: 'backpack', alias: ['inventory', 'inv', 'rank', 'rate', 'roast', 'flex'], args: '', desc: LT('Your trader rank and best limiteds') },
+    { name: 'top', icon: 'building-store', alias: ['richest'], args: '', desc: LT('The most valuable limiteds') },
+    { name: 'projected', icon: 'circle-i', alias: [], args: '', desc: LT('Limiteds with a pushed-up RAP') },
+    { name: 'mystery', icon: 'gift-card', alias: ['random', 'surprise', 'r'], args: '', desc: LT('Unwrap a random limited') },
+    { name: 'play', icon: 'circle-play', alias: ['game', 'games'], args: '', desc: LT('Quick limiteds games') },
+    { name: '8ball', icon: 'speech-bubble-align-center', alias: ['ball', 'ask'], args: LT('question'), desc: LT('Ask the magic 8 ball') },
+    { name: 'setting', icon: 'gear', alias: ['s', 'find', 'feature'], args: LT('what you want'), desc: LT('Find a RoUtility setting') },
+    { name: 'higher', alias: ['hl'], args: '', desc: '', hidden: true },
+    { name: 'shadow', alias: ['guess'], args: '', desc: '', hidden: true },
+    { name: 'flip', alias: ['coin'], args: '', desc: '', hidden: true },
+    { name: 'help', icon: 'circle-i', alias: ['commands'], args: '', desc: LT('Everything I can do') },
   ];
   const LIST_CMD = { top: 'Most Valuable', projected: 'Projected' };
 
@@ -122,18 +131,17 @@
   }
 
   const argText = (c) => (c.args ? lt(c.args, { for: 'for', or: 'or' }) : '');
-  const usage = (c) => `/${c.name}${c.args ? ' ' + argText(c) : ''}`;
   const fill = (c, extra) => ({ label: '/' + c.name, act: c.args ? 'fill' : 'say', value: '/' + c.name + (c.args ? ' ' : '') + (extra || '') });
 
   function helpReply() {
-    return { text: lt('Type / and pick a command:') + '\n' + COMMANDS.filter(c => c.name !== 'help').map(c => `${usage(c)}, ${lt(c.desc)}`).join('\n'), chips: ['value', 'trade', 'player', 'me', 'top'].map(n => fill(findCommand(n))) };
+    return { text: lt('Pick one, or drag any limited or player from Roblox into this chat.'), cards: [{ type: 'menu' }] };
   }
 
   function listByTitle(title, n) {
     const l = LISTS.find(x => x.title === title);
     const picks = l.pick(items).slice(0, n || 5);
     if (!picks.length) return { text: lt('Nothing is marked {title} right now.', { title: lt(title).toLowerCase() }) };
-    return { text: lt('{title} right now:', { title: lt(title) }), cards: [{ type: 'list', title, ids: picks.map(i => i.id) }] };
+    return { text: lt('{title} right now:', { title: lt(title) }), cards: [{ type: title === 'Most Valuable' && picks.length >= 3 ? 'podium' : 'list', title, ids: picks.map(i => i.id) }] };
   }
 
   async function runCommand(text) {
@@ -145,9 +153,16 @@
       return [{ ...h, text: (m[1] ? lt('I don’t know {command}.', { command: '/' + m[1] }) + ' ' : '') + h.text }];
     }
     if (c.name === 'help') return [helpReply()];
+    if (c.name === 'play') return [playReply()];
+    if (c.name === '8ball') return [ballReply(rest)];
+    if (c.name === 'flip') return [flipReply()];
     if (c.name === 'me') {
       const id = document.querySelector('meta[name="user-data"]')?.dataset.userid;
       return [id ? await playerReply(id, true) : { text: lt('Sign in to Roblox first.') }];
+    }
+    if (c.name === 'battle') {
+      if (!rest) return [{ text: lt('Add a username, like {example}.', { example: '/battle builderman' }), chips: [fill(c)] }];
+      return [await battleReply(rest.replace(/^@/, '').split(/\s+/)[0])];
     }
     if (c.name === 'player') {
       if (!rest) return [{ text: lt('Add a username, like {example}.', { example: '/player builderman' }), chips: [fill(c)] }];
@@ -163,6 +178,9 @@
       return [{ text: top.length === 1 ? lt('Here it is:') : lt('These settings match:'), cards: top.map(h => ({ type: 'feature', key: h.f.key })) }];
     }
     await loadItems();
+    if (c.name === 'higher') return [duel(0)];
+    if (c.name === 'shadow') return [shadow(0)];
+    if (c.name === 'mystery') return [mysteryReply()];
     if (LIST_CMD[c.name]) return [listByTitle(LIST_CMD[c.name], Math.min(8, Math.max(3, Number(rest) || 5)))];
     if (c.name === 'value') {
       if (!rest) return [{ text: lt('Add an item, like {example1} or {example2}.', { example1: '/value valk', example2: '/value dominus frigidus' }), chips: [fill(c)] }];
@@ -170,7 +188,7 @@
       const hits = findItems(q, 4).filter(h => h.score >= 50);
       if (hits.length && (hits[0].score >= 70 || (hits.length === 1 && hits[0].score >= 60))) {
         const top = hits[0].item;
-        return [{ text: valueLine(top), cards: [{ type: 'item', id: top.id }] }];
+        return [itemReply(top)];
       }
       if (hits.length) return [{ text: lt('Did you mean one of these?'), chips: hits.map(h => ({ label: h.item.name, act: 'say', value: '/value ' + h.item.name })) }];
       return [{ text: lt('No limited matches “{query}”. Values are only for limiteds.', { query: rest }) }];
@@ -209,14 +227,23 @@
     const t = norm(text);
     if (!t) return [];
     if (/^(hi|hey|hello|yo|sup|hii+|heya|howdy)\b/.test(t) && t.split(' ').length <= 3) {
-      return [{ text: lt('Hey! Type / to see my commands, like {example1} or {example2}.', { example1: '/value valk', example2: '/player builderman' }), chips: HOME_CHIPS }];
+      return [{ text: hello() + ' ' + lt('Type / to see my commands, like {example1} or {example2}.', { example1: '/value valk', example2: '/player builderman' }), chips: HOME_CHIPS }];
     }
     if (/^(help|commands|what can you do|menu|start)\b/.test(t)) return [helpReply()];
     if (/\b(look ?up|find|search|check)\b.*\b(user|player|someone|somebody|person|account|profile)\b/.test(t)) return [{ text: lt('Use {command} with their username, like {example}. I’ll show what their limiteds are worth.', { command: '/player', example: '/player builderman' }), chips: [fill(findCommand('player'))] }];
     if (/\b(settings|options|preferences)\b/.test(t) && t.split(' ').length <= 4) {
       return [{ text: lt('Here’s where every RoUtility feature lives.'), chips: [{ label: lt('Open Settings'), act: 'url', value: '/my/account#!/routility' }] }];
     }
-    if (/\b(thanks|thank you|ty|thx)\b/.test(t)) return [{ text: lt('Anytime!') }];
+    if (/\b(thanks|thank you|ty|thx)\b/.test(t)) return [{ text: any([lt('Anytime!'), lt('Happy to help. Remember me when you’re rich.'), lt('No problem. That’ll be one Dominus.')]) }];
+    if (/^(im |i am )?bored\b|^(lets |can we |wanna |i want to )?play( (a|some))?( games?)?$|^games?$/.test(t)) return [playReply()];
+    if (/^(higher or lower|higher lower)$/.test(t)) return runCommand('/higher');
+    if (/^(whos that limited|guess the limited|guess the item)$/.test(t)) return runCommand('/shadow');
+    if (/^(roast me|rate me|rate my (inventory|inv|account)|whats my rank|my rank)$/.test(t)) return runCommand('/me');
+    if (/^(flip a coin|coin ?flip|heads or tails)$/.test(t)) return runCommand('/flip');
+    if (/^(random|random (item|limited)|surprise me)$/.test(t)) return runCommand('/mystery');
+    if (/^(magic )?8 ?ball\b/.test(t)) return runCommand('/8ball ' + text.replace(/^(magic\s+)?8\s?-?ball[,:]?\s*/i, ''));
+    if (/^(good bot|love you|ily|w bot|best bot)$/.test(t)) return [{ text: any([lt('Stop it, you’re making my circuits blush.'), lt('You’re my favorite. Don’t tell the others.')]) }];
+    if (/^(bad bot|l bot|you suck|trash bot)$/.test(t)) return [{ text: lt('Ouch. I’ll be in my corner, counting your overpays.') }];
 
     if (SELF.test(t)) {
       const id = document.querySelector('meta[name="user-data"]')?.dataset.userid;
@@ -240,7 +267,7 @@
     const pageId = (RoUtilityPath().match(/^\/catalog\/(\d+)/) || [])[1];
     if (pageId && /\b(this|it|this item|this one)\b/.test(t)) {
       const here = itemById(pageId);
-      if (here) return [{ text: valueLine(here), cards: [{ type: 'item', id: here.id }] }];
+      if (here) return [itemReply(here)];
       return [{ text: lt('This item doesn’t have a RoUtility value. Values are only for limiteds.') }];
     }
     const list = listReply(t);
@@ -272,7 +299,7 @@
       if (hits.length && (hits[0].score >= 70 || (hits.length === 1 && hits[0].score >= 60))) {
         const top = hits[0].item;
         const others = hits.slice(1).filter(h => h.score >= hits[0].score - 5);
-        return [{ text: valueLine(top), cards: [{ type: 'item', id: top.id }], chips: others.slice(0, 3).map(h => ({ label: h.item.name, act: 'say', value: h.item.name })) }];
+        return [{ ...itemReply(top), chips: others.length ? others.slice(0, 3).map(h => ({ label: h.item.name, act: 'say', value: h.item.name })) : itemReply(top).chips }];
       }
       if (hits.length && hits[0].score >= 55 && q.length >= 3) {
         return [{ text: lt('Did you mean one of these?'), chips: hits.slice(0, 4).map(h => ({ label: h.item.name, act: 'say', value: h.item.name })) }];
@@ -363,7 +390,7 @@
       const n = Math.min(8, Math.max(3, Number((t.match(/\btop (\d+)/) || [])[1]) || 5));
       const picks = l.pick(items).slice(0, n);
       if (!picks.length) return { text: lt('Nothing is marked {title} right now.', { title: lt(l.title).toLowerCase() }) };
-      return { text: lt('{title} right now:', { title: lt(l.title) }), cards: [{ type: 'list', title: l.title, ids: picks.map(i => i.id) }] };
+      return { text: lt('{title} right now:', { title: lt(l.title) }), cards: [{ type: l.title === 'Most Valuable' && picks.length >= 3 ? 'podium' : 'list', title: l.title, ids: picks.map(i => i.id) }] };
     }
     return null;
   }
@@ -375,7 +402,7 @@
     let text = gap ? (pct && pct < 1000 ? lt('{item} is worth {value} more ({pct}).', { item: hi.name, value: formatUSD(gap), pct: pctText(pct) }) : lt('{item} is worth {value} more.', { item: hi.name, value: formatUSD(gap) })) : lt('They’re worth the same.');
     const d = i => [LT('Terrible'), LT('Low'), LT('Normal'), LT('High'), LT('Amazing')].indexOf(i.demand);
     if (d(lo) > d(hi) && d(lo) >= 3) text += ' ' + lt('{item} has better demand though.', { item: lo.name });
-    return { text, cards: [{ type: 'item', id: hi.id }, { type: 'item', id: lo.id }] };
+    return { text, cards: [{ type: 'versus', ids: [a.id, b.id] }] };
   }
 
   async function lookupUser(q) {
@@ -407,7 +434,9 @@
     else if (c.hidden) text = self ? lt('Your inventory is private, so I can’t see your limiteds. Make it public in Privacy settings and I’ll pick it up on the next scan.') : lt('{name}’s inventory is private, so I can’t see their limiteds.', { name: u.display });
     else if (!c.count) text = self ? lt('You don’t own any limiteds yet. Want to see the most valuable ones?') : lt('{name} doesn’t own any limiteds.', { name: u.display });
     else text = self ? lt('Your limiteds are worth {value}.', { value: formatUSD(c.usd) }) : lt('{name}’s limiteds are worth {value}.', { name: u.display, value: formatUSD(c.usd) });
-    return { text, cards: [c], chips: self && !c.count ? [{ label: lt('Top 5'), act: 'say', value: 'top 5 most valuable' }] : undefined };
+    const ok = p && !c.hidden && c.count;
+    if (ok && self) { c.self = true; text = lt(any(RANKS[tierOf(c.usd)][2])); }
+    return { text, cards: [c], chips: self ? (ok ? [{ label: lt('Play a Game'), act: 'say', value: '/play' }] : p && !c.count ? [{ label: lt('Top 5'), act: 'say', value: 'top 5 most valuable' }] : undefined) : ok ? [{ label: lt('Battle Them'), act: 'say', value: '/battle ' + u.name }] : undefined };
   }
 
   const SEGMENT = /^(.*(?:\+|,|&|\band\b|\bfor\b|\bvs\.?|\bor\b|->)\s*|)(\d{1,2}\s*x?\s+)?([^+,&]*)$/i;
@@ -428,10 +457,186 @@
     const verdict = Math.abs(pct) < 3 ? lt('That trade is about even in value.') : pct >= 1000 ? lt('That trade is a massive win in value.') : pct > 0 ? lt('That trade is a win, {pct} in value.', { pct: pctText(pct) }) : pct <= -90 ? lt('That trade is a massive loss in value.') : lt('That trade is a loss, {pct} in value.', { pct: pctText(pct) });
     const missing = [...give.missing, ...get.missing];
     return {
-      text: verdict + (missing.length ? ' ' + lt('I couldn’t find: {items}.', { items: missing.join(', ') }) : ''),
+      text: verdict + quip(pct, missing.length) + (missing.length ? ' ' + lt('I couldn’t find: {items}.', { items: missing.join(', ') }) : ''),
       cards: [{ type: 'trade', give: give.items.map(i => i.id), giveRobux: give.robux, get: get.items.map(i => i.id), getRobux: get.robux }],
-      chips: [{ label: lt('Open in Trade Calculator'), act: 'url', value: calcLink(give, get) }],
+      chips: [...evenChips(give, get, a.usd, b.usd), { label: lt('Open in Trade Calculator'), act: 'url', value: calcLink(give, get) }],
     };
+  }
+
+  function evenChips(give, get, a, b) {
+    const gap = Math.abs(a - b);
+    if (!a || !b || gap / Math.max(a, b) < 0.03 || gap < 5 || (b > a && gap / a > 0.4)) return [];
+    const used = new Set([...give.items, ...get.items].map(i => String(i.id)));
+    const fit = (items || []).filter(i => i.usd && !i.projected && !used.has(String(i.id)) && i.usd <= gap * 1.05 && i.usd >= gap * 0.75)
+      .sort((x, y) => Math.abs(gap - x.usd) - Math.abs(gap - y.usd))[0];
+    if (!fit) return [];
+    const pack = (x, more) => ({ ids: [...x.items.map(i => i.id), ...(more ? [fit.id] : [])], robux: x.robux });
+    return [{ label: a > b ? lt('Ask for {item}', { item: fit.name }) : lt('Add {item}', { item: fit.name }), act: 'trade', give: pack(give, a < b), get: pack(get, a > b) }];
+  }
+
+  const sideOf = (x) => ({ items: (x.ids || []).map(itemById).filter(Boolean), robux: x.robux || 0, missing: [] });
+
+  function itemReply(i) {
+    return { text: valueLine(i), cards: [{ type: 'item', id: i.id }], chips: [
+      { label: lt('Compare'), act: 'fill', value: `/compare ${i.name} or ` },
+      { label: lt('Plan a Trade'), act: 'url', value: '/dream-item#item=' + i.id },
+    ] };
+  }
+
+  const any = (list) => list[Math.floor(Math.random() * list.length)];
+
+  function hello() {
+    return any([lt('Hey!'), lt('Yo, good to see you.'), lt('Welcome back, trader.')]);
+  }
+
+  function quip(pct, unsure) {
+    if (unsure || Math.abs(pct) < 3) return '';
+    if (pct >= 25) return ' ' + any([lt('Accept it before they wake up.'), lt('Screenshot this one.')]);
+    if (pct > 0) return ' ' + any([lt('Nice and clean.'), lt('Not bad at all.')]);
+    if (pct > -25) return ' ' + any([lt('Ask for a small add.'), lt('You can do better.')]);
+    return ' ' + any([lt('Your limiteds are begging you not to.'), lt('Step away from the Accept button.')]);
+  }
+
+  function playReply() {
+    return { text: lt('Pick a game:'), chips: [
+      { label: lt('Higher or Lower'), act: 'say', value: '/higher' },
+      { label: lt('Who’s That Limited?'), act: 'say', value: '/shadow' },
+      { label: lt('Flip a Coin'), act: 'say', value: '/flip' },
+    ] };
+  }
+
+  const pool = () => (items || []).filter(i => i.usd >= 20 && i.thumb && !i.projected);
+  const noItems = () => ({ text: lt('I can’t reach the item list right now. Try again in a moment.') });
+  const rowText = (n) => any([lt('{n} in a row! Next one:', { n }), lt('Yep, that’s {n}. Next one:', { n })]);
+
+  function duel(streak) {
+    const all = pool();
+    if (all.length < 10) return noItems();
+    const near = streak >= 10 ? 1.4 : streak >= 5 ? 2 : 4;
+    let a = null;
+    let fits = [];
+    for (let n = 0; n < 20 && !fits.length; n++) {
+      a = any(all);
+      fits = all.filter((i) => {
+        const r = Math.max(i.usd, a.usd) / Math.min(i.usd, a.usd);
+        return r >= 1.12 && r <= near;
+      });
+    }
+    if (!fits.length) fits = all.filter(i => i.usd !== a.usd);
+    if (!fits.length) return noItems();
+    return { text: streak ? rowText(streak) : lt('Which one is worth more?'), cards: [{ type: 'duel', ids: [a.id, any(fits).id], streak }] };
+  }
+
+  function shadow(streak) {
+    const all = pool().filter(i => i.usd >= 100);
+    if (all.length < 10) return noItems();
+    const it = any(all);
+    const ids = [it.id];
+    while (ids.length < 4) {
+      const o = any(all);
+      if (!ids.includes(o.id)) ids.splice(Math.floor(Math.random() * (ids.length + 1)), 0, o.id);
+    }
+    return { text: streak ? rowText(streak) : lt('Who’s that limited?'), cards: [{ type: 'shadow', id: it.id, ids, streak }] };
+  }
+
+  function answer(m, c, id) {
+    if (c.pick) return;
+    c.pick = String(id);
+    c.right = c.type === 'duel' ? String(c.ids.map(itemById).sort((a, b) => b.usd - a.usd)[0].id) : String(c.id);
+    const best = state.best[c.type] || 0;
+    if (c.pick === c.right) {
+      const score = c.streak + 1;
+      c.record = c.record || score > best;
+      if (score > best) state.best = { ...state.best, [c.type]: score };
+      redraw(m);
+      save();
+      if (score % 5 === 0) party();
+      const next = c.type === 'duel' ? duel(score) : shadow(score);
+      if (next.cards) next.cards[0].record = c.record;
+      botSay([next], Date.now());
+      return;
+    }
+    redraw(m);
+    save();
+    const chips = [{ label: lt('Play Again'), act: 'say', value: c.type === 'duel' ? '/higher' : '/shadow' }, { label: lt('Other Games'), act: 'say', value: '/play' }];
+    if (c.record && c.streak > 1) {
+      party();
+      botSay([{ text: lt('Nope, but {n} in a row is your new best!', { n: c.streak }), chips }], Date.now());
+    } else botSay([{ text: lt('Nope. You got {n} in a row, your best is {best}.', { n: c.streak, best }), chips }], Date.now());
+  }
+
+  const RANKS = [
+    [0, LT('Fresh Spawn'), [LT('Everyone starts somewhere. Yours just has a lot of room to grow.'), LT('Your inventory has great acoustics. It echoes.')]],
+    [25, LT('Street Trader'), [LT('You’ve got items. Plural! It’s happening.'), LT('One good trade away from being insufferable.')]],
+    [250, LT('Dealer'), [LT('People open your profile and nod slowly.'), LT('You’ve said “small add?” at least once today.')]],
+    [2500, LT('Shark'), [LT('Your trade requests make people nervous.'), LT('You read demand charts for fun. We can tell.')]],
+    [25000, LT('Whale'), [LT('Your inventory has its own gravity.'), LT('People send you trades just to feel something.')]],
+    [250000, LT('Dominus Lord'), [LT('At this point, the economy asks you for permission.'), LT('You don’t check prices. Prices check you.')]],
+  ];
+
+  function tierOf(usd) {
+    let n = 0;
+    while (RANKS[n + 1] && usd >= RANKS[n + 1][0]) n++;
+    return n;
+  }
+
+  const BALL = [LT('The ball says yes. Loudly.'), LT('Signs point to a small overpay.'), LT('Ask again after they add.'), LT('Outlook good. Demand even better.'), LT('Absolutely not.'), LT('Yes, but act like you don’t want it.'), LT('The ball saw the RAP and left.'), LT('My sources say it’s projected.')];
+  const roll = (n, not) => { let k = Math.floor(Math.random() * n); if (k === not) k = (k + 1) % n; return k; };
+
+  function ballReply(q) {
+    if (!q) return { text: lt('Ask it something, like {example}.', { example: '/8ball should I accept?' }), chips: [fill(findCommand('8ball'))] };
+    return { cards: [{ type: 'ball', n: roll(BALL.length) }] };
+  }
+
+  function flipReply() {
+    return { cards: [{ type: 'coin', side: roll(2) }] };
+  }
+
+  function mysteryReply() {
+    const all = pool();
+    if (!all.length) return noItems();
+    return { text: lt('Something’s in here. Want to see it?'), cards: [{ type: 'mystery', id: any(all).id }] };
+  }
+
+  async function battleReply(q) {
+    const id = document.querySelector('meta[name="user-data"]')?.dataset.userid;
+    if (!id) return { text: lt('Sign in to Roblox first.') };
+    const [mine, theirs] = await Promise.all([playerReply(id, true), playerReply(q, false)]);
+    const a = (mine.cards || [])[0];
+    const b = (theirs.cards || [])[0];
+    if (!b || !b.known || b.hidden) return theirs;
+    if (!a || !a.known || a.hidden) return mine;
+    if (a.id === b.id) return { text: lt('You can’t battle yourself. You’d both lose.') };
+    const won = a.usd >= b.usd;
+    return { text: won ? any([lt('You win. Be nice about it.'), lt('Not even close to a fair fight.')]) : any([lt('They win. We don’t talk about this one.'), lt('You lost, but you lost with style.')]), cards: [{ type: 'battle', a, b }], chips: [{ label: lt('My Rank'), act: 'say', value: '/me' }], won };
+  }
+
+  function ask(label, job) {
+    push('me', { text: label });
+    render();
+    save();
+    sayChain = sayChain.then(async () => {
+      const since = Date.now();
+      typing = true;
+      render();
+      const reply = await job().catch(() => [{ text: lt('Something went wrong on my end. Try that again in a moment.') }]);
+      typing = false;
+      await sayNow(reply, since);
+    }).catch(() => {});
+    return sayChain;
+  }
+
+  function party() {
+    if (!shell || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = el('div', 'routility-bot-party');
+    box.setAttribute('aria-hidden', 'true');
+    for (let n = 0; n < 36; n++) {
+      const p = el('span');
+      p.style.cssText = `left:${Math.random() * 100}%;background:hsl(${Math.floor(Math.random() * 360)} 90% 62%);animation-delay:${(Math.random() * 0.35).toFixed(2)}s;--x:${Math.floor(Math.random() * 80 - 40)}px;--r:${Math.floor(Math.random() * 720 - 360)}deg`;
+      box.appendChild(p);
+    }
+    shell.appendChild(box);
+    setTimeout(() => box.remove(), 2400);
   }
 
   function calcLink(give, get) {
@@ -454,8 +659,9 @@
   const HOME_CHIPS = [
     { label: '/value', act: 'fill', value: '/value ' },
     { label: '/trade', act: 'fill', value: '/trade ' },
-    { label: '/player', act: 'fill', value: '/player ' },
+    { label: '/battle', act: 'fill', value: '/battle ' },
     { label: '/me', act: 'say', value: '/me' },
+    { label: '/play', act: 'say', value: '/play' },
     { label: '/help', act: 'say', value: '/help' },
   ];
 
@@ -474,6 +680,13 @@
       { text: me() ? lt('Hey {name}! I’m the RoUtility bot. I live here in your chat.', { name: me() }) : lt('Hey! I’m the RoUtility bot. I live here in your chat.') },
       intro(),
     ];
+  }
+
+  function tellNews() {
+    if (state.news) return;
+    state.news = true;
+    save();
+    if (state.msgs.length) botSay([{ text: lt('I got rebuilt! Limiteds show up in 3D, trades go on a scale, and you can drag any limited or player from Roblox straight into this chat. Try one:'), chips: [{ label: '/value valk', act: 'say', value: '/value valk' }, { label: lt('My Rank'), act: 'say', value: '/me' }, { label: '/mystery', act: 'say', value: '/mystery' }, { label: '/help', act: 'say', value: '/help' }] }]);
   }
 
   function listOf(names) {
@@ -524,8 +737,10 @@
       await wait(since ? Math.max(0, 250 - (Date.now() - since)) : Math.min(1400, 650 + (m.text || '').length * 7 + (m.cards || []).length * 250));
       typing = false;
       const last = state.msgs[state.msgs.length - 1];
-      if (last && last.from === 'bot' && last.text === m.text && Date.now() - last.t < 30000) { render(); continue; }
-      push('bot', m);
+      if (last && last.from === 'bot' && m.text && !m.cards && last.text === m.text && Date.now() - last.t < 30000) { render(); continue; }
+      const { won, ...msg } = m;
+      push('bot', msg);
+      if (won) party();
       if (!state.open || state.collapsed) state.unread = true;
       render();
     }
@@ -674,7 +889,7 @@
     const names = el('span', 'flex min-width-0 grow-1 flex-col');
     const titleRow = el('span', 'flex min-width-0 items-center gap-xsmall shrink-0');
     titleRow.appendChild(el('span', 'react-chat-dialog-title min-width-0 grow-1 text-title-medium content-emphasis text-truncate-end', NAME));
-    names.append(titleRow, el('span', 'text-caption-small content-muted shrink-0 routility-bot-sub', lt('Values, trades and help')));
+    names.append(titleRow, el('span', 'text-caption-small content-muted shrink-0 routility-bot-sub', lt('Values, trades and games')));
     main.append(wrap, names);
     const actions = el('div', 'react-chat-dialog-header-actions flex shrink-0 items-center gap-xsmall');
     actions.append(
@@ -737,14 +952,16 @@
       const cm = v.match(/^\/(\S*)$/);
       if (cm) {
         const q = cm[1].toLowerCase();
-        picks = COMMANDS.filter(c => c.name.startsWith(q) || (q && c.alias.some(a => a.startsWith(q))));
+        picks = COMMANDS.filter(c => !c.hidden).filter(c => c.name.startsWith(q) || (q && c.alias.some(a => a.startsWith(q))));
         mode = picks.length ? 'cmd' : '';
         for (const c of picks) {
           const b = el('button', 'routility-bot-suggest-item routility-bot-cmd');
           b.type = 'button';
           const top = el('span', 'routility-bot-cmd-top');
           top.append(el('span', 'text-caption-medium content-emphasis routility-bot-cmd-name', '/' + c.name), el('span', 'text-caption-small content-muted', argText(c)));
-          b.append(top, el('span', 'text-caption-small content-muted text-truncate-end routility-bot-cmd-desc', lt(c.desc)));
+          const words = el('span', 'routility-bot-cmd-words');
+          words.append(top, el('span', 'text-caption-small content-muted text-truncate-end routility-bot-cmd-desc', lt(c.desc)));
+          b.append(cmdIcon(c), words);
           b.addEventListener('mousedown', (e) => { e.preventDefault(); accept(c); });
           sug.appendChild(b);
         }
@@ -792,7 +1009,8 @@
         userSay(v);
       }
     });
-    box.append(sug, ta);
+    box.append(sug, el('div', 'routility-bot-here'), ta);
+    dropZone(s);
     foot.appendChild(box);
     s.append(head, scroll, foot);
     return s;
@@ -816,7 +1034,7 @@
       col.appendChild(line);
     }
     for (const c of m.cards || []) {
-      const node = card(c);
+      const node = card(c, m);
       if (node) col.appendChild(node);
     }
     if (m.chips && m.chips.length) {
@@ -845,6 +1063,7 @@
       ta.dispatchEvent(new Event('input'));
       return;
     }
+    if (c.act === 'trade') { ask(c.label, async () => { await loadItems(); return [tradeReply(sideOf(c.give), sideOf(c.get))]; }); return; }
     if (c.act === 'say') userSay(c.value);
     else if (c.act === 'url') {
       const u = new URL(c.value, location.origin);
@@ -853,13 +1072,272 @@
     }
   }
 
-  function stat(label, value, icon) {
-    const s = el('div', 'routility-bot-stat');
-    const v = el('span', 'text-label-medium content-emphasis routility-bot-stat-v');
-    if (icon) v.appendChild(el('span', icon === 'value' ? 'routility-pill-ic routility-pill-ic-logo routility-bot-stat-ic' : 'routility-val-icon routility-bot-stat-ic'));
-    v.appendChild(document.createTextNode(value));
-    s.append(el('span', 'text-caption-small content-muted', label), v);
-    return s;
+  function cmdIcon(c) {
+    const box = el('span', 'routility-bot-cmd-icon');
+    box.appendChild(el('span', 'icon icon-regular-' + c.icon));
+    return box;
+  }
+
+  function hereNow() {
+    const path = RoUtilityPath();
+    const item = (path.match(/^\/catalog\/(\d+)/) || [])[1];
+    if (item && items) {
+      const i = itemById(item);
+      if (i) return { key: 'i' + item, label: lt('Look up {name}', { name: i.name }), go: () => userSay('/value ' + i.name) };
+    }
+    const user = (path.match(/^\/users\/(\d+)\/profile/) || [])[1];
+    const mine = document.querySelector('meta[name="user-data"]')?.dataset.userid;
+    if (user && user !== mine) return { key: 'u' + user, label: lt('Look up this player'), go: () => ask(lt('Look up this player'), async () => [await playerReply(user, false)]) };
+    return null;
+  }
+
+  function placeHere() {
+    const box = shell.querySelector('.routility-bot-here');
+    if (!items && /^\/catalog\/\d/.test(RoUtilityPath()) && !placeHere.asked) { placeHere.asked = true; loadItems().then(render); }
+    const h = hereNow();
+    const key = h ? h.key : '';
+    if ((box.dataset.key || '') === key) return;
+    box.dataset.key = key;
+    box.textContent = '';
+    if (!h) return;
+    const b = el('button', 'routility-bot-here-btn text-caption-medium');
+    b.type = 'button';
+    b.append(el('span', 'icon icon-regular-magnifying-glass'), el('span', 'text-truncate-end', h.label));
+    b.addEventListener('click', h.go);
+    box.appendChild(b);
+  }
+
+  const LINK = /\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(catalog|bundles|users)\/(\d+)/i;
+  const dragged = { link: '' };
+
+  document.addEventListener('dragstart', (e) => {
+    const a = e.target && e.target.closest && e.target.closest('a[href]');
+    const near = a || (e.target.closest && e.target.closest('li, .item-card, .list-item')?.querySelector('a[href*="/catalog/"], a[href*="/bundles/"], a[href*="/users/"]'));
+    const m = near && LINK.exec(near.getAttribute('href') || '');
+    dragged.link = m ? m[0] : '';
+    if (m && shell && !state.collapsed && !(shell.contains(e.target))) shell.classList.add('routility-bot-ready');
+  }, true);
+  document.addEventListener('dragend', () => { dragged.link = ''; shell?.classList.remove('routility-bot-ready', 'routility-bot-over'); }, true);
+
+  function dropZone(s) {
+    const zone = el('div', 'routility-bot-drop');
+    const spot = (name, icon, label) => {
+      const d = el('div', 'routility-bot-spot routility-bot-spot-' + name);
+      d.append(el('span', 'icon icon-regular-' + icon), el('span', 'text-label-medium', label));
+      d.addEventListener('dragenter', () => { d.classList.add('routility-bot-spot-on'); });
+      d.addEventListener('dragover', () => { d.classList.add('routility-bot-spot-on'); });
+      d.addEventListener('dragleave', () => { d.classList.remove('routility-bot-spot-on'); });
+      d.addEventListener('drop', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        d.classList.remove('routility-bot-spot-on');
+        s.classList.remove('routility-bot-ready', 'routility-bot-over');
+        const m = LINK.exec(dragged.link) || LINK.exec(e.dataTransfer.getData('text/uri-list') || e.dataTransfer.getData('text/plain') || '');
+        dragged.link = '';
+        if (m) dropped(name, m[1].toLowerCase(), m[2]);
+      });
+      return d;
+    };
+    const row = el('div', 'routility-bot-spots');
+    row.append(spot('give', 'backpack', lt('I Give')), spot('get', 'gift-card', lt('I Get')));
+    zone.append(spot('look', 'magnifying-glass', lt('Look It Up')), row);
+    s.appendChild(zone);
+    s.addEventListener('dragover', (e) => {
+      if (!s.classList.contains('routility-bot-ready')) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'copy';
+    });
+  }
+
+  async function dropped(where, kind, id) {
+    if (kind === 'users') { ask(lt('Look up this player'), async () => [await playerReply(id, false)]); return; }
+    if (!items) await loadItems();
+    const i = kind === 'bundles' ? (items || []).find(x => String(x.bundleId) === id) : itemById(id);
+    if (!i) { botSay([{ text: lt('This item doesn’t have a RoUtility value. Values are only for limiteds.') }], Date.now()); return; }
+    if (where === 'look') { userSay('/value ' + i.name); return; }
+    const last = state.msgs[state.msgs.length - 1];
+    const open = last && last.from === 'bot' && last.cards && last.cards[0] && last.cards[0].type === 'trade' && last.cards[0].build ? last : null;
+    const c = open ? open.cards[0] : { type: 'trade', build: true, give: [], get: [], giveRobux: 0, getRobux: 0 };
+    c.was = c.tilt || 0;
+    if (c[where].length < 4) c[where] = [...c[where], i.id];
+    const give = sideOf({ ids: c.give, robux: c.giveRobux });
+    const get = sideOf({ ids: c.get, robux: c.getRobux });
+    const full = c.give.length && c.get.length;
+    const text = full ? tradeReply(give, get).text : lt('Got it. Now drop something on the other side.');
+    const chips = full ? tradeReply(give, get).chips : undefined;
+    if (!open) { botSay([{ text, cards: [c], chips }], Date.now()); return; }
+    Object.assign(open, { text, chips, t: Date.now() });
+    redraw(open);
+    save();
+  }
+
+  const DAY = 86400;
+  const live = (m) => !!m && Date.now() - m.t < 4000 && !calm.matches;
+
+  function countUp(node, value, format, go) {
+    node.textContent = format(value);
+    if (!go || !value) return node;
+    const t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, Math.max(0, (now - t0) / 900));
+      node.textContent = format(k === 1 ? value : value * (1 - Math.pow(1 - k, 4)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    node.textContent = format(0);
+    requestAnimationFrame(step);
+    return node;
+  }
+
+  let stageJob = null;
+  function stage(i, m, opts = {}) {
+    const box = el('div', 'routility-bot-stage routility-bot-tier-' + tierOf(i.usd || 0) + (opts.dark ? ' routility-bot-dark' : ''));
+    const pic = el('img', 'routility-bot-stage-pic');
+    pic.src = i.thumb || '';
+    pic.alt = '';
+    pic.draggable = false;
+    const canvas = el('canvas', 'routility-bot-stage-3d');
+    canvas.setAttribute('aria-hidden', 'true');
+    box.append(el('span', 'routility-bot-ring'), pic, canvas);
+    let on = false;
+    const load = () => {
+      if (on) return;
+      on = true;
+      stageJob = stageJob || import(chrome.runtime.getURL('src/preview/stage.js'));
+      stageJob.then(x => x.mount(canvas, {
+        item: { id: String(i.id), bundle: i.bundleId ? String(i.bundleId) : '', thumb: '' },
+        color: getComputedStyle(box).getPropertyValue('--tier').trim(),
+        load: itemModel,
+        onReady: () => box.classList.add('routility-bot-stage-on'),
+      })).catch(() => { stageJob = null; });
+    };
+    if (m && m.t > BORN) load();
+    else box.addEventListener('pointerenter', load, { once: true });
+    return box;
+  }
+
+  function line(label, node) {
+    const row = el('div', 'routility-bot-line');
+    row.append(el('span', 'text-caption-medium content-muted', label), node);
+    return row;
+  }
+
+  function moneyLines(box, d, m) {
+    const show = window.RoUtilityUI.shows('Bot');
+    const go = live(m);
+    if (show.value && d.value > 0) {
+      const v = el('span', 'routility-bot-money routility-bot-money-value');
+      v.append(el('span', 'routility-val-icon'), countUp(el('span'), d.value, n => formatNumber(Math.round(n)), go));
+      box.appendChild(line(lt('Value'), v));
+    }
+    box.appendChild(line(lt('Price'), d.usd ? countUp(el('span', 'routility-bot-money routility-bot-money-usd'), d.usd, n => '~' + formatUSD(n), go) : el('span', 'routility-bot-money', '-')));
+    if (d.rap) {
+      const v = el('span', 'routility-bot-money');
+      v.append(el('span', 'icon-robux-16x16'), document.createTextNode(formatNumber(Math.round(d.rap))));
+      box.appendChild(line('RAP', v));
+    }
+  }
+
+  function fan(c, m) {
+    const box = el('div', 'routility-bot-fan');
+    const draw = () => {
+      const top = (c.top || []).map(itemById).filter(Boolean);
+      box.textContent = '';
+      box.hidden = !top.length;
+      top.forEach((i, n) => {
+        const t = thumb(i, 46);
+        t.style.setProperty('--n', n - (top.length - 1) / 2);
+        window.RoUtilityUI.itemTip(t, { name: i.name, usd: Number(i.usd) || 0, rap: Number(i.rap) || 0 });
+        box.appendChild(t);
+      });
+    };
+    draw();
+    if (!c.top && m && m.t > BORN) {
+      box.hidden = false;
+      for (let n = 0; n < 5; n++) { const t = thumb(null, 46); t.classList.add('routility-bot-spark-loading'); t.style.setProperty('--n', n - 2); box.appendChild(t); }
+      Promise.all([items || loadItems(), collectibles(c.id, { pages: 15 })]).then(([, inv]) => {
+        const find = catalogFor(items);
+        const seen = new Map();
+        for (const x of (inv && inv.items) || []) { const i = find(x); if (i) seen.set(String(i.id), i); }
+        c.top = [...seen.values()].sort((x, y) => (y.usd || 0) - (x.usd || 0)).slice(0, 5).map(i => i.id);
+        draw();
+        save();
+      }).catch(() => { c.top = []; draw(); });
+    }
+    return box;
+  }
+
+  function headPic(c, size) {
+    const pic = el('span', 'routility-bot-thumb routility-bot-head');
+    pic.style.width = pic.style.height = size + 'px';
+    if (c.head) { const img = el('img'); img.src = c.head; img.alt = ''; pic.appendChild(img); }
+    return pic;
+  }
+
+  function fight(left, right, rounds, m) {
+    const box = el('div', 'routility-bot-card routility-bot-fight' + (live(m) ? ' routility-bot-live' : ''));
+    const top = el('div', 'routility-bot-corners');
+    let a = 0;
+    let b = 0;
+    const list = el('div', 'routility-bot-rounds');
+    rounds.filter(x => x.a || x.b).forEach((x, n) => {
+      const win = x.a === x.b ? 0 : (x.a > x.b) !== !!x.low ? -1 : 1;
+      if (win < 0) a++;
+      if (win > 0) b++;
+      const max = Math.max(x.a, x.b) || 1;
+      const row = el('div', 'routility-bot-round');
+      row.style.setProperty('--n', n);
+      const head = el('div', 'routility-bot-round-head');
+      head.append(el('span', 'text-caption-medium ' + (win < 0 ? 'routility-bot-won' : 'content-muted'), x.text(x.a)), el('span', 'text-caption-small content-muted', x.label), el('span', 'text-caption-medium ' + (win > 0 ? 'routility-bot-won' : 'content-muted'), x.text(x.b)));
+      const bars = el('div', 'routility-bot-vs-bars');
+      for (const [v, side] of [[x.a, -1], [x.b, 1]]) {
+        const bar = el('span', win === side ? 'routility-bot-vs-win' : '');
+        const inner = el('span');
+        inner.style.width = Math.max(4, v / max * 100) + '%';
+        bar.appendChild(inner);
+        bars.appendChild(bar);
+      }
+      row.append(head, bars);
+      list.appendChild(row);
+    });
+    left.classList.toggle('routility-bot-champ', a > b);
+    right.classList.toggle('routility-bot-champ', b > a);
+    top.append(left, el('span', 'routility-bot-vs text-title-medium', 'VS'), right);
+    box.append(top, list);
+    return box;
+  }
+
+  function corner(href, pic, name) {
+    const x = el('a', 'routility-bot-corner');
+    x.href = href;
+    x.draggable = false;
+    x.append(pic, el('span', 'text-caption-medium content-emphasis routility-bot-item-name', name));
+    return x;
+  }
+
+  function scale(c, m, give, get, pct) {
+    const lean = !give && !get ? 0 : !give ? 14 : !get ? -14 : Math.max(-14, Math.min(14, pct * 0.35));
+    const from = c.build && Number.isFinite(c.was) ? c.was : 0;
+    c.tilt = lean;
+    const box = el('div', 'routility-bot-scale');
+    const go = live(m);
+    box.style.setProperty('--lean', (go ? from : lean) + 'deg');
+    const pan = (ids, robux, cls) => {
+      const p = el('div', 'routility-bot-pan ' + cls);
+      const pile = el('div', 'routility-bot-pile');
+      for (const i of ids.map(itemById).filter(Boolean).slice(0, 4)) {
+        const t = thumb(i, ids.length + (robux ? 1 : 0) > 2 ? 34 : ids.length + (robux ? 1 : 0) > 1 ? 36 : 48);
+        window.RoUtilityUI.itemTip(t, { name: i.name, usd: Number(i.usd) || 0, rap: Number(i.rap) || 0 });
+        pile.appendChild(t);
+      }
+      if (robux) { const t = el('span', 'routility-bot-thumb routility-bot-bux'); t.appendChild(el('span', 'icon-robux-16x16')); t.dataset.rtTip = 'R$ ' + formatNumber(robux); pile.appendChild(t); }
+      p.append(pile, el('span', 'routility-bot-plate'));
+      return p;
+    };
+    const beam = el('div', 'routility-bot-beam');
+    beam.append(pan(c.give || [], c.giveRobux, 'routility-bot-pan-l'), pan(c.get || [], c.getRobux, 'routility-bot-pan-r'));
+    box.append(beam, el('span', 'routility-bot-post'));
+    if (go) requestAnimationFrame(() => requestAnimationFrame(() => box.style.setProperty('--lean', lean + 'deg')));
+    return box;
   }
 
   function short(n) {
@@ -884,53 +1362,237 @@
     return box;
   }
 
-  function card(c) {
+  function gameButton(cls, m, c, id) {
+    const b = el('button', cls);
+    b.type = 'button';
+    b.disabled = !!c.pick;
+    if (c.pick) {
+      if (String(id) === c.right) b.classList.add('routility-bot-right');
+      else if (String(id) === c.pick) b.classList.add('routility-bot-wrong');
+    }
+    b.addEventListener('click', () => answer(m, c, id));
+    return b;
+  }
+
+  function streakLine(c) {
+    const row = el('div', 'routility-bot-streak text-caption-small content-muted');
+    row.append(el('span', null, lt('Streak: {n}', { n: c.streak })), el('span', null, lt('Best: {n}', { n: state.best[c.type] || 0 })));
+    return row;
+  }
+
+  function listRow(i, n, pushed) {
+    const row = el('a', 'routility-bot-rank');
+    row.href = `/catalog/${i.id}`;
+    const name = el('span', 'routility-bot-rank-name');
+    const base = Number(i.value) || 0;
+    const over = pushed && base && i.rap > base ? Math.round((i.rap / base - 1) * 100) : 0;
+    name.append(el('span', 'text-label-medium content-emphasis text-truncate-end', i.name), el('span', 'text-caption-small content-muted', pushed ? 'RAP ' + short1(i.rap) : i.usd ? shortUSD(i.usd) : 'R$ ' + formatNumber(i.rap)));
+    row.append(el('span', 'text-caption-medium content-muted routility-bot-rank-n', String(n)), thumb(i, 30), name);
+    if (over) row.appendChild(el('span', 'text-caption-small routility-bot-over-pct', pctText(over)));
+    return row;
+  }
+
+  const short1 = (n) => (n >= 1e4 ? short(n) : formatNumber(Math.round(n)));
+
+  function card(c, m) {
+    if (c.type === 'duel') {
+      const pair = c.ids.map(itemById);
+      if (!pair.every(Boolean)) return null;
+      const box = el('div', 'routility-bot-card');
+      const row = el('div', 'routility-bot-duel');
+      for (const i of pair) {
+        const b = gameButton('routility-bot-pick', m, c, i.id);
+        b.append(thumb(i, 72), el('span', 'text-caption-medium content-emphasis routility-bot-item-name', i.name), el('span', 'text-label-medium content-emphasis', c.pick ? shortUSD(i.usd) : '$ ?'));
+        row.appendChild(b);
+      }
+      box.append(row, streakLine(c));
+      return box;
+    }
+    if (c.type === 'shadow') {
+      const it = itemById(c.id);
+      const all = c.ids.map(itemById);
+      if (!it || !all.every(Boolean)) return null;
+      const box = el('div', 'routility-bot-card');
+      const pic = stage(it, m, { dark: !c.pick });
+      const opts = el('div', 'routility-bot-options');
+      for (const i of all) {
+        const b = gameButton('routility-bot-option text-caption-medium content-emphasis', m, c, i.id);
+        b.textContent = i.name;
+        opts.appendChild(b);
+      }
+      box.append(pic, opts, streakLine(c));
+      return box;
+    }
+    if (c.type === 'menu') {
+      const box = el('div', 'routility-bot-card routility-bot-menu');
+      for (const x of COMMANDS.filter(k => k.icon && k.name !== 'help')) {
+        const b = el('button', 'routility-bot-tile');
+        b.type = 'button';
+        const head = el('span', 'routility-bot-tile-head');
+        head.append(cmdIcon(x), el('span', 'text-label-medium content-emphasis', '/' + x.name));
+        b.append(head, el('span', 'text-caption-small content-muted', lt(x.desc)));
+        b.addEventListener('click', () => chip(fill(x)));
+        box.appendChild(b);
+      }
+      return box;
+    }
+    if (c.type === 'ball') {
+      const b = el('button', 'routility-bot-ball' + (live(m) ? ' routility-bot-shake' : ''));
+      b.type = 'button';
+      b.dataset.rtTip = lt('Shake Again');
+      const face = el('span', 'routility-bot-ball-face');
+      face.appendChild(el('span', null, lt(BALL[c.n] || BALL[0])));
+      b.appendChild(face);
+      b.addEventListener('click', () => {
+        c.n = roll(BALL.length, c.n);
+        b.classList.remove('routility-bot-shake');
+        void b.offsetWidth;
+        b.classList.add('routility-bot-shake');
+        setTimeout(() => { face.firstChild.textContent = lt(BALL[c.n]); }, calm.matches ? 0 : 450);
+        save();
+      });
+      return b;
+    }
+    if (c.type === 'coin') {
+      const b = el('button', 'routility-bot-toss');
+      b.type = 'button';
+      b.dataset.rtTip = lt('Flip Again');
+      const coin = el('span', 'routility-bot-coin');
+      const face = (src, cls) => { const f = el('span', cls); const img = el('img'); img.src = src; img.alt = ''; f.appendChild(img); return f; };
+      coin.append(face(AVATAR, 'routility-bot-heads'), face(chrome.runtime.getURL('assets/icons/logo.png'), 'routility-bot-tails'));
+      const label = el('span', 'text-title-medium content-emphasis');
+      const land = (turns) => {
+        coin.style.setProperty('--turn', (turns * 360 + (c.side ? 180 : 0)) + 'deg');
+        const say = () => { label.textContent = c.side ? lt('Tails!') : lt('Heads!'); };
+        if (turns === 0 || calm.matches) { say(); return; }
+        label.textContent = '';
+        setTimeout(say, 1100);
+      };
+      let turns = 0;
+      if (live(m)) requestAnimationFrame(() => requestAnimationFrame(() => land(turns += 5)));
+      else land(0);
+      b.addEventListener('click', () => { c.side = roll(2); land(turns += 5); save(); });
+      b.append(coin, label);
+      return b;
+    }
+    if (c.type === 'mystery') {
+      const i = itemById(c.id);
+      if (!i) return null;
+      const b = el('button', 'routility-bot-card routility-bot-mystery');
+      b.type = 'button';
+      b.append(stage(i, m, { dark: true }), el('span', 'text-title-medium content-emphasis', '? ? ?'), el('span', 'routility-bot-chip routility-bot-chip-primary text-caption-medium', lt('Reveal')));
+      b.addEventListener('click', () => {
+        c.type = 'item';
+        c.opened = true;
+        Object.assign(m, { text: valueLine(i), t: Date.now(), chips: [{ label: lt('Another One'), act: 'say', value: '/mystery' }] });
+        redraw(m);
+        save();
+        if (tierOf(i.usd) >= 3) party();
+      });
+      return b;
+    }
+    if (c.type === 'versus') {
+      const [x, y] = c.ids.map(itemById);
+      if (!x || !y) return null;
+      const show = window.RoUtilityUI.shows('Bot');
+      const grade = i => ['Terrible', 'Low', 'Normal', 'High', 'Amazing'].indexOf((i.demand || '').split(' ')[0]) + 1;
+      const names = [LT('Terrible'), LT('Low'), LT('Normal'), LT('High'), LT('Amazing')];
+      return fight(corner('/catalog/' + x.id, thumb(x, 64), x.name), corner('/catalog/' + y.id, thumb(y, 64), y.name), [
+        { label: lt('Price'), a: x.usd || 0, b: y.usd || 0, text: shortUSD },
+        ...(show.value && x.value && y.value ? [{ label: lt('Value'), a: x.value, b: y.value, text: short1 }] : []),
+        { label: 'RAP', a: x.rap || 0, b: y.rap || 0, text: short1 },
+        ...(grade(x) && grade(y) ? [{ label: lt('Demand'), a: grade(x), b: grade(y), text: n => lt(names[n - 1]) }] : []),
+        ...(x.copies && y.copies ? [{ label: lt('Copies'), a: x.copies, b: y.copies, low: true, text: n => formatNumber(n) }] : []),
+      ], m);
+    }
+    if (c.type === 'battle') {
+      return fight(corner(`/users/${c.a.id}/profile`, headPic(c.a, 56), c.a.display || c.a.name), corner(`/users/${c.b.id}/profile`, headPic(c.b, 56), c.b.display || c.b.name), [
+        { label: lt('Price'), a: c.a.usd, b: c.b.usd, text: shortUSD },
+        { label: 'RAP', a: c.a.rap, b: c.b.rap, text: short1 },
+        { label: lt('Limiteds'), a: c.a.count, b: c.b.count, text: n => formatNumber(n) },
+      ], m);
+    }
+    if (c.type === 'podium') {
+      const all = (c.ids || []).map(itemById).filter(Boolean);
+      const box = el('div', 'routility-bot-card routility-bot-list-card' + (live(m) ? ' routility-bot-live' : ''));
+      const steps = el('div', 'routility-bot-podium');
+      for (const n of [1, 0, 2]) {
+        const i = all[n];
+        if (!i) continue;
+        const x = el('a', 'routility-bot-step routility-bot-step-' + (n + 1));
+        x.href = `/catalog/${i.id}`;
+        x.append(thumb(i, n ? 50 : 62), el('span', 'text-caption-small content-emphasis routility-bot-item-name', i.name));
+        const block = el('span', 'routility-bot-block');
+        block.append(el('span', 'text-title-medium', String(n + 1)), el('span', 'text-caption-small', shortUSD(i.usd)));
+        x.appendChild(block);
+        steps.appendChild(x);
+      }
+      box.appendChild(steps);
+      all.slice(3).forEach((i, n) => box.appendChild(listRow(i, n + 4)));
+      return box;
+    }
     if (c.type === 'item') {
       const i = itemById(c.id);
       if (!i) return null;
-      const a = el('a', 'routility-bot-card routility-bot-item');
-      a.href = `/catalog/${i.id}`;
-      const top = el('div', 'routility-bot-item-top');
-      const names = el('div', 'routility-bot-item-names');
-      names.append(el('span', 'text-label-medium content-emphasis routility-bot-item-name', i.name));
-      const tags = [i.demand && lt('{demand} demand', { demand: lt(i.demand) }), i.projected && lt('Projected'), i.rare && lt('Rare')].filter(Boolean);
-      if (tags.length) names.append(el('span', 'text-caption-small content-muted', tags.join(', ')));
-      top.append(thumb(i, 40), names);
-      const stats = el('div', 'routility-bot-stats');
-      stats.append(stat(lt('Price'), i.usd ? shortUSD(i.usd) : '-'), ...(window.RoUtilityUI.shows('Bot').value && Number(i.value) > 0 ? [stat(lt('Value'), i.value >= 1e5 ? short(i.value) : formatNumber(i.value), 'value')] : []), stat('RAP', i.rap ? (i.rap >= 1e5 ? short(i.rap) : formatNumber(i.rap)) : '-', i.rap ? 'rap' : ''));
-      a.append(top, stats);
-      if (i.usd) a.appendChild(spark(i.id));
-      return a;
+      const box = el('div', 'routility-bot-card routility-bot-hero routility-bot-tier routility-bot-tier-' + tierOf(i.usd || 0));
+      const top = stage(i, m);
+      const tags = [/^(Terrible|Low|Normal|High|Amazing)\b/.test(i.demand || '') && lt('{demand} demand', { demand: lt(i.demand.split(' ')[0]) }), i.projected && lt('Projected'), i.rare && lt('Rare')].filter(Boolean);
+      if (tags.length) {
+        const row = el('span', 'routility-bot-tags');
+        for (const t of tags) row.appendChild(el('span', 'text-caption-small', t));
+        top.appendChild(row);
+      }
+      if (c.opened && live(m)) top.classList.add('routility-bot-burst');
+      const name = el('a', 'text-title-medium content-emphasis routility-bot-item-name', i.name);
+      name.href = `/catalog/${i.id}`;
+      const lines = el('div', 'routility-bot-lines');
+      moneyLines(lines, { value: Number(i.value) || 0, usd: Number(i.usd) || 0, rap: Number(i.rap) || 0 }, m);
+      box.append(top, name, lines);
+      if (i.usd) box.appendChild(spark(i.id));
+      return box;
     }
     if (c.type === 'player') {
-      const a = el('a', 'routility-bot-card routility-bot-item routility-bot-player');
-      a.href = `/users/${c.id}/profile`;
-      const top = el('div', 'routility-bot-item-top');
-      const pic = el('span', 'routility-bot-thumb routility-bot-head');
-      if (c.head) { const img = el('img'); img.src = c.head; img.alt = ''; pic.appendChild(img); }
+      const n = tierOf(c.usd);
+      const known = c.known && !c.hidden;
+      const box = el('div', 'routility-bot-card routility-bot-player' + (known && c.count ? ' routility-bot-tier routility-bot-tier-' + n : ''));
+      const top = el('a', 'routility-bot-item-top');
+      top.href = `/users/${c.id}/profile`;
       const names = el('div', 'routility-bot-item-names');
       const title = el('span', 'text-label-medium content-emphasis routility-bot-item-name', c.display || c.name);
       if (c.verified && window.RoUtilityUI.verifiedBadge) title.appendChild(window.RoUtilityUI.verifiedBadge());
       names.append(title, el('span', 'text-caption-small content-muted', '@' + c.name));
-      top.append(pic, names);
-      a.appendChild(top);
-      if (c.known && !c.hidden) {
-        const stats = el('div', 'routility-bot-stats routility-bot-stats-3');
-        stats.append(stat(lt('Price'), shortUSD(c.usd)), stat('RAP', c.rap >= 1e4 ? short(c.rap) : formatNumber(c.rap), 'rap'), stat(lt('Limiteds'), formatNumber(c.count)));
-        a.appendChild(stats);
+      top.append(headPic(c, 48), names);
+      box.appendChild(top);
+      if (!known || !c.count) return box;
+      names.appendChild(el('span', 'text-caption-small routility-bot-rankname', lt(RANKS[n][1])));
+      const lines = el('div', 'routility-bot-lines');
+      moneyLines(lines, { usd: c.usd, rap: c.rap }, m);
+      lines.appendChild(line(lt('Limiteds'), el('span', 'routility-bot-money', formatNumber(c.count))));
+      box.append(fan(c, m), lines);
+      if (c.self) {
+        const next = RANKS[n + 1];
+        const bar = el('div', 'routility-bot-bar');
+        const inner = el('span');
+        const fillTo = (next ? Math.max(4, Math.min(100, (c.usd - RANKS[n][0]) / (next[0] - RANKS[n][0]) * 100)) : 100) + '%';
+        inner.style.width = live(m) ? '0%' : fillTo;
+        if (live(m)) setTimeout(() => { inner.style.width = fillTo; }, 60);
+        bar.appendChild(inner);
+        box.append(bar, el('span', 'text-caption-small content-muted', next ? lt('{value} to {rank}', { value: shortUSD(next[0] - c.usd), rank: lt(next[1]) }) : lt('Top rank. Nowhere left to climb.')));
       }
-      return a;
+      const row = el('div', 'routility-bot-feature-row');
+      for (const [key, label, hash] of [['museum', lt('Museum'), 'museum'], ['timeMachine', lt('Time Machine'), 'time-machine']]) {
+        if (settings[key] === false) continue;
+        const go = el('a', 'routility-bot-chip text-caption-medium', label);
+        go.href = `/users/${c.id}/profile#${hash}`;
+        go.addEventListener('click', () => { if (RoUtilityPath().startsWith(`/users/${c.id}/profile`)) setTimeout(() => location.reload(), 0); });
+        row.appendChild(go);
+      }
+      if (row.children.length) box.appendChild(row);
+      return box;
     }
     if (c.type === 'list') {
       const box = el('div', 'routility-bot-card routility-bot-list-card');
-      (c.ids || []).map(itemById).filter(Boolean).forEach((i, n) => {
-        const row = el('a', 'routility-bot-rank');
-        row.href = `/catalog/${i.id}`;
-        const name = el('span', 'routility-bot-rank-name');
-        name.append(el('span', 'text-label-medium content-emphasis text-truncate-end', i.name), el('span', 'text-caption-small content-muted', i.usd ? shortUSD(i.usd) : 'R$ ' + formatNumber(i.rap)));
-        row.append(el('span', 'text-caption-medium content-muted routility-bot-rank-n', String(n + 1)), thumb(i, 30), name);
-        box.appendChild(row);
-      });
+      (c.ids || []).map(itemById).filter(Boolean).forEach((i, n) => box.appendChild(listRow(i, n + 1, c.title === 'Projected')));
       return box;
     }
     if (c.type === 'trade') {
@@ -939,23 +1601,18 @@
       const a = sideTotals({ items: give, robux: c.giveRobux || 0 });
       const b = sideTotals({ items: get, robux: c.getRobux || 0 });
       const pct = a.usd ? Math.round(((b.usd - a.usd) / a.usd) * 1000) / 10 : 0;
-      const box = el('div', 'routility-bot-card routility-bot-trade');
-      const side = (label, list, robux, tot) => {
-        const s = el('div', 'routility-bot-side');
-        const head = el('div', 'routility-bot-side-head');
-        head.append(el('span', 'text-caption-small content-muted', label), el('span', 'text-label-medium content-emphasis', formatUSD(tot.usd)));
-        const pics = el('div', 'routility-bot-pics');
-        for (const i of list.slice(0, 6)) {
-          const t = thumb(i, 30);
-          window.RoUtilityUI.itemTip(t, { name: i.name, usd: Number(i.usd) || 0, rap: Number(i.rap) || 0 });
-          pics.appendChild(t);
-        }
-        if (robux) pics.appendChild(el('span', 'text-caption-small content-default routility-bot-robux', '+ R$ ' + formatNumber(robux)));
-        s.append(head, pics);
-        return s;
-      };
+      const box = el('div', 'routility-bot-card routility-bot-trade' + (live(m) ? ' routility-bot-live' : ''));
+      const both = a.usd > 0 && b.usd > 0;
+      const sums = el('div', 'routility-bot-sums');
+      for (const [label, tot] of [[lt('You Give'), a.usd], [lt('You Get'), b.usd]]) {
+        const x = el('div', 'routility-bot-sum');
+        x.append(el('span', 'text-caption-small content-muted', label), countUp(el('span', 'routility-bot-money routility-bot-money-usd'), tot, n => (n ? '~' + formatUSD(n) : '-'), live(m)));
+        sums.appendChild(x);
+      }
+      box.append(scale(c, m, a.usd, b.usd, pct), sums);
+      if (!both) return box;
       const verdict = el('div', 'routility-bot-verdict text-label-medium ' + (Math.abs(pct) < 3 ? 'routility-bot-even' : pct > 0 ? 'routility-bot-win' : 'routility-bot-loss'), Math.abs(pct) < 3 ? lt('About Even') : pct >= 1000 ? lt('Massive Win') : pct > 0 ? lt('Win {pct}', { pct: pctText(pct) }) : pct <= -90 ? lt('Massive Loss') : lt('Loss {pct}', { pct: pctText(pct) }));
-      box.append(side(lt('You Give'), give, c.giveRobux, a), side(lt('You Get'), get, c.getRobux, b), verdict);
+      box.appendChild(verdict);
       return box;
     }
     if (c.type === 'feature') {
@@ -964,59 +1621,74 @@
       const on = settings[f.key] ?? f.def;
       const box = el('div', 'routility-bot-card routility-bot-feature');
       const head = el('div', 'routility-bot-feature-head');
-      head.append(el('span', 'text-label-medium content-emphasis', lt(f.title)), el('span', 'text-caption-small routility-bot-pill ' + (on ? 'routility-bot-pill-on' : ''), on ? lt('On') : lt('Off')));
-      box.append(head, el('span', 'text-caption-medium content-default routility-bot-feature-desc', lt(f.desc)));
-      const row = el('div', 'routility-bot-feature-row');
-      const want = c.intent === 'off' ? on : c.intent === 'on' ? !on : !on;
-      const toggle = el('button', 'routility-bot-chip text-caption-medium ' + (want ? 'routility-bot-chip-primary' : ''), on ? lt('Turn Off') : lt('Turn On'));
-      toggle.type = 'button';
-      toggle.addEventListener('click', () => setFeature(f, !on));
-      const open = el('button', 'routility-bot-chip text-caption-medium', lt('Settings'));
+      const sw = el('button', 'routility-bot-switch' + (on ? ' routility-bot-switch-on' : ''));
+      sw.type = 'button';
+      sw.setAttribute('role', 'switch');
+      sw.setAttribute('aria-checked', String(!!on));
+      sw.setAttribute('aria-label', lt(f.title));
+      sw.appendChild(el('span'));
+      sw.addEventListener('click', () => { sw.classList.toggle('routility-bot-switch-on', !on); setTimeout(() => setFeature(f, !on), calm.matches ? 0 : 180); });
+      head.append(el('span', 'text-label-medium content-emphasis', lt(f.title)), sw);
+      const open = el('button', 'routility-bot-chip text-caption-medium', f.tabLabel ? lt('Open in {tab}', { tab: lt(f.tabLabel) }) : lt('Open Settings'));
       open.type = 'button';
-      open.dataset.rtTip = f.tabLabel ? lt('Open in {tab}', { tab: lt(f.tabLabel) }) : lt('Open Settings');
       open.addEventListener('click', () => { location.href = '/my/account' + f.hash; });
-      row.append(toggle, open);
-      box.appendChild(row);
+      box.append(head, el('span', 'text-caption-medium content-default routility-bot-feature-desc', lt(f.desc)), open);
       return box;
     }
     return null;
   }
 
+  const SPANS = [[30, LT('30 Days')], [365, LT('1 Year')], [0, LT('All Time')]];
+
   function spark(id) {
     const box = el('div', 'routility-bot-spark routility-bot-spark-loading');
-    const draw = (points) => {
-      box.classList.remove('routility-bot-spark-loading');
-      const cut = Date.now() / 1000 - 30 * 86400;
-      let pts = (points || []).filter(p => p.ts >= cut);
-      if (pts.length < 2) pts = (points || []).slice(-30);
+    let all = [];
+    let span = 0;
+    const draw = () => {
+      box.classList.remove('routility-bot-spark-loading', 'routility-bot-spark-up', 'routility-bot-spark-down', 'routility-bot-spark-flat');
+      const cut = SPANS[span][0] ? Date.now() / 1000 - SPANS[span][0] * DAY : 0;
+      let pts = all.filter(p => p.ts >= cut);
+      if (pts.length < 2) pts = all.slice(-30);
       if (pts.length < 2) { box.remove(); return; }
       const lo = Math.min(...pts.map(p => p.usd));
       const hi = Math.max(...pts.map(p => p.usd));
       const t0 = pts[0].ts;
       const t1 = pts[pts.length - 1].ts;
       const W = 172;
-      const H = 26;
-      const xy = pts.map(p => [((p.ts - t0) / Math.max(1, t1 - t0)) * W, hi === lo ? H / 2 : H - 2 - ((p.usd - lo) / (hi - lo)) * (H - 4)]);
-      const line = xy.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' ');
+      const H = 44;
+      const xy = pts.map(p => [((p.ts - t0) / Math.max(1, t1 - t0)) * W, hi === lo ? H / 2 : H - 3 - ((p.usd - lo) / (hi - lo)) * (H - 6)]);
+      const path = xy.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' ');
       const change = pts[0].usd ? ((pts[pts.length - 1].usd - pts[0].usd) / pts[0].usd) * 100 : 0;
       const dir = Math.abs(change) < 0.5 ? 'flat' : change > 0 ? 'up' : 'down';
       box.classList.add('routility-bot-spark-' + dir);
       const ns = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(ns, 'svg');
-      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      svg.setAttribute('preserveAspectRatio', 'none');
-      const area = document.createElementNS(ns, 'polygon');
-      area.setAttribute('points', `0,${H} ${line} ${W},${H}`);
-      area.setAttribute('class', 'routility-bot-spark-area');
-      const pl = document.createElementNS(ns, 'polyline');
-      pl.setAttribute('points', line);
-      pl.setAttribute('class', 'routility-bot-spark-line');
-      svg.append(area, pl);
+      const make = (tag, attrs) => { const n = document.createElementNS(ns, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+      const svg = make('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+      svg.append(make('polygon', { points: `0,${H} ${path} ${W},${H}`, class: 'routility-bot-spark-area' }), make('polyline', { points: path, class: 'routility-bot-spark-line' }));
+      const plot = el('div', 'routility-bot-plot');
+      const dot = el('span', 'routility-bot-spark-dot');
+      plot.append(svg, dot);
       const label = el('div', 'routility-bot-spark-label');
-      label.append(el('span', 'text-caption-small content-muted', lt('30 Days')), el('span', 'text-caption-small routility-bot-spark-pct', dir === 'flat' ? lt('Steady') : pctText(Math.round(change * 10) / 10)));
-      box.append(label, svg);
+      const left = el('button', 'text-caption-small content-muted routility-bot-span', lt(SPANS[span][1]));
+      left.type = 'button';
+      left.addEventListener('click', () => { span = (span + 1) % SPANS.length; draw(); });
+      const right = el('span', 'text-caption-small routility-bot-spark-pct');
+      const rest = () => { left.textContent = lt(SPANS[span][1]); right.textContent = dir === 'flat' ? lt('Steady') : pctText(Math.round(change * 10) / 10); dot.style.opacity = '0'; };
+      rest();
+      plot.addEventListener('pointermove', (e) => {
+        const r = plot.getBoundingClientRect();
+        const at = t0 + Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * (t1 - t0);
+        let n = 0;
+        pts.forEach((p, k) => { if (Math.abs(p.ts - at) < Math.abs(pts[n].ts - at)) n = k; });
+        dot.style.cssText = `opacity:1;left:${xy[n][0] / W * 100}%;top:${xy[n][1] / H * 100}%`;
+        left.textContent = new Date(pts[n].ts * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        right.textContent = formatUSD(pts[n].usd);
+      });
+      plot.addEventListener('pointerleave', rest);
+      box.replaceChildren(label, plot);
+      label.append(left, right);
     };
-    window.RoUtilityUI.request({ type: 'getHistory', id }, r => r && 'points' in r).then(r => draw((r && r.points) || []));
+    window.RoUtilityUI.request({ type: 'getHistory', id }, r => r && 'points' in r).then((r) => { all = (r && r.points) || []; draw(); });
     return box;
   }
 
@@ -1041,6 +1713,13 @@
   }
 
   const bubbles = new WeakMap();
+
+  function redraw(m) {
+    bubbles.delete(m);
+    const ul = shell && shell.querySelector('.routility-bot-list');
+    if (ul) ul.dataset.sig = '';
+    render();
+  }
 
   function bubbleFor(m, key) {
     const hit = bubbles.get(m);
@@ -1073,9 +1752,10 @@
     shell.classList.toggle('routility-bot-whole', host === win);
     shell.classList.toggle('routility-bot-collapsed', state.collapsed && !win);
     const sub = shell.querySelector('.routility-bot-sub');
-    const subText = typing ? lt('Typing…') : lt('Values, trades and help');
+    const subText = typing ? lt('Typing…') : lt('Values, trades and games');
     if (sub.textContent !== subText) sub.textContent = subText;
     sub.classList.toggle('routility-bot-sub-typing', typing);
+    placeHere();
     shell.querySelector('.react-chat-dialog-header').setAttribute('aria-expanded', String(!state.collapsed));
     const ul = shell.querySelector('.routility-bot-list');
     const lastAt = state.msgs.length ? state.msgs[state.msgs.length - 1].t : 0;
@@ -1105,6 +1785,7 @@
     if (settings.chatBot === false) return;
     Object.assign(state, st[KEY] || {});
     if (!Array.isArray(state.told)) state.told = [];
+    if (!state.best || typeof state.best !== 'object') state.best = {};
     others = Array.isArray(st[OTHERS_KEY]) ? st[OTHERS_KEY] : [];
     const needCards = state.msgs.some(m => m.cards && m.cards.length);
     if (needCards) Promise.all([loadItems(), loadFeatures()]).then(render);
@@ -1119,13 +1800,17 @@
             return;
           }
           state.onboarded = true;
+          state.news = true;
           state.open = true;
           save();
           render();
           botSay(onboard());
         });
       }
-      if (state.onboarded) tellOthers();
+      if (state.onboarded) {
+        tellOthers();
+        if (!onboarding) tellNews();
+      }
     });
     new MutationObserver(tick).observe(document.body || document.documentElement, { childList: true, subtree: true });
     chrome.storage.onChanged.addListener((ch, area) => {
@@ -1136,6 +1821,8 @@
         const v = ch[KEY].newValue;
         if (Array.isArray(v.told)) state.told = [...new Set([...state.told, ...v.told])];
         if (v.onboarded) state.onboarded = true;
+        if (v.news) state.news = true;
+        if (v.best) state.best = { duel: Math.max(state.best.duel || 0, v.best.duel || 0), shadow: Math.max(state.best.shadow || 0, v.best.shadow || 0) };
         const theirs = v.msgs && v.msgs.length ? v.msgs[v.msgs.length - 1].t : 0;
         const ours = state.msgs.length ? state.msgs[state.msgs.length - 1].t : 0;
         if (v.msgs && theirs !== ours && !typing) {
