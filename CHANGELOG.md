@@ -7,6 +7,35 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.7.1 (December 22, 2026)
+
+RoUtility’s settings match Roblox’s new settings page, plus a big round of fixes all over the extension.
+
+**Improved**
+
+```diff
++ Settings: outlined cards, smaller titles and more space, like Roblox’s new settings page, in every theme. The Saved message stays in view, and dropdowns work with the arrow keys.
++ Search: results show as they arrive instead of waiting for the slowest one.
++ Classic Profiles: open without waiting for slow parts, which fill in as they load.
++ Managing friends and badges: removing a lot at once has a Stop button, and a double-click no longer skips the confirmation.
++ Clean Up Trades: overpays based only on RAP are no longer ticked for you.
+```
+
+**Fixed**
+
+```diff
+- Trades: Decline and Cancel on a trade row always act on that trade, even when a new one from the same person comes in.
+- Trades: opening a trade with Robux on their side no longer slows the page down.
+- Wrapped: shows last year through January instead of starting over on January 1.
+- Mass Send: starting a queue no longer adds a blank extra send.
+- Friend requests: a request’s message no longer shows under the wrong person.
+- Spending: saved purchase history no longer misses purchases. It’s read again once after this update, so totals look low until that finishes.
+- Classic Profiles: Place Visits counts every public experience, and saving your About no longer brings the old text back.
+- Creator Hub: the DevEx card no longer shows $0.00 when Roblox doesn’t answer, and the pending sales card stops asking when there are none.
+- 2017 and 2020 themes: friend cards line up in even rows, and My Transactions and community pages have space on the sides.
+- My Transactions: there’s a gap between the Robux icon and your balance.
+```
+
 ## 1.7.0 (December 22, 2026)
 
 Trade ads have a new Special Serials tag for what you’re looking for.
