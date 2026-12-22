@@ -1915,12 +1915,14 @@
   let cleanOn = true;
   let massOn = true;
   let quickOn = true;
+  let dreamOn = true;
   let robuxRate = 0.0038;
   chrome.storage.local.get('routilitySettings', (st) => {
     const s = st.routilitySettings || {};
     cleanOn = s.tradeCleanup !== false;
     massOn = s.massSend !== false;
     quickOn = s.quickTrade !== false;
+    dreamOn = s.dreamItem !== false;
     robuxRate = window.RoUtilityUI.robuxRate(s);
   });
   chrome.storage.onChanged.addListener((c, area) => {
@@ -1929,6 +1931,7 @@
     cleanOn = s.tradeCleanup !== false;
     massOn = s.massSend !== false;
     quickOn = s.quickTrade !== false;
+    dreamOn = s.dreamItem !== false;
     robuxRate = window.RoUtilityUI.robuxRate(s);
     ensureTools();
   });
@@ -1958,7 +1961,13 @@
   const QUICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6 1.4 0 2.7.5 3.7 1.3"/><path d="M15 18h6M18.5 15.5 21 18l-2.5 2.5"/></svg>';
   const DOTS = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>';
   const STATE = 'absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)] group-disabled/interactable:bg-none';
+  const DREAM_URL = 'https://www.roblox.com/dream-item';
   const MASS_URL = 'https://www.roblox.com/mass-send';
+
+  function openDream(e) {
+    if (e && (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1)) window.open(DREAM_URL, '_blank', 'noopener');
+    else location.href = DREAM_URL;
+  }
 
   function openMass(e) {
     if (e && (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1)) window.open(MASS_URL, '_blank', 'noopener');
@@ -1969,6 +1978,7 @@
     return [
       quickOn && { key: 'quick', label: lt('Quick Trade'), icon: QUICK, run: () => window.dispatchEvent(new CustomEvent('routility-quick-trade')) },
       massOn && { key: 'mass', label: lt('Mass Send'), icon: SEND_MANY, run: openMass, middle: true },
+      dreamOn && { key: 'dream', label: lt('Dream Item'), icon: '<span class="icon icon-regular-hand-two-arrows-horizontal"></span>', run: openDream, middle: true },
       cleanOn && { key: 'clean', label: lt('Clean Up Trades'), icon: BROOM, run: openCleanup },
     ].filter(Boolean);
   }

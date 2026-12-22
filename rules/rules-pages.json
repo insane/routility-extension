@@ -83,5 +83,22 @@
         "main_frame"
       ]
     }
+  },
+  {
+    "id": 6,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://www.roblox.com/charts?routility=\\1&\\2\\3"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://www\\.roblox\\.com(?:/(?:ar|de|es|fr|hi|id|it|ja|ko|nl|pl|pt|th|tr|vi))?(/dream-item/?)(?:\\?([^#]*))?(#.*)?$",
+      "isUrlFilterCaseSensitive": true,
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
   }
 ]

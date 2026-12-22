@@ -19,6 +19,7 @@
     { label: LT('Quick Trade'), action: 'routility-quick-trade', icon: 'icon-regular-hand-two-arrows-horizontal', words: 'trade with send open user username link', flag: 'quickTrade' },
     { label: LT('Trade Calculator'), href: '/trades/calculator', icon: 'routility-calc-nav-icon', words: 'value calc', flag: 'tradeCalculator' },
     { label: LT('Trade Ads'), href: '/trade-ads', icon: 'routility-ads-nav-icon', words: 'trading', flag: 'tradeAds' },
+    { label: LT('Dream Item'), href: '/dream-item', icon: 'icon-regular-hand-two-arrows-horizontal', words: 'trade up route goal target limited path', flag: 'dreamItem' },
     { label: LT('Friend History'), href: '/friend-history', icon: 'routility-fh-nav-icon', words: 'unfriended removed added', flag: 'friendHistory' },
     { label: LT('Private Servers'), href: '/private-servers', icon: 'routility-ps-nav-icon', words: 'vip servers', flag: 'privateServers' },
     { label: LT('Forum'), href: '/forum', icon: 'icon-regular-speech-bubble-align-center', words: 'posts', flag: 'forum' },

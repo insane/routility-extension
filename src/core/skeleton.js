@@ -204,10 +204,10 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', settle, { once: true });
     else settle();
   }
-  const routed = RoUtilityPath() === '/charts' && location.search.match(/^\?routility=(\/(?:forum(?:\/[^&]*)?|trades\/calculator\/?|trade-ads\/?|mass-send\/?|friend-history\/?))&?(.*)$/);
+  const routed = RoUtilityPath() === '/charts' && location.search.match(/^\?routility=(\/(?:forum(?:\/[^&]*)?|trades\/calculator\/?|trade-ads\/?|mass-send\/?|dream-item\/?|friend-history\/?))&?(.*)$/);
   if (routed) {
     history.replaceState(history.state, '', routed[1] + (routed[2] ? '?' + routed[2] : '') + location.hash);
-    const titleKey = /^\/forum/.test(routed[1]) ? LT('Forum - Roblox') : /^\/trades/.test(routed[1]) ? LT('Trade Calculator - Roblox') : /^\/friend-history/.test(routed[1]) ? LT('Friend History - Roblox') : /^\/mass-send/.test(routed[1]) ? LT('Mass Send - Roblox') : LT('Trade Ads - Roblox');
+    const titleKey = /^\/forum/.test(routed[1]) ? LT('Forum - Roblox') : /^\/trades/.test(routed[1]) ? LT('Trade Calculator - Roblox') : /^\/friend-history/.test(routed[1]) ? LT('Friend History - Roblox') : /^\/mass-send/.test(routed[1]) ? LT('Mass Send - Roblox') : /^\/dream-item/.test(routed[1]) ? LT('Dream Item - Roblox') : LT('Trade Ads - Roblox');
     root.dataset.rtTitle = lt(titleKey);
     const fixTitle = () => {
       const want = root.dataset.rtTitle;
@@ -444,6 +444,7 @@
   const massPage = /^\/mass-send\/?$/i.test(RoUtilityPath());
   const adsPage = massPage || /^\/trade-ads\/?$/i.test(RoUtilityPath());
   if (adsPage) root.classList.add('routility-ads-page');
+  if (/^\/dream-item\/?$/i.test(RoUtilityPath())) root.classList.add('routility-dream-page');
   const historyPage = /^\/friend-history\/?$/i.test(RoUtilityPath());
   if (historyPage) root.classList.add('routility-fh-page');
   const serversPage = /^\/private-servers\/?$/i.test(RoUtilityPath());

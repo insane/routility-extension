@@ -1077,6 +1077,38 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
 
+  if (msg.type === 'playerDays') {
+    const id = String(msg.id || '');
+    if (!/^\d{1,20}$/.test(id)) { sendResponse(null); return; }
+    getJson(`https://routility.io/web/player-history-dates/${id}`).then(d => {
+      if (!d || !Array.isArray(d.dates)) return sendResponse(null);
+      const days = new Map();
+      for (const x of d.dates) {
+        const ts = Number(x && x.ts);
+        if (!(ts > 0) || !/^\d{4}-\d\d-\d\d$/.test(String(x.date))) continue;
+        const old = days.get(x.date);
+        if (!old || old.ts < ts) days.set(x.date, { date: x.date, ts, value: Number(x.value) || 0, rap: Number(x.rap) || 0, usd: Number(x.usd) || 0 });
+      }
+      sendResponse([...days.values()].sort((a, b) => a.ts - b.ts));
+    });
+    return true;
+  }
+
+  if (msg.type === 'playerDay') {
+    const id = String(msg.id || '');
+    const ts = Number(msg.ts);
+    if (!/^\d{1,20}$/.test(id) || !Number.isInteger(ts) || ts < 1) { sendResponse(null); return; }
+    getJson(`https://routility.io/web/player-history/${id}?ts=${ts}`).then(d => {
+      const then = d && d.then;
+      if (!then || !Array.isArray(then.items)) return sendResponse(null);
+      sendResponse({
+        value: Number(then.value) || 0, rap: Number(then.rap) || 0, usd: Number(then.usd) || 0, partial: !!then.itemsIncomplete,
+        items: then.items.filter(i => i && /^\d+$/.test(String(i.asset_id))).map(i => ({ id: String(i.asset_id), name: String(i.name || ''), value: Number(i.value) || 0, rap: Number(i.rap) || 0, usd: Number(i.usd) || 0, amount: Math.max(1, Number(i.amount) || 1) })),
+      });
+    });
+    return true;
+  }
+
   if (msg.type === 'massOwners') {
     const id = String(msg.id || '');
     const page = Number(msg.page);
@@ -3344,7 +3376,7 @@ chrome.notifications.onButtonClicked.addListener(async (id, index) => {
   if (url) chrome.tabs.create({ url });
 });
 
-const PAGE_RULES = { forum: 1, tradeCalculator: 2, tradeAds: 3, friendHistory: 4, massSend: 5 };
+const PAGE_RULES = { forum: 1, tradeCalculator: 2, tradeAds: 3, friendHistory: 4, massSend: 5, dreamItem: 6 };
 
 function syncRulesets(s) {
   const want = { studio: !!(s && s.studioStatus === true), fun: !!(s && s.fakeBuy === true) };
