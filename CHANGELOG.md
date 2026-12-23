@@ -20,6 +20,20 @@ Plan trades to a limited you want, walk through anyone’s limiteds in 3D, see w
 + RoUtility bot in chat: rebuilt from the ground up. Drag any limited or player from the page into the chat to look them up or build a trade on a scale that tips to the better side. Limiteds spin in 3D, /battle puts you against another player, /me shows your trader rank, and /mystery, /play and /8ball are there for fun.
 ```
 
+**Improved**
+
+```diff
++ Mutual friends and communities on Classic Profiles: always in the same spot, next to the username. Pick another spot or add small pictures under Profiles in RoUtility’s settings.
+```
+
+**Fixed**
+
+```diff
+- Profiles with a private friends list: inventory value, mutual friends and communities, and place visits show again on the regular layout.
+- Protected shield: shows up with the name instead of before it.
+- Limited label on item pages: sits right in the corner in see-through themes.
+```
+
 ## 1.7.1 (December 22, 2026)
 
 RoUtility’s settings match Roblox’s new settings page, plus a big round of fixes all over the extension.
