@@ -705,7 +705,7 @@
       || document.querySelector('.user-profile-header .flex-nowrap.gap-small.flex > a.radius-circle[aria-disabled="true"]:not([href], .routility-injected)');
     const row = link && link.parentElement;
     if (!row) return null;
-    const own = [...row.children].filter(n => n.matches('a[aria-disabled]:not(.routility-injected, .routility-mutual-chip, .routility-groups-chip)'));
+    const own = [...row.children].filter(n => n.matches('a[aria-disabled]:not(.routility-injected, .routility-mutual-chip, .routility-groups-chip, #roproMutualCountNode, [class*="ropro-"])'));
     return { row, following: own[2] || null };
   }
 

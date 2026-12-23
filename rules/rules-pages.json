@@ -26,7 +26,7 @@
       }
     },
     "condition": {
-      "regexFilter": "^https://www\\.roblox\\.com(?:/(?:ar|de|es|fr|hi|id|it|ja|ko|nl|pl|pt|th|tr|vi))?(/trades/calculator/?)(?:\\?([^#]*))?(#.*)?$",
+      "regexFilter": "^https://www\\.roblox\\.com(?:/(?:ar|de|es|fr|hi|id|it|ja|ko|nl|pl|pt|th|tr|vi))?(/trades/calculator/?|/trade-calculator/?)(?:\\?([^#]*))?(#.*)?$",
       "isUrlFilterCaseSensitive": true,
       "resourceTypes": [
         "main_frame"

@@ -4,7 +4,7 @@
   const { el, pageTitle, formatUSD, formatCash, cash, fromCash, formatNumber, shortValue, request, itemValue, valueTag, shows, chunks, robuxPath } = window.RoUtilityUI;
   const showing = shows('Calc');
   const { lt, ltn, LT } = window.RoUtilityI18n;
-  const PATH = /^\/trades\/calculator\/?$/i;
+  const PATH = /^\/(trades\/|trade-)calculator\/?$/i;
   const PER_PAGE = 30;
   const MAX_SLOTS = 12;
   const LOGO = chrome.runtime.getURL('assets/icons/logo.png');
@@ -1577,7 +1577,7 @@
       mine = li.cloneNode(true);
       mine.classList.add('routility-injected', 'routility-calc-nav');
       const a = mine.querySelector('a');
-      a.href = 'https://www.roblox.com/trades/calculator';
+      a.href = 'https://www.roblox.com/trade-calculator';
       a.querySelectorAll('.foundation-web-badge, .foundation-web-status-indicator').forEach(b => (b.closest('span.fill') || b).remove());
       const icon = a.querySelector('.icon');
       if (icon) {

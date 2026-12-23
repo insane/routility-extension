@@ -443,7 +443,7 @@
     }
     if (itemExtras.calc) {
       const a = el('a', 'text-link font-body routility-calc-link', lt('Value it in the Trade Calculator'));
-      a.href = `https://www.roblox.com/trades/calculator#give=i${item.id}`;
+      a.href = `https://www.roblox.com/trade-calculator#give=i${item.id}`;
       rows.push(nativeRow(lt('Trade'), a));
     }
 

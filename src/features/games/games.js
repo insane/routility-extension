@@ -115,7 +115,7 @@
       visits.textContent = formatNumber(g.visits);
     }
     const active = stat('Active');
-    if (active && s.live && typeof g.playing === 'number' && active.textContent !== formatNumber(g.playing)) {
+    if (active && s.live && !active.matches('.ropro-live-stats') && !active.querySelector('.ropro-live-stats') && typeof g.playing === 'number' && active.textContent !== formatNumber(g.playing)) {
       active.textContent = formatNumber(g.playing);
     }
     const counts = [];

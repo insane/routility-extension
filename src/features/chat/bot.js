@@ -642,7 +642,7 @@
   function calcLink(give, get) {
     const side = (x) => [...x.items.map(i => 'i' + i.id), ...(x.robux ? ['r' + x.robux] : [])].join(',');
     const n = Math.min(4, Math.max(give.items.length + (give.robux ? 1 : 0), get.items.length + (get.robux ? 1 : 0), 1));
-    return `/trades/calculator#give=${side(give)}&get=${side(get)}&giveSlots=${Math.max(4, n)}`;
+    return `/trade-calculator#give=${side(give)}&get=${side(get)}&giveSlots=${Math.max(4, n)}`;
   }
 
   function pctText(p) {

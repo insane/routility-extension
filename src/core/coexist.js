@@ -7,6 +7,7 @@
     ['routility-with-btr-profile', '.btr-profile-container'],
     ['routility-with-foreign-friendsown', '.rovalra-friend-ownership-container, .item-connections-social-count'],
     ['routility-with-foreign-rig', '.ropro-avatar-menu .avatar-type-toggle'],
+    ['routility-with-foreign-collapse', '.left-nav .nav-minimise-button, #rovalra-sidebar-collapse-button'],
     ['routility-with-foreign-filter', '#rovalra-fx-container'],
   ];
   const GROUPS = [
@@ -18,9 +19,11 @@
   const SEEN_KEY = 'routilityOtherExtensions';
   const OTHERS = [
     ['BTRoblox', () => root.hasAttribute('btr-loaded') || !!document.getElementById('btr-detect-content')],
-    ['RoValra', () => !!document.querySelector('link[href*="rovalra.com/static/fonts/RoValraIcons"], [data-rovalra-asset], [data-rovalra-sidebar-item], #rovalra-fx-container, .rovalra-friend-ownership-container')],
+    ['RoValra', () => !!document.querySelector('link[href*="rovalra.com/static/fonts/RoValraIcons"], [data-rovalra-asset], [data-rovalra-sidebar-item], #rovalra-fx-container, #rovalra-sidebar-collapse-button, #rovalra-sidebar-layout-button, .rovalra-friend-ownership-container')],
     ['RoSeal', () => root.getAttributeNames().some(n => n.startsWith('data-rosealfe-')) || !!document.querySelector('.roseal-left-nav-item, .roseal-menu-item')],
-    ['RoPro', () => !!document.querySelector('li.ropro-icon, .ropro-avatar-menu')],
+    ['RoPro', () => root.hasAttribute('data-ropro-topbar') || !!document.querySelector('[data-ropro-sidebar-item], .ropro-topbar-button, .ropro-avatar-menu, #mostPlayedContainer')],
+    ['RoGold', () => !!document.querySelector('#rgu-shell, #rgu-header, #rgu-navigation')],
+    ['RoQoL', () => !!document.querySelector('.roqol-sidebar-check, .nav-minimise-button, [class*="roqol-"], [id^="roqol-"]')],
   ];
   let seen = null;
   chrome.storage.local.get(SEEN_KEY, (st) => { seen = new Set(Array.isArray(st[SEEN_KEY]) ? st[SEEN_KEY] : []); });
@@ -39,7 +42,7 @@
   function dedupe() {
     for (const [hostSel, itemSel, labelSel] of GROUPS) {
       for (const host of document.querySelectorAll(hostSel)) {
-        const items = [...host.querySelectorAll(itemSel)];
+        const items = [...host.querySelectorAll(itemSel)].filter(n => !n.matches('.routility-sb-nav, [data-ropro-sidebar-item="sandbox"]'));
         const ours = items.filter(n => n.classList.contains('routility-injected'));
         if (!ours.length) continue;
         const theirs = new Set(items.filter(n => !n.classList.contains('routility-injected') && shown(n)).map(n => label(n, labelSel)).filter(Boolean));
@@ -56,6 +59,7 @@
       const on = !!document.querySelector(sel);
       if (root.classList.contains(cls) !== on) root.classList.toggle(cls, on);
     }
+    if (root.classList.contains('routility-with-foreign-collapse')) root.classList.remove('routility-nav-collapsed');
     dedupe();
     detect();
   }

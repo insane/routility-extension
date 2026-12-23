@@ -399,7 +399,7 @@
       }, 15000);
     });
     p.friends = () => {
-      const box = document.querySelector('.game-home-page-container .friend-carousel-container');
+      const box = document.querySelector('.game-home-page-container .friend-carousel-container:not(#best-friend-list-container)');
       if (!box) return;
       const ours = box.querySelector(':scope > .routility-add-friends');
       const empty = box.querySelector(':scope > .friends-carousel-0-friends');
@@ -648,7 +648,7 @@
 
     const render = () => {
       const list = games.filter(g => settings.notInterested === false || !hidden.includes(g.universeId));
-      const friendsRow = document.querySelector('.game-home-page-container .friend-carousel-container');
+      const friendsRow = document.querySelector('.game-home-page-container .friend-carousel-container:not(#best-friend-list-container)');
       if (loaded && !missed) saveRows('fp', list.length);
       if ((loaded ? !list.length : !expect) || !friendsRow) {
         row?.remove();
@@ -689,7 +689,7 @@
     p.render = render;
     p.place = () => {
       if (!games.length && (loaded || !expect)) return;
-      const friendsRow = document.querySelector('.game-home-page-container .friend-carousel-container');
+      const friendsRow = document.querySelector('.game-home-page-container .friend-carousel-container:not(#best-friend-list-container)');
       if (friendsRow && (!row || !row.isConnected || row.previousElementSibling !== friendsRow)) render();
     };
     p.playing = true;
@@ -721,7 +721,7 @@
     let listSig = '';
     let drawnDay = '';
 
-    const anchor = () => document.getElementById('routility-recently-updated') || document.getElementById('routility-friends-playing') || document.querySelector('.game-home-page-container .friend-carousel-container');
+    const anchor = () => document.getElementById('routility-recently-updated') || document.getElementById('routility-friends-playing') || document.querySelector('.game-home-page-container .friend-carousel-container:not(#best-friend-list-container)');
     const nameOf = (e) => names.get(e.id) || e.display || e.name || '';
     const dur = (mins) => (mins < 60 ? lt('{n}m', { n: mins }) : lt('{h}h {m}m', { h: Math.floor(mins / 60), m: mins % 60 }));
 
@@ -1049,7 +1049,7 @@
       return head;
     };
 
-    const anchor = () => document.getElementById('routility-friends-playing') || document.querySelector('.game-home-page-container .friend-carousel-container');
+    const anchor = () => document.getElementById('routility-friends-playing') || document.querySelector('.game-home-page-container .friend-carousel-container:not(#best-friend-list-container)');
 
     const render = () => {
       const list = games.filter(g => settings.notInterested === false || !hidden.includes(g.universeId));
@@ -1264,7 +1264,7 @@
     const paintBar = () => {
       const l1 = counts(0);
       const l2 = pick.l1 ? counts(1, pick.l1) : [];
-      const host = document.querySelector('#content .filters-container .filter-items-container');
+      const host = document.querySelector('#content .filters-container .filter-items-container:not(.ropro-genre-filters-container, .ropro-genre-filters-container *)');
       if (host) return paintDrops(host, l1, l2);
       const head = document.querySelector('#content .games-list-header');
       if (!head) return;
@@ -1463,6 +1463,7 @@
     sorted.forEach((s, i) => {
       const order = String(i + 1);
       if (s.node.style.order !== order) s.node.style.order = order;
+      if (s.node.dataset.roqolHomeSlot !== undefined) for (const c of s.node.children) if (c.style.order !== order) c.style.order = order;
       if (s.node.dataset.routilitySection !== s.key) s.node.dataset.routilitySection = s.key;
       if (lay.hidden.includes(s.key)) s.node.dataset.routilityHidden = '1';
       else if (s.node.dataset.routilityHidden) delete s.node.dataset.routilityHidden;

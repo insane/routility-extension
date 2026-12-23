@@ -4,7 +4,7 @@
   if (location.hostname !== 'www.roblox.com') return;
   const { lt, LT } = window.RoUtilityI18n;
   const OURS = {
-    calc: { href: '/trades/calculator', label: LT('Trade Calculator'), icon: 'routility-calc-nav-icon', flags: ['tradeCalculator', 'calcNav'], after: 'trade', page: /^\/trades\/calculator\/?$/i },
+    calc: { href: '/trade-calculator', label: LT('Trade Calculator'), icon: 'routility-calc-nav-icon', flags: ['tradeCalculator', 'calcNav'], after: 'trade', page: /^\/(trades\/|trade-)calculator\/?$/i },
     ads: { href: '/trade-ads', label: LT('Trade Ads'), icon: 'routility-ads-nav-icon', flags: ['tradeAds', 'tradeAdsNav'], after: 'calc', page: /^\/trade-ads\/?$/i },
     forum: { href: '/forum', label: LT('Forum'), icon: 'routility-forum-nav-icon', flags: ['forum', 'forumNav'], after: 'communities', page: /^\/forum(\/|$)/i },
     sandbox: { href: '/my/avatar?sandbox', label: LT('Sandbox'), icon: 'routility-sb-nav-icon', flags: ['avatarSandbox'], after: 'avatar', page: /^$/ },
@@ -276,6 +276,7 @@
 
   chrome.storage.local.get(['routilitySettings', 'routilityNavLayout'], (st) => {
     settings = st.routilitySettings || {};
+    rogoldNav();
     layout = st.routilityNavLayout || null;
     new MutationObserver(tick).observe(document.documentElement, { childList: true, subtree: true });
     tick();
@@ -286,4 +287,44 @@
     if (changes.routilityNavLayout) layout = changes.routilityNavLayout.newValue || null;
     if (changes.routilitySettings || changes.routilityNavLayout) tick();
   });
+
+  function rogoldNav() {
+    const host = document.querySelector('#rgu-navigation .rgu-sidebar-content');
+    if (!host || !settings) return;
+    const keys = Object.keys(OURS).filter(k => OURS[k].flags.every(f => settings[f] !== false));
+    let box = host.querySelector(':scope > .routility-rgu-nav');
+    const sig = keys.join('|') + location.pathname + document.documentElement.lang;
+    if (box && box.dataset.sig === sig && host.lastElementChild === box) return;
+    box?.remove();
+    box = node('div', 'routility-injected routility-rgu-nav');
+    box.dataset.sig = sig;
+    for (const k of keys) {
+      const it = OURS[k];
+      const item = node('div', 'rgu-sidebar-item' + (it.page.test(RoUtilityPath()) ? ' rgu-active' : ''));
+      const a = node('a', 'rgu-sidebar-link');
+      a.href = 'https://www.roblox.com' + it.href;
+      a.target = '_self';
+      const icon = node('div', 'rgu-sidebar-icon');
+      icon.append(node('span', 'routility-rgu-icon ' + it.icon));
+      a.append(icon, node('span', 'rgu-sidebar-text', lt(it.label)));
+      item.append(a);
+      box.append(item);
+    }
+    host.append(box);
+  }
+
+  let rogoldQueued = false;
+  const rogoldTick = () => {
+    if (rogoldQueued) return;
+    rogoldQueued = true;
+    setTimeout(() => { rogoldQueued = false; rogoldNav(); }, 300);
+  };
+  const rogoldWait = new MutationObserver(() => {
+    const nav = document.querySelector('#rgu-navigation');
+    if (!nav || nav.dataset.routilityWatch) return;
+    nav.dataset.routilityWatch = '1';
+    new MutationObserver(rogoldTick).observe(nav, { childList: true, subtree: true });
+    rogoldTick();
+  });
+  rogoldWait.observe(document.documentElement, { childList: true, subtree: true });
 })();

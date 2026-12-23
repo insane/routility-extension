@@ -204,10 +204,10 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', settle, { once: true });
     else settle();
   }
-  const routed = RoUtilityPath() === '/charts' && location.search.match(/^\?routility=(\/(?:forum(?:\/[^&]*)?|trades\/calculator\/?|trade-ads\/?|mass-send\/?|dream-item\/?|friend-history\/?))&?(.*)$/);
+  const routed = RoUtilityPath() === '/charts' && location.search.match(/^\?routility=(\/(?:forum(?:\/[^&]*)?|trades\/calculator\/?|trade-calculator\/?|trade-ads\/?|mass-send\/?|dream-item\/?|friend-history\/?))&?(.*)$/);
   if (routed) {
-    history.replaceState(history.state, '', routed[1] + (routed[2] ? '?' + routed[2] : '') + location.hash);
-    const titleKey = /^\/forum/.test(routed[1]) ? LT('Forum - Roblox') : /^\/trades/.test(routed[1]) ? LT('Trade Calculator - Roblox') : /^\/friend-history/.test(routed[1]) ? LT('Friend History - Roblox') : /^\/mass-send/.test(routed[1]) ? LT('Mass Send - Roblox') : /^\/dream-item/.test(routed[1]) ? LT('Dream Item - Roblox') : LT('Trade Ads - Roblox');
+    history.replaceState(history.state, '', routed[1].replace(/^\/trades\/calculator/, '/trade-calculator') + (routed[2] ? '?' + routed[2] : '') + location.hash);
+    const titleKey = /^\/forum/.test(routed[1]) ? LT('Forum - Roblox') : /^\/(trades|trade-calculator)/.test(routed[1]) ? LT('Trade Calculator - Roblox') : /^\/friend-history/.test(routed[1]) ? LT('Friend History - Roblox') : /^\/mass-send/.test(routed[1]) ? LT('Mass Send - Roblox') : /^\/dream-item/.test(routed[1]) ? LT('Dream Item - Roblox') : LT('Trade Ads - Roblox');
     root.dataset.rtTitle = lt(titleKey);
     const fixTitle = () => {
       const want = root.dataset.rtTitle;
@@ -437,7 +437,7 @@
     });
     sponsoredObserver.observe(root, { childList: true, subtree: true });
   }
-  const calcPage = /^\/trades\/calculator\/?$/i.test(RoUtilityPath());
+  const calcPage = /^\/(trades\/|trade-)calculator\/?$/i.test(RoUtilityPath());
   const forumPage = /^\/forum(\/|$)/i.test(RoUtilityPath());
   if (calcPage) root.classList.add('routility-calc-page');
   if (forumPage) root.classList.add('routility-forum-page');
@@ -753,7 +753,7 @@
     forumWatch.observe(root, { childList: true, subtree: true });
     document.addEventListener('DOMContentLoaded', () => { forumWatch?.disconnect(); forumWatch = null; }, { once: true });
   };
-  const applyCollapse = () => root.classList.toggle('routility-nav-collapsed', navCollapsed && (lastSettings || {}).navCollapse !== false);
+  const applyCollapse = () => root.classList.toggle('routility-nav-collapsed', navCollapsed && (lastSettings || {}).navCollapse !== false && !root.classList.contains('routility-with-foreign-collapse'));
   const EARLY = 'routilityEarly';
   const EARLY_KEYS = ['routilitySettings', 'routilityNavLayout', 'routilityNavCollapsed', 'routilityTheme', 'routilityFiatRates'];
   let early = null;

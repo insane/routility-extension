@@ -10,8 +10,9 @@
   const setAlerts = (all) => new Promise(r => chrome.storage.local.set({ [KEY]: all }, r));
 
   function bestPrice() {
-    const text = document.querySelector('.price-container-text .price-info .text-robux-lg')?.textContent || '';
-    const n = Number(text.replace(/[^\d]/g, ''));
+    const node = document.querySelector('.price-container-text .price-info .text-robux-lg:not(.routility-injected *)');
+    const text = [...(node?.childNodes || [])].map(n => n.textContent.trim()).find(t => /^\d/.test(t)) || '';
+    const n = Number((text.match(/^\d[\d,.\s]*/) || [''])[0].replace(/[^\d]/g, ''));
     return n > 0 ? n : 0;
   }
 

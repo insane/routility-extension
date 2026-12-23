@@ -5,7 +5,8 @@
   const BRANDS = [
     ['RoPro', /^ropro/i],
     ['BTRoblox', /^(btr-|btroblox)/i],
-    ['RoGold', /^rogold/i],
+    ['RoGold', /^(rogold|rgu-)/i],
+    ['RoQoL', /^roqol/i],
     ['RoValra', /^rovalra/i],
     ['RoSeal', /^roseal/i],
     ['Roblox+', /^(rplus|robloxplus|roblox-plus|rbxplus)/i],

@@ -1773,7 +1773,8 @@
   const OVERLAP = {
     RoPro: ['tradeValues', 'tradePreview', 'serverStats', 'serverRegions', 'mutualFriends', 'inventoryValues', 'itemPrices'],
     BTRoblox: ['itemExplorer', 'avatarPreview', 'exactCounts', 'classicProfile', 'avatarMoreAccessories', 'gameStats'],
-    RoGold: ['serverStats', 'serverRegions', 'exactCounts', 'inventoryValues', 'profilePreviews', 'gameStats'],
+    RoGold: ['notifyInbound', 'notifyOutbound', 'notifyCompleted', 'notifyDeclined'],
+    RoQoL: ['mutualFriends', 'inventoryValues', 'recentServers', 'navCollapse', 'avatarMoreAccessories'],
     RoValra: ['serverRegions', 'groupHiddenGames', 'userOutfits', 'hiddenFriends'],
     RoSeal: ['profilePreviews', 'exactCounts', 'mutualFriends'],
     'Roblox+': ['notifyInbound', 'notifyOutbound', 'notifyCompleted', 'notifyLimiteds'],
@@ -4052,6 +4053,11 @@
       const lead = row(lt('Works Alongside'), brands.length + unknown === 1 ? lt('{names} is also changing Roblox pages. RoUtility works next to it, but when two extensions add the same thing you can see it twice. Turn off the copy you like less, in either extension.', { names: who }) : lt('{names} are also changing Roblox pages. RoUtility works next to them, but when two extensions add the same thing you can see it twice. Turn off the copy you like less, in either extension.', { names: who }), el('span'), true);
       lead.classList.add('routility-set-row');
       others.card.appendChild(lead);
+      if (brands.includes('RoGold')) {
+        const gold = row('RoGold', lt('RoGold draws its own Home, profiles, trades and more, so RoUtility’s extras don’t show there. Purchase Safety Lock doesn’t cover RoGold’s own buy windows either.'), el('span'), true);
+        gold.classList.add('routility-set-row');
+        others.card.appendChild(gold);
+      }
       const keys = [...new Set(brands.flatMap(b => OVERLAP[b] || []))];
       const titles = {};
       for (const pg of Object.values(PAGES)) for (const g of pg.groups) for (const r of g.rows) if (r.key) titles[r.key] = r.title;

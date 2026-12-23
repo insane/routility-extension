@@ -120,9 +120,9 @@
   }
 
   function wrapFactory(factory) {
-    if (seen.has(factory)) return factory;
+    if (seen.has(factory) || !isAvatar(factory)) return factory;
     const wrapped = function (ctx, ...rest) {
-      if (!ctx || typeof ctx.i !== 'function' || !isAvatar(factory)) return Reflect.apply(factory, this, [ctx, ...rest]);
+      if (!ctx || typeof ctx.i !== 'function') return Reflect.apply(factory, this, [ctx, ...rest]);
       const inner = Object.create(ctx);
       inner.i = function (id) {
         const m = Reflect.apply(ctx.i, ctx, [id]);

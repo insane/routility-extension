@@ -3,7 +3,7 @@
 
   const { el, formatNumber, verifiedBadge, request, json, presence } = window.RoUtilityUI;
   const { lt, ltn } = window.RoUtilityI18n;
-  const SKIP = '.routility-hovercard, #header, .rbx-header, #navigation, .rbx-left-col, .friends-carousel-container, .friend-carousel-container, .navbar-search, [role="dialog"], .modal, .routility-search-menu';
+  const SKIP = '.routility-hovercard, #rgu-shell, .creator-preview, #header, .rbx-header, #navigation, .rbx-left-col, .friends-carousel-container, .friend-carousel-container, .navbar-search, [role="dialog"], .modal, .routility-search-menu';
   const OPEN_DELAY = 450;
   const TILE_DELAY = 120;
   const TTL = 2 * 60 * 1000;

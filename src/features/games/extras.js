@@ -37,6 +37,11 @@
     if (area === 'local' && changes.routilityServerLayout) applyServerLayout(changes.routilityServerLayout.newValue);
   });
 
+  function shortServerId(li) {
+    const text = li.querySelector('.server-id-text')?.textContent || '';
+    return (text.match(/[0-9a-f]{4}-[0-9a-f]{4}/i) || [text.replace(/^ID:\s*/, '').trim()])[0];
+  }
+
   function tagServerSections() {
     const friends = document.querySelector('#rbx-friends-running-games');
     const host = friends ? friends.parentElement : document.querySelector('#running-game-instances-container > div');
@@ -46,7 +51,7 @@
       if (child.id === 'rbx-friends-running-games') kind = 'friends';
       else if (child.id === 'rbx-public-running-games') kind = 'other';
       else if (child.classList.contains('routility-server-regions')) kind = 'regions';
-      else if (child.classList.contains('routility-recent-servers')) kind = 'recent';
+      else if (child.matches('.routility-recent-servers, #rbx-recent-running-games, #roproMostRecentServerContainer') || child.querySelector(':scope > .recent-servers')) kind = 'recent';
       else if (!child.classList.contains('sg-system-feedback') && child.textContent.trim() && (!friends || child.compareDocumentPosition(friends) & Node.DOCUMENT_POSITION_FOLLOWING)) kind = 'private';
       if (kind && child.dataset.routilitySv !== kind) child.dataset.routilitySv = kind;
     }
@@ -678,7 +683,7 @@
         launchServer(li.dataset.placeId || rootPlaceId, sv, li.__routilityJoin || {});
         return;
       }
-      const short = li.querySelector('.server-id-text')?.textContent.replace(/^ID:\s*/, '').trim();
+      const short = shortServerId(li);
       const sv = short && servers.get(short);
       if (!sv) return;
       const r = regionOf.get(sv.id);
@@ -699,7 +704,7 @@
       if (settings.serverStats === false) return;
       let missing = false;
       for (const li of document.querySelectorAll('li.rbx-public-game-server-item:not(.routility-region-item)')) {
-        const short = li.querySelector('.server-id-text')?.textContent.replace(/^ID:\s*/, '').trim();
+        const short = shortServerId(li);
         if (!short) continue;
         const s = servers.get(short);
         const done = cursor === null || pages >= 5;
@@ -720,7 +725,7 @@
           if (gauge) gauge.after(row);
           else li.querySelector('.rbx-public-game-server-status')?.after(row);
         }
-        if (s && !li.querySelector('.routility-server-share')) {
+        if (s && !li.querySelector('.routility-server-share, .roqol-quick-invite-button, .ropro-server-share-btn')) {
           const join = li.querySelector('.game-server-join-btn');
           if (join) join.after(shareButton(`https://www.roblox.com/games/start?placeId=${placeId}&gameInstanceId=${s.id}`));
         }
@@ -806,7 +811,7 @@
         if (soon && waiting.has(sv.id)) urgent.add(sv.id);
       };
       for (const li of tiles) {
-        const short = li.querySelector('.server-id-text')?.textContent.replace(/^ID:\s*/, '').trim();
+        const short = shortServerId(li);
         const s = short && servers.get(short);
         if (!s) continue;
         seen.set(s.id, s);

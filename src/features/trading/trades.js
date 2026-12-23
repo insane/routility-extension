@@ -159,7 +159,7 @@
     let row = offer.querySelector('.' + cls);
     if (row && row.dataset.key === key) return;
     if (!row) {
-      row = el('div', 'robux-line routility-injected ' + cls);
+      row = el('div', 'routility-total-line routility-injected ' + cls);
       const order = ['routility-trade-val', 'routility-trade-usd'];
       const before = order.slice(0, order.indexOf(cls)).reverse().map(c => offer.querySelector('.' + c)).find(Boolean);
       (before || anchor).after(row);
@@ -2610,7 +2610,7 @@
       document.querySelectorAll('.routility-analyze-btn').forEach(n => n.remove());
       return;
     }
-    const row = document.querySelector('.trades-list-detail .trade-buttons');
+    const row = !document.querySelector('.ropro-quick-decline, .ropro-quick-cancel') && document.querySelector('.trades-list-detail .trade-buttons');
     const ref = row && [...row.querySelectorAll(':scope > button')].filter(x => !x.classList.contains('routility-injected')).pop();
     const home = ref ? row : h2;
     const existing = document.querySelector('.routility-analyze-btn');
@@ -2885,7 +2885,7 @@
       document.querySelectorAll('.routility-proof-btn').forEach(n => n.remove());
       return;
     }
-    const row = document.querySelector('.trades-list-detail .trade-buttons');
+    const row = !document.querySelector('.ropro-quick-decline, .ropro-quick-cancel') && document.querySelector('.trades-list-detail .trade-buttons');
     const ref = row && [...row.querySelectorAll(':scope > button')].filter(x => !x.classList.contains('routility-injected')).pop();
     const home = ref ? row : h2;
     const existing = document.querySelector('.routility-proof-btn');
