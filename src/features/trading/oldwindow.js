@@ -80,18 +80,13 @@
     return box;
   }
 
-  function difference(info) {
-    const line = el('div', 'routility-otw-diff');
-    const part = (n, text) => {
-      if (line.childElementCount) line.append(el('i'));
-      line.append(el('b', n > 0 ? 'routility-otw-up' : n < 0 ? 'routility-otw-down' : null, (n > 0 ? '+' : n < 0 ? '-' : '') + text));
-    };
-    const rap = info.theirs.rap - info.mine.rap;
-    const worth = info.theirs.worth - info.mine.worth;
-    const usd = info.theirs.usd - info.mine.usd;
-    part(rap, lt('{n} RAP', { n: formatNumber(Math.abs(rap)) }));
-    if (showing.value) part(worth, lt('{n} Value', { n: formatNumber(Math.abs(worth)) }));
-    if (showing.usd && !info.mine.missing && !info.theirs.missing) part(Math.abs(usd) < 0.005 ? 0 : usd, formatCash(Math.abs(usd)));
+  function difference({ mine, theirs }) {
+    const { pill, pillIcon, worthPill, markUnsure } = window.RoUtilityTrades;
+    const line = el('div', 'routility-trade-diffs routility-otw-diff');
+    const tip = (key, format, k) => lt(key, { give: format(mine[k]), get: format(theirs[k]) });
+    line.append(pill(pillIcon('robux'), mine.rap, theirs.rap, formatNumber, tip('RAP: {give} vs {get}', formatNumber, 'rap')));
+    if (showing.value) line.append(worthPill(mine.worth, theirs.worth, tip('Value: {give} vs {get}', formatNumber, 'worth')));
+    if (showing.usd) line.append(markUnsure(pill(pillIcon('usd'), mine.usd, theirs.usd, formatCash, tip('Price: {give} vs {get}', formatCash, 'usd')), Number(mine.missing || 0) + Number(theirs.missing || 0)));
     return line;
   }
 
@@ -226,6 +221,7 @@
 
   const apply = (s) => {
     on = s.classicSite === true && s.classicSite2020 !== true && s.oldTradeWindow === true;
+    document.documentElement.classList.toggle('routility-old-trades', on);
     if (!on) close();
   };
   chrome.storage.local.get('routilitySettings', (st) => apply(st.routilitySettings || {}));

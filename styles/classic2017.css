@@ -3411,8 +3411,17 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
   max-height: calc(100vh - 16px);
   overflow: auto;
   padding: 45px 5px 5px;
-  background: #e1e1e1;
-  color: #343434;
+  --otw-frame: #e1e1e1;
+  --otw-card: #ffffff;
+  --otw-text: #343434;
+  --otw-head: #000000;
+  --otw-line: #cccccc;
+  --otw-muted: #666666;
+  --otw-link: #095fb5;
+  --otw-money: #006800;
+  --otw-bad: #cc0000;
+  background: var(--otw-frame);
+  color: var(--otw-text);
   font-family: "Source Sans Pro", "RoUtility Classic Sans", Arial, Helvetica, sans-serif;
 }
 
@@ -3423,7 +3432,7 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
   right: 30px;
   margin: 0;
   padding: 0;
-  color: #343434;
+  color: var(--otw-text);
   font-size: 28px;
   font-weight: 400;
   line-height: 36px;
@@ -3455,7 +3464,7 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
   grid-template-rows: 1fr 50px;
   min-height: 430px;
   padding: 17px 21px 12px 0;
-  background: #ffffff;
+  background: var(--otw-card);
 }
 
 .routility-otw-wait {
@@ -3469,7 +3478,7 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
 .routility-otw-left {
   height: 321px;
   padding: 12px 4px 0 3px;
-  border-right: 1px solid #cccccc;
+  border-right: 1px solid var(--otw-line);
   box-sizing: border-box;
   text-align: center;
 }
@@ -3490,7 +3499,7 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
 
 .routility-otw p.routility-otw-with {
   margin: 0;
-  color: #343434;
+  color: var(--otw-text);
   font-size: 15px;
   font-weight: 600;
   line-height: 22px;
@@ -3499,19 +3508,19 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
 
 .routility-otw a,
 .routility-otw a:is(:hover, :visited) {
-  color: #095fb5;
+  color: var(--otw-link);
 }
 
 .routility-otw p.routility-otw-ends {
   margin: 12px 0 0;
-  color: #666666;
+  color: var(--otw-muted);
   font-size: 11px;
   font-weight: 600;
   line-height: 16px;
 }
 
 .routility-otw p.routility-otw-soon {
-  color: #cc0000;
+  color: var(--otw-bad);
 }
 
 .routility-otw-right {
@@ -3530,7 +3539,7 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
 .routility-otw-head h3 {
   margin: 0;
   padding: 0;
-  color: #000000;
+  color: var(--otw-head);
   font-size: 15px;
   font-weight: 400;
   line-height: 20px;
@@ -3548,7 +3557,7 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
 }
 
 .routility-otw b {
-  color: #006800;
+  color: var(--otw-money);
   font-weight: 700;
 }
 
@@ -3567,7 +3576,7 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
 }
 
 .routility-otw b.routility-otw-worth {
-  color: #095fb5;
+  color: var(--otw-link);
 }
 
 .routility-otw-usd {
@@ -3587,15 +3596,15 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
   flex: 0 0 78px;
   width: 78px;
   height: 96px;
-  border: 1px solid #cccccc;
-  background: #ffffff;
+  border: 1px solid var(--otw-line);
+  background: var(--otw-card);
 }
 
 .routility-otw-inner {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: #ffffff;
+  background: var(--otw-card);
   text-align: center;
 }
 
@@ -3631,7 +3640,7 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
   width: 112px;
   min-height: 146px;
   padding-bottom: 5px;
-  border: 1px solid #cccccc;
+  border: 1px solid var(--otw-line);
 }
 
 .routility-otw-item:is(:hover, :focus-within) .routility-otw-thumb {
@@ -3650,7 +3659,7 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
 }
 
 .routility-otw-label {
-  color: #666666;
+  color: var(--otw-muted);
 }
 
 .routility-otw-robux {
@@ -3666,7 +3675,7 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
   display: block;
   margin: 0;
   padding: 0 2px;
-  color: #666666;
+  color: var(--otw-muted);
   font-size: 9px;
   line-height: 11px;
   text-align: center;
@@ -3685,7 +3694,7 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
   content: "";
   flex: 1;
   height: 1px;
-  background: #cccccc;
+  background: var(--otw-line);
 }
 
 .routility-otw-mid span {
@@ -3695,32 +3704,21 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
   background: url(../assets/icons/classic/trade-arrows.png) no-repeat center / 26px 18px;
 }
 
-.routility-otw-diff {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 12px;
-  font-size: 12px;
-  line-height: 18px;
+.routility-otw-diff.routility-otw-diff {
+  gap: 6px;
+  margin: 10px 0 0;
 }
 
-.routility-otw-diff i {
-  width: 1px;
-  height: 11px;
-  margin: 0 10px;
-  background: #999999;
+.routility-otw-diff.routility-otw-diff .routility-row-pill {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 26px;
 }
 
 .routility-otw .routility-otw-diff b {
-  color: #666666;
-}
-
-.routility-otw .routility-otw-diff b.routility-otw-up {
-  color: #006800;
-}
-
-.routility-otw .routility-otw-diff b.routility-otw-down {
-  color: #cc0000;
+  color: inherit;
 }
 
 .routility-otw-foot {
@@ -3757,6 +3755,53 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
 .routility-otw-foot button:disabled {
   opacity: 0.5;
   cursor: default;
+}
+
+html.routility-2017-themed .routility-otw {
+  --otw-frame: linear-gradient(var(--color-surface-200), var(--color-surface-200)), linear-gradient(var(--color-surface-100), var(--color-surface-100)), var(--color-surface-0);
+  --otw-card: linear-gradient(var(--color-surface-100), var(--color-surface-100)), var(--color-surface-0);
+  --otw-text: var(--color-content-default);
+  --otw-head: var(--color-content-emphasis);
+  --otw-line: var(--color-stroke-default, var(--color-shift-400));
+  --otw-muted: var(--color-content-muted);
+  --otw-link: var(--color-content-link, var(--color-system-emphasis, #00a2ff));
+}
+
+html.routility-2017-themed .dark-theme .routility-otw {
+  --otw-money: #3fc679;
+  --otw-bad: #ff7a75;
+}
+
+html.routility-2017-themed .routility-otw-title.routility-otw-title {
+  color: var(--otw-head);
+}
+
+html.routility-2017-themed .dark-theme .routility-otw-rs {
+  filter: brightness(1.7);
+}
+
+html.routility-2017-themed .routility-otw-foot button {
+  border-color: transparent;
+  background: var(--color-action-emphasis-background, #00a2ff);
+  color: var(--color-action-emphasis-foreground, #ffffff);
+}
+
+html.routility-2017-themed .routility-otw-foot button.routility-otw-gray {
+  border-color: transparent;
+  background: var(--color-shift-300);
+  color: var(--otw-head);
+}
+
+html.routility-old-trades .trades-container .trades-list-detail {
+  display: none;
+}
+
+html.routility-old-trades .trades-container .trade-row-list {
+  float: none;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  border-right: 0;
 }
 
 @media (max-width: 620px) {
