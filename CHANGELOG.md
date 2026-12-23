@@ -24,6 +24,7 @@ Plan trades to a limited you want, walk through anyone’s limiteds in 3D, see w
 
 ```diff
 + Mutual friends and communities on Classic Profiles: always in the same spot, next to the username. Pick another spot or add small pictures under Profiles in RoUtility’s settings.
++ Other extensions: RoUtility works better next to RoPro, RoQoL, RoValra and RoGold. When one of them already shows the same thing, RoUtility’s copy usually steps aside.
 ```
 
 **Fixed**
@@ -32,6 +33,8 @@ Plan trades to a limited you want, walk through anyone’s limiteds in 3D, see w
 - Profiles with a private friends list: inventory value, mutual friends and communities, and place visits show again on the regular layout.
 - Protected shield: shows up with the name instead of before it.
 - Limited label on item pages: sits right in the corner in see-through themes.
+- RoPro: Your Most Played on Home no longer overlaps RoPro’s, and RoUtility’s Sandbox link stays in the menu.
+- RoQoL: price alerts read the right price when RoQoL adds USD to it.
 ```
 
 ## 1.7.1 (December 22, 2026)

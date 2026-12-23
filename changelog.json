@@ -32,6 +32,10 @@
           "text": "Mutual friends and communities on Classic Profiles: always in the same spot, next to the username. Pick another spot or add small pictures under Profiles in RoUtility’s settings."
         },
         {
+          "type": "improved",
+          "text": "Other extensions: RoUtility works better next to RoPro, RoQoL, RoValra and RoGold. When one of them already shows the same thing, RoUtility’s copy usually steps aside."
+        },
+        {
           "type": "fixed",
           "text": "Profiles with a private friends list: inventory value, mutual friends and communities, and place visits show again on the regular layout."
         },
@@ -42,6 +46,14 @@
         {
           "type": "fixed",
           "text": "Limited label on item pages: sits right in the corner in see-through themes."
+        },
+        {
+          "type": "fixed",
+          "text": "RoPro: Your Most Played on Home no longer overlaps RoPro’s, and RoUtility’s Sandbox link stays in the menu."
+        },
+        {
+          "type": "fixed",
+          "text": "RoQoL: price alerts read the right price when RoQoL adds USD to it."
         }
       ]
     },
