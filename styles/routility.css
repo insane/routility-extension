@@ -13200,7 +13200,7 @@ html.routility-settings-mode .menu-vertical .routility-menu-group.routility-menu
   vertical-align: 3px;
 }
 
-.routility-menu-item .menu-option-content > .routility-new-pill {
+:is(.routility-menu-item, .routility-menu-exp) .menu-option-content > .routility-new-pill {
   margin-left: auto;
 }
 
@@ -18147,7 +18147,8 @@ html.routility-settings-mode .menu-vertical .routility-menu-exp .menu-option-con
 }
 
 .routility-menu-exp .font-caption-header {
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .routility-menu-exp .routility-menu-count {
