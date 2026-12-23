@@ -598,7 +598,6 @@
   const ownCache = new Map();
   const rawDetails = new Map();
   const ownResults = new Map();
-  let ownToken = 0;
   let ownOn = true;
   let ageOn = true;
   let valuesOn = true;
@@ -742,6 +741,26 @@
     }
   }
 
+  async function readOwnership(id) {
+    const detail = await rawDetail(id);
+    if (!detail || !detail.participantAOffer || !detail.participantBOffer) return null;
+    if (detail.status && detail.status !== 'Open') return { mine: [], theirs: [] };
+    const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
+    const a = detail.participantAOffer;
+    const b = detail.participantBOffer;
+    const [mine, theirs] = await Promise.all((String(b.user?.id) === me ? [b, a] : [a, b]).map(missingFor));
+    return { mine, theirs };
+  }
+
+  function ownership(id) {
+    if (!ownOn) return Promise.resolve(null);
+    const held = ownResults.get(id);
+    if (held && Date.now() - held.at < 120000) return held.read;
+    const entry = { at: Date.now(), read: readOwnership(id).catch(() => null).then((r) => { if (!r && ownResults.get(id) === entry) ownResults.delete(id); return r; }) };
+    ownResults.set(id, entry);
+    return entry.read;
+  }
+
   async function checkOwnership() {
     if (!ownOn) return;
     const offers = [...document.querySelectorAll('.trade-list-detail-offer')];
@@ -752,32 +771,7 @@
     }
     const id = await selectedTradeId();
     if (!id) return;
-    let result = ownResults.get(id);
-    if (result && Date.now() - result.at > 120000) {
-      ownResults.delete(id);
-      result = undefined;
-    }
-    if (!result) {
-      const token = ++ownToken;
-      ownResults.set(id, null);
-      const detail = await rawDetail(id);
-      if (!detail || !detail.participantAOffer || !detail.participantBOffer) {
-        ownResults.delete(id);
-        return;
-      }
-      if (detail.status && detail.status !== 'Open') {
-        ownResults.set(id, { mine: [], theirs: [], at: Date.now() });
-        return checkOwnership();
-      }
-      const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
-      const a = detail.participantAOffer;
-      const b = detail.participantBOffer;
-      const [mine, theirs] = String(b.user?.id) === me ? [b, a] : [a, b];
-      const [lostMine, lostTheirs] = await Promise.all([missingFor(mine), missingFor(theirs)]);
-      result = { mine: lostMine, theirs: lostTheirs, at: Date.now() };
-      ownResults.set(id, result);
-      if (token !== ownToken) return;
-    }
+    const result = await ownership(id);
     if (!result) return;
     const now = [...document.querySelectorAll('.trade-list-detail-offer')];
     if (now.length !== 2 || (await selectedTradeId()) !== id) return;
@@ -3498,6 +3492,7 @@
     worthPill,
     markUnsure,
     tradeInfo,
+    ownership,
     catalogMap,
     offerItemKey,
     worthOf,

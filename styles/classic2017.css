@@ -3523,6 +3523,35 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
   color: var(--otw-bad);
 }
 
+.routility-otw-lost {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  padding: 0 2px;
+  color: var(--otw-bad);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 12px;
+  text-align: center;
+}
+
+.routility-otw-item:is(:hover, :focus-within) .routility-otw-lost {
+  position: static;
+  display: block;
+  margin-top: 4px;
+}
+
+.routility-otw-gone .routility-otw-thumb {
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+.routility-otw-item.routility-otw-gone:not(:hover, :focus-within) .routility-otw-thumb {
+  transform: scale(0.82);
+  transform-origin: 50% 0;
+}
+
 .routility-otw-right {
   padding-left: 11px;
   min-width: 0;

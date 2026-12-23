@@ -111,6 +111,21 @@
     return p;
   }
 
+  async function warnings(mine, id, right) {
+    const lost = await window.RoUtilityTrades.ownership(id);
+    if (!lost || win !== mine) return;
+    [lost.mine, lost.theirs].forEach((list, i) => {
+      const keys = new Set(list.map(m => (m.bundle ? 'b' : '') + m.assetId));
+      right.querySelectorAll('.routility-otw-side')[i].querySelectorAll('.routility-otw-item').forEach((box) => {
+        if (!keys.has(box.querySelector('[data-thumb-key]')?.dataset.thumbKey)) return;
+        box.classList.add('routility-otw-gone');
+        const note = el('span', 'routility-otw-lost', lt('Not owned'));
+        note.setAttribute('role', 'alert');
+        box.querySelector('.routility-otw-inner').append(note);
+      });
+    });
+  }
+
   const nativeButtons = () => [...document.querySelectorAll('.trades-list-detail .trade-buttons > button')].filter(b => !b.className.includes('routility'));
 
   async function actions(mine, id, foot) {
@@ -204,7 +219,10 @@
     const foot = el('div', 'routility-otw-foot');
     body.replaceChildren(left, right, foot);
     pictures(mine, box, info.theirs.user);
-    if (info.status === 'Open') return actions(mine, id, foot);
+    if (info.status === 'Open') {
+      warnings(mine, id, right);
+      return actions(mine, id, foot);
+    }
     const shut = el('button', 'routility-otw-gray', lt('Close'));
     shut.type = 'button';
     shut.addEventListener('click', close);
