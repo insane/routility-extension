@@ -1157,10 +1157,20 @@ html.routility-2017 .catalog-item-container .item-card-price .icon-robux-16x16 {
   filter: brightness(0) saturate(100%) invert(52%) sepia(68%) saturate(2627%) hue-rotate(121deg) brightness(95%) contrast(98%) !important;
 }
 
-html.routility-2017 .catalog-header .search-container :is(input, .input-group, .input-group-btn > button) {
+html.routility-2017 .catalog-header .search-container :is(input, .input-group-btn > button) {
   border-color: var(--c17-border) !important;
   background-color: var(--c17-card) !important;
   box-shadow: none !important;
+}
+
+html.routility-2017 .catalog-header .search-container :is(.input-group, .input-group-btn > button.input-addon-btn) {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html.routility-2017 .catalog-header .search-container input::placeholder {
+  color: var(--c17-muted) !important;
+  opacity: 1 !important;
 }
 
 html.routility-2017 .home-container.expand-max-width {
@@ -1808,6 +1818,12 @@ html.routility-2017 .catalog-revamp ul.item-cards-stackable.organic-items-wrappe
   gap: 0 !important;
 }
 
+@media (max-width: 1279px) {
+  html.routility-2017 .catalog-revamp ul.item-cards-stackable.organic-items-wrapper {
+    grid-template-columns: repeat(auto-fill, 161px) !important;
+  }
+}
+
 html.routility-2017 .catalog-revamp .catalog-item-container {
   width: 161px !important;
   padding: 5px !important;
@@ -1867,13 +1883,6 @@ html.routility-2017 #content ul.item-cards-stackable .catalog-item-container .it
   height: auto !important;
   max-height: none !important;
   flex: 0 0 auto !important;
-}
-
-html.routility-2017 #content ul.item-cards-stackable .catalog-item-container .item-card-caption:not(:has(> .item-card-price ~ .item-card-price))::after {
-  content: '';
-  display: block;
-  grid-column: 1 / -1;
-  height: 22px;
 }
 
 html.routility-2017 #content ul.item-cards-stackable .catalog-item-container .item-card-caption .item-card-price {
