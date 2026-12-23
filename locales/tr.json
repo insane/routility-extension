@@ -4496,5 +4496,10 @@
  "In a Pill": "Etikette",
  "Pictures for Mutuals": "Ortakların Resimleri",
  "Shows up to 3 small pictures of your mutual friends and communities next to the numbers on the classic profile layout.": "Klasik profil düzeninde ortak arkadaşların ve toplulukların en fazla 3 küçük resmini sayıların yanında gösterir.",
- "RoGold draws its own Home, profiles, trades and more, so RoUtility’s extras don’t show there. Purchase Safety Lock doesn’t cover RoGold’s own buy windows either.": "RoGold ana sayfayı, profilleri, takasları ve daha fazlasını kendi sayfalarıyla gösterir, bu yüzden RoUtility’nin ekleri orada görünmez. “Satın alma güvenlik kilidi” de RoGold’un kendi satın alma pencerelerini kapsamaz."
+ "RoGold draws its own Home, profiles, trades and more, so RoUtility’s extras don’t show there. Purchase Safety Lock doesn’t cover RoGold’s own buy windows either.": "RoGold ana sayfayı, profilleri, takasları ve daha fazlasını kendi sayfalarıyla gösterir, bu yüzden RoUtility’nin ekleri orada görünmez. “Satın alma güvenlik kilidi” de RoGold’un kendi satın alma pencerelerini kapsamaz.",
+ "Swiss Franc": "İsviçre Frangı",
+ "Singapore Dollar": "Singapur Doları",
+ "Hong Kong Dollar": "Hong Kong Doları",
+ "Includes {robux} ({after} after tax)": "{robux} dahil (kesintiden sonra {after})",
+ "Roblox takes 30% of Robux in trades. Value counts what’s left, Price counts all of it and RAP counts none.": "Roblox takaslardaki Robux’un %30’unu alır. Değer kalanı, Fiyat tamamını sayar, RAP ise hiçbirini saymaz."
 }

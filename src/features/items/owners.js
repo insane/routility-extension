@@ -111,7 +111,8 @@
     const presence = known && presenceText(row);
     if (presence) details.push(presence);
     info.appendChild(el('span', 'separator', '-'));
-    info.appendChild(el('span', 'font-caption-body serial-number', details.join(', ')));
+    info.appendChild(el('span', 'font-caption-body serial-number'));
+    info.lastChild.appendChild(window.RoUtilityUI.serialText(details.join(', '), document.querySelector('.item-details-info-header h1, #item-container h1, .item-name-container h1')?.textContent || ''));
 
     const since = el('div', 'reseller-price-container routility-owned-since');
     if (row.ts) since.appendChild(el('span', 'font-caption-body', lt('Owned {time}', { time: ago(row.ts) })));

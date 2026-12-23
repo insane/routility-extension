@@ -1720,8 +1720,9 @@ async function thumbData(kind, id) {
   return (img && await dataUrl(img)) || chrome.runtime.getURL('assets/icons/icon128.png');
 }
 
-const FIAT_SYMBOLS = { USD: '$', EUR: '€', GBP: '£', CAD: 'C$', AUD: 'A$', JPY: '¥', CNY: '¥', KRW: '₩', INR: '₹', BRL: 'R$', MXN: 'MX$', TRY: '₺' };
+const FIAT_SYMBOLS = { USD: '$', EUR: '€', GBP: '£', CAD: 'C$', AUD: 'A$', JPY: '¥', CNY: '¥', KRW: '₩', INR: '₹', BRL: 'R$', MXN: 'MX$', TRY: '₺', CHF: 'CHF\u00a0', SGD: 'S$', HKD: 'HK$' };
 let fiatBg = { symbol: '$', rate: 1 };
+let robuxUsdBg = 0.0038;
 let fiatFetching = null;
 let fiatTried = 0;
 
@@ -1729,6 +1730,10 @@ function fiatSync(s, store) {
   const want = s && FIAT_SYMBOLS[s.currency] ? s.currency : 'USD';
   const rate = want === 'USD' ? 1 : Number(store && store.rates && store.rates[want]);
   fiatBg = rate > 0 ? { symbol: FIAT_SYMBOLS[want], rate } : { symbol: '$', rate: 1 };
+  const custom = Number(s && s.calcRate);
+  const code = (s && s.calcRateCurrency) || 'USD';
+  const fx = code === 'USD' ? 1 : Number(store && store.rates && store.rates[code]) || 1;
+  robuxUsdBg = s && s.calcRobux === 'custom' && custom > 0 ? custom / fx / 1000 : 0.0038;
 }
 
 chrome.storage.local.get(['routilitySettings', 'routilityFiatRates'], (st) => fiatSync(st.routilitySettings, st.routilityFiatRates));
@@ -1741,7 +1746,7 @@ function fiatRates() {
   if (fiatFetching) return fiatFetching;
   fiatFetching = (async () => {
     const { routilityFiatRates: have } = await chrome.storage.local.get('routilityFiatRates');
-    if (have && Date.now() - Number(have.ts) < 12 * 3600e3) return have;
+    if (have && Date.now() - Number(have.ts) < 12 * 3600e3 && Object.keys(FIAT_SYMBOLS).every(code => Number(have.rates && have.rates[code]) > 0)) return have;
     if (Date.now() - fiatTried < 10 * 60e3) return have || null;
     fiatTried = Date.now();
     const r = await fetch('https://open.er-api.com/v6/latest/USD', { credentials: 'omit' });
@@ -2015,7 +2020,7 @@ async function tradeSides(tradeId, partnerId) {
       value += itemValue;
     }
     const robux = Number(offer.robux) || 0;
-    return { usd, rap, value: value + robux, priced, ids, names, vals, robux };
+    return { usd: usd + robux * robuxUsdBg, rap, value: value + Math.floor(robux * 7 / 10), priced, ids, names, vals, robux };
   };
   const give = side(mine);
   const get = side(theirs);

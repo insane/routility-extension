@@ -4334,5 +4334,10 @@
  "In a Pill": "ในป้าย",
  "Pictures for Mutuals": "รูปเพื่อนและคอมมูนิตี้ที่มีร่วมกัน",
  "Shows up to 3 small pictures of your mutual friends and communities next to the numbers on the classic profile layout.": "แสดงรูปเล็กของเพื่อนและคอมมูนิตี้ที่มีร่วมกันสูงสุด 3 รูปข้างตัวเลขในโปรไฟล์แบบคลาสสิก",
- "RoGold draws its own Home, profiles, trades and more, so RoUtility’s extras don’t show there. Purchase Safety Lock doesn’t cover RoGold’s own buy windows either.": "RoGold แสดงหน้าแรก โปรไฟล์ การเทรด และหน้าอื่น ๆ ในแบบของตัวเอง ส่วนเสริมของ RoUtility จึงไม่แสดงที่นั่น และ“ล็อกความปลอดภัยการซื้อ” ก็ไม่ครอบคลุมหน้าต่างซื้อของ RoGold"
+ "RoGold draws its own Home, profiles, trades and more, so RoUtility’s extras don’t show there. Purchase Safety Lock doesn’t cover RoGold’s own buy windows either.": "RoGold แสดงหน้าแรก โปรไฟล์ การเทรด และหน้าอื่น ๆ ในแบบของตัวเอง ส่วนเสริมของ RoUtility จึงไม่แสดงที่นั่น และ“ล็อกความปลอดภัยการซื้อ” ก็ไม่ครอบคลุมหน้าต่างซื้อของ RoGold",
+ "Swiss Franc": "ฟรังก์สวิส",
+ "Singapore Dollar": "ดอลลาร์สิงคโปร์",
+ "Hong Kong Dollar": "ดอลลาร์ฮ่องกง",
+ "Includes {robux} ({after} after tax)": "รวม {robux} ({after} หลังหักค่าธรรมเนียม)",
+ "Roblox takes 30% of Robux in trades. Value counts what’s left, Price counts all of it and RAP counts none.": "Roblox หัก 30% ของ Robux ในการเทรด มูลค่านับส่วนที่เหลือ ราคานับทั้งหมด และ RAP ไม่นับเลย"
 }

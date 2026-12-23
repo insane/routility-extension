@@ -256,7 +256,7 @@
     const link = el('a', 'item-card-link');
     link.href = g.id.startsWith('b') ? `https://www.roblox.com/bundles/${g.id.slice(1)}` : `https://www.roblox.com/catalog/${g.id}`;
     const thumbBox = el('div', 'item-card-thumb-container');
-    if (g.serials.length === 1) thumbBox.appendChild(el('div', 'item-serial-number', '#' + g.serials[0]));
+    if (g.serials.length === 1) thumbBox.appendChild(window.RoUtilityUI.serialTag(g.serials[0], g.name, 'item-serial-number'));
     if (g.count > 1) thumbBox.appendChild(el('span', 'routility-copies', '×' + g.count));
     const holder = el('span', 'thumbnail-2d-container');
     const img = el('img');
@@ -273,7 +273,14 @@
     link.appendChild(name);
     if (g.count > 1) {
       const copies = el('div', 'text-overflow item-card-label routility-copies-line', ltn(g.count, '{n} copy', '{n} copies'));
-      if (g.serials.length) copies.dataset.rtTip = g.serials.sort((a, b) => a - b).map(n => '#' + n).join(', ');
+      if (g.serials.length) {
+        copies.dataset.rtTip = g.serials.sort((a, b) => a - b).map(n => '#' + n).join(', ');
+        copies.rtTipBuild = () => {
+          const tip = el('span', 'routility-sn-tip');
+          tip.appendChild(window.RoUtilityUI.serialText(copies.dataset.rtTip, g.name));
+          return tip;
+        };
+      }
       link.appendChild(copies);
     }
     const robux = el('div', 'text-overflow item-card-price font-header-2 text-subheader margin-top-none');

@@ -177,7 +177,9 @@
         const shown = serials.slice(0, 6).map(n => '#' + formatNumber(n)).join(', ');
         text += ', ' + shown + (serials.length > 6 ? ` +${formatNumber(serials.length - 6)}` : '');
       }
-      const row = nativeRow(lt('You own'), textValue(text));
+      const owned = textValue('');
+      owned.appendChild(window.RoUtilityUI.serialText(text, document.querySelector('.item-details-info-header h1, #item-container h1, .item-name-container h1')?.textContent || ''));
+      const row = nativeRow(lt('You own'), owned);
       row.classList.add('routility-owned-row');
       window.RoUtilityUI.rowGate(() => {
         if (!details.isConnected || details.querySelector('.routility-owned-row')) return;

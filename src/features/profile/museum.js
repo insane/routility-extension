@@ -99,7 +99,7 @@
       rap.append(el('span', 'icon-robux-16x16'), document.createTextNode(formatNumber(item.rap)));
       row(lt('RAP'), rap);
     }
-    if (item.serial) row(lt('Serial'), el('span', null, '#' + formatNumber(item.serial)));
+    if (item.serial) row(lt('Serial'), window.RoUtilityUI.serialTag(item.serial, item.name));
     const when = el('span', null, '');
     const line = row(lt('Owned since'), when);
     line.hidden = true;

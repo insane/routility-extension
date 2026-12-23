@@ -604,7 +604,7 @@
     [A.v3000]: { usd: 32.2, rap: 13417 },
   };
 
-  const FIAT_SYMBOLS = { USD: '$', EUR: '€', GBP: '£', CAD: 'C$', AUD: 'A$', JPY: '¥', CNY: '¥', KRW: '₩', INR: '₹', BRL: 'R$', MXN: 'MX$', TRY: '₺' };
+  const FIAT_SYMBOLS = { USD: '$', EUR: '€', GBP: '£', CAD: 'C$', AUD: 'A$', JPY: '¥', CNY: '¥', KRW: '₩', INR: '₹', BRL: 'R$', MXN: 'MX$', TRY: '₺', CHF: 'CHF\u00a0', SGD: 'S$', HKD: 'HK$' };
   const fiat = { settings: null, rates: null };
   try {
     const early = JSON.parse(localStorage.getItem('routilityEarly')) || {};
@@ -1435,7 +1435,7 @@
       groups: [
         { title: LT('Money'), rows: [
           { custom: 'showLink', title: LT('Price, Value and RAP'), desc: LT('Pick which of the three show here, or anywhere else, in What to Show.') },
-          { key: 'currency', title: LT('Currency'), desc: LT('Show every price and dollar amount RoUtility adds in this currency, like on routility.io. Prices are still in USD underneath and convert at today’s exchange rate.'), options: [['USD', LT('US Dollar')], ['EUR', LT('Euro')], ['GBP', LT('British Pound')], ['CAD', LT('Canadian Dollar')], ['AUD', LT('Australian Dollar')], ['JPY', LT('Japanese Yen')], ['CNY', LT('Chinese Yuan')], ['KRW', LT('Korean Won')], ['INR', LT('Indian Rupee')], ['BRL', LT('Brazilian Real')], ['MXN', LT('Mexican Peso')], ['TRY', LT('Turkish Lira')]] },
+          { key: 'currency', title: LT('Currency'), desc: LT('Show every price and dollar amount RoUtility adds in this currency, like on routility.io. Prices are still in USD underneath and convert at today’s exchange rate.'), options: [['USD', LT('US Dollar')], ['EUR', LT('Euro')], ['GBP', LT('British Pound')], ['CAD', LT('Canadian Dollar')], ['AUD', LT('Australian Dollar')], ['JPY', LT('Japanese Yen')], ['CNY', LT('Chinese Yuan')], ['KRW', LT('Korean Won')], ['INR', LT('Indian Rupee')], ['BRL', LT('Brazilian Real')], ['MXN', LT('Mexican Peso')], ['TRY', LT('Turkish Lira')], ['CHF', LT('Swiss Franc')], ['SGD', LT('Singapore Dollar')], ['HKD', LT('Hong Kong Dollar')]] },
           { key: 'calcRobux', title: LT('Your Robux Rate'), desc: LT('What 1,000 Robux are worth to you everywhere RoUtility turns Robux into money: price hovers, Transactions, Community Funds, the Creator Hub, trades and the Trade Calculator. Use the DevEx rate ($3.80 per 1,000) or your own, like the rate you sell Robux at.'), options: [['devex', LT('DevEx rate')], ['custom', LT('Custom rate')]], rateInput: 'custom' },
           { key: 'livePrices', title: LT('Update Prices Without Reloading'), desc: LT('While you’re on a page, values and prices update every few minutes without a refresh. A number flashes green when it goes up and red when it goes down. Works on item pages and trades.'), keywords: 'live realtime real time flash price value rap change update refresh' },
           { key: 'robuxUsd', title: LT('Robux in Your Currency'), desc: LT('Hover a Robux price, like a game pass or a catalog item, to see about what it’s worth in your currency. Uses your Robux rate.') },

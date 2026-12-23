@@ -4334,5 +4334,10 @@
  "In a Pill": "标签里",
  "Pictures for Mutuals": "共同好友和社区的图片",
  "Shows up to 3 small pictures of your mutual friends and communities next to the numbers on the classic profile layout.": "在经典个人资料布局中，在数字旁边显示最多 3 张共同好友和社区的小图片。",
- "RoGold draws its own Home, profiles, trades and more, so RoUtility’s extras don’t show there. Purchase Safety Lock doesn’t cover RoGold’s own buy windows either.": "RoGold 会用自己的页面显示主页、个人资料、交易等，因此 RoUtility 的附加功能不会在那里显示。“购买安全锁”也不适用于 RoGold 自己的购买窗口。"
+ "RoGold draws its own Home, profiles, trades and more, so RoUtility’s extras don’t show there. Purchase Safety Lock doesn’t cover RoGold’s own buy windows either.": "RoGold 会用自己的页面显示主页、个人资料、交易等，因此 RoUtility 的附加功能不会在那里显示。“购买安全锁”也不适用于 RoGold 自己的购买窗口。",
+ "Swiss Franc": "瑞士法郎",
+ "Singapore Dollar": "新加坡元",
+ "Hong Kong Dollar": "港元",
+ "Includes {robux} ({after} after tax)": "包含 {robux}（税后 {after}）",
+ "Roblox takes 30% of Robux in trades. Value counts what’s left, Price counts all of it and RAP counts none.": "Roblox 会抽取交易中 30% 的 Robux。价值只计剩余部分，价格计全额，RAP 不计入。"
 }

@@ -149,6 +149,7 @@
         const box = el('div', 'routility-war-copy');
         const head = el('div', 'routility-war-head');
         head.append(el('span', 'text-label-medium content-emphasis', inst.serialNumber ? lt('Serial #{n}', { n: formatNumber(inst.serialNumber) }) : data.onSale.length > 1 ? lt('Copy {n}', { n: i + 1 }) : lt('Your copy')), el('span', 'text-body-small content-muted', lt('Listed at R$ {price}', { price: formatNumber(inst.price) })));
+        if (inst.serialNumber) head.firstChild.replaceChildren(window.RoUtilityUI.serialText(head.firstChild.textContent, itemName()));
         box.appendChild(head);
         let mode = w ? w.mode : 'off';
         const by = numberInput(w ? w.by : 1, '1', lt('Undercut by'));

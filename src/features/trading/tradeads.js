@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { el, pageTitle, formatUSD, formatNumber, request, cashTile, itemValue, valueTag, shows } = window.RoUtilityUI;
+  const { el, pageTitle, formatUSD, formatNumber, request, cashTile, itemValue, valueTag, shows, serialTag, afterTax, taxNote } = window.RoUtilityUI;
   const showing = shows('Ads');
   const { lt, ltn, LT } = window.RoUtilityI18n;
   const PATH = /^\/trade-ads\/?$/i;
@@ -248,8 +248,10 @@
     if (id.startsWith('robux-')) return cashItem('robux', Number(x.robux) || 0);
     const a = el('a', 'routility-ads-item');
     a.href = `https://www.roblox.com/catalog/${encodeURIComponent(id)}`;
-    window.RoUtilityUI.itemTip(a, { name: x.name || lt('Item'), value: adValue(x) || 0, usd: Number(x.usd) || 0, rap: Number(x.rap) || 0 });
-    a.appendChild(thumbImg(x.thumb || '', 84));
+    window.RoUtilityUI.itemTip(a, { name: x.name || lt('Item'), serial: x.serial, value: adValue(x) || 0, usd: Number(x.usd) || 0, rap: Number(x.rap) || 0 });
+    const pic = thumbImg(x.thumb || '', 84);
+    if (Number.isInteger(x.serial) && x.serial >= 0) pic.appendChild(serialTag(x.serial, x.name, 'routility-ads-serial text-label-small'));
+    a.appendChild(pic);
     a.appendChild(priceLabel(x));
     return a;
   }
@@ -266,7 +268,7 @@
     const box = el('div', 'routility-ads-side');
     const label = el('div', 'routility-ads-side-label');
     label.appendChild(el('span', 'text-label-medium content-muted routility-ads-side-title', title));
-    if ((list || []).some(isItem) && (usdTotal > 0 || rapTotal > 0)) label.appendChild(totals(usdTotal || 0, rapTotal || 0, (list || []).filter(isItem).reduce((n, x) => n + adValue(x), 0)));
+    if ((list || []).some(isItem) && (usdTotal > 0 || rapTotal > 0)) label.appendChild(totals(usdTotal || 0, rapTotal || 0, (list || []).filter(isItem).reduce((n, x) => n + (adValue(x) || (robux > 0 ? Number(x.rap) || 0 : 0)), 0) + afterTax(robux)));
     box.appendChild(label);
     const row = el('div', 'routility-ads-items');
     for (const x of list || []) {
@@ -596,7 +598,7 @@
       tags.append(...window.RoUtilityUI.tagIcons(it));
       thumbBox.appendChild(tags);
     }
-    if (opts.serial) thumbBox.appendChild(el('span', 'routility-calc-serial text-label-small', '#' + formatNumber(opts.serial)));
+    if (opts.serial) thumbBox.appendChild(serialTag(opts.serial, it.name, 'routility-calc-serial text-label-small'));
     const cap = el('div', 'item-card-caption');
     cap.appendChild(el('div', 'item-card-name text-overflow', it.name));
     const rap = el('div', 'text-overflow item-card-price routility-calc-price');
@@ -1045,7 +1047,7 @@
   const SETUPS_KEY = 'routilityMassSetups';
   const DEMAND_RANK = { Terrible: 0, Low: 1, Normal: 2, High: 3, Amazing: 4 };
   const ADD_DEMAND = [['any', LT('Any demand')], ['Normal', LT('Normal demand or better')], ['High', LT('High demand or better')], ['Amazing', LT('Amazing demand')]];
-  const ADD_NEVER = [['rap', LT('Unvalued (RAP) items')], ['face', LT('Faces')], ['gear', LT('Gear')]];
+  const ADD_NEVER = [['rap', LT('Unvalued (RAP) items')], ['face', LT('Faces')], ['gear', LT('Gear')], ['projected', LT('Projected')]];
   const MASS_SKIPS = [['pending', LT('People I already have a trade with')], ['recent', LT('People I mass sent to this week')], ['blocked', LT('People I couldn’t send to this week')], ['traded', LT('People I’ve traded with')], ['friends', LT('My friends')], ['fresh', LT('Accounts under 30 days old')]];
 
   function wait(ms) {
@@ -1057,12 +1059,12 @@
   }
 
   function buildMass() {
-    const st = { setups: [], cancel: 0, runAt: 0, off: [], look: [], source: 'owners', active: '7', max: 25, skip: { pending: true, recent: true, blocked: true, traded: false, friends: false, fresh: false }, mine: null, job: null, meta: null, allow: null, today: null, rangeFrom: '', rangeTo: '', rangeCount: '', owned: [2, OWNED.length - 1], adds: { demand: 'any', never: {}, count: 'any' }, review: false, gap: '15', skipWorth: '', ownedCustom: false, backup: [], queue: [], ask: 0, fill: '' };
+    const st = { setups: [], cancel: 0, runAt: 0, off: [], look: [], source: 'owners', active: '7', max: 25, skip: { pending: true, recent: true, blocked: true, traded: false, friends: false, fresh: false }, mine: null, job: null, meta: null, allow: null, today: null, rangeFrom: '', rangeTo: '', rangeCount: '', owned: [2, OWNED.length - 1], adds: { demand: 'any', never: { projected: true }, count: 'any' }, review: false, gap: '15', skipWorth: '', ownedCustom: false, backup: [], queue: [], ask: 0, fill: '' };
     try {
       const saved = JSON.parse(localStorage.getItem(ADDS_KEY) || 'null');
       if (saved && typeof saved === 'object') {
         if (ADD_DEMAND.some(([k]) => k === saved.demand)) st.adds.demand = saved.demand;
-        for (const [k] of ADD_NEVER) if (saved.never && saved.never[k] === true) st.adds.never[k] = true;
+        for (const [k] of ADD_NEVER) if (saved.never && typeof saved.never[k] === 'boolean') st.adds.never[k] = saved.never[k];
         if (['any', 'up', 'down', '1', '2', '3', '4'].includes(String(saved.count))) st.adds.count = String(saved.count);
         st.review = saved.review === true;
         if (MASS_GAPS.some(([k]) => k === String(saved.gap))) st.gap = String(saved.gap);
@@ -1078,6 +1080,7 @@
       if (a.never.rap && !(itemValue(it) > 0)) return false;
       if (a.never.face && Number(it.type) === 18) return false;
       if (a.never.gear && Number(it.type) === 19) return false;
+      if (a.never.projected && it.projected) return false;
       return true;
     };
     const root = el('div', 'routility-ads-post routility-mass');
@@ -1092,8 +1095,9 @@
       const total = el('span', 'routility-mass-total');
       head.appendChild(total);
       const slots = el('div', 'routility-ads-slots');
-      panel.append(head, slots);
-      const side = { key, panel, count, slots, total };
+      const tax = el('div', 'routility-mass-tax-row');
+      panel.append(head, slots, tax);
+      const side = { key, panel, count, slots, total, tax };
       const search = finput(key === 'off' ? lt('Search your inventory') : lt('Search all limiteds'));
       const glass = el('span', 'grow-0 shrink-0 basis-auto icon icon-regular-magnifying-glass size-[var(--icon-size-medium)] content-muted');
       glass.setAttribute('aria-hidden', 'true');
@@ -1303,11 +1307,11 @@
       const rows = el('div', 'routility-mass-q-list');
       for (const q of st.queue) {
         const card = el('div', 'routility-mass-q-card routility-mass-q-' + q.state);
-        const worthOf = (list) => list.reduce((n, e) => n + (e.kind === 'robux' ? Number(e.amount) || 0 : e.kind === 'item' ? (itemValue(itemInfo(e.assetId)) || itemInfo(e.assetId).rap || 0) : 0), 0);
+        const worthOf = (list) => list.reduce((n, e) => n + (e.kind === 'robux' ? afterTax(e.amount) : e.kind === 'item' ? (itemValue(itemInfo(e.assetId)) || itemInfo(e.assetId).rap || 0) : 0), 0);
         const cashOf = (list) => list.reduce((n, e) => n + entryUsd(e), 0);
         const give = worthOf(q.snap.off);
         const getList = q.snap.ask > 0 ? [...q.snap.look, { kind: 'robux', amount: q.snap.ask }] : q.snap.look;
-        const get = q.range && !q.adds ? (q.snap.ask > 0 ? q.snap.ask : 0) : worthOf(getList);
+        const get = q.range && !q.adds ? (q.snap.ask > 0 ? afterTax(q.snap.ask) : 0) : worthOf(getList);
         const giveUsd = cashOf(q.snap.off);
         const getUsd = q.range && !q.adds ? (q.snap.ask > 0 ? cashOf([{ kind: 'robux', amount: q.snap.ask }]) : 0) : cashOf(getList);
         const cashTag = (v) => el('span', 'routility-mass-q-usd', window.RoUtilityUI.shortUSD(v));
@@ -1446,7 +1450,7 @@
       const rate = window.RoUtilityUI.robuxRate(settings);
       const valOf = it => itemValue(it) || it.rap || 0;
       const usdOf = it => Number(it.usd) || 0;
-      const offVal = st.off.reduce((t, e) => t + (e.kind === 'robux' ? e.amount : e.kind === 'item' ? valOf(itemInfo(e.assetId)) : 0), 0);
+      const offVal = st.off.reduce((t, e) => t + (e.kind === 'robux' ? afterTax(e.amount) : e.kind === 'item' ? valOf(itemInfo(e.assetId)) : 0), 0);
       const offUsd = st.off.reduce((t, e) => t + (e.kind === 'robux' ? e.amount * rate : e.kind === 'item' ? usdOf(itemInfo(e.assetId)) : 0), 0);
       if (!(offVal > 0) && !(offUsd > 0)) return hint(lt('Pick what you’re offering first, then Shuffle finds an upgrade for it.'), true);
       const keep = st.look.filter(e => !e.add);
@@ -1515,10 +1519,10 @@
     function pctFill() {
       if (st.fill !== 'pct' || st.look.length >= 4) return null;
       const valOf = it => itemValue(it) || it.rap || 0;
-      const offer = st.off.reduce((t, e) => t + (e.kind === 'robux' ? e.amount : e.kind === 'item' ? valOf(itemInfo(e.assetId)) : 0), 0);
+      const offer = st.off.reduce((t, e) => t + (e.kind === 'robux' ? afterTax(e.amount) : e.kind === 'item' ? valOf(itemInfo(e.assetId)) : 0), 0);
       if (!(offer > 0)) return null;
       const [lo, hi] = goalBand(1 + upPct(), 0.05);
-      const fixed = st.look.reduce((t, e) => t + (e.kind === 'item' ? valOf(itemInfo(e.assetId)) : 0), 0) + (st.ask || 0);
+      const fixed = st.look.reduce((t, e) => t + (e.kind === 'item' ? valOf(itemInfo(e.assetId)) : 0), 0) + afterTax(st.ask);
       return { lo: offer * lo - fixed, hi: offer * hi - fixed, sizes: addSizes(st.look.length), pct: true };
     }
 
@@ -1872,8 +1876,8 @@
       const items = list.filter(e => e.kind === 'item').map(e => itemInfo(e.assetId));
       const robux = side.key === 'look' ? st.ask || 0 : list.filter(e => e.kind === 'robux').reduce((n, e) => n + e.amount, 0);
       const usdSum = items.reduce((n, it) => n + (it.usd || 0), 0) + robux * window.RoUtilityUI.robuxRate(settings);
-      const rapSum = items.reduce((n, it) => n + (it.rap || 0), 0) + robux;
-      const valSum = items.reduce((n, it) => n + (itemValue(it) || it.rap || 0), 0) + robux;
+      const rapSum = items.reduce((n, it) => n + (it.rap || 0), 0);
+      const valSum = items.reduce((n, it) => n + (itemValue(it) || it.rap || 0), 0) + afterTax(robux);
       const r = side.key === 'look' ? fillTarget() : null;
       let extra = null;
       if (r && r.hi > 0) {
@@ -1887,6 +1891,7 @@
         extra.dataset.rtTip = lt('+ {from}–{to} from their items', { from: lo, to: hi });
       }
       side.total.replaceChildren(...(list.length ? [totals(usdSum, rapSum, valSum)] : []), ...(extra ? [extra] : []));
+      side.tax.replaceChildren(...(robux > 0 ? [taxNote(robux)] : []));
     }
 
     function paintGrid(side) {
@@ -2496,8 +2501,8 @@
       if (x.skip && typeof x.skip === 'object') for (const [k] of MASS_SKIPS) st.skip[k] = x.skip[k] === true;
       if (x.adds && typeof x.adds === 'object') {
         if (ADD_DEMAND.some(([k]) => k === x.adds.demand)) st.adds.demand = x.adds.demand;
-        st.adds.never = {};
-        for (const [k] of ADD_NEVER) if (x.adds.never && x.adds.never[k] === true) st.adds.never[k] = true;
+        st.adds.never = { projected: true };
+        for (const [k] of ADD_NEVER) if (x.adds.never && typeof x.adds.never[k] === 'boolean') st.adds.never[k] = x.adds.never[k];
         if (['any', 'up', 'down', '1', '2', '3', '4'].includes(String(x.adds.count))) st.adds.count = String(x.adds.count);
       }
       st.review = x.review === true;
@@ -2549,7 +2554,7 @@
       if (!r) return [];
       const list = s.items.filter(i => {
         const v = itemValue(i) || i.rap || 0;
-        return v >= r.lo && v <= r.hi;
+        return v >= r.lo && v <= r.hi && addOk(i);
       });
       for (let i = list.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));

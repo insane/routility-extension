@@ -3006,7 +3006,10 @@ html.routility-calc-page:not(.routility-calc-ready) #content::after {
 }
 
 .routility-calc-dollar {
-  width: 16px;
+  min-width: 16px;
+  width: auto;
+  flex: none;
+  white-space: nowrap;
   text-align: center;
 }
 
@@ -10439,6 +10442,7 @@ html.routility-scrollbar-floating {
   gap: 0;
   overflow: hidden;
   border-radius: inherit;
+  container-type: inline-size;
 }
 
 .routility-calc-cash .routility-calc-cash-art {
@@ -10455,13 +10459,13 @@ html.routility-scrollbar-floating {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  max-width: 92%;
-  padding: 3px 9px;
+  max-width: 96%;
+  padding: 3px min(9px, 6cqw);
   border-radius: calc(9px * var(--routility-round, 1));
   background: #18212c;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.92), 0 4px 10px rgba(0, 0, 0, 0.45);
   color: #fff;
-  font-size: 15px;
+  font-size: min(15px, 12cqw);
   font-weight: 800;
   line-height: 20px;
   white-space: nowrap;
@@ -11147,9 +11151,10 @@ html.routility-names-wait .rbx-navbar .nav-menu-title {
 .routility-ads-acts { display: flex; align-items: center; gap: 10px; margin-left: auto; flex: 0 0 auto; }
 .routility-ads-more { width: 40px; height: 40px; flex: 0 0 40px; }
 .routility-ads-menu { position: fixed; min-width: 160px; }
-.routility-ads-list .routility-ads-body { grid-template-columns: fit-content(calc(50% - 25px)) 36px minmax(0, 1fr); gap: 14px; }
+.routility-ads-list .routility-ads-body { grid-template-columns: min(444px, calc(50% - 32px)) 36px minmax(0, 1fr); gap: 14px; }
 .routility-ads-side { gap: 10px; }
-.routility-ads-side-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 20px; }
+.routility-ads-side-label { display: flex; align-items: center; justify-content: flex-start; gap: 14px; min-height: 20px; line-height: 20px; }
+.routility-ads-side-label > * { line-height: 20px; }
 .routility-ads-list .routility-ads-body > .routility-ads-side:last-child { justify-self: start; max-width: 100%; }
 .routility-ads-sk-btn { width: 96px; height: 40px; border-radius: var(--radius-medium, 12px); }
 .routility-ads-sk-btn + .routility-ads-sk-btn { width: 112px; }
@@ -18684,3 +18689,49 @@ ul.hlist.avatar-cards > li.avatar-card > .avatar-card-container {
 .routility-bot-tile .routility-bot-cmd-icon .icon { width: 14px; height: 14px; font-size: 14px; }
 .routility-bot-shell .routility-bot-tile { padding: 6px; }
 .routility-bot-shell .routility-bot-suggest-item.routility-bot-cmd { gap: 8px; }
+
+.routility-sn {
+  background-size: 200% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  font-weight: 700;
+  animation: routility-sn-shift 6s linear infinite;
+}
+@keyframes routility-sn-shift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+.routility-sn-one { background-image: linear-gradient(90deg, #ffd36b, #fff3c4, #ffb547, #ffd36b, #fff3c4, #ffb547, #ffd36b) !important; animation-duration: 3s; font-weight: 800; }
+.routility-sn-leet { background-image: linear-gradient(90deg, #6ff3ff, #b18cff, #ff8ad8, #6ff3ff, #b18cff, #ff8ad8, #6ff3ff) !important; animation-duration: 3.5s; font-weight: 800; }
+.routility-sn-year { background-image: linear-gradient(90deg, #ffb36b, #ffe27a, #ff7aa8, #ffb36b, #ffe27a, #ff7aa8, #ffb36b) !important; animation-duration: 4s; font-weight: 800; }
+.routility-sn-second { background-image: linear-gradient(90deg, #f4f7fb, #b9c6d6, #dfe7f0, #f4f7fb, #b9c6d6, #dfe7f0, #f4f7fb) !important; animation-duration: 5s; font-weight: 800; }
+.routility-sn-third { background-image: linear-gradient(90deg, #f0b07a, #c9773a, #ffd2a6, #f0b07a, #c9773a, #ffd2a6, #f0b07a) !important; animation-duration: 5s; font-weight: 800; }
+.routility-sn-top10 { background-image: linear-gradient(90deg, #ffd0b0, #ff9fb5, #ffd0b0, #ff9fb5, #ffd0b0) !important; }
+.routility-sn-repeat { background-image: linear-gradient(90deg, #ffd36b, #ff8ad8, #7cc8ff, #ffd36b, #ff8ad8, #7cc8ff, #ffd36b) !important; }
+.routility-sn-round { background-image: linear-gradient(90deg, #8ef0d0, #7fd8f5, #8ef0d0, #7fd8f5, #8ef0d0) !important; animation-duration: 7s; }
+.routility-sn-pal { background-image: linear-gradient(90deg, #d6a8ff, #ff9ec7, #d6a8ff, #ff9ec7, #d6a8ff) !important; animation-duration: 7s; }
+.routility-sn-seq { background-image: linear-gradient(90deg, #c8f07a, #ffe08a, #c8f07a, #ffe08a, #c8f07a) !important; animation-duration: 8s; }
+.light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-one { background-image: linear-gradient(90deg, #a86f00, #d49a1a, #8a5a00, #a86f00, #d49a1a, #8a5a00, #a86f00) !important; }
+.light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-leet { background-image: linear-gradient(90deg, #0a8fa8, #6b46d6, #c0307e, #0a8fa8, #6b46d6, #c0307e, #0a8fa8) !important; }
+.light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-year { background-image: linear-gradient(90deg, #c25a00, #a87c00, #c4306e, #c25a00, #a87c00, #c4306e, #c25a00) !important; }
+.light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-second { background-image: linear-gradient(90deg, #4f5d6e, #7d8ea3, #5f6e80, #4f5d6e, #7d8ea3, #5f6e80, #4f5d6e) !important; }
+.light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-third { background-image: linear-gradient(90deg, #8a4513, #b8692e, #74390f, #8a4513, #b8692e, #74390f, #8a4513) !important; }
+.light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-top10 { background-image: linear-gradient(90deg, #b5603a, #c0406e, #b5603a, #c0406e, #b5603a) !important; }
+.light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-repeat { background-image: linear-gradient(90deg, #b07800, #c0307e, #3d63c9, #b07800, #c0307e, #3d63c9, #b07800) !important; }
+.light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-round { background-image: linear-gradient(90deg, #0a8a6e, #0a7ea8, #0a8a6e, #0a7ea8, #0a8a6e) !important; }
+.light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-pal { background-image: linear-gradient(90deg, #8a3fd0, #c0307e, #8a3fd0, #c0307e, #8a3fd0) !important; }
+.light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-seq { background-image: linear-gradient(90deg, #5f8a00, #a87a00, #5f8a00, #a87a00, #5f8a00) !important; }
+@media (prefers-reduced-motion: reduce) { .routility-sn { animation: none; } }
+
+.routility-tax-note { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 4px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--color-content-muted, #9aa0ab); }
+.routility-tax-robux { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.routility-tax-robux > .icon-robux-16x16 { flex: none; margin: 0; }
+.routility-calc-sums > .routility-tax-note { justify-content: flex-end; }
+.routility-mass-tax-row { display: flex; justify-content: flex-end; }
+.routility-mass-tax-row:empty { display: none; }
+.routility-trade-tax { overflow: hidden; }
+.routility-trade-tax > .text-lead:empty { display: none; }
+.routility-ads-item .routility-ads-thumb { position: relative; }
+.routility-ads-item .routility-ads-serial { top: auto; left: 4px; bottom: 4px; line-height: 16px; border-radius: calc(4px * var(--routility-round, 1)); }
+.routility-itip-serial:has(> .routility-sn) { opacity: 1; }
+.routility-trade-warn .routility-own-text { white-space: normal; overflow: visible; }
+html.routility-2017 .routility-calc-cash .routility-calc-cash-robux-icon { filter: brightness(0) invert(1) !important; opacity: 1 !important; }

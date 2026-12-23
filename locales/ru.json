@@ -4823,5 +4823,10 @@
  "In a Pill": "На плашке",
  "Pictures for Mutuals": "Картинки общих друзей и сообществ",
  "Shows up to 3 small pictures of your mutual friends and communities next to the numbers on the classic profile layout.": "Показывает до 3 маленьких картинок общих друзей и сообществ рядом с числами в классическом профиле.",
- "RoGold draws its own Home, profiles, trades and more, so RoUtility’s extras don’t show there. Purchase Safety Lock doesn’t cover RoGold’s own buy windows either.": "RoGold показывает свои страницы главной, профилей, обменов и другие, поэтому дополнения RoUtility там не видны. «Защита от случайных покупок» тоже не действует в окнах покупки RoGold."
+ "RoGold draws its own Home, profiles, trades and more, so RoUtility’s extras don’t show there. Purchase Safety Lock doesn’t cover RoGold’s own buy windows either.": "RoGold показывает свои страницы главной, профилей, обменов и другие, поэтому дополнения RoUtility там не видны. «Защита от случайных покупок» тоже не действует в окнах покупки RoGold.",
+ "Swiss Franc": "Швейцарский франк",
+ "Singapore Dollar": "Сингапурский доллар",
+ "Hong Kong Dollar": "Гонконгский доллар",
+ "Includes {robux} ({after} after tax)": "Включая {robux} ({after} после комиссии)",
+ "Roblox takes 30% of Robux in trades. Value counts what’s left, Price counts all of it and RAP counts none.": "Roblox забирает 30% Robux в обменах. Ценность учитывает остаток, Цена учитывает всё, а RAP не учитывает ничего."
 }

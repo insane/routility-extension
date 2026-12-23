@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { el, pageTitle, formatUSD, formatCash, cash, fromCash, formatNumber, shortValue, request, itemValue, valueTag, shows, chunks, robuxPath } = window.RoUtilityUI;
+  const { el, pageTitle, formatUSD, formatCash, cash, fromCash, formatNumber, shortValue, request, itemValue, valueTag, shows, chunks, robuxPath, serialTag, serialInk, afterTax, taxNote } = window.RoUtilityUI;
   const showing = shows('Calc');
   const { lt, ltn, LT } = window.RoUtilityI18n;
   const PATH = /^\/(trades\/|trade-)calculator\/?$/i;
@@ -99,7 +99,6 @@
 
   function entryRap(e) {
     if (e.kind === 'item') return e.rap || 0;
-    if (e.kind === 'robux') return e.amount;
     return 0;
   }
 
@@ -110,7 +109,7 @@
 
   function entryWorth(e) {
     if (e.kind === 'item') return entryValue(e) || e.rap || 0;
-    if (e.kind === 'robux') return e.amount;
+    if (e.kind === 'robux') return afterTax(e.amount);
     return 0;
   }
 
@@ -340,6 +339,8 @@
         sums.appendChild(line);
       }
       sums.appendChild(totalLine(lt('Price est.'), usdText(t.usd), 'content-emphasis', markIcon('usd')));
+      const added = filled(side).reduce((n, e) => n + (e.kind === 'robux' ? e.amount : 0), 0);
+      if (added > 0) sums.appendChild(taxNote(added));
       panel.classList.toggle('routility-calc-adding', s.adding === side);
     }
   }
@@ -567,7 +568,7 @@
       tags.append(...window.RoUtilityUI.tagIcons(item));
       thumbBox.appendChild(tags);
     }
-    if (item.serial) thumbBox.appendChild(el('span', 'routility-calc-serial text-label-small', '#' + formatNumber(item.serial)));
+    if (item.serial) thumbBox.appendChild(serialTag(item.serial, item.name, 'routility-calc-serial text-label-small'));
     btn.appendChild(thumbBox);
     const cap = el('div', 'item-card-caption');
     cap.appendChild(el('div', 'item-card-name text-overflow', item.name));
@@ -1222,7 +1223,7 @@
         if (e.serial) {
           const tag = '#' + formatNumber(e.serial);
           box(tx + 5, ty + 5, width(tag, 9, 700) + 10, 15, 7.5, 'rgba(0, 0, 0, 0.55)');
-          type(tag, tx + 10, ty + 15.7, 9, '#ffffff', 700);
+          type(tag, tx + 10, ty + 15.7, 9, serialInk(g, e.serial, e.name, tx + 10, width(tag, 9, 700)) || '#ffffff', 700);
         }
         let cy = ty + TILE + 15;
         const caption = (text, color, weight) => {
@@ -1254,9 +1255,11 @@
         const plus = items.length ? '+' : '';
         let ax = left;
         if (e.kind === 'robux') {
-          if (plus) ax += type(plus, ax, ay, 13, T.text2, 650) + 1;
-          robux(ax, ay - 12, 15, T.text2);
-          type(formatNumber(e.amount), ax + 20, ay, 13, T.text2, 650);
+          for (const part of lt('Includes {robux} ({after} after tax)', { after: formatNumber(afterTax(e.amount)) }).split(/(\{robux\})/)) {
+            if (part !== '{robux}') { ax += type(part, ax, ay, 13, T.text2, 650); continue; }
+            robux(ax, ay - 12, 15, T.text2);
+            ax += 20 + type(formatNumber(e.amount), ax + 20, ay, 13, T.text2, 650);
+          }
           return;
         }
         if (flag) {

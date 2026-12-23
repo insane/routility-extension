@@ -8,7 +8,7 @@
   const ICON_YOU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-3-3"/><path d="M17 17H4l3 3"/></svg>';
   const ICON_THEM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>';
 
-  const afterFee = robux => Math.floor((Number(robux) || 0) * 0.7);
+  const afterFee = window.RoUtilityUI.afterTax;
   let on = true;
   let rate = 0.0038;
   let catalog = null;
@@ -415,10 +415,10 @@
       const gave = detailItems(yours, map, then);
       const got = detailItems(theirs, map, then);
       const paid = Number(yours.robux) || 0;
-      const earned = afterFee(theirs.robux);
+      const earned = Number(theirs.robux) || 0;
       swap.replaceChildren(itemsRow(gave, map, 0, paid), el('span', 'routility-tp-arrow content-muted', '→'), itemsRow(got, map, 0, earned));
       const sum = (list, key) => list.reduce((n, x) => n + (Number(x[key]) || 0), 0);
-      nums.replaceChildren(signed(got.reduce((n, x) => n + thenOf(x), 0) - gave.reduce((n, x) => n + thenOf(x), 0) + earned - paid, 'value', [...gave, ...got].some(x => !thenOf(x))));
+      nums.replaceChildren(signed(got.reduce((n, x) => n + thenOf(x), 0) - gave.reduce((n, x) => n + thenOf(x), 0) + afterFee(earned) - afterFee(paid), 'value', [...gave, ...got].some(x => !thenOf(x))));
       const usd = signed(sum(got, 'usd') - sum(gave, 'usd') + (earned - paid) * rate, 'usd', [...gave, ...got].some(x => !x.usd));
       usd.className = 'text-body-small content-muted routility-tp-usd';
       nums.appendChild(usd);

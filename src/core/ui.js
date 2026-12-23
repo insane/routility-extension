@@ -191,6 +191,7 @@
     USD: ['$', LT('US Dollar')], EUR: ['€', LT('Euro')], GBP: ['£', LT('British Pound')], CAD: ['C$', LT('Canadian Dollar')],
     AUD: ['A$', LT('Australian Dollar')], JPY: ['¥', LT('Japanese Yen')], CNY: ['¥', LT('Chinese Yuan')], KRW: ['₩', LT('Korean Won')],
     INR: ['₹', LT('Indian Rupee')], BRL: ['R$', LT('Brazilian Real')], MXN: ['MX$', LT('Mexican Peso')], TRY: ['₺', LT('Turkish Lira')],
+    CHF: ['CHF\u00a0', LT('Swiss Franc')], SGD: ['S$', LT('Singapore Dollar')], HKD: ['HK$', LT('Hong Kong Dollar')],
   };
   const FIAT_WHOLE = new Set(['JPY', 'KRW']);
   const FIAT_STALE = 12 * 3600e3;
@@ -205,7 +206,7 @@
     fiat = { code, symbol: FIAT[code][0], rate: rate > 0 ? rate : 1, rates };
     document.documentElement.style.setProperty('--routility-cash-sign', JSON.stringify(fiat.symbol));
     document.documentElement.classList.toggle('routility-cash-text', fiat.symbol !== '$');
-    const stale = !store || !(Date.now() - Number(store.ts) < FIAT_STALE);
+    const stale = !store || !(Date.now() - Number(store.ts) < FIAT_STALE) || !(want === 'USD' || rate > 0);
     const need = want !== 'USD' || (s && s.calcRobux === 'custom' && s.calcRateCurrency && s.calcRateCurrency !== 'USD');
     if (need && stale && !fiatAsked) {
       fiatAsked = true;
@@ -218,7 +219,7 @@
     setFiat(early.routilitySettings, early.routilityFiatRates);
   } catch {}
 
-  const CASH_SIGN = /^(MX\$|R\$|C\$|A\$|\$|€|£|¥|₩|₹|₺)/;
+  const CASH_SIGN = /^(MX\$|HK\$|R\$|C\$|A\$|S\$|CHF\u00a0|\$|€|£|¥|₩|₹|₺)/;
 
   function bareCash() {
     document.documentElement.style.setProperty('--routility-cash-sign', JSON.stringify(fiat.symbol));
@@ -675,7 +676,7 @@
   function itemTipCard(info) {
     const card = el('div', 'routility-itip');
     const title = el('div', 'routility-itip-title', info.name || '');
-    if (info.serial) title.appendChild(el('span', 'routility-itip-serial', '#' + formatNumber(Number(info.serial))));
+    if (info.serial) title.appendChild(serialTag(info.serial, info.name, 'routility-itip-serial'));
     card.appendChild(title);
     const row = (key, label, icon, text) => {
       if (info[key] === undefined) return;
@@ -1034,6 +1035,75 @@
       if (i.bundleId) byBundle.set(String(i.bundleId), i);
     }
     return (entry) => (entry.bundle ? byBundle.get(entry.targetId) : byId.get(entry.targetId)) || null;
+  }
+
+  const SERIAL_YEAR = /(?:^|\D)((?:19|20)\d{2})(?!\d)/g;
+
+  function serialKind(serial, name) {
+    if (serial == null || serial === '') return '';
+    const n = Number(serial);
+    if (!Number.isInteger(n) || n < 0) return '';
+    const t = String(n);
+    if (n <= 1) return 'one';
+    if (n === 1337) return 'leet';
+    if (n >= 1900 && n <= 2099 && [...String(name || '').matchAll(SERIAL_YEAR)].some(m => Number(m[1]) === n)) return 'year';
+    if (n <= 3) return n === 3 ? 'third' : 'second';
+    if (n <= 10) return 'top10';
+    if (/^(\d)\1+$/.test(t)) return 'repeat';
+    if (/^[1-9]00+$/.test(t)) return 'round';
+    if (t.length >= 4 && t === [...t].reverse().join('')) return 'pal';
+    if (t.length >= 3) {
+      const steps = [...t].slice(1).map((d, i) => Number(d) - Number(t[i]));
+      if (steps.every(d => d === 1) || steps.every(d => d === -1)) return 'seq';
+    }
+    return '';
+  }
+
+  function serialText(text, name) {
+    const out = document.createDocumentFragment();
+    for (const part of String(text).split(/(#\d[\d,]*)/)) {
+      if (!part) continue;
+      const kind = /^#\d/.test(part) ? serialKind(part.replace(/\D/g, ''), name) : '';
+      out.append(kind ? el('span', 'routility-sn routility-sn-' + kind, part.replace(/,$/, '')) : part);
+      if (kind && part.endsWith(',')) out.append(',');
+    }
+    return out;
+  }
+
+  function serialTag(serial, name, className) {
+    const tag = el('span', className);
+    tag.appendChild(serialText('#' + formatNumber(Number(serial)), name));
+    return tag;
+  }
+
+  const SERIAL_INK = {
+    one: ['#ffd36b', '#fff3c4', '#ffb547'], leet: ['#6ff3ff', '#b18cff', '#ff8ad8'], year: ['#ffb36b', '#ffe27a', '#ff7aa8'],
+    second: ['#f4f7fb', '#b9c6d6', '#dfe7f0'], third: ['#f0b07a', '#c9773a', '#ffd2a6'], top10: ['#ffd0b0', '#ff9fb5'],
+    repeat: ['#ffd36b', '#ff8ad8', '#7cc8ff'], round: ['#8ef0d0', '#7fd8f5'], pal: ['#d6a8ff', '#ff9ec7'], seq: ['#c8f07a', '#ffe08a'],
+  };
+
+  function serialInk(g, serial, name, x, width) {
+    const inks = SERIAL_INK[serialKind(serial, name)];
+    if (!inks) return null;
+    const fill = g.createLinearGradient(x, 0, x + width, 0);
+    inks.forEach((c, i) => fill.addColorStop(i / (inks.length - 1), c));
+    return fill;
+  }
+
+  function afterTax(robux) {
+    return Math.floor((Number(robux) || 0) * 7 / 10);
+  }
+
+  function taxNote(robux, className) {
+    const box = el('span', 'routility-injected routility-tax-note' + (className ? ' ' + className : ''));
+    for (const part of lt('Includes {robux} ({after} after tax)', { after: formatNumber(afterTax(robux)) }).split(/(\{robux\})/)) {
+      if (part !== '{robux}') { if (part) box.append(part); continue; }
+      const amount = el('span', 'routility-tax-robux');
+      amount.append(el('span', 'icon-robux-16x16'), formatNumber(robux));
+      box.append(amount);
+    }
+    box.dataset.rtTip = lt('Roblox takes 30% of Robux in trades. Value counts what’s left, Price counts all of it and RAP counts none.');
+    return box;
   }
 
   function cashTile(kind, amount) {
@@ -1608,7 +1678,7 @@
 
   const robuxPath = new Path2D('M19.78 4.897A4.369 4.369 0 0122 8.69v6.62a4.37 4.37 0 01-2.22 3.792l-5.812 3.311a4.487 4.487 0 01-4.437 0l-5.813-3.31A4.37 4.37 0 011.5 15.31V8.69c0-1.565.846-3.011 2.218-3.793l5.813-3.31a4.487 4.487 0 014.437 0l5.813 3.31zM10.31 3.09L4.648 6.313a2.836 2.836 0 00-1.44 2.463v6.448c0 1.015.548 1.954 1.44 2.463l5.66 3.223c.892.508 1.99.508 2.882 0l5.66-3.223a2.838 2.838 0 001.442-2.463V8.776c0-1.017-.55-1.955-1.441-2.463L13.19 3.09a2.914 2.914 0 00-2.882 0zm2.624 1.801l4.466 2.543a2.33 2.33 0 011.184 2.024v5.087a2.33 2.33 0 01-1.184 2.023l-4.466 2.544a2.394 2.394 0 01-2.367 0L6.1 16.568a2.33 2.33 0 01-1.183-2.023V9.458c0-.835.451-1.606 1.183-2.024l4.466-2.543a2.394 2.394 0 012.367 0zM9.188 14.53h5.124V9.473H9.189v5.057z');
 
-  window.RoUtilityUI = { statRow, placeShared, robuxPath, robloxPost, robloxSend, checkMissing: () => checkMissing, itemTip, stripNavBadges, gameDetails, tagIcon, tagIcons, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, itemModel, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, flagNow: (key) => flagCache.get(key), priceTitle, mark, request, confirmDialog, flash };
+  window.RoUtilityUI = { serialKind, serialText, serialTag, serialInk, afterTax, taxNote, statRow, placeShared, robuxPath, robloxPost, robloxSend, checkMissing: () => checkMissing, itemTip, stripNavBadges, gameDetails, tagIcon, tagIcons, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, itemModel, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, flagNow: (key) => flagCache.get(key), priceTitle, mark, request, confirmDialog, flash };
 })();
 
 (function () {

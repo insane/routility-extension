@@ -9,7 +9,7 @@
   const PRICE_SELECTOR = '.item-card-price:not(.routility-card-usd), .item-value:not(.routility-card-usd)';
   const TAB_TYPES = { Inbound: 'Inbound', Outbound: 'Outbound', Completed: 'Completed', Inactive: 'Inactive' };
   const DETAILS_KEY = 'routilityTradeDetails5';
-  const afterFee = (robux) => Math.floor((Number(robux) || 0) * 0.7);
+  const afterFee = window.RoUtilityUI.afterTax;
 
   let observer = null;
 
@@ -67,6 +67,11 @@
     const v = totalLine(offer)?.querySelector('.robux-line-value')?.textContent || '';
     const n = Number(v.replace(/[^\d]/g, ''));
     return v && Number.isFinite(n) ? n : null;
+  }
+
+  function rapOnly(offer, robux) {
+    const total = nativeTotal(offer);
+    return total === null ? null : Math.max(0, total - robux);
   }
 
   function setTone(node, tone) {
@@ -160,7 +165,7 @@
     if (row && row.dataset.key === key) return;
     if (!row) {
       row = el('div', 'routility-total-line routility-injected ' + cls);
-      const order = ['routility-trade-val', 'routility-trade-usd'];
+      const order = ['routility-trade-val', 'routility-trade-usd', 'routility-trade-tax'];
       const before = order.slice(0, order.indexOf(cls)).reverse().map(c => offer.querySelector('.' + c)).find(Boolean);
       (before || anchor).after(row);
     }
@@ -223,7 +228,6 @@
       if (exactRobux && exactRobux.key === exactKey) {
         exactRobux.raw.forEach((v, i) => {
           robuxRaw[i] = v;
-          nativeRobux[i] = exactRobux.native[i];
           robuxUsd[i] = v * robuxRate;
         });
       }
@@ -233,7 +237,7 @@
         const box = o.querySelector('.robux-input-group input') || boxes[i];
         const typed = window.RoUtilityUI.parseAmount(box ? box.value : '', true);
         nativeRobux[i] = typed;
-        robuxRaw[i] = i === 1 ? afterFee(typed) : typed;
+        robuxRaw[i] = typed;
         robuxUsd[i] = robuxRaw[i] * robuxRate;
       });
     }
@@ -241,14 +245,14 @@
     const paint = () => {
       const totals = pricesPerOffer.map((list, i) => ({
         usd: list.reduce((s, p) => s + (p ? p.usd : 0), 0),
-        value: list.reduce((s, p, j) => s + (worthOf(p) || cardRap(cardsPerOffer[i][j])), 0) + robuxRaw[i],
+        value: list.reduce((s, p, j) => s + (worthOf(p) || cardRap(cardsPerOffer[i][j])), 0) + afterFee(robuxRaw[i]),
         valued: list.filter(p => itemValue(p) > 0).length,
         priced: list.filter(Boolean).length,
         missing: list.filter(p => !p).length,
       }));
 
       if (offers.length === 2 && offers[0].matches('.trade-request-window-offer')) {
-        lastRequest = { totals: totals.map((t, i) => ({ ...t, usd: t.usd + robuxUsd[i] })), rap: [nativeTotal(offers[0]), nativeTotal(offers[1])], items: cardsPerOffer.map(list => list.length) };
+        lastRequest = { totals: totals.map((t, i) => ({ ...t, usd: t.usd + robuxUsd[i] })), rap: offers.map((o, i) => rapOnly(o, nativeRobux[i])), items: cardsPerOffer.map(list => list.length) };
         sendSummary();
       }
 
@@ -265,7 +269,7 @@
           }
         });
         if (!valuesOn) {
-          offer.querySelectorAll('.routility-trade-usd, .routility-trade-val, .routility-card-usd, .routility-card-worth, .routility-card-tags, .routility-trade-diffs').forEach(n => n.remove());
+          offer.querySelectorAll('.routility-trade-usd, .routility-trade-val, .routility-card-usd, .routility-card-worth, .routility-card-tags, .routility-trade-diffs, .routility-trade-tax').forEach(n => n.remove());
           return;
         }
         const t = totals[i];
@@ -277,10 +281,12 @@
         else offer.querySelector('.routility-trade-usd')?.remove();
         if (show.value && totals.some(x => x.valued > 0)) summaryRow(offer, 'routility-trade-val', '', String(t.value), { node: valueMark(t.value, 'text-robux-lg robux-line-value') });
         else offer.querySelector('.routility-trade-val')?.remove();
+        if (robuxRaw[i] > 0) summaryRow(offer, 'routility-trade-tax', '', String(robuxRaw[i]), { node: window.RoUtilityUI.taxNote(robuxRaw[i]) });
+        else offer.querySelector('.routility-trade-tax')?.remove();
       });
 
       if (lastRequest) tradeWarning(offers, lastRequest.totals);
-      if (offers.length === 2 && valuesOn) diffPills(offers, totals, robuxUsd, [robuxRaw[0] - nativeRobux[0], robuxRaw[1] - nativeRobux[1]]);
+      if (offers.length === 2 && valuesOn) diffPills(offers, totals, robuxUsd, nativeRobux);
     };
     paint();
     offers.forEach(o => { o.dataset.rtDone = '1'; });
@@ -290,26 +296,22 @@
     if (token !== offersToken || !d || !d.participantAOffer || !d.participantBOffer) return;
     const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
     const [mine, theirs] = String(d.participantBOffer.user?.id) === me ? [d.participantBOffer, d.participantAOffer] : [d.participantAOffer, d.participantBOffer];
-    const exact = [Number(mine.robux) || 0, afterFee(theirs.robux)];
-    const native = [Number(mine.robux) || 0, Number(theirs.robux) || 0];
+    const exact = [Number(mine.robux) || 0, Number(theirs.robux) || 0];
     if (exact.every((v, i) => !v || v === robuxRaw[i])) return;
     exact.forEach((v, i) => {
       if (!v) return;
       robuxRaw[i] = v;
-      nativeRobux[i] = native[i];
       robuxUsd[i] = v * robuxRate;
     });
-    exactRobux = { key: exactKey, raw: [...robuxRaw], native: [...nativeRobux] };
+    exactRobux = { key: exactKey, raw: [...robuxRaw] };
     paint();
   }
 
-  function diffPills(offers, totals, robuxUsd = [0, 0], feeAdjust = [0, 0]) {
+  function diffPills(offers, totals, robuxUsd = [0, 0], nativeRobux = [0, 0]) {
     const host = offers[0];
     const rap = window.RoUtilityUI.formatNumber;
-    const nativeGive = nativeTotal(offers[0]);
-    const nativeGet = nativeTotal(offers[1]);
-    const rapGive = nativeGive === null ? null : nativeGive + feeAdjust[0];
-    const rapGet = nativeGet === null ? null : nativeGet + feeAdjust[1];
+    const rapGive = rapOnly(offers[0], nativeRobux[0]);
+    const rapGet = rapOnly(offers[1], nativeRobux[1]);
     const unsure = totals[0].missing + totals[1].missing;
     const usdGive = totals[0].usd + robuxUsd[0];
     const usdGet = totals[1].usd + robuxUsd[1];
@@ -424,7 +426,7 @@
   function loadStoredDetails() {
     if (!storedDetails) {
       storedDetails = new Promise(resolve => chrome.storage.local.get(DETAILS_KEY, (s) => {
-        for (const [id, v] of Object.entries(s[DETAILS_KEY] || {})) if (!tradeDetails.has(id)) tradeDetails.set(id, slimDetail(v));
+        for (const [id, v] of Object.entries(s[DETAILS_KEY] || {})) if (!tradeDetails.has(id) && !(v.robuxGet > 0)) tradeDetails.set(id, slimDetail(v));
         resolve();
       }));
     }
@@ -432,7 +434,7 @@
   }
 
   function slimDetail(v) {
-    return { give: v.give || [], get: v.get || [], robuxGive: Number(v.robuxGive) || 0, robuxGet: Number(v.robuxGet) || 0 };
+    return { give: v.give || [], get: v.get || [], robuxGive: Number(v.robuxGive) || 0, robuxIn: Number(v.robuxIn) || 0 };
   }
 
   const detailFails = new Map();
@@ -456,7 +458,7 @@
           const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
           const [mine, theirs] = String(b.user?.id) === me ? [b, a] : [a, b];
           const keys = o => (o.items || []).map(offerPriceKey).filter(Boolean);
-          tradeDetails.set(id, { give: keys(mine), get: keys(theirs), robuxGive: Number(mine.robux) || 0, robuxGet: afterFee(theirs.robux) });
+          tradeDetails.set(id, { give: keys(mine), get: keys(theirs), robuxGive: Number(mine.robux) || 0, robuxIn: Number(theirs.robux) || 0 });
           saveDetails();
         } else if (Date.now() >= robloxCooldown) {
           const n = (detailFails.get(id) || 0) + 1;
@@ -567,9 +569,9 @@
     for (const k of ['value', 'rap', 'usd']) if (pair.length < 2 && vis[k] && !pair.includes(k)) pair.push(k);
     const valued = [...give, ...get].some(p => itemValue(p) > 0);
     const rbGive = Number(detail.robuxGive) || 0;
-    const rbGet = Number(detail.robuxGet) || 0;
-    const rapGive = add(giveRaps) + rbGive;
-    const rapGet = add(getRaps) + rbGet;
+    const rbGet = Number(detail.robuxIn) || 0;
+    const rapGive = add(giveRaps);
+    const rapGet = add(getRaps);
     const hasRap = rapGive || rapGet;
     const wantValue = pair.includes('value') && valued;
     const wantRap = (pair.includes('rap') || (pair.includes('value') && !valued && vis.rap)) && hasRap;
@@ -578,8 +580,8 @@
     }
     if (wantValue) {
       const sum = (list, rapList) => list.reduce((s, p, i) => s + (worthOf(p) || rapList[i]), 0);
-      const giveVal = sum(give, giveRaps) + rbGive;
-      const getVal = sum(get, getRaps) + rbGet;
+      const giveVal = sum(give, giveRaps) + afterFee(rbGive);
+      const getVal = sum(get, getRaps) + afterFee(rbGet);
       box.appendChild(markUnsure(worthPill(giveVal, getVal, lt('Value: {give} vs {get}', { give: rap(giveVal), get: rap(getVal) })), [...give, ...get].filter((p, i) => !worthOf(p) && !raps[i]).length));
     }
     if (pair.includes('usd') && [...give, ...get].some(Boolean)) {
@@ -1209,7 +1211,7 @@
     preview = null;
   }
 
-  function previewSide(label, offer, map, received) {
+  function previewSide(label, offer, map) {
     const box = el('div', 'flex flex-col gap-xsmall');
     const items = (offer.items || []).map(it => {
       const k = offerItemKey(it);
@@ -1244,7 +1246,7 @@
     }
     if (!items.length && !(offer.robux > 0)) row.appendChild(el('span', 'text-body-small content-muted', lt('Nothing')));
     box.appendChild(row);
-    return { node: box, missing, usd: usd + (received ? afterFee(offer.robux) : Number(offer.robux) || 0) * robuxRate };
+    return { node: box, missing, usd: usd + (Number(offer.robux) || 0) * robuxRate };
   }
 
   async function openPreview(row, entry) {
@@ -1270,7 +1272,7 @@
     const [mine, theirs] = String(b.user?.id) === me ? [b, a] : [a, b];
     pop.textContent = '';
     const give = previewSide(lt('You give'), mine, map);
-    const get = previewSide(lt('You receive'), theirs, map, true);
+    const get = previewSide(lt('You receive'), theirs, map);
     pop.append(give.node, get.node);
     const need = [...pop.querySelectorAll('[data-thumb-key]')];
     if (need.length) {
@@ -2073,13 +2075,13 @@
     return out;
   }
 
-  async function offerValue(offer, received) {
+  async function offerValue(offer) {
     const items = offer.items || [];
     const keys = items.map(offerPriceKey);
     const got = keys.some(Boolean) ? await prices(keys) : [];
     if (got.some(p => p === undefined)) return null;
     let guessed = 0;
-    let usd = (received ? afterFee(offer.robux) : Number(offer.robux) || 0) * robuxRate;
+    let usd = (Number(offer.robux) || 0) * robuxRate;
     items.forEach((it, i) => {
       const p = got[i];
       const priced = !!p && Number.isFinite(p.usd);
@@ -2096,12 +2098,12 @@
     return histories.get(id);
   }
 
-  async function offerThenNow(offer, at, received) {
+  async function offerThenNow(offer, at) {
     const items = offer.items || [];
     const keys = items.map(offerPriceKey);
     const got = keys.some(Boolean) ? await prices(keys) : [];
     if (got.some(p => p === undefined)) return null;
-    const robux = (received ? afterFee(offer.robux) : Number(offer.robux) || 0) * robuxRate;
+    const robux = (Number(offer.robux) || 0) * robuxRate;
     let now = robux;
     let then = robux;
     await Promise.all(items.map(async (it, i) => {
@@ -2120,13 +2122,13 @@
     return { now, then };
   }
 
-  async function offerStats(offer, received) {
+  async function offerStats(offer) {
     const items = offer.items || [];
     const keys = items.map(offerPriceKey);
     const got = keys.some(Boolean) ? await prices(keys) : [];
     if (got.some(p => p === undefined)) return null;
-    const robux = received ? afterFee(offer.robux) : Number(offer.robux) || 0;
-    const out = { value: robux, usd: robux * robuxRate, rap: robux, count: items.length, projected: [], weak: [] };
+    const robux = Number(offer.robux) || 0;
+    const out = { value: afterFee(robux), usd: robux * robuxRate, rap: 0, count: items.length, projected: [], weak: [] };
     items.forEach((it, i) => {
       const p = got[i];
       const rap = Number(it.recentAveragePrice) || (p && Number(p.rap)) || 0;
@@ -2172,18 +2174,18 @@
     if (kind === 'dropped') {
       const at = entry.created || Date.parse(d.created) || 0;
       if (!at) return { hit: false };
-      const [give, get] = await Promise.all([offerThenNow(mine, at), offerThenNow(theirs, at, true)]);
+      const [give, get] = await Promise.all([offerThenNow(mine, at), offerThenNow(theirs, at)]);
       if (!give || !get) return { hit: false, failed: true };
       const drop = (get.then - give.then) - (get.now - give.now);
       return { hit: drop >= 0.5 && drop >= 0.03 * Math.max(give.now, get.now), drop };
     }
     if (kind === 'check') {
-      const [give, get] = await Promise.all([offerStats(mine), offerStats(theirs, true)]);
+      const [give, get] = await Promise.all([offerStats(mine), offerStats(theirs)]);
       if (!give || !get) return { hit: false, failed: true };
       return { hit: true, give, get, ...verdict(give, get) };
     }
     if (kind === 'overpay') {
-      const [give, get] = await Promise.all([offerValue(mine), offerValue(theirs, true)]);
+      const [give, get] = await Promise.all([offerValue(mine), offerValue(theirs)]);
       if (!give || !get) return { hit: false, failed: true };
       return { hit: give.usd > get.usd * 1.005 && give.usd - get.usd >= 0.01, give: give.usd, get: get.usd, guess: give.guessed + get.guessed > 0 };
     }
@@ -2676,7 +2678,7 @@
     const { d, map } = job;
     const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
     const [mine, theirs] = String(d.participantBOffer.user?.id) === me ? [d.participantBOffer, d.participantAOffer] : [d.participantAOffer, d.participantBOffer];
-    const side = (offer, received) => {
+    const side = (offer) => {
       const items = (offer.items || []).map((it) => {
         const k = offerItemKey(it);
         const c = map && (map.lookup ? map.lookup(k) : map.get(k.targetId));
@@ -2698,12 +2700,11 @@
         };
       });
       const robux = Number(offer.robux) || 0;
-      const net = received ? afterFee(robux) : robux;
       const sum = key => items.reduce((n, i) => n + (i[key] || 0), 0);
-      return { items, robux, value: sum('value') + net, usd: sum('usd') + net * robuxRate, rap: sum('rap') + net };
+      return { items, robux, value: sum('value') + afterFee(robux), usd: sum('usd') + robux * robuxRate, rap: sum('rap') };
     };
     const give = side(mine);
-    const get = side(theirs, true);
+    const get = side(theirs);
     await Promise.all([...give.items, ...get.items].filter(i => i.id).map(async (i) => { i.change = change30(await history(i.id)); }));
     return { give, get };
   }
@@ -2927,7 +2928,7 @@
         return { name: it.itemName || (c && c.name) || '', acr: (c && c.acr) || '', usd: c && c.usd > 0 ? c.usd : 0, priced: !!(c && c.usd > 0), rap, worth: (c && Number(c.value) > 0 ? Number(c.value) : 0) || rap, serial: Number(it.serialNumber) || 0, thumbKey: (k.bundle ? 'b' : '') + k.targetId };
       });
       const robux = Number(offer.robux) || 0;
-      return { user: offer.user || {}, items, robux, usd: items.reduce((n, i) => n + i.usd, 0) + robux * robuxRate, rap: items.reduce((n, i) => n + i.rap, 0), worth: items.reduce((n, i) => n + i.worth, 0) + robux, missing: items.filter(i => !i.priced).length };
+      return { user: offer.user || {}, items, robux, usd: items.reduce((n, i) => n + i.usd, 0) + robux * robuxRate, rap: items.reduce((n, i) => n + i.rap, 0), worth: items.reduce((n, i) => n + i.worth, 0) + afterFee(robux), missing: items.filter(i => !i.priced).length };
     };
     const a = side(d.participantAOffer);
     const b = side(d.participantBOffer);
@@ -3175,7 +3176,7 @@
       y += Math.max(1, Math.ceil(cells.length / COLS)) * (tileH + GAP);
       const right = W - PAD;
       const rows = [];
-      if (opts.rap) rows.push(['rap', nf(s.rap + s.robux), C.text]);
+      if (opts.rap) rows.push(['rap', nf(s.rap), C.text]);
       if (opts.value) rows.push(['value', nf(s.worth), C.value]);
       if (opts.prices) rows.push(['usd', money(s.usd) + (s.missing ? '+' : ''), C.win]);
       const tf = font(700, 15);
@@ -3197,8 +3198,8 @@
     const parts = [];
     const pctOf = (d, base) => (base > 0 ? ` (${Math.round(Math.abs(d) / base * 1000) / 10}%)` : '');
     if (opts.rap) {
-      const base = p.mine.rap + p.mine.robux;
-      const d = (p.theirs.rap + p.theirs.robux) - base;
+      const base = p.mine.rap;
+      const d = p.theirs.rap - base;
       parts.push({ k: 'rap', s: `${d >= 0 ? '+' : '-'}${nf(Math.abs(d))}${pctOf(d, base)}`, c: d === 0 ? C.muted : d > 0 ? C.win : C.over });
     }
     if (opts.value) {

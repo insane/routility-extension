@@ -418,7 +418,7 @@
     }
     span.appendChild(img);
     thumbBox.appendChild(span);
-    if (item.serials.length === 1 && item.count === 1) thumbBox.appendChild(el('span', 'routility-inv-serial', '#' + formatNumber(item.serials[0])));
+    if (item.serials.length === 1 && item.count === 1) thumbBox.appendChild(window.RoUtilityUI.serialTag(item.serials[0], item.name, 'routility-inv-serial'));
     const name = el('div', 'item-card-name');
     name.title = item.name;
     name.appendChild(el('span', null, item.count > 1 ? `${item.name} ×${formatNumber(item.count)}` : item.name));

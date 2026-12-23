@@ -71,7 +71,7 @@
     holder.appendChild(img);
     thumb.appendChild(holder);
     wrap.appendChild(thumb);
-    if (it.serial) wrap.appendChild(el('span', 'routility-inv-lim-serial', '#' + formatNumber(it.serial)));
+    if (it.serial) wrap.appendChild(window.RoUtilityUI.serialTag(it.serial, it.name, 'routility-inv-lim-serial'));
     const name = el('div', 'item-card-name');
     name.title = it.name;
     if (it.onHold) {
