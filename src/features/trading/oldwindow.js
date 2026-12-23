@@ -148,7 +148,7 @@
     } catch {}
   }
 
-  async function open(id, row) {
+  async function open(id, before) {
     close();
     const back = el('div', 'routility-modal-backdrop routility-injected routility-otw-back');
     const box = el('div', 'routility-otw');
@@ -180,7 +180,7 @@
       e.preventDefault();
       stops[e.shiftKey ? stops.length - 1 : 0].focus();
     };
-    const mine = { back, before: row, onKey };
+    const mine = { back, before, onKey };
     win = mine;
     document.addEventListener('keydown', onKey, true);
     document.documentElement.classList.add('routility-modal-open');
@@ -216,7 +216,16 @@
     const row = e.target.closest?.('.trade-row');
     if (!row || e.target.closest('a, button')) return;
     const trade = window.RoUtilityTrades.rowTrade(row);
-    if (trade) open(trade.id, row);
+    if (trade) open(trade.id, e.detail ? null : row);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!on || win || !e.isTrusted || e.repeat || (e.key !== 'Enter' && e.key !== ' ')) return;
+    if (!e.target.matches?.('.trade-row')) return;
+    const trade = window.RoUtilityTrades.rowTrade(e.target);
+    if (!trade) return;
+    e.preventDefault();
+    open(trade.id, e.target);
   });
 
   const apply = (s) => {

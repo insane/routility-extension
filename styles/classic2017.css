@@ -3796,6 +3796,15 @@ html.routility-old-trades .trades-container .trades-list-detail {
   display: none;
 }
 
+html.routility-old-trades .trades-container .trade-row.selected:not(:hover) {
+  background: transparent;
+  box-shadow: none;
+}
+
+html.routility-old-trades .trades-container .trade-row.selected:hover {
+  background: var(--color-surface-200);
+}
+
 html.routility-old-trades .trades-container .trade-row-list {
   float: none;
   width: 100%;
