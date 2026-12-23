@@ -112,9 +112,7 @@
     const s = state;
     if (!s || !s.mutual || !s.mutual.length) return;
     const label = ltn(s.mutual.length, '{n} Mutual', '{n} Mutual', { n: formatNumber(s.mutual.length) });
-    const friendsChip = document.querySelector(`a[href*="/users/${s.userId}/friends#!/friends"].radius-circle:not(.routility-mutual-chip)`);
-    const row = friendsChip?.parentElement;
-    const following = row && (row.querySelector(':scope > a[href$="/friends#!/following"]') || [...row.children].find(c => /Following$/.test(c.textContent.trim())));
+    const { row, following } = window.RoUtilityUI.statRow(s.userId) || {};
     if (following && !row.querySelector('.routility-mutual-chip')) {
       const chip = el('a', 'relative clip group/interactable focus-visible:outline-focus disabled:outline-none cursor-pointer relative flex justify-center items-center radius-circle stroke-none padding-left-medium padding-right-medium height-800 text-label-medium bg-shift-300 content-action-utility routility-injected routility-mutual-chip');
       chip.href = `/users/${s.userId}/friends#!/friends`;
@@ -124,15 +122,8 @@
       chip.append(layer, stack(s, 18), el('span', 'padding-y-xsmall text-no-wrap text-truncate-end', label));
       following.after(trigger(chip));
     }
-    const info = document.querySelector('.routility-classic .header-details ul.details-info');
-    if (info && !document.querySelector('.routility-classic .routility-mutual-li')) {
-      const li = el('li', 'routility-injected routility-mutual-li');
-      const a = el('a', 'text-name routility-mutual-count');
-      a.href = `/users/${s.userId}/friends#!/friends`;
-      a.append(stack(s, 16), el('span', null, formatNumber(s.mutual.length)));
-      li.append(trigger(a), el('div', 'text-label font-caption-header', lt('Mutual')));
-      info.appendChild(li);
-    }
+    const count = formatNumber(s.mutual.length);
+    window.RoUtilityUI.placeShared({ kind: 'friends', count, href: `/users/${s.userId}/friends#!/friends`, text: ltn(s.mutual.length, '{n} mutual friend', '{n} mutual friends', { n: count }), short: label, stack: (size) => stack(s, size), trigger });
   }
 
   async function setup(userId, opts = {}) {
@@ -168,7 +159,7 @@
     if (!state) return;
     state.observer?.disconnect();
     state = null;
-    document.querySelectorAll('.routility-mutual-chip, .routility-mutual-li').forEach(n => n.remove());
+    document.querySelectorAll('.routility-mutual-chip, .routility-shared-friends').forEach(n => n.remove());
   }
 
   window.RoUtilityMutual = { setup, teardown };

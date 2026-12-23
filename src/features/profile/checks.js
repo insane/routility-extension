@@ -244,13 +244,18 @@
     else box.insertBefore(icon, box.querySelector(':scope > .routility-user-badge, :scope > .routility-name-holder'));
   }
 
+  function profileName() {
+    const name = document.querySelector('#profile-header-title-container-name');
+    return name && name.textContent.trim() ? name : null;
+  }
+
   function run() {
     const page = path.match(/^\/users\/(\d+)\/profile\/?$/i);
     if (!page) return;
     const m = marks[page[1]];
     const raw = m && Date.now() - m.at < DAY && m.deep ? m : null;
     const classic = document.querySelector('.routility-classic .routility-name-badges');
-    const name = document.querySelector('#profile-header-title-container-name');
+    const name = profileName();
     for (const scope of [classic, name && name.parentElement]) {
       if (!scope) continue;
       const blue = [...scope.querySelectorAll('.icon-filled-verified-backplate')].map(p => {
@@ -302,7 +307,7 @@
     const on = isStar(page[1]);
     const classic = document.querySelector('.routility-classic .routility-name-badges');
     if (classic) starBox(classic, on);
-    const name = document.querySelector('#profile-header-title-container-name');
+    const name = profileName();
     if (name && name.parentElement) {
       const box = [...name.parentElement.children].find(c => c !== name && !c.classList.contains('routility-star-badge') && (c.classList.contains('routility-name-holder') || !c.classList.contains('routility-injected')));
       if (box) {

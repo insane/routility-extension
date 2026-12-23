@@ -4813,5 +4813,12 @@
  "Look It Up": "Sprawdź",
  "Got it. Now drop something on the other side.": "Jest. Teraz rzuć coś na drugą stronę.",
  "Shake Again": "Potrząśnij jeszcze",
- "Reveal": "Odkryj"
+ "Reveal": "Odkryj",
+ "Where Mutuals Show": "Miejsce wspólnych znajomych i społeczności",
+ "Where mutual friends and communities go on the classic profile layout: next to the username, in the row with Friends and Followers, or in a pill by the inventory value. When there’s no room, they go next to the username.": "Gdzie w klasycznym układzie profilu są wspólni znajomi i społeczności: obok nazwy użytkownika, w wierszu ze znajomymi i obserwującymi albo w etykiecie przy wartości ekwipunku. Gdy brakuje miejsca, trafiają obok nazwy użytkownika.",
+ "Next to Username": "Obok nazwy użytkownika",
+ "With Followers": "Przy obserwujących",
+ "In a Pill": "W etykiecie",
+ "Pictures for Mutuals": "Obrazki wspólnych znajomych i społeczności",
+ "Shows up to 3 small pictures of your mutual friends and communities next to the numbers on the classic profile layout.": "Pokazuje do 3 małych obrazków wspólnych znajomych i społeczności obok liczb w klasycznym układzie profilu."
 }

@@ -4326,5 +4326,12 @@
  "Look It Up": "ส่องเลย",
  "Got it. Now drop something on the other side.": "ได้ละ ทีนี้วางอะไรอีกฝั่งหน่อย",
  "Shake Again": "เขย่าอีกที",
- "Reveal": "เปิด"
+ "Reveal": "เปิด",
+ "Where Mutuals Show": "ตำแหน่งเพื่อนและคอมมูนิตี้ที่มีร่วมกัน",
+ "Where mutual friends and communities go on the classic profile layout: next to the username, in the row with Friends and Followers, or in a pill by the inventory value. When there’s no room, they go next to the username.": "ตำแหน่งที่แสดงเพื่อนและคอมมูนิตี้ที่มีร่วมกันในโปรไฟล์แบบคลาสสิก: ข้างชื่อผู้ใช้ ในแถวเดียวกับเพื่อนและผู้ติดตาม หรือในป้ายข้างมูลค่าช่องเก็บของ ถ้าที่ไม่พอจะแสดงข้างชื่อผู้ใช้",
+ "Next to Username": "ข้างชื่อผู้ใช้",
+ "With Followers": "แถวเดียวกับผู้ติดตาม",
+ "In a Pill": "ในป้าย",
+ "Pictures for Mutuals": "รูปเพื่อนและคอมมูนิตี้ที่มีร่วมกัน",
+ "Shows up to 3 small pictures of your mutual friends and communities next to the numbers on the classic profile layout.": "แสดงรูปเล็กของเพื่อนและคอมมูนิตี้ที่มีร่วมกันสูงสุด 3 รูปข้างตัวเลขในโปรไฟล์แบบคลาสสิก"
 }

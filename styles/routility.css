@@ -1309,28 +1309,6 @@ html.routility-av-adv-auto [role=dialog][data-state] {
   height: 100%;
 }
 
-.routility-mutual-li .routility-mutual-count {
-  display: inline-flex;
-  align-items: center;
-  cursor: pointer;
-}
-
-.routility-classic .details-info > :is(.routility-mutual-li, .routility-groups-li):not(.routility-info-stat) {
-  position: absolute !important;
-  visibility: hidden !important;
-}
-
-.routility-mutual-li,
-.routility-groups-li {
-  cursor: default;
-}
-
-.routility-groups-li .routility-mutual-count {
-  display: inline-flex;
-  align-items: center;
-  cursor: pointer;
-}
-
 .routility-mutual-pop {
   position: fixed;
   z-index: 1060;
@@ -8354,49 +8332,59 @@ html.routility-streamer-account .routility-devices-list > li:not(:first-child) .
 
 
 
-.routility-classic-pills > .routility-pill-stat {
+.routility-shared {
   display: inline-flex;
-  flex-shrink: 0;
+  flex: 0 0 auto;
   align-items: center;
-  gap: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+  color: var(--color-content-muted);
+}
+
+.routility-classic-handle > .routility-shared::before,
+.routility-shared-pill > .routility-shared + .routility-shared::before {
+  width: 1px;
+  height: 12px;
+  margin-right: 8px;
+  background: currentColor;
+  opacity: 0.45;
+  content: '';
+}
+
+.routility-shared b {
+  font-weight: 600;
+  color: var(--color-content-emphasis);
+}
+
+.routility-shared,
+.routility-shared:hover,
+.routility-shared-li a,
+.routility-shared-li a:hover {
+  text-decoration: none !important;
+}
+
+.routility-shared:hover {
+  color: var(--color-content-emphasis);
+}
+
+.routility-shared-li .routility-mutual-stack {
+  vertical-align: -3px;
+}
+
+.routility-shared-pill {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
   height: 28px;
   padding: 0 12px;
-  border-radius: 999px;
-  background: var(--color-surface-300);
-  white-space: nowrap;
+  border-radius: calc(8px * var(--routility-round, 1));
+  background-color: var(--color-shift-300, rgba(127, 127, 127, 0.2));
 }
 
-.routility-classic-pills > .routility-pill-stat .text-name {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 28px;
-}
-
-.routility-classic-pills > .routility-pill-stat .text-label {
-  font-size: 12px;
-  line-height: 28px;
-}
-
-.routility-classic-pills > .routility-pill-stat {
-  cursor: pointer;
-  transition: background-color 0.12s ease;
-}
-
-.routility-classic-pills > .routility-pill-stat:hover {
-  background: var(--color-surface-300);
-  filter: brightness(1.18);
-}
-
-.routility-classic-pills > .routility-pill-stat a,
-.routility-classic-pills > .routility-pill-stat a:hover {
-  text-decoration: none !important;
-}
-
-.routility-classic .routility-mutual-count,
-.routility-classic .routility-mutual-count:hover,
-.routility-classic .routility-mutual-count * {
-  text-decoration: none !important;
+.routility-shared-pill:not(:has(> .routility-shared)) {
+  display: none;
 }
 
 .friend-tile-dropdown:not(.friend-tile-dropdown--iarc) {

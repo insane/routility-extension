@@ -4326,5 +4326,12 @@
  "Look It Up": "찾아보기",
  "Got it. Now drop something on the other side.": "좋아요. 이제 반대쪽에도 뭔가 올려 봐요.",
  "Shake Again": "다시 흔들기",
- "Reveal": "공개"
+ "Reveal": "공개",
+ "Where Mutuals Show": "함께 아는 친구와 커뮤니티 위치",
+ "Where mutual friends and communities go on the classic profile layout: next to the username, in the row with Friends and Followers, or in a pill by the inventory value. When there’s no room, they go next to the username.": "클래식 프로필 레이아웃에서 함께 아는 친구와 공통 커뮤니티를 표시할 위치입니다. 사용자 이름 옆, 친구와 팔로워 줄, 인벤토리 가치 옆 라벨 중에서 고를 수 있습니다. 공간이 없으면 사용자 이름 옆에 표시됩니다.",
+ "Next to Username": "사용자 이름 옆",
+ "With Followers": "팔로워와 함께",
+ "In a Pill": "라벨 안",
+ "Pictures for Mutuals": "함께 아는 친구와 커뮤니티 사진",
+ "Shows up to 3 small pictures of your mutual friends and communities next to the numbers on the classic profile layout.": "클래식 프로필 레이아웃에서 함께 아는 친구와 공통 커뮤니티의 작은 사진을 최대 3개까지 숫자 옆에 표시합니다."
 }

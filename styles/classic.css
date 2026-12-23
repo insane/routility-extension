@@ -234,14 +234,6 @@ html.routility-classic-on:not(.routility-with-btr-profile) #content > .profile-p
   line-height: 17px;
 }
 
-.routility-classic .details-info .routility-mutual-count {
-  align-items: baseline;
-}
-
-.routility-classic .details-info .routility-mutual-stack {
-  align-self: center;
-}
-
 .routility-classic .routility-classic-pill-slot {
   display: none;
 }

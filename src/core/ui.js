@@ -700,6 +700,107 @@
     return node;
   }
 
+  function statRow(userId) {
+    const link = document.querySelector(['friends', 'followers', 'following'].map(k => `a[href*="/users/${userId}/friends#!/${k}"].radius-circle:not(.routility-injected, .routility-mutual-chip)`).join(', '))
+      || document.querySelector('.user-profile-header .flex-nowrap.gap-small.flex > a.radius-circle[aria-disabled="true"]:not([href], .routility-injected)');
+    const row = link && link.parentElement;
+    if (!row) return null;
+    const own = [...row.children].filter(n => n.matches('a[aria-disabled]:not(.routility-injected, .routility-mutual-chip, .routility-groups-chip)'));
+    return { row, following: own[2] || null };
+  }
+
+  let sharedSpot = 'name';
+  let sharedPics = false;
+  const sharedItems = {};
+  const SHARED = '.routility-shared, .routility-shared-li, .routility-shared-pill';
+
+  function readShared(s = {}) {
+    const spot = ['stats', 'pill'].includes(s.mutualSpot) ? s.mutualSpot : 'name';
+    const pics = s.mutualPics === true;
+    if (spot === sharedSpot && pics === sharedPics) return;
+    sharedSpot = spot;
+    sharedPics = pics;
+    document.querySelectorAll('.routility-classic-handle').forEach(n => { delete n.dataset.rtTight; });
+    redoShared(document);
+  }
+
+  function redoShared(root) {
+    const kinds = ['friends', 'groups'].filter(k => sharedItems[k] && root.querySelector('.routility-shared-' + k));
+    root.querySelectorAll(SHARED).forEach(n => n.remove());
+    kinds.forEach(k => placeShared(sharedItems[k]));
+  }
+
+  chrome.storage.local.get('routilitySettings', (s) => readShared(s.routilitySettings));
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && changes.routilitySettings) readShared(changes.routilitySettings.newValue);
+  });
+
+  function sharedLink(o, text) {
+    const a = el('a', 'routility-injected routility-shared routility-shared-' + o.kind);
+    a.href = o.href;
+    const line = el('span');
+    const at = text.indexOf(o.count);
+    line.append(text.slice(0, at), el('b', null, o.count), text.slice(at + o.count.length));
+    if (sharedPics) a.appendChild(o.stack(16));
+    a.appendChild(line);
+    return o.trigger(a);
+  }
+
+  function placeShared(o) {
+    const root = document.querySelector('.routility-classic');
+    const handle = root && root.querySelector('.routility-classic-handle');
+    if (!handle) return;
+    sharedItems[o.kind] = o;
+    const own = '.routility-shared-' + o.kind;
+    const put = (box, node) => box.insertBefore(node, o.kind === 'friends' ? box.querySelector(':scope > .routility-shared-groups') : null);
+    if (sharedSpot === 'stats' && !handle.dataset.rtTight) {
+      const info = root.querySelector('.header-details ul.details-info');
+      if (!info) return;
+      if (!info.querySelector(own)) {
+        const li = el('li', 'routility-injected routility-shared-li routility-shared-' + o.kind);
+        const a = el('a', 'text-name');
+        a.href = o.href;
+        if (sharedPics) a.appendChild(o.stack(16));
+        a.append(o.count);
+        li.append(o.trigger(a), el('div', 'text-label font-caption-header', o.short.replace(o.count, '').trim()));
+        li.dataset.rtAt = Date.now();
+        put(info, li);
+        setTimeout(() => li.isConnected && placeShared(o), 450);
+      }
+      if ([...info.querySelectorAll('.routility-shared-li')].some(n => Date.now() - n.dataset.rtAt < 400)) return;
+      const actions = root.querySelector('.details-actions');
+      if (!actions || !actions.children.length) return;
+      const box = actions.getBoundingClientRect();
+      if (info.getBoundingClientRect().right <= box.left && box.right <= root.querySelector('.profile-header-content').getBoundingClientRect().right) return;
+      handle.dataset.rtTight = '1';
+      return redoShared(root);
+    }
+    if (sharedSpot === 'pill' && !handle.dataset.rtTight) {
+      const row = root.querySelector('.routility-value-row');
+      if (row && row.dataset.state !== 'ready') return;
+      if (row) {
+        handle.querySelectorAll('.routility-shared').forEach(n => n.remove());
+        let pill = row.querySelector(':scope > .routility-shared-pill');
+        if (!pill) {
+          pill = el('span', 'routility-injected routility-shared-pill');
+          row.insertBefore(pill, row.querySelector(':scope > .routility-col-buttons'));
+        }
+        if (!pill.querySelector(own)) {
+          const a = sharedLink(o, o.short);
+          a.dataset.rtAt = Date.now();
+          put(pill, a);
+          setTimeout(() => a.isConnected && placeShared(o), 450);
+        }
+        if ([...pill.children].some(n => Date.now() - n.dataset.rtAt < 400)) return;
+        const edge = root.querySelector('.profile-header-content').getBoundingClientRect().right;
+        if (row.scrollWidth <= row.clientWidth + 1 && row.lastElementChild.getBoundingClientRect().right <= edge) return;
+        handle.dataset.rtTight = '1';
+        return redoShared(root);
+      }
+    }
+    if (!handle.querySelector(own)) put(handle, sharedLink(o, o.text));
+  }
+
   function valueTag(value, opts = {}) {
     const v = Number(value) || 0;
     const tag = el('span', 'routility-val' + (opts.className ? ' ' + opts.className : ''));
@@ -1507,7 +1608,7 @@
 
   const robuxPath = new Path2D('M19.78 4.897A4.369 4.369 0 0122 8.69v6.62a4.37 4.37 0 01-2.22 3.792l-5.812 3.311a4.487 4.487 0 01-4.437 0l-5.813-3.31A4.37 4.37 0 011.5 15.31V8.69c0-1.565.846-3.011 2.218-3.793l5.813-3.31a4.487 4.487 0 014.437 0l5.813 3.31zM10.31 3.09L4.648 6.313a2.836 2.836 0 00-1.44 2.463v6.448c0 1.015.548 1.954 1.44 2.463l5.66 3.223c.892.508 1.99.508 2.882 0l5.66-3.223a2.838 2.838 0 001.442-2.463V8.776c0-1.017-.55-1.955-1.441-2.463L13.19 3.09a2.914 2.914 0 00-2.882 0zm2.624 1.801l4.466 2.543a2.33 2.33 0 011.184 2.024v5.087a2.33 2.33 0 01-1.184 2.023l-4.466 2.544a2.394 2.394 0 01-2.367 0L6.1 16.568a2.33 2.33 0 01-1.183-2.023V9.458c0-.835.451-1.606 1.183-2.024l4.466-2.543a2.394 2.394 0 012.367 0zM9.188 14.53h5.124V9.473H9.189v5.057z');
 
-  window.RoUtilityUI = { robuxPath, robloxPost, robloxSend, checkMissing: () => checkMissing, itemTip, stripNavBadges, gameDetails, tagIcon, tagIcons, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, itemModel, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, flagNow: (key) => flagCache.get(key), priceTitle, mark, request, confirmDialog, flash };
+  window.RoUtilityUI = { statRow, placeShared, robuxPath, robloxPost, robloxSend, checkMissing: () => checkMissing, itemTip, stripNavBadges, gameDetails, tagIcon, tagIcons, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, itemModel, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, flagNow: (key) => flagCache.get(key), priceTitle, mark, request, confirmDialog, flash };
 })();
 
 (function () {

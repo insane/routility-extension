@@ -518,8 +518,8 @@
   function findPillRow(userId) {
     if (state && state.mode === 'inventory') return document.querySelector('#inventory-container .page-content > h1');
     if (state && state.mode === 'classic') return document.querySelector('.routility-classic .routility-classic-pill-slot, .routility-modern .routility-classic-pill-slot');
-    const followers = document.querySelector(`a[href$="/users/${userId}/friends#!/followers"]`);
-    return followers ? followers.parentElement : null;
+    const found = window.RoUtilityUI.statRow(userId);
+    return found ? found.row : null;
   }
 
   function adoptRovalra(wrap) {

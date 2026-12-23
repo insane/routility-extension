@@ -2464,7 +2464,7 @@
     };
     p.visits = () => {
       if (settings.placeVisits === false) return;
-      const following = document.querySelector(`a[href*="/users/${userId}/friends#!/following"]`);
+      const { following } = window.RoUtilityUI.statRow(userId) || {};
       if (!following || following.closest('.routility-classic, ul.details-info')) return;
       if (!started) {
         started = true;
@@ -2475,8 +2475,9 @@
       if (!row || row.querySelector('.routility-visits-chip')) return;
       const chip = following.cloneNode(true);
       chip.classList.add('routility-injected', 'routility-visits-chip');
-      chip.classList.remove('cursor-pointer');
+      chip.classList.remove('cursor-pointer', 'opacity-[0.5]');
       chip.removeAttribute('href');
+      chip.removeAttribute('aria-disabled');
       chip.setAttribute('role', 'note');
       chip.querySelector('[data-testid="foundation-web-state-layer"]')?.remove();
       const text = chip.querySelector('span.text-no-wrap') || chip;
@@ -2587,11 +2588,9 @@
 
     p.groups = () => {
       if (settings.mutualGroups === false || !shared || !shared.length) return;
-      const friendsChip = document.querySelector(`a[href*="/users/${userId}/friends#!/friends"].radius-circle:not(.routility-mutual-chip)`);
-      const row = friendsChip?.parentElement;
+      const { row, following } = window.RoUtilityUI.statRow(userId) || {};
       if (row && !row.querySelector('.routility-groups-chip')) {
-        const following = `a[href*="/users/${userId}/friends#!/following"]`;
-        const after = row.querySelector('.routility-mutual-chip') || [...row.children].find(c => c.matches(following) || c.querySelector(following)) || [...row.children].find(c => /Following$/.test(c.textContent.trim()));
+        const after = row.querySelector('.routility-mutual-chip') || following;
         if (after) {
           const chip = el('a', 'relative clip group/interactable focus-visible:outline-focus disabled:outline-none cursor-pointer relative flex justify-center items-center radius-circle stroke-none padding-left-medium padding-right-medium height-800 text-label-medium bg-shift-300 content-action-utility routility-injected routility-groups-chip');
           chip.href = `/users/${userId}/communities`;
@@ -2602,15 +2601,8 @@
           after.after(trigger(chip));
         }
       }
-      const info = document.querySelector('.routility-classic .header-details ul.details-info');
-      if (info && !document.querySelector('.routility-classic .routility-groups-li')) {
-        const li = el('li', 'routility-injected routility-groups-li');
-        const a = el('a', 'text-name routility-mutual-count');
-        a.href = `/users/${userId}/communities`;
-        a.append(stack(16), el('span', null, formatNumber(shared.length)));
-        li.append(trigger(a), el('div', 'text-label font-caption-header', ltn(shared.length, 'Community', 'Communities')));
-        info.appendChild(li);
-      }
+      const count = formatNumber(shared.length);
+      window.RoUtilityUI.placeShared({ kind: 'groups', count, href: `/users/${userId}/communities`, text: ltn(shared.length, '{n} mutual community', '{n} mutual communities', { n: count }), short: ltn(shared.length, '{n} Mutual Community', '{n} Mutual Communities', { n: count }), stack, trigger });
     };
   }
 
@@ -3658,7 +3650,7 @@
     page.closeGroups?.();
     closeOutfitModal();
     page = null;
-    document.querySelectorAll('.routility-play-region, .routility-server-pills, .routility-server-region-line, .routility-server-meta, .routility-server-share, .routility-server-map, .routility-server-regions, .routility-recent-servers, .routility-groups-chip, .routility-groups-li, .routility-store-total, #routility-creator-items, .routility-outfits, .routility-outfit-backdrop').forEach(n => n.remove());
+    document.querySelectorAll('.routility-play-region, .routility-server-pills, .routility-server-region-line, .routility-server-meta, .routility-server-share, .routility-server-map, .routility-server-regions, .routility-recent-servers, .routility-groups-chip, .routility-shared-groups, .routility-store-total, #routility-creator-items, .routility-outfits, .routility-outfit-backdrop').forEach(n => n.remove());
     document.querySelectorAll('[data-routility-region-hidden]').forEach(n => delete n.dataset.routilityRegionHidden);
     document.querySelectorAll('[data-routility-switching]').forEach(n => n.removeAttribute('data-routility-switching'));
     delete document.documentElement.dataset.routilitySubplace;

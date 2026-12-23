@@ -4488,5 +4488,12 @@
  "Look It Up": "Bak bakalım",
  "Got it. Now drop something on the other side.": "Tamamdır. Şimdi öbür tarafa bir şey bırak.",
  "Shake Again": "Bir daha salla",
- "Reveal": "Aç"
+ "Reveal": "Aç",
+ "Where Mutuals Show": "Ortakların Yeri",
+ "Where mutual friends and communities go on the classic profile layout: next to the username, in the row with Friends and Followers, or in a pill by the inventory value. When there’s no room, they go next to the username.": "Klasik profil düzeninde ortak arkadaşların ve toplulukların yeri: kullanıcı adının yanında, Arkadaşlar ve Takipçiler satırında ya da envanter değerinin yanındaki etikette. Yer yoksa kullanıcı adının yanında gösterilir.",
+ "Next to Username": "Kullanıcı Adının Yanında",
+ "With Followers": "Takipçilerle Birlikte",
+ "In a Pill": "Etikette",
+ "Pictures for Mutuals": "Ortakların Resimleri",
+ "Shows up to 3 small pictures of your mutual friends and communities next to the numbers on the classic profile layout.": "Klasik profil düzeninde ortak arkadaşların ve toplulukların en fazla 3 küçük resmini sayıların yanında gösterir."
 }

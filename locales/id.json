@@ -4326,5 +4326,12 @@
  "Look It Up": "Cek",
  "Got it. Now drop something on the other side.": "Sip. Sekarang taruh sesuatu di sisi satunya.",
  "Shake Again": "Kocok Lagi",
- "Reveal": "Buka"
+ "Reveal": "Buka",
+ "Where Mutuals Show": "Letak Teman dan Komunitas Bersama",
+ "Where mutual friends and communities go on the classic profile layout: next to the username, in the row with Friends and Followers, or in a pill by the inventory value. When there’s no room, they go next to the username.": "Letak teman dan komunitas bersama di tata letak profil klasik: di samping nama pengguna, di baris Teman dan Pengikut, atau di label dekat nilai inventaris. Kalau tidak muat, letaknya di samping nama pengguna.",
+ "Next to Username": "Di Samping Nama Pengguna",
+ "With Followers": "Bersama Pengikut",
+ "In a Pill": "Di Dalam Label",
+ "Pictures for Mutuals": "Gambar Teman dan Komunitas Bersama",
+ "Shows up to 3 small pictures of your mutual friends and communities next to the numbers on the classic profile layout.": "Menampilkan hingga 3 gambar kecil teman dan komunitas bersama di samping angkanya di tata letak profil klasik."
 }

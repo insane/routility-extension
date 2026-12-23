@@ -4326,5 +4326,12 @@
  "Look It Up": "調べる",
  "Got it. Now drop something on the other side.": "OK。反対側にも何か乗せて。",
  "Shake Again": "もう一回振る",
- "Reveal": "開ける"
+ "Reveal": "開ける",
+ "Where Mutuals Show": "共通の友達とコミュニティの表示場所",
+ "Where mutual friends and communities go on the classic profile layout: next to the username, in the row with Friends and Followers, or in a pill by the inventory value. When there’s no room, they go next to the username.": "クラシックプロフィールで共通の友達とコミュニティを表示する場所です。ユーザー名の横、友達とフォロワーの行、インベントリ価値の横のラベルから選べます。入りきらないときはユーザー名の横に表示します。",
+ "Next to Username": "ユーザー名の横",
+ "With Followers": "フォロワーと同じ行",
+ "In a Pill": "ラベルの中",
+ "Pictures for Mutuals": "共通の友達とコミュニティの画像",
+ "Shows up to 3 small pictures of your mutual friends and communities next to the numbers on the classic profile layout.": "クラシックプロフィールで、共通の友達とコミュニティの小さな画像を最大3つ、数字の横に表示します。"
 }

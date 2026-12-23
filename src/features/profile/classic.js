@@ -793,50 +793,6 @@
     details.appendChild(el('ul', 'details-actions desktop-action'));
     caption.appendChild(details);
     top.appendChild(caption);
-    let firstSeen = 0;
-    const fitStats = () => {
-      const extras = [...info.querySelectorAll('.routility-mutual-li, .routility-groups-li')];
-      if (!extras.length) return;
-      const pending = extras.filter(li => !li.classList.contains('routility-info-stat'));
-      const actions = details.querySelector('.details-actions');
-      const ready = actions && actions.children.length;
-      if (!ready) {
-        if (!pending.length) return;
-        if (!firstSeen) {
-          firstSeen = Date.now();
-          setTimeout(fitStats, 3100);
-        }
-        if (Date.now() - firstSeen < 3000) return;
-      }
-      const room = ready ? actions.getBoundingClientRect().left - 16 : Infinity;
-      const need = info.getBoundingClientRect().right + pending.reduce((n, li) => n + li.getBoundingClientRect().width, 0);
-      if (need <= room) {
-        pending.forEach(li => li.classList.add('routility-info-stat'));
-        return;
-      }
-      const values = caption.querySelector('.routility-value-row');
-      if (values && values.dataset.state !== 'ready') return;
-      let row = values;
-      if (!row) {
-        row = caption.querySelector('.routility-stat-row');
-        if (!row) {
-          row = el('div', 'flex-nowrap gap-small flex routility-classic-pills routility-injected routility-stat-row');
-          names.after(row);
-        }
-      }
-      for (const li of extras) {
-        li.classList.add('routility-pill-stat');
-        if (!li.dataset.rtPillClick) {
-          li.dataset.rtPillClick = '1';
-          li.addEventListener('click', (e) => {
-            if (!li.classList.contains('routility-pill-stat') || e.target.closest('a')) return;
-            li.querySelector('a')?.click();
-          });
-        }
-        row.appendChild(li);
-      }
-    };
-    new MutationObserver(onFrame(fitStats)).observe(top, { childList: true, subtree: true, characterData: true });
     const moreWrap = el('div', 'routility-classic-more-wrap');
     const more = el('button', 'routility-classic-more');
     more.type = 'button';

@@ -4815,5 +4815,12 @@
  "Look It Up": "Найти",
  "Got it. Now drop something on the other side.": "Есть. Теперь кинь что-нибудь на другую сторону.",
  "Shake Again": "Потрясти ещё",
- "Reveal": "Открыть"
+ "Reveal": "Открыть",
+ "Where Mutuals Show": "Где показывать общих друзей и сообщества",
+ "Where mutual friends and communities go on the classic profile layout: next to the username, in the row with Friends and Followers, or in a pill by the inventory value. When there’s no room, they go next to the username.": "Где в классическом профиле показывать общих друзей и сообщества: рядом с именем пользователя, в строке с друзьями и подписчиками или на плашке рядом со стоимостью инвентаря. Если места нет, они будут рядом с именем пользователя.",
+ "Next to Username": "Рядом с именем пользователя",
+ "With Followers": "Рядом с подписчиками",
+ "In a Pill": "На плашке",
+ "Pictures for Mutuals": "Картинки общих друзей и сообществ",
+ "Shows up to 3 small pictures of your mutual friends and communities next to the numbers on the classic profile layout.": "Показывает до 3 маленьких картинок общих друзей и сообществ рядом с числами в классическом профиле."
 }

@@ -4326,5 +4326,12 @@
  "Look It Up": "查一下",
  "Got it. Now drop something on the other side.": "收到。現在另一邊也放點東西吧。",
  "Shake Again": "再搖一搖",
- "Reveal": "揭曉"
+ "Reveal": "揭曉",
+ "Where Mutuals Show": "共同好友和社群的位置",
+ "Where mutual friends and communities go on the classic profile layout: next to the username, in the row with Friends and Followers, or in a pill by the inventory value. When there’s no room, they go next to the username.": "共同好友和社群在經典個人檔案版面中的位置：使用者名稱旁邊、好友和粉絲那一行，或物品欄價值旁的標籤裡。放不下時會顯示在使用者名稱旁邊。",
+ "Next to Username": "使用者名稱旁邊",
+ "With Followers": "和粉絲同一行",
+ "In a Pill": "標籤裡",
+ "Pictures for Mutuals": "共同好友和社群的圖片",
+ "Shows up to 3 small pictures of your mutual friends and communities next to the numbers on the classic profile layout.": "在經典個人檔案版面中，在數字旁邊顯示最多 3 張共同好友和社群的小圖片。"
 }
