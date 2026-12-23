@@ -7,6 +7,38 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.8.1 (December 24, 2026)
+
+Search your old trades, open trades in Roblox’s old trade window, see serials on trade ads, and bring back the old sidebar icons and ads.
+
+**New**
+
+```diff
++ Search Old Trades: find a completed trade by item, serial, UAID or player, with your very first trade on top. Trades are saved on your device only and load slowly while the Trades page is open. UAIDs work for items you still own. It’s in the menu on the Trades page.
++ Old Trade Window: with the 2017 theme on, trades open in a copy of Roblox’s old trade window with values and prices added. It follows your theme and marks items someone no longer owns. Off by default.
++ Old Sidebar Icons: the 2017 theme uses Roblox’s own icons from back then. You can turn them off in settings.
++ Old Ad Spots: old ads made by players around the page in the 2017 and 2020 themes. They’re only pictures: nothing loads from ad networks and they can’t be clicked. Off by default.
++ Trade ads show serials on offered items, and special serials like #1, #1337 and palindromes get their own colors.
++ New currencies: CHF, SGD and HKD.
+```
+
+**Improved**
+
+```diff
++ Mass Send never adds projecteds on its own, unless you turn that off under Never add.
++ Robux in a trade counts toward Value after Roblox’s 30% fee, and in full toward Price.
+```
+
+**Fixed**
+
+```diff
+- Trade ads: Looking For starts at the same spot on every ad.
+- 2017 theme: the catalog’s search bar is back in shape, and item cards no longer have empty space at the bottom.
+- 2020 theme: long prices on item pages no longer go behind the Buy button.
+- Trade Calculator and the overpay warning: long amounts are no longer cut off.
+- Settings: the New pill on Roblox Experiments stays inside the menu.
+```
+
 ## 1.8.0 (December 22, 2026)
 
 Plan trades to a limited you want, walk through anyone’s limiteds in 3D, see what they owned on past days, and drag limiteds into a rebuilt RoUtility bot.

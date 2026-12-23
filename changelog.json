@@ -7,6 +7,65 @@
   },
   "releases": [
     {
+      "version": "1.8.1",
+      "date": "2026-12-24",
+      "summary": "Search your old trades, open trades in Roblox’s old trade window, see serials on trade ads, and bring back the old sidebar icons and ads.",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Search Old Trades: find a completed trade by item, serial, UAID or player, with your very first trade on top. Trades are saved on your device only and load slowly while the Trades page is open. UAIDs work for items you still own. It’s in the menu on the Trades page."
+        },
+        {
+          "type": "new",
+          "text": "Old Trade Window: with the 2017 theme on, trades open in a copy of Roblox’s old trade window with values and prices added. It follows your theme and marks items someone no longer owns. Off by default."
+        },
+        {
+          "type": "new",
+          "text": "Old Sidebar Icons: the 2017 theme uses Roblox’s own icons from back then. You can turn them off in settings."
+        },
+        {
+          "type": "new",
+          "text": "Old Ad Spots: old ads made by players around the page in the 2017 and 2020 themes. They’re only pictures: nothing loads from ad networks and they can’t be clicked. Off by default."
+        },
+        {
+          "type": "new",
+          "text": "Trade ads show serials on offered items, and special serials like #1, #1337 and palindromes get their own colors."
+        },
+        {
+          "type": "new",
+          "text": "New currencies: CHF, SGD and HKD."
+        },
+        {
+          "type": "improved",
+          "text": "Mass Send never adds projecteds on its own, unless you turn that off under Never add."
+        },
+        {
+          "type": "improved",
+          "text": "Robux in a trade counts toward Value after Roblox’s 30% fee, and in full toward Price."
+        },
+        {
+          "type": "fixed",
+          "text": "Trade ads: Looking For starts at the same spot on every ad."
+        },
+        {
+          "type": "fixed",
+          "text": "2017 theme: the catalog’s search bar is back in shape, and item cards no longer have empty space at the bottom."
+        },
+        {
+          "type": "fixed",
+          "text": "2020 theme: long prices on item pages no longer go behind the Buy button."
+        },
+        {
+          "type": "fixed",
+          "text": "Trade Calculator and the overpay warning: long amounts are no longer cut off."
+        },
+        {
+          "type": "fixed",
+          "text": "Settings: the New pill on Roblox Experiments stays inside the menu."
+        }
+      ]
+    },
+    {
       "version": "1.8.0",
       "date": "2026-12-22",
       "summary": "Plan trades to a limited you want, walk through anyone’s limiteds in 3D, see what they owned on past days, and drag limiteds into a rebuilt RoUtility bot.",
