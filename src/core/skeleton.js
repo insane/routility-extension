@@ -344,6 +344,7 @@
     const year = siteYear();
     root.classList.toggle('routility-2017', !!year);
     root.classList.toggle('routility-2020', year === '2020');
+    root.classList.toggle('routility-2017-icons', year === '2017' && lastSettings?.oldNavIcons !== false);
     classicLink = sheet(classicLink, !!year, 'classic2017');
     link2020 = sheet(link2020, year === '2020', 'classic2020');
     sync2017();

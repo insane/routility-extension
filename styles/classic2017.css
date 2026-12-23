@@ -2181,6 +2181,17 @@ html.routility-2017 .item-details-info-content .price-row-container .price-info.
   padding-right: 190px !important;
 }
 
+html.routility-2017 .item-details-info-content .price-row-container .price-info.row-content .routility-val-logo,
+html.routility-2017:not(.routility-cash-text) .item-details-info-content .price-row-container .price-info.row-content .routility-usd > .routility-usd-ic {
+  margin: 0 11px 0 6px !important;
+}
+
+html.routility-2017.routility-cash-text .item-details-info-content .price-row-container .price-info.row-content .routility-usd > .routility-usd-ic {
+  justify-content: center;
+  min-width: 28px !important;
+  margin: 0 5px 0 0 !important;
+}
+
 html.routility-2017 .item-details-info-content .price-row-container .item-purchase-btns-container {
   position: absolute !important;
   top: 0 !important;
@@ -3243,4 +3254,543 @@ html.routility-2017:not(.routility-2020) .routility-modal {
   --radius-medium: 3px;
   --radius-large: 3px;
   border-radius: 3px;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a:is([href$="roblox.com/home"], [href="/home"]) .icon,
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a:is([href$="/profile"], [data-rt-profile$="/profile"]) .icon,
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="/my/messages"] .icon,
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="/users/friends"] .icon,
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="/my/avatar"] .icon,
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a:is([href$="/inventory"], [data-rt-profile$="/inventory"]) .icon,
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a:is([href$="roblox.com/trades"], [href="/trades"]) .icon,
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href$="/communities"] .icon,
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="blog.roblox.com"] .icon,
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > button:has(.icon-regular-building-store) .icon,
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="/giftcards"] .icon {
+  width: 28px !important;
+  height: 28px !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  background-color: transparent !important;
+  background-image: url(https://images.rbxcdn.com/4c534716156acb6c.svg) !important;
+  background-repeat: no-repeat !important;
+  background-size: auto !important;
+}
+
+html.routility-2017-icons .dark-theme .left-nav nav li:not(.routility-injected):not(:first-child) > a:is([href$="roblox.com/home"], [href="/home"]) .icon,
+html.routility-2017-icons .dark-theme .left-nav nav li:not(.routility-injected):not(:first-child) > a:is([href$="/profile"], [data-rt-profile$="/profile"]) .icon,
+html.routility-2017-icons .dark-theme .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="/my/messages"] .icon,
+html.routility-2017-icons .dark-theme .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="/users/friends"] .icon,
+html.routility-2017-icons .dark-theme .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="/my/avatar"] .icon,
+html.routility-2017-icons .dark-theme .left-nav nav li:not(.routility-injected):not(:first-child) > a:is([href$="/inventory"], [data-rt-profile$="/inventory"]) .icon,
+html.routility-2017-icons .dark-theme .left-nav nav li:not(.routility-injected):not(:first-child) > a:is([href$="roblox.com/trades"], [href="/trades"]) .icon,
+html.routility-2017-icons .dark-theme .left-nav nav li:not(.routility-injected):not(:first-child) > a[href$="/communities"] .icon,
+html.routility-2017-icons .dark-theme .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="blog.roblox.com"] .icon,
+html.routility-2017-icons .dark-theme .left-nav nav li:not(.routility-injected):not(:first-child) > button:has(.icon-regular-building-store) .icon,
+html.routility-2017-icons .dark-theme .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="/giftcards"] .icon {
+  background-image: url(https://images.rbxcdn.com/f7fc53c4105dc9eb.svg) !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a:is([href$="roblox.com/home"], [href="/home"]) .icon {
+  background-position: 0 -140px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a:is([href$="roblox.com/home"], [href="/home"]):hover .icon {
+  background-position: -28px -140px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a:is([href$="/profile"], [data-rt-profile$="/profile"]) .icon {
+  background-position: 0 -168px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a:is([href$="/profile"], [data-rt-profile$="/profile"]):hover .icon {
+  background-position: -28px -168px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="/my/messages"] .icon {
+  background-position: 0 -196px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="/my/messages"]:hover .icon {
+  background-position: -28px -196px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="/users/friends"] .icon {
+  background-position: 0 -224px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="/users/friends"]:hover .icon {
+  background-position: -28px -224px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="/my/avatar"] .icon {
+  background-position: 0 -252px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="/my/avatar"]:hover .icon {
+  background-position: -28px -252px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a:is([href$="/inventory"], [data-rt-profile$="/inventory"]) .icon {
+  background-position: 0 -280px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a:is([href$="/inventory"], [data-rt-profile$="/inventory"]):hover .icon {
+  background-position: -28px -280px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a:is([href$="roblox.com/trades"], [href="/trades"]) .icon {
+  background-position: 0 -308px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a:is([href$="roblox.com/trades"], [href="/trades"]):hover .icon {
+  background-position: -28px -308px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href$="/communities"] .icon {
+  background-position: 0 -336px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href$="/communities"]:hover .icon {
+  background-position: -28px -336px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="blog.roblox.com"] .icon {
+  background-position: 0 -364px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="blog.roblox.com"]:hover .icon {
+  background-position: -28px -364px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > button:has(.icon-regular-building-store) .icon {
+  background-position: 0 -420px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > button:has(.icon-regular-building-store):hover .icon {
+  background-position: -28px -420px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="/giftcards"] .icon {
+  background-position: 0 -504px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:not(.routility-injected):not(:first-child) > a[href*="/giftcards"]:hover .icon {
+  background-position: -28px -504px !important;
+}
+
+html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href$="/plus"])) .icon {
+  margin-inline: 2px;
+}
+
+.routility-old-ad img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.routility-old-ad-wide {
+  width: 728px;
+  height: 90px;
+  margin: 16px auto 8px;
+}
+
+.routility-old-ad-tall {
+  position: absolute;
+  top: 64px;
+  z-index: 5;
+  width: 160px;
+  height: 600px;
+}
+
+.routility-otw {
+  position: relative;
+  box-sizing: border-box;
+  width: 604px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+  padding: 45px 5px 5px;
+  background: #e1e1e1;
+  color: #343434;
+  font-family: "Source Sans Pro", "RoUtility Classic Sans", Arial, Helvetica, sans-serif;
+}
+
+.routility-otw-title.routility-otw-title {
+  position: absolute;
+  top: 8px;
+  left: 30px;
+  right: 30px;
+  margin: 0;
+  padding: 0;
+  color: #343434;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 36px;
+  text-align: center;
+  -webkit-text-stroke: 0.3px;
+}
+
+.routility-otw-x {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: url(../assets/icons/classic/trade-x.png) no-repeat 0 0;
+  cursor: pointer;
+}
+
+.routility-otw-x:hover {
+  background-position: 0 -21px;
+}
+
+.routility-otw-body {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 153px 1fr;
+  grid-template-rows: 1fr 50px;
+  min-height: 430px;
+  padding: 17px 21px 12px 0;
+  background: #ffffff;
+}
+
+.routility-otw-wait {
+  grid-column: 1 / -1;
+  align-self: center;
+  margin: 0;
+  font-size: 15px;
+  text-align: center;
+}
+
+.routility-otw-left {
+  height: 321px;
+  padding: 12px 4px 0 3px;
+  border-right: 1px solid #cccccc;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.routility-otw-avatar {
+  display: block;
+  width: 126px;
+  height: 126px;
+  margin: 0 auto 5px 13px;
+}
+
+.routility-otw-avatar img,
+.routility-otw-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.routility-otw p.routility-otw-with {
+  margin: 0;
+  color: #343434;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+.routility-otw a,
+.routility-otw a:is(:hover, :visited) {
+  color: #095fb5;
+}
+
+.routility-otw p.routility-otw-ends {
+  margin: 12px 0 0;
+  color: #666666;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.routility-otw p.routility-otw-soon {
+  color: #cc0000;
+}
+
+.routility-otw-right {
+  padding-left: 11px;
+  min-width: 0;
+}
+
+.routility-otw-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 22px;
+}
+
+.routility-otw-head h3 {
+  margin: 0;
+  padding: 0;
+  color: #000000;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.3px;
+}
+
+.routility-otw-total {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.routility-otw b {
+  color: #006800;
+  font-weight: 700;
+}
+
+.routility-otw-rs {
+  flex: none;
+  width: 18px;
+  height: 12px;
+  margin: 0 2px 0 3px;
+}
+
+.routility-otw-logo {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin: 0 3px 0 9px;
+}
+
+.routility-otw b.routility-otw-worth {
+  color: #095fb5;
+}
+
+.routility-otw-usd {
+  margin-left: 9px;
+}
+
+.routility-otw-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.routility-otw-item {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 78px;
+  width: 78px;
+  height: 96px;
+  border: 1px solid #cccccc;
+  background: #ffffff;
+}
+
+.routility-otw-inner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #ffffff;
+  text-align: center;
+}
+
+.routility-otw-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  height: 28px;
+  padding: 0 3px;
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  overflow-wrap: anywhere;
+}
+
+.routility-otw-thumb {
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin: 3px auto 0;
+}
+
+.routility-otw-info {
+  display: none;
+}
+
+.routility-otw-item:is(:hover, :focus-within) .routility-otw-inner:not(:empty) {
+  inset: auto;
+  top: -26px;
+  left: -18px;
+  z-index: 6;
+  width: 112px;
+  min-height: 146px;
+  padding-bottom: 5px;
+  border: 1px solid #cccccc;
+}
+
+.routility-otw-item:is(:hover, :focus-within) .routility-otw-thumb {
+  width: 83px;
+  height: 83px;
+}
+
+.routility-otw-item:is(:hover, :focus-within) .routility-otw-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 6px;
+  font-size: 10px;
+  line-height: 13px;
+  white-space: nowrap;
+}
+
+.routility-otw-label {
+  color: #666666;
+}
+
+.routility-otw-robux {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.routility-otw-robux .routility-otw-fee {
+  display: block;
+  margin: 0;
+  padding: 0 2px;
+  color: #666666;
+  font-size: 9px;
+  line-height: 11px;
+  text-align: center;
+  white-space: normal;
+}
+
+.routility-otw-mid {
+  display: flex;
+  align-items: center;
+  height: 18px;
+  margin: 4px 0 11px -11px;
+}
+
+.routility-otw-mid::before,
+.routility-otw-mid::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #cccccc;
+}
+
+.routility-otw-mid span {
+  width: 26px;
+  height: 18px;
+  margin: 0 2px;
+  background: url(../assets/icons/classic/trade-arrows.png) no-repeat center / 26px 18px;
+}
+
+.routility-otw-diff {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.routility-otw-diff i {
+  width: 1px;
+  height: 11px;
+  margin: 0 10px;
+  background: #999999;
+}
+
+.routility-otw .routility-otw-diff b {
+  color: #666666;
+}
+
+.routility-otw .routility-otw-diff b.routility-otw-up {
+  color: #006800;
+}
+
+.routility-otw .routility-otw-diff b.routility-otw-down {
+  color: #cc0000;
+}
+
+.routility-otw-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding-left: 21px;
+}
+
+.routility-otw-foot button {
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid #0852b7;
+  background: #0852b1 url(../assets/icons/classic/trade-blue.png) repeat-x 0 0;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 46px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.routility-otw-foot button.routility-otw-gray {
+  border-color: #565656;
+  background: #575757 url(../assets/icons/classic/trade-gray.png) repeat-x 0 0;
+}
+
+.routility-otw-foot button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.routility-otw-foot button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (max-width: 620px) {
+  .routility-otw-body {
+    display: block;
+    padding: 12px;
+  }
+
+  .routility-otw-left {
+    height: auto;
+    padding: 0 0 12px;
+    border-right: 0;
+  }
+
+  .routility-otw-avatar {
+    margin: 0 auto 5px;
+  }
+
+  .routility-otw-right,
+  .routility-otw-foot {
+    padding-left: 0;
+  }
+
+  .routility-otw-head,
+  .routility-otw-grid {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .routility-otw-mid {
+    margin-left: 0;
+  }
+
+  .routility-otw-foot {
+    margin-top: 12px;
+  }
 }

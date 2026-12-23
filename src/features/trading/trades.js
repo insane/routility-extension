@@ -1966,6 +1966,9 @@
   const DREAM_URL = 'https://www.roblox.com/dream-item';
   const MASS_URL = 'https://www.roblox.com/mass-send';
 
+  let pastOn = true;
+  chrome.storage.local.get('routilitySettings', (st) => { pastOn = (st.routilitySettings || {}).oldTradeSearch !== false; });
+
   function openDream(e) {
     if (e && (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1)) window.open(DREAM_URL, '_blank', 'noopener');
     else location.href = DREAM_URL;
@@ -1981,6 +1984,7 @@
       quickOn && { key: 'quick', label: lt('Quick Trade'), icon: QUICK, run: () => window.dispatchEvent(new CustomEvent('routility-quick-trade')) },
       massOn && { key: 'mass', label: lt('Mass Send'), icon: SEND_MANY, run: openMass, middle: true },
       dreamOn && { key: 'dream', label: lt('Dream Item'), icon: '<span class="icon icon-regular-hand-two-arrows-horizontal"></span>', run: openDream, middle: true },
+      pastOn && { key: 'search', label: lt('Search Old Trades'), icon: '<span class="icon icon-regular-magnifying-glass"></span>', run: () => window.RoUtilityTradeSearch.open() },
       cleanOn && { key: 'clean', label: lt('Clean Up Trades'), icon: BROOM, run: openCleanup },
     ].filter(Boolean);
   }
@@ -2916,7 +2920,10 @@
 
   async function proofData() {
     const id = await selectedTradeId();
-    if (!id) return null;
+    return id ? tradeInfo(id) : null;
+  }
+
+  async function tradeInfo(id) {
     const [d, map] = await Promise.all([rawDetail(id), catalogMap()]);
     if (!d || !d.participantAOffer || !d.participantBOffer) return null;
     const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
@@ -2934,7 +2941,7 @@
     const b = side(d.participantBOffer);
     const mineIsB = String(b.user.id) === String(me);
     const entry = (tradeLists.get(currentTradeType())?.entries || []).find(e => e.id === String(id));
-    return { id, status: String(d.status || ''), created: d.created || (entry && entry.created) || '', sender: a, receiver: b, mine: mineIsB ? b : a, theirs: mineIsB ? a : b };
+    return { id, status: String(d.status || ''), created: d.created || (entry && entry.created) || '', expiration: d.expiration || (entry && entry.expiration) || '', sender: a, receiver: b, mine: mineIsB ? b : a, theirs: mineIsB ? a : b };
   }
 
   function proofText(p, comment) {
@@ -3397,6 +3404,7 @@
     schedule();
     backgroundOn = true;
     backgroundDetails(5000);
+    window.RoUtilityTradeSearch.resume();
     let counter = null;
     try {
       counter = sessionStorage.getItem('routilityCounter');
@@ -3448,6 +3456,8 @@
   }
 
   function teardown() {
+    window.RoUtilityTradeSearch.stop();
+    window.RoUtilityOldTrade.close();
     observer?.disconnect();
     observer = null;
     dialogWatch?.disconnect();
@@ -3478,5 +3488,18 @@
     document.querySelectorAll('[data-routility-hidden], [data-routility-match]').forEach(n => { delete n.dataset.routilityHidden; delete n.dataset.routilityMatch; });
   }
 
-  window.RoUtilityTrades = { setup, teardown };
+  window.RoUtilityTrades = {
+    setup,
+    teardown,
+    rowTrade,
+    selectedTradeId,
+    tradeInfo,
+    catalogMap,
+    offerItemKey,
+    worthOf,
+    relative,
+    json: robloxJson,
+    cooling: () => Math.max(0, robloxCooldown - Date.now()),
+    busy: () => active > 0 || queue.length > 0,
+  };
 })();

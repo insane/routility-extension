@@ -18735,3 +18735,262 @@ ul.hlist.avatar-cards > li.avatar-card > .avatar-card-container {
 .routility-itip-serial:has(> .routility-sn) { opacity: 1; }
 .routility-trade-warn .routility-own-text { white-space: normal; overflow: visible; }
 html.routility-2017 .routility-calc-cash .routility-calc-cash-robux-icon { filter: brightness(0) invert(1) !important; opacity: 1 !important; }
+
+.routility-modal.routility-ts-modal {
+  width: min(860px, calc(100vw - 32px));
+  height: min(760px, calc(100vh - 48px));
+  padding-bottom: 16px;
+}
+
+.routility-ts-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  height: 44px;
+  margin: 16px 0 0;
+  padding: 0 14px;
+  border: 1px solid var(--color-stroke-contrast-alpha, rgba(208, 217, 251, 0.24));
+  border-radius: calc(12px * var(--routility-round, 1));
+  cursor: text;
+}
+
+.routility-ts-field:focus-within {
+  border-color: var(--color-content-emphasis, #f7f7f8);
+}
+
+.routility-ts-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+}
+
+.routility-ts-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  min-height: 28px;
+  margin: 10px 2px 0;
+}
+
+.routility-ts-track {
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--color-shift-300, rgba(208, 217, 251, 0.12));
+}
+
+.routility-ts-track[hidden],
+.routility-ts-btn[hidden] {
+  display: none;
+}
+
+.routility-ts-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-action-emphasis-background, #335fff);
+  transition: width 0.3s;
+}
+
+.routility-ts-btn {
+  margin-left: auto;
+}
+
+.routility-ts-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: 4px;
+}
+
+.routility-ts-label.routility-ts-label {
+  margin: 14px 2px 8px;
+  padding: 0;
+}
+
+.routility-ts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.routility-ts-card {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr) 92px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-stroke-muted, rgba(208, 217, 251, 0.08));
+  border-radius: calc(12px * var(--routility-round, 1));
+  background: var(--color-surface-200, #202227);
+}
+
+.routility-ts-first {
+  border-color: rgba(230, 170, 40, 0.6);
+}
+
+.routility-ts-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.routility-ts-face {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--color-shift-200, rgba(208, 217, 251, 0.08));
+}
+
+.routility-ts-face img,
+.routility-ts-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.routility-ts-names {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.routility-ts-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.routility-ts-side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.routility-ts-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.routility-ts-item {
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: calc(10px * var(--routility-round, 1));
+  background: var(--color-shift-200, rgba(208, 217, 251, 0.08));
+}
+
+.routility-ts-hit {
+  box-shadow: 0 0 0 2px var(--color-action-emphasis-background, #335fff);
+}
+
+.routility-ts-serial {
+  position: absolute;
+  left: 2px;
+  bottom: 2px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #dddddd;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 14px;
+}
+
+.routility-ts-robux {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.routility-ts-change {
+  text-align: right;
+}
+
+.routility-ts-later {
+  grid-column: 2 / 4;
+}
+
+.routility-ts-none {
+  margin: 48px 0;
+  text-align: center;
+}
+
+.routility-ts-more {
+  display: block;
+  margin: 12px auto;
+}
+
+.routility-ts-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: none;
+  padding-top: 12px;
+}
+
+.routility-ts-wipe {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-system-alert, #df281f);
+  cursor: pointer;
+}
+
+.routility-ts-wipe:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .routility-ts-card {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .routility-ts-later {
+    grid-column: 1 / -1;
+  }
+
+  .routility-ts-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.rt-m-otw {
+  padding: 8px 12px;
+  background: #e1e1e1;
+}
+
+.rt-m-otw .rt-m-strong {
+  color: #343434;
+}
+
+.rt-m-pill.rt-m-otw-blue,
+.rt-m-pill.rt-m-otw-gray {
+  border-radius: 0;
+  background: #0f6ff5;
+  color: #ffffff;
+}
+
+.rt-m-pill.rt-m-otw-gray {
+  background: #6b6b6b;
+}
