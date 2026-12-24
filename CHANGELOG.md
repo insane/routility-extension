@@ -9,12 +9,13 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 
 ## 1.8.2 (December 24, 2026)
 
-Bios update on open profiles and show on hover cards again.
+Bios and join status update on open profiles, and hover cards show bios again.
 
 **Fixed**
 
 ```diff
 - Bios: classic profiles pick up a changed bio when you come back to the tab, and hover cards show bios again.
+- Join Game: classic profiles show it within about 10 seconds of someone turning joins on, and it follows them when they switch servers.
 ```
 
 ## 1.8.1 (December 24, 2026)

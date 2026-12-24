@@ -9,11 +9,15 @@
     {
       "version": "1.8.2",
       "date": "2026-12-24",
-      "summary": "Bios update on open profiles and show on hover cards again.",
+      "summary": "Bios and join status update on open profiles, and hover cards show bios again.",
       "changes": [
         {
           "type": "fixed",
           "text": "Bios: classic profiles pick up a changed bio when you come back to the tab, and hover cards show bios again."
+        },
+        {
+          "type": "fixed",
+          "text": "Join Game: classic profiles show it within about 10 seconds of someone turning joins on, and it follows them when they switch servers."
         }
       ]
     },
