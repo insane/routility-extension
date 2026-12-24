@@ -28,8 +28,8 @@ Search your old trades, open trades in Roblox’s old trade window, see serials 
 + Mass Send never adds projecteds on its own, unless you turn that off under Never add.
 + Robux in a trade counts toward Value after Roblox’s 30% fee, and in full toward Price.
 + New item icons that match routility.io, and clearer labels like Low Data, Manipulated and Volatile in place of Low Confidence.
-+ Owners on item pages: bigger serials, a gold, silver or bronze ring around #1, #2 and #3, a clock on copies on hold, a Terminated tag on banned owners, and Private / Hidden for owners we can’t see.
-+ Museum: rare, on hold, projected, hoarded and status icons show next to the item’s name.
++ Owners on item pages: bigger serials, a gold, silver or bronze ring around #1, #2 and #3, a clock on copies on hold, a Terminated tag and filter for banned owners, trade tags like Not for trade and Overpay, and Private / Hidden for owners we can’t see.
++ Museum: trade tags and the rare, on hold, projected, hoarded and status icons show with the item’s name.
 ```
 
 **Fixed**

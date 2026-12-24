@@ -49,11 +49,11 @@
         },
         {
           "type": "improved",
-          "text": "Owners on item pages: bigger serials, a gold, silver or bronze ring around #1, #2 and #3, a clock on copies on hold, a Terminated tag on banned owners, and Private / Hidden for owners we can’t see."
+          "text": "Owners on item pages: bigger serials, a gold, silver or bronze ring around #1, #2 and #3, a clock on copies on hold, a Terminated tag and filter for banned owners, trade tags like Not for trade and Overpay, and Private / Hidden for owners we can’t see."
         },
         {
           "type": "improved",
-          "text": "Museum: rare, on hold, projected, hoarded and status icons show next to the item’s name."
+          "text": "Museum: trade tags and the rare, on hold, projected, hoarded and status icons show with the item’s name."
         },
         {
           "type": "fixed",
