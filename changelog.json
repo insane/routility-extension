@@ -44,6 +44,10 @@
           "text": "Robux in a trade counts toward Value after Roblox’s 30% fee, and in full toward Price."
         },
         {
+          "type": "improved",
+          "text": "New item icons that match routility.io, and clearer labels like Low Data, Manipulated and Volatile in place of Low Confidence."
+        },
+        {
           "type": "fixed",
           "text": "Trade ads: Looking For starts at the same spot on every ad."
         },

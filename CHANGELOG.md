@@ -27,6 +27,7 @@ Search your old trades, open trades in Roblox’s old trade window, see serials 
 ```diff
 + Mass Send never adds projecteds on its own, unless you turn that off under Never add.
 + Robux in a trade counts toward Value after Roblox’s 30% fee, and in full toward Price.
++ New item icons that match routility.io, and clearer labels like Low Data, Manipulated and Volatile in place of Low Confidence.
 ```
 
 **Fixed**
