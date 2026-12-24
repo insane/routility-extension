@@ -90,6 +90,10 @@
         {
           "type": "fixed",
           "text": "Forum and communities: the blank Customize and Export CSV icons are back."
+        },
+        {
+          "type": "fixed",
+          "text": "Bios: classic profiles pick up a changed bio when you come back to the tab, and hover cards show bios again."
         }
       ]
     },

@@ -44,6 +44,7 @@ Search your old trades, open trades in Roblox’s old trade window, see serials 
 - 2017 theme: custom themes no longer get solid boxes behind Charts rows or Currently Wearing, and pale labels on servers and badges are easier to read.
 - Catalog: the Owned tag no longer covers how many copies are left.
 - Forum and communities: the blank Customize and Export CSV icons are back.
+- Bios: classic profiles pick up a changed bio when you come back to the tab, and hover cards show bios again.
 ```
 
 ## 1.8.0 (December 22, 2026)
