@@ -369,17 +369,68 @@
     return document.querySelector('#content > .profile-platform-container .user-profile-header pre.description-content');
   }
 
+  function showBio(s, text) {
+    if (state !== s || !s.data || !s.data.user || typeof text !== 'string') return;
+    s.bioKnown = true;
+    s.aboutStale = nativeAbout()?.textContent;
+    const before = s.data.user.description || '';
+    if (text === before) return;
+    s.data.user.description = text;
+    try { sessionStorage.removeItem(PROFILE_CACHE); } catch {}
+    if (s.modern) {
+      const old = s.root.querySelector('.routility-modern-desc-wrap');
+      const next = text ? modernBio(text) : null;
+      if (old) next ? old.replaceWith(next) : old.remove();
+      else if (next) s.root.querySelector('.routility-modern-header')?.appendChild(next);
+      return;
+    }
+    const body = s.root.querySelector('.routility-about-body');
+    if (!body) return;
+    const area = body.querySelector('textarea');
+    if (area) {
+      if (area.value !== before || area.disabled) return;
+      area.value = text;
+      area.dispatchEvent(new Event('input'));
+      return;
+    }
+    aboutContent(body, text);
+    if (s.columns) noDescription(s, body);
+  }
+
+  function refreshBio(s) {
+    if (Date.now() - (s.bioAt || 0) < 3000) return;
+    s.bioAt = Date.now();
+    const saves = s.bioSaves || 0;
+    window.RoUtilityUI.profileBio(s.userId).then((text) => { if ((s.bioSaves || 0) === saves) showBio(s, text); });
+  }
+
   function syncAbout(s) {
     const native = nativeAbout();
     if (!native || !s.data || !s.data.user) return;
     const text = native.textContent;
+    if (s.bioKnown && s.aboutStale == null) s.aboutStale = text;
     if (s.aboutStale === text) return;
     if (text.trim() === (s.data.user.description || '').trim()) return;
     const body = s.root.querySelector('.routility-about-body');
     if (body && body.querySelector('textarea')) return;
     s.data.user.description = text;
     try { sessionStorage.removeItem(PROFILE_CACHE); } catch {}
-    if (body) aboutContent(body, text);
+    if (!body) return;
+    aboutContent(body, text);
+    if (s.columns) noDescription(s, body);
+  }
+
+  function modernBio(text) {
+    const wrap = el('div', 'routility-modern-desc-wrap');
+    const pre = el('pre', 'routility-modern-desc');
+    pre.appendChild(linkify(text));
+    const more = el('button', 'routility-modern-more', lt('more'));
+    more.type = 'button';
+    more.hidden = true;
+    more.addEventListener('click', () => { const open = pre.classList.toggle('routility-expanded'); more.textContent = open ? lt('less') : lt('more'); });
+    wrap.append(pre, more);
+    requestAnimationFrame(() => { more.hidden = pre.scrollHeight <= pre.clientHeight + 2; });
+    return wrap;
   }
 
   function syncName(s) {
@@ -658,18 +709,7 @@
     }
     head.appendChild(counts);
     if (!d.user.isBanned) head.appendChild(el('div', 'routility-classic-pill-slot'));
-    if (d.user.description) {
-      const wrap = el('div', 'routility-modern-desc-wrap');
-      const pre = el('pre', 'routility-modern-desc');
-      pre.appendChild(linkify(d.user.description));
-      const more = el('button', 'routility-modern-more', lt('more'));
-      more.type = 'button';
-      more.hidden = true;
-      more.addEventListener('click', () => { const open = pre.classList.toggle('routility-expanded'); more.textContent = open ? lt('less') : lt('more'); });
-      wrap.append(pre, more);
-      requestAnimationFrame(() => { more.hidden = pre.scrollHeight <= pre.clientHeight + 2; });
-      head.appendChild(wrap);
-    }
+    if (d.user.description) head.appendChild(modernBio(d.user.description));
     root.appendChild(head);
 
     const tabs = el('ul', 'routility-modern-tabs');
@@ -907,7 +947,9 @@
       save.disabled = cancel.disabled = area.disabled = true;
       save.textContent = lt('Saving');
       err.hidden = true;
+      s.bioSaves = (s.bioSaves || 0) + 1;
       const r = await saveDescription(text);
+      s.bioSaves++;
       if (state !== s) return;
       save.disabled = cancel.disabled = area.disabled = false;
       save.textContent = lt('Save');
@@ -943,22 +985,6 @@
     }
     sec.appendChild(head);
     aboutContent(body, user.description);
-    if (s.data.ownLate) {
-      s.data.ownLate.then((d) => {
-        if (!body.isConnected || !d || typeof d.description !== 'string' || d.description === user.description) return;
-        const before = user.description || '';
-        user.description = d.description;
-        const area = body.querySelector('textarea');
-        if (area) {
-          if (area.value !== before || area.disabled) return;
-          area.value = d.description;
-          area.dispatchEvent(new Event('input'));
-          return;
-        }
-        aboutContent(body, d.description);
-        if (s.columns) noDescription(s, body);
-      });
-    }
     sec.appendChild(body);
     const footer = el('div', 'section-content remove-panel');
     const bar = el('div', 'border-top profile-about-footer');
@@ -1978,12 +2004,14 @@
     const fake = window.RoUtilityFun && window.RoUtilityFun.badges && window.RoUtilityFun.badges();
     const key = userId + (columns ? ':columns' : '') + (fake ? ':fb:' + Object.keys(fake).filter(k => fake[k]).join(',') : '');
     const changed = await new Promise(r => chrome.storage.local.get(FRIENDS_AT, st => r(((st && st[FRIENDS_AT]) || {}).at || 0)));
-    const mine = String(userId) === document.querySelector('meta[name="user-data"]')?.dataset.userid;
-    const own = mine ? fetch('https://users.roblox.com/v1/description', { credentials: 'include', cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null) : null;
+    const own = window.RoUtilityUI.profileBio(userId);
     const withOwn = async (data) => {
-      const d = own && await Promise.race([own, new Promise(r => setTimeout(() => r(undefined), 1200))]);
-      if (data && data.user && d && typeof d.description === 'string') data.user.description = d.description;
-      if (data && own && d === undefined) Object.defineProperty(data, 'ownLate', { value: own, enumerable: false, configurable: true });
+      const bio = await Promise.race([own, new Promise(r => setTimeout(() => r(undefined), 1200))]);
+      if (data && data.user && typeof bio === 'string') {
+        data.user.description = bio;
+        Object.defineProperty(data, 'bioKnown', { value: true, enumerable: false, configurable: true });
+      }
+      if (data && bio === undefined) Object.defineProperty(data, 'ownLate', { value: own, enumerable: false, configurable: true });
       return data;
     };
     const hit = cachedData(key, changed);
@@ -2382,6 +2410,12 @@
       return;
     }
     s.data = data;
+    s.bioAt = Date.now();
+    s.bioKnown = !!data.bioKnown;
+    if (data.ownLate) data.ownLate.then(text => showBio(s, text));
+    s.onBack = () => { if (document.visibilityState === 'visible' && s.root.isConnected) refreshBio(s); };
+    document.addEventListener('visibilitychange', s.onBack);
+    window.addEventListener('focus', s.onBack);
     hide(data, 'raw', {});
     hide(data, 'wait', new Map());
     hide(data, 'failed', new Set());
@@ -2459,6 +2493,8 @@
     state.observer?.disconnect();
     clearInterval(state.presenceTimer);
     document.removeEventListener('visibilitychange', state.onVisible);
+    document.removeEventListener('visibilitychange', state.onBack);
+    window.removeEventListener('focus', state.onBack);
     document.removeEventListener('click', state.onDoc);
     document.removeEventListener('keydown', state.onKey);
     state.root?.remove();

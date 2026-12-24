@@ -57,19 +57,21 @@
     const hit = cache.get(id);
     if (hit && Date.now() - hit.at < TTL) return hit.job;
     const job = (async () => {
-      const [user, heads, pres, friends, followers, mine] = await Promise.all([
+      const [user, heads, pres, friends, followers, mine, bio] = await Promise.all([
         json(`https://users.roblox.com/v1/users/${id}`),
         request({ type: 'getHeadshots', ids: [id] }),
         presence([id]),
         json(`https://friends.roblox.com/v1/users/${id}/friends/count`),
         json(`https://friends.roblox.com/v1/users/${id}/followers/count`),
         window.RoUtilitySearch?.myFriends ? window.RoUtilitySearch.myFriends().catch(() => []) : [],
+        Promise.race([window.RoUtilityUI.profileBio(id), new Promise(done => setTimeout(done, 2500))]),
       ]);
       if (!user || !user.id) return null;
       const friend = (mine || []).some(f => String(f.id) === String(id));
       const out = {
         since: null,
         sinceJob: null,
+        bio: bio || user.description || '',
         user,
         head: (heads || {})[id] || '',
         presence: pres.get(String(id)) || null,
@@ -183,7 +185,7 @@
       body.appendChild(wait);
       d.sinceJob.then(since => (since ? wait.replaceWith(sinceLine(since)) : wait.remove()));
     }
-    const bio = (u.description || '').trim();
+    const bio = d.bio.trim();
     if (bio) body.appendChild(el('div', 'routility-hc-bio', bio));
     return body;
   }
