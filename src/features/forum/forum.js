@@ -362,7 +362,7 @@
     head.appendChild(where);
     const nav = el('div', 'routility-forum-nav-links');
     nav.appendChild(navButton(lt('Home'), 'regular-house', forumHref('')));
-    const custom = navButton(lt('Customize'), 'regular-paint-brush', '#', () => openCustomize(custom));
+    const custom = navButton(lt('Customize'), 'regular-pencil-square', '#', () => openCustomize(custom));
     custom.classList.add('routility-forum-customize');
     custom.setAttribute('aria-haspopup', 'dialog');
     nav.appendChild(custom);

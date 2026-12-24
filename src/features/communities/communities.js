@@ -642,7 +642,7 @@
           b.type = 'button';
           const layer = el('div', STATE_LAYER);
           layer.setAttribute('aria-hidden', 'true');
-          b.append(layer, el('span', 'icon icon-regular-arrow-down-to-line routility-cm-dl'), el('span', 'text-no-wrap routility-cm-export-label', lt('Export CSV')));
+          b.append(layer, el('span', 'icon icon-regular-arrow-up-from-line routility-cm-dl'), el('span', 'text-no-wrap routility-cm-export-label', lt('Export CSV')));
           b.addEventListener('click', () => exportAudit(s, b));
           dd.after(b);
         }

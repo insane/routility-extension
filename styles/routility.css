@@ -3418,6 +3418,10 @@ html.routility-calc-page:not(.routility-calc-ready) #content::after {
   pointer-events: none;
 }
 
+:has(> .routility-card-copies) > .routility-card-owned {
+  top: 28px;
+}
+
 .routility-card-tag-owned {
   background: var(--color-system-success, #00b06f);
   color: #fff;

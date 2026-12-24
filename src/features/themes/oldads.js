@@ -27,11 +27,17 @@
   function banner(content) {
     const old = document.querySelector('.routility-old-ad-wide');
     if (!on || !content || !WIDE_PAGES.test(RoUtilityPath())) return old?.remove();
-    const room = content.parentElement.clientWidth >= 760;
+    const beside = !!document.querySelector('.groups-list-sidebar');
+    const room = (beside ? content : content.parentElement).clientWidth >= 760;
     if (!room) return old?.remove();
-    if (old && old.nextElementSibling === content) return;
-    old?.remove();
-    content.before(ad('wide', 728, 90));
+    let box = old;
+    if (!box || box.nextElementSibling !== content) {
+      old?.remove();
+      box = ad('wide', 728, 90);
+      content.before(box);
+    }
+    const left = beside ? Math.round(content.getBoundingClientRect().left - content.parentElement.getBoundingClientRect().left + (content.clientWidth - 728) / 2) + 'px' : '';
+    if (box.style.marginLeft !== left) box.style.marginLeft = left;
   }
 
   function edge(content) {

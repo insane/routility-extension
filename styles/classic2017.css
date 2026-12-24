@@ -468,6 +468,10 @@ html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper):has(
   overflow: hidden !important;
 }
 
+html.routility-2017.routility-2017-themed :is(.games-list-container, .game-sort-carousel-wrapper):has(> .horizontal-scroller.games-list) {
+  background-color: transparent !important;
+}
+
 html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .home-sort-header-container {
   display: flex !important;
   align-items: flex-start !important;
@@ -528,9 +532,9 @@ html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .h
   overflow: visible !important;
 }
 
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list .scroller-new,
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(.scroller-new.prev))::before,
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(.scroller-new.next)) > .horizontal-scroll-window::before {
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list :is(.scroller-new, .scroller),
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(:is(.scroller-new, .scroller).prev))::before,
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(:is(.scroller-new, .scroller).next)) > .horizontal-scroll-window::before {
   content: "" !important;
   display: block !important;
   position: absolute !important;
@@ -551,37 +555,64 @@ html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .h
   user-select: none;
 }
 
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list .scroller-new {
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list :is(.scroller-new, .scroller) {
   cursor: pointer !important;
 }
 
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list .scroller-new:focus {
+html.routility-2017.routility-2017-themed :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list :is(.scroller-new, .scroller):not(.disabled) {
+  backdrop-filter: blur(14px);
+}
+
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list .scroller > .arrow {
+  display: block !important;
+  position: static !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list .scroller > .spacer {
+  display: none !important;
+}
+
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list .scroller.disabled {
+  border-color: var(--c17-divider) !important;
+  opacity: .3 !important;
+  cursor: default !important;
+}
+
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list :is(.scroller-new, .scroller):focus {
   background-color: var(--c17-hover) !important;
 }
 
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list .scroller-new.prev,
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(.scroller-new.prev))::before {
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list :is(.scroller-new, .scroller).prev,
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(:is(.scroller-new, .scroller).prev))::before {
   right: auto !important;
   left: -36px !important;
   border-radius: 3px 0 0 3px !important;
 }
 
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list .scroller-new.next,
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(.scroller-new.next)) > .horizontal-scroll-window::before {
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list .scroller.prev:not(.disabled) {
+  left: -38px !important;
+  width: 32px !important;
+}
+
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list :is(.scroller-new, .scroller).next,
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(:is(.scroller-new, .scroller).next)) > .horizontal-scroll-window::before {
   right: -36px !important;
   left: auto !important;
   border-radius: 0 3px 3px 0 !important;
 }
 
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(.scroller-new.prev))::before,
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(.scroller-new.next)) > .horizontal-scroll-window::before {
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(:is(.scroller-new, .scroller).prev))::before,
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(:is(.scroller-new, .scroller).next)) > .horizontal-scroll-window::before {
   border-color: var(--c17-divider) !important;
   opacity: .3 !important;
 }
 
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list .scroller-new > span,
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(.scroller-new.prev))::after,
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(.scroller-new.next)) > .horizontal-scroll-window::after {
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list :is(.scroller-new, .scroller) span,
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(:is(.scroller-new, .scroller).prev))::after,
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(:is(.scroller-new, .scroller).next)) > .horizontal-scroll-window::after {
   content: "" !important;
   display: block !important;
   position: absolute !important;
@@ -598,40 +629,40 @@ html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .h
   opacity: .5 !important;
 }
 
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list .scroller-new > span::before {
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list :is(.scroller-new, .scroller) span::before {
   content: none !important;
 }
 
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list .scroller-new > span {
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list :is(.scroller-new, .scroller) span {
   top: 95px !important;
 }
 
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list .scroller-new.prev > span {
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list :is(.scroller-new, .scroller).prev span {
   left: 0 !important;
   background-position: 0 -980px !important;
 }
 
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list .scroller-new.next > span {
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list :is(.scroller-new, .scroller).next span {
   left: -2px !important;
   background-position: 0 -952px !important;
 }
 
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list .scroller-new.prev > span:hover {
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list :is(.scroller-new, .scroller).prev span:hover {
   background-position: -28px -980px !important;
 }
 
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list .scroller-new.next > span:hover {
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list :is(.scroller-new, .scroller).next span:hover {
   background-position: -28px -952px !important;
 }
 
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(.scroller-new.prev))::after {
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(:is(.scroller-new, .scroller).prev))::after {
   top: 96px !important;
   left: -35px !important;
   background-position: 0 -980px !important;
   opacity: .15 !important;
 }
 
-html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(.scroller-new.next)) > .horizontal-scroll-window::after {
+html.routility-2017 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list:not(:has(:is(.scroller-new, .scroller).next)) > .horizontal-scroll-window::after {
   top: 96px !important;
   right: -33px !important;
   left: auto !important;
@@ -757,7 +788,7 @@ html.routility-2017 :is(.filters-container, .catalog-search-options-top-bar) .fi
   position: absolute !important;
   top: 100% !important;
   left: 0 !important;
-  z-index: 1000 !important;
+  z-index: 1010 !important;
   box-sizing: border-box !important;
   width: max-content !important;
   min-width: max(100%, 105px) !important;
@@ -3132,6 +3163,59 @@ html.routility-2017 .catalog-item-container .item-card-caption > .item-card-pric
 
 html.routility-2017 #avatar-web-app .item-card :is(.item-card-equipped, .item-card-thumb-container *) {
   border-radius: 0 !important;
+}
+
+html.routility-2017.routility-2020 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list :is(.scroller-new, .scroller) span,
+html.routility-2017.routility-2020 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list::after,
+html.routility-2017.routility-2020 :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list > .horizontal-scroll-window::after,
+html.routility-2017.routility-2017-themed .dark-theme :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list :is(.scroller-new, .scroller) span,
+html.routility-2017.routility-2017-themed .dark-theme :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list::after,
+html.routility-2017.routility-2017-themed .dark-theme :is(.games-list-container, .game-sort-carousel-wrapper) > .horizontal-scroller.games-list > .horizontal-scroll-window::after {
+  filter: brightness(0) invert(1);
+}
+
+html.routility-2017 .catalog-filter-dropdown-clear-button,
+html.routility-2017 .catalog-filter-dropdown-clear-button svg {
+  color: inherit !important;
+}
+
+html.routility-2017 .item-price-value > .original-price {
+  display: flex !important;
+  clear: left;
+  margin-left: 0 !important;
+}
+
+html.routility-2017 .balance-label > .btn-more {
+  align-self: center;
+}
+
+html.routility-2017 .balance-label > .routility-spend-open.btn-control-md {
+  align-self: center;
+  height: 22px !important;
+  min-height: 0 !important;
+  padding: 0 12px !important;
+  font-size: 12px !important;
+  line-height: 20px !important;
+}
+
+html.routility-2017 #content .server-list-options .routility-injected input {
+  border: 1px solid var(--c17-border) !important;
+  border-radius: 3px;
+}
+
+html.routility-2017 #content .server-list-options .text-label.text-label,
+html.routility-2017 #content .social-networks-container .text-label.text-label,
+html.routility-2017 #content .item-name-container.border-bottom .text-label.text-label,
+html.routility-2017 #item-details.item-details .text-subheader {
+  color: var(--c17-muted) !important;
+}
+
+html.routility-2017.routility-2017-themed .profile-avatar-right {
+  background: var(--c17-hover) !important;
+}
+
+html.routility-2017 #routility-2017-classics {
+  overflow: visible !important;
 }
 
 html.routility-2017 #routility-2017-classics .horizontal-scroll-window {
