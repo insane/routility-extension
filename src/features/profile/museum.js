@@ -43,7 +43,7 @@
   }
 
   async function load(userId) {
-    const [inv, list] = await Promise.all([collectibles(userId, { pages: 20 }), request({ type: 'calcItems' }, r => Array.isArray(r))]);
+    const [inv, list, tags] = await Promise.all([collectibles(userId, { pages: 20 }), request({ type: 'calcItems' }, r => Array.isArray(r)), Promise.race([request({ type: 'playerTags', id: userId }).catch(() => null), new Promise(done => setTimeout(done, 5000))])]);
     if (inv.status !== 'ok') return { status: inv.status };
     const find = catalogFor(Array.isArray(list) ? list : []);
     const seen = new Set();
@@ -53,7 +53,7 @@
       const id = c ? String(c.id) : a.targetId;
       if (seen.has(id)) continue;
       seen.add(id);
-      items.push({ id, name: (c && c.name) || a.name, value: c ? c.value : 0, rap: (c && c.rap) || a.rap, usd: c ? c.usd : 0, thumb: c ? c.thumb : '', type: c ? c.type : 0, serial: a.serial, onHold: !!a.onHold, bundle: a.bundle ? a.targetId : '', rare: !!(c && c.rare), ultra: !!(c && c.ultra), projected: !!(c && c.projected), hoarded: !!(c && c.hoarded), hoardShare: c ? c.hoardShare : 0, status: c ? c.status : '', status_label: c ? c.status_label : '' });
+      items.push({ id, name: (c && c.name) || a.name, value: c ? c.value : 0, rap: (c && c.rap) || a.rap, usd: c ? c.usd : 0, thumb: c ? c.thumb : '', type: c ? c.type : 0, serial: a.serial, onHold: !!a.onHold, tags: (tags && (tags[id] || tags[a.targetId])) || [], bundle: a.bundle ? a.targetId : '', rare: !!(c && c.rare), ultra: !!(c && c.ultra), projected: !!(c && c.projected), hoarded: !!(c && c.hoarded), hoardShare: c ? c.hoardShare : 0, status: c ? c.status : '', status_label: c ? c.status_label : '' });
     }
     items.sort((a, b) => worth(b) - worth(a));
     return { status: 'ok', items };
@@ -74,6 +74,15 @@
 
   const marks = (item) => settings.itemTags === false ? [] : window.RoUtilityUI.tagIcons(item, item.onHold);
 
+  function tradeTags(item) {
+    if (settings.itemTags === false) return [];
+    const seen = new Set();
+    return item.tags.filter((t) => {
+      const text = window.RoUtilityUI.tradeTagText(t.tag, t.ask);
+      return text && !seen.has(text) && seen.add(text);
+    });
+  }
+
   const markPics = (item) => marks(item).map(n => n.querySelector('img').src);
 
   function details(userId, item, hide) {
@@ -85,7 +94,7 @@
     close.addEventListener('click', hide);
     const head = el('div', 'routility-mu-card-head');
     const name = el('div', 'routility-mu-name');
-    name.append(el('span', 'text-title-medium', item.name), ...marks(item));
+    name.append(el('span', 'text-title-medium', item.name), ...marks(item), ...tradeTags(item).map(t => window.RoUtilityUI.tradeTag(t.tag, t.ask)));
     head.append(name, close);
     card.appendChild(head);
     const row = (label, value) => {
@@ -229,7 +238,7 @@
         room = lib.openRoom({
           host: stage,
           title,
-          items: shown.map(i => ({ ...i, marks: markPics(i), lines: [showing.value && worth(i) ? { label: lt('Value'), text: formatNumber(worth(i)), robux: true } : null, showing.usd && i.usd ? { label: lt('Price'), text: '~' + formatUSD(i.usd) } : null].filter(Boolean) })),
+          items: shown.map(i => ({ ...i, marks: markPics(i), tag: tradeTags(i).map(t => ({ kind: t.tag, text: window.RoUtilityUI.tradeTagText(t.tag, t.ask) }))[0], lines: [showing.value && worth(i) ? { label: lt('Value'), text: formatNumber(worth(i)), robux: true } : null, showing.usd && i.usd ? { label: lt('Price'), text: '~' + formatUSD(i.usd) } : null].filter(Boolean) })),
           load: itemModel,
           onReady: () => wait.remove(),
           onPick: (n) => {

@@ -527,7 +527,7 @@ function nameIndex(items) {
 const ownersCache = new Map();
 const playerTradesCache = new Map();
 const OWNERS_TTL = 5 * 60 * 1000;
-const FILTERS = new Set(['premium', 'all', 'hoards']);
+const FILTERS = new Set(['premium', 'all', 'hoards', 'terminated']);
 
 async function getOwners(id, filter, page) {
   if (!FILTERS.has(filter) || !Number.isInteger(page) || page < 0) return null;
@@ -535,7 +535,7 @@ async function getOwners(id, filter, page) {
   const hit = ownersCache.get(url);
   if (hit && Date.now() - hit.at < OWNERS_TTL) return hit.data;
   const data = await getJson(url);
-  if (!data || !Array.isArray(data.uaids)) return null;
+  if (!data || !Array.isArray(data.uaids) || (data.filter && data.filter !== filter)) return null;
   ownersCache.set(url, { data, at: Date.now() });
   if (ownersCache.size > 200) ownersCache.delete(ownersCache.keys().next().value);
   return data;
@@ -1074,6 +1074,23 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         sendResponse(data);
       })
       .catch(() => sendResponse(null));
+    return true;
+  }
+
+  if (msg.type === 'playerTags') {
+    const id = String(msg.id || '');
+    if (!/^\d{1,20}$/.test(id)) { sendResponse(null); return; }
+    getJson(`https://routility.io/web/inventory/${id}`).then(d => {
+      if (!d || !d.tradeStatus || !Array.isArray(d.assetsField)) return sendResponse(null);
+      const out = {};
+      for (const a of d.assetsField) {
+        for (const x of Array.isArray(a.uaids) ? a.uaids : []) {
+          const t = d.tradeStatus[x.uaid] || d.tradeStatus[x.ciid];
+          if (t && t.s) (out[a.asset_id] ||= []).push({ tag: String(t.s), ask: Number(t.v) || 0 });
+        }
+      }
+      sendResponse(out);
+    });
     return true;
   }
 

@@ -176,6 +176,21 @@
   background: rgba(247, 75, 82, 0.18);
 }
 
+.routility-tt { --routility-tt: 195, 200, 212; color: rgb(var(--routility-tt)); }
+.routility-tt-nft { --routility-tt: 255, 128, 134; }
+.routility-tt-op { --routility-tt: 111, 220, 127; }
+.routility-tt-ask { --routility-tt: 92, 176, 255; }
+.routility-tt-up { --routility-tt: 79, 216, 196; }
+.routility-tt-down { --routility-tt: 255, 180, 92; }
+.routility-tt-low { --routility-tt: 199, 155, 255; }
+.light-theme .routility-owners .routility-tt { --routility-tt: 75, 82, 96; }
+.light-theme .routility-owners .routility-tt-nft { --routility-tt: 179, 20, 28; }
+.light-theme .routility-owners .routility-tt-op { --routility-tt: 20, 110, 40; }
+.light-theme .routility-owners .routility-tt-ask { --routility-tt: 15, 90, 170; }
+.light-theme .routility-owners .routility-tt-up { --routility-tt: 10, 105, 92; }
+.light-theme .routility-owners .routility-tt-down { --routility-tt: 145, 80, 5; }
+.light-theme .routility-owners .routility-tt-low { --routility-tt: 105, 55, 170; }
+
 .light-theme .routility-owner-terminated {
   color: #b3141c;
 }

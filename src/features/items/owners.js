@@ -9,6 +9,7 @@
     { value: 'all', name: LT('All') },
     { value: 'premium', name: LT('Plus/Premium') },
     { value: 'hoards', name: LT('Hoards') },
+    { value: 'terminated', name: LT('Terminated') },
   ];
 
   let state = null;
@@ -46,7 +47,7 @@
   }
 
   function filterOptions(counts) {
-    return FILTERS.map(f => ({
+    return FILTERS.filter(f => f.value !== 'terminated' || (counts && counts.terminated > 0)).map(f => ({
       value: f.value,
       label: counts && counts[f.value] != null ? lt('{name} ({count})', { name: lt(f.name), count: window.RoUtilityUI.formatNumber(counts[f.value]) }) : lt(f.name),
     }));
@@ -69,7 +70,7 @@
   }
 
   async function markTerminated(shown) {
-    const known = shown.filter(x => /^\d+$/.test(String(x.row.owner_id ?? '')) && x.row.owner_name);
+    const known = shown.filter(x => !x.row.terminated && /^\d+$/.test(String(x.row.owner_id ?? '')) && x.row.owner_name);
     if (!known.length) return;
     const ids = [...new Set(known.map(x => Number(x.row.owner_id)))];
     const r = await window.RoUtilityUI.robloxSend('https://users.roblox.com/v1/users', { userIds: ids, excludeBannedUsers: true }, 'POST');
@@ -129,6 +130,9 @@
       nameWrap.appendChild(el('span', 'username routility-owner-private', lt('Private / Hidden')));
     }
     if (row.on_hold) nameWrap.append(...window.RoUtilityUI.tagIcons(null, true));
+    if (row.terminated) nameWrap.appendChild(el('span', 'routility-hc-tag routility-owner-terminated', lt('Terminated')));
+    const tags = Array.isArray(row.trade_tags) ? row.trade_tags : [{ tag: row.trade_tag, ask: row.trade_ask }];
+    nameWrap.append(...tags.map(t => window.RoUtilityUI.tradeTag(t.tag, Number(t.ask), t.n)));
     info.appendChild(nameWrap);
 
     const details = [];
@@ -147,7 +151,7 @@
     li.appendChild(info);
 
     const buttons = el('div', 'reseller-buttons-container');
-    if (known && ownerId !== me) {
+    if (known && ownerId !== me && !row.terminated) {
       const trade = el('button', 'btn-min-width btn-buy-md routility-trade-button', lt('Trade'));
       trade.type = 'button';
       trade.addEventListener('click', () => {
@@ -217,11 +221,12 @@
       chipLabel(s);
     }
     const me = myUserId();
-    const shown = data.uaids.map(row => ({ row, li: ownerRow(row, me) }));
+    const banned = s.filter === 'terminated';
+    const shown = data.uaids.map(x => (banned ? { ...x, terminated: true } : x)).map(row => ({ row, li: ownerRow(row, me) }));
     s.list.append(...shown.map(x => x.li));
     loadFaces(shown).catch(() => {});
     markTerminated(shown).catch(() => {});
-    const hidden = shown.filter(x => x.row.owner_id == null);
+    const hidden = shown.filter(x => x.row.owner_id == null && !x.row.terminated);
     if (hidden.length) nameFriends(s, hidden, me).catch(() => {});
     s.page += 1;
     s.more.hidden = !data.hasMore;

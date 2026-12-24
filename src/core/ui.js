@@ -441,6 +441,18 @@
     return node;
   }
 
+  const TRADE_TAGS = { nft: LT('Not for trade'), op: LT('Overpay'), ask: LT('Asking {value}'), up: LT('Upgrade'), down: LT('Downgrade'), eq: LT('Equal'), low: LT('Lowball') };
+
+  function tradeTagText(tag, ask) {
+    if (!Object.hasOwn(TRADE_TAGS, tag) || (tag === 'ask' && !(ask > 0))) return '';
+    return lt(TRADE_TAGS[tag], { value: formatNumber(ask) });
+  }
+
+  function tradeTag(tag, ask, n) {
+    const text = tradeTagText(tag, ask);
+    return text ? el('span', 'routility-hc-tag routility-tt routility-tt-' + tag, n > 1 ? text + ' x' + formatNumber(n) : text) : '';
+  }
+
   function hasTags(item) {
     return !!(item && (item.rare || item.ultra || item.projected || item.hoarded || statusOf(item)));
   }
@@ -1664,7 +1676,7 @@
 
   const robuxPath = new Path2D('M19.78 4.897A4.369 4.369 0 0122 8.69v6.62a4.37 4.37 0 01-2.22 3.792l-5.812 3.311a4.487 4.487 0 01-4.437 0l-5.813-3.31A4.37 4.37 0 011.5 15.31V8.69c0-1.565.846-3.011 2.218-3.793l5.813-3.31a4.487 4.487 0 014.437 0l5.813 3.31zM10.31 3.09L4.648 6.313a2.836 2.836 0 00-1.44 2.463v6.448c0 1.015.548 1.954 1.44 2.463l5.66 3.223c.892.508 1.99.508 2.882 0l5.66-3.223a2.838 2.838 0 001.442-2.463V8.776c0-1.017-.55-1.955-1.441-2.463L13.19 3.09a2.914 2.914 0 00-2.882 0zm2.624 1.801l4.466 2.543a2.33 2.33 0 011.184 2.024v5.087a2.33 2.33 0 01-1.184 2.023l-4.466 2.544a2.394 2.394 0 01-2.367 0L6.1 16.568a2.33 2.33 0 01-1.183-2.023V9.458c0-.835.451-1.606 1.183-2.024l4.466-2.543a2.394 2.394 0 012.367 0zM9.188 14.53h5.124V9.473H9.189v5.057z');
 
-  window.RoUtilityUI = { serialKind, serialText, serialTag, serialInk, afterTax, taxNote, statRow, placeShared, robuxPath, robloxPost, robloxSend, checkMissing: () => checkMissing, itemTip, stripNavBadges, gameDetails, holdIcon, tagIcons, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, itemModel, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, flagNow: (key) => flagCache.get(key), priceTitle, mark, request, confirmDialog, flash };
+  window.RoUtilityUI = { serialKind, serialText, serialTag, serialInk, afterTax, taxNote, statRow, placeShared, robuxPath, robloxPost, robloxSend, checkMissing: () => checkMissing, itemTip, stripNavBadges, gameDetails, holdIcon, tagIcons, tradeTag, tradeTagText, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, itemModel, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, flagNow: (key) => flagCache.get(key), priceTitle, mark, request, confirmDialog, flash };
 })();
 
 (function () {

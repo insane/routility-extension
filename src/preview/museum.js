@@ -62,6 +62,8 @@ function canvasTexture(w, h, draw) {
   return t;
 }
 
+const TAG_COLORS = { nft: '#ff8086', op: '#6fdc7f', ask: '#5cb0ff', up: '#4fd8c4', down: '#ffb45c', eq: '#c3c8d4', low: '#c79bff' };
+
 async function markImage(url) {
   const svg = await (await fetch(url)).text();
   const img = new Image();
@@ -208,7 +210,21 @@ export function openRoom({ host, title, items, load, onPick, onReady }) {
       g.textAlign = 'center';
       g.fillStyle = '#fff';
       const room = pics.length * 66;
-      const base = [190, 145, 108][item.lines.length];
+      if (item.tag) {
+        g.font = `700 32px ${FONT}`;
+        const wide = Math.min(760, g.measureText(item.tag.text).width + 36);
+        const color = TAG_COLORS[item.tag.kind] || '#c3c8d4';
+        g.fillStyle = color;
+        g.globalAlpha = 0.2;
+        g.beginPath();
+        g.roundRect(400 - wide / 2, 10, wide, 46, 10);
+        g.fill();
+        g.globalAlpha = 1;
+        g.fillStyle = color;
+        g.fillText(item.tag.text, 400, 44, 724);
+        g.fillStyle = '#fff';
+      }
+      const base = [190, 145, 108][item.lines.length] + (item.tag ? 16 : 0);
       fitText(g, item.name, 74, 730 - room, 700);
       g.fillText(item.name, 400 - room / 2, base);
       const from = 400 - room / 2 + g.measureText(item.name).width / 2;
