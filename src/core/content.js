@@ -428,11 +428,10 @@
     if (itemExtras.tags && window.RoUtilityUI.hasTags(item)) {
       const tags = el('span', 'flex items-center gap-small routility-item-tags');
       for (const icon of window.RoUtilityUI.tagIcons(item)) {
-        const label = icon.classList.contains('routility-gem-projected') ? lt('Projected') : icon.classList.contains('routility-gem-hoarded') ? lt('Hoarded') : icon.classList.contains('routility-gem-conf') ? (item.confidence === 1 ? lt('Very Low Confidence') : lt('Low Confidence')) : icon.classList.contains('routility-gem-ultra') ? lt('Ultra Rare') : lt('Rare');
         const t = el('span', 'inline-flex items-center gap-xsmall routility-item-tag');
         t.dataset.rtTip = icon.dataset.rtTip;
         delete icon.dataset.rtTip;
-        t.append(icon, el('span', 'text-label-medium content-emphasis text-no-wrap', label));
+        t.append(icon, el('span', 'text-label-medium content-emphasis text-no-wrap', icon.dataset.label));
         tags.appendChild(t);
       }
       rows.push(nativeRow(lt('Tags'), tags));

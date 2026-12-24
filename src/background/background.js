@@ -495,7 +495,7 @@ async function getHistory(id) {
 }
 
 function brief(item) {
-  return { usd: item.usd, rap: item.rap, value: Number(item.value) > 0 ? Number(item.value) : 0, demand: item.demand || '', trend: item.trend || '', projected: !!item.projected, rare: !!item.rare, ultra: !!item.ultra, confidence: Number(item.confidence) || 0, confReason: item.confidenceReason || '', hoarded: !!item.hoarded, hoardShare: Number(item.hoardShare) || 0 };
+  return { usd: item.usd, rap: item.rap, value: Number(item.value) > 0 ? Number(item.value) : 0, demand: item.demand || '', trend: item.trend || '', projected: !!item.projected, rare: !!item.rare, ultra: !!item.ultra, status: item.status || '', status_label: item.status_label || '', hoarded: !!item.hoarded, hoardShare: Number(item.hoardShare) || 0 };
 }
 
 let nameIndexFor = null;
@@ -967,7 +967,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
   if (msg.type === 'calcItems') {
     getItems().then(items => {
-      sendResponse(Object.values(items).map(i => ({ id: String(i.id), name: i.name || '', acr: i.acr || '', usd: Number.isFinite(i.usd) ? i.usd : 0, rap: i.rap || 0, value: Number(i.value) > 0 ? Number(i.value) : 0, bundleId: i.bundleId ? String(i.bundleId) : '', demand: i.demand || '', trend: i.trend || '', rare: !!i.rare, ultra: !!i.ultra, projected: !!i.projected, confidence: Number(i.confidence) || 0, confReason: i.confidenceReason || '', hoarded: !!i.hoarded, hoardShare: Number(i.hoardShare) || 0, thumb: i.thumb || '', type: Number(i.type) || 0 })));
+      sendResponse(Object.values(items).map(i => ({ id: String(i.id), name: i.name || '', acr: i.acr || '', usd: Number.isFinite(i.usd) ? i.usd : 0, rap: i.rap || 0, value: Number(i.value) > 0 ? Number(i.value) : 0, bundleId: i.bundleId ? String(i.bundleId) : '', demand: i.demand || '', trend: i.trend || '', rare: !!i.rare, ultra: !!i.ultra, projected: !!i.projected, status: i.status || '', status_label: i.status_label || '', hoarded: !!i.hoarded, hoardShare: Number(i.hoardShare) || 0, thumb: i.thumb || '', type: Number(i.type) || 0 })));
     });
     return true;
   }
@@ -1015,7 +1015,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       for (const id of (msg.ids || []).slice(0, 10000)) {
         const item = items[id];
         if (item && Number.isFinite(item.usd)) ids[id] = brief(item);
-        else if (item && (item.projected || item.rare || item.ultra || item.hoarded || item.confidence === 1 || item.confidence === 2)) flags[id] = brief(item);
+        else if (item && (item.projected || item.rare || item.ultra || item.hoarded || (item.status && item.status !== 'normal'))) flags[id] = brief(item);
       }
       const names = {};
       if (msg.names && msg.names.length) {

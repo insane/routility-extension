@@ -75,10 +75,8 @@
     const name = el('div', 'item-card-name');
     name.title = it.name;
     if (it.onHold) {
-      const clock = el('span', 'icon icon-filled-clock routility-inv-lim-hold');
-      clock.setAttribute('role', 'img');
-      clock.setAttribute('aria-label', lt('On hold'));
-      clock.dataset.rtTip = lt('On hold, can’t be traded yet');
+      const clock = window.RoUtilityUI.holdIcon();
+      clock.classList.add('routility-inv-lim-hold');
       name.appendChild(clock);
     }
     name.appendChild(el('span', null, it.name));

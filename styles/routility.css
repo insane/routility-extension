@@ -3357,43 +3357,31 @@ html.routility-calc-page:not(.routility-calc-ready) #content::after {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  color: #4fb6ff;
   filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.3));
 }
 
-.routility-gem svg {
+.routility-gem img {
   display: block;
   width: 18px;
   height: 18px;
-}
-
-.routility-gem-img {
-  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.3));
-}
-
-.routility-gem-img img {
-  display: block;
-  width: 17px;
-  height: 17px;
   margin: 0;
-  border-radius: 4px;
 }
 
-.routility-gem-projected {
-  color: #f59e0b;
+.routility-gem .routility-gem-light,
+.light-theme .routility-gem .routility-gem-dark {
+  display: none;
 }
 
-.routility-gem-ultra {
-  color: #f6c945;
-  filter: drop-shadow(0 0 4px rgba(246, 201, 69, 0.75)) drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35));
+.light-theme .routility-gem .routility-gem-light {
+  display: block;
 }
 
-.light-theme .routility-gem:not(.routility-gem-ultra):not(.routility-gem-projected) {
-  color: #0a84d6;
+.light-theme .routility-gem-hold {
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 0.75)) drop-shadow(0 0 0.5px rgb(0 0 0 / 0.5));
 }
 
-.light-theme .routility-gem-projected {
-  color: #d97706;
+.routility-item-tags {
+  flex-wrap: wrap;
 }
 
 .routility-item-tag {
@@ -3407,9 +3395,9 @@ html.routility-calc-page:not(.routility-calc-ready) #content::after {
   height: 17px;
 }
 
-.routility-ic-tags .routility-gem :is(svg, img),
-.routility-calc-tags .routility-gem :is(svg, img),
-.routility-ads-gem .routility-gem :is(svg, img) {
+.routility-ic-tags .routility-gem img,
+.routility-calc-tags .routility-gem img,
+.routility-ads-gem .routility-gem img {
   width: 15px;
   height: 15px;
 }
@@ -17336,14 +17324,16 @@ html:not(.routility-inv-lim-on) .routility-inv-lim-crumb {
 }
 
 .routility-inv-lim-hold {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   margin-right: 4px;
-  vertical-align: -2px;
-  color: #f6cb5c !important;
-  background-color: #f6cb5c !important;
+  vertical-align: -3px;
   cursor: default;
+}
+
+.routility-inv-lim-hold img {
+  width: 16px;
+  height: 16px;
 }
 
 html.routility-inv-lim-on ul.menu-vertical > li.menu-option.active:not(.routility-inv-lim-entry) {

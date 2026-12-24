@@ -402,72 +402,58 @@
     return v ? lt('Value: {value}', { value: formatNumber(v) }) : '';
   }
 
-  const GEM_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.8 3.6h10.4l4.6 5.4L12 21.4 2.2 9z"/><path fill="#fff" opacity=".3" d="M2.2 9 6.8 3.6h2.6L7.9 9z"/><path fill="#fff" opacity=".55" d="M9.4 3.6h5.2l1.5 5.4H7.9z"/><path fill="#fff" opacity=".12" d="M14.6 3.6h2.6l4.6 5.4h-5.7z"/><path fill="#fff" opacity=".18" d="M2.2 9h5.7L12 21.4z"/><path fill="#000" opacity=".22" d="M16.1 9h5.7L12 21.4z"/></svg>';
-  let maskSeq = 0;
-  const projectedSvg = (id) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><rect x="10.85" y="8.4" width="2.3" height="6.4" rx="1.15" fill="#000"/><circle cx="12" cy="17.3" r="1.35" fill="#000"/></mask><path mask="url(#${id})" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M12 3.4 21.2 19.6H2.8z"/><path fill="#fff" opacity=".18" d="M12 3.4 16.6 11.5H7.4z"/></svg>`;
+  const STATUS_WHY = {
+    estimated: LT('Not many completed trades, so this is a best estimate, not a firm market price'),
+    low_data: LT('There isn’t much recent trade or sales data, so take this value with care'),
+    low_data_higher: LT('The little recent data there is points to it being worth more than its current value'),
+    low_data_lower: LT('The little recent data there is points to it being worth less than its current value'),
+    manipulated: LT('Its RAP or price shows signs of manipulation, so it’s unreliable'),
+    volatile: LT('Its price moves around a lot, from comped copies, hoard releases or outlying proofs'),
+    suspicious: LT('Something about this item looks off, so take its value with care'),
+  };
 
-  function tagIcon(kind, ultra) {
-    const node = el('span', 'routility-injected routility-gem routility-gem-' + kind + (ultra ? ' routility-gem-ultra' : ''));
+  const statusOf = (item) => item && Object.hasOwn(STATUS_WHY, item.status) ? item.status : '';
+
+  function tagIcon(file, label, why) {
+    const node = el('span', 'routility-injected routility-gem');
     node.setAttribute('role', 'img');
-    let tip;
-    if (kind === 'projected') {
-      node.innerHTML = projectedSvg('routility-gem-m' + (++maskSeq));
-      tip = lt('Projected') + ': ' + lt('Its RAP is pushed up by recent sales above its usual price');
-    } else {
-      node.innerHTML = GEM_SVG;
-      tip = ultra ? lt('Ultra Rare') + ': ' + lt('One of the rarest limiteds, very few copies exist') : lt('Rare') + ': ' + lt('Very few copies exist');
+    const light = Object.hasOwn(STATUS_WHY, file);
+    for (const dir of light ? ['', 'light/'] : ['']) {
+      const img = el('img', !light ? '' : dir ? 'routility-gem-light' : 'routility-gem-dark');
+      img.alt = '';
+      img.src = chrome.runtime.getURL('assets/icons/tags/' + dir + file + '.svg');
+      node.appendChild(img);
     }
+    const tip = why ? label + ': ' + why : label;
     node.setAttribute('aria-label', tip);
     node.dataset.rtTip = tip;
+    node.dataset.label = label;
     return node;
-  }
-
-  function confWhy(reason) {
-    switch (reason) {
-      case 'outdated': return [lt('Outdated'), lt('This value hasn’t kept up with recent market movement')];
-      case 'outdated_lower': return [lt('Likely Lower'), lt('This item is likely worth less than its current value')];
-      case 'outdated_higher': return [lt('Likely Higher'), lt('This item is likely worth more than its current value')];
-      case 'manipulated': return [lt('Manipulated'), lt('Its RAP or price shows signs of manipulation, so it’s unreliable')];
-      case 'volatility': return [lt('Volatility'), lt('Its price moves around a lot, from comped copies, hoard releases or outlying proofs')];
-      case 'estimated': return [lt('Estimated'), lt('Not many completed trades, so this is a best estimate, not a firm market price')];
-      default: return null;
-    }
-  }
-
-  function imgTag(kind, file, tip) {
-    const node = el('span', 'routility-injected routility-gem routility-gem-img routility-gem-' + kind);
-    node.setAttribute('role', 'img');
-    const img = el('img');
-    img.alt = '';
-    img.src = chrome.runtime.getURL('assets/icons/tags/' + file + '.svg');
-    node.appendChild(img);
-    node.setAttribute('aria-label', tip);
-    node.dataset.rtTip = tip;
-    return node;
-  }
-
-  function confIcon(level, reason) {
-    const why = confWhy(reason);
-    const head = level === 1 ? lt('Very Low Confidence') : lt('Low Confidence');
-    const file = why ? 'conf-' + (level === 1 ? 'verylow' : 'low') + '-' + reason : level === 1 ? 'confidence-very-low' : 'confidence-low';
-    return imgTag('conf', file, why ? head + ', ' + why[0] + ': ' + why[1] : head + ': ' + lt('Take this value with care'));
   }
 
   function hoardIcon(share) {
-    const tip = lt('Hoarded') + ': ' + (share > 0 ? lt('A few owners hold {pct}% of the copies, so the price can swing', { pct: Math.round(share * 100) }) : lt('A few accounts hold most of the copies, so the price can swing'));
-    return imgTag('hoarded', 'hoarded', tip);
+    return tagIcon('hoarded', lt('Hoarded'), share > 0 ? lt('A few owners hold {pct}% of the copies, so the price can swing', { pct: Math.round(share * 100) }) : lt('A few accounts hold most of the copies, so the price can swing'));
+  }
+
+  function holdIcon() {
+    const node = tagIcon('on-hold', lt('On hold, can’t be traded yet'));
+    node.classList.add('routility-gem-hold');
+    return node;
   }
 
   function hasTags(item) {
-    return !!(item && (item.rare || item.ultra || item.projected || item.hoarded || item.confidence === 1 || item.confidence === 2));
+    return !!(item && (item.rare || item.ultra || item.projected || item.hoarded || statusOf(item)));
   }
 
-  function tagIcons(item) {
+  function tagIcons(item, onHold) {
     const out = [];
-    if (item && (item.rare || item.ultra)) out.push(tagIcon('rare', !!item.ultra));
-    if (item && item.projected) out.push(tagIcon('projected'));
+    if (item && item.ultra) out.push(tagIcon('ultra-rare', lt('Ultra Rare'), lt('One of the rarest limiteds, very few copies exist')));
+    else if (item && item.rare) out.push(tagIcon('rare', lt('Rare'), lt('Very few copies exist')));
+    if (onHold) out.push(holdIcon());
+    if (item && item.projected) out.push(tagIcon('projected', lt('Projected'), lt('Its RAP is pushed up by recent sales above its usual price')));
     if (item && item.hoarded) out.push(hoardIcon(Number(item.hoardShare) || 0));
-    if (item && (item.confidence === 1 || item.confidence === 2)) out.push(confIcon(item.confidence, item.confReason));
+    const status = statusOf(item);
+    if (status) out.push(tagIcon(status, lt(item.status_label || status), lt(STATUS_WHY[status])));
     return out;
   }
 
@@ -478,7 +464,7 @@
     const host = card.querySelector('.item-card-thumb-container');
     if (!host) return;
     if (!price && key) price = flagCache.get(key);
-    const want = tagsOn && price ? (price.projected ? 'p' : '') + (price.rare ? 'r' : '') + (price.ultra ? 'u' : '') + (price.hoarded ? 'h' : '') + (price.confidence === 1 || price.confidence === 2 ? 'c' + price.confidence + (price.confReason || '') : '') : '';
+    const want = tagsOn && price ? (price.projected ? 'p' : '') + (price.rare ? 'r' : '') + (price.ultra ? 'u' : '') + (price.hoarded ? 'h' : '') + statusOf(price) : '';
     let box = host.querySelector(':scope > .routility-card-tags');
     if ((box ? box.dataset.tags : '') === want) return;
     box?.remove();
@@ -1678,7 +1664,7 @@
 
   const robuxPath = new Path2D('M19.78 4.897A4.369 4.369 0 0122 8.69v6.62a4.37 4.37 0 01-2.22 3.792l-5.812 3.311a4.487 4.487 0 01-4.437 0l-5.813-3.31A4.37 4.37 0 011.5 15.31V8.69c0-1.565.846-3.011 2.218-3.793l5.813-3.31a4.487 4.487 0 014.437 0l5.813 3.31zM10.31 3.09L4.648 6.313a2.836 2.836 0 00-1.44 2.463v6.448c0 1.015.548 1.954 1.44 2.463l5.66 3.223c.892.508 1.99.508 2.882 0l5.66-3.223a2.838 2.838 0 001.442-2.463V8.776c0-1.017-.55-1.955-1.441-2.463L13.19 3.09a2.914 2.914 0 00-2.882 0zm2.624 1.801l4.466 2.543a2.33 2.33 0 011.184 2.024v5.087a2.33 2.33 0 01-1.184 2.023l-4.466 2.544a2.394 2.394 0 01-2.367 0L6.1 16.568a2.33 2.33 0 01-1.183-2.023V9.458c0-.835.451-1.606 1.183-2.024l4.466-2.543a2.394 2.394 0 012.367 0zM9.188 14.53h5.124V9.473H9.189v5.057z');
 
-  window.RoUtilityUI = { serialKind, serialText, serialTag, serialInk, afterTax, taxNote, statRow, placeShared, robuxPath, robloxPost, robloxSend, checkMissing: () => checkMissing, itemTip, stripNavBadges, gameDetails, tagIcon, tagIcons, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, itemModel, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, flagNow: (key) => flagCache.get(key), priceTitle, mark, request, confirmDialog, flash };
+  window.RoUtilityUI = { serialKind, serialText, serialTag, serialInk, afterTax, taxNote, statRow, placeShared, robuxPath, robloxPost, robloxSend, checkMissing: () => checkMissing, itemTip, stripNavBadges, gameDetails, holdIcon, tagIcons, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, itemModel, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, flagNow: (key) => flagCache.get(key), priceTitle, mark, request, confirmDialog, flash };
 })();
 
 (function () {

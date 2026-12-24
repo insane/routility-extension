@@ -593,9 +593,9 @@
       thumb.appendChild(img);
     }
     thumbBox.appendChild(thumb);
-    if (window.RoUtilityUI.hasTags(it)) {
+    if (opts.onHold || window.RoUtilityUI.hasTags(it)) {
       const tags = el('span', 'routility-calc-tags');
-      tags.append(...window.RoUtilityUI.tagIcons(it));
+      tags.append(...window.RoUtilityUI.tagIcons(it, opts.onHold));
       thumbBox.appendChild(tags);
     }
     if (opts.serial) thumbBox.appendChild(serialTag(opts.serial, it.name, 'routility-calc-serial text-label-small'));
