@@ -8,6 +8,8 @@
   const WEAR_PAGE = 8;
   const GRID_PAGE = 12;
   const PRESENCE_EVERY = 30000;
+  const OWNER_EVERY = 10000;
+  const OWNER_BACK = 3000;
   const PRESENCE = { 1: ['online', 'icon-online'], 2: ['game', 'icon-game'], 3: ['studio', 'icon-studio'] };
   let state = null;
 
@@ -497,7 +499,7 @@
     const p = s.presence;
     const mine = String(s.userId) === document.querySelector('meta[name="user-data"]')?.dataset.userid;
     const follow = !mine && p && p.userPresenceType === 2 && p.placeId && p.gameId && !joins.some(Boolean);
-    const key = labels.map((l, i) => l + (off[i] ? ':off' : '') + (natives[i].classList.contains('routility-trusted-off') ? ':hide' : '') + (natives[i].dataset.rtTip ? ':' + natives[i].dataset.rtTip : '')).join('|') + (follow ? '|follow' : '');
+    const key = labels.map((l, i) => l + (off[i] ? ':off' : '') + (natives[i].classList.contains('routility-trusted-off') ? ':hide' : '') + (natives[i].dataset.rtTip ? ':' + natives[i].dataset.rtTip : '')).join('|') + (follow ? `|follow:${p.placeId}:${p.gameId}` : '');
     if (list.dataset.labels === key) return;
     list.dataset.labels = key;
     list.textContent = '';
@@ -542,8 +544,8 @@
     s.root.querySelector('.routility-classic-more')?.toggleAttribute('hidden', !nativeMore());
   }
 
-  function presence(ids) {
-    return window.RoUtilityUI.presence(ids);
+  function presence(ids, fresh) {
+    return window.RoUtilityUI.presence(ids, fresh);
   }
 
   const LIVE_FIRST = { 2: 0, 3: 1, 1: 2 };
@@ -573,19 +575,40 @@
     if (document.visibilityState !== 'visible' && s.presenceAt) return;
     s.presenceAt = Date.now();
     const ids = [s.userId, ...s.data.friends.map(f => f.id)].map(String);
+    const run = s.ownerRun = (s.ownerRun || 0) + 1;
+    s.ownerAt = Date.now();
     const map = await presence(ids);
     if (state !== s) return;
-    s.presence = map.get(String(s.userId));
-    syncActions();
-    const avatar = s.root.querySelector('.profile-avatar-image');
-    if (avatar) statusIcon(avatar, map.get(String(s.userId)), 'profile-avatar-status');
-    const line = s.root.querySelector('.routility-columns-presence');
-    if (line) presenceLine(line, map.get(String(s.userId)));
+    if (s.ownerRun === run) showOwner(s, map.get(String(s.userId)));
     peopleIn(s).forEach((li, i) => {
       const f = s.data.friends[i];
       const box = li.querySelector('.avatar-container');
-      if (f && box) statusIcon(box, map.get(String(f.id)), 'friend-status');
+      if (f && box && map.has(String(f.id))) statusIcon(box, map.get(String(f.id)), 'friend-status');
     });
+  }
+
+  function showOwner(s, p) {
+    const now = p || s.presence;
+    s.presence = now;
+    syncActions();
+    const avatar = s.root.querySelector('.profile-avatar-image');
+    const line = s.root.querySelector('.routility-columns-presence');
+    const key = now ? [now.userPresenceType, now.placeId, now.rootPlaceId, now.lastLocation].join('|') : '';
+    if (s.ownerKey === key && s.ownerAvatar === avatar && s.ownerLine === line) return;
+    s.ownerKey = key;
+    s.ownerAvatar = avatar;
+    s.ownerLine = line;
+    if (avatar) statusIcon(avatar, now, 'profile-avatar-status');
+    if (line) presenceLine(line, now);
+  }
+
+  async function refreshOwner(s) {
+    if (document.visibilityState !== 'visible') return;
+    if (Date.now() - s.presenceAt >= PRESENCE_EVERY - 500) return refreshPresence(s);
+    s.ownerAt = Date.now();
+    const run = s.ownerRun = (s.ownerRun || 0) + 1;
+    const map = await presence([String(s.userId)], true);
+    if (state === s && s.ownerRun === run) showOwner(s, map.get(String(s.userId)));
   }
 
   function terminatedHref(id) {
@@ -2373,9 +2396,11 @@
     fillHiddenFriends(s);
     placeBtrFriends(s);
     refreshPresence(s);
-    s.presenceTimer = setInterval(() => refreshPresence(s), PRESENCE_EVERY);
-    s.onVisible = () => { if (document.visibilityState === 'visible' && Date.now() - s.presenceAt > PRESENCE_EVERY) refreshPresence(s); };
+    s.presenceTimer = setInterval(() => refreshOwner(s), OWNER_EVERY);
+    s.onVisible = () => { if (Date.now() - s.ownerAt > OWNER_BACK) refreshOwner(s); };
     document.addEventListener('visibilitychange', s.onVisible);
+    window.addEventListener('focus', s.onVisible);
+    document.documentElement.addEventListener('mouseenter', s.onVisible);
   }
 
   async function setup(userId, opts = {}) {
@@ -2493,6 +2518,8 @@
     state.observer?.disconnect();
     clearInterval(state.presenceTimer);
     document.removeEventListener('visibilitychange', state.onVisible);
+    window.removeEventListener('focus', state.onVisible);
+    document.documentElement.removeEventListener('mouseenter', state.onVisible);
     document.removeEventListener('visibilitychange', state.onBack);
     window.removeEventListener('focus', state.onBack);
     document.removeEventListener('click', state.onDoc);
