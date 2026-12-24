@@ -108,7 +108,14 @@
 
     const avatar = el(known ? 'a' : 'span', 'list-header reseller-item-avatar');
     if (known) avatar.href = profile;
-    avatar.appendChild(el('span', 'thumbnail-2d-container avatar-headshot-md'));
+    const face = el('span', 'thumbnail-2d-container avatar-headshot-md');
+    if (!known) {
+      face.classList.add('routility-owner-noface');
+      const x = el('span', 'icon icon-regular-x');
+      x.setAttribute('aria-hidden', 'true');
+      face.appendChild(x);
+    }
+    avatar.appendChild(face);
     li.appendChild(avatar);
 
     const info = el('div', 'resale-info');
@@ -119,7 +126,7 @@
       nameWrap.appendChild(a);
       if (row.friend) nameWrap.appendChild(el('span', 'routility-hc-tag routility-owner-friend', lt('Friend')));
     } else {
-      nameWrap.appendChild(el('span', 'text-name username', lt('Hidden')));
+      nameWrap.appendChild(el('span', 'username routility-owner-private', lt('Private / Hidden')));
     }
     if (row.on_hold) nameWrap.append(...window.RoUtilityUI.tagIcons(null, true));
     info.appendChild(nameWrap);

@@ -143,6 +143,34 @@
   padding-block: 0 !important;
 }
 
+.routility-owner-row .reseller-item-avatar > .routility-owner-noface {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid rgba(224, 96, 84, 0.45);
+  border-radius: 50%;
+  background: rgba(224, 96, 84, 0.16) !important;
+  color: #e8705f;
+}
+
+.routility-owner-noface > .icon {
+  flex: none;
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+.light-theme .routility-owner-row .reseller-item-avatar > .routility-owner-noface {
+  color: #c23a2b;
+}
+
+.routility-owner-private {
+  font-size: 16px;
+  color: var(--color-content-muted, #8a8f99);
+}
+
 .routility-owner-terminated {
   color: #ff8086;
   background: rgba(247, 75, 82, 0.18);
