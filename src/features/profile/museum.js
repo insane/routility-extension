@@ -53,7 +53,7 @@
       const id = c ? String(c.id) : a.targetId;
       if (seen.has(id)) continue;
       seen.add(id);
-      items.push({ id, name: (c && c.name) || a.name, value: c ? c.value : 0, rap: (c && c.rap) || a.rap, usd: c ? c.usd : 0, thumb: c ? c.thumb : '', type: c ? c.type : 0, serial: a.serial, bundle: a.bundle ? a.targetId : '' });
+      items.push({ id, name: (c && c.name) || a.name, value: c ? c.value : 0, rap: (c && c.rap) || a.rap, usd: c ? c.usd : 0, thumb: c ? c.thumb : '', type: c ? c.type : 0, serial: a.serial, onHold: !!a.onHold, bundle: a.bundle ? a.targetId : '', rare: !!(c && c.rare), ultra: !!(c && c.ultra), projected: !!(c && c.projected), hoarded: !!(c && c.hoarded), hoardShare: c ? c.hoardShare : 0, status: c ? c.status : '', status_label: c ? c.status_label : '' });
     }
     items.sort((a, b) => worth(b) - worth(a));
     return { status: 'ok', items };
@@ -72,6 +72,10 @@
     win.body.replaceChildren(box);
   }
 
+  const marks = (item) => settings.itemTags === false ? [] : window.RoUtilityUI.tagIcons(item, item.onHold);
+
+  const markPics = (item) => marks(item).map(n => n.querySelector('img').src);
+
   function details(userId, item, hide) {
     const card = el('div', 'routility-mu-card');
     const close = el('button', 'routility-modal-icon');
@@ -80,7 +84,9 @@
     close.appendChild(el('span', 'icon icon-regular-x'));
     close.addEventListener('click', hide);
     const head = el('div', 'routility-mu-card-head');
-    head.append(el('span', 'text-title-medium', item.name), close);
+    const name = el('div', 'routility-mu-name');
+    name.append(el('span', 'text-title-medium', item.name), ...marks(item));
+    head.append(name, close);
     card.appendChild(head);
     const row = (label, value) => {
       const line = el('div', 'routility-mu-line text-body-medium');
@@ -223,7 +229,7 @@
         room = lib.openRoom({
           host: stage,
           title,
-          items: shown.map(i => ({ ...i, lines: [showing.value && worth(i) ? { label: lt('Value'), text: formatNumber(worth(i)), robux: true } : null, showing.usd && i.usd ? { label: lt('Price'), text: '~' + formatUSD(i.usd) } : null].filter(Boolean) })),
+          items: shown.map(i => ({ ...i, marks: markPics(i), lines: [showing.value && worth(i) ? { label: lt('Value'), text: formatNumber(worth(i)), robux: true } : null, showing.usd && i.usd ? { label: lt('Price'), text: '~' + formatUSD(i.usd) } : null].filter(Boolean) })),
           load: itemModel,
           onReady: () => wait.remove(),
           onPick: (n) => {

@@ -68,6 +68,21 @@
     for (const x of known) setFace(x.li, heads[String(x.row.owner_id)]);
   }
 
+  async function markTerminated(shown) {
+    const known = shown.filter(x => /^\d+$/.test(String(x.row.owner_id ?? '')) && x.row.owner_name);
+    if (!known.length) return;
+    const ids = [...new Set(known.map(x => Number(x.row.owner_id)))];
+    const r = await window.RoUtilityUI.robloxSend('https://users.roblox.com/v1/users', { userIds: ids, excludeBannedUsers: true }, 'POST');
+    const res = r && r.ok ? await r.json() : null;
+    if (!res || !Array.isArray(res.data)) return;
+    const active = new Set(res.data.map(u => String(u.id)));
+    for (const x of known) {
+      if (active.has(String(x.row.owner_id)) || x.li.querySelector('.routility-owner-terminated')) continue;
+      x.li.querySelector('.item-reseller-container')?.appendChild(el('span', 'routility-hc-tag routility-owner-terminated', lt('Terminated')));
+      x.li.querySelector('.routility-trade-button')?.remove();
+    }
+  }
+
   async function nameFriends(s, hidden, me) {
     const copies = await friendCopies(s);
     if (state !== s) return;
@@ -84,7 +99,9 @@
   }
 
   function ownerRow(row, me) {
-    const li = el('li', 'reseller-item list-item routility-owner-row');
+    const title = document.querySelector('.item-details-info-header h1, #item-container h1, .item-name-container h1')?.textContent || '';
+    const medal = row.serial != null ? { one: 'gold', second: 'silver', third: 'bronze' }[window.RoUtilityUI.serialKind(row.serial, title)] : '';
+    const li = el('li', 'reseller-item list-item routility-owner-row' + (medal ? ' routility-owner-medal routility-owner-' + medal : ''));
     const ownerId = row.owner_id != null ? String(row.owner_id) : '';
     const known = /^\d+$/.test(ownerId) && !!row.owner_name;
     const profile = known ? `https://www.roblox.com/users/${ownerId}/profile` : null;
@@ -104,15 +121,18 @@
     } else {
       nameWrap.appendChild(el('span', 'text-name username', lt('Hidden')));
     }
+    if (row.on_hold) nameWrap.append(...window.RoUtilityUI.tagIcons(null, true));
     info.appendChild(nameWrap);
 
-    const details = [row.serial != null ? lt('Serial #{serial}', { serial: row.serial }) : lt('Serial N/A')];
+    const details = [];
     if (row.hoard_count > 1) details.push(ltn(row.hoard_count, '{n} copy', '{n} copies'));
     const presence = known && presenceText(row);
     if (presence) details.push(presence);
     info.appendChild(el('span', 'separator', '-'));
     info.appendChild(el('span', 'font-caption-body serial-number'));
-    info.lastChild.appendChild(window.RoUtilityUI.serialText(details.join(', '), document.querySelector('.item-details-info-header h1, #item-container h1, .item-name-container h1')?.textContent || ''));
+    const serial = el('span', row.serial != null ? 'routility-owner-serial' : '');
+    serial.appendChild(window.RoUtilityUI.serialText(row.serial != null ? lt('Serial #{serial}', { serial: row.serial }) : lt('Serial N/A'), title));
+    info.lastChild.append(serial, details.length ? ', ' + details.join(', ') : '');
 
     const since = el('div', 'reseller-price-container routility-owned-since');
     if (row.ts) since.appendChild(el('span', 'font-caption-body', lt('Owned {time}', { time: ago(row.ts) })));
@@ -193,6 +213,7 @@
     const shown = data.uaids.map(row => ({ row, li: ownerRow(row, me) }));
     s.list.append(...shown.map(x => x.li));
     loadFaces(shown).catch(() => {});
+    markTerminated(shown).catch(() => {});
     const hidden = shown.filter(x => x.row.owner_id == null);
     if (hidden.length) nameFriends(s, hidden, me).catch(() => {});
     s.page += 1;

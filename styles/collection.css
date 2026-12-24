@@ -99,6 +99,10 @@ html.routility-dream-page #content { padding-left: max(22px, 2%) !important; pad
 .routility-mu-card { position: absolute; z-index: 2; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 10px; width: 270px; max-width: calc(100% - 24px); padding: 14px 16px 16px; border-radius: calc(12px * var(--routility-round, 1)); background: rgba(18, 21, 34, 0.94); color: #fff; }
 .routility-mu-card .routility-tm-num, .routility-mu-card .routility-val, .routility-mu-card .routility-modal-icon { color: #fff; }
 .routility-mu-card-head, .routility-mu-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.routility-mu-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; }
+.routility-mu-name .routility-gem-light { display: none !important; }
+.routility-mu-name .routility-gem-dark { display: block !important; }
+.routility-mu-name .routility-gem-hold { filter: none; }
 .routility-mu-line[hidden] { display: none; }
 .routility-mu-dim { color: rgba(255, 255, 255, 0.66); }
 .routility-mu-link { display: block; padding: 9px 12px; border-radius: calc(8px * var(--routility-round, 1)); background: #335fff; color: #fff !important; text-align: center; text-decoration: none !important; }

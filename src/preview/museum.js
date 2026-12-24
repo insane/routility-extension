@@ -62,6 +62,14 @@ function canvasTexture(w, h, draw) {
   return t;
 }
 
+async function markImage(url) {
+  const svg = await (await fetch(url)).text();
+  const img = new Image();
+  img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+  await img.decode();
+  return img;
+}
+
 function fitText(g, text, size, width, weight) {
   let f = size;
   do g.font = `${weight} ${f}px ${FONT}`; while (g.measureText(text).width > width && (f -= 2) > 20);
@@ -194,13 +202,17 @@ export function openRoom({ host, title, items, load, onPick, onReady }) {
       add(new T.TorusGeometry(1.77, 0.018, 8, 128), new T.MeshBasicMaterial({ color: GLOW }), x, 0.165, z).rotation.x = Math.PI / 2;
     }
     const pw = w * 0.84;
-    const plate = add(new T.PlaneGeometry(pw, pw * 0.42), new T.MeshStandardMaterial({ roughness: 0.5, map: canvasTexture(800, 336, (g) => {
+    const paintPlate = (pics) => canvasTexture(800, 336, (g) => {
       g.fillStyle = '#161a2b';
       g.fillRect(0, 0, 800, 336);
       g.textAlign = 'center';
       g.fillStyle = '#fff';
-      fitText(g, item.name, 74, 730, 700);
-      g.fillText(item.name, 400, [190, 145, 108][item.lines.length]);
+      const room = pics.length * 66;
+      const base = [190, 145, 108][item.lines.length];
+      fitText(g, item.name, 74, 730 - room, 700);
+      g.fillText(item.name, 400 - room / 2, base);
+      const from = 400 - room / 2 + g.measureText(item.name).width / 2;
+      pics.forEach((pic, n) => g.drawImage(pic, from + 12 + n * 66, base - 54, 56, 56));
       item.lines.forEach((line, n) => {
         const y = (item.lines.length > 1 ? 200 : 250) + n * 84;
         g.textAlign = 'left';
@@ -218,7 +230,18 @@ export function openRoom({ host, title, items, load, onPick, onReady }) {
         g.fill(new Path2D(ROBUX));
         g.restore();
       });
-    }) }), x + Math.sin(yaw) * (w / 2 + 0.006), h * 0.62, z + Math.cos(yaw) * (w / 2 + 0.006), yaw);
+    });
+    const plateMat = new T.MeshStandardMaterial({ roughness: 0.5, map: paintPlate([]) });
+    if (item.marks && item.marks.length) {
+      Promise.all(item.marks.map(markImage)).then((pics) => {
+        if (stop.signal.aborted) return;
+        const old = plateMat.map;
+        plateMat.map = paintPlate(pics);
+        plateMat.needsUpdate = true;
+        old.dispose();
+      }).catch(() => {});
+    }
+    const plate = add(new T.PlaneGeometry(pw, pw * 0.42), plateMat, x + Math.sin(yaw) * (w / 2 + 0.006), h * 0.62, z + Math.cos(yaw) * (w / 2 + 0.006), yaw);
     ped.userData.pick = plate.userData.pick = i;
     targets.push(ped, plate);
     const show = async () => {
