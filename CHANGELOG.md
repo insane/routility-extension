@@ -7,6 +7,16 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.8.2 (December 24, 2026)
+
+Bios update on open profiles and show on hover cards again.
+
+**Fixed**
+
+```diff
+- Bios: classic profiles pick up a changed bio when you come back to the tab, and hover cards show bios again.
+```
+
 ## 1.8.1 (December 24, 2026)
 
 Search your old trades, open trades in Roblox’s old trade window, see serials on trade ads, and bring back the old sidebar icons and ads.
@@ -44,7 +54,6 @@ Search your old trades, open trades in Roblox’s old trade window, see serials 
 - 2017 theme: custom themes no longer get solid boxes behind Charts rows or Currently Wearing, and pale labels on servers and badges are easier to read.
 - Catalog: the Owned tag no longer covers how many copies are left.
 - Forum and communities: the blank Customize and Export CSV icons are back.
-- Bios: classic profiles pick up a changed bio when you come back to the tab, and hover cards show bios again.
 ```
 
 ## 1.8.0 (December 22, 2026)

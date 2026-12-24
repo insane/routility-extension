@@ -7,6 +7,17 @@
   },
   "releases": [
     {
+      "version": "1.8.2",
+      "date": "2026-12-24",
+      "summary": "Bios update on open profiles and show on hover cards again.",
+      "changes": [
+        {
+          "type": "fixed",
+          "text": "Bios: classic profiles pick up a changed bio when you come back to the tab, and hover cards show bios again."
+        }
+      ]
+    },
+    {
       "version": "1.8.1",
       "date": "2026-12-24",
       "summary": "Search your old trades, open trades in Roblox’s old trade window, see serials on trade ads, and bring back the old sidebar icons and ads.",
@@ -90,10 +101,6 @@
         {
           "type": "fixed",
           "text": "Forum and communities: the blank Customize and Export CSV icons are back."
-        },
-        {
-          "type": "fixed",
-          "text": "Bios: classic profiles pick up a changed bio when you come back to the tab, and hover cards show bios again."
         }
       ]
     },
