@@ -66,6 +66,22 @@
         {
           "type": "fixed",
           "text": "Settings: the New pill on Roblox Experiments stays inside the menu."
+        },
+        {
+          "type": "fixed",
+          "text": "Charts: Classics no longer shows on top of the filter menu, its year menu opens fully, and each row has one set of arrows."
+        },
+        {
+          "type": "fixed",
+          "text": "2017 theme: custom themes no longer get solid boxes behind Charts rows or Currently Wearing, and pale labels on servers and badges are easier to read."
+        },
+        {
+          "type": "fixed",
+          "text": "Catalog: the Owned tag no longer covers how many copies are left."
+        },
+        {
+          "type": "fixed",
+          "text": "Forum and communities: the blank Customize and Export CSV icons are back."
         }
       ]
     },

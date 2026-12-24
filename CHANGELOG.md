@@ -38,6 +38,10 @@ Search your old trades, open trades in Roblox’s old trade window, see serials 
 - 2020 theme: long prices on item pages no longer go behind the Buy button.
 - Trade Calculator and the overpay warning: long amounts are no longer cut off.
 - Settings: the New pill on Roblox Experiments stays inside the menu.
+- Charts: Classics no longer shows on top of the filter menu, its year menu opens fully, and each row has one set of arrows.
+- 2017 theme: custom themes no longer get solid boxes behind Charts rows or Currently Wearing, and pale labels on servers and badges are easier to read.
+- Catalog: the Owned tag no longer covers how many copies are left.
+- Forum and communities: the blank Customize and Export CSV icons are back.
 ```
 
 ## 1.8.0 (December 22, 2026)
