@@ -7,9 +7,24 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
-## 1.8.2 (December 24, 2026)
+## 1.8.2 (December 25, 2026)
 
-Fake copies no longer show the real item’s value, and bios and join status update on open profiles.
+Trade Ads catch up with the site: a Lowballs tag, asking for an amount of value, and Repost. Inventory prices load right away, fake copies no longer show the real item’s value, and bios and join status update on open profiles.
+
+**New**
+
+```diff
++ Trade Ads: a Lowballs tag for Looking For, for people who take offers below value.
++ Trade Ads: ask for an amount of value, like 570K, in place of a tag.
++ Trade Ads: ads show for 7 days, then move to Older in My Ads, where you can repost them as they are or edit them first.
+```
+
+**Improved**
+
+```diff
++ Trade Ads: My Ads shows how many posts you’ve used in the last 24 hours and when you can post next.
++ Special serials follow the site’s new rules, so #11, #22 and palindromes no longer get a color.
+```
 
 **Fixed**
 
@@ -17,6 +32,15 @@ Fake copies no longer show the real item’s value, and bios and join status upd
 - Values: copies that use a limited’s name no longer show the real item’s value, on cards, in trades or in profile totals.
 - Bios: classic profiles pick up a changed bio when you come back to the tab, and hover cards show bios again.
 - Join Game: classic profiles show it within about 10 seconds of someone turning joins on, and it follows them when they switch servers.
+- Inventory: prices on the Limiteds tab load right away, and only one category is highlighted at a time.
+- Inventory: Limiteds cards in the 2017 and 2020 themes no longer have empty space at the bottom.
+- Games: when a hidden game belongs to a community, its page opens that community.
+- What Changed: no longer shows “[TITLE UNAVAILABLE]” as a game’s old name.
+- Chat bot: reads amounts with commas, like 40,000 Robux, and understands “what is my inventory worth”.
+- Trade Calculator: the % is right when you’re losing on a trade.
+- Time Machine: compares past days with what someone owns now, instead of the last saved day.
+- Trades: value pills no longer cover names in narrow lists.
+- Sandbox and Outfit Rotator menus match the rest of Roblox again.
 ```
 
 ## 1.8.1 (December 24, 2026)
