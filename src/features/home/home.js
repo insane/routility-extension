@@ -1100,6 +1100,8 @@
     else setTimeout(() => { if (p === page) load(); }, 1500);
   }
 
+  window.addEventListener('routility-classics', () => page?.genre?.());
+
   const GENRE_KEY = 'routilityGenres';
   const GENRE_TTL = 7 * 86400000;
   const CHIP_LAYER = 'absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)]';

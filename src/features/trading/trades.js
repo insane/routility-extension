@@ -998,7 +998,7 @@
     const detail = tradeDetails.has(entry.id) ? tradeDetails.get(entry.id) : await loadDetail(entry.id);
     if (detail === undefined) return null;
     const keys = detail ? [...detail.give, ...detail.get] : [];
-    const hay = players + ' | ' + keys.map(k => (k.startsWith('name:') ? k.slice(5) : map.get(k) || '')).join(' | ');
+    const hay = players + ' | ' + keys.map(k => (k.startsWith('name:') ? k.slice(5) : k.startsWith('bundle:') ? k.split(':').slice(2).join(':') : map.get(k) || '')).join(' | ');
     return words.every(w => hay.includes(w));
   }
 

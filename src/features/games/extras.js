@@ -110,7 +110,7 @@
     return countryCodes.get(String(name).toLowerCase()) || '';
   }
 
-  const FLAGS = new Set('us ca mx br ar cl co pe gb ie fr de nl be lu ch at it es pt pl cz se no dk fi ee lv lt ro hu bg gr tr ua il ae sa in sg hk jp kr tw cn th my id ph vn au nz za eg ng ke'.split(' '));
+  const FLAGS = new Set('us ca mx br ar cl co pe gb ie fr de nl be lu ch at it es pt pl cz se no dk fi ee lv lt ro hu bg gr tr ua il ae sa qa in sg hk jp kr tw cn th my id ph vn au nz za eg ng ke'.split(' '));
 
   function flagIcon(code) {
     const cc = code.toLowerCase();

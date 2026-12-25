@@ -865,7 +865,7 @@
       return r([img]);
     },
     dreamItem: () => c([r([strong('Dominus Rex'), muted(lt('Step {n}', { n: 1 }))], 'rt-m-spread'), r([h('span', 'rt-m-pill rt-m-up', '4,650,000'), h('span', 'rt-m-pill', '$14,500')])]),
-    museum: () => c([strong(lt('{name}’s Museum', { name: 'Shedletsky' })), muted(lt('Drag to look around, WASD to walk, click an item for details'))]),
+    museum: () => c([strong(lt('{name}’s Museum', { name: 'Shedletsky' })), h('span', 'rt-m-muted', lt('Drag to look around, WASD to walk, click an item for details'), { whiteSpace: 'normal' })]),
     timeMachine: () => c([r([strong(new Date(2026, 6, 18).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })), h('span', 'rt-m-pill rt-m-up', '$374,579')], 'rt-m-spread'), muted(lt('Changed that week'))]),
     massSend: () => c([r([r([face(U.builderman, 18), h('span', 'rt-m-strong', 'Builderman')]), h('span', 'rt-m-pill rt-m-up', lt('Sent'))], 'rt-m-spread'), r([r([face(U.linkmon, 18), h('span', 'rt-m-strong', 'Linkmon99')]), h('span', 'rt-m-pill', lt('Skipped'))], 'rt-m-spread'), muted(lt('Sent {sent} of {max}, skipped {skipped}', { sent: 1, max: 25, skipped: 1 }))]),
     calcNav: () => h('div', 'rt-m-card', [muted(lt('Trade')), h('span', 'rt-m-strong rt-m-hl', lt('Trade Calculator')), muted(lt('Communities'))]),
@@ -4529,7 +4529,7 @@
             return;
           }
           if (def.custom === 'preferredRegion') {
-            const FLAG_SET = new Set('us ca mx br ar cl co pe gb ie fr de nl be lu ch at it es pt pl cz se no dk fi ee lv lt ro hu bg gr tr ua il ae sa in sg hk jp kr tw cn th my id ph vn au nz za eg ng ke'.split(' '));
+            const FLAG_SET = new Set('us ca mx br ar cl co pe gb ie fr de nl be lu ch at it es pt pl cz se no dk fi ee lv lt ro hu bg gr tr ua il ae sa qa in sg hk jp kr tw cn th my id ph vn au nz za eg ng ke'.split(' '));
             const codes = new Map();
             try {
               const dn = new Intl.DisplayNames(['en'], { type: 'region' });

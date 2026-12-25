@@ -10938,7 +10938,7 @@ html.routility-names-wait .rbx-navbar .nav-menu-title {
 
 .routility-tc-tab.routility-tc-tab-on {
   background: var(--color-content-emphasis, #f7f7f8);
-  color: var(--color-surface-100, #191a1f);
+  color: var(--color-content-inverse-emphasis, #191a1f);
 }
 
 .routility-tc-dialog.routility-tc-dialog:focus,
@@ -19209,5 +19209,69 @@ html.routility-2017 .routility-calc-cash .routility-calc-cash-robux-icon { filte
   .routility-ads-list .routility-ads-ask { width: 76px; height: 76px; }
 }
 html.routility-2020 .routility-ads-cash .routility-calc-cash-amt { font-size: 12px; padding: 2px 5px; gap: 3px; }
+.routility-tp-name { flex: 0 0 auto; max-width: 100%; }
+.routility-ads-card:has(> .routility-ads-minus) .routility-calc-tags { left: 36px; }
+.routility-calc-summary-cell .routility-val.content-system-success { color: var(--color-system-success, #02b757) !important; }
+.routility-calc-summary-cell .routility-val.content-system-alert { color: var(--color-system-alert, #f04848) !important; }
+@container rt-trade (max-width: 325px) {
+  .routility-row-pills { position: static; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; padding: 0 12px 12px 15px; }
+  .routility-row-pill { height: 20px; padding: 0 6px; gap: 4px; font-size: 11px; line-height: 20px; }
+  .trade-row-container:has(> .routility-row-pills) .trade-row-details .text-lead { max-width: calc(100% - 130px); }
+}
+.trade-row { container: rt-trade / inline-size; }
+:is(.routility-sb-sort, .routility-rot-field .routility-dropdown) { position: relative; }
+:is(.routility-sb-sort, .routility-rot-field .routility-dropdown) > .input-dropdown-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-stroke-default, rgba(127, 127, 127, 0.4));
+  border-radius: calc(8px * var(--routility-round, 1));
+  background: var(--color-shift-100, rgba(127, 127, 127, 0.08));
+  color: var(--color-content-emphasis);
+  font-size: 14px;
+  cursor: pointer;
+}
+:is(.routility-sb-sort, .routility-rot-field .routility-dropdown) > .input-dropdown-btn:hover { background: var(--color-shift-200, rgba(127, 127, 127, 0.16)); }
+:is(.routility-sb-sort, .routility-rot-field .routility-dropdown) .rbx-selection-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(.routility-sb-sort, .routility-rot-field .routility-dropdown) .icon-down-16x16 {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8.29 12.29a1 1 0 0 1 1.42 0L16 18.59l6.29-6.3a1 1 0 1 1 1.42 1.42l-7 7a1 1 0 0 1-1.42 0l-7-7a1 1 0 0 1 0-1.42z' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8.29 12.29a1 1 0 0 1 1.42 0L16 18.59l6.29-6.3a1 1 0 1 1 1.42 1.42l-7 7a1 1 0 0 1-1.42 0l-7-7a1 1 0 0 1 0-1.42z' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:is(.routility-sb-sort, .routility-rot-field .routility-dropdown) > .dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1010;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  list-style: none;
+  border: 1px solid var(--color-stroke-default, rgba(127, 127, 127, 0.4));
+  background-color: rgb(39, 41, 48) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.light-theme :is(.routility-sb-sort, .routility-rot-field .routility-dropdown) > .dropdown-menu { background-color: #ffffff !important; }
+:is(.routility-sb-sort, .routility-rot-field .routility-dropdown) > .dropdown-menu > li > button {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+  color: var(--color-content-default);
+  font-size: 14px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+:is(.routility-sb-sort, .routility-rot-field .routility-dropdown) > .dropdown-menu > li > button:is(:hover, :focus-visible) { background-color: var(--color-state-hover, rgba(127, 127, 127, 0.16)); }
 html.routility-inv-lim-on ul.menu-vertical.submenus > li.menu-option.routility-inv-lim-muted:not(:hover)::before { display: none; }
 #content .item-card .text-robux-tile.routility-inv-off { color: inherit !important; }

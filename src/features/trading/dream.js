@@ -232,7 +232,8 @@
     card.append(head, body);
     peopleFor(step).then((list) => {
       if (!s || s.job !== job) return;
-      people.replaceChildren(el('span', 'text-label-medium content-emphasis', list.length ? ltn(list.length, '{n} person might take this', '{n} people might take this', { n: formatNumber(list.length) }) : lt('Nobody found right now')));
+      const shown = live ? Math.min(list.length, PEOPLE) : list.length;
+      people.replaceChildren(el('span', 'text-label-medium content-emphasis', list.length ? ltn(shown, '{n} person might take this', '{n} people might take this', { n: formatNumber(shown) }) : lt('Nobody found right now')));
       if (!list.length) return people.appendChild(el('span', 'text-body-small content-muted', lt('New trade ads come in all the time. Try again later.')));
       const ul = el('ul', 'routility-dream-list');
       list.slice(0, live ? PEOPLE : 1).forEach(u => ul.appendChild(personRow(u, step, live)));

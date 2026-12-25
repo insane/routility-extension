@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const { el, formatNumber, shortValue, formatUSD, request, valueTag, shows } = window.RoUtilityUI;
+  const { el, formatNumber, shortValue, formatUSD, request, valueTag, shows, collectibles, catalogFor } = window.RoUtilityUI;
   const { lt, ltn, LT } = window.RoUtilityI18n;
   const W = window.RoUtilityWindow;
   const showing = shows('Profile');
@@ -96,6 +96,7 @@
       }
       return saved.get(d.ts);
     };
+    let current = null;
     let at = days.length - 1;
     if (/^\d{4}-\d\d-\d\d$/.test(date)) {
       const hit = days.findIndex(d => d.date >= date);
@@ -120,9 +121,8 @@
 
     function headline() {
       const d = days[at];
-      const latest = days[days.length - 1];
       const left = el('div', 'routility-tm-day');
-      left.append(el('span', 'text-heading-small content-emphasis', longDate(d.date)), el('span', 'text-body-medium content-muted', at === days.length - 1 ? lt('Latest day') : change(latest[kind] - d[kind])));
+      left.append(el('span', 'text-heading-small content-emphasis', longDate(d.date)), el('span', 'text-body-medium content-muted', at === days.length - 1 ? lt('Latest day') : current ? change(current[kind] - d[kind]) : ''));
       const stats = el('div', 'routility-tm-stats');
       for (const [key, label] of [['value', LT('Value')], ['rap', LT('RAP')], ['usd', LT('Price')]]) {
         if (!showing[key]) continue;
@@ -220,6 +220,19 @@
     win.onClose = () => { clearTimeout(timer); job = null; };
     headline();
     items();
+    collectibles(id).then((inv) => {
+      if (!win.open || inv.status !== 'ok' || !Array.isArray(list)) return;
+      const find = catalogFor(list);
+      current = { value: 0, rap: 0, usd: 0 };
+      for (const a of inv.items) {
+        const it = find(a) || {};
+        const rap = Number(it.rap || a.rap) || 0;
+        current.rap += rap;
+        current.value += Number(it.value) || rap;
+        current.usd += Number(it.usd) || 0;
+      }
+      headline();
+    });
   }
 
   const entry = { hash: HASH, icon: 'routility-fh-nav-icon', label: LT('Time Machine'), on: () => settings.timeMachine !== false, open };

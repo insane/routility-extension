@@ -432,7 +432,8 @@
       line.appendChild(tag);
       vc.appendChild(line);
       const dv = byRap() ? dRap : dUsd;
-      const bv = byRap() ? give.rap : give.usd;
+      const less = dv < 0 ? get : give;
+      const bv = byRap() ? less.rap : less.usd;
       const share = bv > 0 ? Math.round(Math.abs(dv) / bv * 100) : null;
       const more = { pct: share > 999 ? '999+' : formatNumber(share) };
       const sub = Math.abs(dv) < (byRap() ? 0.5 : 0.005) ? lt('Both sides are worth the same') : share === null || !percentsOn() ? ''

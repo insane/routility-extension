@@ -126,7 +126,7 @@
     const found = list.map(id => games.get(id)).filter(Boolean).map(g => {
       const v = vote.get(g.id);
       const total = v ? v.upVotes + v.downVotes : 0;
-      return { name: g.name, placeId: g.rootPlaceId, playing: g.playing || 0, rating: total ? Math.round(v.upVotes / total * 100) : null, icon: icon.get(g.id) || '' };
+      return { id: g.id, name: g.name, placeId: g.rootPlaceId, playing: g.playing || 0, rating: total ? Math.round(v.upVotes / total * 100) : null, icon: icon.get(g.id) || '' };
     });
     classicFresh = true;
     chrome.storage.local.set({ [classicKey()]: { at: Date.now(), games: found } });
@@ -138,6 +138,7 @@
     const li = el('li', 'list-item game-card game-tile');
     const box = el('div', 'game-card-container');
     const a = el('a', 'game-card-link');
+    if (g.id) a.id = String(g.id);
     a.href = `https://www.roblox.com/games/${g.placeId}`;
     const thumb = el('div', 'game-card-thumb-container');
     const span = el('span', 'thumbnail-2d-container game-card-thumb');
@@ -264,6 +265,7 @@
       row.routilitySync = classicArrows(row);
     }
     first.before(row);
+    window.dispatchEvent(new Event('routility-classics'));
     requestAnimationFrame(() => row.routilitySync && row.routilitySync());
   }
 

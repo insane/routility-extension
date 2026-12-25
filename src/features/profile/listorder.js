@@ -50,7 +50,7 @@
 
   async function fix(s) {
     if (state !== s || s.busy) return;
-    const ul = [...document.querySelectorAll('ul.item-cards:not(.routility-inv-grid):not(.routility-inv-sk)')].find(n => n.offsetParent);
+    const ul = [...document.querySelectorAll('ul.item-cards:not(.routility-inv-grid):not(.routility-inv-sk):not(.routility-inv-lim-list)')].find(n => n.offsetParent);
     if (!ul || cards(ul).length < 2) return;
     const url = source(s.owner);
     if (!url) return;

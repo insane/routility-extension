@@ -961,11 +961,11 @@ html.routility-2017 .rbx-tabs-horizontal .rbx-tab .rbx-tab-heading::before {
   display: none !important;
 }
 
-html.routility-2017 .rbx-tabs-horizontal .rbx-tab.active .rbx-tab-heading {
+html.routility-2017 .rbx-tabs-horizontal :is(.rbx-tab.active .rbx-tab-heading, .rbx-tab .rbx-tab-heading.active) {
   box-shadow: inset 0 -4px 0 0 var(--c17-accent) !important;
 }
 
-html.routility-2017 .rbx-tabs-horizontal .rbx-tab:not(.active) .rbx-tab-heading:hover {
+html.routility-2017 .rbx-tabs-horizontal .rbx-tab:not(.active) .rbx-tab-heading:not(.active):hover {
   box-shadow: inset 0 -4px 0 0 var(--c17-border) !important;
 }
 
@@ -1017,7 +1017,7 @@ html.routility-2017 .routility-classic .routility-classic-dot {
 }
 
 html.routility-2017 .routility-classic .routility-classic-dot:is(.active, .page-active, :hover) {
-  background-color: var(--c17-card) !important;
+  background-color: #ffffff !important;
 }
 
 html.routility-2017 .routility-classic .routility-classic-roblox-badges > .section-content,
@@ -3057,6 +3057,9 @@ html.routility-2017 :is(.icon-regular-robux, .icon-filled-robux):not(#header *) 
   background: url("https://images.rbxcdn.com/757f696cbfd2d8fcde61d219cead6a2c-branded_04182018.svg") 0 54.545% / 200% auto no-repeat !important;
   -webkit-mask: none !important;
   mask: none !important;
+}
+
+html.routility-2017 .light-theme :is(.icon-regular-robux, .icon-filled-robux):not(#header *) {
   filter: brightness(0.14) !important;
 }
 

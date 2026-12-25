@@ -75,7 +75,7 @@
   const FILLER = /\b(whats|what is|what are|how much is|how much are|how much|is|are|the|a|an|value|values|valued|worth|price|prices|rap|of|check|show|me|tell|about|please|pls|plz|item|items|limited|limiteds|lookup|look up|find|now|currently|rn)\b/g;
 
   function parseSide(text) {
-    const parts = text.split(/\s*(?:\+|,|&|\band\b|\bplus\b)\s*/).map(s => s.trim()).filter(Boolean);
+    const parts = text.replace(/(\d),(?=\d{3}(?!\d))/g, '$1').split(/\s*(?:\+|,|&|\band\b|\bplus\b)\s*/).map(s => s.trim()).filter(Boolean);
     const out = { items: [], robux: 0, missing: [] };
     for (let p of parts) {
       const rb = p.match(/^(?:r\$\s*)?([\d.,]+)\s*(k|m)?\s*(?:r\$|robux|rbx|bux)?$/i);
@@ -374,7 +374,7 @@
     notif: ['alert'],
   };
 
-  const SELF = /^(?:me|my (?:inventory|inv|value|worth|account|profile|stats|limiteds)|how (?:rich|much) am i(?: worth)?|whats my (?:inventory|inv|account) worth|how much is my (?:inventory|inv|account) worth|am i rich)$/;
+  const SELF = /^(?:me|my (?:inventory|inv|value|worth|account|profile|stats|limiteds)|how (?:rich|much) am i(?: worth)?|what(?:s|'s|’s| is) my (?:inventory|inv|account) worth|how much is my (?:inventory|inv|account) worth|am i rich)$/;
   const PLAYER = /^(?:(?:lookup|look up|check|who is|whos|who's|how rich is|player|user|profile)?\s*@([a-z0-9_]{3,20})|(?:who is|whos|who's|how rich is|player|user)\s+([a-z0-9_]{3,20})|([a-z0-9_]{3,20})(?:'s|’s)\s+(?:inventory|inv|profile|account))\??$/i;
   const LISTS = [
     { re: /\b(most valuable|most expensive|richest|highest value|top items|top limiteds|best items|top \d+)\b/, title: LT('Most Valuable'), pick: all => all.filter(i => i.usd).sort((a, b) => b.usd - a.usd) },

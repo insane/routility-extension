@@ -464,7 +464,7 @@
 
     const meId = me();
     const [roles, primary] = await Promise.all([
-      getJson(`https://groups.roblox.com/v2/users/${meId}/groups/roles`),
+      getJson(`https://groups.roblox.com/v2/users/${meId}/groups/roles?includeLocked=true`),
       getJson(`https://groups.roblox.com/v1/users/${meId}/groups/primary/role`),
     ]);
     if (!backdrop.isConnected) return;
