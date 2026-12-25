@@ -156,6 +156,7 @@
     if (count) count.textContent = formatNumber(items.length);
     list.replaceChildren(...shown.map(it => card(it, pics.get(it.targetId))));
     pager(items.length, list, holder);
+    window.RoUtilityInventory?.refresh();
     const ids = [...new Set(shown.map(x => x.targetId))];
     thumbs(ids).then(() => { if (active) fillPics(list); });
     const next = items.slice((page + 1) * PER, (page + 2) * PER).map(x => x.targetId);

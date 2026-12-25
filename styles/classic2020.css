@@ -832,3 +832,7 @@ html.routility-2017.routility-2020 .item-details-info-content .item-info-row-con
     width: 100% !important;
   }
 }
+
+html.routility-2017.routility-2020 .current-items .routility-inv-lim-card .item-card-price .text-robux-tile {
+  font-size: 14px !important;
+}

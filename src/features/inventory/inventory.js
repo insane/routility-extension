@@ -82,11 +82,13 @@
     }
     for (const listCards of lists.values()) {
       const anyPriced = listCards.some(c => byCard.get(c).price);
+      const rows = !!listCards[0].closest('#assetsItems') && getComputedStyle(listCards[0].parentElement).display === 'flex';
       for (const card of listCards) {
         if (!card.isConnected) continue;
         const { key, price } = byCard.get(card);
         if (cardKey(card) !== key) continue;
-        if (anyPriced) { usdLine(card, key, price); window.RoUtilityUI.cardTags(card, price, key); window.RoUtilityUI.mark('cards'); }
+        card.querySelectorAll('.text-robux-tile').forEach((n) => { const t = n.textContent.trim().toLowerCase(); n.classList.toggle('routility-inv-off', t === 'off sale' || t === window.RoUtilityI18n.lt('Off Sale').toLowerCase()); });
+        if (anyPriced && (price || !rows)) { usdLine(card, key, price); window.RoUtilityUI.cardTags(card, price, key); window.RoUtilityUI.mark('cards'); }
         else { card.querySelectorAll('.routility-card-usd, .routility-card-worth').forEach(n => n.remove()); window.RoUtilityUI.cardTags(card, null, key); }
       }
     }

@@ -3961,3 +3961,13 @@ html.routility-old-trades .trades-container .trade-row-list {
     margin-top: 12px;
   }
 }
+
+html.routility-2017 .routility-inv-lim-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+html.routility-2017 .current-items ul.item-cards.routility-inv-lim-list > li.list-item.routility-inv-lim-card,
+html.routility-2017 .routility-inv-lim-list > .routility-inv-lim-card > .item-card-container {
+  height: auto !important;
+}

@@ -17533,8 +17533,9 @@ html:not(.routility-inv-lim-on) .routility-inv-lim-crumb {
   height: 16px;
 }
 
-html.routility-inv-lim-on ul.menu-vertical > li.menu-option.active:not(.routility-inv-lim-entry) {
+html.routility-inv-lim-on ul.menu-vertical.submenus > li.menu-option.active:not(.routility-inv-lim-entry):not(:hover) {
   background-color: transparent !important;
+  box-shadow: none !important;
 }
 
 html.routility-inv-lim-on ul.menu-vertical > li.menu-option.active:not(.routility-inv-lim-entry) > .menu-secondary-container {
@@ -19208,3 +19209,5 @@ html.routility-2017 .routility-calc-cash .routility-calc-cash-robux-icon { filte
   .routility-ads-list .routility-ads-ask { width: 76px; height: 76px; }
 }
 html.routility-2020 .routility-ads-cash .routility-calc-cash-amt { font-size: 12px; padding: 2px 5px; gap: 3px; }
+html.routility-inv-lim-on ul.menu-vertical.submenus > li.menu-option.routility-inv-lim-muted:not(:hover)::before { display: none; }
+#content .item-card .text-robux-tile.routility-inv-off { color: inherit !important; }
