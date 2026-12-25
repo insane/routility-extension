@@ -1468,10 +1468,14 @@
   function guardSend(e) {
     const btn = e.target.closest?.('[role="dialog"][data-routility-locked="1"] .foundation-web-button.bg-action-emphasis');
     if (!btn) return;
+    const dialog = btn.closest('[role="dialog"]');
+    const check = dialog.querySelector('.routility-send-check');
+    if (!check?.getClientRects().length) {
+      delete dialog.dataset.routilityLocked;
+      return;
+    }
     e.preventDefault();
     e.stopImmediatePropagation();
-    const check = btn.closest('[role="dialog"]').querySelector('.routility-send-check');
-    if (!check) return;
     check.classList.remove('routility-send-nudge');
     void check.offsetWidth;
     check.classList.add('routility-send-nudge');

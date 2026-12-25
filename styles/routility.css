@@ -16947,7 +16947,6 @@ html.routility-with-foreign-collapse :is(.left-nav nav > ul > li, .left-col-list
 :is(.avatar-card, .avatar-card-container):has(.rovalra-friends-since-label) .routility-since-label,
 :has(> .rovalra-group-created-date) > .routility-cm-created,
 :has(> h3 > :is(.icon-up-16x16, .icon-down-16x16)) > .routility-ps-toggle,
-[role="dialog"]:has(.rovalra-trade-preview) .routility-send-summary,
 .rovalra-profile-button-container:empty {
   display: none !important;
 }
@@ -19234,6 +19233,12 @@ html.routility-2020 .routility-ads-cash .routility-calc-cash-amt { font-size: 12
 }
 html.routility-2020 .trade-row-details:has(.rovalra-trade-preview-pill) .text-date-hint:has(+ .routility-row-decline) { display: none; }
 html.routility-2020 .trade-row-details:has(.rovalra-trade-preview-pill) .routility-row-decline { margin-left: 0; }
+.trade-request-item:has(> .item-value > .rovalra-value-label):has(> .routility-injected.item-value) { height: auto !important; min-height: 94px; }
+.trade-request-item:has(> .item-value > .rovalra-value-label):has(> .routility-injected.item-value) > .thumbnail-2d-container { margin-bottom: 24px; }
+.trade-request-item:has(> .routility-injected.item-value) > .item-value:has(> .rovalra-value-label) { display: flex !important; justify-content: flex-start !important; }
+.trade-request-item > .item-value:has(> .rovalra-value-label) + .routility-injected.item-value { margin-left: 0 !important; }
+.trade-inventory-panel .item-cards-stackable:has(.rovalra-value-label):has(.routility-card-worth, .routility-card-usd) li.trade-item-card { height: 304px !important; }
+[role="dialog"]:has(.rovalra-trade-preview):has(.routility-send-summary) { max-height: calc(100vh - 24px); overflow-y: auto; }
 :is(.trades-list-detail, .trade-request-window-offers, .trade-request-window):has(.ropro-trade-detail-winloss, #winDiv) .routility-trade-diffs { margin-bottom: 36px; }
 :is(.routility-sb-sort, .routility-rot-field .routility-dropdown) { position: relative; }
 :is(.routility-sb-sort, .routility-rot-field .routility-dropdown) > .input-dropdown-btn {
