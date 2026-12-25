@@ -8,7 +8,7 @@
   "releases": [
     {
       "version": "1.8.3",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "summary": "Trade Ads get demand and series filters, a Favorites tab and more sorting. Profiles show what someone is looking for, 3D previews draw icy and glowing items correctly, and trades show our value differences next to other extensions again.",
       "changes": [
         {
@@ -42,6 +42,14 @@
         {
           "type": "fixed",
           "text": "Trades: our differences also show next to RoQoL and RoPro."
+        },
+        {
+          "type": "fixed",
+          "text": "Trades: with RoValra on, trades we warn you about can be sent again. The “I’ve reviewed this trade” box was hidden."
+        },
+        {
+          "type": "fixed",
+          "text": "Trades: our prices no longer get cut off next to RoValra’s in the trade window."
         }
       ]
     },

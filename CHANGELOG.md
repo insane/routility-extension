@@ -7,7 +7,7 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
-## 1.8.3 (December 25, 2026)
+## 1.8.3 (December 26, 2026)
 
 Trade Ads get demand and series filters, a Favorites tab and more sorting. Profiles show what someone is looking for, 3D previews draw icy and glowing items correctly, and trades show our value differences next to other extensions again.
 
@@ -32,6 +32,8 @@ Trade Ads get demand and series filters, a Favorites tab and more sorting. Profi
 - 3D previews: tinted, glowing and see-through items, like Frostfall Valkyrie, look right in Try On and the Museum.
 - Trades: our value and price differences, and player names, show again when RoValra is on too.
 - Trades: our differences also show next to RoQoL and RoPro.
+- Trades: with RoValra on, trades we warn you about can be sent again. The “I’ve reviewed this trade” box was hidden.
+- Trades: our prices no longer get cut off next to RoValra’s in the trade window.
 ```
 
 ## 1.8.2 (December 25, 2026)
