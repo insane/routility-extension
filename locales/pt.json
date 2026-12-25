@@ -162,7 +162,6 @@
   "other": "Mais {count} linhas. Baixe o arquivo para ver tudo."
  },
  "{count} of {max}": "{count} de {max}",
- "{count} of {max} ads up": "{count} de {max} anúncios publicados",
  "{count} Owners": {
   "one": "{count} donos",
   "other": "{count} donos"
@@ -713,7 +712,6 @@
  "Admins": "Admins",
  "Ads are posted with your routility.io account. Sign in there, then come back to this tab.": "Os anúncios são publicados com sua conta do routility.io. Entre lá e depois volte para esta aba.",
  "Ads reported by 3 people are hidden until staff review them.": "Anúncios denunciados por 3 pessoas ficam ocultos até a equipe revisar.",
- "Ads stay up for 14 days and you can have 5 at once. Use a middleman if you feel unsafe.": "Os anúncios ficam no ar por 14 dias e você pode ter 5 ao mesmo tempo. Use um intermediário se não se sentir seguro.",
  "Age restricted": "Restrito por idade",
  "Alert at R$ {price}": "Alerta em R$ {price}",
  "Alert price in Robux": "Preço do alerta em Robux",
@@ -1287,14 +1285,6 @@
  "Expires in {n} days": {
   "one": "Expira em {n} dia",
   "other": "Expira em {n} dias"
- },
- "Expires in {n}d": {
-  "one": "Expira em {n} d",
-  "other": "Expira em {n} d"
- },
- "Expires in {n}h": {
-  "one": "Expira em {n} h",
-  "other": "Expira em {n} h"
  },
  "Explorer": "Explorer",
  "Export": "Exportar",
@@ -3237,7 +3227,6 @@
  "You already reported this ad.": "Você já denunciou este anúncio.",
  "You are friends": "Vocês são amigos",
  "You aren’t wearing anything that can be adjusted. Hats, face, neck, shoulder, front and back accessories can be.": "Você não está usando nada que possa ser ajustado. Chapéus e acessórios de rosto, pescoço, ombro, frente e costas podem.",
- "You can post a new ad every 15 minutes, with up to 5 up at once.": "Você pode publicar um anúncio novo a cada 15 minutos, com até 5 no ar ao mesmo tempo.",
  "You can send up to {n} Robux right now": "Você pode enviar até {n} Robux agora",
  "You can’t report your own post.": "Você não pode denunciar seu próprio post.",
  "You can’t send messages with friend requests anymore. Clear the message to just add them.": "Você não pode mais enviar mensagens com pedidos de amizade. Apague a mensagem para só adicionar a pessoa.",
@@ -3266,7 +3255,6 @@
  "You have no inbound trades.": "Você não tem trocas recebidas.",
  "You have no outbound trades.": "Você não tem trocas enviadas.",
  "You have successfully bought {item}": "Você comprou {item} com sucesso",
- "You haven’t posted anything yet. Ads stay up for 14 days, and you can have 5 at once.": "Você ainda não publicou nada. Os anúncios ficam no ar por 14 dias e você pode ter 5 ao mesmo tempo.",
  "You haven’t traded with them yet.": "Você ainda não trocou com essa pessoa.",
  "You lose {unit}": "Você perde {unit}",
  "You need an age check or parental consent to send Robux. Once you send, you cannot cancel.": "Você precisa de uma verificação de idade ou do consentimento de um responsável para enviar Robux. Depois de enviar, não dá para cancelar.",
@@ -3314,7 +3302,6 @@
  "Your ad is up on Trade Ads and routility.io.": "Seu anúncio está no ar em Anúncios de troca e no routility.io.",
  "Your ad was deleted.": "Seu anúncio foi excluído.",
  "Your ads are tied to your routility.io account. Sign in there, then come back.": "Seus anúncios estão ligados à sua conta do routility.io. Entre lá e depois volte.",
- "Your ads stay up for 14 days. You can have 5 at a time.": "Seus anúncios ficam no ar por 14 dias. Você pode ter 5 ao mesmo tempo.",
  "Your Alerts": "Seus alertas",
  "Your Avatar": "Seu avatar",
  "Your avatar, its settings and the Wearing panel stay on screen while you scroll through items.": "Seu avatar, as configurações dele e o painel do que está usando ficam na tela enquanto você rola pelos itens.",
@@ -4555,5 +4542,30 @@
   "other": "{n} trocas salvas"
  },
  "Finding your trades, {n} so far": "Procurando suas trocas, {n} até agora",
- "{n} after tax": "{n} após a taxa"
+ "{n} after tax": "{n} após a taxa",
+ "Lowballs": "Lowballs",
+ "Takes offers below value, often for demand items": "Aceita ofertas abaixo do valor, muitas vezes por itens com demanda",
+ "Repost": "Publicar de novo",
+ "Reposting": "Publicando de novo",
+ "Your ad is showing again.": "Seu anúncio está aparecendo de novo.",
+ "Couldn’t repost your ad. Try again.": "Não foi possível publicar seu anúncio de novo. Tente outra vez.",
+ "Add Value": "Adicionar valor",
+ "Value amount, like 570K": "Valor, ex.: 570K",
+ "Ask for an amount of value": "Pedir uma quantia de valor",
+ "Asks for {value} in value": "Pede {value} de valor",
+ "That’s too much value for one ad.": "É valor demais para um anúncio.",
+ "Looking For is full. Remove something to ask for value.": "“Procurando” está cheio. Remova algo para pedir valor.",
+ "Next post in {time}": "Próxima publicação em {time}",
+ "{count} of {max} posts used in the last 24 hours": "{count} de {max} publicações usadas nas últimas 24 horas",
+ "You’ve posted a lot of ads. Try again later.": "Você publicou muitos anúncios. Tente mais tarde.",
+ "Your ads show for 7 days. After that you can repost them here.": "Seus anúncios aparecem por 7 dias. Depois, você pode publicá-los de novo aqui.",
+ "You haven’t posted anything yet. Ads show for 7 days, then you can repost them.": "Você ainda não publicou nada. Os anúncios aparecem por 7 dias e depois podem ser publicados de novo.",
+ "Ads show for 7 days, then you can repost them from My Ads. Use a middleman if you feel unsafe.": "Os anúncios aparecem por 7 dias e depois podem ser publicados de novo em Meus anúncios. Use um intermediário se não se sentir seguro.",
+ "These are over 7 days old, so nobody sees them in Browse. Repost one to show it again.": "Eles têm mais de 7 dias, então ninguém os vê ao explorar. Publique um de novo para mostrá-lo outra vez.",
+ "You’re editing an older ad. Reposting it counts as a post.": "Você está editando um anúncio antigo. Publicar de novo conta como uma publicação.",
+ "Items you no longer have or can’t trade yet were left out.": "Itens que você não tem mais ou ainda não pode trocar ficaram de fora.",
+ "{count} ads showing": {
+  "one": "{count} anúncio aparecendo",
+  "other": "{count} anúncios aparecendo"
+ }
 }

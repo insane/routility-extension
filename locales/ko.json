@@ -153,7 +153,6 @@
   "other": "{count}줄이 더 있습니다. 전체를 보려면 파일을 다운로드하세요."
  },
  "{count} of {max}": "{count} / {max}",
- "{count} of {max} ads up": "광고 {count} / {max}개 게시 중",
  "{count} Owners": {
   "other": "소유자 {count}명"
  },
@@ -624,7 +623,6 @@
  "Admins": "관리자",
  "Ads are posted with your routility.io account. Sign in there, then come back to this tab.": "광고는 routility.io 계정으로 게시됩니다. 거기서 로그인한 후 이 탭으로 돌아오세요.",
  "Ads reported by 3 people are hidden until staff review them.": "3명에게 신고된 광고는 스태프가 검토할 때까지 숨겨집니다.",
- "Ads stay up for 14 days and you can have 5 at once. Use a middleman if you feel unsafe.": "광고는 14일 동안 게시되며 한 번에 5개까지 올릴 수 있습니다. 불안하다면 중개인을 이용하세요.",
  "Age restricted": "연령 제한",
  "Alert at R$ {price}": "R$ {price}에 알림",
  "Alert price in Robux": "알림 가격 (Robux)",
@@ -1182,12 +1180,6 @@
  "Expires {time}": "{time} 만료",
  "Expires in {n} days": {
   "other": "{n}일 후 만료"
- },
- "Expires in {n}d": {
-  "other": "{n}일 후 만료"
- },
- "Expires in {n}h": {
-  "other": "{n}시간 후 만료"
  },
  "Explorer": "탐색기",
  "Export": "내보내기",
@@ -3096,7 +3088,6 @@
  "You already reported this ad.": "이미 이 광고를 신고했습니다.",
  "You are friends": "친구입니다",
  "You aren’t wearing anything that can be adjusted. Hats, face, neck, shoulder, front and back accessories can be.": "조정할 수 있는 것을 착용하고 있지 않습니다. 모자, 얼굴, 목, 어깨, 앞, 등 액세서리를 조정할 수 있습니다.",
- "You can post a new ad every 15 minutes, with up to 5 up at once.": "새 광고는 15분마다 올릴 수 있으며, 한 번에 5개까지 게시할 수 있습니다.",
  "You can send up to {n} Robux right now": "지금은 최대 {n} Robux까지 보낼 수 있어요",
  "You can’t report your own post.": "내 게시물은 신고할 수 없습니다.",
  "You can’t send messages with friend requests anymore. Clear the message to just add them.": "이제 친구 요청에 메시지를 보낼 수 없어요. 메시지를 지우고 그냥 추가하세요.",
@@ -3124,7 +3115,6 @@
  "You have no inbound trades.": "받은 거래가 없습니다.",
  "You have no outbound trades.": "보낸 거래가 없습니다.",
  "You have successfully bought {item}": "{item}을(를) 구매했습니다",
- "You haven’t posted anything yet. Ads stay up for 14 days, and you can have 5 at once.": "아직 아무것도 올리지 않았습니다. 광고는 14일 동안 게시되며 한 번에 5개까지 올릴 수 있습니다.",
  "You haven’t traded with them yet.": "아직 이 사람과 거래한 적이 없습니다.",
  "You lose {unit}": "{unit} 손해",
  "You need an age check or parental consent to send Robux. Once you send, you cannot cancel.": "Robux를 보내려면 연령 확인이나 보호자 동의가 필요해요. 보낸 뒤에는 취소할 수 없어요.",
@@ -3169,7 +3159,6 @@
  "Your ad is up on Trade Ads and routility.io.": "광고가 거래 광고와 routility.io에 게시되었습니다.",
  "Your ad was deleted.": "광고를 삭제했습니다.",
  "Your ads are tied to your routility.io account. Sign in there, then come back.": "광고는 routility.io 계정에 연결됩니다. 거기서 로그인한 후 돌아오세요.",
- "Your ads stay up for 14 days. You can have 5 at a time.": "광고는 14일 동안 게시됩니다. 한 번에 5개까지 올릴 수 있습니다.",
  "Your Alerts": "내 알림",
  "Your Avatar": "내 아바타",
  "Your avatar, its settings and the Wearing panel stay on screen while you scroll through items.": "아이템을 스크롤하는 동안에도 아바타, 아바타 설정, 착용 패널이 화면에 계속 표시됩니다.",
@@ -4391,5 +4380,29 @@
   "other": "저장된 거래 {n}건"
  },
  "Finding your trades, {n} so far": "거래 찾는 중, 지금까지 {n}건",
- "{n} after tax": "수수료 후 {n}"
+ "{n} after tax": "수수료 후 {n}",
+ "Lowballs": "로우볼",
+ "Takes offers below value, often for demand items": "가치보다 낮은 제안도 받아요. 주로 수요 많은 아이템이에요",
+ "Repost": "다시 올리기",
+ "Reposting": "다시 올리는 중",
+ "Your ad is showing again.": "광고가 다시 표시돼요.",
+ "Couldn’t repost your ad. Try again.": "광고를 다시 올리지 못했어요. 다시 시도해 주세요.",
+ "Add Value": "가치 추가",
+ "Value amount, like 570K": "가치 (예: 570K)",
+ "Ask for an amount of value": "원하는 가치 금액 입력",
+ "Asks for {value} in value": "가치 {value} 요청",
+ "That’s too much value for one ad.": "광고 하나에 넣기에는 가치가 너무 커요.",
+ "Looking For is full. Remove something to ask for value.": "찾는 것이 가득 찼어요. 가치를 요청하려면 하나를 빼세요.",
+ "Next post in {time}": "다음 게시까지 {time}",
+ "{count} of {max} posts used in the last 24 hours": "지난 24시간 동안 {max}회 중 {count}회 게시",
+ "You’ve posted a lot of ads. Try again later.": "광고를 많이 올렸어요. 나중에 다시 시도해 주세요.",
+ "Your ads show for 7 days. After that you can repost them here.": "광고는 7일 동안 표시돼요. 그 후에는 여기서 다시 올릴 수 있어요.",
+ "You haven’t posted anything yet. Ads show for 7 days, then you can repost them.": "아직 올린 광고가 없어요. 광고는 7일 동안 표시되고, 그 후 다시 올릴 수 있어요.",
+ "Ads show for 7 days, then you can repost them from My Ads. Use a middleman if you feel unsafe.": "광고는 7일 동안 표시되고, 그 후 내 광고에서 다시 올릴 수 있어요. 불안하면 중개인을 이용하세요.",
+ "These are over 7 days old, so nobody sees them in Browse. Repost one to show it again.": "7일이 지나서 둘러보기에 보이지 않아요. 다시 올리면 또 표시돼요.",
+ "You’re editing an older ad. Reposting it counts as a post.": "이전 광고를 수정하고 있어요. 다시 올리면 게시 1회로 계산돼요.",
+ "Items you no longer have or can’t trade yet were left out.": "더 이상 없거나 아직 거래할 수 없는 아이템은 뺐어요.",
+ "{count} ads showing": {
+  "other": "광고 {count}개 표시 중"
+ }
 }

@@ -1065,13 +1065,9 @@
     if (n >= 1900 && n <= 2099 && [...String(name || '').matchAll(SERIAL_YEAR)].some(m => Number(m[1]) === n)) return 'year';
     if (n <= 3) return n === 3 ? 'third' : 'second';
     if (n <= 10) return 'top10';
-    if (/^(\d)\1+$/.test(t)) return 'repeat';
+    if (/^(\d)\1{2,}$/.test(t)) return 'repeat';
     if (/^[1-9]00+$/.test(t)) return 'round';
-    if (t.length >= 4 && t === [...t].reverse().join('')) return 'pal';
-    if (t.length >= 3) {
-      const steps = [...t].slice(1).map((d, i) => Number(d) - Number(t[i]));
-      if (steps.every(d => d === 1) || steps.every(d => d === -1)) return 'seq';
-    }
+    if (t.length >= 3 && '123456789'.startsWith(t)) return 'seq';
     return '';
   }
 
@@ -1095,7 +1091,7 @@
   const SERIAL_INK = {
     one: ['#ffd36b', '#fff3c4', '#ffb547'], leet: ['#6ff3ff', '#b18cff', '#ff8ad8'], year: ['#ffb36b', '#ffe27a', '#ff7aa8'],
     second: ['#f4f7fb', '#b9c6d6', '#dfe7f0'], third: ['#f0b07a', '#c9773a', '#ffd2a6'], top10: ['#ffd0b0', '#ff9fb5'],
-    repeat: ['#ffd36b', '#ff8ad8', '#7cc8ff'], round: ['#8ef0d0', '#7fd8f5'], pal: ['#d6a8ff', '#ff9ec7'], seq: ['#c8f07a', '#ffe08a'],
+    repeat: ['#ffd36b', '#ff8ad8', '#7cc8ff'], round: ['#8ef0d0', '#7fd8f5'], seq: ['#c8f07a', '#ffe08a'],
   };
 
   function serialInk(g, serial, name, x, width) {

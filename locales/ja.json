@@ -153,7 +153,6 @@
   "other": "あと{count}行あります。すべて見るにはファイルをダウンロードしてください。"
  },
  "{count} of {max}": "{count} / {max}",
- "{count} of {max} ads up": "{count} / {max} 件の広告を掲載中",
  "{count} Owners": {
   "other": "所有者 {count}人"
  },
@@ -624,7 +623,6 @@
  "Admins": "管理者",
  "Ads are posted with your routility.io account. Sign in there, then come back to this tab.": "広告は routility.io アカウントで投稿されます。そちらでサインインしてから、このタブに戻ってください。",
  "Ads reported by 3 people are hidden until staff review them.": "3人から報告された広告は、スタッフが確認するまで非表示になります。",
- "Ads stay up for 14 days and you can have 5 at once. Use a middleman if you feel unsafe.": "広告は14日間掲載され、同時に5件まで出せます。不安なときは仲介者を使いましょう。",
  "Age restricted": "年齢制限あり",
  "Alert at R$ {price}": "R$ {price} でアラート",
  "Alert price in Robux": "アラート価格(Robux)",
@@ -1182,12 +1180,6 @@
  "Expires {time}": "{time}に期限切れ",
  "Expires in {n} days": {
   "other": "あと{n}日で期限切れ"
- },
- "Expires in {n}d": {
-  "other": "あと{n}日で期限切れ"
- },
- "Expires in {n}h": {
-  "other": "あと{n}時間で期限切れ"
  },
  "Explorer": "エクスプローラー",
  "Export": "エクスポート",
@@ -3096,7 +3088,6 @@
  "You already reported this ad.": "この広告はすでに報告済みです。",
  "You are friends": "フレンドです",
  "You aren’t wearing anything that can be adjusted. Hats, face, neck, shoulder, front and back accessories can be.": "調整できるものを着用していません。調整できるのは帽子、顔、首、肩、前面、背中のアクセサリーです。",
- "You can post a new ad every 15 minutes, with up to 5 up at once.": "新しい広告は15分ごとに投稿でき、同時に5件まで掲載できます。",
  "You can send up to {n} Robux right now": "今は最大 {n} Robux まで送れます",
  "You can’t report your own post.": "自分の投稿は報告できません。",
  "You can’t send messages with friend requests anymore. Clear the message to just add them.": "フレンドリクエストでメッセージを送れなくなりました。メッセージを消してそのまま追加してください。",
@@ -3124,7 +3115,6 @@
  "You have no inbound trades.": "受信トレードはありません。",
  "You have no outbound trades.": "送信トレードはありません。",
  "You have successfully bought {item}": "{item}を購入しました",
- "You haven’t posted anything yet. Ads stay up for 14 days, and you can have 5 at once.": "まだ何も投稿していません。広告は14日間掲載され、同時に5件まで出せます。",
  "You haven’t traded with them yet.": "この相手とはまだトレードしていません。",
  "You lose {unit}": "{unit}を失う",
  "You need an age check or parental consent to send Robux. Once you send, you cannot cancel.": "Robuxを送るには年齢確認または保護者の同意が必要です。送信後はキャンセルできません。",
@@ -3169,7 +3159,6 @@
  "Your ad is up on Trade Ads and routility.io.": "広告がトレード広告と routility.io に掲載されました。",
  "Your ad was deleted.": "広告を削除しました。",
  "Your ads are tied to your routility.io account. Sign in there, then come back.": "広告は routility.io アカウントに紐付いています。そちらでサインインしてから戻ってきてください。",
- "Your ads stay up for 14 days. You can have 5 at a time.": "広告は14日間掲載されます。同時に5件まで出せます。",
  "Your Alerts": "あなたのアラート",
  "Your Avatar": "あなたのアバター",
  "Your avatar, its settings and the Wearing panel stay on screen while you scroll through items.": "アイテムをスクロールしている間も、アバター、その設定、着用パネルが画面に表示されたままになります。",
@@ -4391,5 +4380,29 @@
   "other": "保存済みのトレード{n}件"
  },
  "Finding your trades, {n} so far": "トレードを検索中、これまでに{n}件",
- "{n} after tax": "手数料後 {n}"
+ "{n} after tax": "手数料後 {n}",
+ "Lowballs": "ローボール",
+ "Takes offers below value, often for demand items": "価値より低いオファーも受け付けます（需要の高いアイテム向けが多め）",
+ "Repost": "再投稿",
+ "Reposting": "再投稿中",
+ "Your ad is showing again.": "広告が再び表示されました。",
+ "Couldn’t repost your ad. Try again.": "広告を再投稿できませんでした。もう一度お試しください。",
+ "Add Value": "価値を追加",
+ "Value amount, like 570K": "価値（例：570K）",
+ "Ask for an amount of value": "希望する価値を指定",
+ "Asks for {value} in value": "価値 {value} を希望",
+ "That’s too much value for one ad.": "1件の広告には価値が大きすぎます。",
+ "Looking For is full. Remove something to ask for value.": "「求めているもの」がいっぱいです。価値を指定するには何かを外してください。",
+ "Next post in {time}": "次の投稿まで {time}",
+ "{count} of {max} posts used in the last 24 hours": "過去24時間の投稿：{max}件中{count}件",
+ "You’ve posted a lot of ads. Try again later.": "広告をたくさん投稿しました。しばらくしてからお試しください。",
+ "Your ads show for 7 days. After that you can repost them here.": "広告は7日間表示されます。その後はここから再投稿できます。",
+ "You haven’t posted anything yet. Ads show for 7 days, then you can repost them.": "まだ何も投稿していません。広告は7日間表示され、その後は再投稿できます。",
+ "Ads show for 7 days, then you can repost them from My Ads. Use a middleman if you feel unsafe.": "広告は7日間表示され、その後は「自分の広告」から再投稿できます。不安な場合は仲介人を利用してください。",
+ "These are over 7 days old, so nobody sees them in Browse. Repost one to show it again.": "7日以上前の広告なので、一覧には表示されません。再投稿するとまた表示されます。",
+ "You’re editing an older ad. Reposting it counts as a post.": "以前の広告を編集しています。再投稿は1回の投稿として数えられます。",
+ "Items you no longer have or can’t trade yet were left out.": "もう持っていないアイテムや、まだトレードできないアイテムは外しました。",
+ "{count} ads showing": {
+  "other": "{count}件の広告を表示中"
+ }
 }

@@ -162,7 +162,6 @@
   "other": "{count} satır daha. Tamamını görmek için dosyayı indir."
  },
  "{count} of {max}": "{count}/{max}",
- "{count} of {max} ads up": "{count}/{max} ilan yayında",
  "{count} Owners": {
   "one": "{count} Sahip",
   "other": "{count} Sahip"
@@ -713,7 +712,6 @@
  "Admins": "Yöneticiler",
  "Ads are posted with your routility.io account. Sign in there, then come back to this tab.": "İlanlar routility.io hesabınla yayınlanır. Orada giriş yap, sonra bu sekmeye geri dön.",
  "Ads reported by 3 people are hidden until staff review them.": "3 kişi tarafından bildirilen ilanlar, ekip inceleyene kadar gizlenir.",
- "Ads stay up for 14 days and you can have 5 at once. Use a middleman if you feel unsafe.": "İlanlar 14 gün yayında kalır ve aynı anda 5 ilanın olabilir. Kendini güvende hissetmiyorsan aracı kullan.",
  "Age restricted": "Yaş kısıtlamalı",
  "Alert at R$ {price}": "R$ {price} için alarm",
  "Alert price in Robux": "Robux cinsinden alarm fiyatı",
@@ -1287,14 +1285,6 @@
  "Expires in {n} days": {
   "one": "{n} gün içinde sona eriyor",
   "other": "{n} gün içinde sona eriyor"
- },
- "Expires in {n}d": {
-  "one": "{n}g içinde sona eriyor",
-  "other": "{n}g içinde sona eriyor"
- },
- "Expires in {n}h": {
-  "one": "{n}sa içinde sona eriyor",
-  "other": "{n}sa içinde sona eriyor"
  },
  "Explorer": "Explorer",
  "Export": "Dışa aktar",
@@ -3237,7 +3227,6 @@
  "You already reported this ad.": "Bu ilanı zaten bildirdin.",
  "You are friends": "Arkadaşsınız",
  "You aren’t wearing anything that can be adjusted. Hats, face, neck, shoulder, front and back accessories can be.": "Ayarlanabilecek bir şey giymiyorsun. Şapka, yüz, boyun, omuz, ön ve sırt aksesuarları ayarlanabilir.",
- "You can post a new ad every 15 minutes, with up to 5 up at once.": "Her 15 dakikada bir yeni ilan verebilirsin, aynı anda en fazla 5 ilan.",
  "You can send up to {n} Robux right now": "Şu an en fazla {n} Robux gönderebilirsin",
  "You can’t report your own post.": "Kendi gönderini bildiremezsin.",
  "You can’t send messages with friend requests anymore. Clear the message to just add them.": "Artık arkadaşlık istekleriyle mesaj gönderemezsin. Sadece eklemek için mesajı sil.",
@@ -3266,7 +3255,6 @@
  "You have no inbound trades.": "Gelen takasın yok.",
  "You have no outbound trades.": "Giden takasın yok.",
  "You have successfully bought {item}": "{item} eşyasını başarıyla satın aldın",
- "You haven’t posted anything yet. Ads stay up for 14 days, and you can have 5 at once.": "Henüz bir şey yayınlamadın. İlanlar 14 gün yayında kalır ve aynı anda 5 ilanın olabilir.",
  "You haven’t traded with them yet.": "Bu kişiyle henüz takas yapmadın.",
  "You lose {unit}": "{unit} kaybedersin",
  "You need an age check or parental consent to send Robux. Once you send, you cannot cancel.": "Robux göndermek için yaş kontrolü ya da ebeveyn onayı gerekir. Gönderdikten sonra iptal edemezsin.",
@@ -3314,7 +3302,6 @@
  "Your ad is up on Trade Ads and routility.io.": "İlanın Takas ilanları'nda ve routility.io'da yayında.",
  "Your ad was deleted.": "İlanın silindi.",
  "Your ads are tied to your routility.io account. Sign in there, then come back.": "İlanların routility.io hesabına bağlı. Orada giriş yap, sonra geri gel.",
- "Your ads stay up for 14 days. You can have 5 at a time.": "İlanların 14 gün yayında kalır. Aynı anda 5 ilanın olabilir.",
  "Your Alerts": "Alarmların",
  "Your Avatar": "Avatarın",
  "Your avatar, its settings and the Wearing panel stay on screen while you scroll through items.": "Eşyalar arasında kaydırırken avatarın, ayarları ve Giyilenler paneli ekranda kalır.",
@@ -4554,5 +4541,30 @@
   "other": "{n} takas kayıtlı"
  },
  "Finding your trades, {n} so far": "Takasların bulunuyor, şu ana kadar {n}",
- "{n} after tax": "Vergiden sonra {n}"
+ "{n} after tax": "Vergiden sonra {n}",
+ "Lowballs": "Düşük teklifler",
+ "Takes offers below value, often for demand items": "Değerin altındaki teklifleri kabul eder, genelde talep gören eşyalar için",
+ "Repost": "Yeniden yayınla",
+ "Reposting": "Yeniden yayınlanıyor",
+ "Your ad is showing again.": "İlanın yeniden gösteriliyor.",
+ "Couldn’t repost your ad. Try again.": "İlanın yeniden yayınlanamadı. Tekrar dene.",
+ "Add Value": "Değer ekle",
+ "Value amount, like 570K": "Değer, örn. 570K",
+ "Ask for an amount of value": "Belirli bir değer iste",
+ "Asks for {value} in value": "{value} değer istiyor",
+ "That’s too much value for one ad.": "Bu değer tek bir ilan için çok fazla.",
+ "Looking For is full. Remove something to ask for value.": "Aranan bölümü dolu. Değer istemek için bir şeyi kaldır.",
+ "Next post in {time}": "Sonraki ilan: {time}",
+ "{count} of {max} posts used in the last 24 hours": "Son 24 saatte {max} yayından {count} tanesi kullanıldı",
+ "You’ve posted a lot of ads. Try again later.": "Çok fazla ilan yayınladın. Daha sonra tekrar dene.",
+ "Your ads show for 7 days. After that you can repost them here.": "İlanların 7 gün gösterilir. Sonra buradan yeniden yayınlayabilirsin.",
+ "You haven’t posted anything yet. Ads show for 7 days, then you can repost them.": "Henüz bir şey yayınlamadın. İlanlar 7 gün gösterilir, sonra yeniden yayınlayabilirsin.",
+ "Ads show for 7 days, then you can repost them from My Ads. Use a middleman if you feel unsafe.": "İlanlar 7 gün gösterilir, sonra İlanlarım bölümünden yeniden yayınlayabilirsin. Güvende hissetmiyorsan aracı kullan.",
+ "These are over 7 days old, so nobody sees them in Browse. Repost one to show it again.": "Bunlar 7 günden eski, bu yüzden kimse göremiyor. Tekrar göstermek için birini yeniden yayınla.",
+ "You’re editing an older ad. Reposting it counts as a post.": "Eski bir ilanı düzenliyorsun. Yeniden yayınlamak bir yayın sayılır.",
+ "Items you no longer have or can’t trade yet were left out.": "Artık sende olmayan veya henüz takas edemediğin eşyalar çıkarıldı.",
+ "{count} ads showing": {
+  "one": "{count} ilan gösteriliyor",
+  "other": "{count} ilan gösteriliyor"
+ }
 }

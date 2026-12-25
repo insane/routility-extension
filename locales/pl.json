@@ -180,7 +180,6 @@
   "other": "Jeszcze {count} wiersza. Pobierz plik, aby zobaczyć całość."
  },
  "{count} of {max}": "{count} z {max}",
- "{count} of {max} ads up": "Aktywne ogłoszenia: {count} z {max}",
  "{count} Owners": {
   "one": "{count} właściciel",
   "few": "{count} właścicieli",
@@ -891,7 +890,6 @@
  "Admins": "Admini",
  "Ads are posted with your routility.io account. Sign in there, then come back to this tab.": "Ogłoszenia są publikowane z twojego konta routility.io. Zaloguj się tam, a potem wróć do tej karty.",
  "Ads reported by 3 people are hidden until staff review them.": "Ogłoszenia zgłoszone przez 3 osoby są ukryte, dopóki obsługa ich nie sprawdzi.",
- "Ads stay up for 14 days and you can have 5 at once. Use a middleman if you feel unsafe.": "Ogłoszenia są aktywne przez 14 dni i możesz mieć 5 naraz. Skorzystaj z pośrednika, jeśli nie czujesz się bezpiecznie.",
  "Age restricted": "Ograniczenie wiekowe",
  "Alert at R$ {price}": "Alert przy R$ {price}",
  "Alert price in Robux": "Cena alertu w Robux",
@@ -1497,18 +1495,6 @@
   "few": "Wygasa za {n} dni",
   "many": "Wygasa za {n} dni",
   "other": "Wygasa za {n} dnia"
- },
- "Expires in {n}d": {
-  "one": "Wygasa za {n} d.",
-  "few": "Wygasa za {n} d.",
-  "many": "Wygasa za {n} d.",
-  "other": "Wygasa za {n} d."
- },
- "Expires in {n}h": {
-  "one": "Wygasa za {n} godz.",
-  "few": "Wygasa za {n} godz.",
-  "many": "Wygasa za {n} godz.",
-  "other": "Wygasa za {n} godz."
  },
  "Explorer": "Explorer",
  "Export": "Eksportuj",
@@ -3519,7 +3505,6 @@
  "You already reported this ad.": "To ogłoszenie zostało już przez ciebie zgłoszone.",
  "You are friends": "Jesteście znajomymi",
  "You aren’t wearing anything that can be adjusted. Hats, face, neck, shoulder, front and back accessories can be.": "Nie masz na sobie niczego, co można dopasować. Można dopasować czapki oraz akcesoria twarzy, szyi, ramion, z przodu i na plecy.",
- "You can post a new ad every 15 minutes, with up to 5 up at once.": "Możesz publikować nowe ogłoszenie co 15 minut, maksymalnie 5 naraz.",
  "You can send up to {n} Robux right now": "Możesz teraz wysłać do {n} Robux",
  "You can’t report your own post.": "Nie możesz zgłosić własnego posta.",
  "You can’t send messages with friend requests anymore. Clear the message to just add them.": "Nie możesz już wysyłać wiadomości z zaproszeniami do znajomych. Usuń wiadomość, żeby po prostu dodać tę osobę.",
@@ -3550,7 +3535,6 @@
  "You have no inbound trades.": "Nie masz przychodzących wymian.",
  "You have no outbound trades.": "Nie masz wychodzących wymian.",
  "You have successfully bought {item}": "Pomyślnie kupiono {item}",
- "You haven’t posted anything yet. Ads stay up for 14 days, and you can have 5 at once.": "Nie masz jeszcze ogłoszeń. Ogłoszenia są aktywne przez 14 dni i możesz mieć 5 naraz.",
  "You haven’t traded with them yet.": "Nie wymieniałeś się jeszcze z tą osobą.",
  "You lose {unit}": "Tracisz {unit}",
  "You need an age check or parental consent to send Robux. Once you send, you cannot cancel.": "Aby wysyłać Robux, potrzebujesz weryfikacji wieku lub zgody rodzica. Po wysłaniu nie można anulować.",
@@ -3604,7 +3588,6 @@
  "Your ad is up on Trade Ads and routility.io.": "Twoje ogłoszenie jest aktywne w Ogłoszeniach wymian i na routility.io.",
  "Your ad was deleted.": "Twoje ogłoszenie zostało usunięte.",
  "Your ads are tied to your routility.io account. Sign in there, then come back.": "Twoje ogłoszenia są powiązane z kontem routility.io. Zaloguj się tam, a potem wróć.",
- "Your ads stay up for 14 days. You can have 5 at a time.": "Twoje ogłoszenia są aktywne przez 14 dni. Możesz mieć 5 naraz.",
  "Your Alerts": "Twoje alerty",
  "Your Avatar": "Twój awatar",
  "Your avatar, its settings and the Wearing panel stay on screen while you scroll through items.": "Twój awatar, jego ustawienia i panel noszonych zostają na ekranie, gdy przewijasz przedmioty.",
@@ -4881,5 +4864,32 @@
   "other": "Zapisano {n} wymiany"
  },
  "Finding your trades, {n} so far": "Szukam twoich wymian, na razie {n}",
- "{n} after tax": "{n} po opłacie"
+ "{n} after tax": "{n} po opłacie",
+ "Lowballs": "Lowballe",
+ "Takes offers below value, often for demand items": "Przyjmuje oferty poniżej wartości, często za przedmioty z popytem",
+ "Repost": "Opublikuj ponownie",
+ "Reposting": "Publikowanie ponownie",
+ "Your ad is showing again.": "Twoje ogłoszenie znów jest widoczne.",
+ "Couldn’t repost your ad. Try again.": "Nie udało się ponownie opublikować ogłoszenia. Spróbuj jeszcze raz.",
+ "Add Value": "Dodaj wartość",
+ "Value amount, like 570K": "Wartość, np. 570K",
+ "Ask for an amount of value": "Poproś o konkretną wartość",
+ "Asks for {value} in value": "Prosi o {value} wartości",
+ "That’s too much value for one ad.": "To za duża wartość na jedno ogłoszenie.",
+ "Looking For is full. Remove something to ask for value.": "Sekcja „Szuka” jest pełna. Usuń coś, aby poprosić o wartość.",
+ "Next post in {time}": "Następne ogłoszenie za {time}",
+ "{count} of {max} posts used in the last 24 hours": "Wykorzystane publikacje z ostatnich 24 godzin: {count} z {max}",
+ "You’ve posted a lot of ads. Try again later.": "Opublikowano dużo ogłoszeń. Spróbuj później.",
+ "Your ads show for 7 days. After that you can repost them here.": "Twoje ogłoszenia są widoczne przez 7 dni. Potem możesz je tu opublikować ponownie.",
+ "You haven’t posted anything yet. Ads show for 7 days, then you can repost them.": "Nic jeszcze nie opublikowano. Ogłoszenia są widoczne przez 7 dni, a potem można je opublikować ponownie.",
+ "Ads show for 7 days, then you can repost them from My Ads. Use a middleman if you feel unsafe.": "Ogłoszenia są widoczne przez 7 dni, a potem możesz je opublikować ponownie w Moich ogłoszeniach. Skorzystaj z pośrednika, jeśli nie czujesz się bezpiecznie.",
+ "These are over 7 days old, so nobody sees them in Browse. Repost one to show it again.": "Mają ponad 7 dni, więc nikt ich nie widzi podczas przeglądania. Opublikuj któreś ponownie, aby znów je pokazać.",
+ "You’re editing an older ad. Reposting it counts as a post.": "Edytujesz starsze ogłoszenie. Ponowne opublikowanie liczy się jako publikacja.",
+ "Items you no longer have or can’t trade yet were left out.": "Pominięto przedmioty, których już nie masz lub których nie możesz jeszcze wymienić.",
+ "{count} ads showing": {
+  "one": "{count} widoczne ogłoszenie",
+  "few": "{count} widoczne ogłoszenia",
+  "many": "{count} widocznych ogłoszeń",
+  "other": "{count} widocznego ogłoszenia"
+ }
 }

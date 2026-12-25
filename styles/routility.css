@@ -8954,7 +8954,7 @@ html.routility-ads-page:not(.routility-ads-ready) #content::after {
 .routility-ads-unit { display: flex; gap: 2px; padding: 4px; flex: 0 0 auto; }
 .routility-ads-unit-btn { width: 36px; height: 32px; display: flex; align-items: center; justify-content: center; border: 0; background: none; color: var(--color-content-muted, #bbbcbe); font-weight: 700; cursor: pointer; }
 .routility-ads-unit-on { background: var(--color-surface-100, #191a1f); color: var(--color-content-emphasis, #fff); }
-.routility-ads-tagpick { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.routility-ads-tagpick { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
 .routility-ads-tagbtn { aspect-ratio: 1; max-width: 100%; padding: 0; border: 0; border-radius: calc(10px * var(--routility-round, 1)); overflow: hidden; cursor: pointer; background: linear-gradient(#1d232b, #14181e); }
 .light-theme .routility-ads-tagbtn { background: linear-gradient(#f3f6f9, #e8edf2); }
 .routility-ads-tagbtn img { display: block; width: 100%; height: 100%; }
@@ -9024,7 +9024,7 @@ html.routility-ads-page:not(.routility-ads-ready) #content::after {
   .routility-ads-form-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
-  .routility-ads-tagpick { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .routility-ads-tagpick { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .routility-ads-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .routility-ads-grid { grid-template-columns: repeat(auto-fill, minmax(106px, 1fr)); }
@@ -18895,7 +18895,6 @@ ul.hlist.avatar-cards > li.avatar-card > .avatar-card-container {
 .routility-sn-top10 { background-image: linear-gradient(90deg, #ffd0b0, #ff9fb5, #ffd0b0, #ff9fb5, #ffd0b0) !important; }
 .routility-sn-repeat { background-image: linear-gradient(90deg, #ffd36b, #ff8ad8, #7cc8ff, #ffd36b, #ff8ad8, #7cc8ff, #ffd36b) !important; }
 .routility-sn-round { background-image: linear-gradient(90deg, #8ef0d0, #7fd8f5, #8ef0d0, #7fd8f5, #8ef0d0) !important; animation-duration: 7s; }
-.routility-sn-pal { background-image: linear-gradient(90deg, #d6a8ff, #ff9ec7, #d6a8ff, #ff9ec7, #d6a8ff) !important; animation-duration: 7s; }
 .routility-sn-seq { background-image: linear-gradient(90deg, #c8f07a, #ffe08a, #c8f07a, #ffe08a, #c8f07a) !important; animation-duration: 8s; }
 .light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-one { background-image: linear-gradient(90deg, #a86f00, #d49a1a, #8a5a00, #a86f00, #d49a1a, #8a5a00, #a86f00) !important; }
 .light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-leet { background-image: linear-gradient(90deg, #0a8fa8, #6b46d6, #c0307e, #0a8fa8, #6b46d6, #c0307e, #0a8fa8) !important; }
@@ -18905,7 +18904,6 @@ ul.hlist.avatar-cards > li.avatar-card > .avatar-card-container {
 .light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-top10 { background-image: linear-gradient(90deg, #b5603a, #c0406e, #b5603a, #c0406e, #b5603a) !important; }
 .light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-repeat { background-image: linear-gradient(90deg, #b07800, #c0307e, #3d63c9, #b07800, #c0307e, #3d63c9, #b07800) !important; }
 .light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-round { background-image: linear-gradient(90deg, #0a8a6e, #0a7ea8, #0a8a6e, #0a7ea8, #0a8a6e) !important; }
-.light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-pal { background-image: linear-gradient(90deg, #8a3fd0, #c0307e, #8a3fd0, #c0307e, #8a3fd0) !important; }
 .light-theme :is(.serial-number, .routility-owned-row, .routility-war-head, .routility-itip-serial, .routility-mu-line) .routility-sn-seq { background-image: linear-gradient(90deg, #5f8a00, #a87a00, #5f8a00, #a87a00, #5f8a00) !important; }
 @media (prefers-reduced-motion: reduce) { .routility-sn { animation: none; } }
 
@@ -19181,3 +19179,32 @@ html.routility-2017 .routility-calc-cash .routility-calc-cash-robux-icon { filte
 .rt-m-pill.rt-m-otw-gray {
   background: #6b6b6b;
 }
+
+.routility-ads-ask {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 84px;
+  height: 84px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: calc(12px * var(--routility-round, 1));
+  background: linear-gradient(#1d232b, #14181e);
+  color: #fff;
+}
+.light-theme .routility-ads-ask { background: linear-gradient(#f3f6f9, #e8edf2); color: #1b1f27; }
+.routility-ads-ask-amt { display: inline-flex; align-items: center; gap: 4px; font-size: 16px; line-height: 20px; font-weight: 700; white-space: nowrap; }
+.routility-ads-ask-amt .routility-val-logo { width: 14px; height: 14px; }
+.routility-ads-ask-word { max-width: 92%; font-size: 12px; line-height: 16px; font-weight: 500; opacity: 0.75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.routility-ads-slot .routility-ads-ask { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+.routility-ads-slot .routility-ads-ask .routility-val-logo { width: 14px; height: 14px; }
+.routility-ads-unit-btn .routility-val-logo { width: 16px; height: 16px; }
+.routility-ads-older { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; }
+.routility-ads-count .routility-ads-limits:not([hidden]) { margin-left: 12px; }
+.routility-ads-limits { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .routility-ads-list .routility-ads-ask { width: 76px; height: 76px; }
+}
+html.routility-2020 .routility-ads-cash .routility-calc-cash-amt { font-size: 12px; padding: 2px 5px; gap: 3px; }

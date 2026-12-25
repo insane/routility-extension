@@ -292,12 +292,13 @@ async function siteFetch(path, opts) {
   }
 }
 
-const AD_TAGS = ['any', 'adds', 'upgrade', 'downgrade', 'demand', 'rares', 'serials', 'rap', 'wishlist', 'robux', 'projecteds'];
+const AD_TAGS = ['any', 'adds', 'upgrade', 'downgrade', 'demand', 'lowballs', 'rares', 'serials', 'rap', 'wishlist', 'robux', 'projecteds'];
 
 function adEntries(list, looking) {
   const out = [];
   let items = 0;
   let tags = 0;
+  let asked = false;
   for (const e of Array.isArray(list) ? list : []) {
     if (!e || typeof e !== 'object' || out.length >= 16) continue;
     const id = String(e.asset_id || '');
@@ -310,6 +311,12 @@ function adEntries(list, looking) {
     } else if (id.startsWith('usd-')) {
       const usd = Math.round(Number(e.usd) * 100) / 100;
       if (usd > 0 && usd < 10000000) out.push({ asset_id: 'usd-1', usd });
+    } else if (looking && !asked && id.startsWith('value-')) {
+      const value = Math.floor(Number(e.value));
+      if (value > 0 && value < 1000000000) {
+        out.push({ asset_id: 'value-1', value });
+        asked = true;
+      }
     } else if (looking && e.type === 'tag' && AD_TAGS.includes(e.tag) && tags < 4) {
       out.push({ type: 'tag', tag: e.tag });
       tags++;
@@ -1372,6 +1379,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       return true;
     }
     if (!/^[\w-]{1,40}$/.test(id)) { sendResponse({ status: 400, data: null }); return; }
+    if (msg.action === 'repost') {
+      siteFetch('/ads/' + id + '/repost', { method: 'POST', credentials: 'include', headers: json, body: JSON.stringify(msg.body ? cleanAd(msg.body) : {}) }).then(sendResponse);
+      return true;
+    }
     if (msg.action === 'delete') {
       siteFetch('/ads/' + id, { method: 'DELETE', credentials: 'include' }).then(sendResponse);
       return true;

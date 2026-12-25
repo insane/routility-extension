@@ -153,7 +153,6 @@
   "other": "還有 {count} 行。下載檔案即可查看全部內容。"
  },
  "{count} of {max}": "{count}/{max}",
- "{count} of {max} ads up": "已刊登 {count}/{max} 則廣告",
  "{count} Owners": {
   "other": "{count} 位擁有者"
  },
@@ -624,7 +623,6 @@
  "Admins": "管理員",
  "Ads are posted with your routility.io account. Sign in there, then come back to this tab.": "廣告透過你的 routility.io 帳號刊登。請先在那裡登入，然後回到此分頁。",
  "Ads reported by 3 people are hidden until staff review them.": "被 3 人檢舉的廣告會被隱藏，直到工作人員審核為止。",
- "Ads stay up for 14 days and you can have 5 at once. Use a middleman if you feel unsafe.": "廣告會保留 14 天，你最多可同時刊登 5 則。如果覺得不安全，請使用中間人。",
  "Age restricted": "年齡限制",
  "Alert at R$ {price}": "R$ {price} 時提醒",
  "Alert price in Robux": "提醒價格（Robux）",
@@ -1182,12 +1180,6 @@
  "Expires {time}": "{time}到期",
  "Expires in {n} days": {
   "other": "{n} 天後到期"
- },
- "Expires in {n}d": {
-  "other": "{n}天後到期"
- },
- "Expires in {n}h": {
-  "other": "{n}小時後到期"
  },
  "Explorer": "Explorer",
  "Export": "匯出",
@@ -3096,7 +3088,6 @@
  "You already reported this ad.": "你已經檢舉過此廣告。",
  "You are friends": "你們是好友",
  "You aren’t wearing anything that can be adjusted. Hats, face, neck, shoulder, front and back accessories can be.": "你沒有穿戴任何可調整的物品。帽子、臉部、頸部、肩部、前方和背部飾品可以調整。",
- "You can post a new ad every 15 minutes, with up to 5 up at once.": "你每 15 分鐘可以刊登一則新廣告，最多同時刊登 5 則。",
  "You can send up to {n} Robux right now": "你目前最多可以傳送 {n} Robux",
  "You can’t report your own post.": "你不能檢舉自己的貼文。",
  "You can’t send messages with friend requests anymore. Clear the message to just add them.": "你已無法再隨好友邀請傳送訊息。請清除訊息直接加好友。",
@@ -3124,7 +3115,6 @@
  "You have no inbound trades.": "你沒有收到的交易。",
  "You have no outbound trades.": "你沒有送出的交易。",
  "You have successfully bought {item}": "你已成功購買 {item}",
- "You haven’t posted anything yet. Ads stay up for 14 days, and you can have 5 at once.": "你還沒有刊登任何內容。廣告會保留 14 天，你最多可同時刊登 5 則。",
  "You haven’t traded with them yet.": "你還沒有和對方交易過。",
  "You lose {unit}": "你賠 {unit}",
  "You need an age check or parental consent to send Robux. Once you send, you cannot cancel.": "傳送 Robux 需要完成年齡驗證或取得家長同意。傳送後無法取消。",
@@ -3169,7 +3159,6 @@
  "Your ad is up on Trade Ads and routility.io.": "你的廣告已在交易廣告和 routility.io 上刊登。",
  "Your ad was deleted.": "你的廣告已刪除。",
  "Your ads are tied to your routility.io account. Sign in there, then come back.": "你的廣告與你的 routility.io 帳號綁定。請先在那裡登入，然後再回來。",
- "Your ads stay up for 14 days. You can have 5 at a time.": "你的廣告會保留 14 天。你最多可同時刊登 5 則。",
  "Your Alerts": "你的提醒",
  "Your Avatar": "你的虛擬人偶",
  "Your avatar, its settings and the Wearing panel stay on screen while you scroll through items.": "你在瀏覽物品時，你的虛擬人偶、其設定和穿戴面板會一直保持在畫面上。",
@@ -4391,5 +4380,29 @@
   "other": "已儲存 {n} 筆交易"
  },
  "Finding your trades, {n} so far": "正在尋找你的交易，目前找到 {n} 筆",
- "{n} after tax": "稅後 {n}"
+ "{n} after tax": "稅後 {n}",
+ "Lowballs": "低價報價",
+ "Takes offers below value, often for demand items": "接受低於價值的報價，常見於高需求物品",
+ "Repost": "重新刊登",
+ "Reposting": "正在重新刊登",
+ "Your ad is showing again.": "你的廣告已重新顯示。",
+ "Couldn’t repost your ad. Try again.": "無法重新刊登廣告，請再試一次。",
+ "Add Value": "新增價值",
+ "Value amount, like 570K": "價值，例如 570K",
+ "Ask for an amount of value": "要求一定數額的價值",
+ "Asks for {value} in value": "要求 {value} 價值",
+ "That’s too much value for one ad.": "這個價值對一則廣告來說太高了。",
+ "Looking For is full. Remove something to ask for value.": "「徵求」已滿。請先移除一項再要求價值。",
+ "Next post in {time}": "{time} 後可再次刊登",
+ "{count} of {max} posts used in the last 24 hours": "過去 24 小時已刊登 {count}/{max} 次",
+ "You’ve posted a lot of ads. Try again later.": "你刊登了很多廣告，請稍後再試。",
+ "Your ads show for 7 days. After that you can repost them here.": "你的廣告會顯示 7 天，之後可以在這裡重新刊登。",
+ "You haven’t posted anything yet. Ads show for 7 days, then you can repost them.": "你還沒有刊登任何內容。廣告會顯示 7 天，之後可以重新刊登。",
+ "Ads show for 7 days, then you can repost them from My Ads. Use a middleman if you feel unsafe.": "廣告會顯示 7 天，之後可以在「我的廣告」中重新刊登。如果覺得不安全，請使用中間人。",
+ "These are over 7 days old, so nobody sees them in Browse. Repost one to show it again.": "這些廣告已超過 7 天，瀏覽時不會顯示。重新刊登即可再次顯示。",
+ "You’re editing an older ad. Reposting it counts as a post.": "你正在編輯舊廣告。重新刊登會計為一次刊登。",
+ "Items you no longer have or can’t trade yet were left out.": "你已不再擁有或暫時無法交易的物品未包含在內。",
+ "{count} ads showing": {
+  "other": "{count} 則廣告顯示中"
+ }
 }

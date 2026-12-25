@@ -163,7 +163,6 @@
   "other": "{count} more lines. Download the file to see all of it."
  },
  "{count} of {max}": "{count} of {max}",
- "{count} of {max} ads up": "{count} of {max} ads up",
  "{count} Owners": {
   "one": "{count} Owner",
   "other": "{count} Owners"
@@ -798,7 +797,6 @@
  "Admins": "Admins",
  "Ads are posted with your routility.io account. Sign in there, then come back to this tab.": "Ads are posted with your routility.io account. Sign in there, then come back to this tab.",
  "Ads reported by 3 people are hidden until staff review them.": "Ads reported by 3 people are hidden until staff review them.",
- "Ads stay up for 14 days and you can have 5 at once. Use a middleman if you feel unsafe.": "Ads stay up for 14 days and you can have 5 at once. Use a middleman if you feel unsafe.",
  "Age checked": "Age checked",
  "Age restricted": "Age restricted",
  "Alert at R$ {price}": "Alert at R$ {price}",
@@ -1423,14 +1421,6 @@
  "Expires in {n} days": {
   "one": "Expires in {n} day",
   "other": "Expires in {n} days"
- },
- "Expires in {n}d": {
-  "one": "Expires in {n}d",
-  "other": "Expires in {n}d"
- },
- "Expires in {n}h": {
-  "one": "Expires in {n}h",
-  "other": "Expires in {n}h"
  },
  "Explorer": "Explorer",
  "Explosive": "Explosive",
@@ -3599,7 +3589,6 @@
  "You already reported this ad.": "You already reported this ad.",
  "You are friends": "You are friends",
  "You aren’t wearing anything that can be adjusted. Hats, face, neck, shoulder, front and back accessories can be.": "You aren’t wearing anything that can be adjusted. Hats, face, neck, shoulder, front and back accessories can be.",
- "You can post a new ad every 15 minutes, with up to 5 up at once.": "You can post a new ad every 15 minutes, with up to 5 up at once.",
  "You can send up to {n} Robux right now": "You can send up to {n} Robux right now",
  "You can’t report your own post.": "You can’t report your own post.",
  "You can’t send messages with friend requests anymore. Clear the message to just add them.": "You can’t send messages with friend requests anymore. Clear the message to just add them.",
@@ -3632,7 +3621,6 @@
  "You have no inbound trades.": "You have no inbound trades.",
  "You have no outbound trades.": "You have no outbound trades.",
  "You have successfully bought {item}": "You have successfully bought {item}",
- "You haven’t posted anything yet. Ads stay up for 14 days, and you can have 5 at once.": "You haven’t posted anything yet. Ads stay up for 14 days, and you can have 5 at once.",
  "You haven’t traded with them yet.": "You haven’t traded with them yet.",
  "You lose {unit}": "You lose {unit}",
  "You need an age check or parental consent to send Robux. Once you send, you cannot cancel.": "You need an age check or parental consent to send Robux. Once you send, you cannot cancel.",
@@ -3683,7 +3671,6 @@
  "Your ad is up on Trade Ads and routility.io.": "Your ad is up on Trade Ads and routility.io.",
  "Your ad was deleted.": "Your ad was deleted.",
  "Your ads are tied to your routility.io account. Sign in there, then come back.": "Your ads are tied to your routility.io account. Sign in there, then come back.",
- "Your ads stay up for 14 days. You can have 5 at a time.": "Your ads stay up for 14 days. You can have 5 at a time.",
  "Your Alerts": "Your Alerts",
  "Your Avatar": "Your Avatar",
  "Your avatar, its settings and the Wearing panel stay on screen while you scroll through items.": "Your avatar, its settings and the Wearing panel stay on screen while you scroll through items.",
@@ -4555,5 +4542,30 @@
   "other": "{n} trades saved"
  },
  "Finding your trades, {n} so far": "Finding your trades, {n} so far",
- "{n} after tax": "{n} after tax"
+ "{n} after tax": "{n} after tax",
+ "Lowballs": "Lowballs",
+ "Takes offers below value, often for demand items": "Takes offers below value, often for demand items",
+ "Repost": "Repost",
+ "Reposting": "Reposting",
+ "Your ad is showing again.": "Your ad is showing again.",
+ "Couldn’t repost your ad. Try again.": "Couldn’t repost your ad. Try again.",
+ "Add Value": "Add Value",
+ "Value amount, like 570K": "Value amount, like 570K",
+ "Ask for an amount of value": "Ask for an amount of value",
+ "Asks for {value} in value": "Asks for {value} in value",
+ "That’s too much value for one ad.": "That’s too much value for one ad.",
+ "Looking For is full. Remove something to ask for value.": "Looking For is full. Remove something to ask for value.",
+ "Next post in {time}": "Next post in {time}",
+ "{count} of {max} posts used in the last 24 hours": "{count} of {max} posts used in the last 24 hours",
+ "You’ve posted a lot of ads. Try again later.": "You’ve posted a lot of ads. Try again later.",
+ "Your ads show for 7 days. After that you can repost them here.": "Your ads show for 7 days. After that you can repost them here.",
+ "You haven’t posted anything yet. Ads show for 7 days, then you can repost them.": "You haven’t posted anything yet. Ads show for 7 days, then you can repost them.",
+ "Ads show for 7 days, then you can repost them from My Ads. Use a middleman if you feel unsafe.": "Ads show for 7 days, then you can repost them from My Ads. Use a middleman if you feel unsafe.",
+ "These are over 7 days old, so nobody sees them in Browse. Repost one to show it again.": "These are over 7 days old, so nobody sees them in Browse. Repost one to show it again.",
+ "You’re editing an older ad. Reposting it counts as a post.": "You’re editing an older ad. Reposting it counts as a post.",
+ "Items you no longer have or can’t trade yet were left out.": "Items you no longer have or can’t trade yet were left out.",
+ "{count} ads showing": {
+  "one": "{count} ad showing",
+  "other": "{count} ads showing"
+ }
 }

@@ -162,7 +162,6 @@
   "other": "Ancora {count} righe. Scarica il file per vederlo tutto."
  },
  "{count} of {max}": "{count} di {max}",
- "{count} of {max} ads up": "{count} di {max} annunci attivi",
  "{count} Owners": {
   "one": "{count} proprietari",
   "other": "{count} proprietari"
@@ -713,7 +712,6 @@
  "Admins": "Admin",
  "Ads are posted with your routility.io account. Sign in there, then come back to this tab.": "Gli annunci vengono pubblicati con il tuo account routility.io. Accedi lì, poi torna in questa scheda.",
  "Ads reported by 3 people are hidden until staff review them.": "Gli annunci segnalati da 3 persone restano nascosti finché lo staff non li esamina.",
- "Ads stay up for 14 days and you can have 5 at once. Use a middleman if you feel unsafe.": "Gli annunci restano online per 14 giorni e puoi averne 5 alla volta. Usa un intermediario se non ti senti sicuro.",
  "Age restricted": "Limitato per età",
  "Alert at R$ {price}": "Avviso a R$ {price}",
  "Alert price in Robux": "Prezzo di avviso in Robux",
@@ -1287,14 +1285,6 @@
  "Expires in {n} days": {
   "one": "Scade tra {n} giorno",
   "other": "Scade tra {n} giorni"
- },
- "Expires in {n}d": {
-  "one": "Scade tra {n} g",
-  "other": "Scade tra {n} g"
- },
- "Expires in {n}h": {
-  "one": "Scade tra {n} h",
-  "other": "Scade tra {n} h"
  },
  "Explorer": "Explorer",
  "Export": "Esporta",
@@ -3237,7 +3227,6 @@
  "You already reported this ad.": "Hai già segnalato questo annuncio.",
  "You are friends": "Siete amici",
  "You aren’t wearing anything that can be adjusted. Hats, face, neck, shoulder, front and back accessories can be.": "Non indossi niente che si possa regolare. Si possono regolare cappelli e accessori per viso, collo, spalle, fronte e schiena.",
- "You can post a new ad every 15 minutes, with up to 5 up at once.": "Puoi pubblicare un nuovo annuncio ogni 15 minuti, con fino a 5 attivi alla volta.",
  "You can send up to {n} Robux right now": "Puoi inviare fino a {n} Robux in questo momento",
  "You can’t report your own post.": "Non puoi segnalare un tuo post.",
  "You can’t send messages with friend requests anymore. Clear the message to just add them.": "Non puoi più inviare messaggi con le richieste di amicizia. Cancella il messaggio per inviare solo la richiesta.",
@@ -3266,7 +3255,6 @@
  "You have no inbound trades.": "Non hai scambi ricevuti.",
  "You have no outbound trades.": "Non hai scambi inviati.",
  "You have successfully bought {item}": "Hai acquistato {item}",
- "You haven’t posted anything yet. Ads stay up for 14 days, and you can have 5 at once.": "Non hai ancora pubblicato niente. Gli annunci restano online 14 giorni e puoi averne 5 alla volta.",
  "You haven’t traded with them yet.": "Non hai ancora scambiato con questa persona.",
  "You lose {unit}": "Perdi in {unit}",
  "You need an age check or parental consent to send Robux. Once you send, you cannot cancel.": "Per inviare Robux serve una verifica dell’età o il consenso di un genitore. Una volta inviato, non puoi annullare.",
@@ -3314,7 +3302,6 @@
  "Your ad is up on Trade Ads and routility.io.": "Il tuo annuncio è online su Annunci di scambio e routility.io.",
  "Your ad was deleted.": "Il tuo annuncio è stato eliminato.",
  "Your ads are tied to your routility.io account. Sign in there, then come back.": "I tuoi annunci sono collegati al tuo account routility.io. Accedi lì, poi torna qui.",
- "Your ads stay up for 14 days. You can have 5 at a time.": "I tuoi annunci restano online 14 giorni. Puoi averne 5 alla volta.",
  "Your Alerts": "I tuoi avvisi",
  "Your Avatar": "Il tuo avatar",
  "Your avatar, its settings and the Wearing panel stay on screen while you scroll through items.": "Il tuo avatar, le sue impostazioni e il pannello Indossati restano sullo schermo mentre scorri gli oggetti.",
@@ -4555,5 +4542,30 @@
   "other": "{n} scambi salvati"
  },
  "Finding your trades, {n} so far": "Ricerca dei tuoi scambi, {n} finora",
- "{n} after tax": "{n} dopo le tasse"
+ "{n} after tax": "{n} dopo le tasse",
+ "Lowballs": "Lowball",
+ "Takes offers below value, often for demand items": "Accetta offerte sotto il valore, spesso per oggetti richiesti",
+ "Repost": "Ripubblica",
+ "Reposting": "Ripubblicazione",
+ "Your ad is showing again.": "Il tuo annuncio è di nuovo visibile.",
+ "Couldn’t repost your ad. Try again.": "Impossibile ripubblicare l’annuncio. Riprova.",
+ "Add Value": "Aggiungi valore",
+ "Value amount, like 570K": "Valore, es. 570K",
+ "Ask for an amount of value": "Chiedi una quantità di valore",
+ "Asks for {value} in value": "Chiede {value} di valore",
+ "That’s too much value for one ad.": "È troppo valore per un annuncio.",
+ "Looking For is full. Remove something to ask for value.": "«Cerco» è pieno. Rimuovi qualcosa per chiedere valore.",
+ "Next post in {time}": "Prossimo annuncio tra {time}",
+ "{count} of {max} posts used in the last 24 hours": "{count} pubblicazioni su {max} usate nelle ultime 24 ore",
+ "You’ve posted a lot of ads. Try again later.": "Hai pubblicato molti annunci. Riprova più tardi.",
+ "Your ads show for 7 days. After that you can repost them here.": "I tuoi annunci sono visibili per 7 giorni. Poi puoi ripubblicarli qui.",
+ "You haven’t posted anything yet. Ads show for 7 days, then you can repost them.": "Non hai ancora pubblicato nulla. Gli annunci sono visibili per 7 giorni, poi puoi ripubblicarli.",
+ "Ads show for 7 days, then you can repost them from My Ads. Use a middleman if you feel unsafe.": "Gli annunci sono visibili per 7 giorni, poi puoi ripubblicarli da I miei annunci. Usa un intermediario se non ti senti al sicuro.",
+ "These are over 7 days old, so nobody sees them in Browse. Repost one to show it again.": "Hanno più di 7 giorni, quindi nessuno li vede sfogliando gli annunci. Ripubblicane uno per mostrarlo di nuovo.",
+ "You’re editing an older ad. Reposting it counts as a post.": "Stai modificando un vecchio annuncio. Ripubblicarlo conta come una pubblicazione.",
+ "Items you no longer have or can’t trade yet were left out.": "Gli oggetti che non hai più o che non puoi ancora scambiare sono stati esclusi.",
+ "{count} ads showing": {
+  "one": "{count} annuncio visibile",
+  "other": "{count} annunci visibili"
+ }
 }

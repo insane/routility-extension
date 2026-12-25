@@ -10,12 +10,12 @@
   const STATE_LAYER = 'absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)] group-disabled/interactable:bg-none';
   const CHIP_ON = ['bg-inverse-surface-0', 'content-inverse-emphasis'];
   const CHIP_OFF = ['bg-shift-300', 'content-action-utility'];
-  const TAG_NAME = { any: LT('Any'), demand: LT('Demand'), rares: LT('Rares'), serials: LT('Special Serials'), rap: 'RAP', wishlist: LT('Wishlist'), robux: 'Robux', upgrade: LT('Upgrade'), downgrade: LT('Downgrade'), adds: LT('Adds'), projecteds: LT('Projecteds') };
-  const TAG_TIP = { any: LT('Open to any offer'), demand: LT('Wants items with demand'), rares: LT('Wants rare items'), serials: LT('Wants items with special serial numbers'), rap: LT('Wants RAP items (unvalued limiteds that trade at RAP)'), wishlist: LT('Wants items from their wishlist'), robux: LT('Wants Robux'), upgrade: LT('Wants fewer, bigger items'), downgrade: LT('Wants more, smaller items'), adds: LT('Wants adds on top'), projecteds: LT('Open to projected items') };
+  const TAG_NAME = { any: LT('Any'), demand: LT('Demand'), lowballs: LT('Lowballs'), rares: LT('Rares'), serials: LT('Special Serials'), rap: 'RAP', wishlist: LT('Wishlist'), robux: 'Robux', upgrade: LT('Upgrade'), downgrade: LT('Downgrade'), adds: LT('Adds'), projecteds: LT('Projecteds') };
+  const TAG_TIP = { any: LT('Open to any offer'), demand: LT('Wants items with demand'), lowballs: LT('Takes offers below value, often for demand items'), rares: LT('Wants rare items'), serials: LT('Wants items with special serial numbers'), rap: LT('Wants RAP items (unvalued limiteds that trade at RAP)'), wishlist: LT('Wants items from their wishlist'), robux: LT('Wants Robux'), upgrade: LT('Wants fewer, bigger items'), downgrade: LT('Wants more, smaller items'), adds: LT('Wants adds on top'), projecteds: LT('Open to projected items') };
   const VIEWS = [['browse', LT('Browse')], ['post', LT('Post an Ad')], ['mine', LT('My Ads')]];
   const TIERS = [['all', LT('All')], ['top', LT('Top')], ['mid', LT('Mid')], ['low', LT('Low')]];
   const SORTS = [['newest', LT('Newest')], ['rap-desc', LT('Highest RAP')], ['rap-asc', LT('Lowest RAP')]];
-  const TAGS = ['any', 'demand', 'rares', 'serials', 'rap', 'wishlist', 'robux', 'upgrade', 'downgrade', 'adds', 'projecteds'];
+  const TAGS = ['any', 'demand', 'lowballs', 'rares', 'serials', 'rap', 'wishlist', 'robux', 'upgrade', 'downgrade', 'adds', 'projecteds'];
   const REASONS = [LT('Scam / bait trade'), LT('Fake items (doesn’t own)'), LT('Spam / advertising'), LT('Offensive content'), LT('Other')];
 
   let settings = {};
@@ -207,13 +207,54 @@
     return !!x && typeof x === 'object' && x.type !== 'tag' && x.type !== 'text' && /^\d+$/.test(String(x.asset_id || ''));
   }
 
-  function untilText(sec) {
-    const left = sec * 1000 - Date.now();
-    if (!(left > 0)) return lt('Expired');
-    const d = Math.floor(left / 86400000);
-    if (d >= 1) return ltn(d, 'Expires in {n}d', 'Expires in {n}d');
-    const h = Math.max(1, Math.floor(left / 3600000));
-    return ltn(h, 'Expires in {n}h', 'Expires in {n}h');
+  function askedValue(x) {
+    return x && typeof x === 'object' && String(x.asset_id || '').startsWith('value-') ? Number(x.value) || 0 : 0;
+  }
+
+  function askTile(value) {
+    const box = el('span', 'routility-ads-ask');
+    box.append(valueTag(value, { className: 'routility-ads-ask-amt', tip: false }), el('span', 'routility-ads-ask-word', lt('Value')));
+    box.querySelector('.routility-val > span').textContent = value >= 1e6 ? String(Math.floor(value / 1e4) / 100) + 'M' : value >= 1e3 ? String(Math.floor(value / 100) / 10) + 'K' : formatNumber(value);
+    box.dataset.rtTip = lt('Asks for {value} in value', { value: formatNumber(value) });
+    return box;
+  }
+
+  function takeLimits(d) {
+    if (!s || !d || typeof d !== 'object' || !('next_post_at' in d || 'daily_limit' in d)) return;
+    s.limits = { posted: Number(d.posted_24h) || 0, daily: Number(d.daily_limit) || 0, next: Number(d.next_post_at) || 0 };
+    clearInterval(s.limitTimer);
+    paintLimits();
+    if (waitLeft() > 0) s.limitTimer = setInterval(() => { paintLimits(); if (waitLeft() <= 0) clearInterval(s.limitTimer); }, 1000);
+  }
+
+  function waitLeft() {
+    return s && s.limits && s.limits.next ? Math.max(0, Math.ceil(s.limits.next - Date.now() / 1000)) : 0;
+  }
+
+  function countdown(sec) {
+    const h = Math.floor(sec / 3600);
+    const two = n => String(n).padStart(2, '0');
+    return (h ? h + ':' + two(Math.floor(sec / 60) % 60) : Math.floor(sec / 60)) + ':' + two(sec % 60);
+  }
+
+  function limitText() {
+    if (!s.limits) return '';
+    const parts = [];
+    if (s.limits.daily > 0) parts.push(lt('{count} of {max} posts used in the last 24 hours', { count: formatNumber(s.limits.posted), max: formatNumber(s.limits.daily) }));
+    if (waitLeft() > 0) parts.push(lt('Next post in {time}', { time: countdown(waitLeft()) }));
+    return parts.join(', ');
+  }
+
+  function paintLimits() {
+    const text = limitText();
+    for (const n of s.root.querySelectorAll('.routility-ads-limits')) {
+      if (n.textContent !== text) n.textContent = text;
+      n.hidden = !text;
+    }
+    const waiting = waitLeft() > 0;
+    for (const b of s.root.querySelectorAll('.routility-ads-repost')) b.disabled = waiting || !!b.busy;
+    if (s.post && s.waiting !== waiting) s.post.refresh();
+    s.waiting = waiting;
   }
 
   function handleOf(ad) {
@@ -229,7 +270,7 @@
     if (!x || typeof x !== 'object') return null;
     if (x.type === 'tag') {
       const tag = String(x.tag || '');
-      if (!Object.hasOwn(TAG_NAME, tag)) return pill(tag, 'routility-ads-tag');
+      if (!Object.hasOwn(TAG_NAME, tag)) return tag ? pill(tag.replace(/[_-]+/g, ' '), 'routility-ads-tag') : null;
       const tile = el('span', 'routility-ads-tagtile');
       tile.dataset.rtTip = lt(TAG_NAME[tag]) + ', ' + lt(TAG_TIP[tag]);
       tile.setAttribute('role', 'img');
@@ -246,6 +287,8 @@
     if (!id) return null;
     if (id.startsWith('usd-')) return cashItem('usd', Number(x.usd) || 0);
     if (id.startsWith('robux-')) return cashItem('robux', Number(x.robux) || 0);
+    if (id.startsWith('value-')) return askedValue(x) > 0 ? askTile(askedValue(x)) : null;
+    if (!/^\d+$/.test(id)) return pill(String(x.name || id).slice(0, 60), 'routility-ads-tag');
     const a = el('a', 'routility-ads-item');
     a.href = `https://www.roblox.com/catalog/${encodeURIComponent(id)}`;
     window.RoUtilityUI.itemTip(a, { name: x.name || lt('Item'), serial: x.serial, value: adValue(x) || 0, usd: Number(x.usd) || 0, rap: Number(x.rap) || 0 });
@@ -268,7 +311,7 @@
     const box = el('div', 'routility-ads-side');
     const label = el('div', 'routility-ads-side-label');
     label.appendChild(el('span', 'text-label-medium content-muted routility-ads-side-title', title));
-    if ((list || []).some(isItem) && (usdTotal > 0 || rapTotal > 0)) label.appendChild(totals(usdTotal || 0, rapTotal || 0, (list || []).filter(isItem).reduce((n, x) => n + (adValue(x) || (robux > 0 ? Number(x.rap) || 0 : 0)), 0) + afterTax(robux)));
+    if ((list || []).some(isItem) && (usdTotal > 0 || rapTotal > 0)) label.appendChild(totals(usdTotal || 0, rapTotal || 0, (list || []).filter(isItem).reduce((n, x) => n + (adValue(x) || (robux > 0 ? Number(x.rap) || 0 : 0)), 0) + (list || []).reduce((n, x) => n + askedValue(x), 0) + afterTax(robux)));
     box.appendChild(label);
     const row = el('div', 'routility-ads-items');
     for (const x of list || []) {
@@ -299,7 +342,18 @@
     who.append(face, names);
     const acts = el('div', 'routility-ads-acts');
     if (mine) {
-      if (Number(ad.expires_at) > 0) acts.appendChild(el('span', 'text-body-small content-muted text-no-wrap', untilText(Number(ad.expires_at))));
+      if (ad.showing === false) {
+        const edit = fbutton(lt('Edit'), 'bg-action-standard content-action-standard', () => editAd(ad));
+        const again = fbutton(lt('Repost'), 'bg-action-emphasis content-action-emphasis', () => {
+          if (again.disabled) return;
+          again.busy = again.disabled = true;
+          again.label.textContent = lt('Reposting');
+          repostAd(ad).finally(() => { if (again.isConnected) { again.busy = false; again.label.textContent = lt('Repost'); again.disabled = waitLeft() > 0; } });
+        });
+        again.classList.add('routility-ads-repost');
+        again.disabled = waitLeft() > 0;
+        acts.append(again, edit);
+      }
       const del = fbutton(lt('Delete'), 'bg-action-standard content-action-standard', () => {
         if (del.disabled) return;
         if (!del.armed) {
@@ -460,14 +514,42 @@
     if (kind === 'success') s.noticeTimer = setTimeout(() => notice(''), 5000);
   }
 
+  function writeError(res, fallback) {
+    if (res && res.data && res.data.code === 'discord_required') return lt('Link your Discord on routility.io to add USD to an ad.');
+    if (res && res.data && res.data.error) return String(res.data.error);
+    if (res && res.status === 401) return lt('Sign in on routility.io');
+    return res && res.status === 429 ? lt('You’ve posted a lot of ads. Try again later.') : fallback;
+  }
+
+  async function repostAd(ad) {
+    const res = await request({ type: 'tradeAdsWrite', action: 'repost', id: String(ad.id) }, () => true);
+    if (!s) return;
+    takeLimits(res && res.data);
+    if (res && res.status >= 200 && res.status < 300 && !(res.data && res.data.ok === false)) {
+      notice(lt('Your ad is showing again.'), 'success');
+      if (s.view === 'mine') await load();
+      return;
+    }
+    notice(writeError(res, lt('Couldn’t repost your ad. Try again.')), 'alert');
+  }
+
+  function editAd(ad) {
+    go('post');
+    s.post.edit(ad);
+    window.scrollTo(0, 0);
+  }
+
   async function removeAd(ad, card) {
     const res = await request({ type: 'tradeAdsWrite', action: 'delete', id: String(ad.id) }, () => true);
     if (res && res.status >= 200 && res.status < 300) {
       if (card.isConnected) {
         card.remove();
-        s.total = Math.max(0, (s.total || 0) - 1);
+        if (s.view === 'mine') {
+          s.mine = (s.mine || []).filter(x => x !== ad);
+          s.total = s.mine.filter(x => x.showing !== false).length;
+          paintMine();
+        } else s.total = Math.max(0, (s.total || 0) - 1);
         paintCount();
-        if (s.view === 'mine' && !s.total) s.root.querySelector('.routility-ads-list').replaceChildren(noAds());
       }
       return notice(lt('Your ad was deleted.'), 'success');
     }
@@ -481,8 +563,19 @@
     return box;
   }
 
+  function paintMine() {
+    const list = s.root.querySelector('.routility-ads-list');
+    if (!s.mine.length) return list.replaceChildren(noAds());
+    const older = s.mine.filter(x => x.showing === false);
+    list.replaceChildren(...s.mine.filter(x => x.showing !== false).map(adCard));
+    if (!older.length) return;
+    const head = el('div', 'routility-ads-older');
+    head.append(el('h2', 'text-heading-small content-emphasis margin-none', lt('Older')), el('span', 'text-body-medium content-muted', lt('These are over 7 days old, so nobody sees them in Browse. Repost one to show it again.')));
+    list.append(head, ...older.map(adCard));
+  }
+
   function noAds() {
-    return empty(lt('No active trade ads'), lt('You haven’t posted anything yet. Ads stay up for 14 days, and you can have 5 at once.'), fbutton(lt('Post a Trade Ad'), 'bg-action-emphasis content-action-emphasis', () => go('post')));
+    return empty(lt('No active trade ads'), lt('You haven’t posted anything yet. Ads show for 7 days, then you can repost them.'), fbutton(lt('Post a Trade Ad'), 'bg-action-emphasis content-action-emphasis', () => go('post')));
   }
 
   async function load() {
@@ -507,11 +600,17 @@
       s.counts = res.data.counts;
       paintToolbar();
     }
-    s.total = s.view === 'mine' ? ads.length : Number(res.data.total) || ads.length;
+    if (s.view === 'mine') {
+      s.mine = ads;
+      s.total = ads.filter(x => x.showing !== false).length;
+      paintCount();
+      paintMine();
+      return takeLimits(res.data);
+    }
+    s.total = Number(res.data.total) || ads.length;
     paintCount();
-    if (!ads.length) return list.replaceChildren(s.view === 'mine' ? noAds() : empty(lt('No trade ads found'), s.q || s.tier !== 'all' ? lt('Try another search or tier.') : lt('Be the first to post one.')));
+    if (!ads.length) return list.replaceChildren(empty(lt('No trade ads found'), s.q || s.tier !== 'all' ? lt('Try another search or tier.') : lt('Be the first to post one.')));
     list.replaceChildren(...ads.map(adCard));
-    if (s.view === 'mine') return;
     if (s.page === 0) s.pageSize = ads.length;
     const total = Number(res.data.total) || 0;
     const pages = s.pageSize ? Math.max(1, Math.ceil(total / s.pageSize)) : 1;
@@ -721,6 +820,8 @@
       b.appendChild(tagImg(e.tag));
     } else if (e.kind === 'usd' || e.kind === 'robux') {
       b.appendChild(cashTile(e.kind, e.amount));
+    } else if (e.kind === 'value') {
+      b.appendChild(askTile(e.amount));
     }
     b.addEventListener('click', onRemove);
     return b;
@@ -755,7 +856,7 @@
   }
 
   function buildPost() {
-    const st = { off: [], look: [], unit: { off: 'usd', look: 'usd' }, note: '', showAs: 'roblox', mine: null, user: undefined, sending: false };
+    const st = { off: [], look: [], unit: { off: 'usd', look: 'usd' }, note: '', showAs: 'roblox', mine: null, user: undefined, sending: false, edit: null };
     const root = el('div', 'routility-ads-post');
     const form = el('div', 'routility-ads-form-grid');
     const sides = {};
@@ -777,6 +878,18 @@
       uRbx.setAttribute('aria-label', 'Robux');
       uRbx.appendChild(robuxIcon());
       unit.append(uUsd, uRbx);
+      let uVal = null;
+      if (key === 'look') {
+        uVal = el('button', 'routility-ads-unit-btn radius-circle');
+        uVal.type = 'button';
+        uVal.setAttribute('aria-label', lt('Value'));
+        uVal.dataset.rtTip = lt('Ask for an amount of value');
+        const logo = el('img', 'routility-val-logo');
+        logo.src = chrome.runtime.getURL('assets/icons/logo.png');
+        logo.alt = '';
+        uVal.appendChild(logo);
+        unit.appendChild(uVal);
+      }
       const amount = finput(lt('{currency} amount', { currency: money.code }), { inputmode: 'decimal', max: 12 });
       const add = fbutton(lt('Add {currency}', { currency: money.code }), 'bg-action-standard content-action-standard');
       amountRow.append(unit, amount, add);
@@ -791,18 +904,35 @@
         st.unit[key] = u;
         uUsd.classList.toggle('routility-ads-unit-on', u === 'usd');
         uRbx.classList.toggle('routility-ads-unit-on', u === 'robux');
-        amount.input.placeholder = u === 'usd' ? lt('{currency} amount', { currency: money.code }) : lt('Robux amount');
+        if (uVal) uVal.classList.toggle('routility-ads-unit-on', u === 'value');
+        amount.input.value = '';
+        amount.input.inputMode = u === 'value' ? 'text' : 'decimal';
+        amount.input.placeholder = u === 'usd' ? lt('{currency} amount', { currency: money.code }) : u === 'value' ? lt('Value amount, like 570K') : lt('Robux amount');
         amount.input.setAttribute('aria-label', amount.input.placeholder);
-        add.label.textContent = u === 'usd' ? lt('Add {currency}', { currency: money.code }) : lt('Add Robux');
+        add.label.textContent = u === 'usd' ? lt('Add {currency}', { currency: money.code }) : u === 'value' ? lt('Add Value') : lt('Add Robux');
       };
       uUsd.addEventListener('click', () => setUnit('usd'));
       uRbx.addEventListener('click', () => setUnit('robux'));
+      if (uVal) uVal.addEventListener('click', () => setUnit('value'));
       setUnit('usd');
       amount.input.addEventListener('input', () => {
-        amount.input.value = amount.input.value.replace(st.unit[key] === 'usd' ? /[^\d.,]/g : /[^\d.,]/g, '');
+        amount.input.value = amount.input.value.replace(st.unit[key] === 'value' ? /[^\d.,kmb]/gi : /[^\d.,]/g, '');
       });
       const addAmount = () => {
         const u = st.unit[key];
+        if (u === 'value') {
+          const typed = amount.input.value.trim();
+          const big = /^([\d.,]+)\s*([kmb])$/i.exec(typed);
+          const value = Math.round(big ? window.RoUtilityUI.parseAmount(big[1]) * { k: 1e3, m: 1e6, b: 1e9 }[big[2].toLowerCase()] : window.RoUtilityUI.parseAmount(typed, true));
+          if (!(value > 0)) return;
+          if (value >= 1e9) return hint(lt('That’s too much value for one ad.'), true);
+          const asked = st.look.find(e => e.kind === 'value');
+          if (!asked && goods(st.look).length >= 4) return hint(lt('Looking For is full. Remove something to ask for value.'), true);
+          if (asked) asked.amount = value;
+          else st.look.push({ kind: 'value', amount: value });
+          amount.input.value = '';
+          return picks();
+        }
         const v = u === 'usd' ? Math.round(window.RoUtilityUI.fromCash(window.RoUtilityUI.parseAmount(amount.input.value)) * 100) / 100 : window.RoUtilityUI.parseAmount(amount.input.value, true);
         if (!(v > 0)) return;
         if (u === 'usd' && st.user && !st.user.discord) return hint(lt('Link your Discord on routility.io to add USD to an ad.'), true);
@@ -839,18 +969,23 @@
     postAs.hidden = true;
     const footRow = el('div', 'routility-ads-post-foot');
     const post = fbutton(lt('Post Trade Ad'), 'bg-action-emphasis content-action-emphasis');
-    const hintEl = el('span', 'text-body-small content-muted', lt('Ads stay up for 14 days and you can have 5 at once. Use a middleman if you feel unsafe.'));
-    footRow.append(post, hintEl);
+    const hintEl = el('span', 'text-body-small content-muted', lt('Ads show for 7 days, then you can repost them from My Ads. Use a middleman if you feel unsafe.'));
+    const limits = el('span', 'text-body-small content-muted routility-ads-limits');
+    limits.hidden = true;
+    const stopEdit = fbutton(lt('Cancel'), 'bg-action-standard content-action-standard', () => { root.edit(null); go('mine'); });
+    stopEdit.hidden = true;
+    footRow.append(post, stopEdit, hintEl, limits);
     notePanel.append(noteHead, note, postAs, footRow);
     root.append(form, notePanel);
 
     const DEFAULT_HINT = hintEl.textContent;
     function hint(text, alert) {
-      hintEl.textContent = text || DEFAULT_HINT;
+      hintEl.textContent = text || (st.edit ? lt('You’re editing an older ad. Reposting it counts as a post.') : DEFAULT_HINT);
       hintEl.classList.toggle('routility-ads-hint-alert', !!alert);
     }
 
     function pct() {
+      if (st.look.some(e => e.kind === 'value')) return null;
       const give = st.off.reduce((t, e) => t + entryUsd(e), 0);
       const ask = st.look.reduce((t, e) => t + entryUsd(e), 0);
       return give > 0 && ask > 0 ? Math.round(give / ask * 100) : null;
@@ -943,7 +1078,8 @@
         st.signHint = true;
         return hint(lt('Ads are posted with your routility.io account. Sign in there, then come back to this tab.'));
       }
-      post.label.textContent = st.sending ? lt('Posting') : lt('Post Trade Ad');
+      post.label.textContent = st.edit ? (st.sending ? lt('Reposting') : lt('Repost')) : st.sending ? lt('Posting') : lt('Post Trade Ad');
+      stopEdit.hidden = !st.edit;
       if (st.signHint) {
         st.signHint = false;
         st.lastError = '';
@@ -953,7 +1089,7 @@
       if (bad) hint(lt('Your offer is worth {pct}% of what you’re asking. It has to be between 50% and 200%.', { pct: p }), true);
       else if (hintEl.classList.contains('routility-ads-hint-alert') && !st.lastError) hint('');
       else if (!st.lastError && st.user.robloxId !== myId()) hint(lt('Posting as {name}, your routility.io account.', { name: st.user.name }));
-      post.disabled = st.sending || !st.off.length || !st.look.length || bad;
+      post.disabled = st.sending || !st.off.length || !st.look.length || bad || waitLeft() > 0;
     }
 
     function paint() {
@@ -985,22 +1121,26 @@
         if (e.kind === 'item') return { asset_id: e.assetId };
         if (e.kind === 'tag') return { type: 'tag', tag: e.tag };
         if (e.kind === 'usd') return { asset_id: 'usd-1', usd: e.amount };
+        if (e.kind === 'value') return { asset_id: 'value-1', value: e.amount };
         return { asset_id: 'robux-1', robux: e.amount };
       };
-      const res = await request({ type: 'tradeAdsWrite', action: 'create', body: { offering: st.off.map(wire), looking_for: st.look.map(wire), note: st.note, show_as: st.showAs } }, () => true);
+      const editing = st.edit;
+      const res = await request({ type: 'tradeAdsWrite', action: editing ? 'repost' : 'create', id: editing ? String(editing.id) : '', body: { offering: st.off.map(wire), looking_for: st.look.map(wire), note: st.note, show_as: st.showAs } }, () => true);
       st.sending = false;
+      takeLimits(res && res.data);
       if (res && res.status >= 200 && res.status < 300 && res.data && res.data.ok !== false) {
+        st.edit = null;
         st.off = [];
         st.look = [];
         st.note = '';
         note.value = '';
         noteCount.textContent = lt('optional, {count}/{max}', { count: 0, max: 400 });
         paint();
-        notice(lt('Your ad is up on Trade Ads and routility.io.'), 'success');
+        notice(editing ? lt('Your ad is showing again.') : lt('Your ad is up on Trade Ads and routility.io.'), 'success');
         return go('mine');
       }
       if (res && res.status === 401) st.user = null;
-      const msg = (res && res.data && res.data.code === 'discord_required') ? lt('Link your Discord on routility.io to add USD to an ad.') : (res && res.data && res.data.error) || (res && res.status === 429 ? lt('You can post a new ad every 15 minutes, with up to 5 up at once.') : lt('Couldn’t post your ad. Try again.'));
+      const msg = writeError(res, editing ? lt('Couldn’t repost your ad. Try again.') : lt('Couldn’t post your ad. Try again.'));
       paintPost();
       st.lastError = msg;
       hint(msg, true);
@@ -1011,11 +1151,69 @@
       paintGrid(sides.off);
       Promise.all([myCollectibles(), s.itemsJob]).then(([mine]) => {
         st.mine = mine;
+        if (st.edit && !st.edit.placed) placeOffer();
         paint();
+        if (st.missing) { st.lastError = st.missing; st.missing = ''; hint(st.lastError, true); }
       });
     }
 
-    const recheck = () => routilityMe().then(u => { st.user = u; paintPost(); });
+    function placeOffer() {
+      if (!st.mine || st.mine.failed || st.mine.hidden) return;
+      st.edit.placed = true;
+      const free = st.mine.items.filter(x => !x.onHold && !st.off.some(e => e.uaid === x.uaid));
+      let lost = 0;
+      for (const x of st.edit.offering) {
+        const same = free.filter(m => String(m.assetId) === String(x.asset_id));
+        const copy = same.find(m => x.serial != null && Number(m.serial) === Number(x.serial)) || same[0];
+        if (!copy) { lost++; continue; }
+        free.splice(free.indexOf(copy), 1);
+        if (goods(st.off).length < 4) st.off.push({ kind: 'item', assetId: copy.assetId, uaid: copy.uaid });
+      }
+      if (lost) st.missing = lt('Items you no longer have or can’t trade yet were left out.');
+    }
+
+    const cashOf = (list, robux) => {
+      const out = [];
+      for (const x of list) {
+        const id = String(x.asset_id || '');
+        if (id.startsWith('usd-') && Number(x.usd) > 0) out.push({ kind: 'usd', amount: Number(x.usd) });
+        if (id.startsWith('robux-') && Number(x.robux) > 0) out.push({ kind: 'robux', amount: Number(x.robux) });
+      }
+      if (robux > 0 && !out.some(e => e.kind === 'robux')) out.push({ kind: 'robux', amount: robux });
+      return out;
+    };
+
+    root.edit = (ad) => {
+      const offering = ad && Array.isArray(ad.offering) ? ad.offering : [];
+      const wants = ad && Array.isArray(ad.looking_for) ? ad.looking_for : [];
+      st.edit = ad ? { id: ad.id, offering: offering.filter(isItem), placed: false } : null;
+      st.off = cashOf(offering, ad ? Number(ad.offering_robux) || 0 : 0);
+      st.look = [];
+      for (const x of wants) {
+        if (st.look.length >= 4 || !x) break;
+        if (x.type === 'tag') { if (TAGS.includes(x.tag)) st.look.push({ kind: 'tag', tag: x.tag }); }
+        else if (askedValue(x) > 0) st.look.push({ kind: 'value', amount: askedValue(x) });
+        else if (isItem(x)) st.look.push({ kind: 'item', assetId: String(x.asset_id) });
+      }
+      st.look.push(...cashOf(wants, ad ? Number(ad.looking_robux) || 0 : 0));
+      st.note = ad ? String(ad.note || '').slice(0, 400) : '';
+      note.value = st.note;
+      noteCount.textContent = lt('optional, {count}/{max}', { count: st.note.length, max: 400 });
+      st.showAs = ad && ad.show_as === 'discord' ? 'discord' : 'roblox';
+      st.missing = '';
+      if (st.edit) placeOffer();
+      paint();
+      hint('');
+      if (st.missing) { st.lastError = st.missing; st.missing = ''; hint(st.lastError, true); }
+    };
+
+    root.refresh = () => paintPost();
+
+    const recheck = () => routilityMe().then(u => {
+      st.user = u;
+      paintPost();
+      if (u && !(s && s.limits)) request({ type: 'tradeAdsList', params: { mine: true } }, r => r && r.status !== 0).then(r => { if (s && r && r.status === 200) takeLimits(r.data); });
+    });
     window.addEventListener('focus', () => { if (s && s.view === 'post' && !st.user) recheck(); });
 
     root.start = () => {
@@ -3241,7 +3439,7 @@
     paintToolbar();
     const post = view === 'post';
     const mass = view === 'mass';
-    s.root.querySelector('.routility-ads-sub').textContent = post ? lt('Pick what you’re offering and what you want back.') : mass ? lt('Set up one offer and send it to everyone who has what you want.') : view === 'mine' ? lt('Your ads stay up for 14 days. You can have 5 at a time.') : lt('Live from routility.io. See what people are offering and looking for, then send them a trade.');
+    s.root.querySelector('.routility-ads-sub').textContent = post ? lt('Pick what you’re offering and what you want back.') : mass ? lt('Set up one offer and send it to everyone who has what you want.') : view === 'mine' ? lt('Your ads show for 7 days. After that you can repost them here.') : lt('Live from routility.io. See what people are offering and looking for, then send them a trade.');
     for (const n of s.root.querySelectorAll('.routility-ads-toolbar, .routility-ads-list, .routility-ads-pager, .routility-ads-count')) n.hidden = post || mass;
     if (post && !s.post) {
       s.post = buildPost();
@@ -3360,8 +3558,11 @@
     box.textContent = '';
     if (s.view === 'post' || s.total == null) return;
     if (s.view === 'mine') {
-      if (!s.total) return;
-      box.appendChild(countLine(lt('{count} of {max} ads up', { max: 5 }), formatNumber(s.total)));
+      box.appendChild(countLine(ltn(s.total, '{count} ad showing', '{count} ads showing'), formatNumber(s.total)));
+      const used = el('span', 'routility-ads-limits');
+      used.textContent = limitText();
+      used.hidden = !used.textContent;
+      box.appendChild(used);
       return;
     }
     box.appendChild(countLine(ltn(s.total, '{count} ad', '{count} ads'), formatNumber(s.total)));

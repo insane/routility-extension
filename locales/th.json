@@ -153,7 +153,6 @@
   "other": "อีก {count} บรรทัด ดาวน์โหลดไฟล์เพื่อดูทั้งหมด"
  },
  "{count} of {max}": "{count} จาก {max}",
- "{count} of {max} ads up": "ลงโฆษณาแล้ว {count} จาก {max}",
  "{count} Owners": {
   "other": "เจ้าของ {count} คน"
  },
@@ -624,7 +623,6 @@
  "Admins": "แอดมิน",
  "Ads are posted with your routility.io account. Sign in there, then come back to this tab.": "โฆษณาจะลงด้วยบัญชี routility.io ของคุณ ลงชื่อเข้าใช้ที่นั่น แล้วกลับมาที่แท็บนี้",
  "Ads reported by 3 people are hidden until staff review them.": "โฆษณาที่ถูกรายงานโดย 3 คนจะถูกซ่อนจนกว่าทีมงานจะตรวจสอบ",
- "Ads stay up for 14 days and you can have 5 at once. Use a middleman if you feel unsafe.": "โฆษณาจะแสดงอยู่ 14 วัน และคุณมีได้ 5 รายการพร้อมกัน ใช้คนกลางถ้าคุณรู้สึกไม่ปลอดภัย",
  "Age restricted": "จำกัดอายุ",
  "Alert at R$ {price}": "แจ้งเตือนที่ R$ {price}",
  "Alert price in Robux": "ราคาแจ้งเตือนเป็น Robux",
@@ -1182,12 +1180,6 @@
  "Expires {time}": "หมดอายุ {time}",
  "Expires in {n} days": {
   "other": "หมดอายุใน {n} วัน"
- },
- "Expires in {n}d": {
-  "other": "หมดอายุใน {n} วัน"
- },
- "Expires in {n}h": {
-  "other": "หมดอายุใน {n} ชม."
  },
  "Explorer": "Explorer",
  "Export": "ส่งออก",
@@ -3096,7 +3088,6 @@
  "You already reported this ad.": "คุณรายงานโฆษณานี้ไปแล้ว",
  "You are friends": "คุณเป็นเพื่อนกัน",
  "You aren’t wearing anything that can be adjusted. Hats, face, neck, shoulder, front and back accessories can be.": "คุณไม่ได้สวมอะไรที่ปรับได้ เครื่องประดับหมวก หน้า คอ ไหล่ ด้านหน้า และหลัง ปรับได้",
- "You can post a new ad every 15 minutes, with up to 5 up at once.": "คุณลงโฆษณาใหม่ได้ทุก 15 นาที และมีได้สูงสุด 5 รายการพร้อมกัน",
  "You can send up to {n} Robux right now": "ตอนนี้ส่งได้สูงสุด {n} Robux",
  "You can’t report your own post.": "คุณรายงานโพสต์ของตัวเองไม่ได้",
  "You can’t send messages with friend requests anymore. Clear the message to just add them.": "คุณส่งข้อความพร้อมคำขอเป็นเพื่อนไม่ได้อีกแล้ว ลบข้อความเพื่อเพิ่มเพื่อนโดยไม่มีข้อความ",
@@ -3124,7 +3115,6 @@
  "You have no inbound trades.": "คุณไม่มีการแลกเปลี่ยนขาเข้า",
  "You have no outbound trades.": "คุณไม่มีการแลกเปลี่ยนขาออก",
  "You have successfully bought {item}": "คุณซื้อ {item} สำเร็จแล้ว",
- "You haven’t posted anything yet. Ads stay up for 14 days, and you can have 5 at once.": "คุณยังไม่ได้โพสต์อะไรเลย โฆษณาจะแสดงอยู่ 14 วัน และคุณมีได้ 5 รายการพร้อมกัน",
  "You haven’t traded with them yet.": "คุณยังไม่เคยแลกเปลี่ยนกับคนนี้",
  "You lose {unit}": "คุณเสีย {unit}",
  "You need an age check or parental consent to send Robux. Once you send, you cannot cancel.": "คุณต้องผ่านการตรวจสอบอายุหรือได้รับความยินยอมจากผู้ปกครองจึงจะส่ง Robux ได้ เมื่อส่งแล้วจะยกเลิกไม่ได้",
@@ -3169,7 +3159,6 @@
  "Your ad is up on Trade Ads and routility.io.": "โฆษณาของคุณขึ้นแล้วบนโฆษณาแลกเปลี่ยนและ routility.io",
  "Your ad was deleted.": "ลบโฆษณาของคุณแล้ว",
  "Your ads are tied to your routility.io account. Sign in there, then come back.": "โฆษณาของคุณผูกกับบัญชี routility.io ของคุณ ลงชื่อเข้าใช้ที่นั่น แล้วกลับมา",
- "Your ads stay up for 14 days. You can have 5 at a time.": "โฆษณาของคุณจะแสดงอยู่ 14 วัน คุณมีได้ 5 รายการพร้อมกัน",
  "Your Alerts": "การแจ้งเตือนของคุณ",
  "Your Avatar": "อวาตาร์ของคุณ",
  "Your avatar, its settings and the Wearing panel stay on screen while you scroll through items.": "อวาตาร์ของคุณ การตั้งค่า และแผงที่สวมอยู่จะอยู่บนหน้าจอขณะที่คุณเลื่อนดูไอเทม",
@@ -4391,5 +4380,29 @@
   "other": "บันทึกไว้ {n} การแลกเปลี่ยน"
  },
  "Finding your trades, {n} so far": "กำลังค้นหาการแลกเปลี่ยนของคุณ พบแล้ว {n} รายการ",
- "{n} after tax": "{n} หลังหักภาษี"
+ "{n} after tax": "{n} หลังหักภาษี",
+ "Lowballs": "โลว์บอล",
+ "Takes offers below value, often for demand items": "รับข้อเสนอที่ต่ำกว่ามูลค่า มักเป็นไอเทมที่มีความต้องการ",
+ "Repost": "โพสต์อีกครั้ง",
+ "Reposting": "กำลังโพสต์อีกครั้ง",
+ "Your ad is showing again.": "โฆษณาของคุณแสดงอีกครั้งแล้ว",
+ "Couldn’t repost your ad. Try again.": "โพสต์โฆษณาอีกครั้งไม่ได้ ลองใหม่อีกครั้ง",
+ "Add Value": "เพิ่มมูลค่า",
+ "Value amount, like 570K": "มูลค่า เช่น 570K",
+ "Ask for an amount of value": "ขอเป็นจำนวนมูลค่า",
+ "Asks for {value} in value": "ขอมูลค่า {value}",
+ "That’s too much value for one ad.": "มูลค่านี้มากเกินไปสำหรับโฆษณาเดียว",
+ "Looking For is full. Remove something to ask for value.": "ช่องกำลังหาเต็มแล้ว ลบบางอย่างออกเพื่อขอมูลค่า",
+ "Next post in {time}": "โพสต์ครั้งต่อไปได้ใน {time}",
+ "{count} of {max} posts used in the last 24 hours": "ใช้ไป {count} จาก {max} โพสต์ใน 24 ชั่วโมงที่ผ่านมา",
+ "You’ve posted a lot of ads. Try again later.": "คุณลงโฆษณาไปเยอะแล้ว ลองใหม่ภายหลัง",
+ "Your ads show for 7 days. After that you can repost them here.": "โฆษณาของคุณจะแสดง 7 วัน หลังจากนั้นโพสต์อีกครั้งได้ที่นี่",
+ "You haven’t posted anything yet. Ads show for 7 days, then you can repost them.": "คุณยังไม่ได้โพสต์อะไร โฆษณาจะแสดง 7 วัน แล้วโพสต์อีกครั้งได้",
+ "Ads show for 7 days, then you can repost them from My Ads. Use a middleman if you feel unsafe.": "โฆษณาจะแสดง 7 วัน แล้วโพสต์อีกครั้งได้จากโฆษณาของฉัน ใช้คนกลางถ้าคุณรู้สึกไม่ปลอดภัย",
+ "These are over 7 days old, so nobody sees them in Browse. Repost one to show it again.": "โฆษณาเหล่านี้เก่ากว่า 7 วัน จึงไม่มีใครเห็นในหน้ารวม โพสต์อีกครั้งเพื่อให้แสดง",
+ "You’re editing an older ad. Reposting it counts as a post.": "คุณกำลังแก้ไขโฆษณาเก่า การโพสต์อีกครั้งนับเป็นหนึ่งโพสต์",
+ "Items you no longer have or can’t trade yet were left out.": "ไอเทมที่คุณไม่มีแล้วหรือยังแลกเปลี่ยนไม่ได้ถูกนำออก",
+ "{count} ads showing": {
+  "other": "{count} โฆษณากำลังแสดง"
+ }
 }

@@ -153,7 +153,6 @@
   "other": "Còn {count} dòng nữa. Tải tệp xuống để xem toàn bộ."
  },
  "{count} of {max}": "{count}/{max}",
- "{count} of {max} ads up": "{count}/{max} quảng cáo đang đăng",
  "{count} Owners": {
   "other": "{count} chủ sở hữu"
  },
@@ -624,7 +623,6 @@
  "Admins": "Admin",
  "Ads are posted with your routility.io account. Sign in there, then come back to this tab.": "Quảng cáo được đăng bằng tài khoản routility.io của bạn. Đăng nhập ở đó rồi quay lại tab này.",
  "Ads reported by 3 people are hidden until staff review them.": "Quảng cáo bị 3 người báo cáo sẽ bị ẩn cho đến khi nhân viên xem xét.",
- "Ads stay up for 14 days and you can have 5 at once. Use a middleman if you feel unsafe.": "Quảng cáo hiển thị trong 14 ngày và bạn có thể có 5 cái cùng lúc. Hãy dùng người trung gian nếu thấy không an toàn.",
  "Age restricted": "Giới hạn độ tuổi",
  "Alert at R$ {price}": "Cảnh báo ở R$ {price}",
  "Alert price in Robux": "Giá cảnh báo bằng Robux",
@@ -1182,12 +1180,6 @@
  "Expires {time}": "Hết hạn {time}",
  "Expires in {n} days": {
   "other": "Hết hạn sau {n} ngày"
- },
- "Expires in {n}d": {
-  "other": "Hết hạn sau {n} ngày"
- },
- "Expires in {n}h": {
-  "other": "Hết hạn sau {n} giờ"
  },
  "Explorer": "Explorer",
  "Export": "Xuất",
@@ -3096,7 +3088,6 @@
  "You already reported this ad.": "Bạn đã báo cáo quảng cáo này rồi.",
  "You are friends": "Hai bạn là bạn bè",
  "You aren’t wearing anything that can be adjusted. Hats, face, neck, shoulder, front and back accessories can be.": "Bạn không mặc món nào chỉnh được. Mũ và phụ kiện mặt, cổ, vai, phía trước, lưng thì chỉnh được.",
- "You can post a new ad every 15 minutes, with up to 5 up at once.": "Bạn có thể đăng quảng cáo mới mỗi 15 phút, tối đa 5 cái cùng lúc.",
  "You can send up to {n} Robux right now": "Hiện bạn có thể gửi tối đa {n} Robux",
  "You can’t report your own post.": "Bạn không thể báo cáo bài viết của chính mình.",
  "You can’t send messages with friend requests anymore. Clear the message to just add them.": "Bạn không thể gửi tin nhắn kèm lời mời kết bạn nữa. Hãy xóa tin nhắn để chỉ gửi lời mời kết bạn.",
@@ -3124,7 +3115,6 @@
  "You have no inbound trades.": "Bạn không có giao dịch đến nào.",
  "You have no outbound trades.": "Bạn không có giao dịch đi nào.",
  "You have successfully bought {item}": "Bạn đã mua thành công {item}",
- "You haven’t posted anything yet. Ads stay up for 14 days, and you can have 5 at once.": "Bạn chưa đăng gì cả. Quảng cáo hiển thị trong 14 ngày và bạn có thể có 5 cái cùng lúc.",
  "You haven’t traded with them yet.": "Bạn chưa từng giao dịch với người này.",
  "You lose {unit}": "Bạn mất {unit}",
  "You need an age check or parental consent to send Robux. Once you send, you cannot cancel.": "Bạn cần xác minh tuổi hoặc có sự đồng ý của phụ huynh để gửi Robux. Đã gửi thì không thể hủy.",
@@ -3169,7 +3159,6 @@
  "Your ad is up on Trade Ads and routility.io.": "Quảng cáo của bạn đã lên Quảng cáo giao dịch và routility.io.",
  "Your ad was deleted.": "Quảng cáo của bạn đã bị xóa.",
  "Your ads are tied to your routility.io account. Sign in there, then come back.": "Quảng cáo của bạn gắn với tài khoản routility.io. Đăng nhập ở đó rồi quay lại.",
- "Your ads stay up for 14 days. You can have 5 at a time.": "Quảng cáo của bạn hiển thị trong 14 ngày. Bạn có thể có 5 cái cùng lúc.",
  "Your Alerts": "Cảnh báo của bạn",
  "Your Avatar": "Hình đại diện của bạn",
  "Your avatar, its settings and the Wearing panel stay on screen while you scroll through items.": "Hình đại diện, cài đặt của nó và bảng Đang mặc luôn ở trên màn hình khi bạn cuộn qua vật phẩm.",
@@ -4391,5 +4380,29 @@
   "other": "Đã lưu {n} giao dịch"
  },
  "Finding your trades, {n} so far": "Đang tìm giao dịch của bạn, đến giờ có {n}",
- "{n} after tax": "{n} sau thuế"
+ "{n} after tax": "{n} sau thuế",
+ "Lowballs": "Lowball",
+ "Takes offers below value, often for demand items": "Nhận đề nghị thấp hơn giá trị, thường cho vật phẩm có nhu cầu",
+ "Repost": "Đăng lại",
+ "Reposting": "Đang đăng lại",
+ "Your ad is showing again.": "Quảng cáo của bạn đang hiển thị trở lại.",
+ "Couldn’t repost your ad. Try again.": "Không thể đăng lại quảng cáo. Hãy thử lại.",
+ "Add Value": "Thêm giá trị",
+ "Value amount, like 570K": "Giá trị, ví dụ 570K",
+ "Ask for an amount of value": "Yêu cầu một mức giá trị",
+ "Asks for {value} in value": "Yêu cầu giá trị {value}",
+ "That’s too much value for one ad.": "Giá trị này quá lớn cho một quảng cáo.",
+ "Looking For is full. Remove something to ask for value.": "Mục Đang tìm đã đầy. Bỏ bớt một thứ để yêu cầu giá trị.",
+ "Next post in {time}": "Đăng tiếp sau {time}",
+ "{count} of {max} posts used in the last 24 hours": "Đã dùng {count}/{max} lượt đăng trong 24 giờ qua",
+ "You’ve posted a lot of ads. Try again later.": "Bạn đã đăng nhiều quảng cáo. Hãy thử lại sau.",
+ "Your ads show for 7 days. After that you can repost them here.": "Quảng cáo của bạn hiển thị trong 7 ngày. Sau đó bạn có thể đăng lại tại đây.",
+ "You haven’t posted anything yet. Ads show for 7 days, then you can repost them.": "Bạn chưa đăng gì. Quảng cáo hiển thị trong 7 ngày, sau đó bạn có thể đăng lại.",
+ "Ads show for 7 days, then you can repost them from My Ads. Use a middleman if you feel unsafe.": "Quảng cáo hiển thị trong 7 ngày, sau đó bạn có thể đăng lại từ Quảng cáo của tôi. Hãy dùng người trung gian nếu thấy không an toàn.",
+ "These are over 7 days old, so nobody sees them in Browse. Repost one to show it again.": "Các quảng cáo này đã hơn 7 ngày nên không ai thấy khi duyệt. Đăng lại để hiển thị lần nữa.",
+ "You’re editing an older ad. Reposting it counts as a post.": "Bạn đang sửa một quảng cáo cũ. Đăng lại được tính là một lượt đăng.",
+ "Items you no longer have or can’t trade yet were left out.": "Đã bỏ những vật phẩm bạn không còn hoặc chưa thể giao dịch.",
+ "{count} ads showing": {
+  "other": "{count} quảng cáo đang hiển thị"
+ }
 }
