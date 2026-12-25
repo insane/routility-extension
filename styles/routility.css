@@ -19275,3 +19275,33 @@ html.routility-2020 .routility-ads-cash .routility-calc-cash-amt { font-size: 12
 :is(.routility-sb-sort, .routility-rot-field .routility-dropdown) > .dropdown-menu > li > button:is(:hover, :focus-visible) { background-color: var(--color-state-hover, rgba(127, 127, 127, 0.16)); }
 html.routility-inv-lim-on ul.menu-vertical.submenus > li.menu-option.routility-inv-lim-muted:not(:hover)::before { display: none; }
 #content .item-card .text-robux-tile.routility-inv-off { color: inherit !important; }
+
+.routility-ads-filters { display: flex; flex: 1 0 100%; flex-wrap: wrap; gap: 8px; }
+.routility-ads-filter > .routility-mass-pick-menu {
+  grid-template-columns: repeat(2, minmax(190px, 1fr));
+  grid-template-rows: auto auto;
+  column-gap: 4px;
+  width: max-content;
+  min-width: 0;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+}
+.routility-ads-filter > .routility-mass-pick-menu > .routility-mass-pick-col:nth-child(3) { grid-column: 2; grid-row: 1 / 3; }
+.routility-ads-filter-want > .routility-mass-pick-menu { grid-template-columns: repeat(3, minmax(180px, 1fr)); grid-template-rows: auto; }
+.routility-ads-filter-want > .routility-mass-pick-menu > .routility-mass-pick-col:nth-child(3) { grid-column: 3; grid-row: 1; }
+.routility-ads-filter .routility-mass-pick-col { max-height: 400px; overflow-y: auto; overscroll-behavior: contain; }
+.routility-ads-filter .routility-mass-pick-menu > .routility-mass-pick-sep { display: none; }
+.routility-mass-pick-count { margin-left: auto; padding-left: 12px; font-size: 12px; }
+.routility-ads-star-on .icon { color: #f5b800; background-color: #f5b800; }
+.routility-ads-favs { display: flex; flex-wrap: wrap; gap: 8px; }
+.routility-ads-favs[hidden] { display: none; }
+.routility-ads-fav { display: inline-flex; align-items: center; gap: 2px; max-width: 220px; padding: 4px; }
+.routility-ads-fav-who { display: inline-flex; align-items: center; gap: 8px; min-width: 0; color: inherit; text-decoration: none !important; }
+.routility-ads-fav-x { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 0; }
+.routility-lf-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+html .routility-modal.routility-lf-modal { width: min(760px, calc(100vw - 32px)); max-width: none; height: auto; min-height: 0; max-height: calc(100vh - 48px); }
+.routility-lf-modal .routility-col-body { display: flex; flex-direction: column; gap: 16px; min-height: 0; overflow-y: auto; }
+@media (max-width: 760px) {
+  .routility-ads-filter > .routility-mass-pick-menu { display: flex; flex-direction: column; max-height: 60vh; overflow-y: auto; }
+  .routility-ads-filter .routility-mass-pick-col { max-height: none; overflow: visible; }
+}

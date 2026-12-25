@@ -2454,7 +2454,6 @@
  "Search Friends": "친구 검색",
  "Search head accessories": "머리 액세서리 검색",
  "Search items by name": "이름으로 아이템 검색",
- "Search items, players or notes": "아이템, 플레이어, 메모 검색",
  "Search Requests": "요청 검색",
  "Search RoUtility settings": "RoUtility 설정 검색",
  "Search settings": "설정 검색",
@@ -2859,7 +2858,6 @@
  "Try again": "다시 시도",
  "Try Again": "다시 시도",
  "Try again. If the popup didn’t open, allow popups for roblox.com.": "다시 시도하세요. 팝업이 열리지 않았다면 roblox.com의 팝업을 허용하세요.",
- "Try another search or tier.": "다른 검색어나 등급으로 시도해 보세요.",
  "Try On": "착용해 보기",
  "Try On & Explore": "착용해 보기 및 탐색",
  "Try other words, or check the spelling.": "다른 단어로 시도하거나 철자를 확인하세요.",
@@ -4404,5 +4402,25 @@
  "Items you no longer have or can’t trade yet were left out.": "더 이상 없거나 아직 거래할 수 없는 아이템은 뺐어요.",
  "{count} ads showing": {
   "other": "광고 {count}개 표시 중"
+ },
+ "Highest Price": "높은 가격순",
+ "Particles": "파티클",
+ "Series": "시리즈",
+ "Nothing here right now": "지금은 아무것도 없어요",
+ "Asks for value": "가치를 요청함",
+ "You can have up to {n} favorites.": "즐겨찾기는 최대 {n}명까지 추가할 수 있어요.",
+ "Remove from Favorites": "즐겨찾기에서 제거",
+ "Add to Favorites": "즐겨찾기에 추가",
+ "No favorites yet": "아직 즐겨찾기가 없어요",
+ "Press the star on an ad to add who posted it. Their ads show up here.": "광고의 별을 누르면 올린 사람이 추가돼요. 그 사람의 광고가 여기에 표시돼요.",
+ "To find ads that want your items, sign in there, then come back.": "내 아이템을 원하는 광고를 찾으려면 그곳에서 로그인한 뒤 돌아오세요.",
+ "Try another search or fewer filters.": "다른 검색어를 쓰거나 필터를 줄여 보세요.",
+ "None of your favorites have an ad up right now.": "지금 광고를 올린 즐겨찾기가 없어요.",
+ "Search items, players, notes or #serial": "아이템, 플레이어, 메모, #시리얼 검색",
+ "Wants My Items": "내 아이템을 원함",
+ "What {name} wants in trades": "{name}님이 거래에서 원하는 것",
+ "A button on profiles that shows the items and tags someone picked as what they want in trades on routility.io. It only shows when they picked something.": "routility.io에서 거래로 원한다고 고른 아이템과 태그를 보여주는 프로필 버튼이에요. 고른 것이 있을 때만 표시돼요.",
+ "{n} more items on routility.io": {
+  "other": "routility.io에 아이템 {n}개 더 있음"
  }
 }

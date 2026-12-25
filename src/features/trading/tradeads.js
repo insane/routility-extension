@@ -12,14 +12,27 @@
   const CHIP_OFF = ['bg-shift-300', 'content-action-utility'];
   const TAG_NAME = { any: LT('Any'), demand: LT('Demand'), lowballs: LT('Lowballs'), rares: LT('Rares'), serials: LT('Special Serials'), rap: 'RAP', wishlist: LT('Wishlist'), robux: 'Robux', upgrade: LT('Upgrade'), downgrade: LT('Downgrade'), adds: LT('Adds'), projecteds: LT('Projecteds') };
   const TAG_TIP = { any: LT('Open to any offer'), demand: LT('Wants items with demand'), lowballs: LT('Takes offers below value, often for demand items'), rares: LT('Wants rare items'), serials: LT('Wants items with special serial numbers'), rap: LT('Wants RAP items (unvalued limiteds that trade at RAP)'), wishlist: LT('Wants items from their wishlist'), robux: LT('Wants Robux'), upgrade: LT('Wants fewer, bigger items'), downgrade: LT('Wants more, smaller items'), adds: LT('Wants adds on top'), projecteds: LT('Open to projected items') };
-  const VIEWS = [['browse', LT('Browse')], ['post', LT('Post an Ad')], ['mine', LT('My Ads')]];
+  const VIEWS = [['browse', LT('Browse')], ['favs', LT('Favorites')], ['post', LT('Post an Ad')], ['mine', LT('My Ads')]];
   const TIERS = [['all', LT('All')], ['top', LT('Top')], ['mid', LT('Mid')], ['low', LT('Low')]];
-  const SORTS = [['newest', LT('Newest')], ['rap-desc', LT('Highest RAP')], ['rap-asc', LT('Lowest RAP')]];
+  const SORTS = [['newest', LT('Newest')], ['value-desc', LT('Highest Value')], ['value-asc', LT('Lowest Value')], ['usd-desc', LT('Highest Price')], ['usd-asc', LT('Lowest Price')], ['rap-desc', LT('Highest RAP')], ['rap-asc', LT('Lowest RAP')]];
   const TAGS = ['any', 'demand', 'lowballs', 'rares', 'serials', 'rap', 'wishlist', 'robux', 'upgrade', 'downgrade', 'adds', 'projecteds'];
+  const DEMANDS = [['very_high_demand', LT('Very High')], ['high_demand', LT('High')], ['normal_demand', LT('Normal')], ['low_demand', LT('Low')], ['very_low_demand', LT('Very Low')]];
+  const OFFERS = [['rares', LT('Rares')], ['particles', LT('Particles')], ['serials', LT('Special Serials')]];
+  const WORDS = { 8: '8-Bit', bit: '', of: 'of', the: 'the', a: 'a', sfoth: 'SFOTH' };
+  const FAVS_KEY = 'routilityAdFavorites';
+  const FAVS_MAX = 200;
   const REASONS = [LT('Scam / bait trade'), LT('Fake items (doesn’t own)'), LT('Spam / advertising'), LT('Offensive content'), LT('Other')];
 
   let settings = {};
   let s = null;
+  let favorites = [];
+
+  function takeFavs(list) {
+    favorites = (Array.isArray(list) ? list : []).filter(f => f && /^\d{1,20}$/.test(f.id)).slice(0, FAVS_MAX).map(f => ({ id: f.id, name: String(f.name || ''), face: String(f.face || '') }));
+    if (!s || JSON.stringify(s.favs) === JSON.stringify(favorites)) return;
+    s.favs = favorites;
+    syncFavs();
+  }
 
   function layer() {
     const d = el('div', STATE_LAYER);
@@ -323,6 +336,148 @@
     return box;
   }
 
+  function seriesName(id) {
+    const name = id.split('_').map(w => WORDS[w] ?? w.charAt(0).toUpperCase() + w.slice(1)).filter(Boolean).join(' ');
+    return name.charAt(0).toUpperCase() + name.slice(1);
+  }
+
+  function filtered() {
+    return s.tier !== 'all' || !!s.q || s.own || Object.values(s.pick).some(x => x.size);
+  }
+
+  function clearFilters() {
+    s.tier = 'all';
+    s.q = '';
+    s.own = false;
+    for (const x of Object.values(s.pick)) x.clear();
+    clearTimeout(s.pickTimer);
+    if (s.search) s.search.input.value = '';
+    s.page = 0;
+    paintToolbar();
+    load();
+  }
+
+  function pickMenu(title, kinds, sections) {
+    const count = () => kinds.reduce((n, k) => n + s.pick[k].size, 0);
+    const item = (kind, value, label, n) => ({
+      label,
+      count: n,
+      on: () => s.pick[kind].has(value),
+      toggle: () => {
+        if (!s.pick[kind].delete(value)) s.pick[kind].add(value);
+        wrap.refresh();
+        s.page = 0;
+        clearTimeout(s.pickTimer);
+        s.pickTimer = setTimeout(load, 300);
+      },
+    });
+    const wrap = menuButton(() => title + (count() ? ': ' + formatNumber(count()) : ''), () => sections(item), () => (count() ? { label: lt('Clear'), run: () => {
+      for (const k of kinds) s.pick[k].clear();
+      s.page = 0;
+      paintToolbar();
+      load();
+    } } : null), true);
+    const refresh = wrap.refresh;
+    wrap.refresh = () => {
+      refresh();
+      wrap.btn.classList.remove(...CHIP_ON, ...CHIP_OFF);
+      wrap.btn.classList.add(...(count() ? CHIP_ON : CHIP_OFF));
+    };
+    wrap.classList.add('routility-ads-filter');
+    return wrap;
+  }
+
+  function seriesItems(kind, side, item) {
+    const have = (s.menu && s.menu.series && s.menu.series[side]) || {};
+    const ids = [...new Set([...Object.keys(have), ...s.pick[kind]])].filter(id => /^[a-z0-9_]{1,40}$/.test(id));
+    return ids.sort((a, b) => (have[b] || 0) - (have[a] || 0)).map(id => item(kind, id, seriesName(id), have[id] || 0));
+  }
+
+  function buildPicks() {
+    const n = (side, key) => (s.menu && s.menu[side] && Number.isFinite(Number(s.menu[side][key])) ? Number(s.menu[side][key]) : null);
+    const offer = pickMenu(lt('Offering'), ['offerAny', 'offerSeries'], item => [
+      { title: lt('Demand'), multi: true, items: DEMANDS.map(([k, label]) => item('offerAny', k, lt(label), n('offer', k))) },
+      { title: lt('Items'), multi: true, items: OFFERS.map(([k, label]) => item('offerAny', k, lt(label), n('offer', k))) },
+      { title: lt('Series'), multi: true, empty: lt('Nothing here right now'), items: seriesItems('offerSeries', 'offer', item) },
+    ]);
+    const want = pickMenu(lt('Looking For'), ['wantAny', 'wantTags', 'wantSeries'], item => [
+      { title: lt('Demand'), multi: true, items: DEMANDS.map(([k, label]) => item('wantAny', k, lt(label), n('want', k))) },
+      { title: lt('Tags'), multi: true, items: [...TAGS.map(k => item('wantTags', k, lt(TAG_NAME[k]))), item('wantTags', 'value', lt('Asks for value'))] },
+      { title: lt('Series'), multi: true, empty: lt('Nothing here right now'), items: seriesItems('wantSeries', 'want', item) },
+    ]);
+    want.classList.add('routility-ads-filter-want');
+    return [offer, want];
+  }
+
+  function saveFavs() {
+    chrome.storage.local.set({ [FAVS_KEY]: s.favs });
+  }
+
+  function isFav(id) {
+    return s.favs.some(f => f.id === id);
+  }
+
+  function toggleFav(who) {
+    if (isFav(who.id)) s.favs = s.favs.filter(f => f.id !== who.id);
+    else {
+      if (s.favs.length >= FAVS_MAX) return notice(lt('You can have up to {n} favorites.', { n: formatNumber(FAVS_MAX) }), 'alert');
+      s.favs = [who, ...s.favs];
+    }
+    saveFavs();
+    syncFavs();
+  }
+
+  function syncFavs() {
+    for (const b of s.root.querySelectorAll('.routility-ads-star')) b.paint();
+    paintFavs();
+  }
+
+  function starButton(who) {
+    const b = el('button', 'foundation-web-icon-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center justify-center padding-none stroke-none select-none size-1000 radius-medium bg-action-standard content-action-standard routility-ads-more routility-ads-star');
+    b.type = 'button';
+    const icon = el('span', 'icon size-500');
+    b.append(layer(), icon);
+    b.paint = () => {
+      const on = isFav(who.id);
+      icon.className = 'icon size-500 ' + (on ? 'icon-filled-star' : 'icon-regular-star');
+      b.classList.toggle('routility-ads-star-on', on);
+      b.setAttribute('aria-pressed', String(on));
+      const label = on ? lt('Remove from Favorites') : lt('Add to Favorites');
+      b.setAttribute('aria-label', label);
+      b.dataset.rtTip = label;
+    };
+    b.addEventListener('click', () => toggleFav(who));
+    b.paint();
+    return b;
+  }
+
+  function paintFavs() {
+    const box = s.root.querySelector('.routility-ads-favs');
+    if (!box) return;
+    box.hidden = s.view !== 'favs' || !s.favs.length;
+    if (box.hidden) return box.replaceChildren();
+    box.replaceChildren(...s.favs.map((f) => {
+      const row = el('span', 'routility-ads-fav bg-shift-200 radius-circle');
+      const a = el('a', 'routility-ads-fav-who');
+      a.href = `https://www.roblox.com/users/${encodeURIComponent(f.id)}/profile`;
+      const face = thumbImg(f.face, 24);
+      face.classList.add('routility-ads-face');
+      a.append(face, el('span', 'text-label-medium content-emphasis text-truncate-end', f.name));
+      const x = el('button', 'relative clip group/interactable focus-visible:outline-focus cursor-pointer stroke-none bg-none radius-circle content-muted routility-ads-fav-x');
+      x.type = 'button';
+      x.setAttribute('aria-label', lt('Remove from Favorites') + ', ' + f.name);
+      x.dataset.rtTip = lt('Remove from Favorites');
+      x.append(layer(), el('span', 'icon icon-regular-x size-400'));
+      x.addEventListener('click', () => { toggleFav(f); s.page = 0; load(); });
+      row.append(a, x);
+      return row;
+    }));
+  }
+
+  function noFavs() {
+    return empty(lt('No favorites yet'), lt('Press the star on an ad to add who posted it. Their ads show up here.'), fbutton(lt('Browse'), 'bg-action-emphasis content-action-emphasis', () => go('browse')));
+  }
+
   function adCard(ad) {
     const robloxId = String(ad.roblox_id || '');
     const mine = (robloxId && robloxId === myId()) || s.view === 'mine';
@@ -370,6 +525,7 @@
       acts.appendChild(del);
     } else {
       if (robloxId) acts.appendChild(linkButton(lt('Send Trade'), `https://www.roblox.com/users/${encodeURIComponent(robloxId)}/trade`));
+      if (/^\d+$/.test(robloxId)) acts.appendChild(starButton({ id: robloxId, name: String(ad.roblox_username || ad.poster_name || lt('Trader')).slice(0, 60), face: siteImg(ad.poster_avatar || '') }));
       const more = el('button', 'foundation-web-icon-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center justify-center padding-none stroke-none select-none size-1000 radius-medium bg-action-standard content-action-standard routility-ads-more');
       more.type = 'button';
       more.setAttribute('aria-label', lt('More'));
@@ -587,17 +743,25 @@
     s.total = null;
     s.signIn = false;
     paintCount();
+    paintFavs();
+    clearTimeout(s.pickTimer);
+    if (s.view === 'favs' && !s.favs.length) return list.replaceChildren(noFavs());
     list.replaceChildren(skeletonCard(), skeletonCard(), skeletonCard(), skeletonCard());
-    const res = await request({ type: 'tradeAdsList', params: { mine: s.view === 'mine', page: s.page, tier: s.tier, sort: s.sort, q: s.q } }, r => r && r.status !== 0);
+    const res = await request({ type: 'tradeAdsList', params: { mine: s.view === 'mine', page: s.page, tier: s.tier, sort: s.sort, q: s.q, own: s.own, players: s.view === 'favs' ? s.favs.map(f => f.id) : [], ...Object.fromEntries(Object.entries(s.pick).map(([k, v]) => [k, [...v]])) } }, r => r && r.status !== 0);
     if (!s || s.job !== job) return;
     if (s.view === 'mine' && res && (res.status === 401 || res.status === 403)) {
       s.signIn = true;
       return list.replaceChildren(empty(lt('Sign in on routility.io'), lt('Your ads are tied to your routility.io account. Sign in there, then come back.'), linkButton(lt('Open routility.io'), SITE + '/trade-ads/mine')));
     }
+    if (s.own && res && (res.status === 401 || res.status === 403)) {
+      s.signIn = true;
+      return list.replaceChildren(empty(lt('Sign in on routility.io'), lt('To find ads that want your items, sign in there, then come back.'), linkButton(lt('Open routility.io'), SITE + '/trade-ads')));
+    }
     if (!res || res.status !== 200 || !res.data || !Array.isArray(res.data.ads)) return list.replaceChildren(empty(lt('Couldn’t load trade ads'), lt('Refresh the page to try again.')));
     const ads = res.data.ads;
     if (res.data.counts && typeof res.data.counts === 'object') {
-      s.counts = res.data.counts;
+      s.counts = s.view === 'favs' ? null : res.data.counts;
+      s.menu = { offer: res.data.offer_counts, want: res.data.want_counts, series: res.data.series_counts };
       paintToolbar();
     }
     if (s.view === 'mine') {
@@ -609,7 +773,7 @@
     }
     s.total = Number(res.data.total) || ads.length;
     paintCount();
-    if (!ads.length) return list.replaceChildren(empty(lt('No trade ads found'), s.q || s.tier !== 'all' ? lt('Try another search or tier.') : lt('Be the first to post one.')));
+    if (!ads.length) return list.replaceChildren(empty(lt('No trade ads found'), filtered() ? lt('Try another search or fewer filters.') : s.view === 'favs' ? lt('None of your favorites have an ad up right now.') : lt('Be the first to post one.')));
     list.replaceChildren(...ads.map(adCard));
     if (s.page === 0) s.pageSize = ads.length;
     const total = Number(res.data.total) || 0;
@@ -1256,6 +1420,133 @@
     return new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   }
 
+  function menuButton(text, sections, footer, columns) {
+    const wrap = el('span', 'routility-mass-pick');
+    const btn = el('button', 'foundation-web-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center gap-xsmall stroke-none select-none radius-circle text-label-medium height-800 padding-x-medium bg-shift-300 content-emphasis routility-mass-pick-btn');
+    btn.type = 'button';
+    btn.setAttribute('aria-haspopup', 'menu');
+    btn.setAttribute('aria-expanded', 'false');
+    const label = el('span', null, text());
+    btn.append(layer(), label, el('span', 'icon routility-calc-icon routility-calc-icon-chevron routility-ads-sort-caret'));
+    let menu = null;
+    const outside = (e) => { if (!wrap.contains(e.target)) close(); };
+    const keys = (e) => { if (e.key === 'Escape') { close(); btn.focus(); } };
+    const close = () => {
+      if (!menu) return;
+      if (menu.unpin) menu.unpin();
+      menu.remove();
+      menu = null;
+      btn.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('mousedown', outside, true);
+      document.removeEventListener('keydown', keys, true);
+    };
+    const item = (role, on, labelText) => {
+      const it = el('button', 'relative clip group/interactable focus-visible:outline-focus foundation-web-menu-item flex items-center gap-x-medium content-default cursor-pointer stroke-none bg-none text-align-x-left width-full text-body-medium padding-x-medium padding-y-small radius-medium routility-mass-pick-item');
+      it.type = 'button';
+      it.setAttribute('role', role);
+      it.setAttribute('aria-checked', String(on));
+      const mark = el('span', role === 'menuitemcheckbox' ? 'routility-mass-pick-box' : 'routility-mass-pick-dot');
+      mark.appendChild(el('span', 'icon icon-filled-check size-400'));
+      it.append(layer(), mark, el('span', null, labelText));
+      return it;
+    };
+    btn.addEventListener('click', () => {
+      if (menu) return close();
+      document.querySelectorAll('.routility-mass-pick-menu').forEach(m => m.dispatchEvent(new Event('routility-close')));
+      menu = el('div', 'foundation-web-menu bg-surface-100 stroke-standard stroke-default shadow-transient-high radius-large padding-small routility-ads-sort-menu routility-mass-pick-menu');
+      menu.setAttribute('role', 'menu');
+      menu.addEventListener('routility-close', close);
+      if (columns) menu.classList.add('routility-mass-pick-cols');
+      (typeof sections === 'function' ? sections() : sections).forEach((sec, i) => {
+        const host = columns && sec.title ? el('div', 'routility-mass-pick-col') : menu;
+        if (host !== menu) menu.appendChild(host);
+        if (i && !columns) menu.appendChild(el('div', 'routility-mass-pick-sep'));
+        if (sec.title) host.appendChild(el('div', 'text-caption-medium content-muted routility-mass-pick-head', sec.title));
+        if (sec.empty && !sec.items.length) host.appendChild(el('div', 'text-body-small content-muted routility-mass-pick-empty', sec.empty));
+        for (const o of sec.items) {
+          if (sec.plain) {
+            const row = el('div', 'routility-mass-pick-row');
+            const it = el('button', 'relative clip group/interactable focus-visible:outline-focus foundation-web-menu-item flex items-center content-default cursor-pointer stroke-none bg-none text-align-x-left width-full text-body-medium padding-x-medium padding-y-small radius-medium routility-mass-pick-item');
+            it.type = 'button';
+            it.setAttribute('role', 'menuitem');
+            it.append(layer(), el('span', 'routility-mass-pick-name', o.label));
+            it.addEventListener('click', () => { close(); o.run(); });
+            row.appendChild(it);
+            if (o.remove) {
+              const x = el('button', 'relative clip group/interactable focus-visible:outline-focus cursor-pointer stroke-none bg-none radius-medium routility-mass-pick-remove');
+              x.type = 'button';
+              x.setAttribute('aria-label', o.removeLabel || lt('Remove'));
+              x.dataset.rtTip = o.removeLabel || lt('Remove');
+              x.append(layer(), el('span', 'icon icon-regular-x size-400'));
+              x.addEventListener('click', () => { o.remove(); row.remove(); });
+              row.appendChild(x);
+            }
+            host.appendChild(row);
+            continue;
+          }
+          if (sec.multi) {
+            const it = item('menuitemcheckbox', !!o.on(), o.label);
+            if (o.count != null) it.appendChild(el('span', 'content-muted routility-mass-pick-count', formatNumber(o.count)));
+            it.addEventListener('click', () => {
+              o.toggle();
+              it.setAttribute('aria-checked', String(!!o.on()));
+              label.textContent = text();
+            });
+            host.appendChild(it);
+          } else {
+            const on = sec.current() === o.value;
+            const it = item('menuitemradio', on, o.label);
+            it.addEventListener('click', () => { close(); if (sec.current() !== o.value) sec.pick(o.value); });
+            host.appendChild(it);
+          }
+        }
+      });
+      const foot = typeof footer === 'function' ? footer() : footer;
+      if (foot) {
+        menu.appendChild(el('div', 'routility-mass-pick-sep'));
+        const f = el('button', 'relative clip group/interactable focus-visible:outline-focus foundation-web-menu-item flex items-center content-muted cursor-pointer stroke-none bg-none text-align-x-left width-full text-body-medium padding-x-medium padding-y-small radius-medium routility-mass-pick-item', foot.label);
+        f.type = 'button';
+        f.addEventListener('click', () => { close(); foot.run(); });
+        menu.appendChild(f);
+      }
+      wrap.appendChild(menu);
+      let clip = wrap.parentElement;
+      while (clip && clip !== document.body && getComputedStyle(clip).overflowY === 'visible') clip = clip.parentElement;
+      if (clip && clip !== document.body) {
+        const box = clip.getBoundingClientRect();
+        const m = menu.getBoundingClientRect();
+        if (m.bottom > box.bottom || m.top < box.top) {
+          const b = btn.getBoundingClientRect();
+          const below = window.innerHeight - b.bottom - 12;
+          const up = m.height > below && b.top > below;
+          Object.assign(menu.style, { position: 'fixed', right: 'auto', zIndex: '1000', left: Math.max(8, Math.min(m.left, window.innerWidth - m.width - 8)) + 'px' });
+          if (up) {
+            menu.style.top = 'auto';
+            menu.style.bottom = (window.innerHeight - b.top + 4) + 'px';
+            menu.style.maxHeight = Math.max(160, b.top - 16) + 'px';
+            menu.style.overflowY = 'auto';
+          } else menu.style.top = (b.bottom + 4) + 'px';
+          const moved = (e) => { if (menu && !menu.contains(e.target)) close(); };
+          window.addEventListener('scroll', moved, true);
+          menu.unpin = () => window.removeEventListener('scroll', moved, true);
+        }
+      }
+      const room = window.innerHeight - menu.getBoundingClientRect().top - 12;
+      if (menu.scrollHeight > room) {
+        menu.style.maxHeight = Math.max(200, room) + 'px';
+        menu.style.overflowY = 'auto';
+      }
+      btn.setAttribute('aria-expanded', 'true');
+      document.addEventListener('mousedown', outside, true);
+      document.addEventListener('keydown', keys, true);
+      (menu.querySelector('[aria-checked="true"]') || menu.querySelector('button'))?.focus();
+    });
+    wrap.appendChild(btn);
+    wrap.btn = btn;
+    wrap.refresh = () => { label.textContent = text(); };
+    return wrap;
+  }
+
   function buildMass() {
     const st = { setups: [], cancel: 0, runAt: 0, off: [], look: [], source: 'owners', active: '7', max: 25, skip: { pending: true, recent: true, blocked: true, traded: false, friends: false, fresh: false }, mine: null, job: null, meta: null, allow: null, today: null, rangeFrom: '', rangeTo: '', rangeCount: '', owned: [2, OWNED.length - 1], adds: { demand: 'any', never: { projected: true }, count: 'any' }, review: false, gap: '15', skipWorth: '', ownedCustom: false, backup: [], queue: [], ask: 0, fill: '' };
     try {
@@ -1739,132 +2030,6 @@
       chips.append(...children);
       row.append(el('span', 'text-label-medium content-muted routility-mass-opt-label', label), chips);
       return row;
-    }
-
-    function menuButton(text, sections, footer, columns) {
-      const wrap = el('span', 'routility-mass-pick');
-      const btn = el('button', 'foundation-web-button relative clip group/interactable focus-visible:outline-focus cursor-pointer flex items-center gap-xsmall stroke-none select-none radius-circle text-label-medium height-800 padding-x-medium bg-shift-300 content-emphasis routility-mass-pick-btn');
-      btn.type = 'button';
-      btn.setAttribute('aria-haspopup', 'menu');
-      btn.setAttribute('aria-expanded', 'false');
-      const label = el('span', null, text());
-      btn.append(layer(), label, el('span', 'icon routility-calc-icon routility-calc-icon-chevron routility-ads-sort-caret'));
-      let menu = null;
-      const outside = (e) => { if (!wrap.contains(e.target)) close(); };
-      const keys = (e) => { if (e.key === 'Escape') { close(); btn.focus(); } };
-      const close = () => {
-        if (!menu) return;
-        if (menu.unpin) menu.unpin();
-        menu.remove();
-        menu = null;
-        btn.setAttribute('aria-expanded', 'false');
-        document.removeEventListener('mousedown', outside, true);
-        document.removeEventListener('keydown', keys, true);
-      };
-      const item = (role, on, labelText) => {
-        const it = el('button', 'relative clip group/interactable focus-visible:outline-focus foundation-web-menu-item flex items-center gap-x-medium content-default cursor-pointer stroke-none bg-none text-align-x-left width-full text-body-medium padding-x-medium padding-y-small radius-medium routility-mass-pick-item');
-        it.type = 'button';
-        it.setAttribute('role', role);
-        it.setAttribute('aria-checked', String(on));
-        const mark = el('span', role === 'menuitemcheckbox' ? 'routility-mass-pick-box' : 'routility-mass-pick-dot');
-        mark.appendChild(el('span', 'icon icon-filled-check size-400'));
-        it.append(layer(), mark, el('span', null, labelText));
-        return it;
-      };
-      btn.addEventListener('click', () => {
-        if (menu) return close();
-        document.querySelectorAll('.routility-mass-pick-menu').forEach(m => m.dispatchEvent(new Event('routility-close')));
-        menu = el('div', 'foundation-web-menu bg-surface-100 stroke-standard stroke-default shadow-transient-high radius-large padding-small routility-ads-sort-menu routility-mass-pick-menu');
-        menu.setAttribute('role', 'menu');
-        menu.addEventListener('routility-close', close);
-        if (columns) menu.classList.add('routility-mass-pick-cols');
-        (typeof sections === 'function' ? sections() : sections).forEach((sec, i) => {
-          const host = columns && sec.title ? el('div', 'routility-mass-pick-col') : menu;
-          if (host !== menu) menu.appendChild(host);
-          if (i && !columns) menu.appendChild(el('div', 'routility-mass-pick-sep'));
-          if (sec.title) host.appendChild(el('div', 'text-caption-medium content-muted routility-mass-pick-head', sec.title));
-          if (sec.empty && !sec.items.length) host.appendChild(el('div', 'text-body-small content-muted routility-mass-pick-empty', sec.empty));
-          for (const o of sec.items) {
-            if (sec.plain) {
-              const row = el('div', 'routility-mass-pick-row');
-              const it = el('button', 'relative clip group/interactable focus-visible:outline-focus foundation-web-menu-item flex items-center content-default cursor-pointer stroke-none bg-none text-align-x-left width-full text-body-medium padding-x-medium padding-y-small radius-medium routility-mass-pick-item');
-              it.type = 'button';
-              it.setAttribute('role', 'menuitem');
-              it.append(layer(), el('span', 'routility-mass-pick-name', o.label));
-              it.addEventListener('click', () => { close(); o.run(); });
-              row.appendChild(it);
-              if (o.remove) {
-                const x = el('button', 'relative clip group/interactable focus-visible:outline-focus cursor-pointer stroke-none bg-none radius-medium routility-mass-pick-remove');
-                x.type = 'button';
-                x.setAttribute('aria-label', o.removeLabel || lt('Remove'));
-                x.dataset.rtTip = o.removeLabel || lt('Remove');
-                x.append(layer(), el('span', 'icon icon-regular-x size-400'));
-                x.addEventListener('click', () => { o.remove(); row.remove(); });
-                row.appendChild(x);
-              }
-              host.appendChild(row);
-              continue;
-            }
-            if (sec.multi) {
-              const it = item('menuitemcheckbox', !!o.on(), o.label);
-              it.addEventListener('click', () => {
-                o.toggle();
-                it.setAttribute('aria-checked', String(!!o.on()));
-                label.textContent = text();
-              });
-              host.appendChild(it);
-            } else {
-              const on = sec.current() === o.value;
-              const it = item('menuitemradio', on, o.label);
-              it.addEventListener('click', () => { close(); if (sec.current() !== o.value) sec.pick(o.value); });
-              host.appendChild(it);
-            }
-          }
-        });
-        const foot = typeof footer === 'function' ? footer() : footer;
-        if (foot) {
-          menu.appendChild(el('div', 'routility-mass-pick-sep'));
-          const f = el('button', 'relative clip group/interactable focus-visible:outline-focus foundation-web-menu-item flex items-center content-muted cursor-pointer stroke-none bg-none text-align-x-left width-full text-body-medium padding-x-medium padding-y-small radius-medium routility-mass-pick-item', foot.label);
-          f.type = 'button';
-          f.addEventListener('click', () => { close(); foot.run(); });
-          menu.appendChild(f);
-        }
-        wrap.appendChild(menu);
-        let clip = wrap.parentElement;
-        while (clip && clip !== document.body && getComputedStyle(clip).overflowY === 'visible') clip = clip.parentElement;
-        if (clip && clip !== document.body) {
-          const box = clip.getBoundingClientRect();
-          const m = menu.getBoundingClientRect();
-          if (m.bottom > box.bottom || m.top < box.top) {
-            const b = btn.getBoundingClientRect();
-            const below = window.innerHeight - b.bottom - 12;
-            const up = m.height > below && b.top > below;
-            Object.assign(menu.style, { position: 'fixed', right: 'auto', zIndex: '1000', left: Math.max(8, Math.min(m.left, window.innerWidth - m.width - 8)) + 'px' });
-            if (up) {
-              menu.style.top = 'auto';
-              menu.style.bottom = (window.innerHeight - b.top + 4) + 'px';
-              menu.style.maxHeight = Math.max(160, b.top - 16) + 'px';
-              menu.style.overflowY = 'auto';
-            } else menu.style.top = (b.bottom + 4) + 'px';
-            const moved = (e) => { if (menu && !menu.contains(e.target)) close(); };
-            window.addEventListener('scroll', moved, true);
-            menu.unpin = () => window.removeEventListener('scroll', moved, true);
-          }
-        }
-        const room = window.innerHeight - menu.getBoundingClientRect().top - 12;
-        if (menu.scrollHeight > room) {
-          menu.style.maxHeight = Math.max(200, room) + 'px';
-          menu.style.overflowY = 'auto';
-        }
-        btn.setAttribute('aria-expanded', 'true');
-        document.addEventListener('mousedown', outside, true);
-        document.addEventListener('keydown', keys, true);
-        (menu.querySelector('[aria-checked="true"]') || menu.querySelector('button'))?.focus();
-      });
-      wrap.appendChild(btn);
-      wrap.btn = btn;
-      wrap.refresh = () => { label.textContent = text(); };
-      return wrap;
     }
 
     function choose(options, current, onChange) {
@@ -3440,6 +3605,7 @@
     const post = view === 'post';
     const mass = view === 'mass';
     s.root.querySelector('.routility-ads-sub').textContent = post ? lt('Pick what you’re offering and what you want back.') : mass ? lt('Set up one offer and send it to everyone who has what you want.') : view === 'mine' ? lt('Your ads show for 7 days. After that you can repost them here.') : lt('Live from routility.io. See what people are offering and looking for, then send them a trade.');
+    if (post || mass) s.root.querySelector('.routility-ads-favs').hidden = true;
     for (const n of s.root.querySelectorAll('.routility-ads-toolbar, .routility-ads-list, .routility-ads-pager, .routility-ads-count')) n.hidden = post || mass;
     if (post && !s.post) {
       s.post = buildPost();
@@ -3501,7 +3667,7 @@
   }
 
   function closeSort() {
-    document.querySelector('.routility-ads-sort-menu')?.remove();
+    document.querySelector('.routility-ads-sort > .routility-ads-sort-menu')?.remove();
     document.querySelector('.routility-ads-sort-btn')?.setAttribute('aria-expanded', 'false');
     document.removeEventListener('mousedown', sortOutside, true);
     document.removeEventListener('keydown', sortKey, true);
@@ -3566,17 +3732,10 @@
       return;
     }
     box.appendChild(countLine(ltn(s.total, '{count} ad', '{count} ads'), formatNumber(s.total)));
-    if (s.tier !== 'all' || s.q) {
+    if (filtered()) {
       const clear = el('button', 'routility-ads-clear text-body-medium content-link', lt('Clear filters'));
       clear.type = 'button';
-      clear.addEventListener('click', () => {
-        s.tier = 'all';
-        s.q = '';
-        if (s.search) s.search.input.value = '';
-        s.page = 0;
-        paintToolbar();
-        load();
-      });
+      clear.addEventListener('click', clearFilters);
       box.appendChild(clear);
     }
   }
@@ -3584,9 +3743,9 @@
   function paintToolbar() {
     const bar = s.root.querySelector('.routility-ads-toolbar');
     closeSort();
-    if (s.view !== 'browse') return bar.replaceChildren();
+    if (s.view !== 'browse' && s.view !== 'favs') return bar.replaceChildren();
     if (!s.search) {
-      s.search = finput(lt('Search items, players or notes'), { max: 50 });
+      s.search = finput(lt('Search items, players, notes or #serial'), { max: 50 });
       s.search.classList.add('routility-ads-search');
       const icon = el('span', 'grow-0 shrink-0 basis-auto icon icon-regular-magnifying-glass size-[var(--icon-size-medium)] content-muted');
       icon.setAttribute('aria-hidden', 'true');
@@ -3618,10 +3777,25 @@
     btn.append(layer(), el('span', 'content-muted', lt('Sort:')), el('span', 'content-emphasis', lt((SORTS.find(x => x[0] === s.sort) || SORTS[0])[1])), el('span', 'icon routility-calc-icon routility-calc-icon-chevron routility-ads-sort-caret'));
     btn.addEventListener('click', () => openSort(wrap, btn));
     wrap.appendChild(btn);
-    if (bar.firstElementChild === s.search) {
-      while (bar.lastElementChild !== s.search) bar.lastElementChild.remove();
-      bar.append(tiers, wrap);
-    } else bar.replaceChildren(s.search, tiers, wrap);
+    if (!s.picks) s.picks = buildPicks();
+    s.picks.forEach(p => p.refresh());
+    const own = chip(lt('Wants My Items'), s.own, () => {
+      s.own = !s.own;
+      s.page = 0;
+      paintToolbar();
+      load();
+    });
+    own.classList.add('routility-ads-own');
+    const old = bar.querySelector('.routility-ads-chips');
+    if (old && bar.firstElementChild === s.search) {
+      old.replaceWith(tiers);
+      bar.querySelector('.routility-ads-sort').replaceWith(wrap);
+      bar.querySelector('.routility-ads-own').replaceWith(own);
+      return;
+    }
+    const row = el('div', 'routility-ads-filters');
+    row.append(...s.picks, own);
+    bar.replaceChildren(s.search, tiers, wrap, row);
   }
 
   function build(mass) {
@@ -3637,7 +3811,7 @@
     const box = el('div', 'routility-ads-notice');
     box.hidden = true;
     box.setAttribute('role', 'status');
-    root.append(head, box, el('div', 'routility-ads-toolbar'), el('div', 'routility-ads-count text-body-medium content-muted'), el('div', 'routility-ads-list'), el('div', 'routility-ads-pager'));
+    root.append(head, box, el('div', 'routility-ads-toolbar'), el('div', 'routility-ads-favs'), el('div', 'routility-ads-count text-body-medium content-muted'), el('div', 'routility-ads-list'), el('div', 'routility-ads-pager'));
     if (!mass) root.appendChild(el('div', 'routility-ads-foot-note text-body-small content-muted', lt('Trade Ads come from routility.io and aren’t affiliated with Roblox. Only trade through Roblox’s own trade window.')));
     return root;
   }
@@ -3647,7 +3821,7 @@
     if (s || !(mass ? settings.massSend !== false : PATH.test(RoUtilityPath()) && settings.tradeAds !== false)) return;
     const content = document.querySelector('#content');
     if (!content) return;
-    s = { view: 'browse', tier: 'all', sort: 'newest', q: '', total: null, page: 0, pageSize: 0, counts: null, items: [], byId: new Map() };
+    s = { view: 'browse', tier: 'all', sort: 'newest', q: '', total: null, page: 0, pageSize: 0, counts: null, items: [], byId: new Map(), own: false, favs: favorites, pick: { offerAny: new Set(), offerSeries: new Set(), wantAny: new Set(), wantTags: new Set(), wantSeries: new Set() } };
     s.itemsJob = request({ type: 'calcItems' }, r => Array.isArray(r)).then(items => {
       if (!s) return;
       if (!Array.isArray(items) || !items.length) {
@@ -3658,8 +3832,8 @@
       s.byId = new Map(items.map(i => [String(i.id), i]));
     });
     window.addEventListener('focus', () => {
-      if (s.view !== 'mine' || !s.signIn) return;
-      routilityMe().then(u => { if (u && s.view === 'mine' && s.signIn) load(); });
+      if (!s.signIn) return;
+      routilityMe().then(u => { if (u && s.signIn && (s.view === 'mine' || s.own)) load(); });
     });
     pageTitle((mass ? lt('Mass Send') : lt('Trade Ads')) + ' - Roblox');
     s.root = build(mass);
@@ -3721,13 +3895,17 @@
     ensureNav();
   }
 
+  window.RoUtilityAds = { tag: t => entry({ type: 'tag', tag: t }) };
+
   if (location.hostname === 'www.roblox.com') {
-    chrome.storage.local.get('routilitySettings', (st) => {
+    chrome.storage.local.get(['routilitySettings', FAVS_KEY], (st) => {
       settings = st.routilitySettings || {};
+      takeFavs(st[FAVS_KEY]);
       startNav();
       setup();
     });
     chrome.storage.onChanged.addListener((changes, area) => {
+      if (area === 'local' && changes[FAVS_KEY]) takeFavs(changes[FAVS_KEY].newValue);
       if (area !== 'local' || !changes.routilitySettings) return;
       settings = changes.routilitySettings.newValue || {};
       ensureNav();

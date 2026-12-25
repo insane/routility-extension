@@ -2858,7 +2858,6 @@
  "Search Friends": "Search Friends",
  "Search head accessories": "Search head accessories",
  "Search items by name": "Search items by name",
- "Search items, players or notes": "Search items, players or notes",
  "Search Marketplace for “{query}”": "Search Marketplace for “{query}”",
  "Search pages, friends and settings": "Search pages, friends and settings",
  "Search People for “{query}”": "Search People for “{query}”",
@@ -3327,7 +3326,6 @@
  "Try again": "Try again",
  "Try Again": "Try Again",
  "Try again. If the popup didn’t open, allow popups for roblox.com.": "Try again. If the popup didn’t open, allow popups for roblox.com.",
- "Try another search or tier.": "Try another search or tier.",
  "Try In-Game": "Try In-Game",
  "Try On": "Try On",
  "Try On & Explore": "Try On & Explore",
@@ -4567,5 +4565,26 @@
  "{count} ads showing": {
   "one": "{count} ad showing",
   "other": "{count} ads showing"
+ },
+ "Highest Price": "Highest Price",
+ "Particles": "Particles",
+ "Series": "Series",
+ "Nothing here right now": "Nothing here right now",
+ "Asks for value": "Asks for value",
+ "You can have up to {n} favorites.": "You can have up to {n} favorites.",
+ "Remove from Favorites": "Remove from Favorites",
+ "Add to Favorites": "Add to Favorites",
+ "No favorites yet": "No favorites yet",
+ "Press the star on an ad to add who posted it. Their ads show up here.": "Press the star on an ad to add who posted it. Their ads show up here.",
+ "To find ads that want your items, sign in there, then come back.": "To find ads that want your items, sign in there, then come back.",
+ "Try another search or fewer filters.": "Try another search or fewer filters.",
+ "None of your favorites have an ad up right now.": "None of your favorites have an ad up right now.",
+ "Search items, players, notes or #serial": "Search items, players, notes or #serial",
+ "Wants My Items": "Wants My Items",
+ "What {name} wants in trades": "What {name} wants in trades",
+ "A button on profiles that shows the items and tags someone picked as what they want in trades on routility.io. It only shows when they picked something.": "A button on profiles that shows the items and tags someone picked as what they want in trades on routility.io. It only shows when they picked something.",
+ "{n} more items on routility.io": {
+  "one": "{n} more item on routility.io",
+  "other": "{n} more items on routility.io"
  }
 }

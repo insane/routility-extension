@@ -1075,6 +1075,21 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
 
+  if (msg.type === 'playerWants') {
+    const id = String(msg.id || '');
+    if (!/^\d{1,20}$/.test(id)) { sendResponse(null); return; }
+    getJson(`https://routility.io/web/looking-for/${id}`).then(d => {
+      if (!d || !Array.isArray(d.items)) return sendResponse(null);
+      const items = d.items.filter(x => x && /^\d{1,20}$/.test(String(x.id || ''))).map(x => ({
+        id: String(x.id), name: String(x.name || ''), thumb: /^https:\/\/[a-z0-9.-]+\.rbxcdn\.com\//.test(x.thumb || '') ? x.thumb : '',
+        value: Number(x.value) || 0, rap: Number(x.rap) || 0, usd: Number(x.usd) || 0,
+      }));
+      const tags = (Array.isArray(d.tags) ? d.tags : []).filter(t => typeof t === 'string' && /^[a-z0-9_-]{1,40}$/.test(t));
+      sendResponse({ items, tags, total: Number(d.total) || items.length });
+    });
+    return true;
+  }
+
   if (msg.type === 'playerDays') {
     const id = String(msg.id || '');
     if (!/^\d{1,20}$/.test(id)) { sendResponse(null); return; }
@@ -1355,11 +1370,18 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const page = Number(p.page);
     params.set('page', String(Number.isInteger(page) && page > 0 && page < 100000 ? page : 0));
     if (['top', 'mid', 'low'].includes(p.tier)) params.set('tier', p.tier);
-    if (['rap-desc', 'rap-asc'].includes(p.sort)) params.set('sort', p.sort);
+    if (/^(value|usd|rap)-(desc|asc)$/.test(p.sort)) params.set('sort', p.sort);
+    for (const [key, name] of [['offerAny', 'offer_any'], ['offerSeries', 'offer_series'], ['wantAny', 'want_any'], ['wantSeries', 'want_series'], ['wantTags', 'want_tags']]) {
+      const list = (Array.isArray(p[key]) ? p[key] : []).filter(x => /^[a-z0-9_]{1,40}$/.test(x)).slice(0, 80);
+      if (list.length) params.set(name, list.join(','));
+    }
+    const players = (Array.isArray(p.players) ? p.players : []).filter(x => /^\d{1,20}$/.test(x)).slice(0, 200);
+    if (players.length) params.set('players', players.join(','));
+    if (p.own) params.set('own', '1');
     if (/^\d{1,20}$/.test(String(p.itemId || ''))) params.set('item_id', String(p.itemId));
     const q = String(p.q || '').trim().slice(0, 50);
     if (q) params.set('q', q);
-    siteFetch('/ads/?' + params.toString()).then(sendResponse);
+    siteFetch('/ads/?' + params.toString(), p.own ? { credentials: 'include' } : {}).then(sendResponse);
     return true;
   }
 

@@ -2454,7 +2454,6 @@
  "Search Friends": "フレンドを検索",
  "Search head accessories": "頭のアクセサリーを検索",
  "Search items by name": "名前でアイテムを検索",
- "Search items, players or notes": "アイテム、プレイヤー、メモを検索",
  "Search Requests": "リクエストを検索",
  "Search RoUtility settings": "RoUtility の設定を検索",
  "Search settings": "設定を検索",
@@ -2859,7 +2858,6 @@
  "Try again": "もう一度試す",
  "Try Again": "もう一度試す",
  "Try again. If the popup didn’t open, allow popups for roblox.com.": "もう一度お試しください。ポップアップが開かない場合は roblox.com のポップアップを許可してください。",
- "Try another search or tier.": "別の検索語やランクで試してください。",
  "Try On": "試着",
  "Try On & Explore": "試着と探索",
  "Try other words, or check the spelling.": "別の言葉で試すか、つづりを確認してください。",
@@ -4404,5 +4402,25 @@
  "Items you no longer have or can’t trade yet were left out.": "もう持っていないアイテムや、まだトレードできないアイテムは外しました。",
  "{count} ads showing": {
   "other": "{count}件の広告を表示中"
+ },
+ "Highest Price": "価格が高い順",
+ "Particles": "パーティクル",
+ "Series": "シリーズ",
+ "Nothing here right now": "今は何もありません",
+ "Asks for value": "バリューを希望",
+ "You can have up to {n} favorites.": "お気に入りは{n}人まで登録できます。",
+ "Remove from Favorites": "お気に入りから削除",
+ "Add to Favorites": "お気に入りに追加",
+ "No favorites yet": "お気に入りはまだありません",
+ "Press the star on an ad to add who posted it. Their ads show up here.": "広告の星を押すと投稿者を追加できます。その人の広告がここに表示されます。",
+ "To find ads that want your items, sign in there, then come back.": "あなたのアイテムを求める広告を探すには、そちらでサインインしてから戻ってください。",
+ "Try another search or fewer filters.": "別の検索をするか、フィルターを減らしてください。",
+ "None of your favorites have an ad up right now.": "お気に入りの人の広告は今ありません。",
+ "Search items, players, notes or #serial": "アイテム、プレイヤー、メモ、#シリアルを検索",
+ "Wants My Items": "自分のアイテムを希望",
+ "What {name} wants in trades": "{name}さんがトレードで欲しいもの",
+ "A button on profiles that shows the items and tags someone picked as what they want in trades on routility.io. It only shows when they picked something.": "routility.ioでトレードの希望として選ばれたアイテムとタグを表示する、プロフィールのボタンです。何か選んでいる場合だけ表示されます。",
+ "{n} more items on routility.io": {
+  "other": "routility.ioにあと{n}個のアイテム"
  }
 }

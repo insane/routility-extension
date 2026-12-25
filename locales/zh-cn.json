@@ -2454,7 +2454,6 @@
  "Search Friends": "搜索好友",
  "Search head accessories": "搜索头部配饰",
  "Search items by name": "按名称搜索物品",
- "Search items, players or notes": "搜索物品、玩家或备注",
  "Search Requests": "搜索请求",
  "Search RoUtility settings": "搜索 RoUtility 设置",
  "Search settings": "搜索设置",
@@ -2859,7 +2858,6 @@
  "Try again": "重试",
  "Try Again": "重试",
  "Try again. If the popup didn’t open, allow popups for roblox.com.": "请重试。如果弹窗没有打开，请允许 roblox.com 的弹窗。",
- "Try another search or tier.": "试试其他搜索或等级。",
  "Try On": "试穿",
  "Try On & Explore": "试穿和探索",
  "Try other words, or check the spelling.": "试试其他关键词，或检查拼写。",
@@ -4404,5 +4402,25 @@
  "Items you no longer have or can’t trade yet were left out.": "你已不再拥有或暂时无法交易的物品未包含在内。",
  "{count} ads showing": {
   "other": "{count} 个广告显示中"
+ },
+ "Highest Price": "价格最高",
+ "Particles": "粒子效果",
+ "Series": "系列",
+ "Nothing here right now": "这里暂时没有内容",
+ "Asks for value": "想要价值",
+ "You can have up to {n} favorites.": "最多可以收藏 {n} 人。",
+ "Remove from Favorites": "取消收藏",
+ "Add to Favorites": "添加收藏",
+ "No favorites yet": "还没有收藏",
+ "Press the star on an ad to add who posted it. Their ads show up here.": "点击广告上的星星即可收藏发布者，其广告会显示在这里。",
+ "To find ads that want your items, sign in there, then come back.": "要查找想要你物品的广告，请先在那里登录，然后返回。",
+ "Try another search or fewer filters.": "试试其他搜索或减少筛选条件。",
+ "None of your favorites have an ad up right now.": "你收藏的人目前没有广告。",
+ "Search items, players, notes or #serial": "搜索物品、玩家、备注或 #编号",
+ "Wants My Items": "想要我的物品",
+ "What {name} wants in trades": "{name} 在交易中想要的",
+ "A button on profiles that shows the items and tags someone picked as what they want in trades on routility.io. It only shows when they picked something.": "个人资料上的按钮，显示对方在 routility.io 上选择的想要交易的物品和标签。仅在对方有选择时显示。",
+ "{n} more items on routility.io": {
+  "other": "routility.io 上还有 {n} 件物品"
  }
 }

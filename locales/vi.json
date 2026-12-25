@@ -2454,7 +2454,6 @@
  "Search Friends": "Tìm bạn bè",
  "Search head accessories": "Tìm phụ kiện đầu",
  "Search items by name": "Tìm vật phẩm theo tên",
- "Search items, players or notes": "Tìm vật phẩm, người chơi hoặc ghi chú",
  "Search Requests": "Tìm lời mời",
  "Search RoUtility settings": "Tìm cài đặt RoUtility",
  "Search settings": "Tìm cài đặt",
@@ -2859,7 +2858,6 @@
  "Try again": "Thử lại",
  "Try Again": "Thử lại",
  "Try again. If the popup didn’t open, allow popups for roblox.com.": "Thử lại. Nếu cửa sổ bật lên không mở, hãy cho phép cửa sổ bật lên cho roblox.com.",
- "Try another search or tier.": "Thử tìm kiếm hoặc hạng khác.",
  "Try On": "Mặc thử",
  "Try On & Explore": "Mặc thử & Khám phá",
  "Try other words, or check the spelling.": "Thử từ khác, hoặc kiểm tra chính tả.",
@@ -4404,5 +4402,25 @@
  "Items you no longer have or can’t trade yet were left out.": "Đã bỏ những vật phẩm bạn không còn hoặc chưa thể giao dịch.",
  "{count} ads showing": {
   "other": "{count} quảng cáo đang hiển thị"
+ },
+ "Highest Price": "Giá cao nhất",
+ "Particles": "Hiệu ứng hạt",
+ "Series": "Dòng vật phẩm",
+ "Nothing here right now": "Hiện chưa có gì ở đây",
+ "Asks for value": "Yêu cầu giá trị",
+ "You can have up to {n} favorites.": "Bạn có thể có tối đa {n} mục yêu thích.",
+ "Remove from Favorites": "Xóa khỏi mục yêu thích",
+ "Add to Favorites": "Thêm vào mục yêu thích",
+ "No favorites yet": "Chưa có mục yêu thích",
+ "Press the star on an ad to add who posted it. Their ads show up here.": "Nhấn ngôi sao trên tin để thêm người đăng. Tin của họ sẽ hiện ở đây.",
+ "To find ads that want your items, sign in there, then come back.": "Để tìm tin muốn vật phẩm của bạn, hãy đăng nhập ở đó rồi quay lại.",
+ "Try another search or fewer filters.": "Thử tìm kiếm khác hoặc bớt bộ lọc.",
+ "None of your favorites have an ad up right now.": "Hiện chưa có người yêu thích nào đăng tin.",
+ "Search items, players, notes or #serial": "Tìm vật phẩm, người chơi, ghi chú hoặc #serial",
+ "Wants My Items": "Muốn vật phẩm của tôi",
+ "What {name} wants in trades": "{name} muốn gì khi trao đổi",
+ "A button on profiles that shows the items and tags someone picked as what they want in trades on routility.io. It only shows when they picked something.": "Một nút trên hồ sơ hiển thị vật phẩm và thẻ mà ai đó chọn trên routility.io là thứ họ muốn khi trao đổi. Chỉ hiện khi họ đã chọn.",
+ "{n} more items on routility.io": {
+  "other": "Thêm {n} vật phẩm trên routility.io"
  }
 }

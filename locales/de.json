@@ -2587,7 +2587,6 @@
  "Search Friends": "Freunde durchsuchen",
  "Search head accessories": "Kopf-Accessoires durchsuchen",
  "Search items by name": "Items nach Name suchen",
- "Search items, players or notes": "Items, Spieler oder Notizen suchen",
  "Search Requests": "Anfragen durchsuchen",
  "Search RoUtility settings": "RoUtility-Einstellungen durchsuchen",
  "Search settings": "Einstellungen durchsuchen",
@@ -2994,7 +2993,6 @@
  "Try again": "Erneut versuchen",
  "Try Again": "Erneut versuchen",
  "Try again. If the popup didn’t open, allow popups for roblox.com.": "Versuche es erneut. Falls sich das Popup nicht geöffnet hat, erlaube Popups für roblox.com.",
- "Try another search or tier.": "Versuch eine andere Suche oder Stufe.",
  "Try On": "Anprobieren",
  "Try On & Explore": "Anprobieren & Erkunden",
  "Try other words, or check the spelling.": "Versuch andere Wörter oder prüf die Schreibweise.",
@@ -4567,5 +4565,26 @@
  "{count} ads showing": {
   "one": "{count} Anzeige aktiv",
   "other": "{count} Anzeigen aktiv"
+ },
+ "Highest Price": "Höchster Preis",
+ "Particles": "Partikel",
+ "Series": "Serie",
+ "Nothing here right now": "Hier ist gerade nichts",
+ "Asks for value": "Verlangt Value",
+ "You can have up to {n} favorites.": "Du kannst bis zu {n} Favoriten haben.",
+ "Remove from Favorites": "Aus Favoriten entfernen",
+ "Add to Favorites": "Zu Favoriten hinzufügen",
+ "No favorites yet": "Noch keine Favoriten",
+ "Press the star on an ad to add who posted it. Their ads show up here.": "Drücke bei einer Anzeige auf den Stern, um die Person hinzuzufügen. Ihre Anzeigen erscheinen dann hier.",
+ "To find ads that want your items, sign in there, then come back.": "Melde dich dort an, um Anzeigen zu finden, die deine Items suchen, und komm dann zurück.",
+ "Try another search or fewer filters.": "Versuche eine andere Suche oder weniger Filter.",
+ "None of your favorites have an ad up right now.": "Keiner deiner Favoriten hat gerade eine Anzeige.",
+ "Search items, players, notes or #serial": "Items, Spieler, Notizen oder #Seriennummer suchen",
+ "Wants My Items": "Sucht meine Items",
+ "What {name} wants in trades": "Was {name} beim Handeln sucht",
+ "A button on profiles that shows the items and tags someone picked as what they want in trades on routility.io. It only shows when they picked something.": "Eine Schaltfläche auf Profilen, die zeigt, welche Items und Tags jemand auf routility.io als Handelswunsch ausgewählt hat. Sie erscheint nur, wenn etwas ausgewählt wurde.",
+ "{n} more items on routility.io": {
+  "one": "{n} weiteres Item auf routility.io",
+  "other": "{n} weitere Items auf routility.io"
  }
 }

@@ -2454,7 +2454,6 @@
  "Search Friends": "Cari Teman",
  "Search head accessories": "Cari aksesori kepala",
  "Search items by name": "Cari item berdasarkan nama",
- "Search items, players or notes": "Cari item, pemain, atau catatan",
  "Search Requests": "Cari Permintaan",
  "Search RoUtility settings": "Cari pengaturan RoUtility",
  "Search settings": "Cari pengaturan",
@@ -2859,7 +2858,6 @@
  "Try again": "Coba lagi",
  "Try Again": "Coba Lagi",
  "Try again. If the popup didn’t open, allow popups for roblox.com.": "Coba lagi. Jika popup tidak terbuka, izinkan popup untuk roblox.com.",
- "Try another search or tier.": "Coba pencarian atau tingkat lain.",
  "Try On": "Coba",
  "Try On & Explore": "Coba & Jelajahi",
  "Try other words, or check the spelling.": "Coba kata lain, atau cek ejaannya.",
@@ -4404,5 +4402,25 @@
  "Items you no longer have or can’t trade yet were left out.": "Item yang tidak kamu miliki lagi atau belum bisa ditukar tidak disertakan.",
  "{count} ads showing": {
   "other": "{count} iklan tampil"
+ },
+ "Highest Price": "Harga Tertinggi",
+ "Particles": "Partikel",
+ "Series": "Seri",
+ "Nothing here right now": "Belum ada apa-apa di sini",
+ "Asks for value": "Meminta value",
+ "You can have up to {n} favorites.": "Kamu bisa punya hingga {n} favorit.",
+ "Remove from Favorites": "Hapus dari Favorit",
+ "Add to Favorites": "Tambah ke Favorit",
+ "No favorites yet": "Belum ada favorit",
+ "Press the star on an ad to add who posted it. Their ads show up here.": "Tekan bintang di iklan untuk menambahkan pembuatnya. Iklan mereka muncul di sini.",
+ "To find ads that want your items, sign in there, then come back.": "Untuk menemukan iklan yang mencari itemmu, masuk di sana, lalu kembali.",
+ "Try another search or fewer filters.": "Coba pencarian lain atau kurangi filter.",
+ "None of your favorites have an ad up right now.": "Belum ada favoritmu yang memasang iklan saat ini.",
+ "Search items, players, notes or #serial": "Cari item, pemain, catatan, atau #serial",
+ "Wants My Items": "Mencari Itemku",
+ "What {name} wants in trades": "Yang dicari {name} dalam trade",
+ "A button on profiles that shows the items and tags someone picked as what they want in trades on routility.io. It only shows when they picked something.": "Tombol di profil yang menampilkan item dan tag pilihan seseorang di routility.io sebagai yang mereka cari dalam trade. Hanya muncul jika mereka memilih sesuatu.",
+ "{n} more items on routility.io": {
+  "other": "{n} item lagi di routility.io"
  }
 }

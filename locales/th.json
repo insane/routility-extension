@@ -2454,7 +2454,6 @@
  "Search Friends": "ค้นหาเพื่อน",
  "Search head accessories": "ค้นหาเครื่องประดับศีรษะ",
  "Search items by name": "ค้นหาไอเทมด้วยชื่อ",
- "Search items, players or notes": "ค้นหาไอเทม ผู้เล่น หรือหมายเหตุ",
  "Search Requests": "ค้นหาคำขอ",
  "Search RoUtility settings": "ค้นหาการตั้งค่า RoUtility",
  "Search settings": "ค้นหาการตั้งค่า",
@@ -2859,7 +2858,6 @@
  "Try again": "ลองอีกครั้ง",
  "Try Again": "ลองอีกครั้ง",
  "Try again. If the popup didn’t open, allow popups for roblox.com.": "ลองอีกครั้ง หากป๊อปอัปไม่เปิดขึ้น ให้อนุญาตป๊อปอัปสำหรับ roblox.com",
- "Try another search or tier.": "ลองค้นหาอย่างอื่นหรือระดับอื่น",
  "Try On": "ลองสวม",
  "Try On & Explore": "ลองสวมและสำรวจ",
  "Try other words, or check the spelling.": "ลองคำอื่น หรือตรวจการสะกด",
@@ -4404,5 +4402,25 @@
  "Items you no longer have or can’t trade yet were left out.": "ไอเทมที่คุณไม่มีแล้วหรือยังแลกเปลี่ยนไม่ได้ถูกนำออก",
  "{count} ads showing": {
   "other": "{count} โฆษณากำลังแสดง"
+ },
+ "Highest Price": "ราคาสูงสุด",
+ "Particles": "พาร์ติเคิล",
+ "Series": "ซีรีส์",
+ "Nothing here right now": "ตอนนี้ยังไม่มีอะไรที่นี่",
+ "Asks for value": "ขอเป็นมูลค่า",
+ "You can have up to {n} favorites.": "มีรายการโปรดได้สูงสุด {n} คน",
+ "Remove from Favorites": "นำออกจากรายการโปรด",
+ "Add to Favorites": "เพิ่มในรายการโปรด",
+ "No favorites yet": "ยังไม่มีรายการโปรด",
+ "Press the star on an ad to add who posted it. Their ads show up here.": "กดดาวบนประกาศเพื่อเพิ่มคนที่โพสต์ ประกาศของเขาจะแสดงที่นี่",
+ "To find ads that want your items, sign in there, then come back.": "หากต้องการหาประกาศที่ต้องการไอเทมของคุณ ให้ลงชื่อเข้าใช้ที่นั่นแล้วกลับมา",
+ "Try another search or fewer filters.": "ลองค้นหาอย่างอื่นหรือลดตัวกรอง",
+ "None of your favorites have an ad up right now.": "ตอนนี้ยังไม่มีคนในรายการโปรดที่ลงประกาศ",
+ "Search items, players, notes or #serial": "ค้นหาไอเทม ผู้เล่น โน้ต หรือ #ซีเรียล",
+ "Wants My Items": "ต้องการไอเทมของฉัน",
+ "What {name} wants in trades": "สิ่งที่ {name} ต้องการในการเทรด",
+ "A button on profiles that shows the items and tags someone picked as what they want in trades on routility.io. It only shows when they picked something.": "ปุ่มบนโปรไฟล์ที่แสดงไอเทมและแท็กที่คนนั้นเลือกไว้บน routility.io ว่าต้องการในการเทรด จะแสดงเมื่อมีการเลือกไว้เท่านั้น",
+ "{n} more items on routility.io": {
+  "other": "อีก {n} ไอเทมบน routility.io"
  }
 }

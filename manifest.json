@@ -108,6 +108,7 @@
         "src/features/profile/window.js",
         "src/features/profile/timemachine.js",
         "src/features/profile/museum.js",
+        "src/features/profile/lookingfor.js",
         "src/features/trading/partner.js",
         "src/features/items/itemcard.js",
         "src/features/friends/today.js",
