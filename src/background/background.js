@@ -498,8 +498,6 @@ function brief(item) {
   return { usd: item.usd, rap: item.rap, value: Number(item.value) > 0 ? Number(item.value) : 0, demand: item.demand || '', trend: item.trend || '', projected: !!item.projected, rare: !!item.rare, ultra: !!item.ultra, status: item.status || '', status_label: item.status_label || '', hoarded: !!item.hoarded, hoardShare: Number(item.hoardShare) || 0 };
 }
 
-let nameIndexFor = null;
-let nameIndexMap = null;
 let bundleIndexFor = null;
 let bundleIndexMap = null;
 
@@ -509,19 +507,6 @@ function bundleIndex(items) {
   for (const item of Object.values(items)) if (item.bundleId) bundleIndexMap.set(String(item.bundleId), item);
   bundleIndexFor = items;
   return bundleIndexMap;
-}
-
-function nameIndex(items) {
-  if (nameIndexFor === items) return nameIndexMap;
-  const counts = new Map();
-  for (const item of Object.values(items)) {
-    const key = String(item.name || '').trim().toLowerCase();
-    if (!key) continue;
-    counts.set(key, counts.has(key) ? null : item);
-  }
-  nameIndexMap = new Map([...counts].filter(([, item]) => item));
-  nameIndexFor = items;
-  return nameIndexMap;
 }
 
 const ownersCache = new Map();
@@ -1009,7 +994,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
 
   if (msg.type === 'getPrices') {
-    getItems().then(items => {
+    Promise.all([getItems(), msg.bundles && msg.bundles.length ? classicFaces() : {}]).then(([items, faces]) => {
       const ids = {};
       const flags = {};
       for (const id of (msg.ids || []).slice(0, 10000)) {
@@ -1017,28 +1002,17 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         if (item && Number.isFinite(item.usd)) ids[id] = brief(item);
         else if (item && (item.projected || item.rare || item.ultra || item.hoarded || (item.status && item.status !== 'normal'))) flags[id] = brief(item);
       }
-      const names = {};
-      if (msg.names && msg.names.length) {
-        const index = nameIndex(items);
-        for (const n of msg.names.slice(0, 1000)) {
-          const match = index.get(String(n).toLowerCase());
-          if (match && Number.isFinite(match.usd)) names[n] = brief(match);
-        }
-      }
       const bundles = {};
       if (msg.bundles && msg.bundles.length) {
         const byBundle = bundleIndex(items);
-        const index = nameIndex(items);
         for (const b of msg.bundles.slice(0, 1000)) {
           const s = String(b);
-          const cut = s.indexOf(':');
-          const id = cut < 0 ? s : s.slice(0, cut);
-          const name = cut < 0 ? '' : s.slice(cut + 1);
-          const match = byBundle.get(id) || (name ? index.get(name) : null);
+          const id = s.split(':')[0];
+          const match = byBundle.get(id) || items[faces[id]];
           if (match && Number.isFinite(match.usd)) bundles[s] = brief(match);
         }
       }
-      sendResponse({ ids, names, bundles, flags, ready: Object.keys(items).length > 0 });
+      sendResponse({ ids, names: {}, bundles, flags, ready: Object.keys(items).length > 0 });
     });
     return true;
   }
