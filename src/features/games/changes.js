@@ -5,7 +5,7 @@
   const { el, onFrame, formatNumber } = window.RoUtilityUI;
   const { lt } = window.RoUtilityI18n;
   const KEY = 'routilityGameSnaps';
-  const SHOWN = 'routilityGameChange:';
+  const SHOWN = 'routilityGameChanges:';
   const MAX = 400;
   const LINES = 10;
   let on = false;
@@ -14,6 +14,8 @@
   let current = null;
 
   const universe = () => document.querySelector('#game-detail-meta-data')?.dataset.universeId || '';
+
+  const hidden = (g) => /^\s*\[\s*title unavailable\s*\]\s*$/i.test(g.name || '') || /^\s*\[\s*description unavailable\s*\]\s*$/i.test(g.description || '');
 
   function snapshot(g) {
     return {
@@ -137,10 +139,11 @@
       doing = '';
       return;
     }
+    if (hidden(g)) return;
     const now = snapshot(g);
     const st = await chrome.storage.local.get(KEY);
     const all = st[KEY] || {};
-    const old = all[id];
+    const old = all[id] && !hidden(all[id]) ? all[id] : null;
     all[id] = now;
     prune(all);
     await chrome.storage.local.set({ [KEY]: all });
