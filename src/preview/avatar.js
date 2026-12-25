@@ -895,13 +895,40 @@ function paint(color, layers, w, h) {
   c.width = w;
   c.height = h;
   const g = c.getContext('2d');
-  g.fillStyle = '#' + color.getHexString();
-  g.fillRect(0, 0, w, h);
+  if (color) {
+    g.fillStyle = '#' + color.getHexString();
+    g.fillRect(0, 0, w, h);
+  }
   for (const l of layers) if (l) g.drawImage(l, 0, 0, w, h);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
   return tex;
+}
+
+function tinted(bitmap, [r, g, b], size) {
+  if (Math.min(r, g, b) > 0.995) return bitmap;
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const x = c.getContext('2d');
+  x.drawImage(bitmap, 0, 0, size, size);
+  x.globalCompositeOperation = 'multiply';
+  x.fillStyle = `rgb(${[r, g, b].map(v => Math.round(v * 255)).join(',')})`;
+  x.fillRect(0, 0, size, size);
+  x.globalCompositeOperation = 'destination-in';
+  x.drawImage(bitmap, 0, 0, size, size);
+  return c;
+}
+
+function glow(m, mask, tint, strength) {
+  m.emissiveMap = paint(null, [mask], 512, 512);
+  m.emissiveMap.colorSpace = '';
+  m.emissive = new THREE.Color().setRGB(...tint, THREE.SRGBColorSpace);
+  m.emissiveIntensity = Math.max(0, Math.min(10, strength));
+  m.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n\ttotalEmissiveRadiance *= diffuseColor.rgb;');
+  };
+  m.customProgramCacheKey = () => 'routility-glow';
 }
 
 async function linkedImage(assetId, propNames, upright) {
@@ -1093,6 +1120,7 @@ export class AvatarScene {
       if (o.geometry && !o.userData.shared) o.geometry.dispose();
       if (o.material) {
         if (o.material.map && !o.material.map.userData?.shared) o.material.map.dispose();
+        if (o.material.emissiveMap) o.material.emissiveMap.dispose();
         o.material.dispose();
       }
     });
@@ -1227,18 +1255,28 @@ async function partMesh(inst, color) {
   const sid = special && assetIdOf((prop(special, 'MeshId') || {}).value);
   const surface = inst.children.find(c => c.className === 'SurfaceAppearance');
   const surfaceMap = surface && assetIdOf((prop(surface, 'ColorMap') || prop(surface, 'ColorMapContent') || {}).value);
-  const tex = texId || surfaceMap || (special ? assetIdOf((prop(special, 'TextureId') || {}).value) : null);
-  const [geometry, bitmap] = await Promise.all([
+  const maskId = surface && numOf(surface, 'EmissiveStrength', 1) > 0 && assetIdOf((prop(surface, 'EmissiveMaskContent') || prop(surface, 'EmissiveMask') || {}).value);
+  const tex = surfaceMap || texId || (special ? assetIdOf((prop(special, 'TextureId') || {}).value) : null);
+  const [geometry, bitmap, mask] = await Promise.all([
     inst.className === 'MeshPart' && meshId ? loadMesh(meshId) : sid ? loadMesh(sid) : null,
     tex ? loadTexture(tex, inst.className === 'MeshPart').catch(() => null) : null,
+    maskId && surfaceMap && inst.className === 'MeshPart' ? loadTexture(maskId, true).catch(() => null) : null,
   ]);
   const base = color || partColor(inst);
   const side = bitmap ? Math.min(1024, Math.max(bitmap.width || 0, bitmap.height || 0)) || 512 : 0;
-  const map = bitmap ? (inst.className === 'MeshPart' ? paint(base, [bitmap], side, side) : bitmapTexture(bitmap)) : null;
+  const clear = !!surfaceMap && inst.className === 'MeshPart' && enumOf(surface, 'AlphaMode', 0) === 1;
+  const map = bitmap ? (inst.className === 'MeshPart' ? paint(clear ? null : base, [surfaceMap ? tinted(bitmap, colorOf3(surface, 'Color', [1, 1, 1]), side) : bitmap], side, side) : bitmapTexture(bitmap)) : null;
   if (!geometry) return null;
   const tint = special && map ? vec(special, 'VertexColor') : null;
   const mesh = new THREE.Mesh(geometry, material(map ? (tint ? new THREE.Color(tint.x, tint.y, tint.z) : new THREE.Color(1, 1, 1)) : base, map));
   mesh.geometry.userData.shared = true;
+  if (map && mask) glow(mesh.material, mask, colorOf3(surface, 'EmissiveTint', [1, 1, 1]), numOf(surface, 'EmissiveStrength', 1));
+  const both = boolOf(inst, 'DoubleSided', false);
+  if (both) mesh.material.side = THREE.DoubleSide;
+  if (map && clear) {
+    mesh.material.transparent = true;
+    mesh.material.alphaTest = 0.1;
+  }
   const see = Number((prop(inst, 'Transparency') || {}).value) || 0;
   if (see >= 0.99) mesh.visible = false;
   if (see > 0) {
@@ -1246,7 +1284,7 @@ async function partMesh(inst, color) {
     mesh.material.opacity = Math.max(0.08, 1 - see);
     mesh.material.alphaTest = 0.01;
     mesh.material.depthWrite = false;
-    mesh.material.side = THREE.DoubleSide;
+    if (inst.className !== 'MeshPart') mesh.material.side = THREE.DoubleSide;
     mesh.userData.translucent = true;
   }
   const enabled = (c) => (prop(c, 'Enabled') || { value: true }).value !== false;

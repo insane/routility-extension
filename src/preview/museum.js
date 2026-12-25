@@ -34,12 +34,24 @@ async function picture(blob) {
   return t;
 }
 
+async function skin(info, signal) {
+  const text = info.mtl ? await file(info.mtl, signal).then(r => r.text()).catch(() => '') : '';
+  const line = (name) => { const m = text.match(new RegExp('^[ \\t]*' + name + '[ \\t]+(.+)$', 'm')); return m ? m[1].trim() : ''; };
+  const color = info.textures.includes(line('map_Kd')) ? line('map_Kd') : info.textures[0];
+  const see = /^transparent$/i.test(line('rbx_alphamode'));
+  const tint = line('rbx_color').split(/\s+/).map(Number);
+  const solid = Number(line('d')) || 1;
+  return { color, see: see || solid < 1, opacity: solid, tint: tint.length === 3 && tint.every(Number.isFinite) ? tint : null };
+}
+
 async function model(info, signal) {
-  const [obj, map] = await Promise.all([file(info.obj, signal).then(r => r.text()), file(info.textures[0], signal).then(r => r.blob()).then(picture)]);
+  const [obj, look] = await Promise.all([file(info.obj, signal).then(r => r.text()), skin(info, signal)]);
+  const map = await file(look.color, signal).then(r => r.blob()).then(picture);
   const mesh = new T.OBJLoader().parse(obj);
   mesh.traverse((m) => {
     if (!m.isMesh) return;
-    m.material = new T.MeshStandardMaterial({ map, roughness: 0.5, metalness: 0.05, side: T.DoubleSide, alphaTest: 0.08 });
+    m.material = new T.MeshStandardMaterial({ map, roughness: 0.5, metalness: 0.05, side: T.DoubleSide, alphaTest: 0.08, transparent: look.see, opacity: look.opacity, depthWrite: !look.see });
+    if (look.tint) m.material.color.setRGB(...look.tint, T.SRGBColorSpace);
     m.castShadow = true;
     m.receiveShadow = true;
   });
