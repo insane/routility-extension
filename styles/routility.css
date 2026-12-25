@@ -16936,9 +16936,9 @@ html:not(.routility-counters-blue) .add-friends-icon-container .foundation-web-s
 }
 
 html.routility-with-foreign-collapse :is(.left-nav nav > ul > li, .left-col-list > li).routility-nav-collapse,
-.trade-row:has(.trade-value-overview, .rovalra-trade-preview-pill) .routility-row-pills,
+.trade-row:has(.rovalra-trade-preview-pill) .routility-row-pill-rap,
 .text-date-hint:has(> span[style*="cursor"], .ropro-quick-decline, .ropro-quick-cancel) ~ .routility-row-decline,
-:is(.trades-list-detail, .trade-request-window-offers, .trade-request-window):has(.ropro-trade-detail-winloss, #winDiv, .rovalra-trade-summary) .routility-trade-diffs,
+:is(.trades-list-detail, .trade-request-window-offers, .trade-request-window):has(.rovalra-trade-summary .icon-robux-16x16) .routility-row-pill-rap,
 :has(> #roproMutualCountNode, > .rovalra-mutual-friends-pill, > button > a[href*="/friends?tab=mutuals"]) > .routility-mutual-chip,
 .ropro-card-quick-play > .routility-tile-play,
 .game-title-container:has(.roqol-playtime-meta, #playTimeText) > .routility-pt-line,
@@ -19219,6 +19219,22 @@ html.routility-2020 .routility-ads-cash .routility-calc-cash-amt { font-size: 12
   .trade-row-container:has(> .routility-row-pills) .trade-row-details .text-lead { max-width: calc(100% - 130px); }
 }
 .trade-row { container: rt-trade / inline-size; }
+.trade-row:has(.trade-value-overview, .rovalra-trade-preview-pill) .routility-row-pills { position: static; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; padding: 0 12px 12px 15px; }
+.trade-row:has(.trade-value-overview, .rovalra-trade-preview-pill) .trade-row-container:has(> .routility-row-pills) .trade-row-details .text-lead { max-width: 100%; }
+.trade-row:has(.trade-value-overview) .trade-row-details { position: relative; }
+.trade-row:has(.trade-value-overview) .trade-row-container:has(> .routility-row-pills) .trade-row-details .text-lead { max-width: calc(100% - 70px); }
+@container rt-trade (max-width: 325px) {
+  .trade-row-details:has(.rovalra-trade-preview-pill) .text-date-hint:has(+ .routility-row-decline) { display: none; }
+  .trade-row-details:has(.rovalra-trade-preview-pill) .routility-row-decline { margin-left: 0; }
+  .trade-row-details:has(.rovalra-trade-preview-pill) > :first-child { padding-right: 132px !important; }
+}
+@container rt-trade (max-width: 280px) {
+  .trade-row-details:has(.rovalra-trade-preview-pill) > :first-child { padding-right: 0 !important; }
+  .trade-row-details .rovalra-trade-summary { position: static !important; transform: none !important; margin: 6px 0 0 !important; }
+}
+html.routility-2020 .trade-row-details:has(.rovalra-trade-preview-pill) .text-date-hint:has(+ .routility-row-decline) { display: none; }
+html.routility-2020 .trade-row-details:has(.rovalra-trade-preview-pill) .routility-row-decline { margin-left: 0; }
+:is(.trades-list-detail, .trade-request-window-offers, .trade-request-window):has(.ropro-trade-detail-winloss, #winDiv) .routility-trade-diffs { margin-bottom: 36px; }
 :is(.routility-sb-sort, .routility-rot-field .routility-dropdown) { position: relative; }
 :is(.routility-sb-sort, .routility-rot-field .routility-dropdown) > .input-dropdown-btn {
   display: flex;

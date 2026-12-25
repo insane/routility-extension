@@ -322,7 +322,7 @@
     box = el('div', 'routility-injected routility-trade-diffs');
     box.dataset.key = key;
     if (show.rap && rapGive !== null && rapGet !== null && (rapGive || rapGet)) {
-      box.appendChild(pill(pillIcon('robux'), rapGive, rapGet, rap, lt('RAP: {give} vs {get}', { give: rap(rapGive), get: rap(rapGet) })));
+      box.appendChild(rapPill(rapGive, rapGet, lt('RAP: {give} vs {get}', { give: rap(rapGive), get: rap(rapGet) })));
     }
     if (show.worth && (totals[0].valued || totals[1].valued)) {
       box.appendChild(worthPill(totals[0].value, totals[1].value, lt('Value: {give} vs {get}', { give: rap(totals[0].value), get: rap(totals[1].value) })));
@@ -515,6 +515,12 @@
     return icon;
   }
 
+  function rapPill(give, get, title) {
+    const node = pill(pillIcon('robux'), give, get, formatNumber, title);
+    node.classList.add('routility-row-pill-rap');
+    return node;
+  }
+
   function worthPill(give, get, title) {
     const node = pill(pillIcon('logo'), give, get, formatNumber, title);
     node.classList.add('routility-row-pill-worth');
@@ -576,7 +582,7 @@
     const wantValue = pair.includes('value') && valued;
     const wantRap = (pair.includes('rap') || (pair.includes('value') && !valued && vis.rap)) && hasRap;
     if (wantRap) {
-      box.appendChild(markUnsure(pill(pillIcon('robux'), rapGive, rapGet, rap, lt('RAP: {give} vs {get}', { give: rap(rapGive), get: rap(rapGet) })), raps.filter(n => !n).length));
+      box.appendChild(markUnsure(rapPill(rapGive, rapGet, lt('RAP: {give} vs {get}', { give: rap(rapGive), get: rap(rapGet) })), raps.filter(n => !n).length));
     }
     if (wantValue) {
       const sum = (list, rapList) => list.reduce((s, p, i) => s + (worthOf(p) || rapList[i]), 0);
