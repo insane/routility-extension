@@ -9,11 +9,12 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 
 ## 1.8.2 (December 24, 2026)
 
-Bios and join status update on open profiles, and hover cards show bios again.
+Fake copies no longer show the real item’s value, and bios and join status update on open profiles.
 
 **Fixed**
 
 ```diff
+- Values: copies that use a limited’s name no longer show the real item’s value, on cards, in trades or in profile totals.
 - Bios: classic profiles pick up a changed bio when you come back to the tab, and hover cards show bios again.
 - Join Game: classic profiles show it within about 10 seconds of someone turning joins on, and it follows them when they switch servers.
 ```

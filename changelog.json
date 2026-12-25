@@ -9,8 +9,12 @@
     {
       "version": "1.8.2",
       "date": "2026-12-24",
-      "summary": "Bios and join status update on open profiles, and hover cards show bios again.",
+      "summary": "Fake copies no longer show the real item’s value, and bios and join status update on open profiles.",
       "changes": [
+        {
+          "type": "fixed",
+          "text": "Values: copies that use a limited’s name no longer show the real item’s value, on cards, in trades or in profile totals."
+        },
         {
           "type": "fixed",
           "text": "Bios: classic profiles pick up a changed bio when you come back to the tab, and hover cards show bios again."
