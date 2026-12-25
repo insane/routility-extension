@@ -7,6 +7,33 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.8.3 (December 25, 2026)
+
+Trade Ads get demand and series filters, a Favorites tab and more sorting. Profiles show what someone is looking for, 3D previews draw icy and glowing items correctly, and trades show our value differences next to other extensions again.
+
+**New**
+
+```diff
++ Trade Ads: filter the Offering and Looking For sides by demand, series or tags, and pick several at once.
++ Trade Ads: Wants My Items shows ads that want something you own.
++ Trade Ads: a Favorites tab. Press the star on an ad to save who posted it.
++ Looking For on profiles: see the items and tags someone wants in trades. You can turn it off in settings.
+```
+
+**Improved**
+
+```diff
++ Trade Ads: sort by highest or lowest value and price, and search a serial like #99.
+```
+
+**Fixed**
+
+```diff
+- 3D previews: tinted, glowing and see-through items, like Frostfall Valkyrie, look right in Try On and the Museum.
+- Trades: our value and price differences, and player names, show again when RoValra is on too.
+- Trades: our differences also show next to RoQoL and RoPro.
+```
+
 ## 1.8.2 (December 25, 2026)
 
 Trade Ads catch up with the site: a Lowballs tag, asking for an amount of value, and Repost. Inventory prices load right away, fake copies no longer show the real item’s value, and bios and join status update on open profiles.
