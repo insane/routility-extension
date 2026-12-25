@@ -125,7 +125,7 @@
     const p = places && places[0];
     if (!p || !p.universeId) return false;
     const uid = p.universeId;
-    const [play, favs, votes, thumbs, icon, badges, passes, game] = await Promise.all([
+    const [play, favs, votes, thumbs, icon, badges, passes, game, universe] = await Promise.all([
       getJson(`https://games.roblox.com/v1/games/multiget-playability-status?universeIds=${uid}`),
       getJson(`https://games.roblox.com/v1/games/${uid}/favorites/count`),
       getJson(`https://games.roblox.com/v1/games/votes?universeIds=${uid}`),
@@ -134,6 +134,7 @@
       getJson(`https://badges.roblox.com/v1/universes/${uid}/badges?limit=50&sortOrder=Asc`),
       getJson(`https://apis.roblox.com/game-passes/v1/universes/${uid}/game-passes?passView=Full&pageSize=50`),
       window.RoUtilityUI.gameDetails(uid),
+      getJson(`https://develop.roblox.com/v1/universes/${uid}`),
     ]);
     const b = (badges && badges.data) || [];
     const g = (passes && passes.gamePasses) || [];
@@ -157,8 +158,11 @@
     const carousel = h('div', 'game-details-carousel-container', shot || ico
       ? h('div', null, h('span', 'thumbnail-2d-container carousel-item carousel-item-active' + (shot ? '' : ' routility-ug-icon-only'), img(shot ? shot.imageUrl : ico)))
       : h('div', 'carousel-image-empty-placeholder'));
-    const group = game && game.creator && game.creator.type === 'Group' && game.creator.id ? game.creator : null;
-    const maker = group ? [group.name || p.builder || '?', `https://www.roblox.com/communities/${group.id}`] : ['@' + (p.builder || '?'), p.builderId ? `https://www.roblox.com/users/${p.builderId}/profile` : '#'];
+    const known = universe && universe.creatorTargetId ? { type: universe.creatorType, id: universe.creatorTargetId, name: universe.creatorName } : (game && game.creator) || {};
+    const makerId = known.id || p.builderId;
+    const makerName = (known.id && known.name) || p.builder || '?';
+    const group = known.type === 'Group';
+    const maker = [(group ? '' : '@') + makerName, makerId ? `https://www.roblox.com/${group ? `communities/${makerId}` : `users/${makerId}/profile`}` : '#'];
     const creator = h('div', 'game-creator', [h('span', 'text-label', lt('By')), ' ', h('a', 'text-name text-overflow', maker[0], { href: maker[1] })]);
     const playBtn = h('button', PLAY_BTN, [h('div', 'absolute inset-[0]', null, { 'aria-hidden': 'true' }), h('span', 'flex items-center min-width-0 gap-small', h('span', 'padding-y-xsmall text-truncate-end text-no-wrap', h('span', 'icon-common-play')))], { type: 'button', disabled: '', 'aria-label': lt('Play'), style: 'text-decoration: none; display: flex;' });
     const actions = h('ul', 'favorite-follow-vote-share', [
