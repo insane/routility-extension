@@ -749,6 +749,10 @@ html.routility-2017.routility-2020 .home-container.expand-max-width {
   padding: 0 24px 0 40px !important;
 }
 
+html.routility-2017.routility-2020.routility-ad-room .home-container.expand-max-width {
+  padding-right: 196px !important;
+}
+
 html.routility-2017.routility-2020 .catalog-revamp {
   max-width: none !important;
   margin: 0 !important;

@@ -8,7 +8,9 @@
   const WIDE_PAGES = /^\/(charts|games|discover|catalog|bundles|communities|groups)(\/|$)/i;
   const TALL_PAGES = /^\/(home|charts|games|discover|catalog|bundles|communities|groups)(\/|$)/i;
   const TALL_ROOM = 184;
+  const HOME = /^\/home\/?$/i;
   let on = false;
+  let wide2020 = false;
   let picked = null;
 
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -64,7 +66,12 @@
     if (box.style.left !== left + 'px') box.style.left = left + 'px';
   }
 
+  function makeRoom() {
+    document.documentElement.classList.toggle('routility-ad-room', on && wide2020 && HOME.test(RoUtilityPath()) && document.documentElement.clientWidth >= 1290);
+  }
+
   function run() {
+    makeRoom();
     if (!on && !document.querySelector('.routility-old-ad')) return;
     picked ||= { wide: pick(BANNERS), tall: pick(TALL) };
     const content = document.querySelector('.container-main #content, .container-main > .content');
@@ -83,6 +90,8 @@
 
   const apply = (s) => {
     on = (s.classicSite === true || s.classicSite2020 === true) && s.oldAds === true;
+    wide2020 = s.classicSite2020 === true;
+    makeRoom();
     tick();
   };
 
