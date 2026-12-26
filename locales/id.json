@@ -317,7 +317,7 @@
   "other": "{n} teman bersama"
  },
  "{n} of {max}": "{n} dari {max}",
- "{n} of {max} communities joined": "{n} dari {max} komunitas diikuti",
+ "{n} of {max} joined": "{n} dari {max} diikuti",
  "{n} of {max} people max": "Maks. {n} dari {max} orang",
  "{n} of {total} owned": "{n} dari {total} dimiliki",
  "{n} off sale": {
@@ -650,7 +650,6 @@
  "Also changed Online Status to {value} so those people can join you.": "Status Online juga diubah ke {value} agar orang-orang itu bisa bergabung.",
  "Also in {names}.": "Juga ada di {names}.",
  "Always first": "Selalu pertama",
- "Amazing": "Luar Biasa",
  "Amount": "Jumlah",
  "Amount (R$)": "Jumlah (R$)",
  "Amount of Robux": "Jumlah Robux",
@@ -1421,7 +1420,7 @@
  "How much more one side is worth, in %, next to the differences and the verdict.": "Seberapa besar nilai satu sisi lebih tinggi, dalam %, di sebelah selisih dan hasilnya.",
  "How much more than the other side your offer has to be worth before the warning shows.": "Seberapa besar nilai tawaranmu harus melebihi sisi lain sebelum peringatan muncul.",
  "How much room rows and posts get.": "Seberapa lega ruang untuk baris dan postingan.",
- "How much traders want it, like High or Terrible.": "Seberapa diminati trader, seperti Tinggi atau Buruk Sekali.",
+ "How much traders want it, like High or Very Low.": "Seberapa diminati trader, seperti Tinggi atau Sangat Rendah.",
  "How the item browser is sorted when you open the calculator.": "Bagaimana penjelajah item diurutkan saat kamu membuka kalkulator.",
  "How the open tab looks in the Settings menu: a highlight with a colored bar on the left like Roblox, or just the highlight.": "Tampilan tab yang terbuka di menu Pengaturan: sorotan dengan garis berwarna di kiri seperti Roblox, atau hanya sorotannya.",
  "How the Value, RAP and Price pills look on profiles, inventories and trades.": "Tampilan pil Nilai, RAP, dan Harga di profil, inventaris, dan trade.",
@@ -2664,7 +2663,6 @@
  "Terminated": "Diblokir Permanen",
  "Terminated, @{name}": "Diblokir Permanen, @{name}",
  "Terminated Players": "Pemain yang Diblokir Permanen",
- "Terrible": "Buruk Sekali",
  "Test Notification": "Notifikasi Tes",
  "Test Run": "Uji Coba",
  "Test run: {sent} people would get this trade, {skipped} skipped. Nothing was sent.": {
@@ -3667,7 +3665,7 @@
  "Any demand": "Permintaan apa pun",
  "Normal demand or better": "Permintaan normal atau lebih baik",
  "High demand or better": "Permintaan tinggi atau lebih baik",
- "Amazing demand": "Permintaan luar biasa",
+ "Very High demand": "Permintaan sangat tinggi",
  "Unvalued (RAP) items": "Item tanpa nilai (RAP)",
  "Faces": "Wajah",
  "Dropping or unstable items": "Item yang turun atau tidak stabil",

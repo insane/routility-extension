@@ -14,7 +14,7 @@
     ['rap-desc', LT('RAP (High)')], ['rap-asc', LT('RAP (Low)')],
     ['name-asc', LT('Name (A-Z)')],
   ];
-  const DEMANDS = [LT('Amazing'), LT('High'), LT('Normal'), LT('Low'), LT('Terrible')];
+  const DEMANDS = [LT('Very High'), LT('High'), LT('Normal'), LT('Low'), LT('Very Low')];
   const SIDES = { give: LT('You give'), get: LT('You receive') };
   const LAST_KEY = 'routilityCalcLast';
   const SHOT_KEY = 'routilityCalcShot';
@@ -483,7 +483,7 @@
     const used = new Set([...filled('give'), ...filled('get')].filter(e => e.kind === 'item').map(e => e.id));
     const picks = s.items
       .filter(i => i.usd > 0 && !used.has(i.id) && i.usd >= target * 0.75 && i.usd <= target * 1.25)
-      .map(i => [Math.abs(i.usd - target) / target - (i.demand === 'Amazing' || i.demand === 'High' ? 0.05 : 0), i])
+      .map(i => [Math.abs(i.usd - target) / target - (i.demand === 'Very High' || i.demand === 'High' ? 0.05 : 0), i])
       .sort((a, b) => a[0] - b[0])
       .slice(0, 6)
       .map(([, i]) => i);

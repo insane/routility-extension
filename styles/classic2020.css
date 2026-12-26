@@ -691,7 +691,7 @@ html.routility-2017.routility-2020 #avatar-web-app .item-card .item-card-equippe
   mask: none !important;
 }
 
-html.routility-2017.routility-2020 #chat-container section.react-chat-top-radius:not(.routility-bot-pane) > div.react-chat-top-radius {
+html.routility-2017.routility-2020 .react-chat-root:not(#routility-a) section.react-chat-top-radius:not(.routility-bot-pane) > div.react-chat-top-radius {
   border-radius: 8px 8px 0 0 !important;
   background-color: #191b1d !important;
 }
@@ -835,4 +835,88 @@ html.routility-2017.routility-2020 .item-details-info-content .item-info-row-con
 
 html.routility-2017.routility-2020 .current-items .routility-inv-lim-card .item-card-price .text-robux-tile {
   font-size: 14px !important;
+}
+
+html.routility-2017.routility-2020 .catalog-search-options-top-bar {
+  align-items: flex-start !important;
+}
+
+html.routility-2017.routility-2020 .catalog-search-options-filters {
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+
+html.routility-2017.routility-2020 .catalog-search-options-top-bar button.filter-select {
+  padding-inline: 9px !important;
+}
+
+html.routility-2017.routility-2020 .trade-filter-chips-scroll {
+  gap: 5px !important;
+}
+
+html.routility-2017.routility-2020 .trade-filter-chips-scroll > button {
+  padding-inline: 9px !important;
+}
+
+html.routility-2017.routility-2020 .avatar-card-caption .routility-since-label {
+  margin-right: -40px;
+  font-size: 11px;
+  white-space: normal;
+}
+
+html.routility-2017.routility-2020 .private-message-action-buttons {
+  gap: 6px !important;
+}
+
+html.routility-2017.routility-2020 .private-message-action-buttons button {
+  padding-inline: 8px !important;
+  font-size: 13px !important;
+}
+
+@media (min-width: 768px) {
+  html.routility-2017.routility-2020 .catalog-revamp ul.item-cards-stackable.organic-items-wrapper {
+    grid-template-columns: repeat(auto-fill, minmax(161px, 1fr)) !important;
+  }
+
+  html.routility-2017.routility-2020 .catalog-revamp ul.item-cards-stackable.organic-items-wrapper > .catalog-item-container,
+  html.routility-2017.routility-2020 .catalog-revamp ul.item-cards-stackable.organic-items-wrapper .item-card-container {
+    width: 100% !important;
+  }
+
+  html.routility-2017.routility-2020 .catalog-revamp ul.item-cards-stackable.organic-items-wrapper :is(.item-card-link, .item-card-thumb-container, .item-card-thumb-container-inner) {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1;
+  }
+
+  html.routility-2017.routility-2020 .catalog-revamp ul.item-cards-stackable.organic-items-wrapper .item-card-link {
+    aspect-ratio: auto;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  html.routility-2017.routility-2020 .catalog-header .search-bars > div:not(.heading-container) {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    margin-left: 16px;
+  }
+
+  html.routility-2017.routility-2020 .catalog-header .search-container,
+  html.routility-2017.routility-2020 .catalog-header .search-container > .input-group {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  html.routility-2017.routility-2020 .catalog-header #search-bar-container {
+    flex: 1 1 0 !important;
+    margin-right: 12px;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+
+  html.routility-2017.routility-2020 .catalog-header #search-bar-container :is(div, form, input) {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
 }

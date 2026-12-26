@@ -317,7 +317,7 @@
   "other": "เพื่อนร่วมกัน {n} คน"
  },
  "{n} of {max}": "{n} จาก {max}",
- "{n} of {max} communities joined": "เข้าร่วม {n} จาก {max} คอมมูนิตี้",
+ "{n} of {max} joined": "เข้าร่วม {n} จาก {max}",
  "{n} of {max} people max": "{n} จากสูงสุด {max} คน",
  "{n} of {total} owned": "มี {n} จาก {total}",
  "{n} off sale": {
@@ -650,7 +650,6 @@
  "Also changed Online Status to {value} so those people can join you.": "เปลี่ยนสถานะออนไลน์เป็น {value} ด้วย เพื่อให้คนเหล่านั้นเข้าร่วมได้",
  "Also in {names}.": "มีใน {names} ด้วย",
  "Always first": "อยู่ก่อนเสมอ",
- "Amazing": "ยอดเยี่ยม",
  "Amount": "จำนวนเงิน",
  "Amount (R$)": "จำนวน (R$)",
  "Amount of Robux": "จำนวน Robux",
@@ -1421,7 +1420,7 @@
  "How much more one side is worth, in %, next to the differences and the verdict.": "ฝั่งหนึ่งมีมูลค่ามากกว่าเท่าไรเป็น % ข้างส่วนต่างและผลตัดสิน",
  "How much more than the other side your offer has to be worth before the warning shows.": "ข้อเสนอของคุณต้องมีมูลค่ามากกว่าอีกฝั่งเท่าไรก่อนที่คำเตือนจะแสดง",
  "How much room rows and posts get.": "แถวและโพสต์มีพื้นที่มากแค่ไหน",
- "How much traders want it, like High or Terrible.": "เทรดเดอร์อยากได้แค่ไหน เช่น สูง หรือ แย่มาก",
+ "How much traders want it, like High or Very Low.": "เทรดเดอร์อยากได้แค่ไหน เช่น สูง หรือ ต่ำมาก",
  "How the item browser is sorted when you open the calculator.": "การเรียงลำดับของตัวเรียกดูไอเทมเมื่อคุณเปิดเครื่องคำนวณ",
  "How the open tab looks in the Settings menu: a highlight with a colored bar on the left like Roblox, or just the highlight.": "ลักษณะของแท็บที่เปิดอยู่ในเมนูการตั้งค่า: ไฮไลต์พร้อมแถบสีทางซ้ายแบบ Roblox หรือมีแค่ไฮไลต์",
  "How the Value, RAP and Price pills look on profiles, inventories and trades.": "หน้าตาของป้ายมูลค่า RAP และราคา บนโปรไฟล์ คลังไอเทม และการเทรด",
@@ -2664,7 +2663,6 @@
  "Terminated": "ถูกระงับ",
  "Terminated, @{name}": "ถูกระงับ, @{name}",
  "Terminated Players": "ผู้เล่นที่ถูกระงับ",
- "Terrible": "แย่มาก",
  "Test Notification": "ทดสอบการแจ้งเตือน",
  "Test Run": "ทดลองรัน",
  "Test run: {sent} people would get this trade, {skipped} skipped. Nothing was sent.": {
@@ -3667,7 +3665,7 @@
  "Any demand": "ความต้องการใดก็ได้",
  "Normal demand or better": "ความต้องการปกติขึ้นไป",
  "High demand or better": "ความต้องการสูงขึ้นไป",
- "Amazing demand": "ความต้องการสูงมาก",
+ "Very High demand": "ความต้องการสูงมาก",
  "Unvalued (RAP) items": "ไอเทมไม่มีมูลค่า (RAP)",
  "Faces": "ใบหน้า",
  "Dropping or unstable items": "ไอเทมที่ราคาลดหรือไม่คงที่",

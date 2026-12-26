@@ -357,7 +357,7 @@
     if (!d || !(d.groupLimit > 0) || !Number.isFinite(d.currentGroupCount) || !head.isConnected || document.querySelector('.routility-cm-count')) return;
     const bar = head.parentElement;
     if (!bar || bar.parentElement.querySelector(':scope > .routility-cm-count')) return;
-    bar.after(el('div', 'text-caption-medium content-muted routility-injected routility-cm-count', lt('{n} of {max} communities joined', { n: formatNumber(d.currentGroupCount), max: formatNumber(d.groupLimit) })));
+    bar.after(el('div', 'text-caption-medium content-muted routility-injected routility-cm-count', lt('{n} of {max} joined', { n: formatNumber(d.currentGroupCount), max: formatNumber(d.groupLimit) })));
   }
 
   function sidebar() {

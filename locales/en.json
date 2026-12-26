@@ -380,7 +380,7 @@
   "other": "{n} mutual friends"
  },
  "{n} of {max}": "{n} of {max}",
- "{n} of {max} communities joined": "{n} of {max} communities joined",
+ "{n} of {max} joined": "{n} of {max} joined",
  "{n} of {max} people max": "{n} of {max} people max",
  "{n} of {total} owned": "{n} of {total} owned",
  "{n} off sale": {
@@ -820,7 +820,6 @@
  "Also changed Online Status to {value} so those people can join you.": "Also changed Online Status to {value} so those people can join you.",
  "Also in {names}.": "Also in {names}.",
  "Always first": "Always first",
- "Amazing": "Amazing",
  "Amount": "Amount",
  "Amount (R$)": "Amount (R$)",
  "Amount of Robux": "Amount of Robux",
@@ -1677,7 +1676,7 @@
  "How much more one side is worth, in %, next to the differences and the verdict.": "How much more one side is worth, in %, next to the differences and the verdict.",
  "How much more than the other side your offer has to be worth before the warning shows.": "How much more than the other side your offer has to be worth before the warning shows.",
  "How much room rows and posts get.": "How much room rows and posts get.",
- "How much traders want it, like High or Terrible.": "How much traders want it, like High or Terrible.",
+ "How much traders want it, like High or Very Low.": "How much traders want it, like High or Very Low.",
  "How the item browser is sorted when you open the calculator.": "How the item browser is sorted when you open the calculator.",
  "How the open tab looks in the Settings menu: a highlight with a colored bar on the left like Roblox, or just the highlight.": "How the open tab looks in the Settings menu: a highlight with a colored bar on the left like Roblox, or just the highlight.",
  "How the Value, RAP and Price pills look on profiles, inventories and trades.": "How the Value, RAP and Price pills look on profiles, inventories and trades.",
@@ -3089,7 +3088,6 @@
  "Terminated": "Terminated",
  "Terminated Players": "Terminated Players",
  "Terminated, @{name}": "Terminated, @{name}",
- "Terrible": "Terrible",
  "Test Notification": "Test Notification",
  "Test Run": "Test Run",
  "Test run: {sent} people would get this trade, {skipped} skipped. Nothing was sent.": {
@@ -3820,7 +3818,7 @@
  "Any demand": "Any demand",
  "Normal demand or better": "Normal demand or better",
  "High demand or better": "High demand or better",
- "Amazing demand": "Amazing demand",
+ "Very High demand": "Very High demand",
  "Unvalued (RAP) items": "Unvalued (RAP) items",
  "Faces": "Faces",
  "Dropping or unstable items": "Dropping or unstable items",

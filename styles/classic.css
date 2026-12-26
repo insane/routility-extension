@@ -2610,3 +2610,7 @@ html.routility-classic-on:not(.routility-with-btr-profile) #content:has(> .routi
 .routility-columns-wait > .routility-column-right {
   visibility: hidden;
 }
+
+.routility-classic .section-content:not(.routility-columns-about):has(> .profile-about-footer:only-child > span:only-child:empty) {
+  display: none !important;
+}

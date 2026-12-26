@@ -1494,7 +1494,7 @@
         { title: LT('Item Page Values'), rows: [
           { key: 'itemPrices', title: LT('Price Box on Limited Pages'), desc: LT('Values from routility.io on limited item pages. Pick the lines you want below.') },
           { key: 'itemUsd', parent: 'itemPrices', title: LT('Price in Your Currency'), desc: LT('What the item is worth in your currency, next to its Robux price. Hover it for the RoUtility Value when the item has one.') },
-          { key: 'itemDemand', parent: 'itemPrices', title: LT('Demand'), desc: LT('How much traders want it, like High or Terrible.') },
+          { key: 'itemDemand', parent: 'itemPrices', title: LT('Demand'), desc: LT('How much traders want it, like High or Very Low.') },
           { key: 'itemCopies', parent: 'itemPrices', title: LT('Copies'), desc: LT('How many copies of it exist.') },
           { key: 'itemHoardStats', parent: 'itemPrices', title: LT('Premium Copies & Hoarded'), desc: LT('How many copies Premium members hold, and how much of the item is hoarded.') },
           { key: 'itemMarketStats', parent: 'itemPrices', title: LT('Market Cap, Existing & Sentiment'), desc: LT('More rows from routility.io: what all copies are worth together, how many copies still exist, the value team’s sentiment on rares and their notes on the value.') },

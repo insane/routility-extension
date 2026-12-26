@@ -317,7 +317,7 @@
   "other": "함께 아는 친구 {n}명"
  },
  "{n} of {max}": "{n} / {max}",
- "{n} of {max} communities joined": "{max}개 중 {n}개 커뮤니티 가입",
+ "{n} of {max} joined": "{max}개 중 {n}개 가입",
  "{n} of {max} people max": "{n} / 최대 {max}명",
  "{n} of {total} owned": "{total}개 중 {n}개 보유",
  "{n} off sale": {
@@ -650,7 +650,6 @@
  "Also changed Online Status to {value} so those people can join you.": "그 사람들이 참여할 수 있게 온라인 상태도 {value}(으)로 바꿨어요.",
  "Also in {names}.": "{names}에도 있습니다.",
  "Always first": "항상 맨 앞",
- "Amazing": "최고",
  "Amount": "금액",
  "Amount (R$)": "금액 (R$)",
  "Amount of Robux": "Robux 금액",
@@ -1421,7 +1420,7 @@
  "How much more one side is worth, in %, next to the differences and the verdict.": "차이와 판정 옆에 한쪽이 몇 % 더 가치 있는지 표시합니다.",
  "How much more than the other side your offer has to be worth before the warning shows.": "경고가 표시되기 전에 내 제안이 상대보다 얼마나 더 가치 있어야 하는지.",
  "How much room rows and posts get.": "줄과 게시물의 여백.",
- "How much traders want it, like High or Terrible.": "트레이더들이 얼마나 원하는지, 예: 높음 또는 최악.",
+ "How much traders want it, like High or Very Low.": "트레이더들이 얼마나 원하는지, 예: 높음 또는 매우 낮음.",
  "How the item browser is sorted when you open the calculator.": "계산기를 열 때 아이템 브라우저의 정렬 방식.",
  "How the open tab looks in the Settings menu: a highlight with a colored bar on the left like Roblox, or just the highlight.": "설정 메뉴에서 열린 탭의 모양: Roblox처럼 왼쪽에 색 막대가 있는 강조 표시, 또는 강조 표시만.",
  "How the Value, RAP and Price pills look on profiles, inventories and trades.": "프로필, 인벤토리, 거래에서 가치, RAP, 가격 필이 보이는 방식이에요.",
@@ -2664,7 +2663,6 @@
  "Terminated": "정지됨",
  "Terminated, @{name}": "정지됨, @{name}",
  "Terminated Players": "정지된 플레이어",
- "Terrible": "최악",
  "Test Notification": "테스트 알림",
  "Test Run": "테스트 실행",
  "Test run: {sent} people would get this trade, {skipped} skipped. Nothing was sent.": {
@@ -3667,7 +3665,7 @@
  "Any demand": "수요 무관",
  "Normal demand or better": "수요 보통 이상",
  "High demand or better": "수요 높음 이상",
- "Amazing demand": "수요 매우 높음",
+ "Very High demand": "수요 매우 높음",
  "Unvalued (RAP) items": "가치 없는(RAP) 아이템",
  "Faces": "얼굴",
  "Dropping or unstable items": "하락 중이거나 불안정한 아이템",

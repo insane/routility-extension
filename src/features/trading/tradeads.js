@@ -1408,8 +1408,8 @@
   const ADDS_KEY = 'routilityMassAdds';
   const RUNS_KEY = 'routilityMassRuns';
   const SETUPS_KEY = 'routilityMassSetups';
-  const DEMAND_RANK = { Terrible: 0, Low: 1, Normal: 2, High: 3, Amazing: 4 };
-  const ADD_DEMAND = [['any', LT('Any demand')], ['Normal', LT('Normal demand or better')], ['High', LT('High demand or better')], ['Amazing', LT('Amazing demand')]];
+  const DEMAND_RANK = { 'Very Low': 0, Low: 1, Normal: 2, High: 3, 'Very High': 4 };
+  const ADD_DEMAND = [['any', LT('Any demand')], ['Normal', LT('Normal demand or better')], ['High', LT('High demand or better')], ['Very High', LT('Very High demand')]];
   const ADD_NEVER = [['rap', LT('Unvalued (RAP) items')], ['face', LT('Faces')], ['gear', LT('Gear')], ['projected', LT('Projected')]];
   const MASS_SKIPS = [['pending', LT('People I already have a trade with')], ['recent', LT('People I mass sent to this week')], ['blocked', LT('People I couldn’t send to this week')], ['traded', LT('People I’ve traded with')], ['friends', LT('My friends')], ['fresh', LT('Accounts under 30 days old')]];
 
@@ -1553,6 +1553,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem(ADDS_KEY) || 'null');
       if (saved && typeof saved === 'object') {
+        if (saved.demand === 'Amazing') saved.demand = 'Very High';
         if (ADD_DEMAND.some(([k]) => k === saved.demand)) st.adds.demand = saved.demand;
         for (const [k] of ADD_NEVER) if (saved.never && typeof saved.never[k] === 'boolean') st.adds.never[k] = saved.never[k];
         if (['any', 'up', 'down', '1', '2', '3', '4'].includes(String(saved.count))) st.adds.count = String(saved.count);
@@ -1912,7 +1913,7 @@
       hint(text, alert);
     }
 
-    const DEMAND_WEIGHT = { Amazing: 6, High: 4, Normal: 2, Low: 0.5 };
+    const DEMAND_WEIGHT = { 'Very High': 6, High: 4, Normal: 2, Low: 0.5 };
 
     function upPct() {
       const v = Number(sides.look.pct && sides.look.pct.input.value);
@@ -1957,7 +1958,7 @@
       if (!sizes.length) return hint(lt('Your Shuffle picks setting for how many items leaves no room for adds. Change it or remove an item from You Want.'), true);
       const mine = new Set(st.off.filter(e => e.kind === 'item').map(e => e.assetId));
       const current = new Set(st.look.filter(e => e.add).map(e => e.assetId));
-      const pool = s.items.filter(it => !it.projected && it.demand !== 'Terrible' && !mine.has(String(it.id)) && worthOf(it) > 0 && addOk(it));
+      const pool = s.items.filter(it => !it.projected && it.demand !== 'Very Low' && !mine.has(String(it.id)) && worthOf(it) > 0 && addOk(it));
       const weight = (it) => (DEMAND_WEIGHT[it.demand] || (itemValue(it) ? 1 : 1.5)) * (current.has(String(it.id)) ? 0.3 : 1);
       const draw = (list) => {
         let roll = Math.random() * list.reduce((t, it) => t + weight(it), 0);
@@ -2864,7 +2865,8 @@
       st.ownedCustom = x.ownedCustom === true;
       if (x.skip && typeof x.skip === 'object') for (const [k] of MASS_SKIPS) st.skip[k] = x.skip[k] === true;
       if (x.adds && typeof x.adds === 'object') {
-        if (ADD_DEMAND.some(([k]) => k === x.adds.demand)) st.adds.demand = x.adds.demand;
+        const wanted = x.adds.demand === 'Amazing' ? 'Very High' : x.adds.demand;
+        if (ADD_DEMAND.some(([k]) => k === wanted)) st.adds.demand = wanted;
         st.adds.never = { projected: true };
         for (const [k] of ADD_NEVER) if (x.adds.never && typeof x.adds.never[k] === 'boolean') st.adds.never[k] = x.adds.never[k];
         if (['any', 'up', 'down', '1', '2', '3', '4'].includes(String(x.adds.count))) st.adds.count = String(x.adds.count);

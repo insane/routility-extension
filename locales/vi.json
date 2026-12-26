@@ -317,7 +317,7 @@
   "other": "{n} bạn chung"
  },
  "{n} of {max}": "{n}/{max}",
- "{n} of {max} communities joined": "Đã tham gia {n}/{max} cộng đồng",
+ "{n} of {max} joined": "Đã tham gia {n}/{max}",
  "{n} of {max} people max": "{n}/{max} người tối đa",
  "{n} of {total} owned": "Sở hữu {n}/{total}",
  "{n} off sale": {
@@ -650,7 +650,6 @@
  "Also changed Online Status to {value} so those people can join you.": "Cũng đã đổi Trạng Thái Trực Tuyến thành {value} để những người đó có thể tham gia.",
  "Also in {names}.": "Cũng có trong {names}.",
  "Always first": "Luôn đứng đầu",
- "Amazing": "Tuyệt vời",
  "Amount": "Số tiền",
  "Amount (R$)": "Số tiền (R$)",
  "Amount of Robux": "Số Robux",
@@ -1421,7 +1420,7 @@
  "How much more one side is worth, in %, next to the differences and the verdict.": "Một bên đáng giá hơn bao nhiêu, tính bằng %, cạnh chênh lệch và kết luận.",
  "How much more than the other side your offer has to be worth before the warning shows.": "Đề nghị của bạn phải đáng giá hơn bên kia bao nhiêu thì cảnh báo mới hiện.",
  "How much room rows and posts get.": "Khoảng trống dành cho các hàng và bài viết.",
- "How much traders want it, like High or Terrible.": "Mức độ dân trade muốn có nó, như Cao hoặc Rất tệ.",
+ "How much traders want it, like High or Very Low.": "Mức độ dân trade muốn có nó, như Cao hoặc Rất thấp.",
  "How the item browser is sorted when you open the calculator.": "Cách sắp xếp trình duyệt vật phẩm khi bạn mở máy tính.",
  "How the open tab looks in the Settings menu: a highlight with a colored bar on the left like Roblox, or just the highlight.": "Giao diện của tab đang mở trong menu Cài đặt: phần tô sáng có thanh màu bên trái như Roblox, hoặc chỉ phần tô sáng.",
  "How the Value, RAP and Price pills look on profiles, inventories and trades.": "Cách các nhãn Giá trị, RAP và Giá hiển thị trên hồ sơ, kho đồ và giao dịch.",
@@ -2664,7 +2663,6 @@
  "Terminated": "Bị khóa",
  "Terminated, @{name}": "Bị khóa, @{name}",
  "Terminated Players": "Người chơi bị khóa",
- "Terrible": "Rất tệ",
  "Test Notification": "Thông báo thử",
  "Test Run": "Chạy thử",
  "Test run: {sent} people would get this trade, {skipped} skipped. Nothing was sent.": {
@@ -3667,7 +3665,7 @@
  "Any demand": "Nhu cầu bất kỳ",
  "Normal demand or better": "Nhu cầu bình thường trở lên",
  "High demand or better": "Nhu cầu cao trở lên",
- "Amazing demand": "Nhu cầu cực cao",
+ "Very High demand": "Nhu cầu rất cao",
  "Unvalued (RAP) items": "Vật phẩm chưa định giá (RAP)",
  "Faces": "Khuôn mặt",
  "Dropping or unstable items": "Vật phẩm đang giảm hoặc không ổn định",

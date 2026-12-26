@@ -317,7 +317,7 @@
   "other": "{n} 位共同好友"
  },
  "{n} of {max}": "{n}/{max}",
- "{n} of {max} communities joined": "已加入 {n}/{max} 個社群",
+ "{n} of {max} joined": "已加入 {n}/{max}",
  "{n} of {max} people max": "{n}/{max} 人（上限）",
  "{n} of {total} owned": "已擁有 {n}/{total}",
  "{n} off sale": {
@@ -650,7 +650,6 @@
  "Also changed Online Status to {value} so those people can join you.": "已同時將線上狀態改為{value}，這樣那些人才能加入你。",
  "Also in {names}.": "也在{names}中。",
  "Always first": "永遠置頂",
- "Amazing": "極高",
  "Amount": "金額",
  "Amount (R$)": "金額 (R$)",
  "Amount of Robux": "Robux 數量",
@@ -1421,7 +1420,7 @@
  "How much more one side is worth, in %, next to the differences and the verdict.": "在差額和結論旁邊，以 % 顯示其中一方的價值高出多少。",
  "How much more than the other side your offer has to be worth before the warning shows.": "你的出價要比對方高出多少價值才會顯示警告。",
  "How much room rows and posts get.": "列和貼文之間的間距大小。",
- "How much traders want it, like High or Terrible.": "交易者有多想要它，例如「高」或「極低」。",
+ "How much traders want it, like High or Very Low.": "交易者有多想要它，例如「高」或「非常低」。",
  "How the item browser is sorted when you open the calculator.": "開啟計算機時物品瀏覽器的排序方式。",
  "How the open tab looks in the Settings menu: a highlight with a colored bar on the left like Roblox, or just the highlight.": "設定選單中目前分頁的樣式：像 Roblox 一樣帶左側彩色長條的醒目提示，或只有醒目提示。",
  "How the Value, RAP and Price pills look on profiles, inventories and trades.": "價值、RAP 和價格標籤在個人檔案、物品欄和交易中的樣式。",
@@ -2664,7 +2663,6 @@
  "Terminated": "已停權",
  "Terminated, @{name}": "已停權，@{name}",
  "Terminated Players": "已停權的玩家",
- "Terrible": "極低",
  "Test Notification": "測試通知",
  "Test Run": "試執行",
  "Test run: {sent} people would get this trade, {skipped} skipped. Nothing was sent.": {
@@ -3667,7 +3665,7 @@
  "Any demand": "任何需求",
  "Normal demand or better": "需求普通或更高",
  "High demand or better": "需求高或更高",
- "Amazing demand": "需求極高",
+ "Very High demand": "需求非常高",
  "Unvalued (RAP) items": "無估值（RAP）物品",
  "Faces": "臉",
  "Dropping or unstable items": "下跌或不穩定的物品",

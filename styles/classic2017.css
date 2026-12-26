@@ -3012,12 +3012,12 @@ html.routility-2017 li.hover-game-tile.focused .wide-game-tile-metadata {
   margin-bottom: 0 !important;
 }
 
-html.routility-2017 #chat-container section.react-chat-top-radius:has(> div.react-chat-top-radius:only-child) {
+html.routility-2017 .react-chat-root:not(#routility-a) section.react-chat-top-radius:has(> div.react-chat-top-radius:only-child) {
   height: auto !important;
   background-color: var(--c17-header) !important;
 }
 
-html.routility-2017 #chat-container section.react-chat-top-radius:not(.routility-bot-pane) {
+html.routility-2017 .react-chat-root:not(#routility-a) section.react-chat-top-radius:not(.routility-bot-pane) {
   border: 0 !important;
   outline: 0 !important;
   box-shadow: 0 -1px 3px rgba(25, 25, 25, 0.25) !important;
@@ -3025,7 +3025,7 @@ html.routility-2017 #chat-container section.react-chat-top-radius:not(.routility
   border-radius: 3px 3px 0 0 !important;
 }
 
-html.routility-2017 #chat-container section.react-chat-top-radius:not(.routility-bot-pane) > div.react-chat-top-radius {
+html.routility-2017 .react-chat-root:not(#routility-a) section.react-chat-top-radius:not(.routility-bot-pane) > div.react-chat-top-radius {
   border: 0 !important;
   box-shadow: none !important;
   outline: 0 !important;
@@ -3035,21 +3035,21 @@ html.routility-2017 #chat-container section.react-chat-top-radius:not(.routility
   color: #ffffff !important;
 }
 
-html.routility-2017 #chat-container section.react-chat-top-radius:not(.routility-bot-pane) > div.react-chat-top-radius :is(.content-emphasis, .content-default, .content-muted, span, button) {
+html.routility-2017 .react-chat-root:not(#routility-a) section.react-chat-top-radius:not(.routility-bot-pane) > div.react-chat-top-radius :is(.content-emphasis, .content-default, .content-muted, span, button) {
   color: #ffffff !important;
 }
 
-html.routility-2017 #chat-container section.react-chat-top-radius:not(.routility-bot-pane) > div.react-chat-top-radius .text-title-medium {
+html.routility-2017 .react-chat-root:not(#routility-a) section.react-chat-top-radius:not(.routility-bot-pane) > div.react-chat-top-radius .text-title-medium {
   font-size: 16px !important;
   font-weight: 400 !important;
 }
 
-html.routility-2017 #chat-container .routility-bot-shell:not(.routility-bot-pane) .routility-bot-sub {
+html.routility-2017 .react-chat-root:not(#routility-a) .routility-bot-shell:not(.routility-bot-pane) .routility-bot-sub {
   font-size: 12px !important;
   line-height: 14px !important;
 }
 
-html.routility-2017 #chat-container section.react-chat-top-radius:not(.routility-bot-pane) > div.react-chat-top-radius .icon {
+html.routility-2017 .react-chat-root:not(#routility-a) section.react-chat-top-radius:not(.routility-bot-pane) > div.react-chat-top-radius .icon {
   background-color: #ffffff !important;
 }
 
@@ -3063,11 +3063,11 @@ html.routility-2017 .light-theme :is(.icon-regular-robux, .icon-filled-robux):no
   filter: brightness(0.14) !important;
 }
 
-html.routility-2017 #chat-container section.react-chat-top-radius:not(.react-chat-dialog-shell) > div.react-chat-top-radius .text-title-medium {
+html.routility-2017 .react-chat-root:not(#routility-a) section.react-chat-top-radius:not(.react-chat-dialog-shell) > div.react-chat-top-radius .text-title-medium {
   font-size: 0 !important;
 }
 
-html.routility-2017 #chat-container section.react-chat-top-radius:not(.react-chat-dialog-shell) > div.react-chat-top-radius .text-title-medium::after {
+html.routility-2017 .react-chat-root:not(#routility-a) section.react-chat-top-radius:not(.react-chat-dialog-shell) > div.react-chat-top-radius .text-title-medium::after {
   content: var(--c17-chat, "Chat & Party");
   font-size: 16px;
 }
@@ -3973,4 +3973,26 @@ html.routility-2017 .routility-inv-lim-list {
 html.routility-2017 .current-items ul.item-cards.routility-inv-lim-list > li.list-item.routility-inv-lim-card,
 html.routility-2017 .routility-inv-lim-list > .routility-inv-lim-card > .item-card-container {
   height: auto !important;
+}
+
+html.routility-2017 .routility-classic .profile-about > .routility-about-body:has(+ .section-content > .profile-about-footer > span:only-child:empty) {
+  padding-bottom: 15px !important;
+  margin-bottom: 18px !important;
+}
+
+html.routility-2017 .private-message-page [role="tablist"] {
+  background-color: var(--c17-card) !important;
+}
+
+html.routility-2017 .private-message-page [role="tab"][data-state="active"] {
+  border-bottom: 3px solid #00a2ff !important;
+}
+
+html.routility-2017 .private-message-page button[aria-current="page"] {
+  background-color: #00a2ff !important;
+  color: #ffffff !important;
+}
+
+html.routility-2017 .private-message-page button[aria-current="page"] span {
+  color: #ffffff !important;
 }

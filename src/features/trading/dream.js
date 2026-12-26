@@ -368,7 +368,7 @@
     main.replaceChildren(el('div', 'routility-dream-wait'), el('div', 'routility-dream-wait routility-dream-wait-tall'));
     const ads = await adsFor(s.target.id, 3);
     if (!s || s.job !== job) return;
-    const middles = s.items.filter(i => !i.projected && !i.hoarded && worth(i) > 0).map(brief).sort((a, b) => (s.offered.has(b.id) - s.offered.has(a.id)) || (/^(High|Amazing)$/.test(b.demand) - /^(High|Amazing)$/.test(a.demand)) || b.worth - a.worth);
+    const middles = s.items.filter(i => !i.projected && !i.hoarded && worth(i) > 0).map(brief).sort((a, b) => (s.offered.has(b.id) - s.offered.has(a.id)) || (/^(High|Very High)$/.test(b.demand) - /^(High|Very High)$/.test(a.demand)) || b.worth - a.worth);
     const result = s.owned ? { total: s.units.reduce((n, u) => n + u.worth, 0) } : plan(s.target, s.units, middles, ads);
     const first = result.steps && result.steps[0];
     s.saved.next = first ? first.get.id : '';

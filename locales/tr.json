@@ -368,7 +368,7 @@
   "other": "{n} ortak arkadaş"
  },
  "{n} of {max}": "{n}/{max}",
- "{n} of {max} communities joined": "{max} topluluktan {n} tanesine katıldın",
+ "{n} of {max} joined": "{max} içinden {n} tanesine katıldın",
  "{n} of {max} people max": "{n}/{max} kişi maks.",
  "{n} of {total} owned": "{total} içinden {n} sahip olunan",
  "{n} off sale": {
@@ -740,7 +740,6 @@
  "Also changed Online Status to {value} so those people can join you.": "Bu kişiler katılabilsin diye Çevrimiçi Durum da {value} yapıldı.",
  "Also in {names}.": "{names} içinde de var.",
  "Always first": "Her zaman önce",
- "Amazing": "Harika",
  "Amount": "Tutar",
  "Amount (R$)": "Tutar (R$)",
  "Amount of Robux": "Robux miktarı",
@@ -1529,7 +1528,7 @@
  "How much more one side is worth, in %, next to the differences and the verdict.": "Bir tarafın yüzde olarak ne kadar daha değerli olduğu, farkların ve sonucun yanında.",
  "How much more than the other side your offer has to be worth before the warning shows.": "Uyarı gösterilmeden önce teklifinin diğer taraftan ne kadar daha değerli olması gerektiği.",
  "How much room rows and posts get.": "Satırların ve gönderilerin ne kadar yer kaplayacağı.",
- "How much traders want it, like High or Terrible.": "Takasçıların onu ne kadar istediği, örneğin Yüksek veya Berbat.",
+ "How much traders want it, like High or Very Low.": "Takasçıların onu ne kadar istediği, örneğin Yüksek veya Çok Düşük.",
  "How the item browser is sorted when you open the calculator.": "Hesaplayıcıyı açtığında eşya tarayıcısının nasıl sıralandığı.",
  "How the open tab looks in the Settings menu: a highlight with a colored bar on the left like Roblox, or just the highlight.": "Ayarlar menüsünde açık sekmenin görünümü: Roblox’taki gibi solda renkli bir çubukla vurgu ya da yalnızca vurgu.",
  "How the Value, RAP and Price pills look on profiles, inventories and trades.": "Değer, RAP ve Fiyat haplarının profillerde, envanterlerde ve takaslarda nasıl göründüğü.",
@@ -2797,7 +2796,6 @@
  "Terminated": "Kapatılmış",
  "Terminated, @{name}": "Kapatılmış, @{name}",
  "Terminated Players": "Kapatılmış oyuncular",
- "Terrible": "Berbat",
  "Test Notification": "Test bildirimi",
  "Test Run": "Deneme",
  "Test run: {sent} people would get this trade, {skipped} skipped. Nothing was sent.": {
@@ -3820,7 +3818,7 @@
  "Any demand": "Herhangi bir talep",
  "Normal demand or better": "Normal talep veya daha iyisi",
  "High demand or better": "Yüksek talep veya daha iyisi",
- "Amazing demand": "Muhteşem talep",
+ "Very High demand": "Çok yüksek talep",
  "Unvalued (RAP) items": "Değersiz (RAP) eşyalar",
  "Faces": "Yüzler",
  "Dropping or unstable items": "Düşen veya dengesiz eşyalar",

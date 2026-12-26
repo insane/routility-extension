@@ -379,7 +379,7 @@
   const LISTS = [
     { re: /\b(most valuable|most expensive|richest|highest value|top items|top limiteds|best items|top \d+)\b/, title: LT('Most Valuable'), pick: all => all.filter(i => i.usd).sort((a, b) => b.usd - a.usd) },
     { re: /\b(projected|projecteds)\b/, title: LT('Projected'), pick: all => all.filter(i => i.projected).sort((a, b) => b.rap - a.rap) },
-    { re: /\b(amazing demand|high demand|most demanded|in demand|hyped)\b/, title: LT('Top Demand'), pick: all => all.filter(i => i.demand === 'Amazing' || i.demand === 'High').sort((a, b) => (b.demand === 'Amazing') - (a.demand === 'Amazing') || b.usd - a.usd) },
+    { re: /\b(amazing demand|very high demand|high demand|most demanded|in demand|hyped)\b/, title: LT('Top Demand'), pick: all => all.filter(i => i.demand === 'Very High' || i.demand === 'High').sort((a, b) => (b.demand === 'Very High') - (a.demand === 'Very High') || b.usd - a.usd) },
   ];
 
   function listReply(t) {
@@ -395,12 +395,14 @@
     return null;
   }
 
+  const DEMANDS = [LT('Very Low'), LT('Low'), LT('Normal'), LT('High'), LT('Very High')];
+
   function compareReply(a, b) {
     const [hi, lo] = (a.usd || 0) >= (b.usd || 0) ? [a, b] : [b, a];
     const gap = (hi.usd || 0) - (lo.usd || 0);
     const pct = lo.usd ? Math.round((gap / lo.usd) * 100) : 0;
     let text = gap ? (pct && pct < 1000 ? lt('{item} is worth {value} more ({pct}).', { item: hi.name, value: formatUSD(gap), pct: pctText(pct) }) : lt('{item} is worth {value} more.', { item: hi.name, value: formatUSD(gap) })) : lt('They’re worth the same.');
-    const d = i => [LT('Terrible'), LT('Low'), LT('Normal'), LT('High'), LT('Amazing')].indexOf(i.demand);
+    const d = i => DEMANDS.indexOf(i.demand);
     if (d(lo) > d(hi) && d(lo) >= 3) text += ' ' + lt('{item} has better demand though.', { item: lo.name });
     return { text, cards: [{ type: 'versus', ids: [a.id, b.id] }] };
   }
@@ -1495,13 +1497,12 @@
       const [x, y] = c.ids.map(itemById);
       if (!x || !y) return null;
       const show = window.RoUtilityUI.shows('Bot');
-      const grade = i => ['Terrible', 'Low', 'Normal', 'High', 'Amazing'].indexOf((i.demand || '').split(' ')[0]) + 1;
-      const names = [LT('Terrible'), LT('Low'), LT('Normal'), LT('High'), LT('Amazing')];
+      const grade = i => DEMANDS.indexOf(i.demand) + 1;
       return fight(corner('/catalog/' + x.id, thumb(x, 64), x.name), corner('/catalog/' + y.id, thumb(y, 64), y.name), [
         { label: lt('Price'), a: x.usd || 0, b: y.usd || 0, text: shortUSD },
         ...(show.value && x.value && y.value ? [{ label: lt('Value'), a: x.value, b: y.value, text: short1 }] : []),
         { label: 'RAP', a: x.rap || 0, b: y.rap || 0, text: short1 },
-        ...(grade(x) && grade(y) ? [{ label: lt('Demand'), a: grade(x), b: grade(y), text: n => lt(names[n - 1]) }] : []),
+        ...(grade(x) && grade(y) ? [{ label: lt('Demand'), a: grade(x), b: grade(y), text: n => lt(DEMANDS[n - 1]) }] : []),
         ...(x.copies && y.copies ? [{ label: lt('Copies'), a: x.copies, b: y.copies, low: true, text: n => formatNumber(n) }] : []),
       ], m);
     }
@@ -1536,7 +1537,7 @@
       if (!i) return null;
       const box = el('div', 'routility-bot-card routility-bot-hero routility-bot-tier routility-bot-tier-' + tierOf(i.usd || 0));
       const top = stage(i, m);
-      const tags = [/^(Terrible|Low|Normal|High|Amazing)\b/.test(i.demand || '') && lt('{demand} demand', { demand: lt(i.demand.split(' ')[0]) }), i.projected && lt('Projected'), i.rare && lt('Rare')].filter(Boolean);
+      const tags = [DEMANDS.includes(i.demand) && lt('{demand} demand', { demand: lt(i.demand) }), i.projected && lt('Projected'), i.rare && lt('Rare')].filter(Boolean);
       if (tags.length) {
         const row = el('span', 'routility-bot-tags');
         for (const t of tags) row.appendChild(el('span', 'text-caption-small', t));

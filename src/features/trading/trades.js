@@ -2158,7 +2158,7 @@
       const name = it.name || (p && p.name) || '';
       const f = p || (keys[i] && window.RoUtilityUI.flagNow(keys[i]));
       if (f && f.projected) out.projected.push(name);
-      if (f && /^(Low|Terrible)$/i.test(String(f.demand || ''))) out.weak.push(name);
+      if (f && /^(Low|Very Low)$/i.test(String(f.demand || ''))) out.weak.push(name);
     });
     return out;
   }
@@ -2678,7 +2678,7 @@
     else h2.appendChild(b);
   }
 
-  const DEMAND_SCORE = { 'Very High': 1, Amazing: 1, High: 0.8, Normal: 0.6, Low: 0.3, 'Very Low': 0.1, Terrible: 0.1 };
+  const DEMAND_SCORE = { 'Very High': 1, High: 0.8, Normal: 0.6, Low: 0.3, 'Very Low': 0.1 };
 
   function change30(points) {
     const pts = (points || []).filter(p => p.usd > 0).sort((a, b) => a.ts - b.ts);

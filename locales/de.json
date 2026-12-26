@@ -368,7 +368,7 @@
   "other": "{n} gemeinsame Freunde"
  },
  "{n} of {max}": "{n} von {max}",
- "{n} of {max} communities joined": "{n} von {max} Communitys beigetreten",
+ "{n} of {max} joined": "{n} von {max} beigetreten",
  "{n} of {max} people max": "{n} von max. {max} Personen",
  "{n} of {total} owned": "{n} von {total} im Besitz",
  "{n} off sale": {
@@ -740,7 +740,6 @@
  "Also changed Online Status to {value} so those people can join you.": "Online-Status wurde auch auf {value} gesetzt, damit diese Leute dir beitreten können.",
  "Also in {names}.": "Auch in {names}.",
  "Always first": "Immer zuerst",
- "Amazing": "Top",
  "Amount": "Betrag",
  "Amount (R$)": "Betrag (R$)",
  "Amount of Robux": "Robux-Betrag",
@@ -1529,7 +1528,7 @@
  "How much more one side is worth, in %, next to the differences and the verdict.": "Wie viel mehr eine Seite wert ist, in %, neben den Differenzen und dem Urteil.",
  "How much more than the other side your offer has to be worth before the warning shows.": "Wie viel mehr als die andere Seite dein Angebot wert sein muss, bevor die Warnung erscheint.",
  "How much room rows and posts get.": "Wie viel Platz Zeilen und Beiträge bekommen.",
- "How much traders want it, like High or Terrible.": "Wie sehr Trader es wollen, z. B. Hoch oder Mies.",
+ "How much traders want it, like High or Very Low.": "Wie sehr Trader es wollen, z. B. Hoch oder Sehr niedrig.",
  "How the item browser is sorted when you open the calculator.": "Wie der Item-Browser sortiert ist, wenn du den Rechner öffnest.",
  "How the open tab looks in the Settings menu: a highlight with a colored bar on the left like Roblox, or just the highlight.": "Wie der geöffnete Tab im Einstellungsmenü aussieht: eine Hervorhebung mit einem farbigen Balken links wie bei Roblox oder nur die Hervorhebung.",
  "How the Value, RAP and Price pills look on profiles, inventories and trades.": "Wie die Pills für Wert, RAP und Preis auf Profilen, in Inventaren und Trades aussehen.",
@@ -2797,7 +2796,6 @@
  "Terminated": "Gesperrt",
  "Terminated, @{name}": "Gesperrt, @{name}",
  "Terminated Players": "Gesperrte Spieler",
- "Terrible": "Mies",
  "Test Notification": "Test-Benachrichtigung",
  "Test Run": "Testlauf",
  "Test run: {sent} people would get this trade, {skipped} skipped. Nothing was sent.": {
@@ -3820,7 +3818,7 @@
  "Any demand": "Jede Nachfrage",
  "Normal demand or better": "Normale Nachfrage oder besser",
  "High demand or better": "Hohe Nachfrage oder besser",
- "Amazing demand": "Sehr hohe Nachfrage",
+ "Very High demand": "Sehr hohe Nachfrage",
  "Unvalued (RAP) items": "Items ohne Wert (RAP)",
  "Faces": "Gesichter",
  "Dropping or unstable items": "Fallende oder instabile Items",
