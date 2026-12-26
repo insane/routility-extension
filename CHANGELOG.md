@@ -25,6 +25,8 @@ Limited pages show market info as cards, the Trade Calculator gets a give and re
 + Limiteds: market info is now in cards under the picture, with a meter for demand.
 + Transactions: more space on the sides, and rows at 0 are faded.
 + 2020 theme: catalog filters fit and items fill the page, and friend dates and trade tabs no longer get cut off.
++ My Badges, Sandbox, Adjust Accessories and the chat bot buttons are tidier.
++ Quick search shows the right shortcut on Mac.
 ```
 
 **Fixed**
@@ -36,6 +38,7 @@ Limited pages show market info as cards, the Trade Calculator gets a give and re
 - 2017 and 2020 themes: the chat bar, Messages tabs and page numbers keep the theme’s colors.
 - Liquid Glass: no more dark strips beside rows of games.
 - Avatar: the Robux icon shows in Outfit Worth again.
+- The switches in My Badges and Outfit Rotator no longer show a checkmark when they’re off.
 ```
 
 ## 1.8.3 (December 26, 2026)

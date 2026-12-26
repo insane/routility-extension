@@ -36,6 +36,14 @@
           "text": "2020 theme: catalog filters fit and items fill the page, and friend dates and trade tabs no longer get cut off."
         },
         {
+          "type": "improved",
+          "text": "My Badges, Sandbox, Adjust Accessories and the chat bot buttons are tidier."
+        },
+        {
+          "type": "improved",
+          "text": "Quick search shows the right shortcut on Mac."
+        },
+        {
           "type": "fixed",
           "text": "Mass Send, Trade Calculator, Dream Item and the chat bot count Very High and Very Low demand correctly. “High demand or better” used to skip Very High items."
         },
@@ -58,6 +66,10 @@
         {
           "type": "fixed",
           "text": "Avatar: the Robux icon shows in Outfit Worth again."
+        },
+        {
+          "type": "fixed",
+          "text": "The switches in My Badges and Outfit Rotator no longer show a checkmark when they’re off."
         }
       ]
     },
