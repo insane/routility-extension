@@ -39,6 +39,7 @@ Limited pages show market info as cards, the Trade Calculator gets a give and re
 - Liquid Glass: no more dark strips beside rows of games.
 - Avatar: the Robux icon shows in Outfit Worth again.
 - The switches in My Badges and Outfit Rotator no longer show a checkmark when they’re off.
+- 2020 theme: Old Ad Spots shows an ad on Home.
 ```
 
 ## 1.8.3 (December 26, 2026)

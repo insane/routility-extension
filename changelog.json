@@ -70,6 +70,10 @@
         {
           "type": "fixed",
           "text": "The switches in My Badges and Outfit Rotator no longer show a checkmark when they’re off."
+        },
+        {
+          "type": "fixed",
+          "text": "2020 theme: Old Ad Spots shows an ad on Home."
         }
       ]
     },
