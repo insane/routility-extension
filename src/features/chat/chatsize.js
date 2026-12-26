@@ -31,7 +31,7 @@
   }
 
   function winEl() {
-    const w = document.querySelector('#chat-container .react-chat-window');
+    const w = document.querySelector(':is(#chat-container, .react-chat-root) .react-chat-window');
     return w && !w.classList.contains('react-chat-window-single-pane') && !w.classList.contains('react-chat-window-expanded') && w.getBoundingClientRect().width > 0 ? w : null;
   }
 
@@ -46,18 +46,18 @@
     const s = clamp(cur.w, cur.h);
     const ws = wsize && clampWin(wsize.w, wsize.h);
     style.textContent = (ws ? `
-#chat-container .react-chat-window:not(.react-chat-window-single-pane):not(.react-chat-window-expanded) { width: ${ws.w}px !important; height: ${ws.h}px !important; }
+:is(#chat-container, .react-chat-root) .react-chat-window:not(.react-chat-window-single-pane):not(.react-chat-window-expanded) { width: ${ws.w}px !important; height: ${ws.h}px !important; }
 ` : '') + `
-#chat-container { --rt-chat-w: ${s.w}px; --rt-chat-h: ${s.h}px; }
-#chat-container .react-chat-dialog-shell:not(.react-chat-window *) { width: ${s.w}px !important; }
-#chat-container .react-chat-dialog-shell.height-\\[360px\\]:not(.react-chat-window *),
-#chat-container .routility-bot-shell:not(.routility-bot-collapsed) { height: ${s.h}px !important; }
-#chat-container .react-chat-root > section.height-\\[360px\\] { height: ${s.h}px !important; }
+:is(#chat-container, .react-chat-root) { --rt-chat-w: ${s.w}px; --rt-chat-h: ${s.h}px; }
+:is(#chat-container, .react-chat-root) .react-chat-dialog-shell:not(.react-chat-window *) { width: ${s.w}px !important; }
+:is(#chat-container, .react-chat-root) .react-chat-dialog-shell.height-\\[360px\\]:not(.react-chat-window *),
+:is(#chat-container, .react-chat-root) .routility-bot-shell:not(.routility-bot-collapsed) { height: ${s.h}px !important; }
+.react-chat-root > section.height-\\[360px\\] { height: ${s.h}px !important; }
 `;
   }
 
   function shells() {
-    return [...document.querySelectorAll('#chat-container .react-chat-dialog-shell')].filter(s => (s.classList.contains('height-[360px]') || (s.classList.contains('routility-bot-shell') && !s.classList.contains('routility-bot-collapsed') && !s.classList.contains('routility-bot-pane'))) && s.getBoundingClientRect().width > 0);
+    return [...document.querySelectorAll(':is(#chat-container, .react-chat-root) .react-chat-dialog-shell')].filter(s => (s.classList.contains('height-[360px]') || (s.classList.contains('routility-bot-shell') && !s.classList.contains('routility-bot-collapsed') && !s.classList.contains('routility-bot-pane'))) && s.getBoundingClientRect().width > 0);
   }
 
   function place() {
@@ -164,7 +164,7 @@
     wsize = st[WKEY] || null;
     setOn((st.routilitySettings || {}).chatResize !== false);
     const watch = () => {
-      const host = document.getElementById('chat-container');
+      const host = document.querySelector('#chat-container, .react-chat-root');
       if (!host) { setTimeout(watch, 1000); return; }
       new MutationObserver(schedule).observe(host, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
       schedule();

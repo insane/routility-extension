@@ -9265,6 +9265,11 @@ html.routility-ads-page:not(.routility-ads-ready) #content::after {
   height: 16px;
 }
 
+.routility-bot-row .react-chat-row-body,
+.routility-bot-row .react-chat-row-title {
+  text-align: left;
+}
+
 .routility-bot-row .routility-bot-dot {
   display: none;
   position: absolute;
@@ -9301,12 +9306,12 @@ html.routility-ads-page:not(.routility-ads-ready) #content::after {
   height: auto;
 }
 
-#chat-container .react-chat-window:has(> .routility-bot-shell),
-#chat-container .react-chat-window-conversation-pane:has(> .routility-bot-shell) {
+:is(#chat-container, .react-chat-root) .react-chat-window:has(> .routility-bot-shell),
+:is(#chat-container, .react-chat-root) .react-chat-window-conversation-pane:has(> .routility-bot-shell) {
   position: relative;
 }
 
-#chat-container .react-chat-window .routility-bot-shell.routility-bot-pane {
+:is(#chat-container, .react-chat-root) .react-chat-window .routility-bot-shell.routility-bot-pane {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -9317,25 +9322,25 @@ html.routility-ads-page:not(.routility-ads-ready) #content::after {
   box-shadow: none;
 }
 
-#chat-container .react-chat-window-conversation-pane:has(> .routility-bot-shell) > .react-chat-window-controls {
+:is(#chat-container, .react-chat-root) .react-chat-window-conversation-pane:has(> .routility-bot-shell) > .react-chat-window-controls {
   z-index: 2;
 }
 
-#chat-container .react-chat-window:has(> .routility-bot-shell.routility-bot-pane) > :not(.routility-bot-shell):not(.react-chat-window-controls),
-#chat-container .react-chat-window-conversation-pane:has(> .routility-bot-shell.routility-bot-pane) > :not(.routility-bot-shell):not(.react-chat-window-controls) {
+:is(#chat-container, .react-chat-root) .react-chat-window:has(> .routility-bot-shell.routility-bot-pane) > :not(.routility-bot-shell):not(.react-chat-window-controls),
+:is(#chat-container, .react-chat-root) .react-chat-window-conversation-pane:has(> .routility-bot-shell.routility-bot-pane) > :not(.routility-bot-shell):not(.react-chat-window-controls) {
   visibility: hidden;
 }
 
-#chat-container .routility-bot-pane:not(.routility-bot-whole) .react-chat-dialog-header {
+:is(#chat-container, .react-chat-root) .routility-bot-pane:not(.routility-bot-whole) .react-chat-dialog-header {
   padding-right: 88px !important;
   cursor: default;
 }
 
-#chat-container .routility-bot-pane:not(.routility-bot-whole) .routility-bot-close {
+:is(#chat-container, .react-chat-root) .routility-bot-pane:not(.routility-bot-whole) .routility-bot-close {
   display: none;
 }
 
-#chat-container .react-chat-window:has(.routility-bot-shell) .react-chat-row-selected:not(.routility-bot-row):not(:hover) {
+:is(#chat-container, .react-chat-root) .react-chat-window:has(.routility-bot-shell) .react-chat-row-selected:not(.routility-bot-row):not(:hover) {
   background-color: transparent;
 }
 
@@ -9799,11 +9804,11 @@ a.routility-bot-card:hover {
   user-select: none !important;
 }
 
-#chat-container .routility-bot-col {
+:is(#chat-container, .react-chat-root) .routility-bot-col {
   max-width: calc(var(--rt-chat-w, 260px) - 64px) !important;
 }
 
-#chat-container .routility-bot-card {
+:is(#chat-container, .react-chat-root) .routility-bot-card {
   width: calc(var(--rt-chat-w, 260px) - 64px);
 }
 

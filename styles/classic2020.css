@@ -920,3 +920,8 @@ html.routility-2017.routility-2020 .private-message-action-buttons button {
     max-width: 100% !important;
   }
 }
+
+html.routility-2017.routility-2020 .routility-bot-shell .react-chat-message-bubble-outgoing,
+html.routility-2017.routility-2020 .routility-bot-shell .react-chat-message-bubble-outgoing .routility-bot-text {
+  color: #ffffff !important;
+}

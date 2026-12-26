@@ -798,8 +798,8 @@
   }
 
   function placeRow() {
-    const list = document.querySelector('#chat-container .react-chat-thread-list');
-    const off = !list && document.querySelector('#chat-container [data-testid="react-chat-disabled"]');
+    const list = document.querySelector(':is(#chat-container, .react-chat-root) .react-chat-thread-list');
+    const off = !list && document.querySelector(':is(#chat-container, .react-chat-root) [data-testid="react-chat-disabled"]');
     if (!list && !off) return;
     let row = (list || off.parentElement).querySelector(':scope > .routility-bot-row');
     if (!row) {
@@ -829,7 +829,7 @@
   }
 
   function chatWindow() {
-    return document.querySelector('#chat-container .react-chat-window');
+    return document.querySelector(':is(#chat-container, .react-chat-root) .react-chat-window');
   }
 
   function paneOf(win) {
@@ -846,7 +846,7 @@
       const pane = paneOf(win);
       return !pane || pane.hidden || win.classList.contains('react-chat-window-single-pane') ? win : pane;
     }
-    const root = document.querySelector('#chat-container .react-chat-root');
+    const root = document.querySelector('.react-chat-root');
     return root && root.firstElementChild;
   }
 
@@ -875,7 +875,7 @@
     if (!state.open || !shell || !shell.classList.contains('routility-bot-pane')) return;
     const t = e.target;
     if (!t.closest || t.closest('.routility-bot-row, .routility-bot-shell')) return;
-    if (t.closest('#chat-container .react-chat-window-list-pane button')) closeBot();
+    if (t.closest(':is(#chat-container, .react-chat-root) .react-chat-window-list-pane button')) closeBot();
   }, true);
 
   function buildShell() {
@@ -1234,7 +1234,7 @@
     box.appendChild(line(lt('Price'), d.usd ? countUp(el('span', 'routility-bot-money routility-bot-money-usd'), d.usd, n => '~' + formatUSD(n), go) : el('span', 'routility-bot-money', '-')));
     if (d.rap) {
       const v = el('span', 'routility-bot-money');
-      v.append(el('span', 'icon-robux-16x16'), document.createTextNode(formatNumber(Math.round(d.rap))));
+      v.append(el('span', 'icon icon-regular-robux size-400'), document.createTextNode(formatNumber(Math.round(d.rap))));
       box.appendChild(line('RAP', v));
     }
   }
@@ -1331,7 +1331,7 @@
         window.RoUtilityUI.itemTip(t, { name: i.name, usd: Number(i.usd) || 0, rap: Number(i.rap) || 0 });
         pile.appendChild(t);
       }
-      if (robux) { const t = el('span', 'routility-bot-thumb routility-bot-bux'); t.appendChild(el('span', 'icon-robux-16x16')); t.dataset.rtTip = 'R$ ' + formatNumber(robux); pile.appendChild(t); }
+      if (robux) { const t = el('span', 'routility-bot-thumb routility-bot-bux'); t.appendChild(el('span', 'icon icon-regular-robux size-400')); t.dataset.rtTip = 'R$ ' + formatNumber(robux); pile.appendChild(t); }
       p.append(pile, el('span', 'routility-bot-plate'));
       return p;
     };
@@ -1791,9 +1791,9 @@
     const needCards = state.msgs.some(m => m.cards && m.cards.length);
     if (needCards) Promise.all([loadItems(), loadFeatures()]).then(render);
     const tick = onFrame(() => {
-      if (!document.getElementById('chat-container')) return;
+      if (!document.querySelector('#chat-container, .react-chat-root')) return;
       render();
-      if (!state.onboarded && !onboarding && document.querySelector('#chat-container .react-chat-root')) {
+      if (!state.onboarded && !onboarding && document.querySelector('.react-chat-root')) {
         onboarding = true;
         chrome.storage.local.get(KEY, (fresh) => {
           if (state.onboarded || (fresh[KEY] || {}).onboarded) {

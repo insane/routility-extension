@@ -1561,7 +1561,7 @@
       icon.src = chrome.runtime.getURL('assets/icons/logo.png');
       icon.alt = '';
     } else {
-      icon = el('span', 'icon-robux-16x16');
+      icon = el('span', 'icon icon-regular-robux size-400');
     }
     big.append(icon, el('span', null, formatNumber(Math.round(worth))));
     card.appendChild(big);
@@ -1572,7 +1572,7 @@
       p.append(ic, el('span', null, text));
       return p;
     };
-    if (showValue) row.appendChild(part(el('span', 'icon-robux-16x16'), short(rap) + ' ' + lt('RAP'), lt('Recent average price of the limiteds you’re wearing')));
+    if (showValue) row.appendChild(part(el('span', 'icon icon-regular-robux size-400'), short(rap) + ' ' + lt('RAP'), lt('Recent average price of the limiteds you’re wearing')));
     row.appendChild(part(window.RoUtilityUI.usdIcon('routility-logo'), formatUSD(usd), lt('RoUtility USD price of the limiteds you’re wearing')));
     card.appendChild(row);
     if (document.documentElement.classList.contains('routility-sandbox')) {
