@@ -487,6 +487,7 @@
     if (robloxId) who.href = `https://www.roblox.com/users/${encodeURIComponent(robloxId)}/profile`;
     const face = thumbImg(ad.poster_avatar || '', 40);
     face.classList.add('routility-ads-face');
+    if (/^\d+$/.test(robloxId) && face.firstChild) face.firstChild.dataset.rtFace = robloxId;
     const names = el('span', 'routility-ads-names');
     const created = Number(ad.created_at) * 1000;
     const handle = handleOf(ad);

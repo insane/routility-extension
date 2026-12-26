@@ -1533,7 +1533,7 @@ html.routility-forum-topbar #navigation-robux-container {
 
 .routility-forum-pill-sk {
   display: block;
-  width: 70px;
+  width: 44px;
   height: 20px;
   border-radius: 999px;
   background: var(--routility-sk, rgba(127, 127, 127, 0.18));
@@ -1541,7 +1541,7 @@ html.routility-forum-topbar #navigation-robux-container {
 }
 
 .routility-forum-pill-sk-rap {
-  width: 84px;
+  width: 64px;
 }
 
 .routility-forum-classic .routility-forum-post-body,
@@ -1553,4 +1553,85 @@ html.routility-forum-topbar #navigation-robux-container {
 
 .routility-forum-classic .routility-forum-meta b {
   font-weight: 700;
+}
+
+.routility-forum-last-head {
+  width: 36px;
+  height: 36px;
+}
+
+.routility-forum-last-head > span,
+.routility-forum-last-head img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.routility-forum-last-lines {
+  min-width: 0;
+}
+
+.routility-forum-last-lines > div {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.routility-forum-last-text .routility-forum-last-head,
+.routility-forum-last-text .routility-forum-last-ago,
+.routility-forum:not(.routility-forum-last-text) .routility-forum-last-date {
+  display: none;
+}
+
+.routility-forum:not(.routility-forum-last-text) .routility-forum-lastlink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.routility-forum:not(.routility-forum-last-text) .routility-forum-user {
+  font-weight: 600;
+}
+
+.routility-forum:not(.routility-forum-last-text) .routility-forum-last-lines > .routility-forum-sk {
+  margin-inline: 0;
+}
+
+.routility-forum:not(.routility-forum-last-text) .routility-forum-index .routility-forum-cat th.routility-forum-num:last-child {
+  width: 190px;
+  padding-left: 16px;
+  text-align: left;
+}
+
+.routility-forum:not(.routility-forum-last-text) .routility-forum-index .routility-forum-cat th.routility-forum-num:not(:last-child) {
+  width: 100px;
+}
+
+.routility-forum:not(.routility-forum-last-text) .routility-forum-threads td.routility-forum-last {
+  padding-left: 28px;
+}
+
+.routility-forum:not(.routility-forum-last-text) .routility-forum-threads .routility-forum-cat th.routility-forum-num:last-child {
+  text-align: left;
+}
+
+.routility-forum:not(.routility-forum-last-text) .routility-forum-threads .routility-forum-lastlink {
+  max-width: 190px;
+}
+
+.routility-forum-compact .routility-forum-last-head {
+  width: 28px;
+  height: 28px;
+}
+
+@media (max-width: 1360px) {
+  .routility-forum:not(.routility-forum-last-text) .routility-forum-threads td.routility-forum-last,
+  .routility-forum:not(.routility-forum-last-text) .routility-forum-threads .routility-forum-cat th.routility-forum-num:last-child {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .routility-forum:not(.routility-forum-last-text) .routility-forum-threads .routility-forum-lastlink {
+    gap: 8px;
+    max-width: 156px;
+  }
 }

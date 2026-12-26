@@ -75,31 +75,95 @@
     const days = Math.max(1, Math.round((last.ts - base.ts) / 86400));
     if (!(base.usd > 0) || base === last) return null;
     const diff = now - base.usd;
-    if (Math.abs(diff) < 0.005) return { text: days >= 30 ? lt('No change in 30 days') : ltn(days, 'No change in {n} day', 'No change in {n} days'), tone: null };
+    if (Math.abs(diff) < 0.005) return { text: days >= 30 ? lt('No change in 30 days') : ltn(days, 'No change in {n} day', 'No change in {n} days'), short: lt('No change'), days, tone: null };
     const pct = Math.round(Math.abs(diff / base.usd) * 100);
     const vars = { diff: `${diff < 0 ? '-' : '+'}${formatUSD(Math.abs(diff))}`, pct };
-    return { text: days >= 30 ? lt('{diff} ({pct}%) in 30 days', vars) : ltn(days, '{diff} ({pct}%) in {n} day', '{diff} ({pct}%) in {n} days', vars), tone: diff < 0 ? 'overpay' : 'win' };
+    return { text: days >= 30 ? lt('{diff} ({pct}%) in 30 days', vars) : ltn(days, '{diff} ({pct}%) in {n} day', '{diff} ({pct}%) in {n} days', vars), short: `${vars.diff} (${pct}%)`, days, tone: diff < 0 ? 'overpay' : 'win' };
   }
 
-  function changeRow(change) {
-    const value = textValue(change.text);
-    if (change.tone) value.classList.add('routility-tone-' + change.tone);
-    const row = nativeRow(lt('Price Change'), value);
-    row.classList.add('routility-change-row');
-    return row;
+  const DEMAND_LEVELS = { 'Very Low': 1, Low: 2, Normal: 3, High: 4, 'Very High': 5 };
+
+  function marketAnchor() {
+    return document.querySelector('#favorites-button') || document.querySelector('.favorites-button-container')?.parentElement || null;
   }
 
-  function placeChangeRow(details, change) {
-    if (!change || !itemExtras.change || !itemExtras.usd || details.querySelector('.routility-change-row')) return;
-    const after = [...details.querySelectorAll('.routility-injected.item-info-row-container')].pop();
-    const anchor = details.querySelector('.toggle-target.item-info-row-container');
-    const row = changeRow(change);
+  function marketTile(label, value, sub) {
+    const tile = el('div', 'routility-market-tile');
+    const main = el('div', 'text-title-medium content-emphasis routility-market-value');
+    if (value) main.append(value);
+    tile.append(el('div', 'text-body-small content-muted routility-market-label', label), main);
+    if (sub) tile.append(sub);
+    return tile;
+  }
+
+  function demandMeter(demand) {
+    const level = DEMAND_LEVELS[demand];
+    if (!level) return null;
+    const meter = el('div', 'routility-market-meter routility-market-meter-' + (level > 3 ? 'high' : level === 3 ? 'mid' : 'low'));
+    meter.setAttribute('aria-hidden', 'true');
+    for (let i = 1; i <= 5; i++) meter.appendChild(el('span', i <= level ? 'routility-market-on' : ''));
+    return meter;
+  }
+
+  function fillChange(tile, change) {
+    if (!change) return tile.remove();
+    const value = el('span', change.tone ? 'routility-tone-' + change.tone : '', change.short);
+    tile.querySelector('.routility-market-value').replaceChildren(value);
+    tile.querySelector('.routility-market-sub')?.remove();
+    tile.append(el('div', 'text-body-small content-muted routility-market-sub', change.days >= 30 ? lt('Past 30 Days') : new Intl.NumberFormat(window.RoUtilityI18n.locale(), { style: 'unit', unit: 'day', unitDisplay: 'long' }).format(change.days)));
+  }
+
+  function marketBox(item) {
+    const { formatNumber } = window.RoUtilityUI;
+    const box = el('div', 'routility-injected routility-market');
+    box.dataset.item = String(item.id);
+    const grid = el('div', 'routility-market-grid');
+    const add = (label, value, sub) => {
+      const tile = marketTile(label, value, sub);
+      grid.appendChild(tile);
+      return tile;
+    };
+    const wait = () => el('span', 'routility-sk routility-market-sk');
+    const waitSub = () => el('div', 'routility-market-sub', ' ');
+    if (itemExtras.demand && item.demand) add(lt('Demand'), lt(item.demand), demandMeter(item.demand));
+    const change = itemChanges.get(String(item.id));
+    if (itemExtras.change && itemExtras.usd && change !== false) {
+      const tile = add(lt('Price Change'), wait(), waitSub());
+      tile.classList.add('routility-market-change');
+      if (change) fillChange(tile, change);
+    }
+    if (itemExtras.copies && item.copies != null) add(lt('Copies'), formatNumber(item.copies));
+    if (itemExtras.stats && item.premiumCopies != null && (item.copies == null || item.premiumCopies <= item.copies)) add(lt('Premium Copies'), formatNumber(item.premiumCopies));
+    if (itemExtras.stats && item.hoarded && item.hoardShare > 0) add(lt('Hoarded'), lt('{pct}% of copies', { pct: Math.round(item.hoardShare * 100) }));
+    if (itemExtras.market && item.existing > 0) add(lt('Existing'), formatNumber(item.existing));
+    const grade = item.rareGrade === 'good' ? lt('Good') : item.rareGrade === 'ok' ? lt('OK') : item.rareGrade === 'bad' ? lt('Bad') : '';
+    if (itemExtras.market && grade) add(lt('Sentiment'), grade);
+    if (itemExtras.market && itemExtras.usd && item.usd > 0 && item.copies > 0) add(lt('Market Cap'), formatUSD(item.usd * item.copies));
+    if (itemExtras.trades && window.RoUtilityItemTrades) {
+      const tile = add(lt('Recent Trades'), wait(), waitSub());
+      window.RoUtilityItemTrades.fill(tile, item).catch(() => tile.remove());
+    }
+    if (grid.childElementCount) box.appendChild(grid);
+    if (itemExtras.calc) {
+      const a = el('a', 'relative clip group/interactable focus-visible:outline-focus flex justify-center items-center radius-medium bg-shift-300 content-action-utility text-label-medium routility-calc-link routility-market-calc', lt('Value it in the Trade Calculator'));
+      a.href = `https://www.roblox.com/trade-calculator#give=i${item.id}`;
+      box.appendChild(a);
+    }
+    return box.childElementCount ? box : null;
+  }
+
+  function placeMarket(item) {
+    const anchor = marketAnchor();
+    if (!anchor) return;
+    const old = document.querySelector('.routility-market');
+    if (old && old.dataset.item === String(item.id) && old.isConnected) return;
     window.RoUtilityUI.rowGate(() => {
-      if (!details.isConnected || details.querySelector('.routility-change-row')) return;
-      const last = [...details.querySelectorAll('.routility-injected.item-info-row-container')].pop() || after;
-      if (last && last.isConnected) last.after(row);
-      else if (anchor && anchor.isConnected) details.insertBefore(row, anchor);
-      else details.appendChild(row);
+      const now = document.querySelector('.routility-market');
+      if (now && now.dataset.item === String(item.id)) return;
+      now?.remove();
+      if (!anchor.isConnected || !shownItem || String(shownItem.id) !== String(item.id)) return;
+      const box = marketBox(item);
+      if (box) anchor.after(box);
     });
   }
 
@@ -108,11 +172,10 @@
     itemChanges.set(itemId, null);
     window.RoUtilityUI.request({ type: 'getHistory', id: itemId }, r => !!(r && r.points)).then((res) => {
       const points = res && res.points;
-      if (!points || points.length < 2) { itemChanges.delete(itemId); return; }
-      const change = valueChange(points, item.usd);
-      itemChanges.set(itemId, change);
-      const details = document.querySelector('.item-details-section');
-      if (details && getItemIdFromURL(window.location.href) === itemId && details.querySelector('.routility-injected')) placeChangeRow(details, change);
+      const change = points && points.length > 1 ? valueChange(points, item.usd) : null;
+      itemChanges.set(itemId, change || false);
+      const tile = document.querySelector(`.routility-market[data-item="${itemId}"] .routility-market-change`);
+      if (tile) fillChange(tile, change);
     });
   }
 
@@ -199,6 +262,7 @@
     if (!details) return;
     if (!details.querySelector('.routility-item-mark')) injectItemInfo(details, item);
     else placePriceBlock(details, item);
+    placeMarket(item);
   }
 
   function injectItemPage() {
@@ -221,6 +285,7 @@
       }
       if (!item) return;
       if (settings.itemPrices) {
+        shownItem = item;
         loadChange(itemId, item);
         ensureItemInfo(item);
         const d = document.querySelector('.item-details-section');
@@ -229,7 +294,6 @@
         deals();
         itemGuard?.disconnect();
         placeSimilar(item);
-        shownItem = item;
         itemGuard = new MutationObserver(window.RoUtilityUI.onFrame(() => { ensureItemInfo(shownItem); deals(); placeSimilar(item); }));
         itemGuard.observe(document.querySelector('#item-details-container') || document.body, { childList: true, subtree: true });
       }
@@ -415,15 +479,6 @@
     placePriceBlock(details, item);
 
     const rows = [];
-    const fills = [];
-    if (itemExtras.demand && item.demand) rows.push(nativeRow(lt('Demand'), textValue(lt(item.demand))));
-    if (itemExtras.copies && item.copies != null) rows.push(nativeRow(lt('Copies'), textValue(window.RoUtilityUI.formatNumber(item.copies))));
-    if (itemExtras.stats && item.premiumCopies != null && (item.copies == null || item.premiumCopies <= item.copies)) rows.push(nativeRow(lt('Premium Copies'), textValue(window.RoUtilityUI.formatNumber(item.premiumCopies))));
-    if (itemExtras.stats && item.hoarded && item.hoardShare > 0) rows.push(nativeRow(lt('Hoarded'), textValue(lt('{pct}% of copies', { pct: Math.round(item.hoardShare * 100) }))));
-    if (itemExtras.market && itemExtras.usd && item.usd > 0 && item.copies > 0) rows.push(nativeRow(lt('Market Cap'), textValue(formatUSD(item.usd * item.copies))));
-    if (itemExtras.market && item.existing > 0) rows.push(nativeRow(lt('Existing'), textValue(window.RoUtilityUI.formatNumber(item.existing))));
-    const grade = item.rareGrade === 'good' ? lt('Good') : item.rareGrade === 'ok' ? lt('OK') : item.rareGrade === 'bad' ? lt('Bad') : '';
-    if (itemExtras.market && grade) rows.push(nativeRow(lt('Sentiment'), textValue(grade)));
     if (itemExtras.market && item.note) rows.push(nativeRow(lt('Notes'), el('span', 'font-body text routility-item-note', String(item.note))));
     if (itemExtras.tags && window.RoUtilityUI.hasTags(item)) {
       const tags = el('span', 'flex items-center gap-small routility-item-tags');
@@ -436,17 +491,6 @@
       }
       rows.push(nativeRow(lt('Tags'), tags));
     }
-    if (itemExtras.trades && window.RoUtilityItemTrades) {
-      const holder = el('span', 'flex items-center gap-xsmall routility-it-row', lt('Loading…'));
-      const row = nativeRow(lt('Recent Trades'), holder);
-      rows.push(row);
-      fills.push(() => window.RoUtilityItemTrades.fill(holder, row, item));
-    }
-    if (itemExtras.calc) {
-      const a = el('a', 'text-link font-body routility-calc-link', lt('Value it in the Trade Calculator'));
-      a.href = `https://www.roblox.com/trade-calculator#give=i${item.id}`;
-      rows.push(nativeRow(lt('Trade'), a));
-    }
 
     window.RoUtilityUI.rowGate(() => {
       if (!details.isConnected) return;
@@ -455,9 +499,7 @@
         if (anchor) details.insertBefore(row, anchor);
         else details.appendChild(row);
       }
-      fills.forEach(f => f());
     });
-    placeChangeRow(details, itemChanges.get(String(item.id)) || itemChanges.get(getItemIdFromURL(window.location.href)));
     placeOwnedRow(details, String(item.id));
   }
 

@@ -60,7 +60,7 @@
 
   let s = null;
   let settings = {};
-  const PREFS = { forumStyle: 'modern', forumDensity: 'comfortable', forumAvatars: 'full', forumStatJoined: true, forumStatPosts: true, forumStatRap: true, forumStatValue: true, forumStatGroup: true };
+  const PREFS = { forumStyle: 'modern', forumDensity: 'comfortable', forumAvatars: 'full', forumLast: 'headshot', forumStatJoined: true, forumStatPosts: true, forumStatRap: true, forumStatValue: true, forumStatGroup: true };
   const STATS = [['forumStatJoined', LT('Joined'), 'joined'], ['forumStatPosts', LT('Total Posts'), 'posts'], ['forumStatRap', 'RAP', 'rap'], ['forumStatValue', LT('Value'), 'value'], ['forumStatGroup', LT('Community'), 'group']];
 
   function pref(key) {
@@ -74,6 +74,7 @@
     c.toggle('routility-forum-compact', pref('forumDensity') === 'compact');
     c.toggle('routility-forum-avatars-off', pref('forumAvatars') === 'off');
     c.toggle('routility-forum-avatars-headshot', pref('forumAvatars') === 'headshot');
+    c.toggle('routility-forum-last-text', pref('forumLast') === 'text');
     const master = { value: 'showValues', rap: 'showRap' };
     for (const [key, , cls] of STATS) c.toggle('routility-forum-hide-' + cls, pref(key) === false || (master[cls] && settings[master[cls]] === false));
   }
@@ -462,6 +463,7 @@
     section(lt('Style'), 'forumStyle', choiceRow('forumStyle', [['modern', lt('Modern')], ['classic', lt('Classic 2017')]]));
     section(lt('Density'), 'forumDensity', choiceRow('forumDensity', [['comfortable', lt('Comfortable')], ['compact', lt('Compact')]]));
     section(lt('Avatars'), 'forumAvatars', choiceRow('forumAvatars', [['full', lt('Full Body')], ['headshot', lt('Headshot')], ['off', lt('Off')]]));
+    section(lt('Last Post'), 'forumLast', choiceRow('forumLast', [['headshot', lt('Headshot')], ['text', lt('Text Only')]]));
     const stats = el('div', 'routility-forum-custom-section');
     stats.appendChild(el('div', 'text-label-medium content-emphasis routility-forum-custom-title', lt('Poster Stats')));
     const statRow = el('div', 'routility-forum-choices');
@@ -811,9 +813,55 @@
     }
     const w = when(last.at);
     const box = last.threadId ? link('', 'thread/' + encodeURIComponent(last.threadId), 'routility-forum-lastlink content-emphasis') : el('div', 'routility-forum-lastlink');
-    box.appendChild(el('div', 'routility-forum-strong', w ? w.label : ''));
-    if (last.username) box.appendChild(el('div', 'routility-forum-user', String(last.username)));
+    fillLast(box, w ? w.label : '', last.username, w ? since(last.at) : '', w && w.full);
     cell.appendChild(box);
+  }
+
+  function since(iso) {
+    const secs = Math.max(0, (Date.now() - Date.parse(iso)) / 1000);
+    const [size, unit] = [[31536000, 'year'], [2592000, 'month'], [604800, 'week'], [86400, 'day'], [3600, 'hour'], [60, 'minute']].find(([n]) => secs >= n) || [];
+    if (!size) return lt('just now');
+    return new Intl.RelativeTimeFormat(window.RoUtilityI18n.locale(), { numeric: 'always' }).format(-Math.floor(secs / size), unit);
+  }
+
+  function fillLast(box, label, username, ago, full) {
+    const head = el('span', 'routility-forum-head routility-forum-last-head');
+    if (username) head.dataset.name = String(username);
+    const lines = el('div', 'routility-forum-last-lines');
+    lines.appendChild(el('div', 'routility-forum-strong routility-forum-last-date', label));
+    if (username) lines.appendChild(el('div', 'routility-forum-user', String(username)));
+    const when = el('div', 'content-muted routility-forum-last-ago', ago);
+    if (full) when.dataset.rtTip = full;
+    lines.appendChild(when);
+    box.append(head, lines);
+  }
+
+  function lastSkeleton() {
+    const box = el('div', 'routility-forum-lastlink');
+    const lines = el('div', 'routility-forum-last-lines');
+    lines.append(sk(88), sk(64));
+    box.append(el('span', 'routility-forum-head routility-forum-last-head'), lines);
+    return box;
+  }
+
+  const nameIds = new Map();
+
+  async function loadLastHeads() {
+    if (!s || !s.root || pref('forumLast') === 'text') return;
+    const heads = [...s.root.querySelectorAll('.routility-forum-last-head[data-name]:empty')];
+    const names = [...new Set(heads.map(h => h.dataset.name))].filter(n => !nameIds.has(n));
+    if (names.length) {
+      const res = await robloxJson('https://users.roblox.com/v1/usernames/users', { usernames: names.slice(0, 100), excludeBannedUsers: false });
+      for (const u of (res && res.data) || []) nameIds.set(String(u.requestedUsername), String(u.id));
+    }
+    for (const h of heads) {
+      const id = nameIds.get(h.dataset.name);
+      if (!id || !h.isConnected || h.firstChild) continue;
+      const img = headshotEl(id, 36);
+      img.className = '';
+      img.removeAttribute('style');
+      h.appendChild(img);
+    }
   }
 
   function renderIndex() {
@@ -851,8 +899,7 @@
         const last = el('td', 'routility-forum-num routility-forum-last content-emphasis');
         threads.appendChild(sk(52));
         posts.appendChild(sk(60));
-        last.appendChild(sk(64));
-        last.appendChild(sk(88));
+        last.appendChild(lastSkeleton());
         tr.append(threads, posts, last);
         tb.appendChild(tr);
         cells.set(f.id, { threads, posts, last });
@@ -878,6 +925,7 @@
         const wrap = fill(c.last, f ? null : '-');
         if (f) lastPostCell(wrap, f.lastPost);
       }
+      loadLastHeads();
     });
   }
 
@@ -946,14 +994,8 @@
     const pages = threadPages(t);
     const box = link('', withQuery('thread/' + encodeURIComponent(t.id), { page: pages }), 'routility-forum-lastlink content-emphasis');
     const w = t.lastPost ? when(t.lastPost.at) : null;
-    if (t.pinned) {
-      box.appendChild(el('div', 'routility-forum-strong', lt('Pinned Post')));
-      if (t.username) box.appendChild(el('div', 'routility-forum-user', String(t.username)));
-    } else {
-      box.appendChild(el('div', 'routility-forum-strong', w ? w.label : ''));
-      const who = (t.lastPost && t.lastPost.username) || t.username;
-      if (who) box.appendChild(el('div', 'routility-forum-user', String(who)));
-    }
+    if (t.pinned) fillLast(box, lt('Pinned Post'), t.username, lt('Pinned Post'));
+    else fillLast(box, w ? w.label : '', (t.lastPost && t.lastPost.username) || t.username, w ? since(t.lastPost.at) : '', w && w.full);
     last.appendChild(box);
     tr.appendChild(last);
     return tr;
@@ -980,7 +1022,7 @@
         tr.appendChild(td);
       }
       const last = el('td', 'routility-forum-num routility-forum-last');
-      last.append(sk(56), sk(84));
+      last.appendChild(lastSkeleton());
       tr.appendChild(last);
       tbody.appendChild(tr);
     }
@@ -1098,6 +1140,7 @@
           return;
         }
         for (const t of threads) tbody.appendChild(threadRow(t, Object.assign({ views }, opts), st));
+        loadLastHeads();
         if (!document.hidden) tbody.classList.add('routility-reveal');
         pagerSlot.replaceChildren(pager(Math.min(page, Math.max(pages, 1)), Math.max(pages, 1), opts.hrefFor));
         restoreScroll();
@@ -1954,6 +1997,7 @@
     applyPrefs();
     paintCustomize();
     if (s && before !== null && before !== pref('forumAvatars') && pref('forumAvatars') !== 'off') swapAvatars();
+    loadLastHeads();
     if (was !== now && ROOT.test(RoUtilityPath())) {
       if (now) setup();
       else location.reload();

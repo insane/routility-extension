@@ -3101,12 +3101,10 @@
  "You Get": "受け取る",
  "YOU GET": "受け取る",
  "You get {pct}% more RAP": "RAP が{pct}%多くもらえます",
- "You get {pct}% more value": "価値が{pct}%多くもらえます",
  "You give": "渡す",
  "You Give": "渡す",
  "YOU GIVE": "渡す",
  "You give {pct}% more RAP": "RAP を{pct}%多く渡します",
- "You give {pct}% more value": "価値を{pct}%多く渡します",
  "You give, {n} items": {
   "other": "渡す、{n}個のアイテム"
  },
@@ -3408,12 +3406,6 @@
  "Which year’s front page games show in the Classics row.": "クラシック列に表示するトップページのゲームの年。",
  "{n} trades in the past week": {
   "other": "過去1週間で{n}件のトレード"
- },
- "{n} trades in the past month": {
-  "other": "過去1か月で{n}件のトレード"
- },
- "{n} trades all time": {
-  "other": "これまでに{n}件のトレード"
  },
  "Recent Trades": "最近のトレード",
  "See trades": "トレードを見る",
@@ -4424,5 +4416,7 @@
   "other": "routility.ioにあと{n}個のアイテム"
  },
  "Skip Special Serials": "特別なシリアルは除外",
- "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "#1、#777、#1234のような特別なシリアルを受け取る場合、払いすぎの警告と「このトレードを確認しました」のチェックを表示しません。"
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "#1、#777、#1234のような特別なシリアルを受け取る場合、払いすぎの警告と「このトレードを確認しました」のチェックを表示しません。",
+ "Text Only": "テキストのみ",
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "最後に投稿した人の顔写真と投稿からの経過時間、または日付と名前だけを表示します。"
 }

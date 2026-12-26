@@ -19326,3 +19326,144 @@ html .routility-modal.routility-lf-modal { width: min(760px, calc(100vw - 32px))
   .routility-ads-filter > .routility-mass-pick-menu { display: flex; flex-direction: column; max-height: 60vh; overflow-y: auto; }
   .routility-ads-filter .routility-mass-pick-col { max-height: none; overflow: visible; }
 }
+
+@media (min-width: 768px) {
+  .routility-friendsown-host { flex-wrap: wrap; gap: 8px; max-width: 420px; }
+}
+
+.routility-market {
+  float: left;
+  clear: left;
+  box-sizing: border-box;
+  width: 420px;
+  max-width: 100%;
+  margin-top: 16px;
+}
+
+.routility-market-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.routility-market-tile {
+  min-width: 0;
+  padding: 10px 14px 12px;
+  border-radius: calc(10px * var(--routility-round, 1));
+  background: rgba(127, 127, 127, 0.12);
+}
+
+.routility-market-tile:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.routility-market-tile > .routility-market-value {
+  margin-top: 2px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.routility-market-sk {
+  display: inline-block;
+  width: 84px;
+  height: 16px;
+  vertical-align: middle;
+}
+
+.routility-market-sub {
+  min-height: 18px;
+  line-height: 18px;
+}
+
+.routility-market-trades {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 8px;
+}
+
+.routility-market-meter {
+  display: flex;
+  gap: 3px;
+  height: 18px;
+  align-items: center;
+}
+
+.routility-market-meter > span {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(127, 127, 127, 0.3);
+}
+
+.routility-market-meter-high > .routility-market-on { background: var(--color-system-success, #02b757); }
+.routility-market-meter-mid > .routility-market-on { background: var(--color-system-warning, #e2a03f); }
+.routility-market-meter-low > .routility-market-on { background: var(--color-system-alert, #f04848); }
+
+.routility-market-calc {
+  min-height: 40px;
+  padding: 8px 12px;
+  text-align: center;
+  text-decoration: none !important;
+}
+
+.routility-market-calc:hover { filter: brightness(1.12); }
+.routility-market-grid + .routility-market-calc { margin-top: 8px; }
+
+@media (max-width: 767px) {
+  .routility-market {
+    float: none;
+    clear: both;
+    width: auto;
+    margin: 12px 12px 0;
+  }
+}
+
+.routility-calc-balance {
+  grid-column: 1 / -1;
+  margin: 14px 20px 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(127, 127, 127, 0.18);
+}
+
+.routility-calc-balance-labels {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+
+.routility-calc-balance-bar {
+  display: flex;
+  gap: 4px;
+  height: 8px;
+}
+
+.routility-calc-balance-bar > span {
+  flex: 1 1 0;
+  min-width: 6px;
+  border-radius: 4px;
+  background: rgba(127, 127, 127, 0.45);
+}
+
+.routility-calc-balance-bar > .routility-calc-balance-win { background: var(--color-system-success, #02b757); }
+.routility-calc-balance-bar > .routility-calc-balance-lose { background: var(--color-system-alert, #f04848); }
+
+@media (max-width: 1720px) {
+  html:not(.routility-2017) #transactions-web-app .user-transactions-container { padding-inline: 24px; }
+}
+
+tr.routility-tx-zero { opacity: 0.45; }
+
+@media (min-width: 901px) and (max-width: 1360px) {
+  .routility-calc-summary.routility-calc-summary-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .routility-calc-summary-4 > .routility-calc-summary-cell:nth-child(4) {
+    grid-column: 1 / -1;
+    margin: 14px 20px 0;
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(127, 127, 127, 0.18);
+  }
+}

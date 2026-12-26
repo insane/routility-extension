@@ -3518,12 +3518,10 @@
  "You Get": "Ты получаешь",
  "YOU GET": "ТЫ ПОЛУЧАЕШЬ",
  "You get {pct}% more RAP": "Ты получаешь на {pct}% больше RAP",
- "You get {pct}% more value": "Ты получаешь на {pct}% больше ценности",
  "You give": "Ты отдаёшь",
  "You Give": "Ты отдаёшь",
  "YOU GIVE": "ТЫ ОТДАЁШЬ",
  "You give {pct}% more RAP": "Ты отдаёшь на {pct}% больше RAP",
- "You give {pct}% more value": "Ты отдаёшь на {pct}% больше ценности",
  "You give, {n} items": {
   "one": "Ты отдаёшь, {n} предмет",
   "few": "Ты отдаёшь, {n} предмета",
@@ -3855,18 +3853,6 @@
   "few": "{n} обмена за неделю",
   "many": "{n} обменов за неделю",
   "other": "{n} обмена за неделю"
- },
- "{n} trades in the past month": {
-  "one": "{n} обмен за месяц",
-  "few": "{n} обмена за месяц",
-  "many": "{n} обменов за месяц",
-  "other": "{n} обмена за месяц"
- },
- "{n} trades all time": {
-  "one": "{n} обмен за всё время",
-  "few": "{n} обмена за всё время",
-  "many": "{n} обменов за всё время",
-  "other": "{n} обмена за всё время"
  },
  "Recent Trades": "Последние обмены",
  "See trades": "Смотреть обмены",
@@ -4916,5 +4902,7 @@
   "other": "Ещё {n} предмета на routility.io"
  },
  "Skip Special Serials": "Пропускать особые серийники",
- "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Без предупреждения о переплате и без галочки «Я проверил этот обмен», если ты получишь особый серийник, например #1, #777 или #1234."
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Без предупреждения о переплате и без галочки «Я проверил этот обмен», если ты получишь особый серийник, например #1, #777 или #1234.",
+ "Text Only": "Только текст",
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Портрет автора последнего сообщения и сколько времени прошло, или только дата и имя."
 }

@@ -3101,12 +3101,10 @@
  "You Get": "받는 것",
  "YOU GET": "받는 것",
  "You get {pct}% more RAP": "RAP를 {pct}% 더 받음",
- "You get {pct}% more value": "가치를 {pct}% 더 받음",
  "You give": "주는 것",
  "You Give": "주는 것",
  "YOU GIVE": "주는 것",
  "You give {pct}% more RAP": "RAP를 {pct}% 더 줌",
- "You give {pct}% more value": "가치를 {pct}% 더 줌",
  "You give, {n} items": {
   "other": "주는 것, 아이템 {n}개"
  },
@@ -3408,12 +3406,6 @@
  "Which year’s front page games show in the Classics row.": "클래식 줄에 어떤 연도의 첫 페이지 게임을 보여줄지 정합니다.",
  "{n} trades in the past week": {
   "other": "지난주 거래 {n}건"
- },
- "{n} trades in the past month": {
-  "other": "지난달 거래 {n}건"
- },
- "{n} trades all time": {
-  "other": "전체 거래 {n}건"
  },
  "Recent Trades": "최근 거래",
  "See trades": "거래 보기",
@@ -4424,5 +4416,7 @@
   "other": "routility.io에 아이템 {n}개 더 있음"
  },
  "Skip Special Serials": "특별 시리얼 건너뛰기",
- "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "#1, #777, #1234 같은 특별 시리얼을 받게 될 때는 과지불 경고와 “이 거래를 검토했습니다” 체크박스를 표시하지 않습니다."
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "#1, #777, #1234 같은 특별 시리얼을 받게 될 때는 과지불 경고와 “이 거래를 검토했습니다” 체크박스를 표시하지 않습니다.",
+ "Text Only": "텍스트만",
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "마지막으로 글을 쓴 사람의 얼굴 사진과 지난 시간을 표시하거나, 날짜와 이름만 표시합니다."
 }

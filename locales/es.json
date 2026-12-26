@@ -3240,12 +3240,10 @@
  "You Get": "Recibes",
  "YOU GET": "RECIBES",
  "You get {pct}% more RAP": "Recibes {pct}% más de RAP",
- "You get {pct}% more value": "Recibes {pct}% más de valor",
  "You give": "Das",
  "You Give": "Das",
  "YOU GIVE": "DAS",
  "You give {pct}% more RAP": "Das {pct}% más de RAP",
- "You give {pct}% more value": "Das {pct}% más de valor",
  "You give, {n} items": {
   "one": "Das, {n} artículo",
   "other": "Das, {n} artículos"
@@ -3557,14 +3555,6 @@
  "{n} trades in the past week": {
   "one": "{n} intercambio la última semana",
   "other": "{n} intercambios la última semana"
- },
- "{n} trades in the past month": {
-  "one": "{n} intercambio el último mes",
-  "other": "{n} intercambios el último mes"
- },
- "{n} trades all time": {
-  "one": "{n} intercambio en total",
-  "other": "{n} intercambios en total"
  },
  "Recent Trades": "Intercambios recientes",
  "See trades": "Ver intercambios",
@@ -4588,5 +4578,7 @@
   "other": "{n} objetos más en routility.io"
  },
  "Skip Special Serials": "Omitir seriales especiales",
- "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Sin advertencia de sobrepago ni casilla “Revisé este intercambio” cuando recibirías un serial especial como #1, #777 o #1234."
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Sin advertencia de sobrepago ni casilla “Revisé este intercambio” cuando recibirías un serial especial como #1, #777 o #1234.",
+ "Text Only": "Solo texto",
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "El retrato de quien publicó por última vez y hace cuánto lo hizo, o solo la fecha y su nombre."
 }

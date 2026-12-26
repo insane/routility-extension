@@ -3518,12 +3518,10 @@
  "You Get": "Dostajesz",
  "YOU GET": "DOSTAJESZ",
  "You get {pct}% more RAP": "Dostajesz o {pct}% więcej RAP",
- "You get {pct}% more value": "Dostajesz o {pct}% więcej wartości",
  "You give": "Dajesz",
  "You Give": "Dajesz",
  "YOU GIVE": "DAJESZ",
  "You give {pct}% more RAP": "Dajesz o {pct}% więcej RAP",
- "You give {pct}% more value": "Dajesz o {pct}% więcej wartości",
  "You give, {n} items": {
   "one": "Dajesz, {n} przedmiot",
   "few": "Dajesz, {n} przedmioty",
@@ -3855,18 +3853,6 @@
   "few": "{n} wymiany w ostatnim tygodniu",
   "many": "{n} wymian w ostatnim tygodniu",
   "other": "{n} wymiany w ostatnim tygodniu"
- },
- "{n} trades in the past month": {
-  "one": "{n} wymiana w ostatnim miesiącu",
-  "few": "{n} wymiany w ostatnim miesiącu",
-  "many": "{n} wymian w ostatnim miesiącu",
-  "other": "{n} wymiany w ostatnim miesiącu"
- },
- "{n} trades all time": {
-  "one": "{n} wymiana łącznie",
-  "few": "{n} wymiany łącznie",
-  "many": "{n} wymian łącznie",
-  "other": "{n} wymiany łącznie"
  },
  "Recent Trades": "Ostatnie wymiany",
  "See trades": "Zobacz wymiany",
@@ -4914,5 +4900,7 @@
   "other": "Jeszcze {n} przedmiotu na routility.io"
  },
  "Skip Special Serials": "Pomijaj specjalne numery seryjne",
- "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Bez ostrzeżenia o przepłacie i bez pola „Sprawdziłem(-am) tę wymianę”, gdy masz dostać specjalny numer seryjny, np. #1, #777 lub #1234."
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Bez ostrzeżenia o przepłacie i bez pola „Sprawdziłem(-am) tę wymianę”, gdy masz dostać specjalny numer seryjny, np. #1, #777 lub #1234.",
+ "Text Only": "Tylko tekst",
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Portret autora ostatniego posta i czas od jego dodania albo tylko data i nazwa."
 }

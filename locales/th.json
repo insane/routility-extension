@@ -3101,12 +3101,10 @@
  "You Get": "คุณได้",
  "YOU GET": "คุณได้",
  "You get {pct}% more RAP": "คุณได้ RAP มากกว่า {pct}%",
- "You get {pct}% more value": "คุณได้มูลค่ามากกว่า {pct}%",
  "You give": "คุณให้",
  "You Give": "คุณให้",
  "YOU GIVE": "คุณให้",
  "You give {pct}% more RAP": "คุณให้ RAP มากกว่า {pct}%",
- "You give {pct}% more value": "คุณให้มูลค่ามากกว่า {pct}%",
  "You give, {n} items": {
   "other": "คุณให้, {n} ไอเทม"
  },
@@ -3408,12 +3406,6 @@
  "Which year’s front page games show in the Classics row.": "เลือกว่าแถวคลาสสิกจะแสดงเกมจากหน้าแรกของปีไหน",
  "{n} trades in the past week": {
   "other": "เทรด {n} ครั้งในสัปดาห์ที่ผ่านมา"
- },
- "{n} trades in the past month": {
-  "other": "เทรด {n} ครั้งในเดือนที่ผ่านมา"
- },
- "{n} trades all time": {
-  "other": "เทรดทั้งหมด {n} ครั้ง"
  },
  "Recent Trades": "เทรดล่าสุด",
  "See trades": "ดูการเทรด",
@@ -4424,5 +4416,7 @@
   "other": "อีก {n} ไอเทมบน routility.io"
  },
  "Skip Special Serials": "ข้ามซีเรียลพิเศษ",
- "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "ไม่แสดงคำเตือนจ่ายเกินและช่อง “ฉันตรวจสอบการแลกเปลี่ยนนี้แล้ว” เมื่อคุณจะได้ซีเรียลพิเศษ เช่น #1, #777 หรือ #1234"
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "ไม่แสดงคำเตือนจ่ายเกินและช่อง “ฉันตรวจสอบการแลกเปลี่ยนนี้แล้ว” เมื่อคุณจะได้ซีเรียลพิเศษ เช่น #1, #777 หรือ #1234",
+ "Text Only": "ข้อความเท่านั้น",
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "รูปใบหน้าของผู้โพสต์ล่าสุดและเวลาที่ผ่านไปนับจากโพสต์ หรือแค่วันที่และชื่อ"
 }

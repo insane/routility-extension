@@ -83,24 +83,25 @@
     return out;
   }
 
-  async function fill(holder, row, item) {
+  async function fill(tile, item) {
     const id = String(item.id);
     const c = await count(id);
-    if (!holder.isConnected) return;
     if (!c || !c.all) {
-      row.remove();
+      tile.remove();
       return;
     }
-    const text = c.week ? ltn(c.week, '{n} trade in the past week', '{n} trades in the past week', { n: formatNumber(c.week) })
-      : c.month ? ltn(c.month, '{n} trade in the past month', '{n} trades in the past month', { n: formatNumber(c.month) })
-        : ltn(c.all, '{n} trade all time', '{n} trades all time', { n: formatNumber(c.all) });
-    const link = el('a', 'text-link font-body routility-it-open', lt('See trades'));
+    const [n, when] = c.week ? [c.week, lt('Past Week')] : c.month ? [c.month, lt('Past Month')] : [c.all, lt('All Time')];
+    const link = el('a', 'text-link routility-it-open', lt('See trades'));
     link.href = '#';
     link.addEventListener('click', (e) => {
       e.preventDefault();
       open([item], c.week ? '7d' : c.month ? '30d' : 'all');
     });
-    holder.replaceChildren(el('span', 'font-body text', text), document.createTextNode(' '), link);
+    const sub = el('div', 'text-body-small content-muted routility-market-sub routility-market-trades');
+    sub.append(el('span', null, when), link);
+    tile.querySelector('.routility-market-value').replaceChildren(formatNumber(n));
+    tile.querySelector('.routility-market-sub').replaceWith(sub);
+    if (!tile.isConnected) return;
     placeSection(item, c.week ? '7d' : c.month ? '30d' : 'all');
   }
 
@@ -164,10 +165,25 @@
   }
 
   async function avatars(ids, into) {
-    const need = ids.filter(i => i && !into.has(i));
+    const need = ids.filter(i => i && !into.has(i)).slice(0, 100);
     if (!need.length) return;
-    const r = await json(`https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${need.slice(0, 100).join(',')}&size=48x48&format=Webp&isCircular=true`).catch(() => null);
-    for (const d of (r && r.data) || []) if (d.imageUrl) into.set(String(d.targetId), d.imageUrl);
+    const ask = async (list) => {
+      const r = await json(`https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${list.join(',')}&size=48x48&format=Webp&isCircular=true`).catch(() => null);
+      for (const d of (r && r.data) || []) if (d.imageUrl) into.set(String(d.targetId), d.imageUrl);
+      return list.filter(i => !into.has(i));
+    };
+    let left = await ask(need);
+    if (!left.length) return;
+    (async () => {
+      for (let i = 0; i < 4 && left.length; i++) {
+        await new Promise(r => setTimeout(r, 1500));
+        left = await ask(left);
+        document.querySelectorAll('img.routility-it-head[data-user]:not([src])').forEach((img) => {
+          const src = into.get(img.dataset.user);
+          if (src) img.src = src;
+        });
+      }
+    })();
   }
 
   function person(side, heads) {
@@ -178,6 +194,7 @@
     if (id) {
       face = el('img', 'routility-it-head');
       face.alt = '';
+      face.dataset.user = String(id);
       const src = heads.get(String(id));
       if (src) face.src = src;
     } else {

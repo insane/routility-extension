@@ -437,13 +437,36 @@
       const share = bv > 0 ? Math.round(Math.abs(dv) / bv * 100) : null;
       const more = { pct: share > 999 ? '999+' : formatNumber(share) };
       const sub = Math.abs(dv) < (byRap() ? 0.5 : 0.005) ? lt('Both sides are worth the same') : share === null || !percentsOn() ? ''
-        : dv > 0 ? (byRap() ? lt('You get {pct}% more RAP', more) : lt('You get {pct}% more value', more))
-          : (byRap() ? lt('You give {pct}% more RAP', more) : lt('You give {pct}% more value', more));
+        : (dv > 0 ? lt('You get {pct}% more RAP', more) : lt('You give {pct}% more RAP', more)).replace('RAP', byRap() ? 'RAP' : cash().code);
       if (sub) line.appendChild(el('span', 'text-body-small content-muted text-truncate-end', sub));
     }
     box.appendChild(vc);
+    if (both) renderBalance(box, give, get, v);
     if (settings.calcEven === false) s.root.querySelector('.routility-calc-even')?.remove();
     else renderEven(give, get);
+  }
+
+  function renderBalance(box, give, get, v) {
+    const [a, b] = byRap() ? [give.rap, get.rap] : [give.usd, get.usd];
+    if (!(a + b > 0)) return;
+    const show = byRap() ? (n) => formatNumber(Math.round(n)) + ' RAP' : usdText;
+    const wrap = el('div', 'routility-calc-balance');
+    const labels = el('div', 'flex items-center text-label-small content-default routility-calc-balance-labels');
+    const side = (label, n, tone) => {
+      const t = el('span', null, label + ' ');
+      t.appendChild(el('b', tone, show(n)));
+      return t;
+    };
+    labels.append(side(lt('You give'), a, 'content-emphasis'), side(lt('You receive'), b, v.tone));
+    const bar = el('div', 'routility-calc-balance-bar');
+    bar.setAttribute('aria-hidden', 'true');
+    const mine = el('span', 'routility-calc-balance-give');
+    const theirs = el('span', 'routility-calc-balance-get' + (v.tone === 'content-system-success' ? ' routility-calc-balance-win' : v.tone === 'content-system-alert' ? ' routility-calc-balance-lose' : ''));
+    mine.style.flexGrow = String(a / (a + b));
+    theirs.style.flexGrow = String(b / (a + b));
+    bar.append(mine, theirs);
+    wrap.append(labels, bar);
+    box.appendChild(wrap);
   }
 
   function renderEven(give, get) {

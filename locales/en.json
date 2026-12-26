@@ -500,14 +500,6 @@
   "one": "{n} trade",
   "other": "{n} trades"
  },
- "{n} trades all time": {
-  "one": "{n} trade all time",
-  "other": "{n} trades all time"
- },
- "{n} trades in the past month": {
-  "one": "{n} trade in the past month",
-  "other": "{n} trades in the past month"
- },
  "{n} trades in the past week": {
   "one": "{n} trade in the past week",
   "other": "{n} trades in the past week"
@@ -3606,12 +3598,10 @@
  "You Get": "You Get",
  "YOU GET": "YOU GET",
  "You get {pct}% more RAP": "You get {pct}% more RAP",
- "You get {pct}% more value": "You get {pct}% more value",
  "You give": "You give",
  "You Give": "You Give",
  "YOU GIVE": "YOU GIVE",
  "You give {pct}% more RAP": "You give {pct}% more RAP",
- "You give {pct}% more value": "You give {pct}% more value",
  "You give, {n} items": {
   "one": "You give, {n} item",
   "other": "You give, {n} items"
@@ -4588,5 +4578,7 @@
   "other": "{n} more items on routility.io"
  },
  "Skip Special Serials": "Skip Special Serials",
- "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234."
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.",
+ "Text Only": "Text Only",
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "The last poster’s headshot and how long ago they posted, or just the date and their name."
 }

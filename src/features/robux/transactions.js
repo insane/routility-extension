@@ -32,6 +32,7 @@
 
   function paintUsd(s, td) {
     const n = amountOf(td);
+    td.parentElement?.classList.toggle('routility-tx-zero', n === 0 && !!td.closest('.table.summary'));
     let tag = td.querySelector(':scope > .routility-tx-usd');
     const text = n ? '≈ ' + formatUSD(Math.abs(n) * s.rate) : '';
     if (!text) {

@@ -3240,12 +3240,10 @@
  "You Get": "Você recebe",
  "YOU GET": "VOCÊ RECEBE",
  "You get {pct}% more RAP": "Você recebe {pct}% a mais de RAP",
- "You get {pct}% more value": "Você recebe {pct}% a mais de valor",
  "You give": "Você dá",
  "You Give": "Você dá",
  "YOU GIVE": "VOCÊ DÁ",
  "You give {pct}% more RAP": "Você dá {pct}% a mais de RAP",
- "You give {pct}% more value": "Você dá {pct}% a mais de valor",
  "You give, {n} items": {
   "one": "Você dá, {n} item",
   "other": "Você dá, {n} itens"
@@ -3557,14 +3555,6 @@
  "{n} trades in the past week": {
   "one": "{n} troca na última semana",
   "other": "{n} trocas na última semana"
- },
- "{n} trades in the past month": {
-  "one": "{n} troca no último mês",
-  "other": "{n} trocas no último mês"
- },
- "{n} trades all time": {
-  "one": "{n} troca no total",
-  "other": "{n} trocas no total"
  },
  "Recent Trades": "Trocas recentes",
  "See trades": "Ver trocas",
@@ -4588,5 +4578,7 @@
   "other": "Mais {n} itens no routility.io"
  },
  "Skip Special Serials": "Ignorar seriais especiais",
- "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Sem aviso de pagar demais e sem a caixa “Revisei esta troca” quando você receberia um serial especial como #1, #777 ou #1234."
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Sem aviso de pagar demais e sem a caixa “Revisei esta troca” quando você receberia um serial especial como #1, #777 ou #1234.",
+ "Text Only": "Só texto",
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "O retrato de quem postou por último e há quanto tempo foi, ou só a data e o nome."
 }

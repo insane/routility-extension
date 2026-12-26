@@ -3240,12 +3240,10 @@
  "You Get": "Du bekommst",
  "YOU GET": "DU BEKOMMST",
  "You get {pct}% more RAP": "Du bekommst {pct}% mehr RAP",
- "You get {pct}% more value": "Du bekommst {pct}% mehr Wert",
  "You give": "Du gibst",
  "You Give": "Du gibst",
  "YOU GIVE": "DU GIBST",
  "You give {pct}% more RAP": "Du gibst {pct}% mehr RAP",
- "You give {pct}% more value": "Du gibst {pct}% mehr Wert",
  "You give, {n} items": {
   "one": "Du gibst, {n} Item",
   "other": "Du gibst, {n} Items"
@@ -3557,14 +3555,6 @@
  "{n} trades in the past week": {
   "one": "{n} Handel in der letzten Woche",
   "other": "{n} Handel in der letzten Woche"
- },
- "{n} trades in the past month": {
-  "one": "{n} Handel im letzten Monat",
-  "other": "{n} Handel im letzten Monat"
- },
- "{n} trades all time": {
-  "one": "{n} Handel insgesamt",
-  "other": "{n} Handel insgesamt"
  },
  "Recent Trades": "Letzte Trades",
  "See trades": "Trades ansehen",
@@ -4588,5 +4578,7 @@
   "other": "{n} weitere Items auf routility.io"
  },
  "Skip Special Serials": "Spezielle Seriennummern überspringen",
- "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Keine Overpay-Warnung und kein Feld „Ich habe diesen Trade geprüft“, wenn du eine spezielle Seriennummer wie #1, #777 oder #1234 bekommen würdest."
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Keine Overpay-Warnung und kein Feld „Ich habe diesen Trade geprüft“, wenn du eine spezielle Seriennummer wie #1, #777 oder #1234 bekommen würdest.",
+ "Text Only": "Nur Text",
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Das Porträt des letzten Verfassers und wie lange der Beitrag her ist, oder nur Datum und Name."
 }

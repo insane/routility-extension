@@ -3101,12 +3101,10 @@
  "You Get": "Bạn nhận",
  "YOU GET": "BẠN NHẬN",
  "You get {pct}% more RAP": "Bạn nhận RAP nhiều hơn {pct}%",
- "You get {pct}% more value": "Bạn nhận giá trị nhiều hơn {pct}%",
  "You give": "Bạn đưa",
  "You Give": "Bạn đưa",
  "YOU GIVE": "BẠN ĐƯA",
  "You give {pct}% more RAP": "Bạn đưa RAP nhiều hơn {pct}%",
- "You give {pct}% more value": "Bạn đưa giá trị nhiều hơn {pct}%",
  "You give, {n} items": {
   "other": "Bạn đưa, {n} vật phẩm"
  },
@@ -3408,12 +3406,6 @@
  "Which year’s front page games show in the Classics row.": "Hàng kinh điển hiển thị trò chơi trang chủ của năm nào.",
  "{n} trades in the past week": {
   "other": "{n} giao dịch trong tuần qua"
- },
- "{n} trades in the past month": {
-  "other": "{n} giao dịch trong tháng qua"
- },
- "{n} trades all time": {
-  "other": "{n} giao dịch từ trước đến nay"
  },
  "Recent Trades": "Giao dịch gần đây",
  "See trades": "Xem giao dịch",
@@ -4424,5 +4416,7 @@
   "other": "Thêm {n} vật phẩm trên routility.io"
  },
  "Skip Special Serials": "Bỏ qua số serial đặc biệt",
- "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Không có cảnh báo trả dư và ô “Tôi đã xem kỹ giao dịch này” khi bạn sẽ nhận số serial đặc biệt như #1, #777 hoặc #1234."
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Không có cảnh báo trả dư và ô “Tôi đã xem kỹ giao dịch này” khi bạn sẽ nhận số serial đặc biệt như #1, #777 hoặc #1234.",
+ "Text Only": "Chỉ văn bản",
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Ảnh chân dung của người đăng gần nhất và thời gian đã trôi qua, hoặc chỉ ngày và tên."
 }

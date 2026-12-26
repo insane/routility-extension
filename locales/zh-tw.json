@@ -3101,12 +3101,10 @@
  "You Get": "你得到",
  "YOU GET": "你得到",
  "You get {pct}% more RAP": "你多得到 {pct}% 的 RAP",
- "You get {pct}% more value": "你多得到 {pct}% 的價值",
  "You give": "你付出",
  "You Give": "你付出",
  "YOU GIVE": "你付出",
  "You give {pct}% more RAP": "你多付出 {pct}% 的 RAP",
- "You give {pct}% more value": "你多付出 {pct}% 的價值",
  "You give, {n} items": {
   "other": "你付出，{n} 個物品"
  },
@@ -3408,12 +3406,6 @@
  "Which year’s front page games show in the Classics row.": "經典列顯示哪一年首頁上的遊戲。",
  "{n} trades in the past week": {
   "other": "過去一週 {n} 筆交易"
- },
- "{n} trades in the past month": {
-  "other": "過去一個月 {n} 筆交易"
- },
- "{n} trades all time": {
-  "other": "累計 {n} 筆交易"
  },
  "Recent Trades": "近期交易",
  "See trades": "查看交易",
@@ -4424,5 +4416,7 @@
   "other": "routility.io 上還有 {n} 件物品"
  },
  "Skip Special Serials": "略過特殊編號",
- "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "當你會得到 #1、#777 或 #1234 這類特殊編號時，不顯示多付警告，也不需要勾選「我已檢查過這筆交易」。"
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "當你會得到 #1、#777 或 #1234 這類特殊編號時，不顯示多付警告，也不需要勾選「我已檢查過這筆交易」。",
+ "Text Only": "僅文字",
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "顯示最後發文者的頭像和發文距今時間，或只顯示日期和名字。"
 }
