@@ -4422,5 +4422,7 @@
  "A button on profiles that shows the items and tags someone picked as what they want in trades on routility.io. It only shows when they picked something.": "routility.ioでトレードの希望として選ばれたアイテムとタグを表示する、プロフィールのボタンです。何か選んでいる場合だけ表示されます。",
  "{n} more items on routility.io": {
   "other": "routility.ioにあと{n}個のアイテム"
- }
+ },
+ "Skip Special Serials": "特別なシリアルは除外",
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "#1、#777、#1234のような特別なシリアルを受け取る場合、払いすぎの警告と「このトレードを確認しました」のチェックを表示しません。"
 }

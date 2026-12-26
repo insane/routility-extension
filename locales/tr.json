@@ -4585,5 +4585,7 @@
  "{n} more items on routility.io": {
   "one": "routility.io’da {n} eşya daha",
   "other": "routility.io’da {n} eşya daha"
- }
+ },
+ "Skip Special Serials": "Özel seri numaralarını atla",
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "#1, #777 veya #1234 gibi özel bir seri numarası alacağın zaman fazla ödeme uyarısı ve “Bu takası inceledim” kutusu çıkmaz."
 }

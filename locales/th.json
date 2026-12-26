@@ -4422,5 +4422,7 @@
  "A button on profiles that shows the items and tags someone picked as what they want in trades on routility.io. It only shows when they picked something.": "ปุ่มบนโปรไฟล์ที่แสดงไอเทมและแท็กที่คนนั้นเลือกไว้บน routility.io ว่าต้องการในการเทรด จะแสดงเมื่อมีการเลือกไว้เท่านั้น",
  "{n} more items on routility.io": {
   "other": "อีก {n} ไอเทมบน routility.io"
- }
+ },
+ "Skip Special Serials": "ข้ามซีเรียลพิเศษ",
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "ไม่แสดงคำเตือนจ่ายเกินและช่อง “ฉันตรวจสอบการแลกเปลี่ยนนี้แล้ว” เมื่อคุณจะได้ซีเรียลพิเศษ เช่น #1, #777 หรือ #1234"
 }

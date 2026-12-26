@@ -4914,5 +4914,7 @@
   "few": "Ещё {n} предмета на routility.io",
   "many": "Ещё {n} предметов на routility.io",
   "other": "Ещё {n} предмета на routility.io"
- }
+ },
+ "Skip Special Serials": "Пропускать особые серийники",
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Без предупреждения о переплате и без галочки «Я проверил этот обмен», если ты получишь особый серийник, например #1, #777 или #1234."
 }

@@ -4586,5 +4586,7 @@
  "{n} more items on routility.io": {
   "one": "{n} autre objet sur routility.io",
   "other": "{n} autres objets sur routility.io"
- }
+ },
+ "Skip Special Serials": "Ignorer les numéros de série spéciaux",
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Pas d’alerte de surpaiement ni de case « J’ai vérifié cet échange » quand tu recevrais un numéro de série spécial comme #1, #777 ou #1234."
 }

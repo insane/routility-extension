@@ -4912,5 +4912,7 @@
   "few": "Jeszcze {n} przedmioty na routility.io",
   "many": "Jeszcze {n} przedmiotów na routility.io",
   "other": "Jeszcze {n} przedmiotu na routility.io"
- }
+ },
+ "Skip Special Serials": "Pomijaj specjalne numery seryjne",
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Bez ostrzeżenia o przepłacie i bez pola „Sprawdziłem(-am) tę wymianę”, gdy masz dostać specjalny numer seryjny, np. #1, #777 lub #1234."
 }

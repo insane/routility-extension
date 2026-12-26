@@ -252,7 +252,7 @@
       }));
 
       if (offers.length === 2 && offers[0].matches('.trade-request-window-offer')) {
-        lastRequest = { totals: totals.map((t, i) => ({ ...t, usd: t.usd + robuxUsd[i] })), rap: offers.map((o, i) => rapOnly(o, nativeRobux[i])), items: cardsPerOffer.map(list => list.length) };
+        lastRequest = { totals: totals.map((t, i) => ({ ...t, usd: t.usd + robuxUsd[i] })), rap: offers.map((o, i) => rapOnly(o, nativeRobux[i])), items: cardsPerOffer.map(list => list.length), special: getsSpecialSerial(offers[1]) };
         sendSummary();
       }
 
@@ -1165,6 +1165,7 @@
   let previewOn = true;
   let warnOn = true;
   let warnAt = 0.15;
+  let skipSerials = false;
   let summaryOn = true;
   let lastRequest = null;
   chrome.storage.local.get('routilitySettings', (st) => {
@@ -1172,6 +1173,7 @@
     summaryOn = (st.routilitySettings || {}).tradeSendSummary !== false;
     warnOn = (st.routilitySettings || {}).tradeWarning !== false;
     warnAt = (Number((st.routilitySettings || {}).tradeWarnAt) || 15) / 100;
+    skipSerials = (st.routilitySettings || {}).tradeWarnSerials === true;
   });
   let catalog = null;
   let preview = null;
@@ -1324,6 +1326,16 @@
     closePreview();
   }
 
+  function getsSpecialSerial(offer) {
+    if (!skipSerials || !offer) return false;
+    document.dispatchEvent(new CustomEvent('routility-offer-serials'));
+    try {
+      return JSON.parse(offer.dataset.rtSerials || '[]').some(([serial, name]) => !!window.RoUtilityUI.serialKind(serial, name));
+    } catch {
+      return false;
+    }
+  }
+
   function tradeWarning(offers, totals) {
     const offer = offers[0];
     if (!offer) return;
@@ -1331,7 +1343,7 @@
     const get = totals[1].usd;
     const over = give > 0 && get >= 0 ? (give - get) / Math.max(get, 0.01) : 0;
     let banner = offer.querySelector('.routility-trade-warn');
-    if (!warnOn || !(give > 0) || totals[0].missing || totals[1].missing || over < warnAt) {
+    if (!warnOn || !(give > 0) || totals[0].missing || totals[1].missing || over < warnAt || lastRequest?.special) {
       banner?.remove();
       return;
     }
@@ -1455,7 +1467,7 @@
       row.dataset.rtTip = lt('Only items with a RoUtility value are counted');
       box.appendChild(row);
     }
-    if (warnOn && over > 0 && over >= warnAt) box.appendChild(reviewCheck(dialog));
+    if (warnOn && !lastRequest.special && over > 0 && over >= warnAt) box.appendChild(reviewCheck(dialog));
     head.after(box);
   }
 

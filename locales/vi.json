@@ -4422,5 +4422,7 @@
  "A button on profiles that shows the items and tags someone picked as what they want in trades on routility.io. It only shows when they picked something.": "Một nút trên hồ sơ hiển thị vật phẩm và thẻ mà ai đó chọn trên routility.io là thứ họ muốn khi trao đổi. Chỉ hiện khi họ đã chọn.",
  "{n} more items on routility.io": {
   "other": "Thêm {n} vật phẩm trên routility.io"
- }
+ },
+ "Skip Special Serials": "Bỏ qua số serial đặc biệt",
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Không có cảnh báo trả dư và ô “Tôi đã xem kỹ giao dịch này” khi bạn sẽ nhận số serial đặc biệt như #1, #777 hoặc #1234."
 }

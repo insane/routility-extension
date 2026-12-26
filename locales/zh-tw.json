@@ -4422,5 +4422,7 @@
  "A button on profiles that shows the items and tags someone picked as what they want in trades on routility.io. It only shows when they picked something.": "個人檔案上的按鈕，顯示對方在 routility.io 上選擇的想要交易的物品和標籤。僅在對方有選擇時顯示。",
  "{n} more items on routility.io": {
   "other": "routility.io 上還有 {n} 件物品"
- }
+ },
+ "Skip Special Serials": "略過特殊編號",
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "當你會得到 #1、#777 或 #1234 這類特殊編號時，不顯示多付警告，也不需要勾選「我已檢查過這筆交易」。"
 }

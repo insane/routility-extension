@@ -54,6 +54,24 @@
     return null;
   }
 
+  function pickedItems(offer) {
+    const count = offer.querySelectorAll('.trade-request-item .item-name').length;
+    const key = Object.keys(offer).find(k => k.startsWith('__reactFiber'));
+    for (let f = key ? offer[key] : null, i = 0; f && i < 4; i++, f = f.return) {
+      for (const side of [f, f.alternate]) {
+        const items = side?.memoizedProps?.offer?.items;
+        if (Array.isArray(items) && items.length === count) return items;
+      }
+    }
+    return [];
+  }
+
+  document.addEventListener('routility-offer-serials', () => {
+    for (const offer of document.querySelectorAll('.trade-request-window-offer')) {
+      offer.dataset.rtSerials = JSON.stringify(pickedItems(offer).filter(i => i && i.serialNumber != null).map(i => [i.serialNumber, i.itemName || '']));
+    }
+  });
+
   document.addEventListener('routility-trade-rows', (e) => {
     const rows = e.target instanceof HTMLElement ? [e.target] : document.querySelectorAll('.trade-row');
     for (const row of rows) {

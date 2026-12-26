@@ -4422,5 +4422,7 @@
  "A button on profiles that shows the items and tags someone picked as what they want in trades on routility.io. It only shows when they picked something.": "Tombol di profil yang menampilkan item dan tag pilihan seseorang di routility.io sebagai yang mereka cari dalam trade. Hanya muncul jika mereka memilih sesuatu.",
  "{n} more items on routility.io": {
   "other": "{n} item lagi di routility.io"
- }
+ },
+ "Skip Special Serials": "Lewati Serial Spesial",
+ "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Tanpa peringatan bayar lebih dan tanpa kotak “Aku sudah meninjau perdagangan ini” saat kamu akan mendapat serial spesial seperti #1, #777, atau #1234."
 }
