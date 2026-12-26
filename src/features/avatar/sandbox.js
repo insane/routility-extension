@@ -176,7 +176,7 @@
     const icon = el('span', 'routility-sb-icon');
     icon.setAttribute('aria-hidden', 'true');
     const text = el('div', 'routility-sb-text');
-    text.append(el('h2', 'text-title-medium content-emphasis margin-none text-no-wrap', lt('Sandbox Mode')), el('p', 'text-body-small content-muted margin-none routility-sb-note', lt('Try on anything from the Marketplace, limiteds included. Nothing you change here touches your real avatar.')));
+    text.append(el('h2', 'text-title-medium content-emphasis margin-none text-no-wrap', lt('Sandbox Mode')), el('p', 'text-body-small content-muted margin-none routility-sb-note', lt('Try anything on. Your real avatar won’t change.')));
     const small = (label, fn) => {
       const b = button(label);
       b.classList.replace('height-1000', 'height-800');

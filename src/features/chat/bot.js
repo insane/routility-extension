@@ -1041,6 +1041,7 @@
     }
     if (m.chips && m.chips.length) {
       const chips = el('div', 'routility-bot-chips');
+      if (m.chips.length === 6 && m.chips.every(c => /^\/\S+$/.test(c.label))) chips.classList.add('routility-bot-chips-even');
       for (const c of m.chips) {
         const b = el('button', 'routility-bot-chip text-caption-medium', c.label);
         b.type = 'button';

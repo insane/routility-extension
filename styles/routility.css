@@ -7120,6 +7120,7 @@ html:not(.routility-rf-on) .routility-rf-ignore {
 }
 
 .routility-cm-search.form-control {
+  box-sizing: border-box;
   flex: 1 1 200px;
   min-width: 0;
   height: 36px;
@@ -7176,7 +7177,7 @@ html:not(.routility-rf-on) .routility-rf-ignore {
 .routility-cm-row-sk {
   display: block;
   height: 56px;
-  margin-bottom: 4px;
+  margin: 0 8px 4px;
   background: rgba(127, 127, 127, 0.14);
   animation: routility-shimmer 1.2s ease-in-out infinite;
   cursor: default;
@@ -7317,6 +7318,12 @@ html:not(.routility-rf-on) .routility-rf-ignore {
 .routility-cm-row :focus-visible:not(input):not(textarea) {
   outline: 2px solid var(--color-system-emphasis, #335fff) !important;
   outline-offset: 2px;
+}
+
+.routility-injected :is(.routility-modal, [role="dialog"])[tabindex="-1"]:focus-visible:not(input):not(textarea),
+.routility-injected:is(.routility-modal, [role="dialog"])[tabindex="-1"]:focus-visible:not(input):not(textarea),
+:is(.routility-modal, [role="dialog"][class*="routility"])[tabindex="-1"]:focus-visible:not(input):not(textarea) {
+  outline: none !important;
 }
 
 .routility-pending {
@@ -9372,6 +9379,15 @@ html.routility-ads-page:not(.routility-ads-ready) #content::after {
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 2px;
+}
+
+.routility-bot-chips.routility-bot-chips-even {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.routility-bot-chips-even .routility-bot-chip {
+  text-align: center;
 }
 
 .routility-bot-chip {
@@ -12378,6 +12394,35 @@ html.routility-skeleton .game-home-page-container:has(> .game-home-page-loading-
   border-radius: calc(12px * var(--routility-round, 1));
 }
 
+.routility-switch[data-state] > span:not([data-state]) {
+  flex: 0 0 0px;
+}
+
+.routility-switch[data-state="checked"] > span:not([data-state]):first-of-type,
+.routility-switch[data-state="unchecked"] > span:not([data-state]):last-of-type {
+  flex-grow: 1;
+}
+
+.routility-switch[data-state="checked"] {
+  background-color: var(--color-content-emphasis, #f7f7f8);
+}
+
+.routility-switch > [data-state="unchecked"] {
+  background-color: var(--color-content-emphasis, #f7f7f8);
+}
+
+.routility-switch > [data-state="checked"] {
+  background-color: var(--inverse-content-emphasis, #202227);
+}
+
+.routility-switch .icon-filled-check {
+  color: var(--color-content-emphasis, #f7f7f8);
+}
+
+.routility-switch[data-state="unchecked"] .icon-filled-check {
+  opacity: 0;
+}
+
 .routility-bm-auto-text {
   display: flex;
   flex-direction: column;
@@ -12391,6 +12436,7 @@ html.routility-skeleton .game-home-page-container:has(> .game-home-page-loading-
 
 .routility-bm-modal .routility-cm-search.form-control {
   flex: 1 1 140px;
+  font-size: 14px;
 }
 
 .routility-cm-tools .routility-bm-game {
@@ -16287,6 +16333,7 @@ html.routility-ps-page:not(.routility-ps-ready) #content::after {
 
 .routility-sb {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   margin: 0 0 16px;
@@ -16301,18 +16348,18 @@ html.routility-ps-page:not(.routility-ps-ready) #content::after {
 }
 
 .routility-sb-text {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
+  display: contents;
+}
+
+.routility-sb-text > h2 {
+  margin-right: auto;
 }
 
 .routility-sb-note {
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  flex: 1 0 100%;
+  order: 1;
+  margin-top: -8px !important;
+  padding-left: 34px;
 }
 
 .routility-sb > .foundation-web-button {

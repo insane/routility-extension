@@ -30,7 +30,7 @@
     { label: LT('Buy Robux'), href: '/upgrades/robux', icon: 'icon-regular-robux', words: 'robux' },
     { label: LT('Account Settings'), href: '/my/account', icon: 'icon-regular-gear', words: 'settings privacy security' },
     { label: LT('RoUtility Settings'), href: '/my/account#!/routility', icon: 'icon-regular-gear', words: 'routility options extension' },
-    { label: LT('Create'), href: 'https://create.roblox.com/dashboard/creations', icon: 'icon-regular-circle-play', words: 'studio develop creator hub' },
+    { label: LT('Create'), href: 'https://create.roblox.com/dashboard/creations', icon: 'icon-regular-plus-large', words: 'studio develop creator hub' },
   ];
 
   let settings = {};
@@ -249,7 +249,7 @@
     const list = el('ul', 'routility-palette-list');
     list.id = 'routility-palette-list';
     list.setAttribute('role', 'listbox');
-    const foot = el('p', 'text-body-small content-muted margin-none routility-palette-foot', lt('Arrow keys to move, Enter to open, Ctrl Enter for a new tab, Esc to close'));
+    const foot = el('p', 'text-body-small content-muted margin-none routility-palette-foot', lt('Arrow keys to move, Enter to open, {key} Enter for a new tab, Esc to close', { key: /Mac/i.test(navigator.platform) ? '⌘' : 'Ctrl' }));
     dialog.append(field, list, foot);
     overlay.appendChild(dialog);
     const onKey = (e) => {

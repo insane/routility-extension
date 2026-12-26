@@ -404,7 +404,7 @@
         picker.textContent = '';
         note.textContent = lt('You aren’t wearing anything that can be adjusted. Hats, face, neck, shoulder, front and back accessories can be.');
       } else {
-        note.textContent = lt('Drag the preview to look around. Hair and waist accessories can’t be adjusted.');
+        note.textContent = lt('Hair and waist accessories can’t be adjusted.');
         sel = items[0];
         paintPicker(null);
         chrome.runtime.sendMessage({ type: 'getAssetThumbs', ids: items.map(a => String(a.id)) }, (res) => {

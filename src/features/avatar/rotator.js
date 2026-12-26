@@ -36,7 +36,7 @@
   }
 
   function toggle(label, checked, onChange) {
-    const btn = el('button', 'relative clip group/interactable focus-visible:outline-focus disabled:outline-none cursor-pointer grow-0 shrink-0 basis-auto flex items-center padding-xxsmall stroke-none radius-circle transition-colors width-1000 height-600 group/toggle data-[state=unchecked]:bg-action-standard data-[state=checked]:bg-system-contrast');
+    const btn = el('button', 'routility-switch relative clip group/interactable focus-visible:outline-focus disabled:outline-none cursor-pointer grow-0 shrink-0 basis-auto flex items-center padding-xxsmall stroke-none radius-circle transition-colors width-1000 height-600 group/toggle data-[state=unchecked]:bg-action-standard data-[state=checked]:bg-system-contrast');
     btn.type = 'button';
     btn.setAttribute('role', 'switch');
     btn.setAttribute('aria-label', label);
