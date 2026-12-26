@@ -7,6 +7,37 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.8.4 (December 26, 2026)
+
+Limited pages show market info as cards, the Trade Calculator gets a give and receive bar, and you can skip the overpay warning for special serials. The chat bot now works on Messages and Avatar, and the 2017 and 2020 themes get a round of fixes.
+
+**New**
+
+```diff
++ Skip Special Serials: turn off the overpay warning when you’d get a serial like #1, #777 or #1234. It’s under Overpay Warning in settings.
++ Trade Calculator: a bar shows what you give against what you get.
++ Forum: the last poster’s headshot shows next to each forum. Pick Text Only in Customize for the old look.
+```
+
+**Improved**
+
+```diff
++ Limiteds: market info is now in cards under the picture, with a meter for demand.
++ Transactions: more space on the sides, and rows at 0 are faded.
++ 2020 theme: catalog filters fit and items fill the page, and friend dates and trade tabs no longer get cut off.
+```
+
+**Fixed**
+
+```diff
+- Mass Send, Trade Calculator, Dream Item and the chat bot count Very High and Very Low demand correctly. “High demand or better” used to skip Very High items.
+- The chat bot and chat resizing work on Messages and Avatar.
+- Player pictures that fail to load try again instead of showing a broken image.
+- 2017 and 2020 themes: the chat bar, Messages tabs and page numbers keep the theme’s colors.
+- Liquid Glass: no more dark strips beside rows of games.
+- Avatar: the Robux icon shows in Outfit Worth again.
+```
+
 ## 1.8.3 (December 26, 2026)
 
 Trade Ads get demand and series filters, a Favorites tab and more sorting. Profiles show what someone is looking for, 3D previews draw icy and glowing items correctly, and trades show our value differences next to other extensions again.

@@ -7,6 +7,61 @@
   },
   "releases": [
     {
+      "version": "1.8.4",
+      "date": "2026-12-26",
+      "summary": "Limited pages show market info as cards, the Trade Calculator gets a give and receive bar, and you can skip the overpay warning for special serials. The chat bot now works on Messages and Avatar, and the 2017 and 2020 themes get a round of fixes.",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Skip Special Serials: turn off the overpay warning when you’d get a serial like #1, #777 or #1234. It’s under Overpay Warning in settings."
+        },
+        {
+          "type": "new",
+          "text": "Trade Calculator: a bar shows what you give against what you get."
+        },
+        {
+          "type": "new",
+          "text": "Forum: the last poster’s headshot shows next to each forum. Pick Text Only in Customize for the old look."
+        },
+        {
+          "type": "improved",
+          "text": "Limiteds: market info is now in cards under the picture, with a meter for demand."
+        },
+        {
+          "type": "improved",
+          "text": "Transactions: more space on the sides, and rows at 0 are faded."
+        },
+        {
+          "type": "improved",
+          "text": "2020 theme: catalog filters fit and items fill the page, and friend dates and trade tabs no longer get cut off."
+        },
+        {
+          "type": "fixed",
+          "text": "Mass Send, Trade Calculator, Dream Item and the chat bot count Very High and Very Low demand correctly. “High demand or better” used to skip Very High items."
+        },
+        {
+          "type": "fixed",
+          "text": "The chat bot and chat resizing work on Messages and Avatar."
+        },
+        {
+          "type": "fixed",
+          "text": "Player pictures that fail to load try again instead of showing a broken image."
+        },
+        {
+          "type": "fixed",
+          "text": "2017 and 2020 themes: the chat bar, Messages tabs and page numbers keep the theme’s colors."
+        },
+        {
+          "type": "fixed",
+          "text": "Liquid Glass: no more dark strips beside rows of games."
+        },
+        {
+          "type": "fixed",
+          "text": "Avatar: the Robux icon shows in Outfit Worth again."
+        }
+      ]
+    },
+    {
       "version": "1.8.3",
       "date": "2026-12-26",
       "summary": "Trade Ads get demand and series filters, a Favorites tab and more sorting. Profiles show what someone is looking for, 3D previews draw icy and glowing items correctly, and trades show our value differences next to other extensions again.",
