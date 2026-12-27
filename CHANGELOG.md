@@ -14,8 +14,8 @@ Values show up even when a price download fails, and hovering over friends on Ho
 **Fixed**
 
 ```diff
-+ Values: when a price download fails, RoUtility tries again within seconds, so values show up without refreshing the page
-+ Friends on Home: hovering over friends is much smoother, most of all in the 2020 theme
+- Values: when a price download fails, RoUtility tries again within seconds, so values show up without refreshing the page
+- Friends on Home: hovering over friends is much smoother, most of all in the 2020 theme
 ```
 
 ## 1.8.7 (December 27, 2026)
