@@ -1917,7 +1917,7 @@
   function playtimePanel(box, id) {
     const panel = el('div', 'routility-injected routility-playtime');
     const head = el('div', 'routility-pt-head');
-    head.appendChild(el('span', 'text-title-medium content-emphasis', lt('Your Most Played')));
+    head.appendChild(el('span', 'text-title-medium content-emphasis routility-pt-title', lt('Your Most Played')));
     const key = 'routilityPlaytime:' + id;
     let range = ptRange();
     let token = 0;

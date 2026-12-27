@@ -187,7 +187,8 @@
     W.setHash(HASH + (arg ? '=' + arg : ''));
     win.body.appendChild(el('div', 'routility-dream-wait routility-mu-wait'));
     let room = null;
-    win.onClose = () => { if (room) room.close(); room = null; };
+    const inRoom = (on) => document.documentElement.classList.toggle('routility-museum-open', on);
+    win.onClose = () => { if (room) room.close(); room = null; inRoom(false); };
     const [data, name, saved, lib] = await Promise.all([load(userId), W.displayName(), savedPick(userId), import(chrome.runtime.getURL('src/preview/museum.js')).catch(() => null)]);
     if (!win.open) return;
     const title = name ? lt('{name}’s Museum', { name }) : lt('Museum');
@@ -212,6 +213,7 @@
     const edit = W.button(lt('Edit Room'), () => {
       if (room) room.close();
       room = null;
+      inRoom(false);
       win.actions.hidden = true;
       win.body.replaceChildren(editor(data.items, shown, (ids) => {
         if (ids !== undefined) {
@@ -232,6 +234,7 @@
       const wait = el('div', 'routility-mu-loading text-body-small', lt('Loading the items'));
       stage.append(help, wait);
       win.body.replaceChildren(stage);
+      inRoom(true);
       let card = null;
       const hide = () => { if (card) card.remove(); card = null; };
       try {
@@ -249,6 +252,7 @@
           },
         });
       } catch {
+        inRoom(false);
         note(win, lt('Couldn’t open the museum'), lt('Your browser can’t show 3D right now.'));
       }
     }

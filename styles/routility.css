@@ -2704,10 +2704,14 @@ html.routility-av-rig-on #avatar-web-app .left-wrapper .section-sliders:not(:has
   opacity: 0.65;
 }
 
-#avatar-web-app .left-wrapper:has(.routility-av-wearing, .routility-av-rig) > .redraw-avatar,
-#avatar-web-app .left-wrapper:has(.routility-av-wearing, .routility-av-rig) > .redraw-avatar * {
+#avatar-web-app .left-wrapper:has(.routility-av-wearing, .routility-av-rig) > .redraw-avatar {
   font-size: 12px !important;
   font-weight: 500 !important;
+}
+
+#avatar-web-app .left-wrapper > .redraw-avatar * {
+  font-size: inherit !important;
+  font-weight: inherit !important;
 }
 
 #avatar-web-app .left-wrapper:has(.routility-av-wearing, .routility-av-rig) > .redraw-avatar:hover {
@@ -3015,9 +3019,17 @@ html.routility-av-restoring #avatar-web-app .tab-horizontal-submenu {
   visibility: hidden;
 }
 
+html.routility-streamer-account [id^="account-info-"][id$="-label"] ~ :not([id$="-label"]) {
+  filter: var(--rt-streamer-blur, blur(6px));
+  transition: filter 0.15s ease;
+}
+
+html.routility-streamer-account div:has(> div > [id^="account-info-"][id$="-label"]):hover {
+  --rt-streamer-blur: none;
+}
+
 html.routility-streamer-account .account-settings-value-metadata-container .settings-text-span-visible,
 html.routility-streamer-account .account-previous-username-list,
-html.routility-streamer-account div:has(> [id^="account-info-"][id$="-label"]) > :not([id$="-label"]),
 html.routility-streamer-account #account-info-username-description,
 html.routility-streamer-account .settings-left-navigation input.input-field[placeholder^="e.g."],
 html.routility-streamer-name .age-bracket-label-username,
@@ -3031,7 +3043,7 @@ html.routility-streamer-values .routility-value-row {
 
 html.routility-streamer-account .account-settings-text-field:hover .settings-text-span-visible,
 html.routility-streamer-account .account-previous-usernames:hover .account-previous-username-list,
-html.routility-streamer-account div:has(> div > [id^="account-info-"][id$="-label"]):hover :is(div:has(> [id^="account-info-"][id$="-label"]) > :not([id$="-label"]), #account-info-username-description),
+html.routility-streamer-account div:has(> div > [id^="account-info-"][id$="-label"]):hover #account-info-username-description,
 html.routility-streamer-account .settings-left-navigation input.input-field[placeholder^="e.g."]:hover,
 html.routility-streamer-account .settings-left-navigation input.input-field[placeholder^="e.g."]:focus,
 html.routility-streamer-name .age-bracket-label:hover .age-bracket-label-username,
@@ -6682,11 +6694,12 @@ html.routility-settings-mode .menu-vertical .routility-menu-divider,
   white-space: nowrap;
 }
 
-.item-card-label:has(> .routility-owned-inline:not([hidden])) > * {
+.item-card-label > :has(~ .routility-owned-inline:not([hidden])),
+.item-card-label > .routility-owned-inline:not([hidden]) {
   flex: 0 0 auto;
 }
 
-.item-card-label:has(> .routility-owned-inline:not([hidden])) > .creator-name {
+.item-card-label > .creator-name:has(~ .routility-owned-inline:not([hidden])) {
   flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -9333,8 +9346,8 @@ html.routility-ads-page:not(.routility-ads-ready) #content::after {
   z-index: 2;
 }
 
-:is(#chat-container, .react-chat-root) .react-chat-window:has(> .routility-bot-shell.routility-bot-pane) > :not(.routility-bot-shell):not(.react-chat-window-controls),
-:is(#chat-container, .react-chat-root) .react-chat-window-conversation-pane:has(> .routility-bot-shell.routility-bot-pane) > :not(.routility-bot-shell):not(.react-chat-window-controls) {
+:is(#chat-container, .react-chat-root) :is(.react-chat-window, .react-chat-window-conversation-pane) > :not(.routility-bot-shell):not(.react-chat-window-controls):has(~ .routility-bot-shell.routility-bot-pane),
+:is(#chat-container, .react-chat-root) :is(.react-chat-window, .react-chat-window-conversation-pane) > .routility-bot-shell.routility-bot-pane ~ :not(.react-chat-window-controls) {
   visibility: hidden;
 }
 
@@ -17048,7 +17061,8 @@ html.routility-streamer #rgu-nav-robux:hover .rgu-robux-amount {
   flex: 1 1 100%;
 }
 
-.container-header:has(> .routility-home-greeting):has(#mostPlayedContainer) > div:has(> #mostPlayedContainer, > * > #mostPlayedContainer) {
+.container-header > .routility-home-greeting ~ div:has(> #mostPlayedContainer, > * > #mostPlayedContainer),
+.container-header > div:has(> #mostPlayedContainer, > * > #mostPlayedContainer):has(~ .routility-home-greeting) {
   float: none !important;
   margin-top: 0 !important;
 }
@@ -17085,7 +17099,7 @@ html.routility-streamer #rgu-nav-robux:hover .rgu-robux-amount {
   margin: 0;
 }
 
-.container-header:has(#mostPlayedContainer :is(li:not(.ropro-most-played-loader-item, .rbx-upgrade-now), #mostPlayedLoadingIndicator:not([style*="none"]))) > .routility-home-greeting :is(.routility-pt-row, .routility-pt-head > :not(.routility-pt-tools), .routility-pt-tools > :not(.routility-pt-wrapped)) {
+.container-header:has(#mostPlayedContainer :is(li:not(.ropro-most-played-loader-item, .rbx-upgrade-now), #mostPlayedLoadingIndicator:not([style*="none"]))) > .routility-home-greeting :is(.routility-pt-row, .routility-pt-title, .routility-pt-backup:not(.routility-pt-wrapped), .routility-pt-range) {
   display: none !important;
 }
 
@@ -19277,10 +19291,10 @@ html.routility-2020 .routility-ads-cash .routility-calc-cash-amt { font-size: 12
 @container rt-trade (max-width: 325px) {
   .trade-row-details:has(.rovalra-trade-preview-pill) .text-date-hint:has(+ .routility-row-decline) { display: none; }
   .trade-row-details:has(.rovalra-trade-preview-pill) .routility-row-decline { margin-left: 0; }
-  .trade-row-details:has(.rovalra-trade-preview-pill) > :first-child { padding-right: 132px !important; }
+  .trade-row-details > :first-child:has(.rovalra-trade-preview-pill, ~ .rovalra-trade-preview-pill, ~ * .rovalra-trade-preview-pill) { padding-right: 132px !important; }
 }
 @container rt-trade (max-width: 280px) {
-  .trade-row-details:has(.rovalra-trade-preview-pill) > :first-child { padding-right: 0 !important; }
+  .trade-row-details > :first-child:has(.rovalra-trade-preview-pill, ~ .rovalra-trade-preview-pill, ~ * .rovalra-trade-preview-pill) { padding-right: 0 !important; }
   .trade-row-details .rovalra-trade-summary { position: static !important; transform: none !important; margin: 6px 0 0 !important; }
 }
 html.routility-2020 .trade-row-details:has(.rovalra-trade-preview-pill) .text-date-hint:has(+ .routility-row-decline) { display: none; }

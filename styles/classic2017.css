@@ -3079,13 +3079,11 @@ html.routility-2017 :is(.filters-container, .catalog-search-options-top-bar) .fi
 }
 
 html.routility-2017 :is(.filters-container, .catalog-search-options-top-bar) .filters-modal-container:has(input) > .action-buttons-container {
-  display: flex !important;
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: 8px;
   padding: 8px 12px 12px !important;
-}
-
-html.routility-2017 :is(.filters-container, .catalog-search-options-top-bar) .filters-modal-container:has(input) > .action-buttons-container > * {
-  flex: 1 1 0;
 }
 
 html.routility-2017 :is(.filters-container, .catalog-search-options-top-bar) .filters-modal-container:has(input) .MuiInputBase-root {
@@ -3094,7 +3092,7 @@ html.routility-2017 :is(.filters-container, .catalog-search-options-top-bar) .fi
   min-width: 0 !important;
 }
 
-html.routility-2017 :is(.filters-container, .catalog-search-options-top-bar) .filters-modal-container:has(input) :has(> .MuiInputBase-root, > .MuiFormControl-root) {
+html.routility-2017 :is(.filters-container, .catalog-search-options-top-bar) .filters-modal-container :has(> .MuiInputBase-root, > .MuiFormControl-root) {
   display: flex !important;
   gap: 8px;
 }
