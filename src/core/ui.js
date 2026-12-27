@@ -1253,7 +1253,7 @@
     const pending = request({ type: 'getPrices', ids, names, bundles }, r => !!(r && r.ready)).then(result => {
       if (!result || !result.ready) {
         for (const k of missing) priceCache.delete(k);
-        priceBackoff = Math.min(60000, priceBackoff ? priceBackoff * 2 : 3000);
+        priceBackoff = Math.min(12000, priceBackoff ? priceBackoff * 2 : 3000);
         priceWait = Date.now() + priceBackoff;
         return;
       }

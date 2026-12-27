@@ -403,6 +403,7 @@ function getJson(url) {
 let itemsMemo = null;
 let itemsInFlight = null;
 let lastFailure = 0;
+let failures = 0;
 let bgDb = null;
 
 function bgStore() {
@@ -453,9 +454,14 @@ async function kvSet(key, value) {
 
 async function downloadAllItems() {
   const itemsPage = async (page) => {
-    const data = await getJson(`${API_BASE}/items?limit=200&page=${page}&sort=usd&dir=desc`);
-    if (!data || !Array.isArray(data.items)) throw new Error('items page ' + page);
-    return data;
+    const url = `${API_BASE}/items?limit=200&page=${page}&sort=usd&dir=desc`;
+    for (const wait of [700, 2000, 0]) {
+      const data = await getJson(url);
+      if (data && Array.isArray(data.items)) return data;
+      if (!wait || Date.now() < (cooldownUntil.get(cooldownKey(url)) || 0)) break;
+      await new Promise(r => setTimeout(r, wait));
+    }
+    throw new Error('items page ' + page);
   };
   const extraP = getJson(`${API_BASE}/values`).catch(() => null);
   const first = await itemsPage(0);
@@ -493,10 +499,14 @@ async function downloadAllItems() {
 function fetchAllItems() {
   if (!itemsInFlight) {
     itemsInFlight = downloadAllItems()
-      .catch(() => { lastFailure = Date.now(); return null; })
+      .then((items) => { failures = 0; lastFailure = 0; return items; }, () => { failures++; lastFailure = Date.now(); return null; })
       .finally(() => { itemsInFlight = null; });
   }
   return itemsInFlight;
+}
+
+function failureWait() {
+  return itemsMemo && itemsMemo.routilityItems ? RETRY_AFTER_FAILURE : Math.min(RETRY_AFTER_FAILURE, 2500 * 2 ** failures);
 }
 
 async function getItems() {
@@ -510,7 +520,7 @@ async function getItems() {
     itemsMemo = { routilityItems: items || meta.routilityItems, routilityLastFetch: meta.routilityLastFetch, routilityItemCount: meta.routilityItemCount };
   }
   const fresh = itemsMemo.routilityItems && Date.now() - itemsMemo.routilityLastFetch < REFRESH_INTERVAL;
-  if (fresh || Date.now() - lastFailure < RETRY_AFTER_FAILURE) return itemsMemo.routilityItems || {};
+  if (fresh || Date.now() - lastFailure < failureWait()) return itemsMemo.routilityItems || {};
   const updated = fetchAllItems();
   if (itemsMemo.routilityItems && itemsMemo.routilityItemCount > 0) return itemsMemo.routilityItems;
   return (await updated) || itemsMemo.routilityItems || {};
@@ -1017,7 +1027,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === 'pricesVersion') {
     getItems().then(async () => {
       const age = Date.now() - ((itemsMemo && itemsMemo.routilityLastFetch) || 0);
-      if (age > LIVE_INTERVAL && Date.now() - lastFailure > RETRY_AFTER_FAILURE) await fetchAllItems();
+      if (age > LIVE_INTERVAL && Date.now() - lastFailure > failureWait()) await fetchAllItems();
       sendResponse({ at: (itemsMemo && itemsMemo.routilityLastFetch) || 0 });
     });
     return true;

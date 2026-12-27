@@ -3019,11 +3019,6 @@ html.routility-av-restoring #avatar-web-app .tab-horizontal-submenu {
   visibility: hidden;
 }
 
-html.routility-streamer-account [id^="account-info-"][id$="-label"] ~ :not([id$="-label"]) {
-  filter: var(--rt-streamer-blur, blur(6px));
-  transition: filter 0.15s ease;
-}
-
 html.routility-streamer-account div:has(> div > [id^="account-info-"][id$="-label"]):hover {
   --rt-streamer-blur: none;
 }

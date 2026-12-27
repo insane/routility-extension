@@ -815,9 +815,8 @@ html.routility-2017.routility-2020 .item-details-info-content .item-info-row-con
     grid-column: 1;
   }
 
-  html.routility-2017.routility-2020 .item-details-info-content .price-row-container .price-info.row-content > :not(.item-purchase-btns-container) ~ :not(.item-purchase-btns-container):has(~ .item-purchase-btns-container),
-  html.routility-2017.routility-2020 .item-details-info-content .price-row-container .price-info.row-content > :not(.item-purchase-btns-container) ~ .item-purchase-btns-container ~ :not(.item-purchase-btns-container),
-  html.routility-2017.routility-2020 .item-details-info-content .price-row-container .price-info.row-content > .item-purchase-btns-container ~ :not(.item-purchase-btns-container) ~ :not(.item-purchase-btns-container) {
+  html.routility-2017.routility-2020 .item-details-info-content .price-row-container .price-info.row-content:has(> .item-purchase-btns-container:not(:first-child)) > :is(div, a, span, p):not(.item-purchase-btns-container, :first-child),
+  html.routility-2017.routility-2020 .item-details-info-content .price-row-container .price-info.row-content:has(> .item-purchase-btns-container:first-child) > :is(div, a, span, p):not(.item-purchase-btns-container, :nth-child(2)) {
     margin-top: 5px !important;
   }
 

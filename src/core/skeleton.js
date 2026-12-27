@@ -409,12 +409,26 @@
     root.classList.toggle('routility-forum-topbar', (settings || {}).forum !== false && (settings || {}).forumTopLink !== false);
     root.classList.toggle('routility-streamer', streamer && (settings || {}).streamerRobux !== false);
     root.classList.toggle('routility-streamer-account', streamer && (settings || {}).streamerAccount !== false);
+    blurAccount(streamer && (settings || {}).streamerAccount !== false);
     root.classList.toggle('routility-streamer-payment', streamer && (settings || {}).streamerPayment !== false);
     root.classList.toggle('routility-streamer-name', streamer && !!(settings || {}).streamerName);
     root.classList.toggle('routility-streamer-avatar', streamer && !!(settings || {}).streamerAvatar);
     root.classList.toggle('routility-streamer-values', streamer && !!(settings || {}).streamerValues);
     if ((settings || {}).hideSponsored !== false) watchSponsored();
   };
+
+  let accountStyle = null;
+  function blurAccount(on) {
+    if (!on) {
+      accountStyle?.remove();
+      accountStyle = null;
+      return;
+    }
+    if (accountStyle) return;
+    accountStyle = document.createElement('style');
+    accountStyle.textContent = 'html.routility-streamer-account [id^="account-info-"][id$="-label"] ~ :not([id$="-label"]) { filter: var(--rt-streamer-blur, blur(6px)); transition: filter 0.15s ease; }';
+    root.appendChild(accountStyle);
+  }
 
   let sponsoredObserver = null;
   const SPONSORED_LIST = '.game-grid, .game-carousel, ul.hlist';

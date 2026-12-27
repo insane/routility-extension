@@ -280,7 +280,11 @@
     data.then(({ settings, item, ready }) => {
       if (getItemIdFromURL(window.location.href) !== itemId) return;
       if (!ready) {
-        if (itemRetries++ < 6) setTimeout(() => { lastItemId = null; injectItemPage(); }, 5000);
+        if (itemRetries < 40) setTimeout(() => {
+          if (getItemIdFromURL(window.location.href) !== itemId) return;
+          lastItemId = null;
+          injectItemPage();
+        }, Math.min(10000, 2000 + 1000 * itemRetries++));
         return;
       }
       if (!item) return;
