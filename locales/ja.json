@@ -4416,5 +4416,6 @@
  "Skip Special Serials": "特別なシリアルは除外",
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "#1、#777、#1234のような特別なシリアルを受け取る場合、払いすぎの警告と「このトレードを確認しました」のチェックを表示しません。",
  "Text Only": "テキストのみ",
- "The last poster’s headshot and how long ago they posted, or just the date and their name.": "最後に投稿した人の顔写真と投稿からの経過時間、または日付と名前だけを表示します。"
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "最後に投稿した人の顔写真と投稿からの経過時間、または日付と名前だけを表示します。",
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "アイテムページに、Particles や PBR Texture などアイテムの特徴をアイコンで表示します。カーソルを合わせると正確な数値が見られます。"
 }

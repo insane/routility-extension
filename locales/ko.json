@@ -4416,5 +4416,6 @@
  "Skip Special Serials": "특별 시리얼 건너뛰기",
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "#1, #777, #1234 같은 특별 시리얼을 받게 될 때는 과지불 경고와 “이 거래를 검토했습니다” 체크박스를 표시하지 않습니다.",
  "Text Only": "텍스트만",
- "The last poster’s headshot and how long ago they posted, or just the date and their name.": "마지막으로 글을 쓴 사람의 얼굴 사진과 지난 시간을 표시하거나, 날짜와 이름만 표시합니다."
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "마지막으로 글을 쓴 사람의 얼굴 사진과 지난 시간을 표시하거나, 날짜와 이름만 표시합니다.",
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "아이템 페이지에 Particles, PBR Texture 같은 아이템의 특징을 아이콘으로 보여줍니다. 마우스를 올리면 정확한 수치를 볼 수 있습니다."
 }

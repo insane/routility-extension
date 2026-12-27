@@ -353,6 +353,34 @@ function cooldownKey(url) {
   return u.origin + u.pathname.split('/').slice(0, 4).join('/');
 }
 
+const PROPS_KEY = 'routilityItemProps';
+const PROPS_MAX = 400;
+let propsSave = Promise.resolve();
+
+function cleanProps(list) {
+  const text = (v) => (typeof v === 'string' ? v.trim().slice(0, 160) : '');
+  return list.filter(Array.isArray).map(p => p.slice(0, 4).map(text)).filter(p => p[0] && p[1]).slice(0, 12);
+}
+
+async function itemProps(id) {
+  const saved = (await chrome.storage.local.get(PROPS_KEY))[PROPS_KEY] || {};
+  const hit = saved[id];
+  if (hit && Date.now() - hit.at < 864e5) return hit.props;
+  const items = await getItems().catch(() => ({}));
+  const limited = !!items[id];
+  const d = await getJson(limited ? `https://routility.io/item/${id}/details` : `https://routility.io/web/all-items/${id}`);
+  const list = limited ? d && d.item_props : d && d.item && d.item.props;
+  if (!Array.isArray(list)) return null;
+  const props = cleanProps(list);
+  propsSave = propsSave.then(async () => {
+    const now = (await chrome.storage.local.get(PROPS_KEY))[PROPS_KEY] || {};
+    now[id] = { at: Date.now(), props };
+    const keep = Object.entries(now).filter(([, v]) => Date.now() - v.at < 864e5).sort((a, b) => b[1].at - a[1].at).slice(0, PROPS_MAX);
+    await chrome.storage.local.set({ [PROPS_KEY]: Object.fromEntries(keep) });
+  }).catch(() => {});
+  return props;
+}
+
 function getJson(url) {
   const bucket = cooldownKey(url);
   if (Date.now() < (cooldownUntil.get(bucket) || 0)) return Promise.resolve(null);
@@ -1055,6 +1083,13 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         sendResponse(data);
       })
       .catch(() => sendResponse(null));
+    return true;
+  }
+
+  if (msg.type === 'itemProps') {
+    const id = String(msg.id || '');
+    if (!/^\d{1,20}$/.test(id)) { sendResponse(null); return; }
+    itemProps(id).then(sendResponse, () => sendResponse(null));
     return true;
   }
 

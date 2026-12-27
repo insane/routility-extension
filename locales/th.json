@@ -4416,5 +4416,6 @@
  "Skip Special Serials": "ข้ามซีเรียลพิเศษ",
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "ไม่แสดงคำเตือนจ่ายเกินและช่อง “ฉันตรวจสอบการแลกเปลี่ยนนี้แล้ว” เมื่อคุณจะได้ซีเรียลพิเศษ เช่น #1, #777 หรือ #1234",
  "Text Only": "ข้อความเท่านั้น",
- "The last poster’s headshot and how long ago they posted, or just the date and their name.": "รูปใบหน้าของผู้โพสต์ล่าสุดและเวลาที่ผ่านไปนับจากโพสต์ หรือแค่วันที่และชื่อ"
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "รูปใบหน้าของผู้โพสต์ล่าสุดและเวลาที่ผ่านไปนับจากโพสต์ หรือแค่วันที่และชื่อ",
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "ไอคอนบนหน้าไอเทมที่บอกว่าไอเทมมีอะไรบ้าง เช่น Particles หรือ PBR Texture ชี้เมาส์เพื่อดูตัวเลขที่แน่นอน"
 }

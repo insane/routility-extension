@@ -4416,5 +4416,6 @@
  "Skip Special Serials": "Bỏ qua số serial đặc biệt",
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Không có cảnh báo trả dư và ô “Tôi đã xem kỹ giao dịch này” khi bạn sẽ nhận số serial đặc biệt như #1, #777 hoặc #1234.",
  "Text Only": "Chỉ văn bản",
- "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Ảnh chân dung của người đăng gần nhất và thời gian đã trôi qua, hoặc chỉ ngày và tên."
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Ảnh chân dung của người đăng gần nhất và thời gian đã trôi qua, hoặc chỉ ngày và tên.",
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Các biểu tượng trên trang vật phẩm cho biết vật phẩm có gì, như Particles hoặc PBR Texture. Di chuột lên để xem con số chính xác."
 }

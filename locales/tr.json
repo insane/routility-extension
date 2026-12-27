@@ -4577,5 +4577,6 @@
  "Skip Special Serials": "Özel seri numaralarını atla",
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "#1, #777 veya #1234 gibi özel bir seri numarası alacağın zaman fazla ödeme uyarısı ve “Bu takası inceledim” kutusu çıkmaz.",
  "Text Only": "Yalnızca metin",
- "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Son gönderiyi yazanın yüz görseli ve ne kadar önce yazdığı ya da yalnızca tarih ve adı."
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Son gönderiyi yazanın yüz görseli ve ne kadar önce yazdığı ya da yalnızca tarih ve adı.",
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Eşya sayfalarında, Particles veya PBR Texture gibi eşyanın özelliklerini gösteren simgeler. Kesin sayıları görmek için üzerine gel."
 }

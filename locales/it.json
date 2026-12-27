@@ -4578,5 +4578,6 @@
  "Skip Special Serials": "Ignora i seriali speciali",
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Nessun avviso di strapagamento e nessuna casella “Ho controllato questo scambio” quando riceveresti un seriale speciale come #1, #777 o #1234.",
  "Text Only": "Solo testo",
- "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Il ritratto dell’ultimo autore e da quanto tempo ha pubblicato, oppure solo la data e il nome."
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Il ritratto dell’ultimo autore e da quanto tempo ha pubblicato, oppure solo la data e il nome.",
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Icone nelle pagine degli oggetti che mostrano cosa hanno, come Particles o PBR Texture. Passaci sopra il mouse per vedere i numeri esatti."
 }

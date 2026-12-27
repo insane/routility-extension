@@ -4416,5 +4416,6 @@
  "Skip Special Serials": "略過特殊編號",
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "當你會得到 #1、#777 或 #1234 這類特殊編號時，不顯示多付警告，也不需要勾選「我已檢查過這筆交易」。",
  "Text Only": "僅文字",
- "The last poster’s headshot and how long ago they posted, or just the date and their name.": "顯示最後發文者的頭像和發文距今時間，或只顯示日期和名字。"
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "顯示最後發文者的頭像和發文距今時間，或只顯示日期和名字。",
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "在物品頁面用圖示顯示物品的特性，例如 Particles 或 PBR Texture。將滑鼠移到圖示上即可查看確切數值。"
 }

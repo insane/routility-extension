@@ -539,6 +539,7 @@
     window.RoUtilityInvSearch.teardown();
     window.RoUtilityListOrder.teardown();
     window.RoUtilityItemExtras.teardown();
+    window.RoUtilityItemProps.teardown();
     window.RoUtilityWearing.teardown();
     window.RoUtilityTryOn.teardown();
     window.RoUtilityPriceAlert.teardown();
@@ -668,6 +669,7 @@
         chrome.storage.local.get('routilitySettings', (stored) => {
           const s = stored.routilitySettings || {};
           const id = getItemIdFromURL(window.location.href);
+          if (window.RoUtilityPath() === path && id && s.itemProps !== false) window.RoUtilityItemProps.setup(id);
           if (window.RoUtilityPath() !== path || !id || (s.itemAcquired === false && s.friendsOwn === false && s.itemSize === false && s.classicFaceThumbs === false && s.lastOnSale === false && s.itemSaleDetails === false && s.itemResale === false && s.itemUploader === false)) return;
           window.RoUtilityItemExtras.setup(id, { acquired: s.itemAcquired !== false, friends: s.friendsOwn !== false, size: s.itemSize !== false, classicFace: s.classicFaceThumbs !== false, lastSale: s.lastOnSale !== false, saleInfo: s.itemSaleDetails !== false, resale: s.itemResale !== false, uploader: s.itemUploader !== false });
         });

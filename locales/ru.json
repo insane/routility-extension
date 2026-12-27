@@ -4902,5 +4902,6 @@
  "Skip Special Serials": "Пропускать особые серийники",
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Без предупреждения о переплате и без галочки «Я проверил этот обмен», если ты получишь особый серийник, например #1, #777 или #1234.",
  "Text Only": "Только текст",
- "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Портрет автора последнего сообщения и сколько времени прошло, или только дата и имя."
+ "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Портрет автора последнего сообщения и сколько времени прошло, или только дата и имя.",
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Значки на страницах предметов, показывающие, что в них есть, например Particles или PBR Texture. Наведите курсор, чтобы увидеть точные числа."
 }
