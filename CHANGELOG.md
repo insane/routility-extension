@@ -7,6 +7,16 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.8.7 (December 27, 2026)
+
+Item pages show what an item has, like Particles or PBR Texture, with the exact numbers when you hover.
+
+**New**
+
+```diff
++ Properties: a line of icons on item pages for what an item has, like Particles, PBR Texture or Glows. Hover, tap or tab to one to see the exact numbers. Turn it off in Settings > Items > Item Page Extras.
+```
+
 ## 1.8.6 (December 27, 2026)
 
 Special serials stand out with a colored tag and frame, and trade ad tiles match your theme.

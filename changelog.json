@@ -7,6 +7,17 @@
   },
   "releases": [
     {
+      "version": "1.8.7",
+      "date": "2026-12-27",
+      "summary": "Item pages show what an item has, like Particles or PBR Texture, with the exact numbers when you hover.",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Properties: a line of icons on item pages for what an item has, like Particles, PBR Texture or Glows. Hover, tap or tab to one to see the exact numbers. Turn it off in Settings > Items > Item Page Extras."
+        }
+      ]
+    },
+    {
       "version": "1.8.6",
       "date": "2026-12-27",
       "summary": "Special serials stand out with a colored tag and frame, and trade ad tiles match your theme.",
