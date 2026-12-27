@@ -225,7 +225,7 @@
   }
 
   function askTile(value) {
-    const box = el('span', 'routility-ads-ask');
+    const box = el('span', 'thumbnail-2d-container routility-ads-ask');
     box.append(valueTag(value, { className: 'routility-ads-ask-amt', tip: false }), el('span', 'routility-ads-ask-word', lt('Value')));
     box.querySelector('.routility-val > span').textContent = value >= 1e6 ? String(Math.floor(value / 1e4) / 100) + 'M' : value >= 1e3 ? String(Math.floor(value / 100) / 10) + 'K' : formatNumber(value);
     box.dataset.rtTip = lt('Asks for {value} in value', { value: formatNumber(value) });
@@ -284,7 +284,7 @@
     if (x.type === 'tag') {
       const tag = String(x.tag || '');
       if (!Object.hasOwn(TAG_NAME, tag)) return tag ? pill(tag.replace(/[_-]+/g, ' '), 'routility-ads-tag') : null;
-      const tile = el('span', 'routility-ads-tagtile');
+      const tile = el('span', 'thumbnail-2d-container routility-ads-tagtile');
       tile.dataset.rtTip = lt(TAG_NAME[tag]) + ', ' + lt(TAG_TIP[tag]);
       tile.setAttribute('role', 'img');
       tile.setAttribute('aria-label', lt(TAG_NAME[tag]));
@@ -1166,7 +1166,7 @@
       const side = sides.look;
       side.tags.replaceChildren(...TAGS.map(tag => {
         const on = st.look.some(e => e.kind === 'tag' && e.tag === tag);
-        const b = el('button', 'routility-ads-tagbtn relative clip group/interactable cursor-pointer' + (on ? ' routility-ads-tile-on' : ''));
+        const b = el('button', 'thumbnail-2d-container routility-ads-tagbtn relative clip group/interactable cursor-pointer' + (on ? ' routility-ads-tile-on' : ''));
         b.type = 'button';
         b.dataset.rtTip = lt(TAG_NAME[tag]) + ', ' + lt(TAG_TIP[tag]);
         b.setAttribute('aria-pressed', String(on));

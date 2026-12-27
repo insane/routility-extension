@@ -256,7 +256,7 @@
     const link = el('a', 'item-card-link');
     link.href = g.id.startsWith('b') ? `https://www.roblox.com/bundles/${g.id.slice(1)}` : `https://www.roblox.com/catalog/${g.id}`;
     const thumbBox = el('div', 'item-card-thumb-container');
-    if (g.serials.length === 1) thumbBox.appendChild(window.RoUtilityUI.serialTag(g.serials[0], g.name, 'item-serial-number'));
+    if (g.serials.length === 1) window.RoUtilityUI.serialFrame(thumbBox, g.serials[0], g.name, 'item-serial-number');
     if (g.count > 1) thumbBox.appendChild(el('span', 'routility-copies', '×' + g.count));
     const holder = el('span', 'thumbnail-2d-container');
     const img = el('img');

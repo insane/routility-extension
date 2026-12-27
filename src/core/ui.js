@@ -1088,6 +1088,12 @@
     return tag;
   }
 
+  function serialFrame(box, serial, name, className) {
+    const kind = serialKind(serial, name);
+    if (kind) box.classList.add('routility-sp', 'routility-sp-' + kind);
+    box.appendChild(serialTag(serial, name, className + (kind ? ' routility-sp-tag' : '')));
+  }
+
   const SERIAL_INK = {
     one: ['#ffd36b', '#fff3c4', '#ffb547'], leet: ['#6ff3ff', '#b18cff', '#ff8ad8'], year: ['#ffb36b', '#ffe27a', '#ff7aa8'],
     second: ['#f4f7fb', '#b9c6d6', '#dfe7f0'], third: ['#f0b07a', '#c9773a', '#ffd2a6'], top10: ['#ffd0b0', '#ff9fb5'],
@@ -1723,7 +1729,7 @@
     }, 1200 * tries);
   }, true);
 
-  window.RoUtilityUI = { serialKind, serialText, serialTag, serialInk, afterTax, taxNote, statRow, placeShared, robuxPath, robloxPost, robloxSend, profileBio, checkMissing: () => checkMissing, itemTip, stripNavBadges, gameDetails, holdIcon, tagIcons, tradeTag, tradeTagText, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, itemModel, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, flagNow: (key) => flagCache.get(key), priceTitle, mark, request, confirmDialog, flash };
+  window.RoUtilityUI = { serialKind, serialText, serialTag, serialFrame, serialInk, afterTax, taxNote, statRow, placeShared, robuxPath, robloxPost, robloxSend, profileBio, checkMissing: () => checkMissing, itemTip, stripNavBadges, gameDetails, holdIcon, tagIcons, tradeTag, tradeTagText, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, itemModel, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, flagNow: (key) => flagCache.get(key), priceTitle, mark, request, confirmDialog, flash };
 })();
 
 (function () {
