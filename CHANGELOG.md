@@ -7,6 +7,24 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.8.6 (December 27, 2026)
+
+Special serials stand out with a colored tag and frame, and trade ad tiles match your theme.
+
+**Improved**
+
+```diff
++ Special serials: a colored tag, frame and glow in the limiteds window, the inventory’s Limiteds tab and inventory search
++ Limiteds window: the Limited and Limited U tags sit in from the edge
+```
+
+**Fixed**
+
+```diff
+- Trade Ads: Looking For tags and asking values no longer have a dark box that ignores your theme
+- Inventory: cards no longer overlap in small windows
+```
+
 ## 1.8.5 (December 27, 2026)
 
 Roblox pages load and scroll much smoother with RoUtility on.

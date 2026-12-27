@@ -7,6 +7,29 @@
   },
   "releases": [
     {
+      "version": "1.8.6",
+      "date": "2026-12-27",
+      "summary": "Special serials stand out with a colored tag and frame, and trade ad tiles match your theme.",
+      "changes": [
+        {
+          "type": "improved",
+          "text": "Special serials: a colored tag, frame and glow in the limiteds window, the inventory’s Limiteds tab and inventory search"
+        },
+        {
+          "type": "improved",
+          "text": "Limiteds window: the Limited and Limited U tags sit in from the edge"
+        },
+        {
+          "type": "fixed",
+          "text": "Trade Ads: Looking For tags and asking values no longer have a dark box that ignores your theme"
+        },
+        {
+          "type": "fixed",
+          "text": "Inventory: cards no longer overlap in small windows"
+        }
+      ]
+    },
+    {
       "version": "1.8.5",
       "date": "2026-12-27",
       "summary": "Roblox pages load and scroll much smoother with RoUtility on.",
