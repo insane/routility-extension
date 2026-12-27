@@ -9,12 +9,13 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 
 ## 1.8.8 (December 27, 2026)
 
-Values show up even when a price download fails, and hovering over friends on Home is much smoother.
+Values show up even when a price download fails, 3D clothing stays on in the avatar editor, and hovering over friends on Home is much smoother.
 
 **Fixed**
 
 ```diff
 - Values: when a price download fails, RoUtility tries again within seconds, so values show up without refreshing the page
+- Avatar editor: 3D clothing no longer comes off when you wear an animation, gear, shoes, makeup or a saved costume
 - Friends on Home: hovering over friends is much smoother, most of all in the 2020 theme
 ```
 
