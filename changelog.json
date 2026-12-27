@@ -7,6 +7,17 @@
   },
   "releases": [
     {
+      "version": "1.8.5",
+      "date": "2026-12-27",
+      "summary": "Roblox pages load and scroll much smoother with RoUtility on.",
+      "changes": [
+        {
+          "type": "fixed",
+          "text": "Lag: pages scroll smoothly again and load faster. Some of our styling made the browser recheck the whole page on every small change."
+        }
+      ]
+    },
+    {
       "version": "1.8.4",
       "date": "2026-12-26",
       "summary": "Limited pages show market info as cards, the Trade Calculator gets a give and receive bar, and you can skip the overpay warning for special serials. The chat bot now works on Messages and Avatar, and the 2017 and 2020 themes get a round of fixes.",

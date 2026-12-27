@@ -7,6 +7,16 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.8.5 (December 27, 2026)
+
+Roblox pages load and scroll much smoother with RoUtility on.
+
+**Fixed**
+
+```diff
+- Lag: pages scroll smoothly again and load faster. Some of our styling made the browser recheck the whole page on every small change.
+```
+
 ## 1.8.4 (December 26, 2026)
 
 Limited pages show market info as cards, the Trade Calculator gets a give and receive bar, and you can skip the overpay warning for special serials. The chat bot now works on Messages and Avatar, and the 2017 and 2020 themes get a round of fixes.
