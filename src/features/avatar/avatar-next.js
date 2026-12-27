@@ -50,6 +50,39 @@
     root.dataset.routilityAvHook = 'next';
   }
 
+  const SLOT = { 64: 'top', 65: 'top', 68: 'top', 66: 'bottom', 69: 'bottom', 72: 'bottom', 67: 'outer' };
+  let wearing = null;
+
+  function wrapAdd(original) {
+    return function (asset, current, clearing, unlimited, ...rest) {
+      const result = Reflect.apply(original, this, [asset, current, clearing, unlimited, ...rest]);
+      if (!enabled() || !asset || !Array.isArray(current) || !Array.isArray(result)) return result;
+      if (unlimited && !wearing) {
+        wearing = new Set();
+        setTimeout(() => { wearing = null; });
+      }
+      const added = asset.assetType && asset.assetType.id;
+      const keep = (a) => {
+        if (!a || a.id === asset.id) return false;
+        const type = a.assetType && a.assetType.id;
+        if (!STACKS.has(type)) return (type === 70 || type === 71) && type !== added;
+        if (unlimited && wearing.has(a.id)) return layersOn() || type !== added;
+        if (!SLOT[added] || SLOT[added] !== SLOT[type]) return true;
+        return !clearing && layersOn();
+      };
+      const have = new Set(result);
+      const out = result.filter(a => !current.includes(a));
+      let layers = out.filter(a => kind(a).layered).length;
+      for (const a of current) {
+        if (!have.has(a) && !(keep(a) && layers < MAX)) continue;
+        out.push(a);
+        if (kind(a).layered) layers++;
+      }
+      if (unlimited) wearing.add(asset.id);
+      return out;
+    };
+  }
+
   function seeContext(value) {
     if (!value || typeof value !== 'object') return;
     if (Array.isArray(value.currentlyWornAssetsList) && typeof value.setCurrentlyWornAssets === 'function') worn = value;
@@ -67,6 +100,7 @@
   function moduleKind(m) {
     if (!m || (typeof m !== 'object' && typeof m !== 'function')) return null;
     if (typeof m.useState === 'function' && typeof m.useContext === 'function' && typeof m.createContext === 'function' && typeof m.createElement === 'function') return 'react';
+    if (typeof m.addAssetToAvatar === 'function' && typeof m.buildMetaForAssets === 'function') return 'assets';
     if (typeof m.jsx === 'function' && typeof m.jsxs === 'function' && m.Fragment !== undefined) return 'jsx';
     return null;
   }
@@ -79,6 +113,11 @@
     let copy = patched.get(m);
     if (copy) return copy;
     copy = Object.assign({}, type === 'react' ? m.default : null, m);
+    if (type === 'assets') {
+      copy.addAssetToAvatar = wrapAdd(m.addAssetToAvatar);
+      patched.set(m, copy);
+      return copy;
+    }
     if (type === 'react') {
       copy.default = copy;
       const useContext = m.useContext;
