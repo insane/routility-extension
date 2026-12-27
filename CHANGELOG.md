@@ -7,6 +7,17 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.8.8 (December 27, 2026)
+
+Values show up even when a price download fails, and hovering over friends on Home is much smoother.
+
+**Fixed**
+
+```diff
++ Values: when a price download fails, RoUtility tries again within seconds, so values show up without refreshing the page
++ Friends on Home: hovering over friends is much smoother, most of all in the 2020 theme
+```
+
 ## 1.8.7 (December 27, 2026)
 
 Item pages show what an item has, like Particles or PBR Texture, with the exact numbers when you hover.
