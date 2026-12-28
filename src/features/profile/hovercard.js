@@ -392,6 +392,45 @@
     }
   }
 
+  const FRIEND = '.friends-carousel-tile, .friend-tile-dropdown';
+  let lastTile = null;
+  let resting = false;
+
+  function nudge(type, target, related) {
+    target.dispatchEvent(new MouseEvent(type, { bubbles: true, relatedTarget: related }));
+  }
+
+  function dropMenu() {
+    const menu = document.querySelector('.friend-tile-dropdown');
+    const row = menu && lastTile && lastTile.isConnected && lastTile.parentElement;
+    if (!row) return false;
+    nudge('mouseout', lastTile.querySelector('a, img') || lastTile, row);
+    nudge('mouseout', menu, row);
+    return true;
+  }
+
+  document.addEventListener('mouseover', (e) => {
+    if (!e.isTrusted || !onHome()) return;
+    const tile = e.target.closest?.('.friends-carousel-tile');
+    if (tile) lastTile = tile;
+    else if (lastTile && !e.target.closest?.(FRIEND)) {
+      const gone = lastTile;
+      setTimeout(() => { if (lastTile === gone && !document.querySelector('.friends-carousel-tile:hover, .friend-tile-dropdown:hover')) dropMenu(); }, 150);
+    }
+  }, true);
+  document.addEventListener('mouseout', (e) => {
+    if (e.isTrusted && !e.relatedTarget && onHome() && e.target.closest?.(FRIEND)) dropMenu();
+  }, true);
+  window.addEventListener('blur', (e) => {
+    if (e.target === window && onHome() && dropMenu()) resting = true;
+  });
+  document.addEventListener('mousemove', (e) => {
+    if (!resting || !e.isTrusted) return;
+    resting = false;
+    const tile = e.target.closest?.('.friends-carousel-tile');
+    if (tile && tile.parentElement) nudge('mouseout', tile.parentElement, e.target);
+  }, { capture: true, passive: true });
+
   new MutationObserver(window.RoUtilityUI.onFrame(check)).observe(document.documentElement, { childList: true, subtree: true });
 
   document.addEventListener('mousedown', (e) => {
