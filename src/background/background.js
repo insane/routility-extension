@@ -1265,7 +1265,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
   if (msg.type === 'loadDraco') {
     if (!sender.tab) { sendResponse(false); return; }
-    chrome.scripting.executeScript({ target: { tabId: sender.tab.id, frameIds: [sender.frameId || 0] }, files: [msg.script ? 'vendor/draco_decoder.js' : 'vendor/draco_wasm_wrapper.js'] })
+    chrome.scripting.executeScript({ target: { tabId: sender.tab.id, frameIds: [sender.frameId || 0] }, files: [msg.script ? 'vendor/draco_decoder.js' : 'vendor/draco_wasm_wrapper.js', 'src/preview/draco.js'] })
       .then(() => sendResponse(true), () => sendResponse(false));
     return true;
   }
