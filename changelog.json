@@ -37,6 +37,10 @@
         },
         {
           "type": "fixed",
+          "text": "Friends on Home: a friend’s card no longer stays open when you switch to another window"
+        },
+        {
+          "type": "fixed",
           "text": "Friends list: your own list no longer shows twice when it’s hidden from others"
         },
         {

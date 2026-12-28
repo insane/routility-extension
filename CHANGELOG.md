@@ -30,6 +30,7 @@ Save the original picture an item is made from, see a 3D avatar preview closer t
 - Avatar editor: 3D clothing no longer comes off when you wear an animation, gear, shoes, makeup or a saved costume
 - 3D avatar preview on Firefox: items that never showed up, like Frostfall Valkyrie, now do
 - Friends on Home: hovering over friends is much smoother, most of all in the 2020 theme
+- Friends on Home: a friend’s card no longer stays open when you switch to another window
 - Friends list: your own list no longer shows twice when it’s hidden from others
 - Search: the like, player and Robux icons show on the Avatar and Messages pages, and values are readable on light themes
 - Item pages: the friends pill lines up with the star and Report
