@@ -4579,5 +4579,21 @@
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Nessun avviso di strapagamento e nessuna casella “Ho controllato questo scambio” quando riceveresti un seriale speciale come #1, #777 o #1234.",
  "Text Only": "Solo testo",
  "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Il ritratto dell’ultimo autore e da quanto tempo ha pubblicato, oppure solo la data e il nome.",
- "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Icone nelle pagine degli oggetti che mostrano cosa hanno, come Particles o PBR Texture. Passaci sopra il mouse per vedere i numeri esatti."
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Icone nelle pagine degli oggetti che mostrano cosa hanno, come Particles o PBR Texture. Passaci sopra il mouse per vedere i numeri esatti.",
+ "Template": "Modello",
+ "Shirt template": "Modello di camicia",
+ "Pants template": "Modello di pantaloni",
+ "T-shirt picture": "Immagine della t-shirt",
+ "Texture": "Texture",
+ "Picture": "Immagine",
+ "Original picture": "Immagine originale",
+ "Effect": "Effetto",
+ "Roblox doesn’t share this file": "Roblox non condivide questo file",
+ "This item has no template": "Questo oggetto non ha un modello",
+ "One flat color, no template": "Un solo colore, nessun modello",
+ "Couldn’t load it, try again": "Caricamento non riuscito, riprova",
+ "Item Template": "Modello dell’oggetto",
+ "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "Una riga Modello nelle pagine degli oggetti che apre l’immagine originale con cui è fatto un oggetto, come il modello di una camicia o la texture di un cappello, così puoi salvarla.",
+ "View and save": "Vedi e salva",
+ "Classic face": "Volto classico"
 }

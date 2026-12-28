@@ -544,6 +544,7 @@
     window.RoUtilityListOrder.teardown();
     window.RoUtilityItemExtras.teardown();
     window.RoUtilityItemProps.teardown();
+    window.RoUtilityItemTemplate.teardown();
     window.RoUtilityWearing.teardown();
     window.RoUtilityTryOn.teardown();
     window.RoUtilityPriceAlert.teardown();
@@ -683,6 +684,7 @@
         if (window.RoUtilityPath() === path && id && (stored.routilitySettings || {}).itemExplorer !== false) window.RoUtilityExplorer.setup(id);
         const tryOpts = { preview: (stored.routilitySettings || {}).avatarPreview !== false, game: (stored.routilitySettings || {}).tryInGame !== false};
         if (window.RoUtilityPath() === path && id && (tryOpts.preview || tryOpts.game)) window.RoUtilityTryOn.setup(id, tryOpts);
+        if (window.RoUtilityPath() === path && id && (stored.routilitySettings || {}).itemTemplate !== false) window.RoUtilityItemTemplate.setup(id);
         if (window.RoUtilityPath() === path && id && (stored.routilitySettings || {}).priceAlerts !== false) window.RoUtilityPriceAlert.setup(id);
         if (window.RoUtilityPath() === path && id && (stored.routilitySettings || {}).priceWar !== false) window.RoUtilityPriceWar.setup(id);
       });
@@ -706,6 +708,7 @@
           if (s.friendsOwn !== false || s.classicFaceThumbs !== false) window.RoUtilityItemExtras.setup(bundlePage[1], { acquired: false, friends: s.friendsOwn !== false, bundle: true, classicFace: s.classicFaceThumbs !== false });
           if (s.itemExplorer !== false) window.RoUtilityExplorer.setup(bundlePage[1], { bundle: true });
           if (s.avatarPreview !== false || s.tryInGame !== false) window.RoUtilityTryOn.setupBundle(bundlePage[1], { preview: s.avatarPreview !== false, game: s.tryInGame !== false });
+          if (s.itemTemplate !== false) window.RoUtilityItemTemplate.setupBundle(bundlePage[1]);
         });
       });
       return;

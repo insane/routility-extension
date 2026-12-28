@@ -4901,5 +4901,21 @@
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Bez ostrzeżenia o przepłacie i bez pola „Sprawdziłem(-am) tę wymianę”, gdy masz dostać specjalny numer seryjny, np. #1, #777 lub #1234.",
  "Text Only": "Tylko tekst",
  "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Portret autora ostatniego posta i czas od jego dodania albo tylko data i nazwa.",
- "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Ikony na stronach przedmiotów pokazujące, co ma dany przedmiot, np. Particles lub PBR Texture. Najedź na ikonę, aby zobaczyć dokładne liczby."
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Ikony na stronach przedmiotów pokazujące, co ma dany przedmiot, np. Particles lub PBR Texture. Najedź na ikonę, aby zobaczyć dokładne liczby.",
+ "Template": "Szablon",
+ "Shirt template": "Szablon koszuli",
+ "Pants template": "Szablon spodni",
+ "T-shirt picture": "Obrazek koszulki",
+ "Texture": "Tekstura",
+ "Picture": "Obrazek",
+ "Original picture": "Oryginalny obrazek",
+ "Effect": "Efekt",
+ "Roblox doesn’t share this file": "Roblox nie udostępnia tego pliku",
+ "This item has no template": "Ten przedmiot nie ma szablonu",
+ "One flat color, no template": "Jeden kolor, brak szablonu",
+ "Couldn’t load it, try again": "Nie udało się wczytać, spróbuj ponownie",
+ "Item Template": "Szablon przedmiotu",
+ "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "Wiersz Szablon na stronach przedmiotów, który otwiera oryginalny obrazek, z którego zrobiono przedmiot, np. szablon koszuli albo teksturę kapelusza, żeby można go było zapisać.",
+ "View and save": "Zobacz i zapisz",
+ "Classic face": "Klasyczna twarz"
 }

@@ -4578,5 +4578,21 @@
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "#1, #777 veya #1234 gibi özel bir seri numarası alacağın zaman fazla ödeme uyarısı ve “Bu takası inceledim” kutusu çıkmaz.",
  "Text Only": "Yalnızca metin",
  "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Son gönderiyi yazanın yüz görseli ve ne kadar önce yazdığı ya da yalnızca tarih ve adı.",
- "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Eşya sayfalarında, Particles veya PBR Texture gibi eşyanın özelliklerini gösteren simgeler. Kesin sayıları görmek için üzerine gel."
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Eşya sayfalarında, Particles veya PBR Texture gibi eşyanın özelliklerini gösteren simgeler. Kesin sayıları görmek için üzerine gel.",
+ "Template": "Şablon",
+ "Shirt template": "Gömlek şablonu",
+ "Pants template": "Pantolon şablonu",
+ "T-shirt picture": "Tişört resmi",
+ "Texture": "Doku",
+ "Picture": "Resim",
+ "Original picture": "Orijinal resim",
+ "Effect": "Efekt",
+ "Roblox doesn’t share this file": "Roblox bu dosyayı paylaşmıyor",
+ "This item has no template": "Bu eşyanın şablonu yok",
+ "One flat color, no template": "Tek düz renk, şablon yok",
+ "Couldn’t load it, try again": "Yüklenemedi, tekrar dene",
+ "Item Template": "Eşya Şablonu",
+ "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "Eşya sayfalarında, bir eşyanın yapıldığı orijinal resmi (gömlek şablonu ya da şapka dokusu gibi) açan ve kaydetmeni sağlayan bir Şablon satırı.",
+ "View and save": "Gör ve kaydet",
+ "Classic face": "Klasik yüz"
 }

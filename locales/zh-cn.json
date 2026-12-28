@@ -4417,5 +4417,21 @@
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "当你会得到 #1、#777 或 #1234 这类特殊编号时，不显示多付警告，也不需要勾选“我已检查过这笔交易”。",
  "Text Only": "仅文字",
  "The last poster’s headshot and how long ago they posted, or just the date and their name.": "显示最后发帖者的头像和发帖距今时间，或只显示日期和名字。",
- "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "在物品页面用图标显示物品的特性，例如 Particles 或 PBR Texture。将鼠标悬停在图标上即可查看具体数值。"
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "在物品页面用图标显示物品的特性，例如 Particles 或 PBR Texture。将鼠标悬停在图标上即可查看具体数值。",
+ "Template": "模板",
+ "Shirt template": "衬衫模板",
+ "Pants template": "裤子模板",
+ "T-shirt picture": "T恤图片",
+ "Texture": "贴图",
+ "Picture": "图片",
+ "Original picture": "原始图片",
+ "Effect": "特效",
+ "Roblox doesn’t share this file": "Roblox 不提供此文件",
+ "This item has no template": "该物品没有模板",
+ "One flat color, no template": "纯色，没有模板",
+ "Couldn’t load it, try again": "加载失败，请重试",
+ "Item Template": "物品模板",
+ "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "物品页面上的“模板”一行，可打开制作该物品的原始图片，例如衬衫模板或帽子贴图，方便你保存。",
+ "View and save": "查看并保存",
+ "Classic face": "经典表情"
 }

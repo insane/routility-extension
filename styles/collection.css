@@ -124,3 +124,27 @@ html.routility-2017 .routility-dream { padding-right: 16px; padding-left: 16px; 
 .routility-mu-card .routility-mu-price { color: #6fdc7f; }
 html.routility-museum-open *, html.routility-museum-open *::before, html.routility-museum-open *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 html.routility-themed .routility-modal.routility-col-modal:has(.routility-mu-stage) { background: linear-gradient(var(--color-surface-100), var(--color-surface-100)), var(--color-surface-0) !important; }
+.routility-tpl-row .routility-tpl-link { display: inline-flex; align-items: center; gap: 6px; vertical-align: top; }
+.routility-tpl-row .routility-tpl-link:hover > span:last-child { text-decoration: underline; }
+.routility-tpl-icon { flex: none; width: 16px; height: 16px; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cpath d='M6 2C4.89543 2 4 2.89543 4 4V28C4 29.1046 4.89543 30 6 30H26C27.1046 30 28 29.1046 28 28V12.4142C28 11.8838 27.7893 11.3751 27.4142 11L19 2.58579C18.6249 2.21071 18.1162 2 17.5858 2H6ZM16 4V12C16 13.1046 16.8954 14 18 14H26V28H6V4L16 4ZM25.5858 12H18V4.41421L25.5858 12Z' fill='black'/%3E%3C/svg%3E") center / contain no-repeat; }
+.routility-modal.routility-col-modal.routility-tpl-modal { width: min(680px, calc(100vw - 32px)); height: auto; max-height: calc(100vh - 48px); }
+.routility-tpl-modal .routility-col-body { overflow-y: auto; padding-bottom: 24px; }
+.routility-tpl-modal .routility-clean-titlebox > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.routility-tpl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.routility-tpl-grid.routility-tpl-many { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+.routility-tpl-tile { display: flex; flex-direction: column; gap: 12px; min-width: 0; margin: 0; }
+.routility-tpl-pic { display: flex; align-items: center; justify-content: center; min-height: 240px; padding: 12px; overflow: hidden; border-radius: 8px; }
+.routility-tpl-pic:not(.routility-sk) { background: repeating-conic-gradient(#959aa3 0 25%, #b3b7bf 0 50%) 0 0 / 20px 20px; }
+.routility-tpl-pic > img { display: block; max-width: 100%; max-height: min(560px, calc(100vh - 240px)); object-fit: contain; }
+.routility-tpl-many .routility-tpl-pic { height: 240px; }
+.routility-tpl-many .routility-tpl-pic > img { max-height: 216px; }
+.routility-tpl-pic.routility-sk { height: 360px; }
+.routility-tpl-many .routility-tpl-pic.routility-sk { height: 240px; }
+.routility-tpl-skline { width: 180px; height: 32px; border-radius: 8px; }
+.routility-tpl-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.routility-tpl-words { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.routility-tpl-part { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.routility-tpl-foot > button { flex: none; }
+.routility-tpl-msg { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 0; text-align: center; }
+.routility-tpl-msg > p { margin: 0; }
+.routility-tpl-thumb { width: 240px; height: 240px; object-fit: contain; }

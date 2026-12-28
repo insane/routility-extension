@@ -4579,5 +4579,21 @@
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Keine Overpay-Warnung und kein Feld „Ich habe diesen Trade geprüft“, wenn du eine spezielle Seriennummer wie #1, #777 oder #1234 bekommen würdest.",
  "Text Only": "Nur Text",
  "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Das Porträt des letzten Verfassers und wie lange der Beitrag her ist, oder nur Datum und Name.",
- "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Symbole auf Artikelseiten, die zeigen, was ein Artikel hat, etwa Particles oder PBR Texture. Zeig mit der Maus darauf, um die genauen Werte zu sehen."
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Symbole auf Artikelseiten, die zeigen, was ein Artikel hat, etwa Particles oder PBR Texture. Zeig mit der Maus darauf, um die genauen Werte zu sehen.",
+ "Template": "Vorlage",
+ "Shirt template": "Hemdvorlage",
+ "Pants template": "Hosenvorlage",
+ "T-shirt picture": "T-Shirt-Bild",
+ "Texture": "Textur",
+ "Picture": "Bild",
+ "Original picture": "Originalbild",
+ "Effect": "Effekt",
+ "Roblox doesn’t share this file": "Roblox gibt diese Datei nicht frei",
+ "This item has no template": "Dieses Item hat keine Vorlage",
+ "One flat color, no template": "Nur eine Farbe, keine Vorlage",
+ "Couldn’t load it, try again": "Laden fehlgeschlagen, versuch es erneut",
+ "Item Template": "Item-Vorlage",
+ "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "Eine Vorlage-Zeile auf Item-Seiten, die das Originalbild öffnet, aus dem ein Item besteht, etwa eine Hemdvorlage oder die Textur eines Huts, damit du es speichern kannst.",
+ "View and save": "Ansehen und speichern",
+ "Classic face": "Klassisches Gesicht"
 }

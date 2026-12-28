@@ -4903,5 +4903,21 @@
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Без предупреждения о переплате и без галочки «Я проверил этот обмен», если ты получишь особый серийник, например #1, #777 или #1234.",
  "Text Only": "Только текст",
  "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Портрет автора последнего сообщения и сколько времени прошло, или только дата и имя.",
- "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Значки на страницах предметов, показывающие, что в них есть, например Particles или PBR Texture. Наведите курсор, чтобы увидеть точные числа."
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Значки на страницах предметов, показывающие, что в них есть, например Particles или PBR Texture. Наведите курсор, чтобы увидеть точные числа.",
+ "Template": "Шаблон",
+ "Shirt template": "Шаблон рубашки",
+ "Pants template": "Шаблон штанов",
+ "T-shirt picture": "Картинка футболки",
+ "Texture": "Текстура",
+ "Picture": "Картинка",
+ "Original picture": "Исходная картинка",
+ "Effect": "Эффект",
+ "Roblox doesn’t share this file": "Roblox не даёт доступ к этому файлу",
+ "This item has no template": "У этого предмета нет шаблона",
+ "One flat color, no template": "Один сплошной цвет, шаблона нет",
+ "Couldn’t load it, try again": "Не удалось загрузить, попробуйте ещё раз",
+ "Item Template": "Шаблон предмета",
+ "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "Строка «Шаблон» на страницах предметов открывает исходную картинку, из которой сделан предмет, например шаблон рубашки или текстуру шляпы, чтобы её можно было сохранить.",
+ "View and save": "Посмотреть и сохранить",
+ "Classic face": "Классическое лицо"
 }

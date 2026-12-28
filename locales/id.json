@@ -4417,5 +4417,21 @@
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Tanpa peringatan bayar lebih dan tanpa kotak “Aku sudah meninjau perdagangan ini” saat kamu akan mendapat serial spesial seperti #1, #777, atau #1234.",
  "Text Only": "Teks saja",
  "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Foto wajah pengirim terakhir dan sudah berapa lama ia memposting, atau hanya tanggal dan namanya.",
- "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Ikon di halaman item yang menunjukkan apa saja yang dimiliki item, seperti Particles atau PBR Texture. Arahkan kursor untuk melihat angka pastinya."
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Ikon di halaman item yang menunjukkan apa saja yang dimiliki item, seperti Particles atau PBR Texture. Arahkan kursor untuk melihat angka pastinya.",
+ "Template": "Template",
+ "Shirt template": "Template kemeja",
+ "Pants template": "Template celana",
+ "T-shirt picture": "Gambar kaus",
+ "Texture": "Tekstur",
+ "Picture": "Gambar",
+ "Original picture": "Gambar asli",
+ "Effect": "Efek",
+ "Roblox doesn’t share this file": "Roblox tidak membagikan file ini",
+ "This item has no template": "Item ini tidak punya template",
+ "One flat color, no template": "Satu warna polos, tanpa template",
+ "Couldn’t load it, try again": "Gagal memuat, coba lagi",
+ "Item Template": "Template Item",
+ "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "Baris Template di halaman item yang membuka gambar asli pembentuk item, seperti template kemeja atau tekstur topi, agar bisa kamu simpan.",
+ "View and save": "Lihat dan simpan",
+ "Classic face": "Wajah klasik"
 }

@@ -4579,5 +4579,21 @@
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Sin advertencia de sobrepago ni casilla “Revisé este intercambio” cuando recibirías un serial especial como #1, #777 o #1234.",
  "Text Only": "Solo texto",
  "The last poster’s headshot and how long ago they posted, or just the date and their name.": "El retrato de quien publicó por última vez y hace cuánto lo hizo, o solo la fecha y su nombre.",
- "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Iconos en las páginas de los artículos con lo que tiene cada uno, como Particles o PBR Texture. Pasa el ratón por encima para ver los números exactos."
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Iconos en las páginas de los artículos con lo que tiene cada uno, como Particles o PBR Texture. Pasa el ratón por encima para ver los números exactos.",
+ "Template": "Plantilla",
+ "Shirt template": "Plantilla de camisa",
+ "Pants template": "Plantilla de pantalón",
+ "T-shirt picture": "Imagen de camiseta",
+ "Texture": "Textura",
+ "Picture": "Imagen",
+ "Original picture": "Imagen original",
+ "Effect": "Efecto",
+ "Roblox doesn’t share this file": "Roblox no comparte este archivo",
+ "This item has no template": "Este artículo no tiene plantilla",
+ "One flat color, no template": "Un solo color, sin plantilla",
+ "Couldn’t load it, try again": "No se pudo cargar, inténtalo de nuevo",
+ "Item Template": "Plantilla del artículo",
+ "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "Una fila Plantilla en las páginas de artículos que abre la imagen original con la que está hecho, como la plantilla de una camisa o la textura de un sombrero, para que puedas guardarla.",
+ "View and save": "Ver y guardar",
+ "Classic face": "Cara clásica"
 }

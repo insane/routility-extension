@@ -4417,5 +4417,21 @@
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "當你會得到 #1、#777 或 #1234 這類特殊編號時，不顯示多付警告，也不需要勾選「我已檢查過這筆交易」。",
  "Text Only": "僅文字",
  "The last poster’s headshot and how long ago they posted, or just the date and their name.": "顯示最後發文者的頭像和發文距今時間，或只顯示日期和名字。",
- "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "在物品頁面用圖示顯示物品的特性，例如 Particles 或 PBR Texture。將滑鼠移到圖示上即可查看確切數值。"
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "在物品頁面用圖示顯示物品的特性，例如 Particles 或 PBR Texture。將滑鼠移到圖示上即可查看確切數值。",
+ "Template": "範本",
+ "Shirt template": "襯衫範本",
+ "Pants template": "褲子範本",
+ "T-shirt picture": "T恤圖片",
+ "Texture": "貼圖",
+ "Picture": "圖片",
+ "Original picture": "原始圖片",
+ "Effect": "特效",
+ "Roblox doesn’t share this file": "Roblox 不提供此檔案",
+ "This item has no template": "此物品沒有範本",
+ "One flat color, no template": "純色，沒有範本",
+ "Couldn’t load it, try again": "載入失敗，請再試一次",
+ "Item Template": "物品範本",
+ "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "物品頁面上的「範本」一列，可開啟製作該物品的原始圖片，例如襯衫範本或帽子貼圖，方便你儲存。",
+ "View and save": "查看並儲存",
+ "Classic face": "經典表情"
 }

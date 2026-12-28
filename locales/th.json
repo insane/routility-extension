@@ -4417,5 +4417,21 @@
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "ไม่แสดงคำเตือนจ่ายเกินและช่อง “ฉันตรวจสอบการแลกเปลี่ยนนี้แล้ว” เมื่อคุณจะได้ซีเรียลพิเศษ เช่น #1, #777 หรือ #1234",
  "Text Only": "ข้อความเท่านั้น",
  "The last poster’s headshot and how long ago they posted, or just the date and their name.": "รูปใบหน้าของผู้โพสต์ล่าสุดและเวลาที่ผ่านไปนับจากโพสต์ หรือแค่วันที่และชื่อ",
- "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "ไอคอนบนหน้าไอเทมที่บอกว่าไอเทมมีอะไรบ้าง เช่น Particles หรือ PBR Texture ชี้เมาส์เพื่อดูตัวเลขที่แน่นอน"
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "ไอคอนบนหน้าไอเทมที่บอกว่าไอเทมมีอะไรบ้าง เช่น Particles หรือ PBR Texture ชี้เมาส์เพื่อดูตัวเลขที่แน่นอน",
+ "Template": "เทมเพลต",
+ "Shirt template": "เทมเพลตเสื้อ",
+ "Pants template": "เทมเพลตกางเกง",
+ "T-shirt picture": "รูปเสื้อยืด",
+ "Texture": "เท็กซ์เจอร์",
+ "Picture": "รูปภาพ",
+ "Original picture": "รูปต้นฉบับ",
+ "Effect": "เอฟเฟกต์",
+ "Roblox doesn’t share this file": "Roblox ไม่เปิดให้ใช้ไฟล์นี้",
+ "This item has no template": "ไอเทมนี้ไม่มีเทมเพลต",
+ "One flat color, no template": "สีเดียวล้วน ไม่มีเทมเพลต",
+ "Couldn’t load it, try again": "โหลดไม่สำเร็จ ลองอีกครั้ง",
+ "Item Template": "เทมเพลตไอเทม",
+ "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "แถวเทมเพลตในหน้าไอเทมที่เปิดรูปต้นฉบับที่ใช้ทำไอเทม เช่น เทมเพลตเสื้อหรือเท็กซ์เจอร์หมวก เพื่อให้คุณบันทึกได้",
+ "View and save": "ดูและบันทึก",
+ "Classic face": "หน้าแบบคลาสสิก"
 }

@@ -4417,5 +4417,21 @@
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "Không có cảnh báo trả dư và ô “Tôi đã xem kỹ giao dịch này” khi bạn sẽ nhận số serial đặc biệt như #1, #777 hoặc #1234.",
  "Text Only": "Chỉ văn bản",
  "The last poster’s headshot and how long ago they posted, or just the date and their name.": "Ảnh chân dung của người đăng gần nhất và thời gian đã trôi qua, hoặc chỉ ngày và tên.",
- "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Các biểu tượng trên trang vật phẩm cho biết vật phẩm có gì, như Particles hoặc PBR Texture. Di chuột lên để xem con số chính xác."
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "Các biểu tượng trên trang vật phẩm cho biết vật phẩm có gì, như Particles hoặc PBR Texture. Di chuột lên để xem con số chính xác.",
+ "Template": "Mẫu",
+ "Shirt template": "Mẫu áo",
+ "Pants template": "Mẫu quần",
+ "T-shirt picture": "Hình áo thun",
+ "Texture": "Họa tiết",
+ "Picture": "Hình ảnh",
+ "Original picture": "Hình gốc",
+ "Effect": "Hiệu ứng",
+ "Roblox doesn’t share this file": "Roblox không chia sẻ tệp này",
+ "This item has no template": "Vật phẩm này không có mẫu",
+ "One flat color, no template": "Chỉ một màu, không có mẫu",
+ "Couldn’t load it, try again": "Không tải được, hãy thử lại",
+ "Item Template": "Mẫu Vật Phẩm",
+ "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "Dòng Mẫu trên trang vật phẩm mở hình gốc tạo nên vật phẩm, như mẫu áo hoặc họa tiết của mũ, để bạn lưu lại.",
+ "View and save": "Xem và lưu",
+ "Classic face": "Khuôn mặt cổ điển"
 }

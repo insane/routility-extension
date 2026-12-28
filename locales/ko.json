@@ -4417,5 +4417,21 @@
  "No overpay warning, and no “I’ve reviewed this trade” box, when you’d get a special serial like #1, #777 or #1234.": "#1, #777, #1234 같은 특별 시리얼을 받게 될 때는 과지불 경고와 “이 거래를 검토했습니다” 체크박스를 표시하지 않습니다.",
  "Text Only": "텍스트만",
  "The last poster’s headshot and how long ago they posted, or just the date and their name.": "마지막으로 글을 쓴 사람의 얼굴 사진과 지난 시간을 표시하거나, 날짜와 이름만 표시합니다.",
- "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "아이템 페이지에 Particles, PBR Texture 같은 아이템의 특징을 아이콘으로 보여줍니다. 마우스를 올리면 정확한 수치를 볼 수 있습니다."
+ "Icons on item pages for what an item has, like Particles or PBR Texture. Hover one to see the exact numbers.": "아이템 페이지에 Particles, PBR Texture 같은 아이템의 특징을 아이콘으로 보여줍니다. 마우스를 올리면 정확한 수치를 볼 수 있습니다.",
+ "Template": "템플릿",
+ "Shirt template": "셔츠 템플릿",
+ "Pants template": "바지 템플릿",
+ "T-shirt picture": "티셔츠 그림",
+ "Texture": "텍스처",
+ "Picture": "그림",
+ "Original picture": "원본 그림",
+ "Effect": "효과",
+ "Roblox doesn’t share this file": "Roblox가 이 파일을 공유하지 않아요",
+ "This item has no template": "이 아이템에는 템플릿이 없어요",
+ "One flat color, no template": "단색이라 템플릿이 없어요",
+ "Couldn’t load it, try again": "불러오지 못했어요. 다시 시도하세요",
+ "Item Template": "아이템 템플릿",
+ "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "아이템 페이지의 템플릿 항목에서 셔츠 템플릿이나 모자 텍스처처럼 아이템을 만든 원본 그림을 열어 저장할 수 있어요.",
+ "View and save": "보고 저장하기",
+ "Classic face": "클래식 얼굴"
 }
