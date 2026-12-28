@@ -9,8 +9,12 @@
     {
       "version": "1.8.8",
       "date": "2026-12-27",
-      "summary": "Values show up even when a price download fails, 3D clothing stays on in the avatar editor, and hovering over friends on Home is much smoother.",
+      "summary": "The 3D avatar preview looks closer to Roblox, values show up even when a price download fails, and 3D clothing stays on in the avatar editor.",
       "changes": [
+        {
+          "type": "improved",
+          "text": "3D avatar preview: closer to Roblox, with metal, shine, bumps, truer glow and soft shadows on your avatar"
+        },
         {
           "type": "fixed",
           "text": "Values: when a price download fails, RoUtility tries again within seconds, so values show up without refreshing the page"
