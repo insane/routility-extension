@@ -28,7 +28,7 @@
       const n = count?.count || 0;
       if (!n) return null;
       if (find.status === 403) return { count: n, reason: 'region' };
-      if (gate?.access === 'Granted') return { count: n, reason: 'private' };
+      if (gate?.access === 'Granted' && String(userId) !== String(myId())) return { count: n, reason: 'private' };
       return null;
     } catch {
       return null;
@@ -289,11 +289,28 @@
     return li;
   }
 
+  function nativeShown(pane) {
+    if (!document.querySelector('#friends-web-app li#friends .rbx-tab-heading.active')) return false;
+    return [...pane.querySelectorAll('li.avatar-card:not(.routility-injected)')].some(c => Number(c.id) > 0);
+  }
+
+  function clearHidden(s) {
+    s.observer?.disconnect();
+    if (s.onHash) window.removeEventListener('hashchange', s.onHash);
+    document.querySelectorAll('.routility-friend-list, .routility-friend-pager, .routility-friends-subtitle, #friends-web-app .routility-hidden-source').forEach(n => n.remove());
+    document.querySelectorAll('#friends-web-app .section-content-off').forEach(n => { n.style.display = ''; });
+  }
+
   function ensure() {
     const s = state;
-    if (!s || !s.count || !/^#!\/friends\b/.test(location.hash || '#!/friends')) return;
+    if (!s || !s.count || s.native || !/^#!\/friends\b/.test(location.hash || '#!/friends')) return;
     const pane = document.querySelector('#friends-web-app .tab-pane.active .friends-content');
     if (!pane) return;
+    if (nativeShown(pane)) {
+      s.native = true;
+      clearHidden(s);
+      return;
+    }
     const empty = pane.querySelector('.section-content-off');
     if (empty && empty.style.display !== 'none') empty.style.display = 'none';
     let list = pane.querySelector('.routility-friend-list');
@@ -366,7 +383,7 @@
     window.addEventListener('hashchange', s.onHash);
     ensure();
     const friends = await load(userId);
-    if (state !== s) return;
+    if (state !== s || s.native) return;
     if (!friends || !friends.length) {
       teardown();
       return;
@@ -375,7 +392,7 @@
     s.friends = friends;
     ensure();
     const live = await presence(ids);
-    if (state !== s) return;
+    if (state !== s || s.native) return;
     s.live = live;
     const list = document.querySelector('.routility-friend-list');
     const holder = document.querySelector('.routility-friend-pager');
@@ -1216,10 +1233,7 @@
     reveal?.disconnect();
     reveal = null;
     if (!state) return;
-    state.observer?.disconnect();
-    if (state.onHash) window.removeEventListener('hashchange', state.onHash);
-    document.querySelectorAll('.routility-friend-list, .routility-friend-pager, .routility-friends-subtitle, #friends-web-app .routility-hidden-source').forEach(n => n.remove());
-    document.querySelectorAll('#friends-web-app .section-content-off').forEach(n => { n.style.display = ''; });
+    clearHidden(state);
     state = null;
   }
 
