@@ -9,7 +9,13 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 
 ## 1.8.8 (December 27, 2026)
 
-The 3D avatar preview looks closer to Roblox, values show up even when a price download fails, and 3D clothing stays on in the avatar editor.
+Save the original picture an item is made from, see a 3D avatar preview closer to Roblox, and keep 3D clothing on in the avatar editor.
+
+**New**
+
+```diff
++ Item Template: item pages have a Template row that shows the original picture an item is made from, like a shirt template or a hat’s texture, and lets you save it. Turn it off in Settings > Items
+```
 
 **Improved**
 
@@ -24,6 +30,9 @@ The 3D avatar preview looks closer to Roblox, values show up even when a price d
 - Avatar editor: 3D clothing no longer comes off when you wear an animation, gear, shoes, makeup or a saved costume
 - 3D avatar preview on Firefox: items that never showed up, like Frostfall Valkyrie, now do
 - Friends on Home: hovering over friends is much smoother, most of all in the 2020 theme
+- Friends list: your own list no longer shows twice when it’s hidden from others
+- Search: the like, player and Robux icons show on the Avatar and Messages pages, and values are readable on light themes
+- Item pages: the friends pill lines up with the star and Report
 ```
 
 ## 1.8.7 (December 27, 2026)
