@@ -6508,6 +6508,15 @@ html.routility-settings-mode .menu-vertical .routility-menu-divider,
   width: auto !important;
 }
 
+.routility-friendsown-host > button.routility-injected {
+  position: relative;
+  top: 3px;
+}
+
+.routility-friendsown-host > .favorites-button-container {
+  margin-right: 4px;
+}
+
 .routility-friendsown-chip .routility-mutual-stack {
   margin-right: 6px;
 }
@@ -12953,6 +12962,7 @@ html.routility-nav-hold #wrap.logged-in.left-nav-new-width #container-main {
 
 .routility-search-pill-val {
   background-color: var(--color-shift-300, rgba(127, 127, 127, 0.22));
+  color: var(--color-content-emphasis, #fff);
 }
 
 .routility-search-pill-val .routility-val {
@@ -12962,7 +12972,6 @@ html.routility-nav-hold #wrap.logged-in.left-nav-new-width #container-main {
 .routility-search-pill-val .routility-val-icon {
   width: 15px;
   height: 15px;
-  color: var(--color-content-emphasis, #fff);
 }
 
 .routility-ic-prices {
