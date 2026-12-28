@@ -1,4 +1,5 @@
 import * as THREE from '../../vendor/three.js';
+import { PLASTIC, applySurface, applyGlow, softSun, dress, dropMaterial } from './preview-look.js';
 
 const ACCESSORY = new Set([8, 41, 42, 43, 44, 45, 46, 47, 57, 58, 76, 77]);
 const LAYERED = new Set([64, 65, 66, 67, 68, 69, 70, 71, 72]);
@@ -838,7 +839,7 @@ class ParticleEffect {
 }
 
 function material(color, map) {
-  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.9, metalness: 0 });
+  const m = new THREE.MeshStandardMaterial({ color, roughness: PLASTIC, metalness: 0 });
   if (map) {
     m.map = map;
     m.alphaTest = 0.5;
@@ -920,17 +921,6 @@ function tinted(bitmap, [r, g, b], size) {
   return c;
 }
 
-function glow(m, mask, tint, strength) {
-  m.emissiveMap = paint(null, [mask], 512, 512);
-  m.emissiveMap.colorSpace = '';
-  m.emissive = new THREE.Color().setRGB(...tint, THREE.SRGBColorSpace);
-  m.emissiveIntensity = Math.max(0, Math.min(10, strength));
-  m.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n\ttotalEmissiveRadiance *= diffuseColor.rgb;');
-  };
-  m.customProgramCacheKey = () => 'routility-glow';
-}
-
 async function linkedImage(assetId, propNames, upright) {
   try {
     const { model } = await loadModel(assetId);
@@ -1005,7 +995,7 @@ export class AvatarScene {
     sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024);
     Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 8, bottom: -4, near: 1, far: 40 });
-    sun.shadow.bias = -0.0005;
+    softSun(sun);
     sun.shadow.radius = 4;
     this.scene.add(sun);
     this.scene.add(sun.target);
@@ -1118,11 +1108,7 @@ export class AvatarScene {
     this.effects = null;
     this.root.traverse(o => {
       if (o.geometry && !o.userData.shared) o.geometry.dispose();
-      if (o.material) {
-        if (o.material.map && !o.material.map.userData?.shared) o.material.map.dispose();
-        if (o.material.emissiveMap) o.material.emissiveMap.dispose();
-        o.material.dispose();
-      }
+      if (o.material) dropMaterial(o.material);
     });
     this.root.clear();
   }
@@ -1131,6 +1117,7 @@ export class AvatarScene {
     this.running = false;
     cancelAnimationFrame(this.raf);
     this.clear();
+    if (this.studioTarget) this.studioTarget.dispose();
     this.renderer.dispose();
   }
 }
@@ -1248,7 +1235,7 @@ function scaleFor(inst, geometry) {
   return new THREE.Vector3(1, 1, 1);
 }
 
-async function partMesh(inst, color) {
+async function partMesh(inst, color, plain) {
   const meshId = assetIdOf((prop(inst, 'MeshId') || prop(inst, 'MeshContent') || {}).value);
   const texId = assetIdOf((prop(inst, 'TextureID') || prop(inst, 'TextureContent') || {}).value);
   const special = inst.className === 'MeshPart' && meshId ? null : inst.children.find(c => c.className === 'SpecialMesh');
@@ -1257,10 +1244,18 @@ async function partMesh(inst, color) {
   const surfaceMap = surface && assetIdOf((prop(surface, 'ColorMap') || prop(surface, 'ColorMapContent') || {}).value);
   const maskId = surface && numOf(surface, 'EmissiveStrength', 1) > 0 && assetIdOf((prop(surface, 'EmissiveMaskContent') || prop(surface, 'EmissiveMask') || {}).value);
   const tex = surfaceMap || texId || (special ? assetIdOf((prop(special, 'TextureId') || {}).value) : null);
-  const [geometry, bitmap, mask] = await Promise.all([
+  const own = surfaceMap && inst.className === 'MeshPart' && !plain;
+  const extra = (name) => {
+    const id = own && assetIdOf((prop(surface, name) || prop(surface, name + 'Content') || {}).value);
+    return id ? loadTexture(id, true).catch(() => null) : null;
+  };
+  const [geometry, bitmap, mask, normal, rough, metal] = await Promise.all([
     inst.className === 'MeshPart' && meshId ? loadMesh(meshId) : sid ? loadMesh(sid) : null,
     tex ? loadTexture(tex, inst.className === 'MeshPart').catch(() => null) : null,
     maskId && surfaceMap && inst.className === 'MeshPart' ? loadTexture(maskId, true).catch(() => null) : null,
+    extra('NormalMap'),
+    extra('RoughnessMap'),
+    extra('MetalnessMap'),
   ]);
   const base = color || partColor(inst);
   const side = bitmap ? Math.min(1024, Math.max(bitmap.width || 0, bitmap.height || 0)) || 512 : 0;
@@ -1270,13 +1265,14 @@ async function partMesh(inst, color) {
   const tint = special && map ? vec(special, 'VertexColor') : null;
   const mesh = new THREE.Mesh(geometry, material(map ? (tint ? new THREE.Color(tint.x, tint.y, tint.z) : new THREE.Color(1, 1, 1)) : base, map));
   mesh.geometry.userData.shared = true;
-  if (map && mask) glow(mesh.material, mask, colorOf3(surface, 'EmissiveTint', [1, 1, 1]), numOf(surface, 'EmissiveStrength', 1));
+  if (map && mask) applyGlow(mesh.material, mask, colorOf3(surface, 'EmissiveTint', [1, 1, 1]), numOf(surface, 'EmissiveStrength', 1));
   const both = boolOf(inst, 'DoubleSided', false);
   if (both) mesh.material.side = THREE.DoubleSide;
   if (map && clear) {
     mesh.material.transparent = true;
     mesh.material.alphaTest = 0.1;
   }
+  if (map) applySurface(mesh.material, { normal, rough, metal, glass: clear });
   const see = Number((prop(inst, 'Transparency') || {}).value) || 0;
   if (see >= 0.99) mesh.visible = false;
   if (see > 0) {
@@ -1289,13 +1285,13 @@ async function partMesh(inst, color) {
   }
   const enabled = (c) => (prop(c, 'Enabled') || { value: true }).value !== false;
   const fx = [];
-  const own = cf(prop(inst, 'CFrame'));
+  const frame = cf(prop(inst, 'CFrame'));
   for (const c of inst.children) {
     if (EFFECT_CLASS.test(c.className) && enabled(c)) fx.push({ inst: c, local: null });
     if (/^(Part|MeshPart|UnionOperation)$/.test(c.className)) {
       const list = c.children.filter(e => EFFECT_CLASS.test(e.className) && enabled(e));
       if (list.length) {
-        const rel = own.clone().invert().multiply(cf(prop(c, 'CFrame')));
+        const rel = frame.clone().invert().multiply(cf(prop(c, 'CFrame')));
         for (const e of list) fx.push({ inst: e, local: rel, size: vec(c, 'Size', 'size') });
       }
     }
@@ -1629,7 +1625,7 @@ export async function buildAvatar(scene, opts) {
       const hasTexture = assetIdOf((prop(inst, 'TextureID') || {}).value);
       if (mesh && clothes && slot && clothes[slot]) {
         const own = hasTexture ? await loadTexture(hasTexture, inst.className === 'MeshPart').catch(() => null) : null;
-        mesh.material.dispose();
+        dropMaterial(mesh.material);
         const c = clothes[slot];
         mesh.material = material(new THREE.Color(1, 1, 1), paint(color, [own, c], c.width, c.height));
       }
@@ -1712,6 +1708,7 @@ export async function buildAvatar(scene, opts) {
   }
   const avatar = { rig, group, parts: placed, accessories, failed, effects, r6Blocks, holding: accessories.some(m => m.userData.accessory.attachment === 'RightGripAttachment') };
   pose(avatar);
+  dress(scene, group);
   if (opts.clearFirst) opts.clearFirst();
   scene.root.add(group);
   scene.effects = effects;
@@ -1732,7 +1729,7 @@ export async function buildItem(id) {
   const top = model.roots.find(n => /Accessory|Hat|Tool/.test(n.className)) || model.roots[0];
   const handle = top && top.children.find(c => c.name === 'Handle');
   if (!handle || !descendants(handle).some(n => EFFECT_CLASS.test(n.className))) return null;
-  const mesh = await partMesh(handle);
+  const mesh = await partMesh(handle, null, true);
   if (!mesh || !mesh.userData.fx) return null;
   const att = top.className !== 'Tool' && handle.children.find(c => c.className === 'Attachment' && /Attachment$/.test(c.name));
   const turn = new THREE.Matrix4();
