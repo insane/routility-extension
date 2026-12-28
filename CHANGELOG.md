@@ -22,6 +22,7 @@ The 3D avatar preview looks closer to Roblox, values show up even when a price d
 ```diff
 - Values: when a price download fails, RoUtility tries again within seconds, so values show up without refreshing the page
 - Avatar editor: 3D clothing no longer comes off when you wear an animation, gear, shoes, makeup or a saved costume
+- 3D avatar preview on Firefox: items that never showed up, like Frostfall Valkyrie, now do
 - Friends on Home: hovering over friends is much smoother, most of all in the 2020 theme
 ```
 

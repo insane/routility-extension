@@ -25,6 +25,10 @@
         },
         {
           "type": "fixed",
+          "text": "3D avatar preview on Firefox: items that never showed up, like Frostfall Valkyrie, now do"
+        },
+        {
+          "type": "fixed",
           "text": "Friends on Home: hovering over friends is much smoother, most of all in the 2020 theme"
         }
       ]
