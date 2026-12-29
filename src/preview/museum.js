@@ -5,6 +5,8 @@ import { buildItem } from './avatar.js';
 export const SPOTS = [[0, -1.2], [-2.55, -2.1], [2.55, -2.1], [-4.8, 0.7], [4.8, 0.7], [-5.4, -3.7], [5.4, -3.7], [-5.4, 4.4], [5.4, 4.4]];
 const START = { x: 0, z: 9.2, yaw: 0, pitch: -0.06 };
 const EYE = 2.35;
+const STUD = 0.62;
+const MAIN_STUD = 0.95;
 const GLOW = '#8fa2ff';
 const ROBUX = 'M19.78 4.897A4.369 4.369 0 0122 8.69v6.62a4.37 4.37 0 01-2.22 3.792l-5.812 3.311a4.487 4.487 0 01-4.437 0l-5.813-3.31A4.37 4.37 0 011.5 15.31V8.69c0-1.565.846-3.011 2.218-3.793l5.813-3.31a4.487 4.487 0 014.437 0l5.813 3.31zM10.31 3.09L4.648 6.313a2.836 2.836 0 00-1.44 2.463v6.448c0 1.015.548 1.954 1.44 2.463l5.66 3.223c.892.508 1.99.508 2.882 0l5.66-3.223a2.838 2.838 0 001.442-2.463V8.776c0-1.017-.55-1.955-1.441-2.463L13.19 3.09a2.914 2.914 0 00-2.882 0zm2.624 1.801l4.466 2.543a2.33 2.33 0 011.184 2.024v5.087a2.33 2.33 0 01-1.184 2.023l-4.466 2.544a2.394 2.394 0 01-2.367 0L6.1 16.568a2.33 2.33 0 01-1.183-2.023V9.458c0-.835.451-1.606 1.183-2.024l4.466-2.543a2.394 2.394 0 012.367 0zM9.188 14.53h5.124V9.473H9.189v5.057z';
 const FONT = '"Builder Sans", Montserrat, "Avenir Next", Arial, sans-serif';
@@ -101,6 +103,14 @@ export function calmDown(fx, k) {
   fx.material.uniforms.scl.value = k * Math.max(0.6, f);
 }
 
+export function fitScale(size, i, solid) {
+  const main = i === 0;
+  const long = Math.max(size.x, size.y, size.z, 0.001);
+  if (!solid) return (main ? 1.75 : 1.22) / long;
+  const shown = long * (main ? MAIN_STUD : STUD);
+  return Math.min(main ? 3.1 : i < 3 ? 2.3 : 3, Math.max(main ? 1.1 : 0.7, shown)) / long;
+}
+
 export async function exhibit(item, load, signal) {
   const live = item.bundle ? null : buildItem(item.id).catch(() => null);
   let info = null;
@@ -192,6 +202,7 @@ export function openRoom({ host, title, items, load, onPick, onReady }) {
 
   const targets = [];
   const effects = [];
+  const room = SPOTS.map((_, i) => (i ? 1.05 : 2.05));
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   items.slice(0, SPOTS.length).forEach((item, i) => {
     const [x, z] = SPOTS[i];
@@ -275,11 +286,12 @@ export function openRoom({ host, title, items, load, onPick, onReady }) {
     const show = async () => {
       const made = await exhibit(item, load, stop.signal);
       if (!made) return;
-      const { o, face, fancy } = made;
+      const { o, face, fancy, solid } = made;
       o.updateMatrixWorld(true);
       const box = new T.Box3().setFromObject(o);
       const size = box.getSize(new T.Vector3());
-      const k = (main ? 1.75 : 1.22) / Math.max(size.x, size.y, size.z, 0.001);
+      const k = fitScale(size, i, solid);
+      room[i] = Math.max(room[i], Math.max(size.x, size.z) * k / 2 + 0.35);
       o.position.sub(box.getCenter(new T.Vector3()));
       const g = new T.Group();
       g.add(o);
@@ -308,7 +320,11 @@ export function openRoom({ host, title, items, load, onPick, onReady }) {
   let slow = 0;
   let seen = 0;
   let queued = false;
-  const free = (x, z) => Math.abs(x) < 7.4 && z > -4.9 && z < 10.9 && !items.some((it, i) => i < SPOTS.length && Math.hypot(x - SPOTS[i][0], z - SPOTS[i][1]) < (i ? 1.05 : 2.05));
+  const free = (x, z) => Math.abs(x) < 7.4 && z > -4.9 && z < 10.9 && !items.some((it, i) => {
+    if (i >= SPOTS.length) return false;
+    const far = Math.hypot(x - SPOTS[i][0], z - SPOTS[i][1]);
+    return far < room[i] && far <= Math.hypot(at.x - SPOTS[i][0], at.z - SPOTS[i][1]);
+  });
 
   function draw() {
     cam.position.set(at.x, EYE, at.z);
