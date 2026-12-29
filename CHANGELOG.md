@@ -7,6 +7,24 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.9.0 (December 29, 2026)
+
+Shuffle your outfit, pick a background for the 3D avatar preview, and double-check before you sell a limited.
+
+**New**
+
+```diff
++ Shuffle Outfit: a button in the Wearing panel on the avatar page puts on random clothes and accessories you own, and Restore brings back what you wore before. Turn it off in Settings > Avatar
++ Avatar preview backgrounds: pick from 10 colors, including Transparent, or 3 rooms, and your choice is remembered
++ Double-Check Sales: two checks before a limited goes on sale, with the price next to its RAP and Value and what you’d get. Turn it off in Settings > Robux
+```
+
+**Fixed**
+
+```diff
+- Friend requests: Ignore all lines up with Filter and the search box, and matches them in the 2020 theme
+```
+
 ## 1.8.9 (December 29, 2026)
 
 Museum items are shown at their real Roblox size, and Saved Outfits works next to RoValra.

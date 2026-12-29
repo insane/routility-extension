@@ -7,6 +7,29 @@
   },
   "releases": [
     {
+      "version": "1.9.0",
+      "date": "2026-12-29",
+      "summary": "Shuffle your outfit, pick a background for the 3D avatar preview, and double-check before you sell a limited.",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Shuffle Outfit: a button in the Wearing panel on the avatar page puts on random clothes and accessories you own, and Restore brings back what you wore before. Turn it off in Settings > Avatar"
+        },
+        {
+          "type": "new",
+          "text": "Avatar preview backgrounds: pick from 10 colors, including Transparent, or 3 rooms, and your choice is remembered"
+        },
+        {
+          "type": "new",
+          "text": "Double-Check Sales: two checks before a limited goes on sale, with the price next to its RAP and Value and what you’d get. Turn it off in Settings > Robux"
+        },
+        {
+          "type": "fixed",
+          "text": "Friend requests: Ignore all lines up with Filter and the search box, and matches them in the 2020 theme"
+        }
+      ]
+    },
+    {
       "version": "1.8.9",
       "date": "2026-12-29",
       "summary": "Museum items are shown at their real Roblox size, and Saved Outfits works next to RoValra.",
