@@ -28,6 +28,7 @@ Save the original picture an item is made from, see a 3D avatar preview closer t
 ```diff
 - Values: when a price download fails, RoUtility tries again within seconds, so values show up without refreshing the page
 - Avatar editor: 3D clothing no longer comes off when you wear an animation, gear, shoes, makeup or a saved costume
+- Avatar editor: the page no longer jumps and reloads when you wear a fourth hat or another extra accessory
 - 3D avatar preview on Firefox: items that never showed up, like Frostfall Valkyrie, now do
 - Friends on Home: hovering over friends is much smoother, most of all in the 2020 theme
 - Friends on Home: a friend’s card no longer stays open when you switch to another window

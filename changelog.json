@@ -29,6 +29,10 @@
         },
         {
           "type": "fixed",
+          "text": "Avatar editor: the page no longer jumps and reloads when you wear a fourth hat or another extra accessory"
+        },
+        {
+          "type": "fixed",
           "text": "3D avatar preview on Firefox: items that never showed up, like Frostfall Valkyrie, now do"
         },
         {
