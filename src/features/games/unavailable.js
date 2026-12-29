@@ -150,14 +150,17 @@
     const gIcons = iconMap(passIcons);
     const status = play && play[0] && play[0].playabilityStatus;
     const v = (votes && votes.data && votes.data[0]) || { upVotes: 0, downVotes: 0 };
-    const shot = ((thumbs && thumbs.data && thumbs.data[0] && thumbs.data[0].thumbnails) || []).find(x => x.state === 'Completed');
+    const shots = (thumbs && thumbs.data && thumbs.data[0] && thumbs.data[0].thumbnails) || [];
+    const shot = shots.find(x => x.state === 'Completed');
     const ico = icon && icon.data && icon.data[0] && icon.data[0].state === 'Completed' ? icon.data[0].imageUrl : '';
+    const states = [...shots, ...((icon && icon.data) || [])].map(x => x.state);
+    const empty = states.includes('Blocked') ? 'icon-blocked' : states.includes('InReview') ? 'icon-in-review' : 'icon-broken';
     const name = p.name || p.sourceName || lt('Unknown experience');
     const favCount = favs && Number.isFinite(favs.favoritesCount) ? favs.favoritesCount : null;
 
     const carousel = h('div', 'game-details-carousel-container', shot || ico
       ? h('div', null, h('span', 'thumbnail-2d-container carousel-item carousel-item-active' + (shot ? '' : ' routility-ug-icon-only'), img(shot ? shot.imageUrl : ico)))
-      : h('div', 'carousel-image-empty-placeholder'));
+      : h('div', null, h('span', `thumbnail-2d-container carousel-item carousel-item-active ${empty} routility-ug-no-shot`)));
     const known = universe && universe.creatorTargetId ? { type: universe.creatorType, id: universe.creatorTargetId, name: universe.creatorName } : (game && game.creator) || {};
     const makerId = known.id || p.builderId;
     const makerName = (known.id && known.name) || p.builder || '?';
