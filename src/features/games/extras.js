@@ -3555,8 +3555,14 @@
       }
       const placeholder = document.querySelector('.routility-outfits-sk');
       if (!document.querySelector('.routility-columns, .routility-classic-wearing')) outfitsButton();
-      if (document.querySelector('.routility-outfits:not(.routility-outfits-sk)')) return;
+      const foreign = document.getElementById('rovalra-main-categorized-wrapper');
+      const placed = document.querySelector('.routility-outfits:not(.routility-outfits-sk)');
       const classic = document.querySelector('.routility-columns') || document.querySelector('.routility-classic-wearing');
+      if (placed && classic && !placed.classList.contains('routility-classic-outfits')) placed.remove();
+      else if (placed) {
+        if (foreign && placed.closest('.profile-currently-wearing')) foreign.after(placed);
+        return;
+      }
       if (classic) {
         const sec = el('div', 'section routility-injected routility-outfits routility-classic-outfits');
         const head = el('div', 'container-header');
@@ -3573,8 +3579,8 @@
       }
       placeholder?.remove();
       const ours = document.querySelector('.routility-modern-wearing');
-      const native = [...document.querySelectorAll('h2')].find(x => x.textContent.trim() === 'Currently Wearing')?.closest('.profile-carousel');
-      const anchor = ours || native;
+      const native = document.querySelector('.profile-currently-wearing .profile-carousel') || [...document.querySelectorAll('h2')].find(x => x.textContent.trim() === 'Currently Wearing')?.closest('.profile-carousel');
+      const anchor = ours || foreign || native;
       if (!anchor) return;
       const sec = el('div', 'routility-modern-section routility-injected routility-outfits');
       const head = el('div', 'routility-modern-section-head');
