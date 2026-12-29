@@ -7,6 +7,23 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.8.9 (December 29, 2026)
+
+Museum items are shown at their real Roblox size, and Saved Outfits works next to RoValra.
+
+**Improved**
+
+```diff
++ Museum: items use their real Roblox size, so wide ones like The Dusekkar are no longer tiny, and you stop in front of them instead of walking through
+```
+
+**Fixed**
+
+```diff
+- Saved Outfits: the section shows on profiles again when you also use RoValra, and no longer goes missing sometimes in the 2020 theme
+- Taken-down games: the page shows Roblox’s blocked icon instead of a big empty space, and the tabs fill their bar
+```
+
 ## 1.8.8 (December 27, 2026)
 
 Save the original picture an item is made from, see a 3D avatar preview closer to Roblox, and keep 3D clothing on in the avatar editor.

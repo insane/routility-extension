@@ -7,6 +7,25 @@
   },
   "releases": [
     {
+      "version": "1.8.9",
+      "date": "2026-12-29",
+      "summary": "Museum items are shown at their real Roblox size, and Saved Outfits works next to RoValra.",
+      "changes": [
+        {
+          "type": "improved",
+          "text": "Museum: items use their real Roblox size, so wide ones like The Dusekkar are no longer tiny, and you stop in front of them instead of walking through"
+        },
+        {
+          "type": "fixed",
+          "text": "Saved Outfits: the section shows on profiles again when you also use RoValra, and no longer goes missing sometimes in the 2020 theme"
+        },
+        {
+          "type": "fixed",
+          "text": "Taken-down games: the page shows Roblox’s blocked icon instead of a big empty space, and the tabs fill their bar"
+        }
+      ]
+    },
+    {
       "version": "1.8.8",
       "date": "2026-12-27",
       "summary": "Save the original picture an item is made from, see a 3D avatar preview closer to Roblox, and keep 3D clothing on in the avatar editor.",
