@@ -283,6 +283,22 @@ html.routility-2017.routility-2020 :is(.btn-secondary-md, .btn-secondary-lg, .bt
   color: #ffffff !important;
 }
 
+html.routility-2017.routility-2020 #friends-web-app .routility-rf-header button.ignore-button {
+  border: 1px solid #bdbebe !important;
+  border-radius: 8px !important;
+  background-color: transparent !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+html.routility-2017.routility-2020 #friends-web-app .routility-rf-header button.ignore-button * {
+  color: inherit !important;
+}
+
+html.routility-2017.routility-2020 #friends-web-app .routility-rf-header button.ignore-button:hover {
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
 html.routility-2017.routility-2020 :is(.input-field, .form-control):not(#navbar-search-input),
 html.routility-2017.routility-2020 #content :is(.input-field, .form-control):not(#navbar-search-input) {
   border-color: rgba(255, 255, 255, 0.2) !important;
