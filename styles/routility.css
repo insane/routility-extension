@@ -18743,6 +18743,7 @@ html.routility-settings-mode .menu-vertical .routility-menu-exp .menu-option-con
 }
 
 .foundation-web-dialog-overlay.routility-confirm-modal {
+  pointer-events: auto;
   z-index: 2100;
 }
 

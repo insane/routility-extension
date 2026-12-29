@@ -4455,5 +4455,14 @@
  "Puts back what you wore before you shuffled": "シャッフル前のコーデに戻します",
  "Couldn’t change your outfit. Try again.": "コーデを変更できませんでした。もう一度お試しください。",
  "You don’t own enough clothes and accessories to shuffle yet.": "シャッフルできる服やアクセサリーがまだ足りません。",
- "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "着用中パネルの「コーデをシャッフル」ボタンで、持っている服やアクセサリーをランダムに着られます。「元に戻す」で前のコーデに戻ります。"
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "着用中パネルの「コーデをシャッフル」ボタンで、持っている服やアクセサリーをランダムに着られます。「元に戻す」で前のコーデに戻ります。",
+ "That’s the same as its {name} of R$ {n}.": "{name}（R$ {n}）と同じ価格です。",
+ "That’s {pct}% below its {name} of R$ {n}.": "{name}（R$ {n}）より{pct}%安い価格です。",
+ "That’s {pct}% above its {name} of R$ {n}.": "{name}（R$ {n}）より{pct}%高い価格です。",
+ "You’d get R$ {n} after Roblox’s fee.": "Robloxの手数料を引いて、受け取れるのはR$ {n}です。",
+ "Sell {name} for R$ {price}?": "{name}をR$ {price}で売りますか？",
+ "Someone can buy it for R$ {price} the moment it’s listed, and a sale can’t be undone.": "出品するとすぐに誰かがR$ {price}で購入でき、売却は取り消せません。",
+ "Sell for R$ {price}": "R$ {price}で売る",
+ "Double-Check Sales": "売却の二重確認",
+ "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "RAPに関係なく、限定アイテムを出品する前に2回確認します。1回目は価格とRAP・価値の比較と受取額、2回目は最終確認です。"
 }

@@ -4455,5 +4455,14 @@
  "Puts back what you wore before you shuffled": "Mặc lại bộ bạn mặc trước khi trộn",
  "Couldn’t change your outfit. Try again.": "Không đổi được trang phục. Hãy thử lại.",
  "You don’t own enough clothes and accessories to shuffle yet.": "Bạn chưa có đủ quần áo và phụ kiện để trộn.",
- "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "Nút Trộn trang phục trong bảng đang mặc, mặc ngẫu nhiên quần áo và phụ kiện bạn có. Khôi phục sẽ mặc lại bộ trước đó."
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "Nút Trộn trang phục trong bảng đang mặc, mặc ngẫu nhiên quần áo và phụ kiện bạn có. Khôi phục sẽ mặc lại bộ trước đó.",
+ "That’s the same as its {name} of R$ {n}.": "Bằng đúng {name} là R$ {n}.",
+ "That’s {pct}% below its {name} of R$ {n}.": "Thấp hơn {pct}% so với {name} là R$ {n}.",
+ "That’s {pct}% above its {name} of R$ {n}.": "Cao hơn {pct}% so với {name} là R$ {n}.",
+ "You’d get R$ {n} after Roblox’s fee.": "Bạn sẽ nhận R$ {n} sau phí của Roblox.",
+ "Sell {name} for R$ {price}?": "Bán {name} với giá R$ {price}?",
+ "Someone can buy it for R$ {price} the moment it’s listed, and a sale can’t be undone.": "Ngay khi đăng bán, ai đó có thể mua với giá R$ {price}, và không thể hoàn tác giao dịch bán.",
+ "Sell for R$ {price}": "Bán với giá R$ {price}",
+ "Double-Check Sales": "Kiểm tra lại khi bán",
+ "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "Hai lần xác nhận trước khi bán một món giới hạn, bất kể RAP: giá so với RAP và Giá trị cùng số bạn nhận được, rồi một lần cuối."
 }

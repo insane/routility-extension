@@ -4616,5 +4616,14 @@
  "Puts back what you wore before you shuffled": "Karıştırmadan önce giydiklerini geri giydirir",
  "Couldn’t change your outfit. Try again.": "Kıyafetin değiştirilemedi. Tekrar dene.",
  "You don’t own enough clothes and accessories to shuffle yet.": "Karıştırmak için henüz yeterli kıyafetin ve aksesuarın yok.",
- "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "Giyilenler panelinde, sahip olduğun rastgele kıyafet ve aksesuarları giydiren bir Kıyafeti Karıştır düğmesi. Geri Al, önceki kıyafetini geri getirir."
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "Giyilenler panelinde, sahip olduğun rastgele kıyafet ve aksesuarları giydiren bir Kıyafeti Karıştır düğmesi. Geri Al, önceki kıyafetini geri getirir.",
+ "That’s the same as its {name} of R$ {n}.": "Bu, {name} değeriyle aynı: R$ {n}.",
+ "That’s {pct}% below its {name} of R$ {n}.": "Bu, {name} değerinin %{pct} altında: R$ {n}.",
+ "That’s {pct}% above its {name} of R$ {n}.": "Bu, {name} değerinin %{pct} üstünde: R$ {n}.",
+ "You’d get R$ {n} after Roblox’s fee.": "Roblox’un kesintisinden sonra R$ {n} alırsın.",
+ "Sell {name} for R$ {price}?": "{name} R$ {price} fiyatına satılsın mı?",
+ "Someone can buy it for R$ {price} the moment it’s listed, and a sale can’t be undone.": "Listelendiği anda biri R$ {price} karşılığında satın alabilir ve satış geri alınamaz.",
+ "Sell for R$ {price}": "R$ {price} fiyatına sat",
+ "Double-Check Sales": "Satışları iki kez onayla",
+ "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "RAP ne olursa olsun, bir sınırlı eşya satışa çıkmadan önce iki kontrol: önce fiyat, RAP ve Değer karşılaştırması ile alacağın tutar, sonra son bir onay."
 }

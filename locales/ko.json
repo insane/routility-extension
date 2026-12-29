@@ -4455,5 +4455,14 @@
  "Puts back what you wore before you shuffled": "섞기 전에 입던 코디로 되돌립니다",
  "Couldn’t change your outfit. Try again.": "코디를 바꾸지 못했습니다. 다시 시도해 주세요.",
  "You don’t own enough clothes and accessories to shuffle yet.": "아직 섞을 만큼 옷과 장신구가 없습니다.",
- "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "착용 중 패널의 코디 섞기 버튼으로 가지고 있는 옷과 장신구를 무작위로 입습니다. 되돌리기를 누르면 이전 코디로 돌아갑니다."
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "착용 중 패널의 코디 섞기 버튼으로 가지고 있는 옷과 장신구를 무작위로 입습니다. 되돌리기를 누르면 이전 코디로 돌아갑니다.",
+ "That’s the same as its {name} of R$ {n}.": "{name} R$ {n}와(과) 같은 가격입니다.",
+ "That’s {pct}% below its {name} of R$ {n}.": "{name} R$ {n}보다 {pct}% 낮은 가격입니다.",
+ "That’s {pct}% above its {name} of R$ {n}.": "{name} R$ {n}보다 {pct}% 높은 가격입니다.",
+ "You’d get R$ {n} after Roblox’s fee.": "Roblox 수수료를 빼면 R$ {n}을(를) 받습니다.",
+ "Sell {name} for R$ {price}?": "{name}을(를) R$ {price}에 판매할까요?",
+ "Someone can buy it for R$ {price} the moment it’s listed, and a sale can’t be undone.": "등록되는 즉시 누군가 R$ {price}에 살 수 있으며, 판매는 되돌릴 수 없습니다.",
+ "Sell for R$ {price}": "R$ {price}에 판매",
+ "Double-Check Sales": "판매 재확인",
+ "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "RAP와 상관없이 한정 아이템을 판매하기 전에 두 번 확인합니다. 먼저 가격을 RAP, 가치와 비교하고 받을 금액을 보여 준 다음 마지막으로 한 번 더 묻습니다."
 }

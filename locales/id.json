@@ -4455,5 +4455,14 @@
  "Puts back what you wore before you shuffled": "Memakai lagi yang kamu pakai sebelum mengacak",
  "Couldn’t change your outfit. Try again.": "Outfitmu tidak bisa diganti. Coba lagi.",
  "You don’t own enough clothes and accessories to shuffle yet.": "Kamu belum punya cukup pakaian dan aksesori untuk diacak.",
- "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "Tombol Acak Outfit di panel yang sedang dipakai, untuk memakai pakaian dan aksesori milikmu secara acak. Pulihkan mengembalikan yang kamu pakai sebelumnya."
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "Tombol Acak Outfit di panel yang sedang dipakai, untuk memakai pakaian dan aksesori milikmu secara acak. Pulihkan mengembalikan yang kamu pakai sebelumnya.",
+ "That’s the same as its {name} of R$ {n}.": "Itu sama dengan {name}-nya, R$ {n}.",
+ "That’s {pct}% below its {name} of R$ {n}.": "Itu {pct}% di bawah {name}-nya, R$ {n}.",
+ "That’s {pct}% above its {name} of R$ {n}.": "Itu {pct}% di atas {name}-nya, R$ {n}.",
+ "You’d get R$ {n} after Roblox’s fee.": "Kamu akan menerima R$ {n} setelah biaya Roblox.",
+ "Sell {name} for R$ {price}?": "Jual {name} seharga R$ {price}?",
+ "Someone can buy it for R$ {price} the moment it’s listed, and a sale can’t be undone.": "Orang bisa langsung membelinya seharga R$ {price} begitu dijual, dan penjualan tidak bisa dibatalkan.",
+ "Sell for R$ {price}": "Jual seharga R$ {price}",
+ "Double-Check Sales": "Cek Ulang Penjualan",
+ "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "Dua pemeriksaan sebelum limited dijual, berapa pun RAP-nya: harga di samping RAP dan Nilai beserta hasil yang kamu terima, lalu satu pemeriksaan terakhir."
 }

@@ -129,6 +129,7 @@
         "src/features/items/pricewar.js",
         "src/features/items/hiddenitem.js",
         "src/features/items/purchaselock.js",
+        "src/features/items/sellcheck.js",
         "src/features/chat/bot.js",
         "src/features/chat/chatsize.js",
         "src/features/themes/scrollbar.js",

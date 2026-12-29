@@ -4617,5 +4617,14 @@
  "Puts back what you wore before you shuffled": "Remet ce que tu portais avant de mélanger",
  "Couldn’t change your outfit. Try again.": "Impossible de changer ta tenue. Réessaie.",
  "You don’t own enough clothes and accessories to shuffle yet.": "Tu n’as pas encore assez de vêtements et d’accessoires pour mélanger.",
- "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "Un bouton Tenue aléatoire dans le panneau de ta tenue qui te met des vêtements et accessoires à toi au hasard. Rétablir remet ce que tu portais avant."
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "Un bouton Tenue aléatoire dans le panneau de ta tenue qui te met des vêtements et accessoires à toi au hasard. Rétablir remet ce que tu portais avant.",
+ "That’s the same as its {name} of R$ {n}.": "C’est égal à son {name} de R$ {n}.",
+ "That’s {pct}% below its {name} of R$ {n}.": "C’est {pct}% en dessous de son {name} de R$ {n}.",
+ "That’s {pct}% above its {name} of R$ {n}.": "C’est {pct}% au-dessus de son {name} de R$ {n}.",
+ "You’d get R$ {n} after Roblox’s fee.": "Tu recevrais R$ {n} après les frais de Roblox.",
+ "Sell {name} for R$ {price}?": "Vendre {name} pour R$ {price} ?",
+ "Someone can buy it for R$ {price} the moment it’s listed, and a sale can’t be undone.": "Quelqu’un peut l’acheter pour R$ {price} dès sa mise en vente, et une vente ne peut pas être annulée.",
+ "Sell for R$ {price}": "Vendre pour R$ {price}",
+ "Double-Check Sales": "Double vérification des ventes",
+ "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "Deux vérifications avant de mettre un limité en vente, quel que soit son RAP : le prix à côté de son RAP et de sa Valeur avec ce que tu recevrais, puis une dernière."
 }

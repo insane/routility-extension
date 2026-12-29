@@ -4455,5 +4455,14 @@
  "Puts back what you wore before you shuffled": "換回隨機之前的穿搭",
  "Couldn’t change your outfit. Try again.": "無法更換穿搭，請再試一次。",
  "You don’t own enough clothes and accessories to shuffle yet.": "你的衣服和配件還不夠隨機搭配。",
- "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "穿戴面板中的「隨機穿搭」按鈕，會隨機穿上你擁有的衣服和配件。點「恢復」換回之前的穿搭。"
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "穿戴面板中的「隨機穿搭」按鈕，會隨機穿上你擁有的衣服和配件。點「恢復」換回之前的穿搭。",
+ "That’s the same as its {name} of R$ {n}.": "與它的 {name}（R$ {n}）相同。",
+ "That’s {pct}% below its {name} of R$ {n}.": "比它的 {name}（R$ {n}）低 {pct}%。",
+ "That’s {pct}% above its {name} of R$ {n}.": "比它的 {name}（R$ {n}）高 {pct}%。",
+ "You’d get R$ {n} after Roblox’s fee.": "扣除 Roblox 手續費後，你會得到 R$ {n}。",
+ "Sell {name} for R$ {price}?": "以 R$ {price} 出售 {name}？",
+ "Someone can buy it for R$ {price} the moment it’s listed, and a sale can’t be undone.": "上架後馬上就可能有人以 R$ {price} 買走，出售無法復原。",
+ "Sell for R$ {price}": "以 R$ {price} 出售",
+ "Double-Check Sales": "出售二次確認",
+ "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "無論 RAP 多少，限量物品上架前都會確認兩次：先比較價格與 RAP、價值並顯示你能得到多少，再做最後確認。"
 }
