@@ -4433,5 +4433,18 @@
  "Item Template": "アイテムのテンプレート",
  "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "アイテムページのテンプレート行から、シャツのテンプレートや帽子のテクスチャなど、アイテムの元になった画像を開いて保存できます。",
  "View and save": "見て保存",
- "Classic face": "クラシックフェイス"
+ "Classic face": "クラシックフェイス",
+ "Colors": "カラー",
+ "Rooms": "部屋",
+ "Boutique": "ブティック",
+ "Night loft": "夜のロフト",
+ "Vault": "金庫室",
+ "Gray": "グレー",
+ "Black": "黒",
+ "Red": "赤",
+ "Orange": "オレンジ",
+ "Yellow": "黄",
+ "Green": "緑",
+ "Purple": "紫",
+ "Transparent": "透明"
 }

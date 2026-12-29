@@ -4433,5 +4433,18 @@
  "Item Template": "Mẫu Vật Phẩm",
  "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "Dòng Mẫu trên trang vật phẩm mở hình gốc tạo nên vật phẩm, như mẫu áo hoặc họa tiết của mũ, để bạn lưu lại.",
  "View and save": "Xem và lưu",
- "Classic face": "Khuôn mặt cổ điển"
+ "Classic face": "Khuôn mặt cổ điển",
+ "Colors": "Màu sắc",
+ "Rooms": "Phòng",
+ "Boutique": "Cửa hiệu",
+ "Night loft": "Gác xép đêm",
+ "Vault": "Hầm vàng",
+ "Gray": "Xám",
+ "Black": "Đen",
+ "Red": "Đỏ",
+ "Orange": "Cam",
+ "Yellow": "Vàng",
+ "Green": "Xanh lá",
+ "Purple": "Tím",
+ "Transparent": "Trong suốt"
 }

@@ -4595,5 +4595,18 @@
  "Item Template": "Modelo do Item",
  "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "Uma linha Modelo nas páginas de itens que abre a imagem original de que o item é feito, como o modelo de uma camisa ou a textura de um chapéu, para você salvar.",
  "View and save": "Ver e salvar",
- "Classic face": "Rosto clássico"
+ "Classic face": "Rosto clássico",
+ "Colors": "Cores",
+ "Rooms": "Salas",
+ "Boutique": "Butique",
+ "Night loft": "Loft noturno",
+ "Vault": "Cofre",
+ "Gray": "Cinza",
+ "Black": "Preto",
+ "Red": "Vermelho",
+ "Orange": "Laranja",
+ "Yellow": "Amarelo",
+ "Green": "Verde",
+ "Purple": "Roxo",
+ "Transparent": "Transparente"
 }

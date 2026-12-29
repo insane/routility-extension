@@ -6566,6 +6566,8 @@ html.routility-settings-mode .menu-vertical .routility-menu-divider,
 }
 
 .routility-pv-canvas {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
@@ -6575,6 +6577,15 @@ html.routility-settings-mode .menu-vertical .routility-menu-divider,
 
 .routility-pv-canvas:active {
   cursor: grabbing;
+}
+
+.routility-pv-skel,
+.routility-pv-top,
+.routility-pv-bottom,
+.routility-pv-panel,
+.routility-pv-bar,
+.routility-pv-msg {
+  z-index: 2;
 }
 
 .routility-pv-skel {
@@ -6632,13 +6643,13 @@ html.routility-settings-mode .menu-vertical .routility-menu-divider,
 .routility-pv-panel {
   position: absolute;
   left: 10px;
-  bottom: 56px;
+  bottom: calc(var(--routility-pv-foot, 38px) + 18px);
   width: min(260px, calc(100% - 20px));
-  max-height: 60%;
+  max-height: min(60%, calc(100% - var(--routility-pv-foot, 38px) - 28px));
   overflow: auto;
   padding: 6px;
   border-radius: calc(10px * var(--routility-round, 1));
-  background: var(--color-surface-100, #191a1f);
+  background: linear-gradient(var(--color-surface-100, #191a1f), var(--color-surface-100, #191a1f)), var(--routility-pv-solid, #24262b);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
@@ -6699,6 +6710,123 @@ html.routility-settings-mode .menu-vertical .routility-menu-divider,
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 6px;
+}
+
+.routility-pv-tools {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.routility-pv-room {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.routility-pv-clear {
+  background: repeating-conic-gradient(#3a3f46 0 25%, #2b2f35 0 50%) 0 0 / 20px 20px !important;
+}
+
+.routility-pv-backs {
+  top: 58px;
+  bottom: auto;
+  width: min(336px, calc(100% - 20px));
+  max-height: calc(100% - var(--routility-pv-foot, 38px) - 82px);
+  padding: 10px;
+}
+
+.routility-pv-back-title {
+  margin: 10px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-content-muted, #bcbec8);
+}
+
+.routility-pv-back-title:first-child {
+  margin-top: 0;
+}
+
+.routility-pv-back-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 6px;
+}
+
+.routility-pv-back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.routility-pv-back-name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.routility-pv-swatch {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 40px;
+  overflow: hidden;
+  border-radius: calc(8px * var(--routility-round, 1));
+  background: radial-gradient(120% 90% at 50% 20%, #3a3d44 0%, #24262b 70%);
+  box-shadow: inset 0 0 0 1px rgba(127, 127, 127, 0.45);
+}
+
+.light-theme .routility-pv-swatch {
+  background: radial-gradient(120% 90% at 50% 20%, #f2f4f8 0%, #d9dce3 70%);
+}
+
+.routility-pv-back:hover .routility-pv-swatch {
+  box-shadow: inset 0 0 0 1px rgba(127, 127, 127, 0.45), 0 0 0 2px var(--color-shift-300, rgba(127, 127, 127, 0.4));
+}
+
+.routility-pv-back[aria-pressed="true"] .routility-pv-swatch {
+  box-shadow: 0 0 0 2px var(--color-surface-100, #191a1f), 0 0 0 4px var(--color-content-emphasis, #fff);
+}
+
+.routility-pv-back:focus-visible {
+  outline: 2px solid var(--color-system-emphasis, #335fff);
+  outline-offset: 4px;
+  border-radius: calc(6px * var(--routility-round, 1));
+}
+
+.light-theme .routility-pv {
+  --routility-pv-solid: #e6e9ee;
+}
+
+.routility-pv-on :is(.routility-pv-tools, .routility-pv-end, .routility-pv-bottom) {
+  margin: -5px;
+  padding: 5px;
+  border-radius: calc(12px * var(--routility-round, 1));
+  background: var(--routility-pv-solid, #24262b);
+}
+
+.routility-pv-on .routility-pv-msg {
+  padding: 10px 14px;
+  border-radius: calc(10px * var(--routility-round, 1));
+  background: linear-gradient(var(--color-surface-100, #191a1f), var(--color-surface-100, #191a1f)), var(--routility-pv-solid, #24262b);
+  color: var(--color-content-emphasis, #fff);
 }
 
 .routility-pv-emotes {

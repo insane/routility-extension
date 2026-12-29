@@ -4919,5 +4919,18 @@
  "Item Template": "Шаблон предмета",
  "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "Строка «Шаблон» на страницах предметов открывает исходную картинку, из которой сделан предмет, например шаблон рубашки или текстуру шляпы, чтобы её можно было сохранить.",
  "View and save": "Посмотреть и сохранить",
- "Classic face": "Классическое лицо"
+ "Classic face": "Классическое лицо",
+ "Colors": "Цвета",
+ "Rooms": "Комнаты",
+ "Boutique": "Бутик",
+ "Night loft": "Ночной лофт",
+ "Vault": "Хранилище",
+ "Gray": "Серый",
+ "Black": "Чёрный",
+ "Red": "Красный",
+ "Orange": "Оранжевый",
+ "Yellow": "Жёлтый",
+ "Green": "Зелёный",
+ "Purple": "Фиолетовый",
+ "Transparent": "Прозрачный"
 }

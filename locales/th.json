@@ -4433,5 +4433,18 @@
  "Item Template": "เทมเพลตไอเทม",
  "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "แถวเทมเพลตในหน้าไอเทมที่เปิดรูปต้นฉบับที่ใช้ทำไอเทม เช่น เทมเพลตเสื้อหรือเท็กซ์เจอร์หมวก เพื่อให้คุณบันทึกได้",
  "View and save": "ดูและบันทึก",
- "Classic face": "หน้าแบบคลาสสิก"
+ "Classic face": "หน้าแบบคลาสสิก",
+ "Colors": "สี",
+ "Rooms": "ห้อง",
+ "Boutique": "บูติก",
+ "Night loft": "ลอฟต์ยามค่ำคืน",
+ "Vault": "ห้องนิรภัย",
+ "Gray": "เทา",
+ "Black": "ดำ",
+ "Red": "แดง",
+ "Orange": "ส้ม",
+ "Yellow": "เหลือง",
+ "Green": "เขียว",
+ "Purple": "ม่วง",
+ "Transparent": "โปร่งใส"
 }

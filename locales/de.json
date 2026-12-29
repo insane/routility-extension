@@ -4595,5 +4595,18 @@
  "Item Template": "Item-Vorlage",
  "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "Eine Vorlage-Zeile auf Item-Seiten, die das Originalbild öffnet, aus dem ein Item besteht, etwa eine Hemdvorlage oder die Textur eines Huts, damit du es speichern kannst.",
  "View and save": "Ansehen und speichern",
- "Classic face": "Klassisches Gesicht"
+ "Classic face": "Klassisches Gesicht",
+ "Colors": "Farben",
+ "Rooms": "Räume",
+ "Boutique": "Boutique",
+ "Night loft": "Nacht-Loft",
+ "Vault": "Tresorraum",
+ "Gray": "Grau",
+ "Black": "Schwarz",
+ "Red": "Rot",
+ "Orange": "Orange",
+ "Yellow": "Gelb",
+ "Green": "Grün",
+ "Purple": "Lila",
+ "Transparent": "Transparent"
 }

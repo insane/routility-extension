@@ -1,5 +1,6 @@
 import * as THREE from '../../vendor/three.js';
 import { AvatarScene, buildAvatar, Animator, loadAnimation, ANIMS, pose, setAdjust, warm as warmAssets } from './avatar.js';
+import { Backdrop, CHOICES, DEFAULT, swatch } from './backdrop.js';
 
 const { lt, LT } = window.RoUtilityI18n;
 
@@ -34,6 +35,7 @@ async function myAvatar() {
   return r.json();
 }
 
+const BACKDROP_KEY = 'routilityPreviewBackdrop';
 let current = null;
 let ownedEmotes = null;
 
@@ -85,7 +87,14 @@ export async function open(host, item) {
   closeBtn.type = 'button';
   closeBtn.setAttribute('aria-label', lt('Close preview'));
   closeBtn.textContent = '✕';
-  top.append(kinds, closeBtn);
+  const end = el('div', 'routility-pv-end');
+  end.appendChild(closeBtn);
+  const backBtn = el('button', 'btn-control btn-control-md routility-pv-back-btn', lt('Background'));
+  backBtn.type = 'button';
+  backBtn.setAttribute('aria-expanded', 'false');
+  const tools = el('div', 'routility-pv-tools');
+  tools.append(kinds, backBtn);
+  top.append(tools, end);
   const bottom = el('div', 'routility-pv-bottom');
   const outfitBtn = el('button', 'btn-control btn-control-md routility-pv-outfit-btn', lt('Outfit'));
   outfitBtn.type = 'button';
@@ -97,21 +106,96 @@ export async function open(host, item) {
   bar.hidden = true;
   const panel = el('div', 'routility-pv-panel');
   panel.hidden = true;
-  wrap.append(canvas, skeleton, bar, top, bottom, panel, emotePanel);
+  const backPanel = el('div', 'routility-pv-panel routility-pv-backs');
+  backPanel.hidden = true;
+  wrap.append(canvas, skeleton, bar, top, bottom, panel, emotePanel, backPanel);
   host.appendChild(wrap);
 
   const scene = new AvatarScene(canvas);
+  const backdrop = new Backdrop(scene, wrap);
   const fit = () => {
     const r = wrap.getBoundingClientRect();
     if (r.width && r.height) scene.resize(r.width, r.height);
+    wrap.style.setProperty('--routility-pv-foot', bottom.offsetHeight + 'px');
   };
   fit();
   const ro = new ResizeObserver(fit);
   ro.observe(wrap);
+  ro.observe(bottom);
 
-  const state = current = { wrap, scene, ro, avatar: null, data: null, kind: null, off: new Set(), building: 0, anim: 'Idle', animator: null, clips: new Map() };
+  const state = current = { wrap, scene, backdrop, ro, avatar: null, data: null, kind: null, off: new Set(), building: 0, anim: 'Idle', animator: null, clips: new Map() };
   let owned = [];
   closeBtn.addEventListener('click', close);
+
+  let picked = false;
+  const setBack = (key) => {
+    backdrop.set(key);
+    wrap.classList.toggle('routility-pv-on', backdrop.key !== DEFAULT);
+    backPanel.querySelectorAll('.routility-pv-back').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.key === backdrop.key)));
+  };
+  const showBacks = (on) => {
+    backPanel.hidden = !on;
+    backBtn.setAttribute('aria-expanded', String(on));
+  };
+  const renderBacks = () => {
+    let grid = null;
+    let group = null;
+    for (const [title, key, name] of CHOICES) {
+      if (title !== group) {
+        group = title;
+        grid = el('div', 'routility-pv-back-grid');
+        grid.setAttribute('role', 'group');
+        grid.setAttribute('aria-label', lt(title));
+        backPanel.append(el('div', 'routility-pv-back-title', lt(title)), grid);
+      }
+      const b = el('button', 'routility-pv-back');
+      b.type = 'button';
+      b.dataset.key = key;
+      b.append(swatch(key), el('span', 'routility-pv-back-name', lt(name)));
+      b.addEventListener('click', () => {
+        picked = true;
+        setBack(key);
+        chrome.storage.local.set({ [BACKDROP_KEY]: key });
+      });
+      grid.appendChild(b);
+    }
+    setBack(backdrop.key);
+  };
+  backBtn.addEventListener('click', () => {
+    const on = backPanel.hidden;
+    if (on && !backPanel.childElementCount) renderBacks();
+    panel.hidden = emotePanel.hidden = true;
+    showBacks(on);
+    const now = on && backPanel.querySelector('[aria-pressed="true"]');
+    if (now) backPanel.scrollTop = Math.max(0, now.offsetTop + now.offsetHeight + 10 - backPanel.clientHeight);
+  });
+  backPanel.addEventListener('keydown', (e) => {
+    const all = [...backPanel.querySelectorAll('.routility-pv-back')];
+    const at = all.indexOf(e.target);
+    if (at < 0) return;
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    const row = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    let next = step ? all[at + step] : null;
+    if (row) {
+      const a = e.target.getBoundingClientRect();
+      const lines = all.map((n) => [n, n.getBoundingClientRect()]).filter(([, b]) => (b.top - a.top) * row > 4);
+      lines.sort(([, x], [, y]) => Math.abs(x.top - a.top) - Math.abs(y.top - a.top) || Math.abs(x.left - a.left) - Math.abs(y.left - a.left));
+      next = lines[0] && lines[0][0];
+    }
+    if (step || row) {
+      e.preventDefault();
+      if (next) next.focus();
+    }
+  });
+  wrap.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || backPanel.hidden) return;
+    e.stopPropagation();
+    showBacks(false);
+    backBtn.focus();
+  });
+  chrome.storage.local.get(BACKDROP_KEY, (st) => {
+    if (current === state && !picked && st[BACKDROP_KEY]) setBack(st[BACKDROP_KEY]);
+  });
 
   let data;
   try {
@@ -241,6 +325,7 @@ export async function open(host, item) {
       anims.appendChild(chip(on ? (emotes.find(e => 'emote:' + e.assetId === state.anim) || {}).assetName || lt('Emote') : lt('Emotes'), on, () => {
         emotePanel.hidden = !emotePanel.hidden;
         panel.hidden = true;
+        showBacks(false);
         if (!emotePanel.hidden) {
           emotePanel.textContent = '';
           for (const e of emotes) {
@@ -256,6 +341,7 @@ export async function open(host, item) {
 
   outfitBtn.addEventListener('click', () => {
     emotePanel.hidden = true;
+    showBacks(false);
     panel.hidden = !panel.hidden;
     if (!panel.hidden && !panel.childElementCount) renderPanel();
   });
@@ -482,6 +568,7 @@ export function close() {
   const s = current;
   current = null;
   s.ro.disconnect();
+  s.backdrop.dispose();
   s.scene.dispose();
   s.wrap.remove();
 }

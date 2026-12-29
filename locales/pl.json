@@ -4917,5 +4917,18 @@
  "Item Template": "Szablon przedmiotu",
  "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "Wiersz Szablon na stronach przedmiotów, który otwiera oryginalny obrazek, z którego zrobiono przedmiot, np. szablon koszuli albo teksturę kapelusza, żeby można go było zapisać.",
  "View and save": "Zobacz i zapisz",
- "Classic face": "Klasyczna twarz"
+ "Classic face": "Klasyczna twarz",
+ "Colors": "Kolory",
+ "Rooms": "Pokoje",
+ "Boutique": "Butik",
+ "Night loft": "Nocny loft",
+ "Vault": "Skarbiec",
+ "Gray": "Szary",
+ "Black": "Czarny",
+ "Red": "Czerwony",
+ "Orange": "Pomarańczowy",
+ "Yellow": "Żółty",
+ "Green": "Zielony",
+ "Purple": "Fioletowy",
+ "Transparent": "Przezroczyste"
 }

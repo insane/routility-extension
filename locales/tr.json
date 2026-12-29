@@ -4594,5 +4594,18 @@
  "Item Template": "Eşya Şablonu",
  "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "Eşya sayfalarında, bir eşyanın yapıldığı orijinal resmi (gömlek şablonu ya da şapka dokusu gibi) açan ve kaydetmeni sağlayan bir Şablon satırı.",
  "View and save": "Gör ve kaydet",
- "Classic face": "Klasik yüz"
+ "Classic face": "Klasik yüz",
+ "Colors": "Renkler",
+ "Rooms": "Odalar",
+ "Boutique": "Butik",
+ "Night loft": "Gece loftu",
+ "Vault": "Kasa dairesi",
+ "Gray": "Gri",
+ "Black": "Siyah",
+ "Red": "Kırmızı",
+ "Orange": "Turuncu",
+ "Yellow": "Sarı",
+ "Green": "Yeşil",
+ "Purple": "Mor",
+ "Transparent": "Şeffaf"
 }

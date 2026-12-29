@@ -4433,5 +4433,18 @@
  "Item Template": "物品模板",
  "A Template row on item pages that opens the original picture an item is made from, like a shirt template or a hat’s texture, so you can save it.": "物品页面上的“模板”一行，可打开制作该物品的原始图片，例如衬衫模板或帽子贴图，方便你保存。",
  "View and save": "查看并保存",
- "Classic face": "经典表情"
+ "Classic face": "经典表情",
+ "Colors": "颜色",
+ "Rooms": "房间",
+ "Boutique": "精品店",
+ "Night loft": "夜晚阁楼",
+ "Vault": "金库",
+ "Gray": "灰色",
+ "Black": "黑色",
+ "Red": "红色",
+ "Orange": "橙色",
+ "Yellow": "黄色",
+ "Green": "绿色",
+ "Purple": "紫色",
+ "Transparent": "透明"
 }
