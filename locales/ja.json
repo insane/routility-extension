@@ -4446,5 +4446,14 @@
  "Yellow": "黄",
  "Green": "緑",
  "Purple": "紫",
- "Transparent": "透明"
+ "Transparent": "透明",
+ "Shuffle Outfit": "コーデをシャッフル",
+ "Shuffling…": "シャッフル中…",
+ "Restore": "元に戻す",
+ "Restoring…": "戻しています…",
+ "Puts a random outfit from your inventory on your avatar": "インベントリからランダムなコーデをアバターに着せます",
+ "Puts back what you wore before you shuffled": "シャッフル前のコーデに戻します",
+ "Couldn’t change your outfit. Try again.": "コーデを変更できませんでした。もう一度お試しください。",
+ "You don’t own enough clothes and accessories to shuffle yet.": "シャッフルできる服やアクセサリーがまだ足りません。",
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "着用中パネルの「コーデをシャッフル」ボタンで、持っている服やアクセサリーをランダムに着られます。「元に戻す」で前のコーデに戻ります。"
 }

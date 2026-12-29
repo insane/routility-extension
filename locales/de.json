@@ -4608,5 +4608,14 @@
  "Yellow": "Gelb",
  "Green": "Grün",
  "Purple": "Lila",
- "Transparent": "Transparent"
+ "Transparent": "Transparent",
+ "Shuffle Outfit": "Outfit mischen",
+ "Shuffling…": "Wird gemischt…",
+ "Restore": "Zurück",
+ "Restoring…": "Wird geholt…",
+ "Puts a random outfit from your inventory on your avatar": "Zieht deinem Avatar ein zufälliges Outfit aus deinem Inventar an",
+ "Puts back what you wore before you shuffled": "Zieht wieder an, was du vor dem Mischen getragen hast",
+ "Couldn’t change your outfit. Try again.": "Dein Outfit konnte nicht geändert werden. Versuch es noch einmal.",
+ "You don’t own enough clothes and accessories to shuffle yet.": "Du besitzt noch nicht genug Kleidung und Accessoires zum Mischen.",
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "Ein Button „Outfit mischen“ im Bereich „Getragen“, der dir zufällige Kleidung und Accessoires aus deinem Besitz anzieht. „Zurück“ bringt dein vorheriges Outfit wieder."
 }

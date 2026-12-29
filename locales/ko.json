@@ -4446,5 +4446,14 @@
  "Yellow": "노란색",
  "Green": "초록색",
  "Purple": "보라색",
- "Transparent": "투명"
+ "Transparent": "투명",
+ "Shuffle Outfit": "코디 섞기",
+ "Shuffling…": "섞는 중…",
+ "Restore": "되돌리기",
+ "Restoring…": "되돌리는 중…",
+ "Puts a random outfit from your inventory on your avatar": "인벤토리에서 무작위 코디를 골라 아바타에 입힙니다",
+ "Puts back what you wore before you shuffled": "섞기 전에 입던 코디로 되돌립니다",
+ "Couldn’t change your outfit. Try again.": "코디를 바꾸지 못했습니다. 다시 시도해 주세요.",
+ "You don’t own enough clothes and accessories to shuffle yet.": "아직 섞을 만큼 옷과 장신구가 없습니다.",
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "착용 중 패널의 코디 섞기 버튼으로 가지고 있는 옷과 장신구를 무작위로 입습니다. 되돌리기를 누르면 이전 코디로 돌아갑니다."
 }

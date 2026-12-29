@@ -4446,5 +4446,14 @@
  "Yellow": "Vàng",
  "Green": "Xanh lá",
  "Purple": "Tím",
- "Transparent": "Trong suốt"
+ "Transparent": "Trong suốt",
+ "Shuffle Outfit": "Trộn trang phục",
+ "Shuffling…": "Đang trộn…",
+ "Restore": "Khôi phục",
+ "Restoring…": "Đang khôi phục…",
+ "Puts a random outfit from your inventory on your avatar": "Mặc cho avatar một bộ ngẫu nhiên từ kho đồ của bạn",
+ "Puts back what you wore before you shuffled": "Mặc lại bộ bạn mặc trước khi trộn",
+ "Couldn’t change your outfit. Try again.": "Không đổi được trang phục. Hãy thử lại.",
+ "You don’t own enough clothes and accessories to shuffle yet.": "Bạn chưa có đủ quần áo và phụ kiện để trộn.",
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "Nút Trộn trang phục trong bảng đang mặc, mặc ngẫu nhiên quần áo và phụ kiện bạn có. Khôi phục sẽ mặc lại bộ trước đó."
 }

@@ -4446,5 +4446,14 @@
  "Yellow": "Kuning",
  "Green": "Hijau",
  "Purple": "Ungu",
- "Transparent": "Transparan"
+ "Transparent": "Transparan",
+ "Shuffle Outfit": "Acak Outfit",
+ "Shuffling…": "Mengacak…",
+ "Restore": "Pulihkan",
+ "Restoring…": "Memulihkan…",
+ "Puts a random outfit from your inventory on your avatar": "Memakaikan outfit acak dari inventarismu ke avatarmu",
+ "Puts back what you wore before you shuffled": "Memakai lagi yang kamu pakai sebelum mengacak",
+ "Couldn’t change your outfit. Try again.": "Outfitmu tidak bisa diganti. Coba lagi.",
+ "You don’t own enough clothes and accessories to shuffle yet.": "Kamu belum punya cukup pakaian dan aksesori untuk diacak.",
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "Tombol Acak Outfit di panel yang sedang dipakai, untuk memakai pakaian dan aksesori milikmu secara acak. Pulihkan mengembalikan yang kamu pakai sebelumnya."
 }

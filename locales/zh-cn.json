@@ -4446,5 +4446,14 @@
  "Yellow": "黄色",
  "Green": "绿色",
  "Purple": "紫色",
- "Transparent": "透明"
+ "Transparent": "透明",
+ "Shuffle Outfit": "随机穿搭",
+ "Shuffling…": "正在搭配…",
+ "Restore": "恢复",
+ "Restoring…": "正在恢复…",
+ "Puts a random outfit from your inventory on your avatar": "从你的物品栏随机挑一套给虚拟形象穿上",
+ "Puts back what you wore before you shuffled": "换回随机之前的穿搭",
+ "Couldn’t change your outfit. Try again.": "无法更换穿搭，请重试。",
+ "You don’t own enough clothes and accessories to shuffle yet.": "你的衣服和配饰还不够随机搭配。",
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "穿戴面板中的“随机穿搭”按钮，会随机穿上你拥有的衣服和配饰。点“恢复”换回之前的穿搭。"
 }

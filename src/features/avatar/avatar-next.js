@@ -65,6 +65,22 @@
     return true;
   }
 
+  async function dress({ items, swap }) {
+    const list = worn && worn.currentlyWornAssetsList;
+    if (!manager || !Array.isArray(list) || !Array.isArray(items)) return null;
+    const before = list.filter(Boolean).map(a => ({ id: a.id, name: a.name, assetType: a.assetType, ...(a.meta ? { meta: a.meta } : {}) }));
+    const out = swap ? [...items, ...list.filter(a => a && !swap.includes(a.assetType && a.assetType.id))] : items;
+    await manager.setWearingAssets(swap ? manager.constructLayeredClothingMetadata(out) : out);
+    return JSON.parse(JSON.stringify(before));
+  }
+
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (e.source !== window || e.origin !== location.origin || !d || d.type !== 'routility-av-dress') return;
+    const reply = before => window.postMessage({ type: 'routility-av-dressed', key: d.key, before }, location.origin);
+    dress(d).then(reply, () => reply(null));
+  });
+
   window.addEventListener('message', (e) => {
     const d = e.data;
     if (e.source !== window || e.origin !== location.origin || !d || d.type !== 'routility-av-change') return;

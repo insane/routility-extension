@@ -4608,5 +4608,14 @@
  "Yellow": "Jaune",
  "Green": "Vert",
  "Purple": "Violet",
- "Transparent": "Transparent"
+ "Transparent": "Transparent",
+ "Shuffle Outfit": "Tenue aléatoire",
+ "Shuffling…": "Mélange…",
+ "Restore": "Rétablir",
+ "Restoring…": "Rétablissement…",
+ "Puts a random outfit from your inventory on your avatar": "Met à ton avatar une tenue aléatoire de ton inventaire",
+ "Puts back what you wore before you shuffled": "Remet ce que tu portais avant de mélanger",
+ "Couldn’t change your outfit. Try again.": "Impossible de changer ta tenue. Réessaie.",
+ "You don’t own enough clothes and accessories to shuffle yet.": "Tu n’as pas encore assez de vêtements et d’accessoires pour mélanger.",
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "Un bouton Tenue aléatoire dans le panneau de ta tenue qui te met des vêtements et accessoires à toi au hasard. Rétablir remet ce que tu portais avant."
 }

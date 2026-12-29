@@ -4607,5 +4607,14 @@
  "Yellow": "Sarı",
  "Green": "Yeşil",
  "Purple": "Mor",
- "Transparent": "Şeffaf"
+ "Transparent": "Şeffaf",
+ "Shuffle Outfit": "Kıyafeti Karıştır",
+ "Shuffling…": "Karıştırılıyor…",
+ "Restore": "Geri Al",
+ "Restoring…": "Geri alınıyor…",
+ "Puts a random outfit from your inventory on your avatar": "Avatarına envanterinden rastgele bir kıyafet giydirir",
+ "Puts back what you wore before you shuffled": "Karıştırmadan önce giydiklerini geri giydirir",
+ "Couldn’t change your outfit. Try again.": "Kıyafetin değiştirilemedi. Tekrar dene.",
+ "You don’t own enough clothes and accessories to shuffle yet.": "Karıştırmak için henüz yeterli kıyafetin ve aksesuarın yok.",
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "Giyilenler panelinde, sahip olduğun rastgele kıyafet ve aksesuarları giydiren bir Kıyafeti Karıştır düğmesi. Geri Al, önceki kıyafetini geri getirir."
 }

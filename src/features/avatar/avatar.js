@@ -1604,13 +1604,169 @@
     return card;
   }
 
+  const SWAP = [2, 8, 11, 12, 41, 42, 43, 44, 45, 46, 47, 57, 58, 64, 65, 66, 67, 68, 69, 70, 71, 72];
+  const EXTRAS = [[41, 0.7], [8, 0.85], [42, 0.45], [43, 0.35], [44, 0.3], [45, 0.25], [46, 0.5], [47, 0.3]];
+  const LOOK_KEY = 'routilityShuffleLook';
+  const LOOK_DAYS = 7;
+  let closet = null;
+
+  async function ownedOf(type) {
+    const out = [];
+    let token = '';
+    for (let page = 0; page < 5; page++) {
+      const res = await fetch(`https://avatar.roblox.com/v1/avatar-inventory?sortOption=recentAdded&pageLimit=100&itemCategories%5B0%5D.ItemSubType=${type}&itemCategories%5B0%5D.ItemType=Asset${token ? '&pageToken=' + encodeURIComponent(token) : ''}`, { credentials: 'include' });
+      if (!res.ok) {
+        if (out.length) break;
+        throw new Error('inventory');
+      }
+      const d = await res.json();
+      for (const it of d.avatarInventoryItems || []) {
+        if (it.availabilityStatus && it.availabilityStatus !== 'Available') continue;
+        out.push({ id: Number(it.itemId), name: it.itemName || '', assetType: { id: type, name: SANDBOX_TYPES[type] } });
+      }
+      token = d.nextPageToken;
+      if (!token) break;
+    }
+    return out;
+  }
+
+  async function loadCloset() {
+    if (closet && Date.now() - closet.at < 120000) return closet.items;
+    const types = [11, 12, 8, 41, 42, 43, 44, 45, 46, 47, 67, 68];
+    const items = {};
+    await Promise.all([0, 1, 2, 3].map(async () => {
+      while (types.length) {
+        const type = types.shift();
+        items[type] = await ownedOf(type);
+      }
+    }));
+    closet = { at: Date.now(), items };
+    return items;
+  }
+
+  function pickOutfit(items, r15, wornIds) {
+    const out = [];
+    const take = (type) => {
+      const all = (items[type] || []).filter(x => !out.some(o => o.id === x.id));
+      const fresh = all.filter(x => !wornIds.has(String(x.id)));
+      const from = fresh.length ? fresh : all;
+      if (from.length) out.push(from[Math.floor(Math.random() * from.length)]);
+    };
+    take(11);
+    take(12);
+    for (const [type, odds] of EXTRAS) if (Math.random() < odds) take(type);
+    if (!out.some(x => x.assetType.id !== 11 && x.assetType.id !== 12)) for (const [type] of EXTRAS) if (out.length < 4) take(type);
+    if (out.some(x => x.assetType.id === 8) && limitOf('Hat') > 1 && Math.random() < 0.25) take(8);
+    if (r15 && Math.random() < 0.3) take((items[67] || []).length && Math.random() < 0.6 ? 67 : 68);
+    return out;
+  }
+
+  function dress(items, swap) {
+    const key = ++changeKey;
+    return new Promise((done) => {
+      const finish = (before) => {
+        clearTimeout(timer);
+        window.removeEventListener('message', hear);
+        done(before);
+      };
+      const hear = (e) => {
+        if (e.source === window && e.data && e.data.type === 'routility-av-dressed' && e.data.key === key) finish(e.data.before || null);
+      };
+      const timer = setTimeout(() => finish(null), 12000);
+      window.addEventListener('message', hear);
+      window.postMessage({ type: 'routility-av-dress', key, items, swap }, location.origin);
+    });
+  }
+
+  const wornNow = () => fetch('https://avatar.roblox.com/v1/avatar', { credentials: 'include', cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  const lookIds = list => list.map(a => String(a.id)).sort().join();
+
+  async function loadLook() {
+    const w = wear;
+    const me = await myId();
+    const saved = (await chrome.storage.local.get(LOOK_KEY))[LOOK_KEY];
+    if (wear !== w || !w) return;
+    w.look = saved && saved.user === me && Date.now() - saved.at < LOOK_DAYS * 864e5 && Array.isArray(saved.items) ? saved : null;
+    renderWearing();
+  }
+
+  async function wearsAll(items) {
+    for (let round = 0; round < 3; round++) {
+      if (round) await wait(700);
+      const now = await wornNow();
+      const have = new Set(((now && now.assets) || []).map(a => String(a.id)));
+      if (now && items.every(x => have.has(String(x.id)))) return now;
+    }
+    return null;
+  }
+
+  function dressing(mode, job) {
+    const w = wear;
+    if (!w || w.dressing) return;
+    w.dressing = mode;
+    w.error = '';
+    renderWearing();
+    w.queue = (w.queue || Promise.resolve()).catch(() => false).then(() => job(w)).catch(() => lt('Couldn’t change your outfit. Try again.')).then((failed) => {
+      if (wear !== w) return;
+      w.dressing = '';
+      if (failed) wearError(failed);
+      loadWearing().then(renderWearing);
+      renderWearing();
+    });
+  }
+
+  function shuffleOutfit() {
+    dressing('shuffle', async (w) => {
+      const [items, now] = await Promise.all([loadCloset(), wornNow()]);
+      if (!now) throw new Error('avatar');
+      const picks = pickOutfit(items, now.playerAvatarType === 'R15', new Set(now.assets.map(a => String(a.id))));
+      if (picks.length < 2) return lt('You don’t own enough clothes and accessories to shuffle yet.');
+      const before = await dress(picks, SWAP);
+      if (!before) throw new Error('save');
+      const after = await wearsAll(picks);
+      if (!after) throw new Error('save');
+      const keep = w.look && w.look.last === lookIds(now.assets);
+      w.look = { user: await myId(), at: Date.now(), items: keep ? w.look.items : before, last: lookIds(after.assets) };
+      await chrome.storage.local.set({ [LOOK_KEY]: w.look });
+      return '';
+    });
+  }
+
+  function restoreOutfit() {
+    dressing('restore', async (w) => {
+      const items = w.look.items;
+      if (!await dress(items, null) || !await wearsAll(items)) throw new Error('save');
+      w.look = null;
+      await chrome.storage.local.remove(LOOK_KEY);
+      return '';
+    });
+  }
+
+  function shuffleRow() {
+    const w = wear;
+    const row = el('div', 'routility-av-shuffle');
+    const add = (mode, text, busy, tip, run) => {
+      const b = el('button', 'btn-control btn-control-md routility-av-shuffle-btn', w.dressing === mode ? busy : text);
+      b.type = 'button';
+      b.disabled = !!w.dressing;
+      b.dataset.rtTip = tip;
+      b.addEventListener('click', run);
+      row.appendChild(b);
+    };
+    add('shuffle', lt('Shuffle Outfit'), lt('Shuffling…'), lt('Puts a random outfit from your inventory on your avatar'), shuffleOutfit);
+    if (w.look) add('restore', lt('Restore'), lt('Restoring…'), lt('Puts back what you wore before you shuffled'), restoreOutfit);
+    return row;
+  }
+
+  const canShuffle = () => wear.shuffle && document.documentElement.dataset.routilityAvHook === 'next' && !document.documentElement.classList.contains('routility-sandbox');
+
   function renderWearing() {
     const w = wear;
     if (!w) return;
     const panel = wearHost();
     if (!panel) return;
     const assets = w.assets;
-    const key = JSON.stringify([assets && assets.map(a => a.id + (w.thumbs.get(a.id) ? 't' : w.thumbs.has(a.id) ? 'b' : '') + (w.prices?.get(a.id) ? 'p' : '')), [...w.pending], w.failed, !!w.advancedBusy, w.error || '']);
+    const key = JSON.stringify([assets && assets.map(a => a.id + (w.thumbs.get(a.id) ? 't' : w.thumbs.has(a.id) ? 'b' : '') + (w.prices?.get(a.id) ? 'p' : '')), [...w.pending], w.failed, !!w.advancedBusy, w.error || '', canShuffle(), w.dressing || '', !!w.look]);
     if (w.rendered === key) return;
     w.rendered = key;
     panel.textContent = '';
@@ -1627,6 +1783,7 @@
     panel.appendChild(head);
     if (assets) {
       panel.appendChild(el('div', 'text-secondary font-caption-body routility-av-wearing-sub', ltn(assets.length, '{n} item, {worn}/{max} accessories', '{n} items, {worn}/{max} accessories', { n: formatNumber(assets.length), worn: rigid.length, max: MAX_RIGID })));
+      if (canShuffle()) panel.appendChild(shuffleRow());
       if (w.error) panel.appendChild(el('div', 'text-secondary font-caption-body routility-av-wearing-error', w.error));
       const usd = assets.reduce((sum, a) => sum + (w.prices?.get(a.id)?.usd || 0), 0);
       const rap = assets.reduce((sum, a) => sum + (w.prices?.get(a.id)?.rap || 0), 0);
@@ -1699,7 +1856,7 @@
 
   function setupWearing(opts = {}) {
     if (wear) return;
-    wear = { assets: null, thumbs: new Map(), prices: null, pending: new Set(), token: 0, failed: false, rendered: '', panel: opts.panel !== false, values: opts.values !== false, more: !!opts.more, limits: null, advancedBusy: false };
+    wear = { assets: null, thumbs: new Map(), prices: null, pending: new Set(), token: 0, failed: false, rendered: '', panel: opts.panel !== false, values: opts.values !== false, more: !!opts.more, shuffle: !!opts.shuffle, look: null, dressing: '', limits: null, advancedBusy: false };
     const w = wear;
     document.addEventListener('click', onCardClick, true);
     loadRules();
@@ -1725,13 +1882,17 @@
     window.addEventListener('message', w.onSandbox);
     w.observer = new MutationObserver(onFrame(() => {
       if (wear !== w) return;
-      if (!document.querySelector('#avatar-web-app .left-wrapper .routility-av-wearing')) renderWearing();
+      if (!document.querySelector('#avatar-web-app .left-wrapper .routility-av-wearing') || w.shuffleShown !== canShuffle()) {
+        w.shuffleShown = canShuffle();
+        renderWearing();
+      }
       markWorn();
       learnTypes();
     }));
     w.observer.observe(document.querySelector('#content') || document.body, { childList: true, subtree: true });
     renderWearing();
     loadWearing();
+    if (w.shuffle) loadLook();
   }
 
   function teardownWearing() {

@@ -4932,5 +4932,14 @@
  "Yellow": "Жёлтый",
  "Green": "Зелёный",
  "Purple": "Фиолетовый",
- "Transparent": "Прозрачный"
+ "Transparent": "Прозрачный",
+ "Shuffle Outfit": "Случайный образ",
+ "Shuffling…": "Подбираем…",
+ "Restore": "Вернуть",
+ "Restoring…": "Возвращаем…",
+ "Puts a random outfit from your inventory on your avatar": "Надевает на аватар случайный образ из вашего инвентаря",
+ "Puts back what you wore before you shuffled": "Возвращает то, что было надето до этого",
+ "Couldn’t change your outfit. Try again.": "Не удалось сменить образ. Попробуйте ещё раз.",
+ "You don’t own enough clothes and accessories to shuffle yet.": "У вас пока мало одежды и аксессуаров для случайного образа.",
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "Кнопка «Случайный образ» в панели надетых предметов надевает случайную одежду и аксессуары из вашего инвентаря. «Вернуть» возвращает прежний образ."
 }

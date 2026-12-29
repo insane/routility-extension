@@ -4930,5 +4930,14 @@
  "Yellow": "Żółty",
  "Green": "Zielony",
  "Purple": "Fioletowy",
- "Transparent": "Przezroczyste"
+ "Transparent": "Przezroczyste",
+ "Shuffle Outfit": "Losuj strój",
+ "Shuffling…": "Losowanie…",
+ "Restore": "Przywróć",
+ "Restoring…": "Przywracanie…",
+ "Puts a random outfit from your inventory on your avatar": "Zakłada twojemu awatarowi losowy strój z twojego ekwipunku",
+ "Puts back what you wore before you shuffled": "Zakłada z powrotem to, co było przed losowaniem",
+ "Couldn’t change your outfit. Try again.": "Nie udało się zmienić stroju. Spróbuj ponownie.",
+ "You don’t own enough clothes and accessories to shuffle yet.": "Nie masz jeszcze dość ubrań i akcesoriów do losowania.",
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "Przycisk Losuj strój w panelu noszonych przedmiotów, który zakłada losowe ubrania i akcesoria z twojego ekwipunku. Przywróć wraca do poprzedniego stroju."
 }

@@ -4446,5 +4446,14 @@
  "Yellow": "เหลือง",
  "Green": "เขียว",
  "Purple": "ม่วง",
- "Transparent": "โปร่งใส"
+ "Transparent": "โปร่งใส",
+ "Shuffle Outfit": "สุ่มชุด",
+ "Shuffling…": "กำลังสุ่ม…",
+ "Restore": "คืนชุดเดิม",
+ "Restoring…": "กำลังคืนชุด…",
+ "Puts a random outfit from your inventory on your avatar": "สุ่มชุดจากคลังของคุณมาใส่ให้อวาตาร์",
+ "Puts back what you wore before you shuffled": "ใส่ชุดเดิมก่อนที่คุณจะสุ่ม",
+ "Couldn’t change your outfit. Try again.": "เปลี่ยนชุดไม่ได้ ลองอีกครั้ง",
+ "You don’t own enough clothes and accessories to shuffle yet.": "คุณยังมีเสื้อผ้าและเครื่องประดับไม่พอที่จะสุ่ม",
+ "A Shuffle Outfit button in the Wearing panel that puts on random clothes and accessories you own. Restore brings back what you wore before.": "ปุ่มสุ่มชุดในแผงที่กำลังสวมใส่ ซึ่งจะสุ่มเสื้อผ้าและเครื่องประดับที่คุณมีมาใส่ กดคืนชุดเดิมเพื่อกลับไปใส่ชุดก่อนหน้า"
 }

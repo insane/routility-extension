@@ -823,7 +823,7 @@
         if (window.RoUtilityPath() !== path) return;
         const safe = (fn) => { try { fn(); } catch {} };
         if (settings.avatarSearch) safe(() => window.RoUtilityAvatar.setup());
-        if (settings.avatarWearing || settings.avatarMoreAccessories) safe(() => window.RoUtilityAvatar.setupWearing({ panel: settings.avatarWearing, values: settings.avatarWearingValues !== false, more: settings.avatarMoreAccessories }));
+        if (settings.avatarWearing || settings.avatarMoreAccessories) safe(() => window.RoUtilityAvatar.setupWearing({ panel: settings.avatarWearing, values: settings.avatarWearingValues !== false, shuffle: settings.avatarShuffle !== false, more: settings.avatarMoreAccessories }));
         if (settings.avatarRig) safe(() => window.RoUtilityAvatar.setupRig());
         if (settings.avatarRemember) safe(() => window.RoUtilityAvatar.setupRemember());
         if (settings.thumbCustomize) safe(() => window.RoUtilityThumbCam.setup());
