@@ -15,6 +15,7 @@
   const WRAPPED = Symbol.for('routility.avNext');
 
   let worn = null;
+  let manager = null;
 
   function kind(asset) {
     const id = asset && asset.assetType && asset.assetType.id;
@@ -26,6 +27,7 @@
     if (enabled()) {
       try { ctx.layeredClothingItemCount = 0; } catch {}
     }
+    if (typeof ctx.removeAsset === 'function') manager = ctx;
     if (ctx.wearAsset[WRAPPED]) return;
     const original = ctx.wearAsset;
     const wrapped = function (asset, ...rest) {
@@ -49,6 +51,26 @@
     ctx.wearAsset = wrapped;
     root.dataset.routilityAvHook = 'next';
   }
+
+  async function change({ id, name, type, typeName, off }) {
+    const list = worn && worn.currentlyWornAssetsList;
+    if (!manager || !Array.isArray(list)) return false;
+    const on = list.find(a => a && Number(a.id) === Number(id));
+    if (on) {
+      await manager.removeAsset(on);
+      return true;
+    }
+    if (off || !enabled() || !RIGID.has(type) || list.filter(a => kind(a).rigid).length >= MAX) return false;
+    await manager.wearAsset({ id: Number(id), name, assetType: { id: type, name: typeName } });
+    return true;
+  }
+
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (e.source !== window || e.origin !== location.origin || !d || d.type !== 'routility-av-change') return;
+    const reply = ok => window.postMessage({ type: 'routility-av-changed', key: d.key, ok }, location.origin);
+    change(d.item || {}).then(reply, () => reply(false));
+  });
 
   const SLOT = { 64: 'top', 65: 'top', 68: 'top', 66: 'bottom', 69: 'bottom', 72: 'bottom', 67: 'outer' };
   let wearing = null;

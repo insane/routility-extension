@@ -553,7 +553,7 @@
         restore();
       }
     };
-    w.queue = (w.queue || Promise.resolve()).then(async () => (await viaPopup()) || viaSection(w, it.id, it.name, section[0], section[1], false, hide)).catch(() => false).then((done) => {
+    w.queue = (w.queue || Promise.resolve()).then(async () => (RIGID.test(it.type) && wear === w && await change(it.id, it.name, it.type)) || (await viaPopup()) || viaSection(w, it.id, it.name, section[0], section[1], false, hide)).catch(() => false).then((done) => {
       LIM.busy.delete(it.id);
       li.classList.remove('routility-av-lim-pending');
       if (!done) wearError(lt('Couldn’t change {name}. Try again, or open its section.', { name: it.name }));
@@ -1057,6 +1057,27 @@
     return (wear?.limits || {})[type] ?? (type === 'Hat' ? 3 : 1);
   }
 
+  let changeKey = 0;
+
+  function change(id, name, typeName, off) {
+    if (document.documentElement.dataset.routilityAvHook !== 'next') return Promise.resolve(false);
+    const type = Number(Object.keys(TYPE_BY_ID).find(k => TYPE_BY_ID[k] === typeName)) || 0;
+    const key = ++changeKey;
+    return new Promise((done) => {
+      const finish = (ok) => {
+        clearTimeout(timer);
+        window.removeEventListener('message', hear);
+        done(ok);
+      };
+      const hear = (e) => {
+        if (e.source === window && e.data && e.data.type === 'routility-av-changed' && e.data.key === key) finish(!!e.data.ok);
+      };
+      const timer = setTimeout(() => finish(false), 8000);
+      window.addEventListener('message', hear);
+      window.postMessage({ type: 'routility-av-change', key, item: { id: Number(id), name, type, typeName, off } }, location.origin);
+    });
+  }
+
   function addViaAdvanced(id) {
     return advanced((values) => {
       if (values.includes(id)) return null;
@@ -1082,7 +1103,7 @@
       }
     }
     if (!w || !w.more || !w.assets || w.advancedBusy || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    if (document.documentElement.dataset.routilityAvHook === '1') return;
+    if (document.documentElement.dataset.routilityAvHook) return;
     const thumb = e.target.closest?.('.tab-pane.active .avatar-item-list li.item-card');
     if (!thumb || !e.isTrusted) return;
     const parts = LIM.on ? ['accessories', 'limiteds'] : [...document.querySelectorAll('#avatar-web-app .breadcrumb-container:not(.routility-av-lim-crumb) li')].map(l => l.textContent.trim().toLowerCase()).filter(Boolean);
@@ -1247,6 +1268,7 @@
     const type = item?.type || '';
     const rigid = RIGID.test(type);
     const viaAdvanced = () => advanced(values => (values.includes(id) ? values.map(v => (v === id ? '' : v)) : null));
+    if (rigid && await change(id, item.name, type, true)) return true;
     if (rigid && await viaAdvanced()) return true;
     if (wear !== w) return false;
     const section = SECTION_FOR[type];
