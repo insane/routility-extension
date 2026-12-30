@@ -4000,3 +4000,8 @@ html.routility-2017 .private-message-page button[aria-current="page"] {
 html.routility-2017 .private-message-page button[aria-current="page"] span {
   color: #ffffff !important;
 }
+
+html.routility-2017:not(.routility-2020) .friend-tile-dropdown:not(.friend-tile-dropdown--iarc),
+html.routility-2017:not(.routility-2020) .friend-tile-dropdown--iarc .in-game-friend-card--iarc {
+  background: linear-gradient(var(--c17-card), var(--c17-card)), var(--color-surface-0) !important;
+}
