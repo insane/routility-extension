@@ -5212,6 +5212,10 @@ html[data-routility-subplace] .routility-recent-servers {
   color: var(--color-system-success, #39c582);
 }
 
+.light-theme .routility-meta-latest {
+  color: color-mix(in srgb, var(--color-system-success, #39c582) 50%, #000000);
+}
+
 .routility-meta-old {
   background: rgba(127, 127, 127, 0.2);
   color: var(--color-content-muted, #bcbec8);
