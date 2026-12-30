@@ -7,6 +7,32 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.9.1 (December 30, 2026)
+
+Get username ideas when you change your name, and use the catalog filters in the classic themes again.
+
+**New**
+
+```diff
++ Username Ideas: the Change Username window suggests usernames nobody has yet, in chill, funny, cute, short and code styles. Type your own word to build them around, and click one to fill it in. Turn it off in Settings > Account & Security
+```
+
+**Improved**
+
+```diff
++ Menus and lists open upward when there’s no room below, like More on Trade Ads and Friends own on items
++ Catalog cards: stock counts in the millions are shortened, so they no longer run off the picture
+```
+
+**Fixed**
+
+```diff
+- Catalog filters: the menus open in full again in the 2017 and 2020 themes
+- Trades: the Closed tab is no longer cut off in the 2020 theme
+- Home: the card you get when hovering a friend is solid again in the 2017 theme
+- Servers: the Latest tag is readable on light themes
+```
+
 ## 1.9.0 (December 29, 2026)
 
 Shuffle your outfit, pick a background for the 3D avatar preview, and double-check before you sell a limited.
