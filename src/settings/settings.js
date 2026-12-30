@@ -910,7 +910,7 @@
     storePlusPrice: () => r([rb('612', 'rt-m-strong'), h('span', 'rt-m-muted', '765', { textDecoration: 'line-through' })]),
     tradeFilterInfo: () => c([r([h('span', null, null, { width: '8px', height: '8px', borderRadius: '50%', background: '#335fff', display: 'inline-block', marginRight: '6px' }), muted(lt('Unlimited trades'))]), r([muted(lt('Filter: {level}', { level: lt('Medium') })), muted(lt('Trades from: {who}', { who: lt('Friends') }))])]),
     usernamePrice: () => r([strong('luaClass'), muted(lt('Changing costs')), rb('800', 'rt-m-strong'), h('span', 'rt-m-muted', '1,000', { textDecoration: 'line-through' })]),
-    usernameIdeas: () => c([r([pill(lt('Code'), 'active'), pill(lt('System')), pill(lt('Short'))]), r([pill('kernelClass'), pill('atomicHook')])]),
+    usernameIdeas: () => c([r([pill(lt('Chill'), 'active'), pill(lt('Funny')), pill(lt('Cute'))]), r([pill('foldingsunday'), pill('whyisdoug')])]),
     avatarLimiteds: () => r([muted(lt('Waist')), muted(lt('Gear')), h('span', 'rt-m-pill rt-m-up', lt('Limiteds'))]),
     inventoryLimiteds: () => c([muted(lt('Accessories')), h('span', 'rt-m-pill rt-m-up', lt('Limiteds')), muted(lt('Animations'))]),
     friendFilters: () => c([r([pill(lt('All')), pill(lt('Trusted')), pill(lt('Verified'))]), r([pill('Roblox Plus', 'active'), pill(lt('Admin')), pill(lt('Online'))])]),

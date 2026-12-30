@@ -13,48 +13,55 @@
   const words = (s) => s.split(' ');
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
-  const TYPES = words('lua null heap stack byte void async raw ptr hex mutex kernel buffer proxy opcode vtable const enum struct union meta weak atomic inline thread upvalue');
-  const PARTS = words('Class Frame Table State Dump Pool Index Scope Hook Handle Closure Thunk Trait Slice Stub Cast Alloc Flag Ref Loop Shift Mask Node');
-  const CORE = words('sys mem lib std proc ioctl mmap vm elf dyn pthread libc malloc realloc jit gc kern');
-  const CALLS = words('call cpy map alloc init trap fork exec poll sync stat dump join seg ret env heap ptr free spawn');
-  const PACK = words('z lz bz gz vz xz qz kz');
-  const TOOLS = words('hash pack dump enc dec tar fs mem ld asm sum');
-  const HARD = words('ql zl vl kv zv qr vr xr zr xl kr gr');
-  const VOWEL = words('i a e o u');
-  const MID = words('x z q v k l r n');
-  const LAST = words('x z q k n r v');
-  const HOW = words('highly barely rarely badly quietly hardly deeply openly falsely newly sorely');
-  const WHAT = words('wanted seen missed feared human awake known famous rich gone bothered needed sane online hated honest');
-  const JOB = words('unpaid retired divorced certified former tired wanted licensed suspicious freelance');
-  const WHO = words('wizard intern goose villain toaster landlord uncle pigeon lawyer raccoon dentist goblin duck');
+  const cap = (w) => w[0].toUpperCase() + w.slice(1);
+  const DOING = words('chasing folding saving painting stealing counting losing finding borrowing missing keeping trading');
+  const CALM = words('sunday sundays tuesdays winter autumn sunsets moonlight daylight silence static sleep echoes tides dusk rainfall thunder');
+  const EDGE = words('ever never infra inner semi after under');
+  const GLOW = words('bloom dusk haze hush lull drift spark glow frost shade tide');
+  const ASKING = words('dontask whyis whohired whoinvited stop blame sorry thanks definitelynot');
+  const PEOPLE = words('brenda linda doug gary carl greg kevin steve susan harold gerald barbara phil todd');
+  const JOB = words('unpaid retired divorced certified licensed suspicious freelance emotional overpaid confused');
+  const WHO = words('wizard intern goose villain toaster landlord pigeon lawyer raccoon dentist goblin lobster shrimp cactus lasagna');
+  const SOFT = words('snuggly drowsy toasty wobbly dozy cozy squishy waddling napping yawning giggly bashful');
+  const PET = words('otter duckling bunny panda koala hedgehog kitten puffin lamb fawn hamster penguin');
+  const PETS = words('otters bunnies ducklings kittens pandas lambs penguins froggies hamsters puffins');
+  const CARING = words('hugging feeding tucking petting raising');
+  const ITEMS = words('naps crumbs mittens pajamas picnic parade cuddles socks slippers blanket pillow');
+  const START = words('kr vr zr tr dr br v z k n l r m');
+  const VOWEL = words('a e i o');
+  const MID = words('v x z l r n s');
+  const END = words('ix yn is en ra el ith ae ris ne len');
+  const TYPES = words('lua null heap stack byte void async raw hex kernel buffer proxy pixel atomic inline');
+  const PARTS = words('Frame State Dump Pool Index Scope Hook Handle Slice Stub Cast Flag Loop Shift Mask Node');
+  const CORE = words('sys mem lib std proc vm dyn jit kern');
+  const CALLS = words('call cpy map alloc init trap fork poll sync stat dump seg heap spawn');
 
-  const STYLES = [['all', LT('All')], ['code', LT('Code')], ['system', LT('System')], ['short', LT('Short')], ['phrases', LT('Phrases')]];
+  const STYLES = [['all', LT('All')], ['chill', LT('Chill')], ['funny', LT('Funny')], ['cute', LT('Cute')], ['short', LT('Short')], ['code', LT('Code')]];
+  const KINDS = STYLES.slice(1).map(x => x[0]);
   const MAKERS = {
-    code: () => {
-      const a = pick(TYPES);
-      const b = pick(PARTS);
-      return a === b.toLowerCase() ? '' : a + b;
+    chill: () => (Math.random() < 0.75 ? pick(DOING) + pick(CALM) : pick(EDGE) + pick(GLOW)),
+    funny: () => (Math.random() < 0.55 ? pick(ASKING) + pick(PEOPLE) : pick(JOB) + pick(WHO)),
+    cute: () => {
+      const n = Math.random();
+      if (n < 0.35) return pick(SOFT) + pick(PET);
+      return n < 0.7 ? pick(PET) + pick(ITEMS) : pick(CARING) + pick(PETS);
     },
-    system: () => {
-      if (Math.random() < 0.3) return pick(PACK) + pick(TOOLS);
-      const a = pick(CORE);
-      const b = pick(CALLS);
-      return a.endsWith(b) ? '' : a + b;
-    },
-    short: () => pick(HARD) + pick(VOWEL) + pick(MID) + pick(VOWEL) + pick(LAST),
-    phrases: () => (Math.random() < 0.6 ? pick(HOW) + pick(WHAT) : pick(JOB) + pick(WHO)),
+    short: () => (Math.random() < 0.5 ? pick(START) : '') + pick(VOWEL) + pick(MID) + pick(VOWEL) + (Math.random() < 0.5 ? pick(MID) : '') + pick(END),
+    code: () => (Math.random() < 0.5 ? pick(TYPES) + pick(PARTS) : pick(CORE) + pick(CALLS)),
   };
 
-  const BEFORE = words('blame fear miss ask whois outrank forgive ignore envy not only almost never pure rarely unpaid retired wanted former certified freelance beware');
-  const AFTER = words('wasright wasleft isgone istired isonline isbored lied left owesme says didit isback forgot');
-  const cap = (w) => w[0].toUpperCase() + w.slice(1);
+  const BEFORE = words('blame fear ask outrank forgive ignore envy unpaid retired certified freelance beware dontask definitelynot');
+  const AFTER = words('wasright wasleft istired isbored lied owesme didit forgot');
+  const LITTLE = words('tiny sleepy cozy snuggly dozy hugging lil');
+  const TREAT = words('bean paws puff crumbs mittens naps bun socks');
   const EXTRA = words('x z q v xo zy iq yx ix ov ez');
+  const FIRST = words('q z v k g x');
   const SWAP = { c: 'k', s: 'z', i: 'y', k: 'q', y: 'i', z: 's' };
 
   function twist(w) {
     const n = Math.floor(Math.random() * 5);
     if (n === 0) return w + pick(EXTRA);
-    if (n === 1) return pick(HARD)[0] + w;
+    if (n === 1) return pick(FIRST) + w;
     const at = 1 + Math.floor(Math.random() * (w.length - 1));
     if (n === 2) return w.slice(0, at + 1) + w.slice(at);
     if (n === 3) return /[aeiou]/.test(w[at]) ? w.slice(0, at) + w.slice(at + 1) + pick(EXTRA) : w + w[w.length - 1];
@@ -62,28 +69,35 @@
   }
 
   const AROUND = {
-    code: () => (Math.random() < 0.65 ? word + pick(PARTS) : pick(TYPES) + cap(word)),
-    system: () => {
-      const w = word.toLowerCase();
-      return Math.random() < 0.5 ? pick(CORE) + w : w + pick(Math.random() < 0.5 ? CALLS : TOOLS);
+    chill: (w) => (Math.random() < 0.6 ? pick(Math.random() < 0.6 ? DOING : EDGE) + w : w + pick(GLOW)),
+    funny: (w) => (Math.random() < 0.6 ? pick(BEFORE) + w : w + pick(AFTER)),
+    cute: (w) => (Math.random() < 0.5 ? pick(LITTLE) + w : w + pick(TREAT)),
+    short: (w) => (Math.random() < 0.5 ? twist(w) : twist(twist(w))),
+    code: (w) => {
+      const n = Math.random();
+      if (n < 0.4) return word + pick(PARTS);
+      return n < 0.7 ? pick(TYPES) + cap(word) : pick(CORE) + w;
     },
-    short: () => (Math.random() < 0.5 ? twist(word.toLowerCase()) : twist(twist(word.toLowerCase()))),
-    phrases: () => (Math.random() < 0.75 ? pick(BEFORE) + word.toLowerCase() : word.toLowerCase() + pick(AFTER)),
-  };
-
-  const make = () => {
-    const from = word ? AROUND : MAKERS;
-    return from[style === 'all' ? pick(Object.keys(from)) : style]();
   };
 
   function batch(size) {
     const out = [];
     for (let i = 0; i < size * 40 && out.length < size; i++) {
-      const name = make();
+      const kind = style === 'all' ? KINDS[i % KINDS.length] : style;
+      const name = word ? AROUND[kind](word.toLowerCase()) : MAKERS[kind]();
       const key = name.toLowerCase();
-      if (name.length < 4 || name.length > (word ? 20 : 17) || /(.)\1\1/.test(name) || seen.has(key)) continue;
+      if (name.length < 4 || name.length > 20 || /(.)\1\1/.test(key) || seen.has(key)) continue;
       seen.add(key);
-      out.push(name);
+      out.push({ name, kind });
+    }
+    return out;
+  }
+
+  function mix(good) {
+    const groups = KINDS.map(k => good.filter(x => x.kind === k)).filter(g => g.length);
+    const out = [];
+    for (let i = 0; out.length < COUNT && groups.some(g => i < g.length); i++) {
+      for (const g of groups) if (i < g.length && out.length < COUNT) out.push(g[i].name);
     }
     return out;
   }
@@ -100,19 +114,18 @@
 
   async function find() {
     const good = [];
-    for (let round = 0; round < 4 && good.length < COUNT; round++) {
+    for (let round = 0; round < 4 && mix(good).length < COUNT; round++) {
       let names = batch(24);
       if (!names.length) {
         if (word) break;
         seen.clear();
         names = batch(24);
       }
-      const res = await Promise.all(names.map(open));
-      if (res.every(x => x === null)) return good.length ? good : null;
+      const res = await Promise.all(names.map(x => open(x.name)));
+      if (res.every(x => x === null)) return good.length ? mix(good) : null;
       good.push(...names.filter((n, i) => res[i]));
-      if (good.length > COUNT) good.sort(() => Math.random() - 0.5);
     }
-    return good.slice(0, COUNT);
+    return mix(good);
   }
 
   function fill(input, name) {
