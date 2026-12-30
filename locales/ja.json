@@ -4464,5 +4464,13 @@
  "Someone can buy it for R$ {price} the moment it’s listed, and a sale can’t be undone.": "出品するとすぐに誰かがR$ {price}で購入でき、売却は取り消せません。",
  "Sell for R$ {price}": "R$ {price}で売る",
  "Double-Check Sales": "売却の二重確認",
- "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "RAPに関係なく、限定アイテムを出品する前に2回確認します。1回目は価格とRAP・価値の比較と受取額、2回目は最終確認です。"
+ "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "RAPに関係なく、限定アイテムを出品する前に2回確認します。1回目は価格とRAP・価値の比較と受取額、2回目は最終確認です。",
+ "Username Ideas": "ユーザー名のアイデア",
+ "Short": "短い",
+ "Couldn’t check names right now. Try again in a minute.": "今は名前を確認できません。1分後にもう一度お試しください。",
+ "Usernames nobody has yet, in Roblox’s Change Username window. Type a word to build them around or leave it empty, pick a style and click a name to fill it in. Nothing is bought until you press Buy.": "まだ誰も使っていないユーザー名を、Robloxのユーザー名変更ウィンドウに表示します。元にする単語を入力するか空欄のままにして、スタイルを選び、名前をクリックすると入力されます。「購入」を押すまで何も購入されません。",
+ "Your word, or leave empty": "好きな単語（空欄でもOK）",
+ "Nothing free with that word. Try another style or word.": "その単語で空いている名前がありません。別のスタイルか単語を試してください。",
+ "Code": "コード",
+ "Phrases": "フレーズ"
 }

@@ -4464,5 +4464,13 @@
  "Someone can buy it for R$ {price} the moment it’s listed, and a sale can’t be undone.": "ทันทีที่ลงขาย ใครก็ซื้อได้ในราคา R$ {price} และการขายยกเลิกไม่ได้",
  "Sell for R$ {price}": "ขายในราคา R$ {price}",
  "Double-Check Sales": "ตรวจสอบการขายซ้ำ",
- "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "ถามยืนยันสองครั้งก่อนลงขายไอเทมลิมิเต็ด ไม่ว่า RAP จะเท่าไร ครั้งแรกแสดงราคาเทียบกับ RAP และมูลค่าพร้อมยอดที่คุณจะได้ แล้วถามครั้งสุดท้าย"
+ "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "ถามยืนยันสองครั้งก่อนลงขายไอเทมลิมิเต็ด ไม่ว่า RAP จะเท่าไร ครั้งแรกแสดงราคาเทียบกับ RAP และมูลค่าพร้อมยอดที่คุณจะได้ แล้วถามครั้งสุดท้าย",
+ "Username Ideas": "ไอเดียชื่อผู้ใช้",
+ "Short": "สั้น",
+ "Couldn’t check names right now. Try again in a minute.": "ตรวจสอบชื่อไม่ได้ในตอนนี้ ลองใหม่ในอีกสักครู่",
+ "Usernames nobody has yet, in Roblox’s Change Username window. Type a word to build them around or leave it empty, pick a style and click a name to fill it in. Nothing is bought until you press Buy.": "ชื่อผู้ใช้ที่ยังไม่มีใครใช้ ในหน้าต่างเปลี่ยนชื่อผู้ใช้ของ Roblox พิมพ์คำที่อยากใช้เป็นหลักหรือเว้นว่างไว้ เลือกสไตล์ แล้วคลิกชื่อเพื่อกรอก จะไม่มีการซื้อจนกว่าคุณจะกดซื้อ",
+ "Your word, or leave empty": "คำของคุณ หรือเว้นว่างไว้",
+ "Nothing free with that word. Try another style or word.": "ไม่มีชื่อว่างที่ใช้คำนี้ ลองสไตล์หรือคำอื่น",
+ "Code": "โค้ด",
+ "Phrases": "วลี"
 }

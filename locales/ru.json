@@ -4950,5 +4950,13 @@
  "Someone can buy it for R$ {price} the moment it’s listed, and a sale can’t be undone.": "Предмет могут купить за R$ {price} сразу после выставления, и отменить продажу нельзя.",
  "Sell for R$ {price}": "Продать за R$ {price}",
  "Double-Check Sales": "Двойная проверка продаж",
- "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "Две проверки перед продажей лимитки при любом RAP: сначала цена рядом с RAP и ценностью и сумма, которую вы получите, затем последнее подтверждение."
+ "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "Две проверки перед продажей лимитки при любом RAP: сначала цена рядом с RAP и ценностью и сумма, которую вы получите, затем последнее подтверждение.",
+ "Username Ideas": "Идеи для имени",
+ "Short": "Короткие",
+ "Couldn’t check names right now. Try again in a minute.": "Сейчас не удалось проверить имена. Попробуй снова через минуту.",
+ "Usernames nobody has yet, in Roblox’s Change Username window. Type a word to build them around or leave it empty, pick a style and click a name to fill it in. Nothing is bought until you press Buy.": "Имена пользователя, которых ещё ни у кого нет, в окне смены имени Roblox. Введи слово, вокруг которого их построить, или оставь пустым, выбери стиль и нажми на имя, чтобы вставить. Ничего не покупается, пока ты не нажмёшь «Купить».",
+ "Your word, or leave empty": "Своё слово или оставь пустым",
+ "Nothing free with that word. Try another style or word.": "С этим словом ничего свободного. Попробуй другой стиль или слово.",
+ "Code": "Код",
+ "Phrases": "Фразы"
 }

@@ -4464,5 +4464,13 @@
  "Someone can buy it for R$ {price} the moment it’s listed, and a sale can’t be undone.": "上架後馬上就可能有人以 R$ {price} 買走，出售無法復原。",
  "Sell for R$ {price}": "以 R$ {price} 出售",
  "Double-Check Sales": "出售二次確認",
- "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "無論 RAP 多少，限量物品上架前都會確認兩次：先比較價格與 RAP、價值並顯示你能得到多少，再做最後確認。"
+ "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "無論 RAP 多少，限量物品上架前都會確認兩次：先比較價格與 RAP、價值並顯示你能得到多少，再做最後確認。",
+ "Username Ideas": "使用者名稱靈感",
+ "Short": "簡短",
+ "Couldn’t check names right now. Try again in a minute.": "暫時無法檢查名稱，請稍後再試。",
+ "Usernames nobody has yet, in Roblox’s Change Username window. Type a word to build them around or leave it empty, pick a style and click a name to fill it in. Nothing is bought until you press Buy.": "在 Roblox 的變更使用者名稱視窗中顯示還沒有人使用的使用者名稱。輸入一個詞作為基礎或留空，選擇風格，點擊名稱即可填入。在你按下購買之前不會購買任何東西。",
+ "Your word, or leave empty": "輸入你的詞，或留空",
+ "Nothing free with that word. Try another style or word.": "這個詞沒有可用的名稱，換個風格或詞試試。",
+ "Code": "程式碼",
+ "Phrases": "片語"
 }

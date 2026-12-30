@@ -4464,5 +4464,13 @@
  "Someone can buy it for R$ {price} the moment it’s listed, and a sale can’t be undone.": "등록되는 즉시 누군가 R$ {price}에 살 수 있으며, 판매는 되돌릴 수 없습니다.",
  "Sell for R$ {price}": "R$ {price}에 판매",
  "Double-Check Sales": "판매 재확인",
- "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "RAP와 상관없이 한정 아이템을 판매하기 전에 두 번 확인합니다. 먼저 가격을 RAP, 가치와 비교하고 받을 금액을 보여 준 다음 마지막으로 한 번 더 묻습니다."
+ "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "RAP와 상관없이 한정 아이템을 판매하기 전에 두 번 확인합니다. 먼저 가격을 RAP, 가치와 비교하고 받을 금액을 보여 준 다음 마지막으로 한 번 더 묻습니다.",
+ "Username Ideas": "사용자 이름 아이디어",
+ "Short": "짧게",
+ "Couldn’t check names right now. Try again in a minute.": "지금은 이름을 확인할 수 없어요. 잠시 후 다시 시도하세요.",
+ "Usernames nobody has yet, in Roblox’s Change Username window. Type a word to build them around or leave it empty, pick a style and click a name to fill it in. Nothing is bought until you press Buy.": "아직 아무도 쓰지 않는 사용자 이름을 Roblox의 사용자 이름 변경 창에 보여줘요. 바탕이 될 단어를 입력하거나 비워 두고, 스타일을 고른 뒤 이름을 클릭하면 입력돼요. 구매를 누르기 전에는 아무것도 구매되지 않아요.",
+ "Your word, or leave empty": "원하는 단어, 비워 둬도 돼요",
+ "Nothing free with that word. Try another style or word.": "그 단어로 남은 이름이 없어요. 다른 스타일이나 단어를 써 보세요.",
+ "Code": "코드",
+ "Phrases": "문구"
 }

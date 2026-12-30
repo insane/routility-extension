@@ -4464,5 +4464,13 @@
  "Someone can buy it for R$ {price} the moment it’s listed, and a sale can’t be undone.": "Ngay khi đăng bán, ai đó có thể mua với giá R$ {price}, và không thể hoàn tác giao dịch bán.",
  "Sell for R$ {price}": "Bán với giá R$ {price}",
  "Double-Check Sales": "Kiểm tra lại khi bán",
- "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "Hai lần xác nhận trước khi bán một món giới hạn, bất kể RAP: giá so với RAP và Giá trị cùng số bạn nhận được, rồi một lần cuối."
+ "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "Hai lần xác nhận trước khi bán một món giới hạn, bất kể RAP: giá so với RAP và Giá trị cùng số bạn nhận được, rồi một lần cuối.",
+ "Username Ideas": "Ý tưởng tên người dùng",
+ "Short": "Ngắn",
+ "Couldn’t check names right now. Try again in a minute.": "Hiện không kiểm tra được tên. Hãy thử lại sau một phút.",
+ "Usernames nobody has yet, in Roblox’s Change Username window. Type a word to build them around or leave it empty, pick a style and click a name to fill it in. Nothing is bought until you press Buy.": "Những tên người dùng chưa ai có, ngay trong cửa sổ đổi tên của Roblox. Nhập một từ để ghép tên hoặc để trống, chọn phong cách rồi nhấp vào tên để điền. Không có gì được mua cho đến khi bạn nhấn Mua.",
+ "Your word, or leave empty": "Từ của bạn, hoặc để trống",
+ "Nothing free with that word. Try another style or word.": "Không còn tên nào với từ đó. Hãy thử phong cách hoặc từ khác.",
+ "Code": "Mã",
+ "Phrases": "Cụm từ"
 }

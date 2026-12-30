@@ -4625,5 +4625,13 @@
  "Someone can buy it for R$ {price} the moment it’s listed, and a sale can’t be undone.": "Listelendiği anda biri R$ {price} karşılığında satın alabilir ve satış geri alınamaz.",
  "Sell for R$ {price}": "R$ {price} fiyatına sat",
  "Double-Check Sales": "Satışları iki kez onayla",
- "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "RAP ne olursa olsun, bir sınırlı eşya satışa çıkmadan önce iki kontrol: önce fiyat, RAP ve Değer karşılaştırması ile alacağın tutar, sonra son bir onay."
+ "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "RAP ne olursa olsun, bir sınırlı eşya satışa çıkmadan önce iki kontrol: önce fiyat, RAP ve Değer karşılaştırması ile alacağın tutar, sonra son bir onay.",
+ "Username Ideas": "Kullanıcı Adı Fikirleri",
+ "Short": "Kısa",
+ "Couldn’t check names right now. Try again in a minute.": "Adlar şu anda kontrol edilemedi. Bir dakika sonra tekrar dene.",
+ "Usernames nobody has yet, in Roblox’s Change Username window. Type a word to build them around or leave it empty, pick a style and click a name to fill it in. Nothing is bought until you press Buy.": "Roblox’un kullanıcı adı değiştirme penceresinde, henüz kimsenin almadığı kullanıcı adları. Temel alınacak bir kelime yaz ya da boş bırak, bir stil seç ve doldurmak için bir ada tıkla. Satın Al’a basana kadar hiçbir şey satın alınmaz.",
+ "Your word, or leave empty": "Kelimen, ya da boş bırak",
+ "Nothing free with that word. Try another style or word.": "Bu kelimeyle boşta ad yok. Başka bir stil ya da kelime dene.",
+ "Code": "Kod",
+ "Phrases": "İfadeler"
 }

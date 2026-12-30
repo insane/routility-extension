@@ -4626,5 +4626,13 @@
  "Someone can buy it for R$ {price} the moment it’s listed, and a sale can’t be undone.": "Qualcuno può comprarlo per R$ {price} appena è in vendita, e una vendita non si può annullare.",
  "Sell for R$ {price}": "Vendi per R$ {price}",
  "Double-Check Sales": "Doppio controllo vendite",
- "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "Due controlli prima di mettere in vendita un limited, qualunque sia il suo RAP: il prezzo accanto a RAP e Valore con quanto riceveresti, poi un ultimo."
+ "Two checks before a limited goes on sale, whatever its RAP: the price next to its RAP and Value with what you’d get, then a last one.": "Due controlli prima di mettere in vendita un limited, qualunque sia il suo RAP: il prezzo accanto a RAP e Valore con quanto riceveresti, poi un ultimo.",
+ "Username Ideas": "Idee per il nome utente",
+ "Short": "Corto",
+ "Couldn’t check names right now. Try again in a minute.": "Impossibile controllare i nomi ora. Riprova tra un minuto.",
+ "Usernames nobody has yet, in Roblox’s Change Username window. Type a word to build them around or leave it empty, pick a style and click a name to fill it in. Nothing is bought until you press Buy.": "Nomi utente che nessuno ha ancora, nella finestra di Roblox per cambiare nome. Scrivi una parola da cui partire o lascia vuoto, scegli uno stile e clicca un nome per inserirlo. Non viene acquistato nulla finché non premi Acquista.",
+ "Your word, or leave empty": "La tua parola, o lascia vuoto",
+ "Nothing free with that word. Try another style or word.": "Niente di libero con quella parola. Prova un altro stile o un’altra parola.",
+ "Code": "Codice",
+ "Phrases": "Frasi"
 }
