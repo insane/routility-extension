@@ -780,8 +780,14 @@ html.routility-2017 .games-page-container .games-list-header {
   margin: 3px 4px 6px !important;
 }
 
-html.routility-2017 :is(.filters-container .filter-items-container, .catalog-search-options-top-bar) > div {
+html.routility-2017 :is(.filters-container .filter-items-container, .catalog-search-options-top-bar, .catalog-search-options-filters) > div:not(.catalog-search-options-filters) {
   position: relative !important;
+}
+
+html.routility-2017 .catalog-search-options-top-bar > .catalog-search-options-filters {
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  overflow: visible !important;
 }
 
 html.routility-2017 :is(.filters-container, .catalog-search-options-top-bar) .filters-modal-container {

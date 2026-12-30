@@ -862,21 +862,18 @@ html.routility-2017.routility-2020 .catalog-search-options-top-bar {
   align-items: flex-start !important;
 }
 
-html.routility-2017.routility-2020 .catalog-search-options-filters {
-  flex-wrap: wrap !important;
-  gap: 6px !important;
-}
-
 html.routility-2017.routility-2020 .catalog-search-options-top-bar button.filter-select {
   padding-inline: 9px !important;
 }
 
 html.routility-2017.routility-2020 .trade-filter-chips-scroll {
+  flex-wrap: wrap !important;
   gap: 5px !important;
+  overflow: visible !important;
 }
 
 html.routility-2017.routility-2020 .trade-filter-chips-scroll > button {
-  padding-inline: 9px !important;
+  padding-inline: 7px !important;
 }
 
 html.routility-2017.routility-2020 .avatar-card-caption .routility-since-label {
