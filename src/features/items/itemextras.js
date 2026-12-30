@@ -536,7 +536,7 @@
       const r = anchor.getBoundingClientRect();
       const w = pop.offsetWidth;
       pop.style.left = Math.round(Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, r.left))) + 'px';
-      pop.style.top = Math.round(r.bottom + 6) + 'px';
+      pop.style.top = window.RoUtilityUI.dropTop(r, pop);
     };
     place();
     document.addEventListener('mousedown', outside, true);

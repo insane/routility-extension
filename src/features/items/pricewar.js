@@ -125,7 +125,7 @@
       const r = s.link.getBoundingClientRect();
       const w = pop.offsetWidth;
       pop.style.left = Math.round(Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, r.left))) + 'px';
-      pop.style.top = Math.round(r.bottom + window.scrollY + 8) + 'px';
+      pop.style.top = parseFloat(window.RoUtilityUI.dropTop(r, pop, 8)) + window.scrollY + 'px';
     };
     place();
     s.untrack = window.RoUtilityUI.trackPopover(pop, s.link, place, () => closePop());
@@ -236,6 +236,7 @@
       actions.appendChild(button(lt('Close'), false, () => closePop()));
     }
     pop.appendChild(actions);
+    place();
   }
 
   async function paint(s) {

@@ -738,7 +738,7 @@
       const place = () => {
         const r = btn.getBoundingClientRect();
         pop.style.left = Math.round(Math.max(8, Math.min(document.documentElement.clientWidth - pop.offsetWidth - 8, r.left))) + 'px';
-        pop.style.top = Math.round(r.bottom + 6) + 'px';
+        pop.style.top = window.RoUtilityUI.dropTop(r, pop);
       };
       place();
       btn.setAttribute('aria-expanded', 'true');

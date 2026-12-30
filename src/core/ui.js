@@ -1146,6 +1146,15 @@
     return icon;
   }
 
+  function dropTop(r, pop, gap = 6) {
+    const h = pop.offsetHeight;
+    const low = r.bottom + gap;
+    const high = r.top - gap - h;
+    const end = window.innerHeight - 4;
+    if (low + h <= end) return Math.round(low) + 'px';
+    return Math.round(high > 48 ? high : Math.max(48, end - h)) + 'px';
+  }
+
   function trackPopover(pop, anchor, place, close) {
     let queued = false;
     const update = () => {
@@ -1729,7 +1738,7 @@
     }, 1200 * tries);
   }, true);
 
-  window.RoUtilityUI = { showTip, serialKind, serialText, serialTag, serialFrame, serialInk, afterTax, taxNote, statRow, placeShared, robuxPath, robloxPost, robloxSend, profileBio, checkMissing: () => checkMissing, itemTip, stripNavBadges, gameDetails, holdIcon, tagIcons, tradeTag, tradeTagText, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, itemModel, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, flagNow: (key) => flagCache.get(key), priceTitle, mark, request, confirmDialog, flash };
+  window.RoUtilityUI = { showTip, serialKind, serialText, serialTag, serialFrame, serialInk, afterTax, taxNote, statRow, placeShared, robuxPath, robloxPost, robloxSend, profileBio, checkMissing: () => checkMissing, itemTip, stripNavBadges, gameDetails, holdIcon, tagIcons, tradeTag, tradeTagText, hasTags, json, parseAmount, pause, chunks, presence, rowGate, foreign, pageTitle, pager, keyNav, adminBadge, dropTop, trackPopover, el, cardTags, dropdown, hiddenNote, verifiedBadge, usdIcon, blockedThumb, onFrame, dragRange, robuxRate, formatUSD, formatCash, shortUSD, cash, toCash, fromCash, fxOf, currencies: FIAT, formatNumber, exactTime, itemValue, shortValue, valueTag, valueTip, shows, collectibles, itemModel, catalogFor, friendIds, cashTile, cardKey, loadPrices, prices, priceNow, flagNow: (key) => flagCache.get(key), priceTitle, mark, request, confirmDialog, flash };
 })();
 
 (function () {

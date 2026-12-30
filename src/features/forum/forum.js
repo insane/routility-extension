@@ -480,7 +480,7 @@
       const r = anchor.getBoundingClientRect();
       const w = pop.offsetWidth;
       pop.style.left = Math.round(Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, r.right - w))) + 'px';
-      pop.style.top = Math.round(r.bottom + 8) + 'px';
+      pop.style.top = window.RoUtilityUI.dropTop(r, pop, 8);
     };
     place();
     const outside = (e) => { if (!pop.contains(e.target) && !anchor.contains(e.target)) closeCustomize(); };
@@ -750,7 +750,7 @@
     window.RoUtilityUI.keyNav(menu, '.foundation-web-menu-item', true);
     const place = () => {
       const r = anchor.getBoundingClientRect();
-      pop.style.top = Math.round(r.bottom + 6) + 'px';
+      pop.style.top = window.RoUtilityUI.dropTop(r, pop);
       pop.style.left = Math.round(Math.max(8, r.right - pop.offsetWidth)) + 'px';
     };
     place();

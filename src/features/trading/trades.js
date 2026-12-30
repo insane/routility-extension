@@ -1707,7 +1707,7 @@
     });
     const r = input.closest('.foundation-web-input').getBoundingClientRect();
     s.pop.style.left = Math.round(r.left) + 'px';
-    s.pop.style.top = Math.round(r.bottom + 6) + 'px';
+    s.pop.style.top = window.RoUtilityUI.dropTop(r, s.pop);
     s.pop.style.width = Math.round(r.width) + 'px';
     const keys = list.map(x => x.key);
     window.RoUtilityUI.request({ type: 'getAssetThumbs', ids: keys }).then((thumbs) => {

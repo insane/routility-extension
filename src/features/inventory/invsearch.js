@@ -537,7 +537,7 @@
       document.body.appendChild(pop);
       const r = btn.getBoundingClientRect();
       pop.style.left = Math.round(Math.min(r.left, document.documentElement.clientWidth - 200)) + 'px';
-      pop.style.top = Math.round(r.bottom + 6) + 'px';
+      pop.style.top = window.RoUtilityUI.dropTop(r, pop);
       const outside = (e) => { if (!pop.contains(e.target) && !btn.contains(e.target)) closeMenu(); };
       document.addEventListener('mousedown', outside, true);
       menu = { pop, outside };
