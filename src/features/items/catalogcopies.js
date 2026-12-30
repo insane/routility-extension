@@ -61,6 +61,10 @@
     }
   }
 
+  function brief(n) {
+    return n >= 1e6 ? `${Math.floor(n / 1e5) / 10}M` : formatNumber(n);
+  }
+
   function paint() {
     if (!on || !onCatalog()) {
       document.querySelectorAll('.routility-card-copies').forEach(n => n.remove());
@@ -74,7 +78,7 @@
       const hit = key && cache.get(key);
       if (key && !hit) missing = true;
       const stock = hit && hit.stock;
-      const text = stock ? lt('{left}/{total} left', { left: formatNumber(stock.left), total: formatNumber(stock.total) }) : '';
+      const text = stock ? lt('{left}/{total} left', { left: brief(stock.left), total: brief(stock.total) }) : '';
       let tag = host.querySelector(':scope > .routility-card-copies');
       if (tag && tag.dataset.text === text) continue;
       tag?.remove();
