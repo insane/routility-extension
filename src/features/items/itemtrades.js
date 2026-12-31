@@ -108,16 +108,31 @@
   function placeSection(item, startRange) {
     const assetId = String(item.id);
     let tries = 0;
+    let waited = 0;
     const attempt = () => {
       const chart = document.querySelector('#price-chart');
+      const resellers = document.querySelector('#resellers');
       const old = document.querySelector('.routility-it-section');
-      if (old && old.dataset.asset === assetId && old.isConnected) return;
-      old?.remove();
-      if (!chart) {
-        if (tries++ < 30) setTimeout(attempt, 500);
+      const again = (ms) => {
+        if (tries++ < 60) setTimeout(attempt, ms);
+      };
+      if (old && old.dataset.asset === assetId) {
+        if (resellers && !(resellers.compareDocumentPosition(old) & Node.DOCUMENT_POSITION_FOLLOWING)) resellers.after(old);
         return;
       }
-      chart.after(section(item, startRange));
+      old?.remove();
+      if (!chart) {
+        again(500);
+        return;
+      }
+      const ready = resellers && [...resellers.querySelectorAll('.section-content li')].some(n => !n.closest('.routility-injected'));
+      if (!ready && waited < (resellers ? 5000 : 2500)) {
+        waited += 250;
+        again(250);
+        return;
+      }
+      (resellers || chart).after(section(item, startRange));
+      if (!resellers) setTimeout(attempt, 5000);
     };
     attempt();
   }
