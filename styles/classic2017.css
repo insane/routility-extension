@@ -798,7 +798,7 @@ html.routility-2017 :is(.filters-container, .catalog-search-options-top-bar) .fi
   box-sizing: border-box !important;
   width: max-content !important;
   min-width: max(100%, 105px) !important;
-  max-height: 266px !important;
+  max-height: min(480px, calc(100vh - 120px)) !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
