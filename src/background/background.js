@@ -877,6 +877,30 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     }, () => sendResponse([]));
     return true;
   }
+  if (msg.type === 'serverBlocks') {
+    signedInUser().then(async (me) => {
+      const u = String(msg.universeId);
+      if (!me) return sendResponse({ blocked: [], last: '' });
+      const v = await serverBlocks(me);
+      let last = (v.last[u] && v.last[u].id) || '';
+      if (!last) {
+        const all = (await chrome.storage.local.get(RECENT_KEY(me)))[RECENT_KEY(me)] || {};
+        const top = Array.isArray(all[u]) ? all[u][0] : null;
+        if (top && Date.now() - top.last < BLOCK_KEEP) last = top.id;
+      }
+      sendResponse({ blocked: Object.keys(v.blocked).filter(id => v.blocked[id].u === u), last });
+    }, () => sendResponse({ blocked: [], last: '' }));
+    return true;
+  }
+  if (msg.type === 'blockServer') {
+    const id = String(msg.gameId || '');
+    if (!/^[0-9a-f-]{36}$/i.test(id) || !/^\d{1,20}$/.test(String(msg.universeId))) { sendResponse(false); return; }
+    signedInUser().then((me) => (me ? editServerBlocks(me, (v) => {
+      if (msg.on) v.blocked[id] = { u: String(msg.universeId), at: Date.now() };
+      else delete v.blocked[id];
+    }) : false)).then(sendResponse, () => sendResponse(false));
+    return true;
+  }
   if (msg.type === 'forgetServer') {
     signedInUser().then(async (me) => {
       if (!me) return sendResponse(false);
@@ -3080,7 +3104,27 @@ async function syncPlayAlarm() {
 
 const RECENT_KEY = (me) => 'routilityRecentServers:' + me;
 
+const BLOCKS_KEY = (me) => 'routilityServerBlocks:' + me;
+const BLOCK_KEEP = 2 * 86400000;
+
+async function serverBlocks(me) {
+  const v = (await chrome.storage.local.get(BLOCKS_KEY(me)))[BLOCKS_KEY(me)] || {};
+  const now = Date.now();
+  const live = (o) => Object.fromEntries(Object.entries(o || {}).filter(([, x]) => x && now - x.at < BLOCK_KEEP));
+  return { blocked: live(v.blocked), last: live(v.last) };
+}
+
+function editServerBlocks(me, edit) {
+  return serial('serverBlocks', async () => {
+    const v = await serverBlocks(me);
+    edit(v);
+    await chrome.storage.local.set({ [BLOCKS_KEY(me)]: v });
+    return true;
+  });
+}
+
 function addRecentServer(me, p, now) {
+  editServerBlocks(me, (v) => { v.last[String(p.universeId)] = { id: String(p.gameId), at: now }; }).catch(() => {});
   return serial('recent', async () => {
     const key = RECENT_KEY(me);
     const all = (await chrome.storage.local.get(key))[key] || {};

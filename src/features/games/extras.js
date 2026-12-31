@@ -1084,6 +1084,29 @@
     return box;
   }
 
+  function switchButton(label, checked, onChange) {
+    const btn = el('button', 'routility-switch relative clip group/interactable focus-visible:outline-focus disabled:outline-none cursor-pointer grow-0 shrink-0 basis-auto flex items-center padding-xxsmall stroke-none radius-circle transition-colors width-1000 height-600 group/toggle data-[state=unchecked]:bg-action-standard data-[state=checked]:bg-system-contrast');
+    btn.type = 'button';
+    btn.setAttribute('role', 'switch');
+    btn.setAttribute('aria-label', label);
+    const knob = el('span', 'transition-colors radius-circle flex justify-center items-center size-500 data-[state=unchecked]:bg-[var(--color-content-emphasis)] data-[state=checked]:bg-[var(--inverse-content-emphasis)]');
+    knob.appendChild(el('span', 'icon icon-filled-check transition-opacity size-500 group-data-[state=unchecked]/toggle:opacity-[0] group-data-[state=checked]/toggle:opacity-[1] group-data-[state=checked]/toggle:[transition-delay:50ms]'));
+    btn.append(el('span', 'motion-safe:transition-[flex-grow] ease-standard-out duration-300 group-data-[state=unchecked]/toggle:size-0 group-data-[state=checked]/toggle:fill'), knob, el('span', 'motion-safe:transition-[flex-grow] ease-standard-out duration-300 group-data-[state=unchecked]/toggle:fill group-data-[state=checked]/toggle:size-0'));
+    const set = (on) => {
+      const s = on ? 'checked' : 'unchecked';
+      btn.setAttribute('aria-checked', String(on));
+      btn.setAttribute('data-state', s);
+      knob.setAttribute('data-state', s);
+    };
+    set(checked);
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-checked') !== 'true';
+      set(on);
+      onChange(on);
+    });
+    return btn;
+  }
+
   let pendingJoin = null;
 
   function agoText(ms) {
@@ -1099,10 +1122,36 @@
 
   function recentServers(p, placeId) {
     const st = { list: null, alive: new Map(), universe: '' };
+    const blocked = (id) => !!(p.blocks && p.blocks.blocked.includes(id));
+    const loadBlocks = () => window.RoUtilityUI.request({ type: 'serverBlocks', universeId: st.universe }, r => r && Array.isArray(r.blocked)).then((v) => {
+      if (p !== page || !v) return;
+      p.blocks = v;
+      p.tick();
+    });
+    const onStore = (changes, area) => {
+      if (p !== page) return chrome.storage.onChanged.removeListener(onStore);
+      if (area === 'local' && st.universe && Object.keys(changes).some(k => k.startsWith('routilityServerBlocks:'))) loadBlocks();
+    };
+    chrome.storage.onChanged.addListener(onStore);
+    const setBlock = (id, on) => {
+      const b = p.blocks || { blocked: [], last: '' };
+      p.blocks = { ...b, blocked: b.blocked.filter(x => x !== id).concat(on ? [id] : []) };
+      window.RoUtilityUI.request({ type: 'blockServer', universeId: st.universe, gameId: id, on });
+      p.tick();
+      document.querySelector(`.routility-recent-item[data-server-id="${id}"] .routility-recent-block`)?.focus();
+    };
+    const saveSkip = (value) => {
+      chrome.storage.local.get('routilitySettings', (v) => {
+        const next = { ...(v.routilitySettings || {}), skipLastServer: value };
+        settings = next;
+        chrome.storage.local.set({ routilitySettings: next });
+      });
+    };
     const load = () => {
       const universeId = document.querySelector('#game-detail-meta-data')?.dataset.universeId;
       if (!universeId) return setTimeout(() => { if (p === page) load(); }, 500);
       st.universe = universeId;
+      loadBlocks();
       window.RoUtilityUI.request({ type: 'recentServers', universeId }, r => Array.isArray(r)).then((list) => {
         if (p !== page) return;
         st.list = (list || []).slice(0, 6);
@@ -1118,20 +1167,26 @@
         return;
       }
       for (const s of st.list) if (p.hasServer && p.hasServer(s.id)) st.alive.set(s.id, 'open');
-      const key = st.list.map(s => s.id + ':' + (st.alive.get(s.id) || '')).join('|');
+      const key = st.list.map(s => s.id + ':' + (blocked(s.id) ? 'blocked' : st.alive.get(s.id) || '')).join('|') + (settings.skipLastServer === true ? '+' : '');
       if (sec && sec.dataset.key === key && sec.nextElementSibling === anchor) return;
       if (!sec) sec = el('div', 'routility-injected stack server-list-section routility-recent-servers');
       sec.textContent = '';
       sec.dataset.key = key;
       const ch = el('div', 'container-header');
-      const row = el('div', 'server-list-container-header');
-      row.appendChild(el('h2', 'server-list-header', lt('Recent Servers')));
-      row.appendChild(el('span', 'text-body-small content-muted routility-recent-note', lt('Servers you played in lately. Join one again while it’s still running.')));
+      const row = el('div', 'server-list-container-header routility-recent-top');
+      const titles = el('div', 'routility-recent-titles');
+      titles.append(el('h2', 'server-list-header', lt('Recent Servers')), el('span', 'text-body-small content-muted routility-recent-note', lt('Servers you played in lately. Block one and RoUtility won’t pick it for you.')));
+      const skip = el('label', 'routility-recent-skip text-body-medium content-emphasis');
+      const skipText = lt('Don’t put me back in my last server');
+      skip.append(el('span', null, skipText), switchButton(skipText, settings.skipLastServer === true, saveSkip));
+      skip.dataset.rtTip = lt('If Play could put you back in it, RoUtility joins another open server.');
+      row.append(titles, skip);
       ch.appendChild(row);
       sec.appendChild(ch);
       const ul = el('ul', 'card-list rbx-public-game-server-item-container routility-recent-list');
       for (const s of st.list) {
-        const state = st.alive.get(s.id) || 'maybe';
+        const off = blocked(s.id);
+        const state = off ? 'blocked' : st.alive.get(s.id) || 'maybe';
         const li = el('li', 'rbx-public-game-server-item routility-region-item routility-recent-item');
         li.dataset.serverId = s.id;
         li.__routilityServer = { id: s.id };
@@ -1142,8 +1197,9 @@
         const when = agoText(s.last);
         head.appendChild(el('span', 'text-title-small content-emphasis text-overflow', when.charAt(0).toLocaleUpperCase() + when.slice(1)));
         const pill = el('span', 'routility-recent-pill routility-recent-' + state);
-        pill.append(el('span', 'routility-recent-dot'), el('span', null, state === 'open' ? lt('Running') : lt('May have ended')));
-        if (state !== 'open') pill.dataset.rtTip = lt('Servers close when everyone leaves. If it’s gone, Roblox tells you when you press Join.');
+        pill.append(el('span', 'routility-recent-dot'), el('span', null, off ? lt('Blocked') : state === 'open' ? lt('Running') : lt('May have ended')));
+        if (off) pill.dataset.rtTip = lt('Blocked for 2 days, only on this device.');
+        else if (state !== 'open') pill.dataset.rtTip = lt('Servers close when everyone leaves. If it’s gone, Roblox tells you when you press Join.');
         head.appendChild(pill);
         details.appendChild(head);
         const mins = Math.max(1, Math.round((s.last - s.first) / 60000) + 1);
@@ -1162,7 +1218,11 @@
           window.RoUtilityUI.request({ type: 'forgetServer', universeId: st.universe, gameId: s.id });
           p.tick();
         });
-        actions.append(join, shareButton(link), forget);
+        const block = el('button', 'btn-control-xs routility-injected routility-recent-block', off ? lt('Unblock') : lt('Block'));
+        block.type = 'button';
+        block.addEventListener('click', () => setBlock(s.id, !off));
+        if (off) actions.append(block, shareButton(link), forget);
+        else actions.append(join, block, shareButton(link), forget);
         details.appendChild(actions);
         const parts = String(s.id).split('-');
         details.appendChild(el('div', 'server-id-text text-info xsmall', lt('ID: {id}', { id: `${parts[1] || ''}-${parts[2] || ''}` })));
@@ -1920,6 +1980,10 @@
     let running = null;
     const wanted = () => settings.serverRegions !== false && settings.serverStats !== false && typeof settings.preferredRegion === 'string' && settings.preferredRegion;
     const avoiding = () => settings.serverStats !== false && settings.avoidFriends === true;
+    const noGoIds = () => {
+      if (settings.recentServers === false || !p.blocks) return [];
+      return [...new Set(p.blocks.blocked.concat(settings.skipLastServer === true && p.blocks.last ? [p.blocks.last] : []))];
+    };
     const saveAvoid = (value) => {
       chrome.storage.local.get('routilitySettings', (st) => {
         const next = { ...(st.routilitySettings || {}), avoidFriends: value };
@@ -2087,7 +2151,7 @@
     const PRESS = ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'];
     const onClick = async (e) => {
       const btn = e.target.closest?.('[data-testid="play-button"]');
-      if (!btn || btn.dataset.routilityBypass === '1' || (!wanted() && !avoiding()) || p !== page) return;
+      if (!btn || btn.dataset.routilityBypass === '1' || (!wanted() && !avoiding() && !noGoIds().length) || p !== page) return;
       if (e.button !== undefined && e.button !== 0) return;
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -2123,9 +2187,13 @@
         cancelled = true;
         normal();
       } });
-      const joinAny = (text) => {
+      const noGo = new Set(noGoIds().map(String));
+      const friendServers = new Set();
+      const barred = (sv) => friendServers.has(String(sv.id)) || noGo.has(String(sv.id));
+      const joinAny = (text, sure) => {
         if (cancelled) return;
         settling = true;
+        if (noGo.size && !sure) return pickOpen();
         modal.status(text);
         modal.loading();
         setTimeout(() => { if (!cancelled) normal(); }, 1100);
@@ -2151,9 +2219,8 @@
         if (cancelled) return;
       }
       if (p.maxPlayers === 1) {
-        return joinAny(lt('This game has 1-player servers. Starting a new one…'));
+        return joinAny(lt('This game has 1-player servers. Starting a new one…'), true);
       }
-      const friendServers = new Set();
       if (avoiding()) {
         modal.status(lt('Checking where your friends are…'));
         const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
@@ -2211,13 +2278,13 @@
       };
       const tried = triedServers(placeId);
       const ranked = (list) => (list || [])
-        .filter(sv => sv.maxPlayers > 0 && free(sv) >= 1 && !friendServers.has(String(sv.id)) && !tried.has(String(sv.id)))
+        .filter(sv => sv.maxPlayers > 0 && free(sv) >= 1 && !barred(sv) && !tried.has(String(sv.id)))
         .sort((a, b) => (a.unverified ? 1 : 0) - (b.unverified ? 1 : 0) || (free(a) >= 2 ? 0 : 1) - (free(b) >= 2 ? 0 : 1) || (Number.isFinite(a.ping) ? a.ping : 999) - (Number.isFinite(b.ping) ? b.ping : 999) || b.playing - a.playing);
       const checked = new Set();
       let checks = true;
       const launchFirst = async (list, dcFor, keep) => {
         let n = 0;
-        const order = keep ? (list || []).filter(sv => sv.maxPlayers > 0 && free(sv) >= 1 && !friendServers.has(String(sv.id)) && !tried.has(String(sv.id))) : ranked(list);
+        const order = keep ? (list || []).filter(sv => sv.maxPlayers > 0 && free(sv) >= 1 && !barred(sv) && !tried.has(String(sv.id))) : ranked(list);
         for (const sv of order) {
           if (cancelled || n >= 6) return cancelled;
           if (checked.has(sv.id)) continue;
@@ -2247,7 +2314,7 @@
             }
           }
           const servers = [...pool.values()]
-            .filter(sv => sv.maxPlayers > 0 && free(sv) >= 1 && !friendServers.has(String(sv.id)))
+            .filter(sv => sv.maxPlayers > 0 && free(sv) >= 1 && !barred(sv))
             .sort((a, b) => (free(a) >= 2 ? 0 : 1) - (free(b) >= 2 ? 0 : 1) || b.playing - a.playing);
           quickPool = { servers, dc: new Map(), checked: 0 };
         }
@@ -2298,24 +2365,43 @@
         if (!res || !res.scanning) return null;
         return quickList(ids, label);
       };
-      try {
-        if (!want) {
-          modal.status(friendServers.size ? ltn(friendServers.size, 'Finding a server without your friend…', 'Finding a server without your friends…') : lt('Finding an open server…'));
-          const now = await liveServers();
-          const open = [...now.values()].filter(sv => sv.maxPlayers > 0 && free(sv) >= 1);
+      const couldReturn = async () => {
+        modal.status(lt('Checking the servers you’re avoiding…'));
+        const replies = await Promise.all([...noGo].map(id => askMatchmaker(placeId, id)));
+        return replies.some(r => !r || r.status === 12 || !!(r.joinScript && r.joinScript.GameId) || !(r.status === 6 || /full|ended|shut ?down|no longer|not found/i.test(String(r.message || ''))));
+      };
+      const pickOpen = async () => {
+        modal.status(friendServers.size ? ltn(friendServers.size, 'Finding a server without your friend…', 'Finding a server without your friends…') : lt('Finding an open server…'));
+        if (noGo.size && !friendServers.size) {
+          const near = await rosterPage(`https://games.roblox.com/v2/games/${placeId}/servers/Public?cursor=&sortOrder=Desc&excludeFullGames=true&orderBy=BestLatency`);
+          if (cancelled) return;
+          const close = ((near && near.data) || []).filter(sv => sv && typeof sv.id === 'string');
+          if (await launchFirst(close, () => null, true)) return;
+          if (cancelled) return;
+        }
+        const now = await liveServers();
+        const open = [...now.values()].filter(sv => sv.maxPlayers > 0 && free(sv) >= 1);
+        if (await launchFirst(open, () => null)) return;
+        if (cancelled) return;
+        if (tried.size) {
+          tried.clear();
           if (await launchFirst(open, () => null)) return;
           if (cancelled) return;
-          if (tried.size) {
-            tried.clear();
-            if (await launchFirst(open, () => null)) return;
-            if (cancelled) return;
-          }
-          const listed = now.size > 0 || now.complete;
-          if (listed && !open.some(sv => friendServers.has(String(sv.id)))) return joinAny(lt('No open servers found. Joining any server…'));
-          modal.status(listed ? lt('Every open server has a friend in it') : lt('Couldn’t check right now. Try again in a moment.'));
-          settling = true;
-          return modal.choices([anyChoice]);
         }
+        const listed = now.size > 0 || now.complete;
+        if (listed && !open.some(barred) && !(noGo.size && await couldReturn())) return joinAny(lt('No open servers found. Joining any server…'), true);
+        modal.status(listed ? (noGo.size ? lt('No other server is open right now. The only ones left are blocked, have a friend in them or are your last one.') : lt('Every open server has a friend in it')) : lt('Couldn’t check right now. Try again in a moment.'));
+        settling = true;
+        return modal.choices([anyChoice]);
+      };
+      try {
+        if (!want && !avoiding() && !(await couldReturn())) {
+          if (cancelled) return;
+          settling = true;
+          return normal();
+        }
+        if (cancelled) return;
+        if (!want) return await pickOpen();
         modal.status(auto ? lt('Finding the closest server to you…') : lt('Finding a server in {region}…', { region: wantLabel }));
         const dcs = await window.RoUtilityUI.request({ type: 'getDatacenters' }, r => r && Array.isArray(r.list));
         if (cancelled) return;

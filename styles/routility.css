@@ -14144,8 +14144,33 @@ html.routility-menu-bar .rt-m-tab-on::before {
   }
 }
 
-.routility-recent-note {
-  margin-left: 12px;
+.routility-recent-top.server-list-container-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  width: 100%;
+}
+
+.routility-recent-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.routility-recent-titles > h2 {
+  margin: 0;
+  padding: 0;
+}
+
+.routility-recent-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  cursor: pointer;
 }
 
 .routility-recent-list {
@@ -14214,8 +14239,23 @@ html.routility-menu-bar .rt-m-tab-on::before {
   color: var(--color-system-success, #3fc679);
 }
 
+.routility-recent-pill.routility-recent-blocked {
+  background: rgba(247, 75, 82, 0.18);
+  color: color-mix(in srgb, #f74b52 78%, var(--color-content-emphasis, #fff));
+}
+
 .routility-recent-sub {
   margin-bottom: 4px;
+}
+
+.routility-recent-details .routility-recent-block {
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0;
+}
+
+.routility-recent-details .routility-recent-block:first-child {
+  flex: 1 1 auto;
 }
 
 .routility-recent-details .routility-region-actions {
