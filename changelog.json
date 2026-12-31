@@ -7,6 +7,25 @@
   },
   "releases": [
     {
+      "version": "1.9.2",
+      "date": "2026-12-31",
+      "summary": "See which Roblox items just went limited or came back on sale, and get better username ideas.",
+      "changes": [
+        {
+          "type": "new",
+          "text": "Recently Updated: a new sort on the Marketplace shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when under each name. Turn it off in Settings > Marketplace"
+        },
+        {
+          "type": "improved",
+          "text": "Username Ideas: chill, funny and cute names are now picked by hand instead of random word pairs, and the code style has more real programming terms"
+        },
+        {
+          "type": "fixed",
+          "text": "Marketplace filters: the category menu shows every option again in the 2017 and 2020 themes, so Makeup is no longer hidden"
+        }
+      ]
+    },
+    {
       "version": "1.9.1",
       "date": "2026-12-30",
       "summary": "Get username ideas when you change your name, and use the catalog filters in the classic themes again.",

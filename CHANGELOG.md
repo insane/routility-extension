@@ -7,6 +7,28 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.9.2 (December 31, 2026)
+
+See which Roblox items just went limited or came back on sale, and get better username ideas.
+
+**New**
+
+```diff
++ Recently Updated: a new sort on the Marketplace shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when under each name. Turn it off in Settings > Marketplace
+```
+
+**Improved**
+
+```diff
++ Username Ideas: chill, funny and cute names are now picked by hand instead of random word pairs, and the code style has more real programming terms
+```
+
+**Fixed**
+
+```diff
+- Marketplace filters: the category menu shows every option again in the 2017 and 2020 themes, so Makeup is no longer hidden
+```
+
 ## 1.9.1 (December 30, 2026)
 
 Get username ideas when you change your name, and use the catalog filters in the classic themes again.
