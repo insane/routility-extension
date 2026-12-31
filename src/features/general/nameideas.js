@@ -15,18 +15,8 @@
 
   const cap = (w) => w[0].toUpperCase() + w.slice(1);
   const DOING = words('chasing folding saving painting stealing counting losing finding borrowing missing keeping trading');
-  const CALM = words('sunday sundays tuesdays winter autumn sunsets moonlight daylight silence static sleep echoes tides dusk rainfall thunder');
   const EDGE = words('ever never infra inner semi after under');
   const GLOW = words('bloom dusk haze hush lull drift spark glow frost shade tide');
-  const ASKING = words('dontask whyis whohired whoinvited stop blame sorry thanks definitelynot');
-  const PEOPLE = words('brenda linda doug gary carl greg kevin steve susan harold gerald barbara phil todd');
-  const JOB = words('unpaid retired divorced certified licensed suspicious freelance emotional overpaid confused');
-  const WHO = words('wizard intern goose villain toaster landlord pigeon lawyer raccoon dentist goblin lobster shrimp cactus lasagna');
-  const SOFT = words('snuggly drowsy toasty wobbly dozy cozy squishy waddling napping yawning giggly bashful');
-  const PET = words('otter duckling bunny panda koala hedgehog kitten puffin lamb fawn hamster penguin');
-  const PETS = words('otters bunnies ducklings kittens pandas lambs penguins froggies hamsters puffins');
-  const CARING = words('hugging feeding tucking petting raising');
-  const ITEMS = words('naps crumbs mittens pajamas picnic parade cuddles socks slippers blanket pillow');
   const START = words('kr vr zr tr dr br v z k n l r m');
   const VOWEL = words('a e i o');
   const MID = words('v x z l r n s');
@@ -38,20 +28,25 @@
 
   const STYLES = [['all', LT('All')], ['chill', LT('Chill')], ['funny', LT('Funny')], ['cute', LT('Cute')], ['short', LT('Short')], ['code', LT('Code')]];
   const KINDS = STYLES.slice(1).map(x => x[0]);
+  const PICKED = {
+    chill: words('afterthefog afterthelasttrain almostasleepnow asleepbyten awakepastthree backbydusk backbyoctober beyondthepier borrowedseptember borrowedsummer channelfourstatic coldcoffeehours coldteahours creditsonmute dooroffthelatch driftingpastjuly duringthecredits emptypoolhours endlesstuesday fivepasttwilight fogonthelake fogonthepier fogontherails goneuntilspring halfasleepagain halfpastdusk lakesidehours lasttrainnorth lasttrainout lateraugust lightsoffearly lightsoutearly lostbyoctober lowtidehours middleseatmoon midnightexit mondayonmute moonatlowtide moononmute mostlyovercast nearlysunday nightbushome nightbusnorth notquitedawn offseasonbeach offseasontown oldcassettes oneamthoughts outpastdusk overcastagain overcastmostly pastthelakes pastthelighthouse pastthepines poolinwinter porchlighthours porchlightson quarterpastdusk quietafterten rainatlowtide rainonmute rainonthepier rainontherails saltandfog secondhandmoon secondhandsunset slowtrainhome slowtrainnorth snowonmute snowontherails stormonmute sundayonmute threestopsaway windowleftopen windowseatonly winteronmute'),
+    funny: words('askmygoose askthepigeon backpainmain blametheintern blamethepigeon blamethetoaster burntthesalad coldpizzaexpert deliverygoose famousinmyhouse famousinohio famousinpoland gooseinthevents gooseonduty gooseontrial goosewitharesume grandmacarriedme grandmacarries grandmaonmain grandpaisranked gregsalawyer hiredbymistake itwasntgreg kneesofglass lasagnaincident legallyagoose moderatelyfamous mydadlaggedout mygrandmacarries mygrandmahacks mylawyerisaduck mymomisranked mypigeonsaidno myraccoonsaidno mytoasterquit napsforaliving notgregagain notmyraccoon paidinbread paidinfries paidinnuggets paidinsoup pigeoninthevents pizzaatmidnight pressedthebutton promotedbymistake raccooninthevents raccoononpayroll raccoonsinacoat raccoonwithajob sorrymycatdidit soupincident stolefromlunch thefridgeincident thelampsawit threegeeseinacoat uncleofthewifi whobrokethewifi whogavehimadmin wholetmedrive wifidownstairs willworkforfries workingforbread wrongserverlol'),
+    cute: words('bearinpajamas blanketfortbear blanketfortbunny blanketfortkitty bunnyinasweater bunnyinmittens cocoaandcuddles cocoaandnaps cocoawithbunnies cocoawithmochi cowinasweater cowwithbows ducklingparade ducklingpicnic ducklingwithabow frogwithabow goodnightmochi goodnightotter goodnightplushie hugsandnaps kitteninasweater lambinasweater lambinmittens lambinsocks mittenweather mochiinmittens mochiwithabow mushroominasweater napsandhugs naptimewithbunny naptimewithmochi ottersleepover pancakesandnaps penguininascarf penguininmittens plushieparade plushiepicnic plushiesleepover sleepyottersocks teawithducklings teawithotters tinybunnysocks tinyducksocks tinyottersocks toastinasweater'),
+    code: words('branchmiss busywait cr3write epollwait fiberlocal futexwait gcobjects gcpause heapwalk hwbreak jmpback luaupval lz4frame memfence opclosure opgettable opsettable protoinfo simdlane spinwait stderrlog stdinout tvalues waitpid waitpids ymmword zlibdeflate zstdstream'),
+  };
   const MAKERS = {
-    chill: () => (Math.random() < 0.75 ? pick(DOING) + pick(CALM) : pick(EDGE) + pick(GLOW)),
-    funny: () => (Math.random() < 0.55 ? pick(ASKING) + pick(PEOPLE) : pick(JOB) + pick(WHO)),
-    cute: () => {
-      const n = Math.random();
-      if (n < 0.35) return pick(SOFT) + pick(PET);
-      return n < 0.7 ? pick(PET) + pick(ITEMS) : pick(CARING) + pick(PETS);
-    },
     short: () => (Math.random() < 0.5 ? pick(START) : '') + pick(VOWEL) + pick(MID) + pick(VOWEL) + (Math.random() < 0.5 ? pick(MID) : '') + pick(END),
     code: () => (Math.random() < 0.5 ? pick(TYPES) + pick(PARTS) : pick(CORE) + pick(CALLS)),
   };
 
-  const BEFORE = words('blame fear ask outrank forgive ignore envy unpaid retired certified freelance beware dontask definitelynot');
-  const AFTER = words('wasright wasleft istired isbored lied owesme didit forgot');
+  function idea(kind) {
+    const left = (PICKED[kind] || []).filter(x => !seen.has(x));
+    if (left.length && (!MAKERS[kind] || Math.random() < 0.5)) return pick(left);
+    return MAKERS[kind] ? MAKERS[kind]() : '';
+  }
+
+  const BEFORE = words('blame ask forgive ignore beware dontask definitelynot sorry whoinvited whohired notmy goodluck wheres askabout');
+  const AFTER = words('wasright isafk istired isbored lied owesme didit forgot saidno wasframed onpayroll laggedout incident needsanap');
   const LITTLE = words('tiny sleepy cozy snuggly dozy hugging lil');
   const TREAT = words('bean paws puff crumbs mittens naps bun socks');
   const EXTRA = words('x z q v xo zy iq yx ix ov ez');
@@ -84,9 +79,9 @@
     const out = [];
     for (let i = 0; i < size * 40 && out.length < size; i++) {
       const kind = style === 'all' ? KINDS[i % KINDS.length] : style;
-      const name = word ? AROUND[kind](word.toLowerCase()) : MAKERS[kind]();
+      const name = word ? AROUND[kind](word.toLowerCase()) : idea(kind);
       const key = name.toLowerCase();
-      if (name.length < 4 || name.length > 20 || /(.)\1\1/.test(key) || seen.has(key)) continue;
+      if (name.length < 4 || name.length > (kind === 'short' && !word ? 7 : 20) || /(.)\1\1/.test(key) || seen.has(key)) continue;
       seen.add(key);
       out.push({ name, kind });
     }
@@ -115,17 +110,15 @@
   async function find() {
     const good = [];
     for (let round = 0; round < 4 && mix(good).length < COUNT; round++) {
-      let names = batch(24);
-      if (!names.length) {
-        if (word) break;
-        seen.clear();
-        names = batch(24);
-      }
+      const names = batch(24);
+      if (!names.length) break;
       const res = await Promise.all(names.map(x => open(x.name)));
       if (res.every(x => x === null)) return good.length ? mix(good) : null;
       good.push(...names.filter((n, i) => res[i]));
     }
-    return mix(good);
+    const shown = mix(good);
+    good.forEach(x => { if (!shown.includes(x.name)) seen.delete(x.name.toLowerCase()); });
+    return shown;
   }
 
   function fill(input, name) {
@@ -193,9 +186,9 @@
       list.removeAttribute('aria-busy');
       waiting.forEach(n => n.remove());
       more.disabled = false;
-      more.hidden = !names || !names.length;
+      more.hidden = !names || names.length < (word ? 1 : COUNT);
       if (names && names.length) list.append(...names.map(row));
-      else list.appendChild(el('span', 'routility-ni-note', names && word ? lt('Nothing free with that word. Try another style or word.') : lt('Couldn’t check names right now. Try again in a minute.')));
+      else if (!names || !list.childElementCount) list.appendChild(el('span', 'routility-ni-note', names && word ? lt('Nothing free with that word. Try another style or word.') : lt('Couldn’t check names right now. Try again in a minute.')));
       mark();
     };
 
