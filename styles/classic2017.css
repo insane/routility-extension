@@ -3494,14 +3494,9 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
   height: 600px;
 }
 
-.routility-otw {
-  position: relative;
-  box-sizing: border-box;
-  width: 604px;
-  max-width: calc(100vw - 16px);
-  max-height: calc(100vh - 16px);
-  overflow: auto;
-  padding: 45px 5px 5px;
+.routility-otw,
+html.routility-old-send .trade-request-window,
+html.routility-old-trades .trade-row-list {
   --otw-frame: #e1e1e1;
   --otw-card: #ffffff;
   --otw-text: #343434;
@@ -3511,6 +3506,17 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
   --otw-link: #095fb5;
   --otw-money: #006800;
   --otw-bad: #cc0000;
+  --otw-value: #0a6fd8;
+}
+
+.routility-otw {
+  position: relative;
+  box-sizing: border-box;
+  width: 604px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+  padding: 45px 5px 5px;
   background: var(--otw-frame);
   color: var(--otw-text);
   font-family: "Source Sans Pro", "RoUtility Classic Sans", Arial, Helvetica, sans-serif;
@@ -3877,7 +3883,9 @@ html.routility-2017-icons .left-nav nav li:is(.routility-injected, :has(> a[href
   cursor: default;
 }
 
-html.routility-2017-themed .routility-otw {
+html.routility-2017-themed .routility-otw,
+html.routility-2017-themed.routility-old-send .trade-request-window,
+html.routility-2017-themed.routility-old-trades .trade-row-list {
   --otw-frame: linear-gradient(var(--color-surface-200), var(--color-surface-200)), linear-gradient(var(--color-surface-100), var(--color-surface-100)), var(--color-surface-0);
   --otw-card: linear-gradient(var(--color-surface-100), var(--color-surface-100)), var(--color-surface-0);
   --otw-text: var(--color-content-default);
@@ -3887,7 +3895,10 @@ html.routility-2017-themed .routility-otw {
   --otw-link: var(--color-content-link, var(--color-system-emphasis, #00a2ff));
 }
 
-html.routility-2017-themed .dark-theme .routility-otw {
+html.routility-2017-themed .dark-theme .routility-otw,
+html.routility-2017-themed.routility-old-send .dark-theme .trade-request-window,
+html.routility-2017-themed.routility-old-trades .dark-theme .trade-row-list {
+  --otw-value: #4cb8ff;
   --otw-money: #3fc679;
   --otw-bad: #ff7a75;
 }
@@ -3912,6 +3923,700 @@ html.routility-2017-themed .routility-otw-foot button.routility-otw-gray {
   color: var(--otw-head);
 }
 
+html.routility-old-send .trade-request-window.trade-request-window.trade-request-window {
+  float: none !important;
+  width: auto !important;
+  max-width: 1160px;
+  margin: 12px auto !important;
+  padding: 16px 20px 24px !important;
+  background: var(--otw-card);
+  color: var(--otw-text);
+}
+
+html.routility-old-send .trade-request-window > button:first-of-type,
+html.routility-old-send .trade-request-window > .trades-header-nowrap {
+  display: none !important;
+}
+
+.routility-ots-top {
+  display: flex;
+  clear: both;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.routility-ots-top .routility-ots-title {
+  margin: 0;
+  padding: 0;
+  color: var(--otw-text);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+}
+
+.routility-ots-title a,
+.routility-ots-title a:is(:hover, :visited) {
+  color: var(--otw-link);
+}
+
+.routility-ots-exit {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--otw-text);
+  font-size: 16px;
+}
+
+.routility-ots-exit:hover {
+  text-decoration: underline;
+}
+
+.routility-ots-exit:hover .routility-ots-x {
+  background-position: 0 -21px;
+}
+
+.routility-ots-x {
+  width: 20px;
+  height: 20px;
+  background: url(../assets/icons/classic/trade-x.png) no-repeat 0 0;
+}
+
+html.routility-old-send .trade-request-window .trade-holding-container {
+  margin: 0 0 8px !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-body {
+  display: grid !important;
+  grid-template-columns: 372px minmax(0, 1fr);
+  grid-template-rows: min-content 1fr min-content;
+  column-gap: 24px;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-body > * {
+  position: static !important;
+  float: none !important;
+  box-sizing: border-box;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-body > .inventory-panel-holder {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-body > .inventory-panel-holder ~ .inventory-panel-holder {
+  grid-row: 3;
+  padding-top: 16px !important;
+  border-top: 1px solid var(--otw-line) !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-body > .trade-request-window-offers-parent {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-body > .trade-request-window-offers-parent ~ .trade-request-window-offers-parent {
+  grid-row: 2 / 4;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offers {
+  position: static !important;
+  float: none !important;
+  box-sizing: border-box;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 14px 14px 10px !important;
+  border: 1px solid var(--otw-line) !important;
+  border-bottom: 0 !important;
+  background: var(--otw-frame) !important;
+}
+
+html.routility-old-send .trade-request-window [data-ots-label] > .trade-request-window-offers {
+  padding-bottom: 18px !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid var(--otw-line) !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offers-parent[data-ots-label]::after {
+  content: attr(data-ots-label);
+  display: block;
+  margin-top: 8px;
+  color: var(--otw-muted);
+  font-size: 13px;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offer {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offer > div:not([class]) {
+  display: contents;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offer > * {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  margin: 0 !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offer > h2 {
+  order: -6;
+  padding: 0 !important;
+  color: var(--otw-text);
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 24px !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offer::before {
+  content: "";
+  flex: 0 0 100%;
+  order: -2;
+  margin-top: -8px;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offer > :is(.routility-trade-val, .routility-trade-usd, [data-ots="rap"]) {
+  display: inline-flex !important;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  order: -4;
+  width: auto !important;
+  height: 22px;
+  min-height: 0;
+  padding: 0 4px 0 0 !important;
+  border: 0 !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offer > [data-ots="rap"] {
+  order: -3;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offer > .routility-trade-val {
+  order: -5;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offer > :is(.routility-trade-val, .routility-trade-usd, [data-ots="rap"]) > .text-lead {
+  display: none;
+}
+
+html.routility-old-send .trade-request-window [data-ots="rap"]::before {
+  content: attr(data-ots-label);
+  font-size: 14px;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offer :is(.robux-line-amount, .routility-val, .routility-usd-total) {
+  display: inline-flex;
+  float: none !important;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offer > :is(.routility-trade-val, .routility-trade-usd, [data-ots="rap"]) .robux-line-value {
+  margin: 0;
+  color: var(--otw-text) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 22px !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offer > .routility-trade-val .robux-line-value {
+  color: var(--otw-value) !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offer > .routility-trade-usd .robux-line-value {
+  color: var(--otw-money) !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offer > .routility-trade-tax {
+  display: none;
+}
+
+html.routility-old-send .trade-request-window .robux-input-group input::placeholder {
+  color: transparent !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-item.draggable-border {
+  border-style: dashed !important;
+  outline: 0;
+}
+
+html.routility-old-send .trade-request-window :is(.trade-request-item, li.trade-item-card) .routility-usd-ic {
+  width: 13px;
+  height: 13px;
+  background-size: contain;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offer > [data-ots="fee"] {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  order: 3;
+  height: 20px;
+  min-height: 0;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offer > .routility-trade-diffs {
+  order: 4;
+}
+
+html.routility-old-send .trade-request-window .trade-request-item {
+  position: relative;
+  display: flex !important;
+  flex: 0 0 calc(25% - 6px);
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  width: calc(25% - 6px) !important;
+  height: auto !important;
+  min-height: 78px;
+  margin: 0 !important;
+  padding: 4px 2px !important;
+  border: 1px solid var(--otw-line) !important;
+  border-radius: 0 !important;
+  background: var(--otw-card) !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-item > .item-name {
+  display: none;
+}
+
+html.routility-old-send .trade-request-window .trade-request-item > .thumbnail-2d-container {
+  order: -2;
+  float: none;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 2px;
+  background: none;
+}
+
+html.routility-old-send .trade-request-window .trade-request-item > .thumbnail-2d-container img {
+  width: 64px !important;
+  height: 64px !important;
+  margin: 0 !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-item > .item-value {
+  display: flex !important;
+  float: none;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 16px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-item > .routility-card-worth {
+  order: -1;
+}
+
+html.routility-old-send .trade-request-window .trade-request-item > .item-value:not(.routility-injected) {
+  order: 2;
+}
+
+html.routility-old-send .trade-request-window .trade-request-item > .item-value span {
+  margin: 0;
+  color: var(--otw-text);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+html.routility-old-send .trade-request-window .trade-request-item > .item-value .routility-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+html.routility-old-send .trade-request-window .trade-request-item > .routility-card-worth span {
+  color: var(--otw-value);
+}
+
+html.routility-old-send .trade-request-window .trade-request-item > .routility-card-usd span {
+  color: var(--otw-money);
+}
+
+html.routility-old-send .trade-request-window .trade-request-item > .item-value .routility-logo {
+  width: 11px;
+  height: 11px;
+}
+
+html.routility-old-send .trade-request-window .trade-request-item > button {
+  position: absolute !important;
+  top: 1px;
+  right: 1px;
+  z-index: 1;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 0;
+  margin: 0;
+  background: var(--otw-card);
+}
+
+html.routility-old-send .trade-request-window .robux-input-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  order: 1;
+}
+
+html.routility-old-send .trade-request-window .robux-input-group::before {
+  content: attr(data-ots-label);
+  font-size: 14px;
+}
+
+html.routility-old-send .trade-request-window .robux-input-group > div {
+  width: 170px !important;
+  height: 28px !important;
+  border: 1px solid var(--otw-line);
+  border-radius: 0 !important;
+  background: var(--otw-card) !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offers > button {
+  display: flex !important;
+  width: 212px !important;
+  height: 50px !important;
+  margin: 16px auto 0 !important;
+  border: 1px solid #006400 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(#17a017, #0a7a0a) !important;
+  color: #ffffff !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offers > button:not(:disabled):hover {
+  background: linear-gradient(#1cb41c, #0c8a0c) !important;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offers > button:disabled {
+  opacity: 0.5;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offers > button[data-ots-label] > span {
+  display: none;
+}
+
+html.routility-old-send .trade-request-window .trade-request-window-offers > button[data-ots-label]::after {
+  content: attr(data-ots-label);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+html.routility-old-send .trade-request-window .trade-inventory-panel {
+  float: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 0 12px !important;
+  border: 0 !important;
+}
+
+html.routility-old-send .trade-request-window .inventory-panel-header {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html.routility-old-send .trade-request-window .inventory-panel-header > h2 {
+  float: none;
+  width: auto;
+  padding: 0;
+  color: var(--otw-text);
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 28px !important;
+}
+
+html.routility-old-send .trade-request-window .inventory-filter-row {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 32px;
+  margin: 8px 0 !important;
+  padding: 0 !important;
+}
+
+html.routility-old-send .trade-request-window .inventory-filter-row::before {
+  content: attr(data-ots-label);
+  order: 2;
+  margin-left: 8px;
+  font-size: 14px;
+}
+
+html.routility-old-send .trade-request-window .inventory-filter-row > button {
+  flex: none;
+  order: 3;
+  height: 28px !important;
+  border: 1px solid var(--otw-line);
+  border-radius: 0 !important;
+  background: var(--otw-card) !important;
+  color: var(--otw-text) !important;
+}
+
+html.routility-old-send .trade-request-window .inventory-filter-row > .inventory-search {
+  display: flex !important;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  order: 1;
+  width: auto !important;
+  margin: 0 !important;
+}
+
+html.routility-old-send .trade-request-window .inventory-search::before {
+  content: attr(data-ots-label);
+  font-size: 14px;
+}
+
+html.routility-old-send .trade-request-window .inventory-search.is-open > div {
+  width: 180px !important;
+}
+
+html.routility-old-send .trade-request-window .inventory-search .foundation-web-input {
+  height: 28px !important;
+  border: 1px solid var(--otw-line);
+  border-radius: 0 !important;
+  background: var(--otw-card) !important;
+}
+
+html.routility-old-send .trade-request-window .item-cards-stackable.item-cards-stackable {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html.routility-old-send .trade-request-window .item-cards-stackable::before,
+html.routility-old-send .trade-request-window .item-cards-stackable::after {
+  content: none !important;
+}
+
+html.routility-old-send .trade-request-window .item-cards-stackable.item-cards-stackable li.trade-item-card.trade-item-card {
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html.routility-old-send .trade-request-window li.trade-item-card :is(.trade-inventory-card, .grid-item-container, .item-card-container, .item-card-link) {
+  float: none !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+html.routility-old-send .trade-request-window li.trade-item-card .trade-inventory-card {
+  border: 1px solid var(--otw-line) !important;
+  background: var(--otw-card) !important;
+}
+
+html.routility-old-send .trade-request-window li.trade-item-card .trade-inventory-card:hover {
+  border-color: var(--otw-link) !important;
+}
+
+html.routility-old-send .trade-request-window li.trade-item-card a.item-card-link {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 3px 6px !important;
+}
+
+html.routility-old-send .trade-request-window li.trade-item-card a.item-card-link > div.item-card-link {
+  order: 1;
+  flex: none;
+  width: 80px !important;
+  height: 80px !important;
+}
+
+html.routility-old-send .trade-request-window li.trade-item-card .item-card-thumb-container {
+  width: 80px !important;
+  height: 80px !important;
+  background: none !important;
+}
+
+html.routility-old-send .trade-request-window li.trade-item-card .item-card-caption {
+  display: contents !important;
+}
+
+html.routility-old-send .trade-request-window li.trade-item-card .item-card-name-link {
+  order: 0;
+  width: 100%;
+  height: 34px !important;
+  max-height: none !important;
+  margin: 0 0 4px;
+  white-space: normal !important;
+}
+
+html.routility-old-send #content .trade-request-window li.trade-item-card.trade-item-card .item-card-name-link .item-card-name.item-card-name {
+  display: -webkit-box !important;
+  overflow: hidden;
+  height: 34px !important;
+  max-height: 34px !important;
+  color: var(--otw-link) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 17px !important;
+  text-align: center;
+  white-space: normal !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2 !important;
+  text-overflow: clip;
+}
+
+html.routility-old-send .trade-request-window li.trade-item-card .item-card-price {
+  display: flex !important;
+  order: 4;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  height: 17px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html.routility-old-send .trade-request-window li.trade-item-card .routility-card-worth {
+  order: 2;
+}
+
+html.routility-old-send .trade-request-window li.trade-item-card .routility-card-usd {
+  order: 3;
+}
+
+html.routility-old-send .trade-request-window li.trade-item-card .item-card-price .routility-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+html.routility-old-send .trade-request-window li.trade-item-card .item-card-price .text-robux-tile {
+  margin: 0;
+  color: var(--otw-text) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 17px !important;
+}
+
+html.routility-old-send .trade-request-window li.trade-item-card .routility-card-worth .text-robux-tile {
+  color: var(--otw-value) !important;
+}
+
+html.routility-old-send .trade-request-window li.trade-item-card .routility-card-usd .text-robux-tile {
+  color: var(--otw-money) !important;
+}
+
+html.routility-old-send .trade-request-window .trade-inventory-pager {
+  height: auto;
+  margin: 10px 0 0 !important;
+  padding: 0 !important;
+}
+
+html.routility-old-send .trade-request-window .trade-inventory-pager > button {
+  width: 26px !important;
+  height: 24px !important;
+  border-radius: 0 !important;
+  background: #b8b8b8 !important;
+  color: #ffffff !important;
+}
+
+html.routility-old-send .trade-request-window .trade-inventory-pager > button .icon {
+  display: none;
+}
+
+html.routility-old-send .trade-request-window .trade-inventory-pager > button::after {
+  content: "";
+  border: 5px solid transparent;
+  border-right: 9px solid #ffffff;
+  border-left: 0;
+}
+
+html.routility-old-send .trade-request-window .trade-inventory-pager > button:last-child::after {
+  border-right: 0;
+  border-left: 9px solid #ffffff;
+}
+
+@media (max-width: 1240px) {
+  html.routility-old-send .trade-request-window .trade-request-window-body {
+    grid-template-columns: 300px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+  html.routility-old-send .trade-request-window .item-cards-stackable.item-cards-stackable {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  }
+
+  html.routility-old-send .trade-request-window .inventory-filter-row::before {
+    display: none;
+  }
+
+  html.routility-old-send .trade-request-window .inventory-search.is-open > div {
+    width: 150px !important;
+  }
+
+  html.routility-old-send .trade-request-window .trade-request-item > .thumbnail-2d-container,
+  html.routility-old-send .trade-request-window .trade-request-item > .thumbnail-2d-container img {
+    width: 52px !important;
+    height: 52px !important;
+  }
+
+  html.routility-old-send .trade-request-window .trade-request-item > .item-value .icon-robux-16x16 {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  html.routility-old-send .trade-request-window .trade-request-window-body {
+    display: flex !important;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
 html.routility-old-trades .trades-container .trades-list-detail {
   display: none;
 }
@@ -3931,6 +4636,252 @@ html.routility-old-trades .trades-container .trade-row-list {
   max-width: 800px;
   margin: 0 auto;
   border-right: 0;
+}
+
+html.routility-old-trades .trades-container .trade-row-list[data-otl] {
+  --otl-cols: 78px 78px minmax(120px, 1fr) minmax(150px, 1.2fr) 150px 116px 94px;
+  box-sizing: border-box;
+  max-width: 980px;
+  margin: 12px auto;
+  padding: 16px 20px;
+  background: var(--otw-card);
+  color: var(--otw-text);
+}
+
+html.routility-old-trades .trade-row-list[data-otl][data-otl-dates="no"] {
+  --otl-cols: 78px minmax(120px, 1fr) minmax(150px, 1.2fr) 150px 116px 94px;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .trade-filter-chips {
+  display: none;
+}
+
+.routility-otl-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.routility-otl-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 400;
+}
+
+.routility-otl-type select {
+  height: 26px;
+  padding: 0 24px 0 6px;
+  border: 1px solid var(--otw-muted);
+  border-radius: 0;
+  appearance: none;
+  background: linear-gradient(to bottom right, var(--otw-text) 50%, transparent 50.5%) right 8px center / 4px 5px no-repeat, linear-gradient(to bottom left, var(--otw-text) 50%, transparent 50.5%) right 12px center / 4px 5px no-repeat, var(--otw-card);
+  color: var(--otw-text);
+  font: inherit;
+}
+
+.routility-otl-type option {
+  background: Canvas;
+  color: CanvasText;
+}
+
+.routility-otl-help {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--otw-link);
+  font-size: 14px;
+}
+
+.routility-otl-help:hover {
+  text-decoration: underline;
+}
+
+.routility-otl-head {
+  display: grid;
+  grid-template-columns: var(--otl-cols);
+  margin-top: 10px;
+  border: 1px solid var(--otw-line);
+  border-width: 1px 0;
+  background: color-mix(in srgb, var(--otw-text) 7%, transparent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.routility-otl-head > span {
+  padding: 8px;
+  border-left: 1px solid var(--otw-line);
+}
+
+.routility-otl-head > span:first-child {
+  border-left: 0;
+}
+
+.routility-otl-head > span:nth-child(n + 4) {
+  grid-column: span 2;
+}
+
+html.routility-old-trades .trade-row-list[data-otl][data-otl-dates="no"] :is(.routility-otl-head > span:nth-child(2), .routility-otl-exp) {
+  display: none;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] #trade-row-scroll-container {
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .trade-row {
+  height: auto;
+  margin: 0;
+  border-bottom: 1px solid var(--otw-line);
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .trade-row-divider {
+  display: none;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .trade-row-container {
+  position: relative;
+  height: auto;
+  padding: 0;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .trade-row-details {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .trade-row-details > div {
+  position: static;
+  display: grid !important;
+  grid-template-columns: var(--otl-cols);
+  align-items: center;
+  width: 100%;
+  height: auto;
+  min-height: 58px;
+  margin: 0;
+  padding: 0;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .trade-row-details > div > * {
+  position: static !important;
+  float: none !important;
+  grid-row: 1;
+  min-width: 0;
+  margin: 0 !important;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .trade-sent-date {
+  grid-column: 1;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .routility-otl-exp {
+  grid-column: 2;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] :is(.trade-sent-date, .routility-otl-exp) {
+  padding: 0 8px !important;
+  color: var(--otw-text);
+  font-size: 14px;
+  text-align: left;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .trade-row .avatar {
+  grid-column: 3;
+  width: 32px !important;
+  height: 32px !important;
+  margin-left: 8px !important;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .trade-row .avatar :is(.avatar-card-link, .avatar-card-image, .thumbnail-2d-container, img) {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .trade-row .text-lead {
+  grid-column: 3;
+  width: 100% !important;
+  max-width: none !important;
+  overflow: hidden;
+  padding: 0 8px 0 48px;
+  color: var(--otw-text);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .trade-row .text-date-hint:not(.trade-sent-date) {
+  grid-column: 4;
+  padding: 0 8px;
+  color: var(--otw-money);
+  font-size: 14px;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] [data-otl-text] {
+  font-size: 0 !important;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] [data-otl-text]::after {
+  content: attr(data-otl-text);
+  font-size: 14px;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .routility-otl-view {
+  grid-column: 6;
+  overflow: hidden;
+  padding: 0 8px;
+  color: var(--otw-link);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .trade-row:hover .routility-otl-view {
+  text-decoration: underline;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .routility-row-decline {
+  grid-column: 7;
+  justify-self: start;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .trade-row .routility-row-pills {
+  position: absolute !important;
+  inset: 0 218px 0 auto !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  height: auto !important;
+  margin: 0 !important;
+  transform: none;
+}
+
+html.routility-old-trades .trade-row-list[data-otl] .trade-row .routility-row-pill {
+  margin: 0;
+}
+
+html.routility-old-trades .trade-row-list[data-otl][data-otl-dates="no"] :is(.trade-row .avatar, .trade-row .text-lead) {
+  grid-column: 2;
+}
+
+html.routility-old-trades .trade-row-list[data-otl][data-otl-dates="no"] .trade-row .text-date-hint:not(.trade-sent-date) {
+  grid-column: 3;
+}
+
+html.routility-old-trades .trade-row-list[data-otl][data-otl-dates="no"] .routility-otl-view {
+  grid-column: 5;
+}
+
+html.routility-old-trades .trade-row-list[data-otl][data-otl-dates="no"] .routility-row-decline {
+  grid-column: 6;
 }
 
 @media (max-width: 620px) {

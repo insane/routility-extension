@@ -62,6 +62,7 @@
         "src/features/trading/tradesearch.js",
         "src/features/trading/oldwindow.js",
         "src/features/trading/trades.js",
+        "src/features/trading/oldpages.js",
         "src/features/friends/friends.js",
         "src/features/friends/history.js",
         "src/features/friends/requests.js",
