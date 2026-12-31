@@ -7,6 +7,31 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.9.3 (December 31, 2026)
+
+Trade in the old 2017 look, block servers you don’t want back, and skip people with lots of trade ads.
+
+**New**
+
+```diff
++ 2017 trading: the send trade page and the Trades list get their old look back, with values, prices and RAP added. Shows when the 2017 theme and Old Trade Window are both on
++ Block servers: block a server from its Recent Servers card and RoUtility won’t pick it for you for 2 days
++ Don’t Put Me Back in My Last Server: a switch next to Recent Servers that has Play join another open server instead. It’s off until you turn it on
++ Mass Send: skip people with more trade ads than a number you set
+```
+
+**Improved**
+
+```diff
++ Item pages: Resellers now come before Recent Trades
+```
+
+**Fixed**
+
+```diff
+- Outfit Rotator: it no longer stops when the avatar editor is open in another tab or the browser puts a Roblox tab to sleep
+```
+
 ## 1.9.2 (December 31, 2026)
 
 See which Roblox items just went limited or came back on sale, and get better username ideas.
