@@ -2963,7 +2963,13 @@ const rotMinutes = (every) => {
   const sec = String(every).match(/^(\d+)s$/);
   return sec ? Number(sec[1]) / 60 : Number(every);
 };
+const ROT_WAIT = 12000;
 let rotRunning = null;
+
+async function rotatorSoon(every) {
+  const mins = rotMinutes(every);
+  await chrome.alarms.create(ROT_ALARM, { delayInMinutes: Math.min(1, mins), periodInMinutes: mins });
+}
 
 async function rotatorConfig() {
   const st = await chrome.storage.local.get([ROT_KEY, 'routilitySettings']);
@@ -3001,12 +3007,14 @@ async function rotatorSave(msg) {
 }
 
 async function wearOutfitInTab(tabId, outfitId) {
-  const [r] = await chrome.scripting.executeScript({
+  const until = Date.now() + ROT_WAIT;
+  const job = chrome.scripting.executeScript({
     target: { tabId },
-    func: async (id) => {
+    func: async (id, until) => {
       let token = '';
       const post = async (path, body) => {
         for (let i = 0; i < 3; i++) {
+          if (Date.now() > until) return false;
           const res = await fetch('https://avatar.roblox.com/' + path, { method: 'POST', credentials: 'include', headers: Object.assign({ 'content-type': 'application/json' }, token ? { 'x-csrf-token': token } : {}), body: JSON.stringify(body) });
           if (res.status === 403 && res.headers.get('x-csrf-token')) {
             token = res.headers.get('x-csrf-token');
@@ -3016,6 +3024,7 @@ async function wearOutfitInTab(tabId, outfitId) {
         }
         return false;
       };
+      if (Date.now() > until) return { status: 'fail' };
       try {
         const d = await fetch(`https://avatar.roblox.com/v4/outfits/${id}/details`, { credentials: 'include', cache: 'no-store' });
         if (d.status === 400 || d.status === 404) return { status: 'gone' };
@@ -3035,9 +3044,12 @@ async function wearOutfitInTab(tabId, outfitId) {
         return { status: 'fail' };
       }
     },
-    args: [String(outfitId)],
+    args: [String(outfitId), until],
   });
-  return (r && r.result) || { status: 'fail' };
+  let timer = 0;
+  const late = new Promise((resolve) => { timer = setTimeout(() => resolve(null), ROT_WAIT + 1000); });
+  const r = await Promise.race([job, late]).finally(() => clearTimeout(timer));
+  return (r && r[0] && r[0].result) || { status: 'fail' };
 }
 
 function rotatorTick() {
@@ -3045,8 +3057,10 @@ function rotatorTick() {
   rotRunning = (async () => {
     const c = await rotatorConfig();
     if (!c.enabled || !c.on || c.ids.length < 2) return syncRotatorAlarm();
-    const tabs = await chrome.tabs.query({ url: 'https://www.roblox.com/*', discarded: false }).catch(() => []);
-    if (!tabs.length || tabs.some(t => /^https:\/\/www\.roblox\.com\/my\/avatar/i.test(t.url || ''))) return;
+    const open = await chrome.tabs.query({ url: 'https://www.roblox.com/*', discarded: false }).catch(() => []);
+    const editor = t => /^https:\/\/www\.roblox\.com\/my\/avatar/i.test(t.url || '');
+    const tabs = open.filter(t => !t.frozen);
+    if (!tabs.length || open.some(t => t.active && editor(t))) return rotatorSoon(c.every);
     tabs.sort((x, y) => (y.active ? 1 : 0) - (x.active ? 1 : 0) || (y.lastAccessed || 0) - (x.lastAccessed || 0));
     let index = c.index % c.ids.length;
     if (c.order === 'shuffle') {
