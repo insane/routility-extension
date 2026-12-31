@@ -1581,6 +1581,7 @@
     const u = new URL(req.url);
     const sp = u.searchParams;
     const kw = (sp.get('keyword') || '').trim();
+    if (sp.get('sortType') === RECENT_SORT) return null;
     if (!kw || kw.length > 50 || [...sp.keys()].some(k => /^creator(name|targetid)$/i.test(k)) || verifiedOnly()) return null;
     const key = catalogKey(req.url);
     if (sp.get('cursor')) {
@@ -1637,8 +1638,8 @@
   }
 
   ROUTES.push(['GET', /^https:\/\/catalog\.roblox\.com\/v2\/search\/items\/details\?/i, (m, req) => {
-    if (!verifiedOnly()) return null;
     const url = new URL(req.url);
+    if (!verifiedOnly() || url.searchParams.get('sortType') === RECENT_SORT) return null;
     const want = Math.min(120, Number(url.searchParams.get('limit')) || 30);
     const key = verifiedKey(req.url);
     const raw = url.searchParams.get('cursor') || '';
@@ -1734,6 +1735,102 @@
     }
     return null;
   }
+
+  const RECENT_SORT = '99';
+  let recentCategories = [];
+
+  ROUTES.push(['GET', /^https:\/\/catalog\.roblox\.com\/v1\/search\/navigation-menu-items(?:[?#]|$)/i, () => {
+    let gate = null;
+    const wait = Promise.race([askIso('routility-recent-sort', {}), new Promise(r => setTimeout(() => r(null), 3000))]).then((g) => { gate = g; });
+    return { wait, edit: (t) => {
+      const d = parse(t);
+      if (!d) return t;
+      recentCategories = Array.isArray(d.categories) ? d.categories : [];
+      const sorts = d.sortMenu && d.sortMenu.sortOptions;
+      if (!gate || !gate.on || !Array.isArray(sorts)) return t;
+      const at = sorts.findIndex(x => x.sortType === 3);
+      if (at < 0 || sorts.some(x => String(x.sortType) === RECENT_SORT)) return t;
+      sorts.splice(at + 1, 0, Object.assign({}, sorts[at], { sortType: Number(RECENT_SORT), name: gate.name, isSelected: false }));
+      return JSON.stringify(d);
+    } };
+  }]);
+
+  function recentCategory(sp) {
+    const tax = sp.get('taxonomy');
+    if (!tax) return null;
+    for (const c of recentCategories) {
+      if (c.taxonomy === tax) return c.categoryId === 1 ? null : { types: c, ids: new Set([tax].concat((c.subcategories || []).map(x => x.taxonomy))) };
+      const sub = (c.subcategories || []).find(x => x.taxonomy === tax);
+      if (sub) return { types: sub, ids: new Set([tax]) };
+    }
+    return { types: {}, ids: new Set([tax]) };
+  }
+
+  function recentFits(x, sp, category) {
+    if (category) {
+      const kinds = x.itemType === 'Bundle' ? category.types.bundleTypeIds : category.types.assetTypeIds;
+      const typed = (kinds || []).includes(x.itemType === 'Bundle' ? x.bundleType : x.assetType);
+      if (!typed && !(x.taxonomy || []).some(t => category.ids.has(t.taxonomyId))) return false;
+    }
+    const who = (sp.get('creatorName') || '').trim().toLowerCase();
+    if (who && who !== String(x.creatorName || '').toLowerCase()) return false;
+    const whoId = sp.get('creatorTargetId');
+    if (whoId && whoId !== String(x.creatorTargetId)) return false;
+    const words = (sp.get('keyword') || '').split(/\s+/).map(w => squashName(stemWord(w.toLowerCase()))).filter(Boolean);
+    if (!words.every(w => squashName(x.name).includes(w))) return false;
+    if (sp.get('salesTypeFilter') === '2' && !(x.itemRestrictions || []).length) return false;
+    const min = Number(sp.get('minPrice')) || 0;
+    const max = sp.get('maxPrice');
+    if (!min && max == null) return true;
+    if (x.isOffSale && !x.hasResellers) return false;
+    const price = Number(x.lowestPrice != null ? x.lowestPrice : x.price) || 0;
+    return price >= min && (max == null || price <= Number(max));
+  }
+
+  async function recentDetails(items) {
+    const asks = items.map(x => ({ type: x.kind === 'bundle' ? 'Bundle' : 'Asset', id: Number(x.id) }));
+    const parts = [];
+    for (let i = 0; i < asks.length; i += 100) parts.push(asks.slice(i, i + 100));
+    const found = new Map();
+    for (const part of parts) {
+      const data = await verifiedChunk(part);
+      if (!data) return null;
+      for (const x of data) found.set(catalogItemKey(x), x);
+    }
+    return asks.map(x => found.get((x.type === 'Bundle' ? 'b' : 'a') + x.id)).filter(Boolean);
+  }
+
+  ROUTES.push(['GET', /^https:\/\/catalog\.roblox\.com\/v2\/search\/items\/details\?/i, (m, req) => {
+    const url = new URL(req.url);
+    const sp = url.searchParams;
+    if (sp.get('sortType') !== RECENT_SORT) return null;
+    const fake = { now: true, status: 500, body: {} };
+    const tell = (state) => window.postMessage({ type: 'routility-recent-state', state }, ORIGIN);
+    const normal = async () => {
+      const u = new URL(url);
+      u.searchParams.delete('sortType');
+      const r = await window.fetch(u.href, { credentials: 'include' });
+      const d = await r.json().catch(() => null);
+      fake.status = r.ok && !d ? 500 : r.status;
+      fake.body = d || {};
+    };
+    const wait = (async () => {
+      if (sp.get('cursor')) return normal();
+      const gate = await askIso('routility-recent', {});
+      if (gate && !gate.on) return normal();
+      const all = gate && gate.items ? (gate.items.length ? await recentDetails(gate.items) : []) : null;
+      if (!all) {
+        await normal();
+        return tell('fail');
+      }
+      const category = recentCategory(sp);
+      const data = all.filter(x => recentFits(x, sp, category));
+      fake.status = 200;
+      fake.body = { keyword: sp.get('keyword'), previousPageCursor: null, nextPageCursor: null, data };
+      return tell(data.length ? 'ok' : 'empty');
+    })().catch(() => {});
+    return { wait, fake };
+  }]);
 
   async function verifiedKeys(items) {
     const chunks = [];

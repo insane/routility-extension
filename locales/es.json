@@ -4636,5 +4636,12 @@
  "Code": "Código",
  "Chill": "Relajado",
  "Funny": "Gracioso",
- "Cute": "Tierno"
+ "Cute": "Tierno",
+ "Went limited, {time}": "Pasó a ser limitado, {time}",
+ "Back on sale, {time}": "De nuevo a la venta, {time}",
+ "On sale, {time}": "A la venta, {time}",
+ "No recent updates here": "No hay novedades aquí",
+ "Recent updates couldn’t load, so this is Roblox’s normal list.": "No se pudieron cargar las novedades, así que esta es la lista normal de Roblox.",
+ "Recently Updated Sort": "Orden por actualización reciente",
+ "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "Una opción de actualizados recientemente en el menú de orden del Marketplace. Muestra artículos de Roblox que pasaron a ser limitados, volvieron a la venta o salieron a la venta, primero los más nuevos, con qué pasó y cuándo."
 }

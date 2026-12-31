@@ -4474,5 +4474,12 @@
  "Code": "Mã",
  "Chill": "Thư giãn",
  "Funny": "Hài hước",
- "Cute": "Dễ thương"
+ "Cute": "Dễ thương",
+ "Went limited, {time}": "Thành limited, {time}",
+ "Back on sale, {time}": "Bán trở lại, {time}",
+ "On sale, {time}": "Mở bán, {time}",
+ "No recent updates here": "Không có cập nhật gần đây",
+ "Recent updates couldn’t load, so this is Roblox’s normal list.": "Không tải được cập nhật gần đây nên đây là danh sách thường của Roblox.",
+ "Recently Updated Sort": "Sắp xếp theo cập nhật gần đây",
+ "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "Lựa chọn cập nhật gần đây trong menu sắp xếp của Marketplace. Hiển thị vật phẩm Roblox đã thành limited, bán trở lại hoặc mở bán, mới nhất trước, kèm chuyện gì đã xảy ra và khi nào."
 }

@@ -3722,6 +3722,34 @@ html.routility-calc-page:not(.routility-calc-ready) #content::after {
   top: 28px;
 }
 
+.routility-card-recent {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  margin: 1px 0 4px;
+  color: #00b06f;
+  overflow-wrap: anywhere;
+}
+
+.light-theme .routility-card-recent {
+  color: #007a4d;
+}
+
+.routility-2017 .routility-card-recent {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+.routility-2020 .routility-card-recent {
+  font-size: 10.5px;
+}
+
+.routility-catalog-recent-note {
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
 .routility-trade-filter {
   display: flex;
   flex-direction: column;

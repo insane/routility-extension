@@ -4474,5 +4474,12 @@
  "Code": "코드",
  "Chill": "차분한",
  "Funny": "웃긴",
- "Cute": "귀여운"
+ "Cute": "귀여운",
+ "Went limited, {time}": "한정판 전환, {time}",
+ "Back on sale, {time}": "다시 판매 중, {time}",
+ "On sale, {time}": "판매 시작, {time}",
+ "No recent updates here": "최근 업데이트가 없어요",
+ "Recent updates couldn’t load, so this is Roblox’s normal list.": "최근 업데이트를 불러오지 못해서 Roblox의 기본 목록을 보여드려요.",
+ "Recently Updated Sort": "최근 업데이트순 정렬",
+ "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "마켓플레이스 정렬 메뉴에 최근 업데이트순을 추가해요. 한정판이 되었거나 다시 판매되거나 판매를 시작한 Roblox 아이템을 무슨 일이 언제 있었는지와 함께 최신순으로 보여줘요."
 }

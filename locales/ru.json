@@ -4960,5 +4960,12 @@
  "Code": "Код",
  "Chill": "Спокойные",
  "Funny": "Смешные",
- "Cute": "Милые"
+ "Cute": "Милые",
+ "Went limited, {time}": "Стал лимитированным, {time}",
+ "Back on sale, {time}": "Снова в продаже, {time}",
+ "On sale, {time}": "В продаже, {time}",
+ "No recent updates here": "Здесь нет недавних обновлений",
+ "Recent updates couldn’t load, so this is Roblox’s normal list.": "Не удалось загрузить недавние обновления, поэтому это обычный список Roblox.",
+ "Recently Updated Sort": "Сортировка по обновлению",
+ "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "Вариант с недавними обновлениями в меню сортировки магазина. Показывает предметы Roblox, которые стали лимитированными, вернулись в продажу или поступили в неё, сначала новые, и что когда произошло."
 }

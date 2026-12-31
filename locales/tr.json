@@ -4635,5 +4635,12 @@
  "Code": "Kod",
  "Chill": "Sakin",
  "Funny": "Komik",
- "Cute": "Sevimli"
+ "Cute": "Sevimli",
+ "Went limited, {time}": "Limited oldu, {time}",
+ "Back on sale, {time}": "Yeniden satışta, {time}",
+ "On sale, {time}": "Satışta, {time}",
+ "No recent updates here": "Burada yeni güncelleme yok",
+ "Recent updates couldn’t load, so this is Roblox’s normal list.": "Son güncellemeler yüklenemedi, bu yüzden Roblox’un normal listesi gösteriliyor.",
+ "Recently Updated Sort": "Son Güncellenenler Sıralaması",
+ "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "Marketplace sıralama menüsünde son güncellenenler seçeneği. Limited olan, yeniden satışa çıkan veya satışa sunulan Roblox eşyalarını en yeniden başlayarak, ne olduğunu ve ne zaman olduğunu belirterek gösterir."
 }

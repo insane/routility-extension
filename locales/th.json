@@ -4474,5 +4474,12 @@
  "Code": "โค้ด",
  "Chill": "ชิล",
  "Funny": "ตลก",
- "Cute": "น่ารัก"
+ "Cute": "น่ารัก",
+ "Went limited, {time}": "กลายเป็น Limited, {time}",
+ "Back on sale, {time}": "กลับมาขายอีกครั้ง, {time}",
+ "On sale, {time}": "วางขาย, {time}",
+ "No recent updates here": "ไม่มีอัปเดตล่าสุดที่นี่",
+ "Recent updates couldn’t load, so this is Roblox’s normal list.": "โหลดอัปเดตล่าสุดไม่ได้ นี่จึงเป็นรายการปกติของ Roblox",
+ "Recently Updated Sort": "เรียงตามอัปเดตล่าสุด",
+ "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "ตัวเลือกอัปเดตล่าสุดในเมนูเรียงลำดับของ Marketplace แสดงไอเทมของ Roblox ที่กลายเป็น Limited กลับมาขาย หรือเริ่มวางขาย จากใหม่สุดก่อน พร้อมบอกว่าเกิดอะไรขึ้นและเมื่อไร"
 }

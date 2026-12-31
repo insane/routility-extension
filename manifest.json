@@ -43,7 +43,8 @@
         "src/core/skeleton.js",
         "src/core/coexist.js",
         "src/features/classic-roblox/classicnames.js",
-        "src/features/fun/fun.js", "src/features/items/catalogsearch.js"
+        "src/features/fun/fun.js", "src/features/items/catalogsearch.js",
+        "src/features/items/catalogrecent.js"
       ],
       "run_at": "document_start"
     },

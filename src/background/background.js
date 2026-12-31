@@ -972,6 +972,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
 
+  if (msg.type === 'recentUpdates') {
+    recentUpdates().then(sendResponse);
+    return true;
+  }
+
   if (msg.type === 'itemTrades') {
     const id = String(msg.id || '');
     const range = ['7d', '30d', 'all'].includes(msg.range) ? msg.range : 'all';
@@ -2375,6 +2380,28 @@ async function checkTrades(s, seen, me) {
       }
     }
   }
+}
+
+let recentList = null;
+let recentAsk = null;
+
+function recentUpdates() {
+  if (recentList && Date.now() - recentList.at < 60000) return Promise.resolve(recentList.items);
+  if (recentAsk) return recentAsk;
+  recentAsk = fetch(`${API_BASE}/items/recently-updated?limit=120`, { credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(8000) })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => {
+      if (!d || !Array.isArray(d.items)) return null;
+      const items = d.items
+        .filter(x => x && /^\d+$/.test(String(x.id)) && ['asset', 'bundle'].includes(x.kind) && ['went_limited', 'back_on_sale', 'on_sale'].includes(x.reason) && Number(x.at) > 0)
+        .map(x => ({ id: String(x.id), kind: x.kind, reason: x.reason, at: Number(x.at) }))
+        .sort((a, b) => b.at - a.at);
+      recentList = { at: Date.now(), items };
+      return items;
+    })
+    .catch(() => null)
+    .finally(() => { recentAsk = null; });
+  return recentAsk;
 }
 
 const LIVE_URL = 'wss://routility.io/api/public/limiteds/live';
