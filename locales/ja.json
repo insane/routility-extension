@@ -4481,5 +4481,10 @@
  "No recent updates here": "ここには最近の更新がありません",
  "Recent updates couldn’t load, so this is Roblox’s normal list.": "最近の更新を読み込めなかったため、Robloxの通常のリストを表示しています。",
  "Recently Updated Sort": "最近の更新順",
- "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "マーケットプレイスの並べ替えメニューに最近の更新順を追加します。限定化、再販売、販売開始となったRobloxのアイテムを、内容と時期つきで新しい順に表示します。"
+ "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "マーケットプレイスの並べ替えメニューに最近の更新順を追加します。限定化、再販売、販売開始となったRobloxのアイテムを、内容と時期つきで新しい順に表示します。",
+ "Skip people with over": "広告がこの数を超える人をスキップ",
+ "Skips anyone with more trade ads than this on routility.io. Ads posted with Discord aren’t counted.": "routility.io のトレード広告がこの数より多い人をスキップします。Discord で投稿された広告は数えません。",
+ "ads": "件",
+ "{n} trade ads, over your limit": {"other": "トレード広告が{n}件で、上限を超えています"},
+ "{n} were skipped for having too many trade ads.": {"other": "トレード広告が多すぎるため、{n}人をスキップしました。"}
 }

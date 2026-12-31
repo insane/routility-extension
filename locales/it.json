@@ -4643,5 +4643,10 @@
  "No recent updates here": "Nessun aggiornamento recente qui",
  "Recent updates couldn’t load, so this is Roblox’s normal list.": "Impossibile caricare gli aggiornamenti recenti, quindi questo è l’elenco normale di Roblox.",
  "Recently Updated Sort": "Ordina per aggiornamento recente",
- "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "Una scelta per aggiornamento recente nel menu di ordinamento del Marketplace. Mostra gli oggetti Roblox diventati limitati, tornati in vendita o messi in vendita, dal più recente, con cosa è successo e quando."
+ "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "Una scelta per aggiornamento recente nel menu di ordinamento del Marketplace. Mostra gli oggetti Roblox diventati limitati, tornati in vendita o messi in vendita, dal più recente, con cosa è successo e quando.",
+ "Skip people with over": "Salta chi ha più di",
+ "Skips anyone with more trade ads than this on routility.io. Ads posted with Discord aren’t counted.": "Salta chi ha più annunci di scambio di così su routility.io. Gli annunci pubblicati con Discord non contano.",
+ "ads": "annunci",
+ "{n} trade ads, over your limit": {"one": "{n} annuncio di scambio, oltre il tuo limite", "other": "{n} annunci di scambio, oltre il tuo limite"},
+ "{n} were skipped for having too many trade ads.": {"one": "{n} persona saltata perché ha troppi annunci di scambio.", "other": "{n} persone saltate perché hanno troppi annunci di scambio."}
 }

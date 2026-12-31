@@ -4642,5 +4642,10 @@
  "No recent updates here": "Burada yeni güncelleme yok",
  "Recent updates couldn’t load, so this is Roblox’s normal list.": "Son güncellemeler yüklenemedi, bu yüzden Roblox’un normal listesi gösteriliyor.",
  "Recently Updated Sort": "Son Güncellenenler Sıralaması",
- "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "Marketplace sıralama menüsünde son güncellenenler seçeneği. Limited olan, yeniden satışa çıkan veya satışa sunulan Roblox eşyalarını en yeniden başlayarak, ne olduğunu ve ne zaman olduğunu belirterek gösterir."
+ "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "Marketplace sıralama menüsünde son güncellenenler seçeneği. Limited olan, yeniden satışa çıkan veya satışa sunulan Roblox eşyalarını en yeniden başlayarak, ne olduğunu ve ne zaman olduğunu belirterek gösterir.",
+ "Skip people with over": "Şundan fazlası olanları atla:",
+ "Skips anyone with more trade ads than this on routility.io. Ads posted with Discord aren’t counted.": "routility.io’da bundan fazla takas ilanı olan herkesi atlar. Discord ile paylaşılan ilanlar sayılmaz.",
+ "ads": "ilan",
+ "{n} trade ads, over your limit": {"one": "{n} takas ilanı, sınırının üstünde", "other": "{n} takas ilanı, sınırının üstünde"},
+ "{n} were skipped for having too many trade ads.": {"one": "{n} kişi çok fazla takas ilanı olduğu için atlandı.", "other": "{n} kişi çok fazla takas ilanı olduğu için atlandı."}
 }

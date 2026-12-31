@@ -4481,5 +4481,10 @@
  "No recent updates here": "최근 업데이트가 없어요",
  "Recent updates couldn’t load, so this is Roblox’s normal list.": "최근 업데이트를 불러오지 못해서 Roblox의 기본 목록을 보여드려요.",
  "Recently Updated Sort": "최근 업데이트순 정렬",
- "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "마켓플레이스 정렬 메뉴에 최근 업데이트순을 추가해요. 한정판이 되었거나 다시 판매되거나 판매를 시작한 Roblox 아이템을 무슨 일이 언제 있었는지와 함께 최신순으로 보여줘요."
+ "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "마켓플레이스 정렬 메뉴에 최근 업데이트순을 추가해요. 한정판이 되었거나 다시 판매되거나 판매를 시작한 Roblox 아이템을 무슨 일이 언제 있었는지와 함께 최신순으로 보여줘요.",
+ "Skip people with over": "광고가 이보다 많으면 건너뛰기",
+ "Skips anyone with more trade ads than this on routility.io. Ads posted with Discord aren’t counted.": "routility.io에 올린 거래 광고가 이보다 많은 사람을 건너뜁니다. Discord로 올린 광고는 세지 않습니다.",
+ "ads": "개",
+ "{n} trade ads, over your limit": {"other": "거래 광고 {n}개, 설정한 한도 초과"},
+ "{n} were skipped for having too many trade ads.": {"other": "거래 광고가 너무 많아 {n}명을 건너뛰었습니다."}
 }

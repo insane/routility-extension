@@ -1554,6 +1554,13 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
 
+  if (msg.type === 'playerAdCount') {
+    const id = String(msg.id || '');
+    if (!/^\d{1,20}$/.test(id)) { sendResponse(null); return; }
+    getJson(`https://routility.io/web/player-ads/${id}?page=0`).then(d => sendResponse(d && Number.isInteger(d.total) && d.total >= 0 ? { total: d.total } : null), () => sendResponse(null));
+    return true;
+  }
+
   if (msg.type === 'searchPlayers') {
     const q = String(msg.query || '').trim().slice(0, 50);
     if (q.length < 3) { sendResponse([]); return; }

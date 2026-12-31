@@ -1549,7 +1549,7 @@
   }
 
   function buildMass() {
-    const st = { setups: [], cancel: 0, runAt: 0, off: [], look: [], source: 'owners', active: '7', max: 25, skip: { pending: true, recent: true, blocked: true, traded: false, friends: false, fresh: false }, mine: null, job: null, meta: null, allow: null, today: null, rangeFrom: '', rangeTo: '', rangeCount: '', owned: [2, OWNED.length - 1], adds: { demand: 'any', never: { projected: true }, count: 'any' }, review: false, gap: '15', skipWorth: '', ownedCustom: false, backup: [], queue: [], ask: 0, fill: '' };
+    const st = { setups: [], cancel: 0, runAt: 0, off: [], look: [], source: 'owners', active: '7', max: 25, skip: { pending: true, recent: true, blocked: true, traded: false, friends: false, fresh: false }, mine: null, job: null, meta: null, allow: null, today: null, rangeFrom: '', rangeTo: '', rangeCount: '', owned: [2, OWNED.length - 1], adds: { demand: 'any', never: { projected: true }, count: 'any' }, review: false, gap: '15', skipWorth: '', skipAds: '', ownedCustom: false, backup: [], queue: [], ask: 0, fill: '' };
     try {
       const saved = JSON.parse(localStorage.getItem(ADDS_KEY) || 'null');
       if (saved && typeof saved === 'object') {
@@ -1560,10 +1560,11 @@
         st.review = saved.review === true;
         if (MASS_GAPS.some(([k]) => k === String(saved.gap))) st.gap = String(saved.gap);
         if (typeof saved.skipWorth === 'string') st.skipWorth = saved.skipWorth.slice(0, 14);
+        if (/^\d{1,6}$/.test(String(saved.skipAds ?? ''))) st.skipAds = String(saved.skipAds);
         if (saved.fill === 'pct') st.fill = 'pct';
       }
     } catch {}
-    const saveAdds = () => { try { localStorage.setItem(ADDS_KEY, JSON.stringify({ demand: st.adds.demand, never: st.adds.never, count: st.adds.count, review: st.review, gap: st.gap, skipWorth: st.skipWorth, fill: st.fill })); } catch {} };
+    const saveAdds = () => { try { localStorage.setItem(ADDS_KEY, JSON.stringify({ demand: st.adds.demand, never: st.adds.never, count: st.adds.count, review: st.review, gap: st.gap, skipWorth: st.skipWorth, skipAds: st.skipAds, fill: st.fill })); } catch {} };
     const addOk = (it) => {
       if (!it) return false;
       const a = st.adds;
@@ -2174,7 +2175,18 @@
       });
       const worthField = field(lt('Skip people worth over'), worth);
       worthField.dataset.rtTip = lt('Skips anyone whose inventory is worth more than this Value on routility.io. People with a private inventory are still sent to.');
-      line2.append(worthField, field(lt('Shuffle picks'), shuffleMenu));
+      const most = finput(lt('Any number'), { inputmode: 'numeric', max: 6 });
+      most.classList.add('routility-mass-range-val');
+      most.input.value = st.skipAds;
+      most.appendChild(el('span', 'text-body-medium content-muted routility-mass-pct-sign', lt('ads')));
+      most.input.addEventListener('input', () => {
+        most.input.value = most.input.value.replace(/\D/g, '');
+        st.skipAds = most.input.value;
+        saveAdds();
+      });
+      const mostField = field(lt('Skip people with over'), most);
+      mostField.dataset.rtTip = lt('Skips anyone with more trade ads than this on routility.io. Ads posted with Discord aren’t counted.');
+      line2.append(worthField, mostField, field(lt('Shuffle picks'), shuffleMenu));
       line2.append(field(lt('Before sending'), choose([{ value: 'send', label: lt('Send right away') }, { value: 'review', label: lt('Let me review each trade') }], st.review ? 'review' : 'send', (v) => { st.review = v === 'review'; saveAdds(); paintOpts(); })));
       const gap = field(lt('Time between trades'), choose(MASS_GAPS.map(([k, label]) => ({ value: k, label: lt(label) })), st.gap, (v) => { st.gap = v; saveAdds(); paintOpts(); }));
       gap.dataset.rtTip = lt('Sending slower makes Roblox less likely to flag your account for automated activity.');
@@ -2801,6 +2813,7 @@
         review: st.review,
         gap: st.gap,
         skipWorth: st.skipWorth,
+        skipAds: st.skipAds,
         fill: st.fill,
         pct: sides.look.pct.input.value,
       };
@@ -2874,6 +2887,7 @@
       st.review = x.review === true;
       if (MASS_GAPS.some(([k]) => k === String(x.gap))) st.gap = String(x.gap);
       st.skipWorth = typeof x.skipWorth === 'string' ? x.skipWorth.slice(0, 14) : '';
+      st.skipAds = /^\d{1,6}$/.test(String(x.skipAds ?? '')) ? String(x.skipAds) : '';
       saveAdds();
       rFrom.input.value = st.rangeFrom;
       rTo.input.value = st.rangeTo;
@@ -3301,6 +3315,17 @@
       return { stop: lt('Your privacy settings stop you from sending trades. Set Who can trade with me to Everyone in Roblox settings, then start again.') };
     }
 
+    const adCounts = new Map();
+
+    async function adCount(id) {
+      const old = adCounts.get(id);
+      if (old && Date.now() - old.at < 600000) return old.total;
+      const d = await request({ type: 'playerAdCount', id }, x => x !== undefined);
+      if (!d || !Number.isInteger(d.total)) return null;
+      adCounts.set(id, { at: Date.now(), total: d.total });
+      return d.total;
+    }
+
     async function tryOne(c, job, done) {
       const halt = () => {
         done('skipped', lt('Stopped'));
@@ -3343,6 +3368,15 @@
         if (found.status === 'missing' && found.assetId) rememberBlocked(c.id + ':' + found.assetId);
         const name = found.assetId ? itemInfo(found.assetId).name : '';
         return done('skipped', found.status === 'norange' ? (st.fill === 'pct' ? lt('Nothing of theirs adds up to your Upgrade %') : lt('Nothing of theirs fits the range')) : found.status === 'held' ? lt('{item} is on hold', { item: name }) : found.status === 'missing' ? lt('Doesn’t have {item} anymore', { item: name }) : found.status === 'private' ? lt('Their inventory is private') : lt('Couldn’t load their items'));
+      }
+      if (st.skipAds !== '') {
+        const ads = await adCount(c.id);
+        if (job.stop) return halt();
+        if (ads !== null && ads > Number(st.skipAds)) {
+          job.skipped++;
+          job.tooMany++;
+          return done('skipped', ltn(ads, '{n} trade ad, over your limit', '{n} trade ads, over your limit', { n: formatNumber(ads) }));
+        }
       }
       const asks = found.extra.map(x => x.name).join(', ');
       if (st.review && !job.dry) {
@@ -3430,7 +3464,7 @@
     }
 
     async function run(dry, resume, gone) {
-      const job = { stop: false, sent: resume ? resume.sent : 0, skipped: resume ? resume.skipped : 0, dry: !!dry, done: new Set(resume ? resume.done : []) };
+      const job = { stop: false, sent: resume ? resume.sent : 0, skipped: resume ? resume.skipped : 0, tooMany: resume ? resume.tooMany || 0 : 0, dry: !!dry, done: new Set(resume ? resume.done : []) };
       const startSent = job.sent;
       st.resume = null;
       st.job = job;
@@ -3444,7 +3478,7 @@
         job.reason = alert ? text : '';
         job.halt = !!halt;
         st.job = null;
-        if (again && !dry) st.resume = { done: [...job.done], sent: job.sent, skipped: job.skipped, sig: runSig() };
+        if (again && !dry) st.resume = { done: [...job.done], sent: job.sent, skipped: job.skipped, tooMany: job.tooMany, sig: runSig() };
         window.removeEventListener('beforeunload', guard);
         statusText = '';
         status.textContent = text;
@@ -3515,9 +3549,10 @@
         } else await wait(600);
         job.posted = false;
       }
-      const summary = dry
+      const summary = (dry
         ? ltn(job.sent, 'Test run: {sent} person would get this trade, {skipped} skipped. Nothing was sent.', 'Test run: {sent} people would get this trade, {skipped} skipped. Nothing was sent.', { sent: formatNumber(job.sent), skipped: formatNumber(job.skipped) })
-        : ltn(job.sent, 'Sent {sent} trade, skipped {skipped}.', 'Sent {sent} trades, skipped {skipped}.', { sent: formatNumber(job.sent), skipped: formatNumber(job.skipped) });
+        : ltn(job.sent, 'Sent {sent} trade, skipped {skipped}.', 'Sent {sent} trades, skipped {skipped}.', { sent: formatNumber(job.sent), skipped: formatNumber(job.skipped) }))
+        + (job.tooMany ? ' ' + ltn(job.tooMany, '{n} was skipped for having too many trade ads.', '{n} were skipped for having too many trade ads.', { n: formatNumber(job.tooMany) }) : '');
       if (stopText) return finish(stopText + ' ' + summary, true, true, !stopOffer);
       if (job.stop) return finish(lt('Stopped.') + ' ' + summary, false, job.sent < job.cap);
       if (!seen) return finish(st.source === 'owners' ? lt('Nobody who owns that was online in that time. Try a longer time or Trade Ads.') : lt('No trade ads offer that right now. Try Item Owners.'), true);

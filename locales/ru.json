@@ -4967,5 +4967,10 @@
  "No recent updates here": "Здесь нет недавних обновлений",
  "Recent updates couldn’t load, so this is Roblox’s normal list.": "Не удалось загрузить недавние обновления, поэтому это обычный список Roblox.",
  "Recently Updated Sort": "Сортировка по обновлению",
- "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "Вариант с недавними обновлениями в меню сортировки магазина. Показывает предметы Roblox, которые стали лимитированными, вернулись в продажу или поступили в неё, сначала новые, и что когда произошло."
+ "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "Вариант с недавними обновлениями в меню сортировки магазина. Показывает предметы Roblox, которые стали лимитированными, вернулись в продажу или поступили в неё, сначала новые, и что когда произошло.",
+ "Skip people with over": "Пропускать, если больше",
+ "Skips anyone with more trade ads than this on routility.io. Ads posted with Discord aren’t counted.": "Пропускает всех, у кого на routility.io больше объявлений об обмене. Объявления, размещённые через Discord, не считаются.",
+ "ads": "объявлений",
+ "{n} trade ads, over your limit": {"one": "{n} объявление об обмене, больше вашего лимита", "few": "{n} объявления об обмене, больше вашего лимита", "many": "{n} объявлений об обмене, больше вашего лимита", "other": "{n} объявления об обмене, больше вашего лимита"},
+ "{n} were skipped for having too many trade ads.": {"one": "Пропущен {n} человек: слишком много объявлений об обмене.", "few": "Пропущено {n} человека: слишком много объявлений об обмене.", "many": "Пропущено {n} человек: слишком много объявлений об обмене.", "other": "Пропущено {n} человека: слишком много объявлений об обмене."}
 }

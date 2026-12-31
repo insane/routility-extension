@@ -4481,5 +4481,10 @@
  "No recent updates here": "Tidak ada pembaruan terbaru di sini",
  "Recent updates couldn’t load, so this is Roblox’s normal list.": "Pembaruan terbaru tidak bisa dimuat, jadi ini daftar biasa dari Roblox.",
  "Recently Updated Sort": "Urutan Baru Diperbarui",
- "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "Pilihan baru diperbarui di menu urutan Marketplace. Menampilkan item Roblox yang menjadi limited, dijual lagi, atau mulai dijual, dari yang terbaru, beserta apa yang terjadi dan kapan."
+ "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "Pilihan baru diperbarui di menu urutan Marketplace. Menampilkan item Roblox yang menjadi limited, dijual lagi, atau mulai dijual, dari yang terbaru, beserta apa yang terjadi dan kapan.",
+ "Skip people with over": "Lewati orang dengan lebih dari",
+ "Skips anyone with more trade ads than this on routility.io. Ads posted with Discord aren’t counted.": "Melewati siapa pun yang punya iklan perdagangan lebih banyak dari ini di routility.io. Iklan yang diposting lewat Discord tidak dihitung.",
+ "ads": "iklan",
+ "{n} trade ads, over your limit": {"other": "{n} iklan perdagangan, melebihi batasmu"},
+ "{n} were skipped for having too many trade ads.": {"other": "{n} orang dilewati karena punya terlalu banyak iklan perdagangan."}
 }

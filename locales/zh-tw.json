@@ -4481,5 +4481,10 @@
  "No recent updates here": "這裡沒有最近更新",
  "Recent updates couldn’t load, so this is Roblox’s normal list.": "無法載入最近更新，現在顯示的是 Roblox 的一般清單。",
  "Recently Updated Sort": "最近更新排序",
- "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "在商店排序選單中加入最近更新選項。由新到舊顯示變為限量、重新上架或剛上架的 Roblox 道具，並註明發生了什麼事以及時間。"
+ "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "在商店排序選單中加入最近更新選項。由新到舊顯示變為限量、重新上架或剛上架的 Roblox 道具，並註明發生了什麼事以及時間。",
+ "Skip people with over": "略過廣告數超過此值的人",
+ "Skips anyone with more trade ads than this on routility.io. Ads posted with Discord aren’t counted.": "略過在 routility.io 上交易廣告數超過此值的人。透過 Discord 發布的廣告不計算在內。",
+ "ads": "則廣告",
+ "{n} trade ads, over your limit": {"other": "有 {n} 則交易廣告，超過你的上限"},
+ "{n} were skipped for having too many trade ads.": {"other": "有 {n} 人因交易廣告過多而被略過。"}
 }

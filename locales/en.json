@@ -4643,5 +4643,10 @@
  "No recent updates here": "No recent updates here",
  "Recent updates couldn’t load, so this is Roblox’s normal list.": "Recent updates couldn’t load, so this is Roblox’s normal list.",
  "Recently Updated Sort": "Recently Updated Sort",
- "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when."
+ "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.": "A Recently Updated choice in the Marketplace sort menu. It shows Roblox items that went limited, came back on sale or went on sale, newest first, with what happened and when.",
+ "Skip people with over": "Skip people with over",
+ "Skips anyone with more trade ads than this on routility.io. Ads posted with Discord aren’t counted.": "Skips anyone with more trade ads than this on routility.io. Ads posted with Discord aren’t counted.",
+ "ads": "ads",
+ "{n} trade ads, over your limit": {"one": "{n} trade ad, over your limit", "other": "{n} trade ads, over your limit"},
+ "{n} were skipped for having too many trade ads.": {"one": "{n} was skipped for having too many trade ads.", "other": "{n} were skipped for having too many trade ads."}
 }
