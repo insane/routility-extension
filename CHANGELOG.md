@@ -7,6 +7,23 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.9.4 (January 1, 2027)
+
+Home and Charts do less work, and two layout bugs on profiles and inventories are fixed.
+
+**Improved**
+
+```diff
++ Home and Charts: Play and menu buttons are added when you point at a game instead of to every game at once, so the pages carry less
+```
+
+**Fixed**
+
+```diff
+- Profiles: Mutual Communities and Place Visits no longer overlap the buttons when someone is in a game
+- Inventories: an empty Limiteds tab shows one message instead of two
+```
+
 ## 1.9.3 (December 31, 2026)
 
 Trade in the old 2017 look, block servers you don’t want back, and skip people with lots of trade ads.

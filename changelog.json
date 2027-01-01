@@ -7,6 +7,25 @@
   },
   "releases": [
     {
+      "version": "1.9.4",
+      "date": "2027-01-01",
+      "summary": "Home and Charts do less work, and two layout bugs on profiles and inventories are fixed.",
+      "changes": [
+        {
+          "type": "improved",
+          "text": "Home and Charts: Play and menu buttons are added when you point at a game instead of to every game at once, so the pages carry less"
+        },
+        {
+          "type": "fixed",
+          "text": "Profiles: Mutual Communities and Place Visits no longer overlap the buttons when someone is in a game"
+        },
+        {
+          "type": "fixed",
+          "text": "Inventories: an empty Limiteds tab shows one message instead of two"
+        }
+      ]
+    },
+    {
       "version": "1.9.3",
       "date": "2026-12-31",
       "summary": "Trade in the old 2017 look, block servers you don’t want back, and skip people with lots of trade ads.",
