@@ -129,6 +129,7 @@
       note = el('p', 'text-body-medium content-muted routility-injected routility-inv-lim-note');
       grid.after(note, list, holder);
     }
+    note.classList.remove('section-content-off');
     const id = userId();
     if (!data || data.id !== id) {
       note.textContent = lt('Loading limiteds…');
@@ -137,6 +138,7 @@
     }
     const d = await load(id);
     if (!active || userId() !== id) return;
+    note.classList.toggle('section-content-off', d.status === 'private' || !d.items.length);
     if (d.status === 'private') { note.textContent = lt('This inventory is private.'); return; }
     if (!d.items.length) {
       note.textContent = d.status === 'ok' ? lt('No limiteds yet.') : lt('Couldn’t load limiteds. Try again.');
