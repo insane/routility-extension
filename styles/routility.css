@@ -17170,6 +17170,15 @@ html:not(.routility-counters-blue) .add-friends-icon-container .foundation-web-s
   max-width: 100% !important;
 }
 
+.user-profile-header:has(.routility-visits-chip, .routility-groups-chip, .routility-mutual-chip) > .user-profile-header-info:has(.currently-playing-card) {
+  margin-bottom: 10px;
+}
+
+.user-profile-header:has(.routility-visits-chip, .routility-groups-chip, .routility-mutual-chip) > .user-profile-header-info:has(.currently-playing-card) .buttons-show-on-desktop {
+  top: 21px;
+  gap: 8px;
+}
+
 
 .routility-trade-allowance {
   display: flex;
