@@ -96,7 +96,10 @@
     });
     thumb.addEventListener('pointerup', endDrag);
     thumb.addEventListener('pointercancel', endDrag);
-    resizes = new ResizeObserver(schedule);
+    resizes = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      update();
+    });
   }
 
   function setOn(next) {

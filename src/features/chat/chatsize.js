@@ -30,9 +30,14 @@
     return { w: Math.round(Math.min(maxW, Math.max(WIN.w, w))), h: Math.round(Math.min(maxH, Math.max(WIN.h, h))) };
   }
 
-  function winEl() {
+  function winNode() {
     const w = document.querySelector(':is(#chat-container, .react-chat-root) .react-chat-window');
-    return w && !w.classList.contains('react-chat-window-single-pane') && !w.classList.contains('react-chat-window-expanded') && w.getBoundingClientRect().width > 0 ? w : null;
+    return w && !w.classList.contains('react-chat-window-single-pane') && !w.classList.contains('react-chat-window-expanded') ? w : null;
+  }
+
+  function winEl() {
+    const w = winNode();
+    return w && w.getBoundingClientRect().width > 0 ? w : null;
   }
 
   function css() {
@@ -56,17 +61,36 @@
 `;
   }
 
-  function shells() {
-    return [...document.querySelectorAll(':is(#chat-container, .react-chat-root) .react-chat-dialog-shell')].filter(s => (s.classList.contains('height-[360px]') || (s.classList.contains('routility-bot-shell') && !s.classList.contains('routility-bot-collapsed') && !s.classList.contains('routility-bot-pane'))) && s.getBoundingClientRect().width > 0);
+  function shellNodes() {
+    return [...document.querySelectorAll(':is(#chat-container, .react-chat-root) .react-chat-dialog-shell')].filter(s => (s.classList.contains('height-[360px]') || (s.classList.contains('routility-bot-shell') && !s.classList.contains('routility-bot-collapsed') && !s.classList.contains('routility-bot-pane'))));
   }
+
+  const shells = () => shellNodes().filter(s => s.getBoundingClientRect().width > 0);
+
+  let measuring = false;
+  let again = false;
 
   function place() {
     queued = false;
     if (!layer) return;
-    const win = on && winEl();
-    const list = on ? (win ? [win] : []).concat(shells()) : [];
+    if (measuring) { again = true; return; }
+    const win = on && winNode();
+    const els = on ? (win ? [win] : []).concat(shellNodes()) : [];
+    if (!els.length) { draw([], null); return; }
+    measuring = true;
+    const io = new IntersectionObserver((entries) => {
+      io.disconnect();
+      measuring = false;
+      const rects = new Map(entries.map(e => [e.target, e.boundingClientRect]));
+      draw(els.filter(s => rects.get(s)?.width > 0).map(s => [s, rects.get(s)]), win);
+      if (again) { again = false; schedule(); }
+    });
+    els.forEach(s => io.observe(s));
+  }
+
+  function draw(list, win) {
     while (layer.children.length > list.length) layer.lastChild.remove();
-    list.forEach((s, i) => {
+    list.forEach(([s, r], i) => {
       let g = layer.children[i];
       if (!g) {
         g = document.createElement('div');
@@ -78,7 +102,6 @@
         layer.appendChild(g);
       }
       g.dataset.kind = s === win ? 'win' : 'shell';
-      const r = s.getBoundingClientRect();
       g.style.left = r.left - 4 + 'px';
       g.style.top = r.top - 4 + 'px';
     });

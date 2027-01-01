@@ -7,7 +7,6 @@
   const HIDDEN_NAMES = 'routilityHiddenNames';
   let hiddenNames = {};
   const TILE = 'li.game-card, li.hover-game-tile, li.game-tile';
-  const TILE_TODO = 'li.game-card:not([data-rt-tile]), li.hover-game-tile:not([data-rt-tile]), li.game-tile:not([data-rt-tile])';
   let settings = {};
   let hidden = [];
   let page = null;
@@ -181,66 +180,70 @@
     return /^(Continue|Favorites|Friends Playing)$/i.test(title);
   }
 
-  function addHideButtons(root) {
-    document.querySelectorAll('li > .routility-tile-more').forEach(btn => { if (personalRow(btn.parentElement)) btn.remove(); });
-    if (settings.notInterested === false) return;
-    const added = [];
-    for (const li of root.querySelectorAll(TILE_TODO)) {
-      if (li.matches('.hover-game-tile') || li.querySelector(':scope > .routility-tile-more') || li.closest('#routility-friends-playing')) {
-        li.dataset.rtTile = '1';
-        continue;
-      }
-      const section = li.closest('.game-sort-carousel-wrapper, .games-list-container');
-      const titled = !section || !!section.querySelector('.home-sort-header-container [data-testid="text-icon-row-text"]');
-      if (personalRow(li)) {
-        if (titled) li.dataset.rtTile = '1';
-        continue;
-      }
-      const id = universeOf(li);
-      if (!id) continue;
-      li.dataset.rtTile = '1';
-      const btn = el('button', 'foundation-web-icon-button relative clip group/interactable focus-visible:outline-focus disabled:outline-none cursor-pointer flex items-center justify-center padding-none stroke-none select-none size-800 radius-circle bg-over-media-0 routility-injected routility-tile-more');
-      btn.type = 'button';
-      btn.setAttribute('aria-label', lt('Open Tile Menu'));
-      btn.setAttribute('aria-haspopup', 'dialog');
-      btn.setAttribute('aria-expanded', 'false');
-      btn.dataset.state = 'closed';
-      const layer = el('div', LAYER);
-      layer.setAttribute('aria-hidden', 'true');
-      btn.appendChild(layer);
-      btn.appendChild(el('span', 'icon icon-filled-three-dots-horizontal size-500 content-emphasis'));
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        openTileMenu(btn, li, id);
-      });
-      li.appendChild(btn);
-      added.push([li, btn]);
-    }
-    const pads = added.map(([li]) => parseFloat(getComputedStyle(li).paddingRight) || 0);
-    added.forEach(([, btn], i) => { if (pads[i]) btn.style.right = pads[i] + 6 + 'px'; });
+  function addMenuButton(li) {
+    const old = li.querySelector(':scope > .routility-tile-more');
+    const id = universeOf(li);
+    const fits = settings.notInterested !== false && id && !li.matches('.hover-game-tile') && !li.closest('#routility-friends-playing') && !personalRow(li);
+    if (old && fits && old.dataset.game === String(id)) return;
+    old?.remove();
+    if (!fits) return;
+    const btn = el('button', 'foundation-web-icon-button relative clip group/interactable focus-visible:outline-focus disabled:outline-none cursor-pointer flex items-center justify-center padding-none stroke-none select-none size-800 radius-circle bg-over-media-0 routility-injected routility-tile-more');
+    btn.type = 'button';
+    btn.dataset.game = String(id);
+    btn.setAttribute('aria-label', lt('Open Tile Menu'));
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.dataset.state = 'closed';
+    const layer = el('div', LAYER);
+    layer.setAttribute('aria-hidden', 'true');
+    btn.appendChild(layer);
+    btn.appendChild(el('span', 'icon icon-filled-three-dots-horizontal size-500 content-emphasis'));
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openTileMenu(btn, li, id);
+    });
+    anchor(li);
+    const pad = parseFloat(getComputedStyle(li).paddingRight) || 0;
+    if (pad) btn.style.right = pad + 6 + 'px';
+    li.appendChild(btn);
   }
+
+  function anchor(n) {
+    if (getComputedStyle(n).position === 'static') n.style.position = 'relative';
+  }
+
+  function dressTile(e) {
+    if (!page) return;
+    const li = e.target.closest?.(TILE);
+    if (!li) return;
+    addMenuButton(li);
+    addPlayButton(li);
+  }
+  document.addEventListener('mouseover', dressTile, { capture: true, passive: true });
+  document.addEventListener('focusin', dressTile, true);
 
   function placeOf(li) {
     const m = (li.querySelector('a.game-card-link')?.getAttribute('href') || '').match(/\/games\/(\d+)/);
     return m ? Number(m[1]) : 0;
   }
 
-  function addPlayButtons(root) {
-    if (settings.homeQuickPlay === false) {
-      document.querySelectorAll('.routility-tile-play').forEach(b => b.remove());
-      return;
-    }
-    for (const thumb of root.querySelectorAll(':is(li.game-card, li.hover-game-tile, li.game-tile) :is(.game-card-thumb-container, .featured-game-icon-container)')) {
-      if (thumb.querySelector(':scope > .routility-tile-play')) continue;
-      const placeId = placeOf(thumb.closest('li'));
-      if (placeId) thumb.appendChild(playButton(placeId));
-    }
+  function addPlayButton(li) {
+    const thumb = li.querySelector('.game-card-thumb-container, .featured-game-icon-container');
+    if (!thumb) return;
+    const old = thumb.querySelector(':scope > .routility-tile-play');
+    const placeId = settings.homeQuickPlay === false ? 0 : placeOf(li);
+    if (old && placeId && old.dataset.place === String(placeId)) return;
+    old?.remove();
+    if (!placeId) return;
+    anchor(thumb);
+    thumb.appendChild(playButton(placeId));
   }
 
   function playButton(placeId) {
     const b = el('button', 'routility-injected routility-tile-play');
     b.type = 'button';
+    b.dataset.place = String(placeId);
     b.setAttribute('aria-label', lt('Play'));
     b.appendChild(el('span', 'routility-search-play-icon'));
     const stop = (e) => { e.preventDefault(); e.stopPropagation(); };
@@ -912,6 +915,9 @@
       if (!list || items.some(li => li.parentElement !== list)) return;
       const rank = items.map((li, i) => ({ li, i, t: last.get(links[i].id) || 0 }));
       const sorted = [...rank].sort((a, b) => (b.t - a.t) || (a.i - b.i));
+      if (sorted.every((x, n) => x.li.style.order === String(n))) return;
+      const inPlace = [...list.children].filter(n => items.includes(n));
+      if (items.every(li => !li.style.order) && sorted.every((x, n) => inPlace[n] === x.li)) return;
       const flex = /flex|grid/.test(getComputedStyle(list).display);
       if (flex) {
         sorted.forEach((x, n) => { if (x.li.style.order !== String(n)) x.li.style.order = String(n); });
@@ -2112,8 +2118,6 @@
     const tick = () => {
       queued = false;
       if (p !== page) return;
-      addHideButtons(document);
-      addPlayButtons(document);
       p.friends?.();
       p.place?.();
       p.placeRU?.();

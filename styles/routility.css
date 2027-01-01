@@ -4118,10 +4118,6 @@ html.routility-font-system body *:not([class*="icon"]):not(icon):not(input[type=
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
 }
 
-li:has(> .routility-tile-more) {
-  position: relative;
-}
-
 .routility-tile-more {
   position: absolute !important;
   top: 6px;
@@ -4151,7 +4147,7 @@ li:hover > .routility-tile-more,
   position: fixed;
 }
 
-:is(.game-card-thumb-container, .featured-game-icon-container, .routility-pt-icon):has(> .routility-tile-play) {
+.routility-pt-icon {
   position: relative;
 }
 
@@ -9573,8 +9569,7 @@ html.routility-ads-page:not(.routility-ads-ready) #content::after {
   z-index: 2;
 }
 
-:is(#chat-container, .react-chat-root) :is(.react-chat-window, .react-chat-window-conversation-pane) > :not(.routility-bot-shell):not(.react-chat-window-controls):has(~ .routility-bot-shell.routility-bot-pane),
-:is(#chat-container, .react-chat-root) :is(.react-chat-window, .react-chat-window-conversation-pane) > .routility-bot-shell.routility-bot-pane ~ :not(.react-chat-window-controls) {
+:is(#chat-container, .react-chat-root) :is(.react-chat-window, .react-chat-window-conversation-pane):has(> .routility-bot-shell.routility-bot-pane) > :not(.routility-bot-shell):not(.react-chat-window-controls) {
   visibility: hidden;
 }
 

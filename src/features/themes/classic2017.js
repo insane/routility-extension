@@ -405,12 +405,8 @@
     }
   }
 
-  let searchAt = 0;
   function run() {
-    if (!searchLeft || Date.now() - searchAt > 1000) {
-      searchAt = Date.now();
-      placeSearch();
-    }
+    if (!on || document.activeElement?.id === 'navbar-search-input') placeSearch();
     label();
     plusLabel();
     shopLabel();
