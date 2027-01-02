@@ -219,7 +219,10 @@
     return { box, load };
   }
 
+  let on = false;
+
   function place() {
+    if (!on) return;
     const input = document.getElementById('desired-username-text-box');
     const field = input && input.closest('[data-testid="text-input-wrapper"]');
     if (!field || field.parentElement.querySelector('.routility-ni')) return;
@@ -229,9 +232,22 @@
     load();
   }
 
-  chrome.storage.local.get('routilitySettings', (st) => {
-    if ((st.routilitySettings || {}).usernameIdeas === false) return;
-    new MutationObserver(onFrame(place)).observe(document.documentElement, { childList: true, subtree: true });
-    place();
+  const watch = new MutationObserver(onFrame(place));
+
+  function setOn(next) {
+    if (on === next) return;
+    on = next;
+    if (on) {
+      watch.observe(document.documentElement, { childList: true, subtree: true });
+      place();
+    } else {
+      watch.disconnect();
+      document.querySelector('.routility-ni')?.remove();
+    }
+  }
+
+  chrome.storage.local.get('routilitySettings', (st) => setOn((st.routilitySettings || {}).usernameIdeas !== false));
+  chrome.storage.onChanged.addListener((ch, area) => {
+    if (area === 'local' && ch.routilitySettings) setOn((ch.routilitySettings.newValue || {}).usernameIdeas !== false);
   });
 })();
