@@ -6067,9 +6067,11 @@ html.routility-greeting-on .container-header > .routility-home-greeting + h1 {
   font-size: 40px;
   font-weight: 700;
   line-height: 48px;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .rt-m-greet-avatar {
@@ -17582,7 +17584,8 @@ html.routility-with-foreign-filter .routility-av-filter-btn {
 .routility-tp-sk { display: inline-block; width: 90px; height: 12px; border-radius: 6px; }
 .routility-tp-sk-wide { display: inline-block; width: 55%; height: 14px; border-radius: 6px; }
 .routility-tp-up { color: var(--color-system-success, #39c582); }
-.routility-tp-down { color: var(--color-system-alert, #df281f); }
+.routility-tp-down { color: #c72d28; }
+.dark-theme .routility-tp-down { color: #ff7a75; }
 .routility-tp-net { display: inline-flex; align-items: center; font-weight: 700; white-space: nowrap; }
 .routility-tp-logo { width: 0.95em; height: 0.95em; margin: 0 0.2em 0 0.15em; }
 .routility-tp-empty { padding: 24px 4px; text-align: center; }
@@ -17632,13 +17635,14 @@ a.routility-tp-name:hover { text-decoration: underline; }
 .routility-tp-stat:hover { background: var(--color-shift-200, rgba(208, 217, 251, 0.08)); }
 .routility-tp-card .routility-tp-list { border: 0; border-radius: 0; border-top: 1px solid var(--color-stroke-muted, rgba(208, 217, 251, 0.08)); }
 .routility-tp-compact { grid-template-columns: minmax(120px, 180px) 1fr auto; padding: 10px 0; }
-.routility-tp-compact .routility-tp-whotext { flex-direction: row; align-items: baseline; gap: 10px; }
+.routility-tp-compact .routility-tp-whotext { flex-flow: row wrap; align-items: baseline; gap: 0 10px; }
+.routility-tp-compact .routility-tp-when { white-space: nowrap; }
 .routility-tp-compact .routility-tp-item { width: 34px; height: 34px; padding: 3px; }
 .routility-tp-extra { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: calc(8px * var(--routility-round, 1)); background: var(--color-shift-200, rgba(208, 217, 251, 0.08)); }
 .routility-tp-card { container-type: inline-size; }
 @container (max-width: 560px) {
   .routility-tp-compact { grid-template-columns: minmax(0, 110px) minmax(0, 1fr) auto; gap: 10px; }
-  .routility-tp-compact .routility-tp-whotext { flex-direction: column; align-items: flex-start; gap: 0; }
+  .routility-tp-compact .routility-tp-whotext { flex-flow: column; align-items: flex-start; gap: 0; }
   .routility-tp-compact .routility-tp-name { max-width: 100%; }
   .routility-tp-compact .routility-tp-swap { flex-wrap: nowrap; gap: 6px; }
   .routility-tp-compact .routility-tp-items { gap: 4px; flex-wrap: nowrap; }
