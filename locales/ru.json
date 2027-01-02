@@ -4337,7 +4337,7 @@
  "Avatar Shop": "Магазин аватаров",
  "Anyone": "Любой",
  "Skip people worth over": "Пропускать дороже",
- "Skips anyone whose inventory is worth more than this Value on routility.io. People with a private inventory are still sent to.": "Пропускает всех, чей инвентарь на routility.io стоит больше этой Ценности. Людям с закрытым инвентарём всё равно отправляет.",
+ "Skips anyone whose inventory is worth more than this Value on routility.io.": "Пропускает всех, чей инвентарь на routility.io стоит больше этой Ценности.",
  "Worth {value}, over your limit": "Стоит {value}, выше вашего лимита",
  "Check All Inbound": "Проверить все входящие",
  "Rank every inbound trade from best to worst for you": "Сортирует входящие обмены от лучшего к худшему для вас",

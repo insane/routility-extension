@@ -3863,7 +3863,7 @@
  "Avatar Shop": "アバターショップ",
  "Anyone": "だれでも",
  "Skip people worth over": "この価値以上の人を除外",
- "Skips anyone whose inventory is worth more than this Value on routility.io. People with a private inventory are still sent to.": "routility.io で在庫の価値がこの Value を超える人を除外します。在庫が非公開の人には送ります。",
+ "Skips anyone whose inventory is worth more than this Value on routility.io.": "routility.io で在庫の価値がこの Value を超える人を除外します。",
  "Worth {value}, over your limit": "価値 {value}、上限を超えています",
  "Check All Inbound": "受信トレードをすべてチェック",
  "Rank every inbound trade from best to worst for you": "受信トレードをあなたにとって良い順に並べます",

@@ -3863,7 +3863,7 @@
  "Avatar Shop": "ร้านค้าอวตาร",
  "Anyone": "ใครก็ได้",
  "Skip people worth over": "ข้ามคนที่มีมูลค่าเกิน",
- "Skips anyone whose inventory is worth more than this Value on routility.io. People with a private inventory are still sent to.": "ข้ามทุกคนที่คลังมีมูลค่าเกิน Value นี้บน routility.io คนที่ตั้งคลังเป็นส่วนตัวยังส่งให้ตามปกติ",
+ "Skips anyone whose inventory is worth more than this Value on routility.io.": "ข้ามทุกคนที่คลังมีมูลค่าเกิน Value นี้บน routility.io",
  "Worth {value}, over your limit": "มูลค่า {value} เกินขีดจำกัดของคุณ",
  "Check All Inbound": "ตรวจเทรดขาเข้าทั้งหมด",
  "Rank every inbound trade from best to worst for you": "เรียงเทรดขาเข้าทุกอันจากดีที่สุดไปแย่ที่สุดสำหรับคุณ",

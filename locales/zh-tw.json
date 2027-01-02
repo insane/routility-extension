@@ -3863,7 +3863,7 @@
  "Avatar Shop": "虛擬人偶商店",
  "Anyone": "任何人",
  "Skip people worth over": "略過價值超過",
- "Skips anyone whose inventory is worth more than this Value on routility.io. People with a private inventory are still sent to.": "略過在 routility.io 上物品欄價值超過此數值的人。物品欄私密的人仍會送出。",
+ "Skips anyone whose inventory is worth more than this Value on routility.io.": "略過在 routility.io 上物品欄價值超過此數值的人。",
  "Worth {value}, over your limit": "價值 {value}，超過你的上限",
  "Check All Inbound": "檢查所有收到的交易",
  "Rank every inbound trade from best to worst for you": "把每筆收到的交易依對你最有利到最不利排序",

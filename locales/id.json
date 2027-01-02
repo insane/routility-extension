@@ -3863,7 +3863,7 @@
  "Avatar Shop": "Toko Avatar",
  "Anyone": "Siapa saja",
  "Skip people worth over": "Lewati yang nilainya lebih dari",
- "Skips anyone whose inventory is worth more than this Value on routility.io. People with a private inventory are still sent to.": "Melewati siapa pun yang inventarisnya bernilai lebih dari Value ini di routility.io. Inventaris privat tetap dikirimi.",
+ "Skips anyone whose inventory is worth more than this Value on routility.io.": "Melewati siapa pun yang inventarisnya bernilai lebih dari Value ini di routility.io.",
  "Worth {value}, over your limit": "Bernilai {value}, melebihi batasmu",
  "Check All Inbound": "Cek Semua Masuk",
  "Rank every inbound trade from best to worst for you": "Urutkan setiap trade masuk dari yang terbaik ke terburuk untukmu",

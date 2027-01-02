@@ -4052,7 +4052,7 @@
  "Avatar Shop": "Avatar Shop",
  "Anyone": "Anyone",
  "Skip people worth over": "Skip people worth over",
- "Skips anyone whose inventory is worth more than this Value on routility.io. People with a private inventory are still sent to.": "Skips anyone whose inventory is worth more than this Value on routility.io. People with a private inventory are still sent to.",
+ "Skips anyone whose inventory is worth more than this Value on routility.io.": "Skips anyone whose inventory is worth more than this Value on routility.io.",
  "Worth {value}, over your limit": "Worth {value}, over your limit",
  "Check All Inbound": "Check All Inbound",
  "Rank every inbound trade from best to worst for you": "Rank every inbound trade from best to worst for you",

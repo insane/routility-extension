@@ -3863,7 +3863,7 @@
  "Avatar Shop": "Cửa hàng Avatar",
  "Anyone": "Bất kỳ ai",
  "Skip people worth over": "Bỏ qua người có giá trị trên",
- "Skips anyone whose inventory is worth more than this Value on routility.io. People with a private inventory are still sent to.": "Bỏ qua bất kỳ ai có kho đồ trị giá hơn Value này trên routility.io. Người có kho đồ riêng tư vẫn được gửi.",
+ "Skips anyone whose inventory is worth more than this Value on routility.io.": "Bỏ qua bất kỳ ai có kho đồ trị giá hơn Value này trên routility.io.",
  "Worth {value}, over your limit": "Trị giá {value}, vượt giới hạn của bạn",
  "Check All Inbound": "Kiểm tra tất cả giao dịch đến",
  "Rank every inbound trade from best to worst for you": "Xếp mọi giao dịch đến từ tốt nhất đến tệ nhất cho bạn",

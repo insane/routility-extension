@@ -4021,7 +4021,7 @@
  "Avatar Shop": "Avatar Mağazası",
  "Anyone": "Herkes",
  "Skip people worth over": "Şundan değerli olanları atla",
- "Skips anyone whose inventory is worth more than this Value on routility.io. People with a private inventory are still sent to.": "routility.io’da envanteri bu Değerden fazla olan herkesi atlar. Envanteri gizli olanlara yine gönderilir.",
+ "Skips anyone whose inventory is worth more than this Value on routility.io.": "routility.io’da envanteri bu Değerden fazla olan herkesi atlar.",
  "Worth {value}, over your limit": "Değeri {value}, limitinin üstünde",
  "Check All Inbound": "Gelenlerin Hepsini Kontrol Et",
  "Rank every inbound trade from best to worst for you": "Gelen her takası senin için en iyiden en kötüye sıralar",

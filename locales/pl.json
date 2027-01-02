@@ -4335,7 +4335,7 @@
  "Avatar Shop": "Sklep z awatarami",
  "Anyone": "Każdy",
  "Skip people worth over": "Pomiń osoby warte ponad",
- "Skips anyone whose inventory is worth more than this Value on routility.io. People with a private inventory are still sent to.": "Pomija każdego, czyj ekwipunek jest wart więcej niż ta Wartość na routility.io. Do osób z prywatnym ekwipunkiem i tak wysyła.",
+ "Skips anyone whose inventory is worth more than this Value on routility.io.": "Pomija każdego, czyj ekwipunek jest wart więcej niż ta Wartość na routility.io.",
  "Worth {value}, over your limit": "Warte {value}, ponad Twój limit",
  "Check All Inbound": "Sprawdź wszystkie przychodzące",
  "Rank every inbound trade from best to worst for you": "Układa każdą przychodzącą wymianę od najlepszej do najgorszej dla Ciebie",

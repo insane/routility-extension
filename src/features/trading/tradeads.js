@@ -1881,8 +1881,8 @@
         const gone = loadSetup(q.snap, true);
         st.ran = JSON.stringify(snapshot());
         const p = run(false, null, gone);
-        const job = st.job;
-        q.job = job;
+        const job = st.lastJob;
+        q.job = st.job;
         paintQueue();
         await p;
         q.sent = job.sent;
@@ -2027,14 +2027,6 @@
       return lt('Each person gets their own trade. RoUtility checks their inventory right before sending and skips anyone who no longer has the item. Keep this tab open while it sends.');
     }
 
-    function optRow(label, children) {
-      const row = el('div', 'routility-mass-opt');
-      const chips = el('div', 'routility-ads-chips');
-      chips.append(...children);
-      row.append(el('span', 'text-label-medium content-muted routility-mass-opt-label', label), chips);
-      return row;
-    }
-
     function choose(options, current, onChange) {
       return menuButton(() => (options.find(o => o.value === current) || options[0]).label, [{ items: options, current: () => current, pick: onChange }]);
     }
@@ -2174,7 +2166,7 @@
         saveAdds();
       });
       const worthField = field(lt('Skip people worth over'), worth);
-      worthField.dataset.rtTip = lt('Skips anyone whose inventory is worth more than this Value on routility.io. People with a private inventory are still sent to.');
+      worthField.dataset.rtTip = lt('Skips anyone whose inventory is worth more than this Value on routility.io.');
       const most = finput(lt('Any number'), { inputmode: 'numeric', max: 6 });
       most.classList.add('routility-mass-range-val');
       most.input.value = st.skipAds;
@@ -2328,6 +2320,16 @@
       const count = st.rangeCount ? Number(st.rangeCount) : 0;
       if (st.rangeCount && !(count >= 1 && count <= 4 - st.look.length)) return 'count';
       return { lo: Math.min(a, c), hi: Math.max(a, c), count };
+    }
+
+    function worthLimit() {
+      const t = String(st.skipWorth || '').trim().toLowerCase();
+      const unit = { k: 1e3, m: 1e6, b: 1e9 }[t.slice(-1)];
+      return unit ? Math.round(window.RoUtilityUI.parseAmount(t.slice(0, -1)) * unit) : window.RoUtilityUI.parseAmount(t, true);
+    }
+
+    function limitSig() {
+      return JSON.stringify([worthLimit(), st.skipAds, st.adds, !!st.skip.fresh]);
     }
 
     function runSig() {
@@ -2518,7 +2520,7 @@
 
     function failsOurs(d) {
       if (d.private) return lt('Their inventory is private');
-      const maxWorth = st.skipWorth ? window.RoUtilityUI.parseAmount(st.skipWorth, true) : 0;
+      const maxWorth = worthLimit();
       if (maxWorth > 0 && d.value > maxWorth) return lt('Worth {value}, over your limit', { value: compact(d.value) });
       if (!d.complete) return '';
       const need = new Map();
@@ -3424,7 +3426,7 @@
       if (over(job)) return halt();
       if (!ours) return unknown();
       const why = failsOurs(ours);
-      if (why) { job.blind = 0; job.skipped++; return done('skipped', why); }
+      if (why) { job.blind = 0; job.skipped++; job.barred.add(c.id); return done('skipped', why); }
       if (st.skipAds !== '') {
         const ads = await adCount(c.id);
         if (over(job)) return halt();
@@ -3433,6 +3435,7 @@
           job.blind = 0;
           job.skipped++;
           job.tooMany++;
+          job.barred.add(c.id);
           return done('skipped', ltn(ads, '{n} trade ad, over your limit', '{n} trade ads, over your limit', { n: formatNumber(ads) }));
         }
       }
@@ -3443,7 +3446,7 @@
         if (over(job)) return halt();
         const made = u.body && new Date(u.body.created).getTime();
         if (u.body && u.body.isBanned) { job.skipped++; rememberBlocked(c.id); return done('skipped', lt('Can’t trade with them')); }
-        if (made && Date.now() - made < 30 * DAY) { job.skipped++; return done('skipped', lt('Account is under 30 days old')); }
+        if (made && Date.now() - made < 30 * DAY) { job.skipped++; job.barred.add(c.id); return done('skipped', lt('Account is under 30 days old')); }
       }
       if ((st.ask || 0) > 0) {
         const plus = await myPlus(job);
@@ -3558,21 +3561,33 @@
     }
 
     async function run(dry, resume, gone) {
-      const job = { stop: false, sent: resume ? resume.sent : 0, skipped: resume ? resume.skipped : 0, tooMany: resume ? resume.tooMany || 0 : 0, dry: !!dry, done: new Set(resume ? resume.done : []) };
+      const limits = limitSig();
+      const again = new Set(resume && resume.limits !== limits ? resume.barred : []);
+      const job = {
+        stop: false,
+        sent: resume ? resume.sent : 0,
+        skipped: resume ? resume.skipped - again.size : 0,
+        tooMany: resume && !again.size ? resume.tooMany : 0,
+        dry: !!dry,
+        done: new Set(resume ? resume.done.filter(id => !again.has(id)) : []),
+        barred: new Set(resume && !again.size ? resume.barred : []),
+      };
       const startSent = job.sent;
-      st.resume = null;
+      if (!dry) st.resume = null;
       st.job = job;
+      st.lastJob = job;
       if (!dry && !resume) st.runAt = Date.now();
-      if (!resume) list.replaceChildren();
+      if (!resume || st.tested) list.replaceChildren();
+      st.tested = !!dry;
       progress.hidden = false;
       picks();
       setStatus(lt('Checking your items'));
-      const finish = (text, alert, again, halt) => {
+      const finish = (text, alert, more, halt) => {
         if (st.job !== job) return;
         job.reason = alert ? text : '';
         job.halt = !!halt;
         st.job = null;
-        if (again && !dry) st.resume = { done: [...job.done], sent: job.sent, skipped: job.skipped, tooMany: job.tooMany, sig: runSig() };
+        if (more && !dry) st.resume = { done: [...job.done], barred: [...job.barred], limits, sent: job.sent, skipped: job.skipped, tooMany: job.tooMany, sig: runSig() };
         window.removeEventListener('beforeunload', guard);
         statusText = '';
         status.textContent = text;
