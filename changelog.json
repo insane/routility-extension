@@ -9,13 +9,21 @@
     {
       "version": "1.9.4",
       "date": "2027-01-01",
-      "summary": "Home and Charts do less work, and two layout bugs on profiles and inventories are fixed.",
+      "summary": "Mass Send contacts Roblox far less, Home and Charts do less work, and two layout bugs are fixed.",
       "changes": [
         {
+     "type": "improved",
+     "text": "Mass Send: your filters are checked with RoUtility first, so Roblox is only asked about people who pass"
+    },
+    {
           "type": "improved",
           "text": "Home and Charts: Play and menu buttons are added when you point at a game instead of to every game at once, so the pages carry less"
         },
         {
+     "type": "fixed",
+     "text": "Mass Send: it slows down when Roblox limits you and stops if that keeps happening, instead of trying again and again"
+    },
+    {
           "type": "fixed",
           "text": "Profiles: Mutual Communities and Place Visits no longer overlap the buttons when someone is in a game"
         },

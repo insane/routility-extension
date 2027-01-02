@@ -9,17 +9,19 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 
 ## 1.9.4 (January 1, 2027)
 
-Home and Charts do less work, and two layout bugs on profiles and inventories are fixed.
+Mass Send contacts Roblox far less, Home and Charts do less work, and two layout bugs are fixed.
 
 **Improved**
 
 ```diff
++ Mass Send: your filters are checked with RoUtility first, so Roblox is only asked about people who pass
 + Home and Charts: Play and menu buttons are added when you point at a game instead of to every game at once, so the pages carry less
 ```
 
 **Fixed**
 
 ```diff
+- Mass Send: it slows down when Roblox limits you and stops if that keeps happening, instead of trying again and again
 - Profiles: Mutual Communities and Place Visits no longer overlap the buttons when someone is in a game
 - Inventories: an empty Limiteds tab shows one message instead of two
 ```
