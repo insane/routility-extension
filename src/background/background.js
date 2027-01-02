@@ -1585,6 +1585,29 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
 
+  if (msg.type === 'massCheck') {
+    const id = String(msg.id || '');
+    if (!/^\d{1,20}$/.test(id)) { sendResponse(null); return; }
+    fetch(`https://routility.io/web/inventory/${id}`, { credentials: 'omit', signal: AbortSignal.timeout(20000) }).then(async res => {
+      if (res.status === 429) return { retryAfter: Number(res.headers.get('Retry-After')) || 30 };
+      const d = res.ok ? await res.json() : null;
+      if (!d || !Array.isArray(d.assetsField)) return null;
+      const now = Date.now() / 1000;
+      const holds = d.holds || {};
+      const items = d.assetsField.map(a => {
+        const copies = Array.isArray(a.uaids) ? a.uaids : [];
+        const held = copies.filter(x => {
+          const h = holds[x.uaid] || holds[x.ciid];
+          return h && Number(h.until) > 0 ? h.until > now : !!x.on_hold;
+        }).length;
+        const total = Math.max(Number(a.amount) || 0, copies.length);
+        return { id: String(a.asset_id), total, free: total - held };
+      });
+      return { private: !!d.private, complete: d.scan_complete === true, value: Number(d.value) || 0, count: items.reduce((t, x) => t + x.total, 0), items };
+    }).then(sendResponse, () => sendResponse(null));
+    return true;
+  }
+
   if (msg.type === 'searchPlayers') {
     const q = String(msg.query || '').trim().slice(0, 50);
     if (q.length < 3) { sendResponse([]); return; }
