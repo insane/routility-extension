@@ -5,6 +5,7 @@
   const { el, json, pageTitle, formatNumber } = window.RoUtilityUI;
   const { lt, ltn, LT } = window.RoUtilityI18n;
   const PATH = /^\/private-servers\/?$/i;
+  const STATE_LAYER = 'absolute inset-[0] transition-colors group-hover/interactable:bg-[var(--color-state-hover)] group-active/interactable:bg-[var(--color-state-press)] group-disabled/interactable:bg-none';
   const TABS = [{ key: 'mine', tab: 0, label: LT('Yours') }, { key: 'invited', tab: 1, label: LT('Invited') }];
   const DAY = 86400000;
 
@@ -230,16 +231,24 @@
       tabs.appendChild(li);
       s.tabs[t.key] = li;
     }
-    const search = el('input', 'form-control input-field routility-ps-search');
+    const field = el('div', 'foundation-web-input flex items-center width-full relative clip group/interactable stroke-standard bg-none height-1000 radius-medium padding-x-medium gap-x-small stroke-contrast-alpha focus-within:stroke-system-emphasis routility-ps-search');
+    const layer = el('div', STATE_LAYER + ' pointer-events-none');
+    layer.setAttribute('aria-hidden', 'true');
+    const glass = el('span', 'grow-0 shrink-0 basis-auto icon icon-regular-magnifying-glass size-[var(--icon-size-medium)] content-muted');
+    glass.setAttribute('aria-hidden', 'true');
+    const search = el('input', 'width-full min-width-0 padding-none bg-none stroke-none outline-none content-emphasis placeholder:content-muted [appearance:none] text-body-medium placeholder:text-body-medium');
     search.type = 'text';
     search.placeholder = lt('Search private servers');
     search.setAttribute('aria-label', lt('Search private servers'));
+    search.autocomplete = 'off';
+    search.spellcheck = false;
     search.addEventListener('input', () => {
       s.q = search.value;
       render();
     });
+    field.append(layer, glass, search);
     s.count = el('span', 'text-body-small content-muted routility-ps-count');
-    bar.append(tabs, s.count, search);
+    bar.append(tabs, s.count, field);
     s.list = el('ul', 'routility-ps-list');
     root.append(top, bar, s.list);
     return root;

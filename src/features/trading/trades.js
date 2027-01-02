@@ -2761,24 +2761,48 @@
     } else if (dt && dt.score >= 0.7) {
       out.push(['good', lt('What you get has {demand} demand, so it should be easy to trade later.', { demand: lt(dt.word) })]);
     }
+    const moved = (items, up) => {
+      const hits = [...new Map(items.filter(i => i.change !== null && (up ? i.change >= 8 : i.change <= -8)).map(i => [i.name, i])).values()];
+      return hits.length > 1 ? hits.map(i => i.name.trim() + ' ' + pct(i.change)).join(', ') : '';
+    };
+    const getUp = moved(get.items, true);
+    const getDown = moved(get.items, false);
+    const giveUp = moved(give.items, true);
+    const giveDown = moved(give.items, false);
+    if (getUp) out.push(['good', lt('Items you get are up over 30 days: {list}.', { list: getUp })]);
+    if (getDown) out.push(['bad', lt('Items you get are down over 30 days: {list}.', { list: getDown })]);
+    if (giveUp) out.push(['watch', lt('Items you give are up over 30 days: {list}. Make sure you aren’t selling them cheap.', { list: giveUp })]);
+    if (giveDown) out.push(['good', lt('Items you give are down over 30 days: {list}.', { list: giveDown })]);
     const seen = new Set();
     for (const i of get.items) {
       if (seen.has('g' + i.name)) continue;
       seen.add('g' + i.name);
       if (i.projected) out.push(['bad', lt('{name} is projected: its RAP looks inflated and the price can fall.', { name: i.name })]);
       if (i.hoarded) out.push(['watch', lt('{name} is hoarded: a few owners hold most copies, so its price can swing.', { name: i.name })]);
-      if (i.change !== null && Math.abs(i.change) >= 8) out.push(i.change > 0 ? ['good', lt('{name} is up {pct} over 30 days.', { name: i.name, pct: pct(i.change) })] : ['bad', lt('{name} is down {pct} over 30 days.', { name: i.name, pct: pct(i.change) })]);
+      if (i.change !== null && Math.abs(i.change) >= 8 && !(i.change > 0 ? getUp : getDown)) out.push(i.change > 0 ? ['good', lt('{name} is up {pct} over 30 days.', { name: i.name, pct: pct(i.change) })] : ['bad', lt('{name} is down {pct} over 30 days.', { name: i.name, pct: pct(i.change) })]);
     }
     for (const i of give.items) {
       if (seen.has('y' + i.name)) continue;
       seen.add('y' + i.name);
       if (i.projected) out.push(['watch', lt('{name} is projected on your side. Its RAP looks inflated, so they may push back.', { name: i.name })]);
-      if (i.change !== null && Math.abs(i.change) >= 8) out.push(i.change > 0 ? ['watch', lt('Your {name} is up {pct} over 30 days, so make sure you aren’t selling it cheap.', { name: i.name, pct: pct(i.change) })] : ['good', lt('Your {name} is down {pct} over 30 days.', { name: i.name, pct: pct(i.change) })]);
+      if (i.change !== null && Math.abs(i.change) >= 8 && !(i.change > 0 ? giveUp : giveDown)) out.push(i.change > 0 ? ['watch', lt('Your {name} is up {pct} over 30 days, so make sure you aren’t selling it cheap.', { name: i.name, pct: pct(i.change) })] : ['good', lt('Your {name} is down {pct} over 30 days.', { name: i.name, pct: pct(i.change) })]);
     }
     if (get.robux > 0) out.push(['watch', lt('Roblox keeps 30% of Robux in trades: their {robux} reaches you as {after}.', { robux: formatNumber(get.robux), after: formatNumber(afterFee(get.robux)) })]);
     if (give.robux > 0) out.push(['watch', lt('Roblox keeps 30% of the {robux} Robux you add, so they get {after}.', { robux: formatNumber(give.robux), after: formatNumber(afterFee(give.robux)) })]);
     const order = { bad: 0, watch: 1, good: 2 };
-    return { rel: gap / big, reasons: out.sort((a, b) => order[a[0]] - order[b[0]]) };
+    out.sort((a, b) => order[a[0]] - order[b[0]]);
+    const share = (a, b) => Math.min(999, Math.round(Math.abs(b - a) / Math.max(a, 1) * 100));
+    const parts = { value: share(give.value, get.value), price: share(give.usd, get.usd) };
+    if (parts.value && parts.price) {
+      const more = gap > 0;
+      const richer = get.usd > give.usd;
+      const vars = { value: parts.value + '%', price: parts.price + '%' };
+      out.unshift(more && richer ? ['good', lt('You gain {value} in value and {price} in market price.', vars)]
+        : more ? ['watch', lt('You gain {value} in value but lose {price} in market price.', vars)]
+          : richer ? ['watch', lt('You lose {value} in value but gain {price} in market price.', vars)]
+            : ['bad', lt('You lose {value} in value and {price} in market price.', vars)]);
+    }
+    return { rel: gap / big, reasons: out };
   }
 
   function analysisView(box, job) {

@@ -1981,7 +1981,12 @@
         list.textContent = '';
         const any = data && data.days && Object.keys(data.days).length;
         const none = { day: lt('Nothing played today.'), week: lt('Nothing played in the past 7 days.'), month: lt('Nothing played in the past 30 days.') }[range] || lt('Nothing played yet.');
-        list.appendChild(el('div', 'routility-pt-empty text-body-small content-muted', any ? none : lt('Play any experience with a Roblox tab open in your browser and your time shows up here.')));
+        const empty = el('div', 'routility-pt-empty');
+        const ghosts = el('div', 'routility-pt-ghosts');
+        ghosts.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < 5; i++) ghosts.appendChild(el('span', 'routility-pt-icon'));
+        empty.append(el('span', 'text-body-small content-muted', any ? none : lt('Play any experience with a Roblox tab open in your browser and your time shows up here.')), ghosts);
+        list.appendChild(empty);
         arrows();
         return;
       }

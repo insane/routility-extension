@@ -12200,7 +12200,24 @@ a.routility-pt-item:hover .routility-pt-name {
 }
 
 .routility-pt-empty {
-  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.routility-pt-ghosts {
+  display: flex;
+  gap: 14px;
+  height: 104px;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, #000, transparent);
+  mask: linear-gradient(90deg, #000, transparent);
+}
+
+.routility-pt-ghosts > .routility-pt-icon {
+  flex: none;
+  opacity: 0.5;
 }
 
 @container (max-width: 760px) {
@@ -16500,10 +16517,10 @@ html.routility-ps-page:not(.routility-ps-ready) #content::after {
   flex: 1;
 }
 
-.routility-ps-search {
-  flex: none;
-  width: 260px !important;
-  max-width: 100%;
+.routility-ps .routility-ps-search {
+  flex: 0 1 320px;
+  min-width: 0;
+  width: auto;
 }
 
 .routility-ps-list {
@@ -17900,6 +17917,38 @@ html.routility-inv-lim-on ul.menu-vertical > li.menu-option.active:not(.routilit
 .routility-inv-lim-entry > .menu-option-content:focus-visible {
   outline: none;
   box-shadow: none;
+}
+
+.current-items ul.item-cards > li.list-item.routility-inv-lim-sk,
+.routility-inv-lim-sk > .item-card-container {
+  height: auto !important;
+  pointer-events: none;
+}
+
+.routility-inv-lim-sk .item-card-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.routility-inv-lim-sk-line {
+  display: block;
+  width: 80%;
+  height: 12px;
+  margin-top: 8px;
+  border-radius: calc(4px * var(--routility-round, 1));
+}
+
+.routility-inv-lim-sk-line + .routility-inv-lim-sk-line {
+  width: 55%;
+}
+
+.routility-inv-lim-sk-line:last-child {
+  margin-bottom: 46px;
+}
+
+html.routility-2017 .routility-inv-lim-sk-line:last-child {
+  margin-bottom: 4px;
 }
 
 .routility-inv-lim-note:empty {

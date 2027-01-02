@@ -88,6 +88,17 @@
     return li;
   }
 
+  function ghost() {
+    const li = el('li', 'list-item item-card routility-inv-lim-card routility-inv-lim-sk');
+    li.setAttribute('aria-hidden', 'true');
+    const box = el('div', 'item-card-container');
+    const wrap = el('div', 'item-card-thumb-container');
+    wrap.appendChild(el('span', 'item-card-thumb routility-sk'));
+    box.append(wrap, ...Array.from({ length: 4 }, () => el('span', 'routility-sk routility-inv-lim-sk-line')));
+    li.appendChild(box);
+    return li;
+  }
+
   function pager(total, list, holder) {
     const pages = Math.max(1, Math.ceil(total / PER));
     holder.textContent = '';
@@ -132,12 +143,15 @@
     note.classList.remove('section-content-off');
     const id = userId();
     if (!data || data.id !== id) {
-      note.textContent = lt('Loading limiteds…');
-      list.textContent = '';
+      note.textContent = '';
+      list.setAttribute('aria-busy', 'true');
+      list.replaceChildren(...Array.from({ length: 18 }, ghost));
       holder.textContent = '';
     }
     const d = await load(id);
     if (!active || userId() !== id) return;
+    list.removeAttribute('aria-busy');
+    if (!d.items.length) list.textContent = '';
     note.classList.toggle('section-content-off', d.status === 'private' || !d.items.length);
     if (d.status === 'private') { note.textContent = lt('This inventory is private.'); return; }
     if (!d.items.length) {
