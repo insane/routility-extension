@@ -16,6 +16,10 @@ Mass Send’s worth limit understands k and m, Play stays out of blocked servers
 ```diff
 + Smaller download: the extension is about 7% smaller, with every feature still in it
 + Profiles: losses in trades are easier to read on dark themes
++ Trade Analysis: Why starts with what you gain or lose in value and price, and similar lines are combined
++ Inventory: the Limiteds tab shows placeholder cards while it loads
++ Home: Your Most Played looks tidier when it’s empty
++ Private Servers: the search box matches the other pages
 ```
 
 **Fixed**

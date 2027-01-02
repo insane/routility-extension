@@ -20,6 +20,22 @@
           "text": "Profiles: losses in trades are easier to read on dark themes"
         },
         {
+          "type": "improved",
+          "text": "Trade Analysis: Why starts with what you gain or lose in value and price, and similar lines are combined"
+        },
+        {
+          "type": "improved",
+          "text": "Inventory: the Limiteds tab shows placeholder cards while it loads"
+        },
+        {
+          "type": "improved",
+          "text": "Home: Your Most Played looks tidier when it’s empty"
+        },
+        {
+          "type": "improved",
+          "text": "Private Servers: the search box matches the other pages"
+        },
+        {
           "type": "fixed",
           "text": "Mass Send: amounts like 25k or 1.5m in Skip people worth over are read correctly, so it no longer skips almost everyone"
         },
