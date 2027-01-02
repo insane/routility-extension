@@ -715,7 +715,8 @@
   }
 
 
-  const FIXED = /Animation$|^(Face|Head|DynamicHead)$/;
+  const FIXED = /Animation$/;
+  const FACE_PART = /^(Face|Head|DynamicHead)$/;
   const BODY_PART = /^(Head|DynamicHead|Torso|LeftArm|RightArm|LeftLeg|RightLeg)$/;
   const HIDDEN_TYPES = /Animation$/;
   const WRITE = /avatar\.roblox\.com\/v\d+\/avatar$|avatar\.roblox\.com\/v\d+\/outfits\/\d+\/wear|set-wearing|avatar\.roblox\.com\/v\d+\/avatar\/(set|remove|wear)/;
@@ -1169,17 +1170,12 @@
     HairAccessory: ['heading.body-dropdown', 'Hair'],
     Head: ['heading.body-dropdown', 'Heads'],
     DynamicHead: ['heading.body-dropdown', 'Heads'],
+    Face: ['heading.body-dropdown', 'Heads'],
     Torso: ['heading.body-dropdown', 'Torso'],
     LeftArm: ['heading.body-dropdown', 'Left Arms'],
     RightArm: ['heading.body-dropdown', 'Right Arms'],
     LeftLeg: ['heading.body-dropdown', 'Left Legs'],
     RightLeg: ['heading.body-dropdown', 'Right Legs'],
-  };
-
-  const SWAP_SECTION = {
-    Head: SECTION_FOR.Head,
-    DynamicHead: SECTION_FOR.DynamicHead,
-    Face: ['heading.body-dropdown', 'Heads'],
   };
 
   function searchBox() {
@@ -1268,7 +1264,7 @@
     const type = item?.type || '';
     const rigid = RIGID.test(type);
     const viaAdvanced = () => advanced(values => (values.includes(id) ? values.map(v => (v === id ? '' : v)) : null));
-    if (rigid && await change(id, item.name, type, true)) return true;
+    if ((rigid || FACE_PART.test(type)) && await change(id, item.name, type, true)) return true;
     if (rigid && await viaAdvanced()) return true;
     if (wear !== w) return false;
     const section = SECTION_FOR[type];
@@ -1832,12 +1828,6 @@
           if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
           e.preventDefault();
           unequip(a.id);
-        });
-      } else if (SWAP_SECTION[a.type]) {
-        link.addEventListener('click', (e) => {
-          if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
-          e.preventDefault();
-          openSection(...SWAP_SECTION[a.type]);
         });
       }
       li.appendChild(link);
