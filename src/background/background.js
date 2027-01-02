@@ -3081,7 +3081,7 @@ function rotatorTick() {
     const c = await rotatorConfig();
     if (!c.enabled || !c.on || c.ids.length < 2) return syncRotatorAlarm();
     const open = await chrome.tabs.query({ url: 'https://www.roblox.com/*', discarded: false }).catch(() => []);
-    const editor = t => /^https:\/\/www\.roblox\.com\/my\/avatar/i.test(t.url || '');
+    const editor = t => /^https:\/\/www\.roblox\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?my\/avatar/i.test(t.url || '');
     const tabs = open.filter(t => !t.frozen);
     if (!tabs.length || open.some(t => t.active && editor(t))) return rotatorSoon(c.every);
     tabs.sort((x, y) => (y.active ? 1 : 0) - (x.active ? 1 : 0) || (y.lastAccessed || 0) - (x.lastAccessed || 0));

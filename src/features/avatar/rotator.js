@@ -278,8 +278,9 @@
       else if (!changed() && current.error) parts.push(lt('The last change didn’t go through. It will try again next time.'));
       status.textContent = parts.join(' ');
     };
+    const picked = () => (outfits ? draft.ids.filter(id => outfits.some(o => o.id === id)) : draft.ids);
     const sync = () => {
-      const known = outfits ? draft.ids.filter(id => outfits.some(o => o.id === id)) : draft.ids;
+      const known = picked();
       count.textContent = ltn(known.length, '{n} character selected', '{n} characters selected');
       all.textContent = outfits && outfits.length && known.length === outfits.length ? lt('Clear') : lt('Select All');
       all.hidden = !outfits || !outfits.length;
@@ -295,7 +296,7 @@
     };
     all.addEventListener('click', () => {
       if (!outfits) return;
-      draft.ids = draft.ids.length >= outfits.length ? [] : outfits.map(o => o.id);
+      draft.ids = picked().length >= outfits.length ? [] : outfits.map(o => o.id);
       sync();
     });
     save.addEventListener('click', async () => {
