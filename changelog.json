@@ -7,6 +7,49 @@
   },
   "releases": [
     {
+      "version": "1.9.5",
+      "date": "2027-01-02",
+      "summary": "Mass Send’s worth limit understands k and m, Play stays out of blocked servers, and the extension is a smaller download.",
+      "changes": [
+        {
+          "type": "improved",
+          "text": "Smaller download: the extension is about 7% smaller, with every feature still in it"
+        },
+        {
+          "type": "improved",
+          "text": "Profiles: losses in trades are easier to read on dark themes"
+        },
+        {
+          "type": "fixed",
+          "text": "Mass Send: amounts like 25k or 1.5m in Skip people worth over are read correctly, so it no longer skips almost everyone"
+        },
+        {
+          "type": "fixed",
+          "text": "Mass Send: Continue checks people again after you change a limit, and a Test Run no longer removes the Continue button"
+        },
+        {
+          "type": "fixed",
+          "text": "Mass Send: the queue no longer gets stuck on Starting when you don’t have an item anymore"
+        },
+        {
+          "type": "fixed",
+          "text": "Play: with launch details off, it no longer joins a server you blocked or your last server when no other server is open"
+        },
+        {
+          "type": "fixed",
+          "text": "Outfit Rotator: it no longer changes your outfit while you edit your avatar on a translated Roblox page, and Select All works after a saved character was deleted"
+        },
+        {
+          "type": "fixed",
+          "text": "Username Ideas: turning it on or off works without a refresh"
+        },
+        {
+          "type": "fixed",
+          "text": "2020 theme: the Home greeting no longer cuts off your name, and trade dates stay on one line"
+        }
+      ]
+    },
+    {
       "version": "1.9.4",
       "date": "2027-01-01",
       "summary": "Mass Send contacts Roblox far less, Home and Charts do less work, and two layout bugs are fixed.",

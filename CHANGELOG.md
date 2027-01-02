@@ -7,6 +7,29 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.9.5 (January 2, 2027)
+
+Mass Send’s worth limit understands k and m, Play stays out of blocked servers, and the extension is a smaller download.
+
+**Improved**
+
+```diff
++ Smaller download: the extension is about 7% smaller, with every feature still in it
++ Profiles: losses in trades are easier to read on dark themes
+```
+
+**Fixed**
+
+```diff
+- Mass Send: amounts like 25k or 1.5m in Skip people worth over are read correctly, so it no longer skips almost everyone
+- Mass Send: Continue checks people again after you change a limit, and a Test Run no longer removes the Continue button
+- Mass Send: the queue no longer gets stuck on Starting when you don’t have an item anymore
+- Play: with launch details off, it no longer joins a server you blocked or your last server when no other server is open
+- Outfit Rotator: it no longer changes your outfit while you edit your avatar on a translated Roblox page, and Select All works after a saved character was deleted
+- Username Ideas: turning it on or off works without a refresh
+- 2020 theme: the Home greeting no longer cuts off your name, and trade dates stay on one line
+```
+
 ## 1.9.4 (January 1, 2027)
 
 Mass Send contacts Roblox far less, Home and Charts do less work, and two layout bugs are fixed.
