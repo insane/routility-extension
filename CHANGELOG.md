@@ -17,6 +17,7 @@ The Limiteds tab on the avatar page no longer goes blank.
 - Avatar: the Limiteds tab no longer stays empty when you open it from another Accessories tab
 - Avatar: the arrow between Accessories and Limiteds is back
 - Avatar: clicking a head or face in Wearing takes it off, like Headless Head
+- Items: a normal item is no longer called hidden when Roblox is just busy
 ```
 
 ## 1.9.5 (January 2, 2027)

@@ -22,6 +22,10 @@
         {
           "type": "fixed",
           "text": "Avatar: clicking a head or face in Wearing takes it off, like Headless Head"
+        },
+        {
+          "type": "fixed",
+          "text": "Items: a normal item is no longer called hidden when Roblox is just busy"
         }
       ]
     },
