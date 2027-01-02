@@ -10,7 +10,7 @@
   const MAX = 60;
 
   const OTHERS_KEY = 'routilityOtherExtensions';
-  const state = { msgs: [], onboarded: false, open: false, collapsed: false, unread: false, told: [], best: {}, news: false };
+  const state = { msgs: [], onboarded: false, open: false, collapsed: false, unread: false, told: [], best: {}, news: false, quiet: false };
   let others = [];
   let telling = false;
   let onboarding = false;
@@ -27,7 +27,7 @@
   const norm = s => String(s || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9$+.\s]/g, ' ').replace(/\s+/g, ' ').trim();
 
   function save() {
-    chrome.storage.local.set({ [KEY]: { msgs: state.msgs.slice(-MAX), onboarded: state.onboarded, open: state.open, collapsed: state.collapsed, unread: state.unread, told: state.told, best: state.best, news: state.news } });
+    chrome.storage.local.set({ [KEY]: { msgs: state.msgs.slice(-MAX), onboarded: state.onboarded, open: state.open, collapsed: state.collapsed, unread: state.unread, told: state.told, best: state.best, news: state.news, quiet: state.quiet } });
   }
 
   function robuxRate() {
@@ -1789,6 +1789,11 @@
     if (!Array.isArray(state.told)) state.told = [];
     if (!state.best || typeof state.best !== 'object') state.best = {};
     others = Array.isArray(st[OTHERS_KEY]) ? st[OTHERS_KEY] : [];
+    if (state.onboarded && !state.quiet) {
+      state.quiet = true;
+      if (!state.msgs.some(m => m.from === 'me')) state.open = false;
+      save();
+    }
     const needCards = state.msgs.some(m => m.cards && m.cards.length);
     if (needCards) Promise.all([loadItems(), loadFeatures()]).then(render);
     const tick = onFrame(() => {
@@ -1803,10 +1808,11 @@
           }
           state.onboarded = true;
           state.news = true;
-          state.open = true;
+          state.quiet = true;
+          for (const m of onboard()) push('bot', m);
+          state.unread = true;
           save();
           render();
-          botSay(onboard());
         });
       }
       if (state.onboarded) {
