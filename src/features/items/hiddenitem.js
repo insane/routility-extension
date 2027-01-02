@@ -212,12 +212,42 @@
     ])), { id: 'item-details-container' });
   }
 
+  async function missing(id, bundle, native) {
+    if ((native.textContent.match(/\b[45]\d\d\b/) || [])[0] === '404') return true;
+    try {
+      const res = await fetch(`https://catalog.roblox.com/v1/catalog/items/${id}/details?itemType=${bundle ? 'Bundle' : 'Asset'}`, { credentials: 'include' });
+      return res.status === 404 || res.status === 400;
+    } catch {
+      return false;
+    }
+  }
+
+  function retry(id, bundle) {
+    const key = 'routilityItemRetry';
+    const path = `/${bundle ? 'bundles' : 'catalog'}/${id}`;
+    try {
+      const last = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (last && last.path === path && Date.now() - last.t < 60000) return false;
+      sessionStorage.setItem(key, JSON.stringify({ path, t: Date.now() }));
+    } catch {
+      return false;
+    }
+    if (ITEM_PATH.test(RoUtilityPath())) location.reload();
+    else location.replace(path);
+    return true;
+  }
+
   async function run(id, bundle, moved) {
     const content = document.getElementById('content');
     const native = content && content.querySelector(':scope > .request-error-page-content');
     if (!native) return false;
     if (window.RoUtilityHiddenSkeleton) window.RoUtilityHiddenSkeleton();
     const sk = () => document.querySelectorAll('#content > .routility-hi-loading').forEach(n => n.remove());
+    if (!await missing(id, bundle, native)) {
+      if (retry(id, bundle)) return true;
+      sk();
+      return false;
+    }
     const me = document.querySelector('meta[name="user-data"]')?.dataset.userid;
     const shot = thumb(id, bundle);
     const [it, styled, img, owned, favs] = await Promise.all([
