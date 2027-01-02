@@ -480,10 +480,6 @@
     return jobs;
   }
 
-  function limWornIds() {
-    return new Set(wear && wear.assets ? wear.assets.filter(a => !a.fake).map(a => a.id) : []);
-  }
-
   function limCard(it) {
     const li = el('li', 'list-item item-card seven-column routility-av-lim-card');
     li.dataset.id = it.id;

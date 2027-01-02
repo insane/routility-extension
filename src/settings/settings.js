@@ -866,7 +866,7 @@
     oldAds: () => {
       const img = el('img');
       img.alt = '';
-      img.src = chrome.runtime.getURL('assets/ads/wide-1.jpg');
+      img.src = chrome.runtime.getURL('assets/ads/wide-1.webp');
       img.width = 190;
       return r([img]);
     },

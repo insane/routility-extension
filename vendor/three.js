@@ -1,4 +1,3 @@
-// node_modules/three/build/three.core.js
 /**
  * @license
  * Copyright 2010-2026 Three.js Authors
@@ -253,23 +252,8 @@ function probeAsync(gl, sync, interval) {
     setTimeout(probe, interval);
   });
 }
-var ReversedDepthFuncs = {
-  [NeverDepth]: AlwaysDepth,
-  [LessDepth]: GreaterDepth,
-  [EqualDepth]: NotEqualDepth,
-  [LessEqualDepth]: GreaterEqualDepth,
-  [AlwaysDepth]: NeverDepth,
-  [GreaterDepth]: LessDepth,
-  [NotEqualDepth]: EqualDepth,
-  [GreaterEqualDepth]: LessEqualDepth
-};
+var ReversedDepthFuncs = { [NeverDepth]: AlwaysDepth, [LessDepth]: GreaterDepth, [EqualDepth]: NotEqualDepth, [LessEqualDepth]: GreaterEqualDepth, [AlwaysDepth]: NeverDepth, [GreaterDepth]: LessDepth, [NotEqualDepth]: EqualDepth, [GreaterEqualDepth]: LessEqualDepth };
 var EventDispatcher = class {
-  /**
-   * Adds the given event listener to the given event type.
-   *
-   * @param {string} type - The type of event to listen to.
-   * @param {Function} listener - The function that gets called when the event is fired.
-   */
   addEventListener(type, listener) {
     if (this._listeners === void 0) this._listeners = {};
     const listeners = this._listeners;
@@ -280,24 +264,11 @@ var EventDispatcher = class {
       listeners[type].push(listener);
     }
   }
-  /**
-   * Returns `true` if the given event listener has been added to the given event type.
-   *
-   * @param {string} type - The type of event.
-   * @param {Function} listener - The listener to check.
-   * @return {boolean} Whether the given event listener has been added to the given event type.
-   */
   hasEventListener(type, listener) {
     const listeners = this._listeners;
     if (listeners === void 0) return false;
     return listeners[type] !== void 0 && listeners[type].indexOf(listener) !== -1;
   }
-  /**
-   * Removes the given event listener from the given event type.
-   *
-   * @param {string} type - The type of event.
-   * @param {Function} listener - The listener to remove.
-   */
   removeEventListener(type, listener) {
     const listeners = this._listeners;
     if (listeners === void 0) return;
@@ -309,11 +280,6 @@ var EventDispatcher = class {
       }
     }
   }
-  /**
-   * Dispatches an event object.
-   *
-   * @param {Object} event - The event that gets fired.
-   */
   dispatchEvent(event) {
     const listeners = this._listeners;
     if (listeners === void 0) return;
@@ -484,336 +450,45 @@ function normalize(value, array) {
       throw new Error("THREE.MathUtils: Invalid component type.");
   }
 }
-var MathUtils = {
-  DEG2RAD,
-  RAD2DEG,
-  /**
-   * Generate a [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier)
-   * (universally unique identifier).
-   *
-   * @static
-   * @method
-   * @return {string} The UUID.
-   */
-  generateUUID,
-  /**
-   * Clamps the given value between min and max.
-   *
-   * @static
-   * @method
-   * @param {number} value - The value to clamp.
-   * @param {number} min - The min value.
-   * @param {number} max - The max value.
-   * @return {number} The clamped value.
-   */
-  clamp,
-  /**
-   * Computes the Euclidean modulo of the given parameters that
-   * is `( ( n % m ) + m ) % m`.
-   *
-   * @static
-   * @method
-   * @param {number} n - The first parameter.
-   * @param {number} m - The second parameter.
-   * @return {number} The Euclidean modulo.
-   */
-  euclideanModulo,
-  /**
-   * Performs a linear mapping from range `<a1, a2>` to range `<b1, b2>`
-   * for the given value.
-   *
-   * @static
-   * @method
-   * @param {number} x - The value to be mapped.
-   * @param {number} a1 - Minimum value for range A.
-   * @param {number} a2 - Maximum value for range A.
-   * @param {number} b1 - Minimum value for range B.
-   * @param {number} b2 - Maximum value for range B.
-   * @return {number} The mapped value.
-   */
-  mapLinear,
-  /**
-   * Returns the percentage in the closed interval `[0, 1]` of the given value
-   * between the start and end point.
-   *
-   * @static
-   * @method
-   * @param {number} x - The start point
-   * @param {number} y - The end point.
-   * @param {number} value - A value between start and end.
-   * @return {number} The interpolation factor.
-   */
-  inverseLerp,
-  /**
-   * Returns a value linearly interpolated from two known points based on the given interval -
-   * `t = 0` will return `x` and `t = 1` will return `y`.
-   *
-   * @static
-   * @method
-   * @param {number} x - The start point
-   * @param {number} y - The end point.
-   * @param {number} t - The interpolation factor in the closed interval `[0, 1]`.
-   * @return {number} The interpolated value.
-   */
-  lerp,
-  /**
-   * Smoothly interpolate a number from `x` to `y` in  a spring-like manner using a delta
-   * time to maintain frame rate independent movement. For details, see
-   * [Frame rate independent damping using lerp](http://www.rorydriscoll.com/2016/03/07/frame-rate-independent-damping-using-lerp/).
-   *
-   * @static
-   * @method
-   * @param {number} x - The current point.
-   * @param {number} y - The target point.
-   * @param {number} lambda - A higher lambda value will make the movement more sudden,
-   * and a lower value will make the movement more gradual.
-   * @param {number} dt - Delta time in seconds.
-   * @return {number} The interpolated value.
-   */
-  damp,
-  /**
-   * Returns a value that alternates between `0` and the given `length` parameter.
-   *
-   * @static
-   * @method
-   * @param {number} x - The value to pingpong.
-   * @param {number} [length=1] - The positive value the function will pingpong to.
-   * @return {number} The alternated value.
-   */
-  pingpong,
-  /**
-   * Returns a value in the range `[0,1]` that represents the percentage that `x` has
-   * moved between `min` and `max`, but smoothed or slowed down the closer `x` is to
-   * the `min` and `max`.
-   *
-   * See [Smoothstep](http://en.wikipedia.org/wiki/Smoothstep) for more details.
-   *
-   * @static
-   * @method
-   * @param {number} x - The value to evaluate based on its position between min and max.
-   * @param {number} min - The min value. Any x value below min will be `0`.
-   * @param {number} max - The max value. Any x value above max will be `1`.
-   * @return {number} The alternated value.
-   */
-  smoothstep,
-  /**
-   * A [variation on smoothstep](https://en.wikipedia.org/wiki/Smoothstep#Variations)
-   * that has zero 1st and 2nd order derivatives at x=0 and x=1.
-   *
-   * @static
-   * @method
-   * @param {number} x - The value to evaluate based on its position between min and max.
-   * @param {number} min - The min value. Any x value below min will be `0`.
-   * @param {number} max - The max value. Any x value above max will be `1`.
-   * @return {number} The alternated value.
-   */
-  smootherstep,
-  /**
-   * Returns a random integer from `<low, high>` interval.
-   *
-   * @static
-   * @method
-   * @param {number} low - The lower value boundary.
-   * @param {number} high - The upper value boundary
-   * @return {number} A random integer.
-   */
-  randInt,
-  /**
-   * Returns a random float from `<low, high>` interval.
-   *
-   * @static
-   * @method
-   * @param {number} low - The lower value boundary.
-   * @param {number} high - The upper value boundary
-   * @return {number} A random float.
-   */
-  randFloat,
-  /**
-   * Returns a random integer from `<-range/2, range/2>` interval.
-   *
-   * @static
-   * @method
-   * @param {number} range - Defines the value range.
-   * @return {number} A random float.
-   */
-  randFloatSpread,
-  /**
-   * Returns a deterministic pseudo-random float in the interval `[0, 1]`.
-   *
-   * @static
-   * @method
-   * @param {number} [s] - The integer seed.
-   * @return {number} A random float.
-   */
-  seededRandom,
-  /**
-   * Converts degrees to radians.
-   *
-   * @static
-   * @method
-   * @param {number} degrees - A value in degrees.
-   * @return {number} The converted value in radians.
-   */
-  degToRad,
-  /**
-   * Converts radians to degrees.
-   *
-   * @static
-   * @method
-   * @param {number} radians - A value in radians.
-   * @return {number} The converted value in degrees.
-   */
-  radToDeg,
-  /**
-   * Returns `true` if the given number is a power of two.
-   *
-   * @static
-   * @method
-   * @param {number} value - The value to check.
-   * @return {boolean} Whether the given number is a power of two or not.
-   */
-  isPowerOfTwo,
-  /**
-   * Returns the smallest power of two that is greater than or equal to the given number.
-   *
-   * @static
-   * @method
-   * @param {number} value - The value to find a POT for.
-   * @return {number} The smallest power of two that is greater than or equal to the given number.
-   */
-  ceilPowerOfTwo,
-  /**
-   * Returns the largest power of two that is less than or equal to the given number.
-   *
-   * @static
-   * @method
-   * @param {number} value - The value to find a POT for.
-   * @return {number} The largest power of two that is less than or equal to the given number.
-   */
-  floorPowerOfTwo,
-  /**
-   * Sets the given quaternion from the [Intrinsic Proper Euler Angles](https://en.wikipedia.org/wiki/Euler_angles)
-   * defined by the given angles and order.
-   *
-   * Rotations are applied to the axes in the order specified by order:
-   * rotation by angle `a` is applied first, then by angle `b`, then by angle `c`.
-   *
-   * @static
-   * @method
-   * @param {Quaternion} q - The quaternion to set.
-   * @param {number} a - The rotation applied to the first axis, in radians.
-   * @param {number} b - The rotation applied to the second axis, in radians.
-   * @param {number} c - The rotation applied to the third axis, in radians.
-   * @param {('XYX'|'XZX'|'YXY'|'YZY'|'ZXZ'|'ZYZ')} order - A string specifying the axes order.
-   */
-  setQuaternionFromProperEuler,
-  /**
-   * Normalizes the given value according to the given typed array.
-   *
-   * @static
-   * @method
-   * @param {number} value - The float value in the range `[0,1]` to normalize.
-   * @param {TypedArray} array - The typed array that defines the data type of the value.
-   * @return {number} The normalize value.
-   */
-  normalize,
-  /**
-   * Denormalizes the given value according to the given typed array.
-   *
-   * @static
-   * @method
-   * @param {number} value - The value to denormalize.
-   * @param {TypedArray} array - The typed array that defines the data type of the value.
-   * @return {number} The denormalize (float) value in the range `[0,1]`.
-   */
-  denormalize
-};
+var MathUtils = { DEG2RAD, RAD2DEG, generateUUID, clamp, euclideanModulo, mapLinear, inverseLerp, lerp, damp, pingpong, smoothstep, smootherstep, randInt, randFloat, randFloatSpread, seededRandom, degToRad, radToDeg, isPowerOfTwo, ceilPowerOfTwo, floorPowerOfTwo, setQuaternionFromProperEuler, normalize, denormalize };
 var Vector2 = class _Vector2 {
   static {
     _Vector2.prototype.isVector2 = true;
   }
-  /**
-   * Constructs a new 2D vector.
-   *
-   * @param {number} [x=0] - The x value of this vector.
-   * @param {number} [y=0] - The y value of this vector.
-   */
   constructor(x = 0, y = 0) {
     this.x = x;
     this.y = y;
   }
-  /**
-   * Alias for {@link Vector2#x}.
-   *
-   * @type {number}
-   */
   get width() {
     return this.x;
   }
   set width(value) {
     this.x = value;
   }
-  /**
-   * Alias for {@link Vector2#y}.
-   *
-   * @type {number}
-   */
   get height() {
     return this.y;
   }
   set height(value) {
     this.y = value;
   }
-  /**
-   * Sets the vector components.
-   *
-   * @param {number} x - The value of the x component.
-   * @param {number} y - The value of the y component.
-   * @return {Vector2} A reference to this vector.
-   */
   set(x, y) {
     this.x = x;
     this.y = y;
     return this;
   }
-  /**
-   * Sets the vector components to the same value.
-   *
-   * @param {number} scalar - The value to set for all vector components.
-   * @return {Vector2} A reference to this vector.
-   */
   setScalar(scalar) {
     this.x = scalar;
     this.y = scalar;
     return this;
   }
-  /**
-   * Sets the vector's x component to the given value
-   *
-   * @param {number} x - The value to set.
-   * @return {Vector2} A reference to this vector.
-   */
   setX(x) {
     this.x = x;
     return this;
   }
-  /**
-   * Sets the vector's y component to the given value
-   *
-   * @param {number} y - The value to set.
-   * @return {Vector2} A reference to this vector.
-   */
   setY(y) {
     this.y = y;
     return this;
   }
-  /**
-   * Allows to set a vector component with an index.
-   *
-   * @param {number} index - The component index. `0` equals to x, `1` equals to y.
-   * @param {number} value - The value to set.
-   * @return {Vector2} A reference to this vector.
-   */
   setComponent(index, value) {
     switch (index) {
       case 0:
@@ -827,12 +502,6 @@ var Vector2 = class _Vector2 {
     }
     return this;
   }
-  /**
-   * Returns the value of the vector component which matches the given index.
-   *
-   * @param {number} index - The component index. `0` equals to x, `1` equals to y.
-   * @return {number} A vector component value.
-   */
   getComponent(index) {
     switch (index) {
       case 0:
@@ -843,154 +512,67 @@ var Vector2 = class _Vector2 {
         throw new Error("THREE.Vector2: index is out of range: " + index);
     }
   }
-  /**
-   * Returns a new vector with copied values from this instance.
-   *
-   * @return {Vector2} A clone of this instance.
-   */
   clone() {
     return new this.constructor(this.x, this.y);
   }
-  /**
-   * Copies the values of the given vector to this instance.
-   *
-   * @param {Vector2} v - The vector to copy.
-   * @return {Vector2} A reference to this vector.
-   */
   copy(v) {
     this.x = v.x;
     this.y = v.y;
     return this;
   }
-  /**
-   * Adds the given vector to this instance.
-   *
-   * @param {Vector2} v - The vector to add.
-   * @return {Vector2} A reference to this vector.
-   */
   add(v) {
     this.x += v.x;
     this.y += v.y;
     return this;
   }
-  /**
-   * Adds the given scalar value to all components of this instance.
-   *
-   * @param {number} s - The scalar to add.
-   * @return {Vector2} A reference to this vector.
-   */
   addScalar(s) {
     this.x += s;
     this.y += s;
     return this;
   }
-  /**
-   * Adds the given vectors and stores the result in this instance.
-   *
-   * @param {Vector2} a - The first vector.
-   * @param {Vector2} b - The second vector.
-   * @return {Vector2} A reference to this vector.
-   */
   addVectors(a, b) {
     this.x = a.x + b.x;
     this.y = a.y + b.y;
     return this;
   }
-  /**
-   * Adds the given vector scaled by the given factor to this instance.
-   *
-   * @param {Vector2} v - The vector.
-   * @param {number} s - The factor that scales `v`.
-   * @return {Vector2} A reference to this vector.
-   */
   addScaledVector(v, s) {
     this.x += v.x * s;
     this.y += v.y * s;
     return this;
   }
-  /**
-   * Subtracts the given vector from this instance.
-   *
-   * @param {Vector2} v - The vector to subtract.
-   * @return {Vector2} A reference to this vector.
-   */
   sub(v) {
     this.x -= v.x;
     this.y -= v.y;
     return this;
   }
-  /**
-   * Subtracts the given scalar value from all components of this instance.
-   *
-   * @param {number} s - The scalar to subtract.
-   * @return {Vector2} A reference to this vector.
-   */
   subScalar(s) {
     this.x -= s;
     this.y -= s;
     return this;
   }
-  /**
-   * Subtracts the given vectors and stores the result in this instance.
-   *
-   * @param {Vector2} a - The first vector.
-   * @param {Vector2} b - The second vector.
-   * @return {Vector2} A reference to this vector.
-   */
   subVectors(a, b) {
     this.x = a.x - b.x;
     this.y = a.y - b.y;
     return this;
   }
-  /**
-   * Multiplies the given vector with this instance.
-   *
-   * @param {Vector2} v - The vector to multiply.
-   * @return {Vector2} A reference to this vector.
-   */
   multiply(v) {
     this.x *= v.x;
     this.y *= v.y;
     return this;
   }
-  /**
-   * Multiplies the given scalar value with all components of this instance.
-   *
-   * @param {number} scalar - The scalar to multiply.
-   * @return {Vector2} A reference to this vector.
-   */
   multiplyScalar(scalar) {
     this.x *= scalar;
     this.y *= scalar;
     return this;
   }
-  /**
-   * Divides this instance by the given vector.
-   *
-   * @param {Vector2} v - The vector to divide.
-   * @return {Vector2} A reference to this vector.
-   */
   divide(v) {
     this.x /= v.x;
     this.y /= v.y;
     return this;
   }
-  /**
-   * Divides this vector by the given scalar.
-   *
-   * @param {number} scalar - The scalar to divide.
-   * @return {Vector2} A reference to this vector.
-   */
   divideScalar(scalar) {
     return this.multiplyScalar(1 / scalar);
   }
-  /**
-   * Multiplies this vector (with an implicit 1 as the 3rd component) by
-   * the given 3x3 matrix.
-   *
-   * @param {Matrix3} m - The matrix to apply.
-   * @return {Vector2} A reference to this vector.
-   */
   applyMatrix3(m) {
     const x = this.x, y = this.y;
     const e = m.elements;
@@ -998,322 +580,124 @@ var Vector2 = class _Vector2 {
     this.y = e[1] * x + e[4] * y + e[7];
     return this;
   }
-  /**
-   * If this vector's x or y value is greater than the given vector's x or y
-   * value, replace that value with the corresponding min value.
-   *
-   * @param {Vector2} v - The vector.
-   * @return {Vector2} A reference to this vector.
-   */
   min(v) {
     this.x = Math.min(this.x, v.x);
     this.y = Math.min(this.y, v.y);
     return this;
   }
-  /**
-   * If this vector's x or y value is less than the given vector's x or y
-   * value, replace that value with the corresponding max value.
-   *
-   * @param {Vector2} v - The vector.
-   * @return {Vector2} A reference to this vector.
-   */
   max(v) {
     this.x = Math.max(this.x, v.x);
     this.y = Math.max(this.y, v.y);
     return this;
   }
-  /**
-   * If this vector's x or y value is greater than the max vector's x or y
-   * value, it is replaced by the corresponding value.
-   * If this vector's x or y value is less than the min vector's x or y value,
-   * it is replaced by the corresponding value.
-   *
-   * @param {Vector2} min - The minimum x and y values.
-   * @param {Vector2} max - The maximum x and y values in the desired range.
-   * @return {Vector2} A reference to this vector.
-   */
   clamp(min, max) {
     this.x = clamp(this.x, min.x, max.x);
     this.y = clamp(this.y, min.y, max.y);
     return this;
   }
-  /**
-   * If this vector's x or y values are greater than the max value, they are
-   * replaced by the max value.
-   * If this vector's x or y values are less than the min value, they are
-   * replaced by the min value.
-   *
-   * @param {number} minVal - The minimum value the components will be clamped to.
-   * @param {number} maxVal - The maximum value the components will be clamped to.
-   * @return {Vector2} A reference to this vector.
-   */
   clampScalar(minVal, maxVal) {
     this.x = clamp(this.x, minVal, maxVal);
     this.y = clamp(this.y, minVal, maxVal);
     return this;
   }
-  /**
-   * If this vector's length is greater than the max value, it is replaced by
-   * the max value.
-   * If this vector's length is less than the min value, it is replaced by the
-   * min value.
-   *
-   * @param {number} min - The minimum value the vector length will be clamped to.
-   * @param {number} max - The maximum value the vector length will be clamped to.
-   * @return {Vector2} A reference to this vector.
-   */
   clampLength(min, max) {
     const length = this.length();
     return this.divideScalar(length || 1).multiplyScalar(clamp(length, min, max));
   }
-  /**
-   * The components of this vector are rounded down to the nearest integer value.
-   *
-   * @return {Vector2} A reference to this vector.
-   */
   floor() {
     this.x = Math.floor(this.x);
     this.y = Math.floor(this.y);
     return this;
   }
-  /**
-   * The components of this vector are rounded up to the nearest integer value.
-   *
-   * @return {Vector2} A reference to this vector.
-   */
   ceil() {
     this.x = Math.ceil(this.x);
     this.y = Math.ceil(this.y);
     return this;
   }
-  /**
-   * The components of this vector are rounded to the nearest integer value
-   *
-   * @return {Vector2} A reference to this vector.
-   */
   round() {
     this.x = Math.round(this.x);
     this.y = Math.round(this.y);
     return this;
   }
-  /**
-   * The components of this vector are rounded towards zero (up if negative,
-   * down if positive) to an integer value.
-   *
-   * @return {Vector2} A reference to this vector.
-   */
   roundToZero() {
     this.x = Math.trunc(this.x);
     this.y = Math.trunc(this.y);
     return this;
   }
-  /**
-   * Inverts this vector - i.e. sets x = -x and y = -y.
-   *
-   * @return {Vector2} A reference to this vector.
-   */
   negate() {
     this.x = -this.x;
     this.y = -this.y;
     return this;
   }
-  /**
-   * Calculates the dot product of the given vector with this instance.
-   *
-   * @param {Vector2} v - The vector to compute the dot product with.
-   * @return {number} The result of the dot product.
-   */
   dot(v) {
     return this.x * v.x + this.y * v.y;
   }
-  /**
-   * Calculates the cross product of the given vector with this instance.
-   *
-   * @param {Vector2} v - The vector to compute the cross product with.
-   * @return {number} The result of the cross product.
-   */
   cross(v) {
     return this.x * v.y - this.y * v.x;
   }
-  /**
-   * Computes the square of the Euclidean length (straight-line length) from
-   * (0, 0) to (x, y). If you are comparing the lengths of vectors, you should
-   * compare the length squared instead as it is slightly more efficient to calculate.
-   *
-   * @return {number} The square length of this vector.
-   */
   lengthSq() {
     return this.x * this.x + this.y * this.y;
   }
-  /**
-   * Computes the  Euclidean length (straight-line length) from (0, 0) to (x, y).
-   *
-   * @return {number} The length of this vector.
-   */
   length() {
     return Math.sqrt(this.x * this.x + this.y * this.y);
   }
-  /**
-   * Computes the Manhattan length of this vector.
-   *
-   * @return {number} The length of this vector.
-   */
   manhattanLength() {
     return Math.abs(this.x) + Math.abs(this.y);
   }
-  /**
-   * Converts this vector to a unit vector - that is, sets it equal to a vector
-   * with the same direction as this one, but with a vector length of `1`.
-   *
-   * @return {Vector2} A reference to this vector.
-   */
   normalize() {
     return this.divideScalar(this.length() || 1);
   }
-  /**
-   * Computes the angle in radians of this vector with respect to the positive x-axis.
-   *
-   * @return {number} The angle in radians.
-   */
   angle() {
     const angle = Math.atan2(-this.y, -this.x) + Math.PI;
     return angle;
   }
-  /**
-   * Returns the angle between the given vector and this instance in radians.
-   *
-   * @param {Vector2} v - The vector to compute the angle with.
-   * @return {number} The angle in radians.
-   */
   angleTo(v) {
     const denominator = Math.sqrt(this.lengthSq() * v.lengthSq());
     if (denominator === 0) return Math.PI / 2;
     const theta = this.dot(v) / denominator;
     return Math.acos(clamp(theta, -1, 1));
   }
-  /**
-   * Computes the distance from the given vector to this instance.
-   *
-   * @param {Vector2} v - The vector to compute the distance to.
-   * @return {number} The distance.
-   */
   distanceTo(v) {
     return Math.sqrt(this.distanceToSquared(v));
   }
-  /**
-   * Computes the squared distance from the given vector to this instance.
-   * If you are just comparing the distance with another distance, you should compare
-   * the distance squared instead as it is slightly more efficient to calculate.
-   *
-   * @param {Vector2} v - The vector to compute the squared distance to.
-   * @return {number} The squared distance.
-   */
   distanceToSquared(v) {
     const dx = this.x - v.x, dy = this.y - v.y;
     return dx * dx + dy * dy;
   }
-  /**
-   * Computes the Manhattan distance from the given vector to this instance.
-   *
-   * @param {Vector2} v - The vector to compute the Manhattan distance to.
-   * @return {number} The Manhattan distance.
-   */
   manhattanDistanceTo(v) {
     return Math.abs(this.x - v.x) + Math.abs(this.y - v.y);
   }
-  /**
-   * Sets this vector to a vector with the same direction as this one, but
-   * with the specified length.
-   *
-   * @param {number} length - The new length of this vector.
-   * @return {Vector2} A reference to this vector.
-   */
   setLength(length) {
     return this.normalize().multiplyScalar(length);
   }
-  /**
-   * Linearly interpolates between the given vector and this instance, where
-   * alpha is the percent distance along the line - alpha = 0 will be this
-   * vector, and alpha = 1 will be the given one.
-   *
-   * @param {Vector2} v - The vector to interpolate towards.
-   * @param {number} alpha - The interpolation factor, typically in the closed interval `[0, 1]`.
-   * @return {Vector2} A reference to this vector.
-   */
   lerp(v, alpha) {
     this.x += (v.x - this.x) * alpha;
     this.y += (v.y - this.y) * alpha;
     return this;
   }
-  /**
-   * Linearly interpolates between the given vectors, where alpha is the percent
-   * distance along the line - alpha = 0 will be first vector, and alpha = 1 will
-   * be the second one. The result is stored in this instance.
-   *
-   * @param {Vector2} v1 - The first vector.
-   * @param {Vector2} v2 - The second vector.
-   * @param {number} alpha - The interpolation factor, typically in the closed interval `[0, 1]`.
-   * @return {Vector2} A reference to this vector.
-   */
   lerpVectors(v1, v2, alpha) {
     this.x = v1.x + (v2.x - v1.x) * alpha;
     this.y = v1.y + (v2.y - v1.y) * alpha;
     return this;
   }
-  /**
-   * Returns `true` if this vector is equal with the given one.
-   *
-   * @param {Vector2} v - The vector to test for equality.
-   * @return {boolean} Whether this vector is equal with the given one.
-   */
   equals(v) {
     return v.x === this.x && v.y === this.y;
   }
-  /**
-   * Sets this vector's x value to be `array[ offset ]` and y
-   * value to be `array[ offset + 1 ]`.
-   *
-   * @param {Array<number>} array - An array holding the vector component values.
-   * @param {number} [offset=0] - The offset into the array.
-   * @return {Vector2} A reference to this vector.
-   */
   fromArray(array, offset = 0) {
     this.x = array[offset];
     this.y = array[offset + 1];
     return this;
   }
-  /**
-   * Writes the components of this vector to the given array. If no array is provided,
-   * the method returns a new instance.
-   *
-   * @param {Array<number>} [array=[]] - The target array holding the vector components.
-   * @param {number} [offset=0] - Index of the first element in the array.
-   * @return {Array<number>} The vector components.
-   */
   toArray(array = [], offset = 0) {
     array[offset] = this.x;
     array[offset + 1] = this.y;
     return array;
   }
-  /**
-   * Sets the components of this vector from the given buffer attribute.
-   *
-   * @param {BufferAttribute} attribute - The buffer attribute holding vector data.
-   * @param {number} index - The index into the attribute.
-   * @return {Vector2} A reference to this vector.
-   */
   fromBufferAttribute(attribute, index) {
     this.x = attribute.getX(index);
     this.y = attribute.getY(index);
     return this;
   }
-  /**
-   * Rotates this vector around the given center by the given angle.
-   *
-   * @param {Vector2} center - The point around which to rotate.
-   * @param {number} angle - The angle to rotate, in radians.
-   * @return {Vector2} A reference to this vector.
-   */
   rotateAround(center, angle) {
     const c = Math.cos(angle), s = Math.sin(angle);
     const x = this.x - center.x;
@@ -1322,12 +706,6 @@ var Vector2 = class _Vector2 {
     this.y = x * s + y * c + center.y;
     return this;
   }
-  /**
-   * Sets each component of this vector to a pseudo-random value between `0` and
-   * `1`, excluding `1`.
-   *
-   * @return {Vector2} A reference to this vector.
-   */
   random() {
     this.x = Math.random();
     this.y = Math.random();
@@ -1339,14 +717,6 @@ var Vector2 = class _Vector2 {
   }
 };
 var Quaternion = class {
-  /**
-   * Constructs a new quaternion.
-   *
-   * @param {number} [x=0] - The x value of this quaternion.
-   * @param {number} [y=0] - The y value of this quaternion.
-   * @param {number} [z=0] - The z value of this quaternion.
-   * @param {number} [w=1] - The w value of this quaternion.
-   */
   constructor(x = 0, y = 0, z = 0, w = 1) {
     this.isQuaternion = true;
     this._x = x;
@@ -1354,19 +724,6 @@ var Quaternion = class {
     this._z = z;
     this._w = w;
   }
-  /**
-   * Interpolates between two quaternions via SLERP. This implementation assumes the
-   * quaternion data are managed in flat arrays.
-   *
-   * @param {Array<number>} dst - The destination array.
-   * @param {number} dstOffset - An offset into the destination array.
-   * @param {Array<number>} src0 - The source array of the first quaternion.
-   * @param {number} srcOffset0 - An offset into the first source array.
-   * @param {Array<number>} src1 -  The source array of the second quaternion.
-   * @param {number} srcOffset1 - An offset into the second source array.
-   * @param {number} t - The interpolation factor. A value in the range `[0,1]` will interpolate. A value outside the range `[0,1]` will extrapolate.
-   * @see {@link Quaternion#slerp}
-   */
   static slerpFlat(dst, dstOffset, src0, srcOffset0, src1, srcOffset1, t) {
     let x0 = src0[srcOffset0 + 0], y0 = src0[srcOffset0 + 1], z0 = src0[srcOffset0 + 2], w0 = src0[srcOffset0 + 3];
     let x1 = src1[srcOffset1 + 0], y1 = src1[srcOffset1 + 1], z1 = src1[srcOffset1 + 2], w1 = src1[srcOffset1 + 3];
@@ -1406,19 +763,6 @@ var Quaternion = class {
     dst[dstOffset + 2] = z0;
     dst[dstOffset + 3] = w0;
   }
-  /**
-   * Multiplies two quaternions. This implementation assumes the quaternion data are managed
-   * in flat arrays.
-   *
-   * @param {Array<number>} dst - The destination array.
-   * @param {number} dstOffset - An offset into the destination array.
-   * @param {Array<number>} src0 - The source array of the first quaternion.
-   * @param {number} srcOffset0 - An offset into the first source array.
-   * @param {Array<number>} src1 -  The source array of the second quaternion.
-   * @param {number} srcOffset1 - An offset into the second source array.
-   * @return {Array<number>} The destination array.
-   * @see {@link Quaternion#multiplyQuaternions}.
-   */
   static multiplyQuaternionsFlat(dst, dstOffset, src0, srcOffset0, src1, srcOffset1) {
     const x0 = src0[srcOffset0];
     const y0 = src0[srcOffset0 + 1];
@@ -1434,12 +778,6 @@ var Quaternion = class {
     dst[dstOffset + 3] = w0 * w1 - x0 * x1 - y0 * y1 - z0 * z1;
     return dst;
   }
-  /**
-   * The x value of this quaternion.
-   *
-   * @type {number}
-   * @default 0
-   */
   get x() {
     return this._x;
   }
@@ -1447,12 +785,6 @@ var Quaternion = class {
     this._x = value;
     this._onChangeCallback();
   }
-  /**
-   * The y value of this quaternion.
-   *
-   * @type {number}
-   * @default 0
-   */
   get y() {
     return this._y;
   }
@@ -1460,12 +792,6 @@ var Quaternion = class {
     this._y = value;
     this._onChangeCallback();
   }
-  /**
-   * The z value of this quaternion.
-   *
-   * @type {number}
-   * @default 0
-   */
   get z() {
     return this._z;
   }
@@ -1473,12 +799,6 @@ var Quaternion = class {
     this._z = value;
     this._onChangeCallback();
   }
-  /**
-   * The w value of this quaternion.
-   *
-   * @type {number}
-   * @default 1
-   */
   get w() {
     return this._w;
   }
@@ -1486,15 +806,6 @@ var Quaternion = class {
     this._w = value;
     this._onChangeCallback();
   }
-  /**
-   * Sets the quaternion components.
-   *
-   * @param {number} x - The x value of this quaternion.
-   * @param {number} y - The y value of this quaternion.
-   * @param {number} z - The z value of this quaternion.
-   * @param {number} w - The w value of this quaternion.
-   * @return {Quaternion} A reference to this quaternion.
-   */
   set(x, y, z, w) {
     this._x = x;
     this._y = y;
@@ -1503,20 +814,9 @@ var Quaternion = class {
     this._onChangeCallback();
     return this;
   }
-  /**
-   * Returns a new quaternion with copied values from this instance.
-   *
-   * @return {Quaternion} A clone of this instance.
-   */
   clone() {
     return new this.constructor(this._x, this._y, this._z, this._w);
   }
-  /**
-   * Copies the values of the given quaternion to this instance.
-   *
-   * @param {Quaternion} quaternion - The quaternion to copy.
-   * @return {Quaternion} A reference to this quaternion.
-   */
   copy(quaternion) {
     this._x = quaternion.x;
     this._y = quaternion.y;
@@ -1525,14 +825,6 @@ var Quaternion = class {
     this._onChangeCallback();
     return this;
   }
-  /**
-   * Sets this quaternion from the rotation specified by the given
-   * Euler angles.
-   *
-   * @param {Euler} euler - The Euler angles.
-   * @param {boolean} [update=true] - Whether the internal `onChange` callback should be executed or not.
-   * @return {Quaternion} A reference to this quaternion.
-   */
   setFromEuler(euler, update = true) {
     const x = euler._x, y = euler._y, z = euler._z, order = euler._order;
     const cos = Math.cos;
@@ -1586,13 +878,6 @@ var Quaternion = class {
     if (update === true) this._onChangeCallback();
     return this;
   }
-  /**
-   * Sets this quaternion from the given axis and angle.
-   *
-   * @param {Vector3} axis - The normalized axis.
-   * @param {number} angle - The angle in radians.
-   * @return {Quaternion} A reference to this quaternion.
-   */
   setFromAxisAngle(axis, angle) {
     const halfAngle = angle / 2, s = Math.sin(halfAngle);
     this._x = axis.x * s;
@@ -1602,12 +887,6 @@ var Quaternion = class {
     this._onChangeCallback();
     return this;
   }
-  /**
-   * Sets this quaternion from the given rotation matrix.
-   *
-   * @param {Matrix4} m - A 4x4 matrix of which the upper 3x3 of matrix is a pure rotation matrix (i.e. unscaled).
-   * @return {Quaternion} A reference to this quaternion.
-   */
   setFromRotationMatrix(m) {
     const te = m.elements, m11 = te[0], m12 = te[4], m13 = te[8], m21 = te[1], m22 = te[5], m23 = te[9], m31 = te[2], m32 = te[6], m33 = te[10], trace = m11 + m22 + m33;
     if (trace > 0) {
@@ -1638,14 +917,6 @@ var Quaternion = class {
     this._onChangeCallback();
     return this;
   }
-  /**
-   * Sets this quaternion to the rotation required to rotate the direction vector
-   * `vFrom` to the direction vector `vTo`.
-   *
-   * @param {Vector3} vFrom - The first (normalized) direction vector.
-   * @param {Vector3} vTo - The second (normalized) direction vector.
-   * @return {Quaternion} A reference to this quaternion.
-   */
   setFromUnitVectors(vFrom, vTo) {
     let r = vFrom.dot(vTo) + 1;
     if (r < 1e-8) {
@@ -1669,23 +940,9 @@ var Quaternion = class {
     }
     return this.normalize();
   }
-  /**
-   * Returns the angle between this quaternion and the given one in radians.
-   *
-   * @param {Quaternion} q - The quaternion to compute the angle with.
-   * @return {number} The angle in radians.
-   */
   angleTo(q) {
     return 2 * Math.acos(Math.abs(clamp(this.dot(q), -1, 1)));
   }
-  /**
-   * Rotates this quaternion by a given angular step to the given quaternion.
-   * The method ensures that the final quaternion will not overshoot `q`.
-   *
-   * @param {Quaternion} q - The target quaternion.
-   * @param {number} step - The angular step in radians.
-   * @return {Quaternion} A reference to this quaternion.
-   */
   rotateTowards(q, step) {
     const angle = this.angleTo(q);
     if (angle === 0) return this;
@@ -1693,31 +950,12 @@ var Quaternion = class {
     this.slerp(q, t);
     return this;
   }
-  /**
-   * Sets this quaternion to the identity quaternion; that is, to the
-   * quaternion that represents "no rotation".
-   *
-   * @return {Quaternion} A reference to this quaternion.
-   */
   identity() {
     return this.set(0, 0, 0, 1);
   }
-  /**
-   * Inverts this quaternion via {@link Quaternion#conjugate}. The
-   * quaternion is assumed to have unit length.
-   *
-   * @return {Quaternion} A reference to this quaternion.
-   */
   invert() {
     return this.conjugate();
   }
-  /**
-   * Returns the rotational conjugate of this quaternion. The conjugate of a
-   * quaternion represents the same rotation in the opposite direction about
-   * the rotational axis.
-   *
-   * @return {Quaternion} A reference to this quaternion.
-   */
   conjugate() {
     this._x *= -1;
     this._y *= -1;
@@ -1725,41 +963,15 @@ var Quaternion = class {
     this._onChangeCallback();
     return this;
   }
-  /**
-   * Calculates the dot product of this quaternion and the given one.
-   *
-   * @param {Quaternion} v - The quaternion to compute the dot product with.
-   * @return {number} The result of the dot product.
-   */
   dot(v) {
     return this._x * v._x + this._y * v._y + this._z * v._z + this._w * v._w;
   }
-  /**
-   * Computes the squared Euclidean length (straight-line length) of this quaternion,
-   * considered as a 4 dimensional vector. This can be useful if you are comparing the
-   * lengths of two quaternions, as this is a slightly more efficient calculation than
-   * {@link Quaternion#length}.
-   *
-   * @return {number} The squared Euclidean length.
-   */
   lengthSq() {
     return this._x * this._x + this._y * this._y + this._z * this._z + this._w * this._w;
   }
-  /**
-   * Computes the Euclidean length (straight-line length) of this quaternion,
-   * considered as a 4 dimensional vector.
-   *
-   * @return {number} The Euclidean length.
-   */
   length() {
     return Math.sqrt(this._x * this._x + this._y * this._y + this._z * this._z + this._w * this._w);
   }
-  /**
-   * Normalizes this quaternion - that is, calculated the quaternion that performs
-   * the same rotation as this one, but has a length equal to `1`.
-   *
-   * @return {Quaternion} A reference to this quaternion.
-   */
   normalize() {
     let l = this.length();
     if (l === 0) {
@@ -1777,31 +989,12 @@ var Quaternion = class {
     this._onChangeCallback();
     return this;
   }
-  /**
-   * Multiplies this quaternion by the given one.
-   *
-   * @param {Quaternion} q - The quaternion.
-   * @return {Quaternion} A reference to this quaternion.
-   */
   multiply(q) {
     return this.multiplyQuaternions(this, q);
   }
-  /**
-   * Pre-multiplies this quaternion by the given one.
-   *
-   * @param {Quaternion} q - The quaternion.
-   * @return {Quaternion} A reference to this quaternion.
-   */
   premultiply(q) {
     return this.multiplyQuaternions(q, this);
   }
-  /**
-   * Multiplies the given quaternions and stores the result in this instance.
-   *
-   * @param {Quaternion} a - The first quaternion.
-   * @param {Quaternion} b - The second quaternion.
-   * @return {Quaternion} A reference to this quaternion.
-   */
   multiplyQuaternions(a, b) {
     const qax = a._x, qay = a._y, qaz = a._z, qaw = a._w;
     const qbx = b._x, qby = b._y, qbz = b._z, qbw = b._w;
@@ -1812,13 +1005,6 @@ var Quaternion = class {
     this._onChangeCallback();
     return this;
   }
-  /**
-   * Performs a spherical linear interpolation between this quaternion and the target quaternion.
-   *
-   * @param {Quaternion} qb - The target quaternion.
-   * @param {number} t - The interpolation factor. A value in the range `[0,1]` will interpolate. A value outside the range `[0,1]` will extrapolate.
-   * @return {Quaternion} A reference to this quaternion.
-   */
   slerp(qb, t) {
     let x = qb._x, y = qb._y, z = qb._z, w = qb._w;
     let dot = this.dot(qb);
@@ -1849,52 +1035,20 @@ var Quaternion = class {
     }
     return this;
   }
-  /**
-   * Performs a spherical linear interpolation between the given quaternions
-   * and stores the result in this quaternion.
-   *
-   * @param {Quaternion} qa - The source quaternion.
-   * @param {Quaternion} qb - The target quaternion.
-   * @param {number} t - The interpolation factor in the closed interval `[0, 1]`.
-   * @return {Quaternion} A reference to this quaternion.
-   */
   slerpQuaternions(qa, qb, t) {
     return this.copy(qa).slerp(qb, t);
   }
-  /**
-   * Sets this quaternion to a uniformly random, normalized quaternion.
-   *
-   * @return {Quaternion} A reference to this quaternion.
-   */
   random() {
     const theta1 = 2 * Math.PI * Math.random();
     const theta2 = 2 * Math.PI * Math.random();
     const x0 = Math.random();
     const r1 = Math.sqrt(1 - x0);
     const r2 = Math.sqrt(x0);
-    return this.set(
-      r1 * Math.sin(theta1),
-      r1 * Math.cos(theta1),
-      r2 * Math.sin(theta2),
-      r2 * Math.cos(theta2)
-    );
+    return this.set(r1 * Math.sin(theta1), r1 * Math.cos(theta1), r2 * Math.sin(theta2), r2 * Math.cos(theta2));
   }
-  /**
-   * Returns `true` if this quaternion is equal with the given one.
-   *
-   * @param {Quaternion} quaternion - The quaternion to test for equality.
-   * @return {boolean} Whether this quaternion is equal with the given one.
-   */
   equals(quaternion) {
     return quaternion._x === this._x && quaternion._y === this._y && quaternion._z === this._z && quaternion._w === this._w;
   }
-  /**
-   * Sets this quaternion's components from the given array.
-   *
-   * @param {Array<number>} array - An array holding the quaternion component values.
-   * @param {number} [offset=0] - The offset into the array.
-   * @return {Quaternion} A reference to this quaternion.
-   */
   fromArray(array, offset = 0) {
     this._x = array[offset];
     this._y = array[offset + 1];
@@ -1903,14 +1057,6 @@ var Quaternion = class {
     this._onChangeCallback();
     return this;
   }
-  /**
-   * Writes the components of this quaternion to the given array. If no array is provided,
-   * the method returns a new instance.
-   *
-   * @param {Array<number>} [array=[]] - The target array holding the quaternion components.
-   * @param {number} [offset=0] - Index of the first element in the array.
-   * @return {Array<number>} The quaternion components.
-   */
   toArray(array = [], offset = 0) {
     array[offset] = this._x;
     array[offset + 1] = this._y;
@@ -1918,13 +1064,6 @@ var Quaternion = class {
     array[offset + 3] = this._w;
     return array;
   }
-  /**
-   * Sets the components of this quaternion from the given buffer attribute.
-   *
-   * @param {BufferAttribute} attribute - The buffer attribute holding quaternion data.
-   * @param {number} index - The index into the attribute.
-   * @return {Quaternion} A reference to this quaternion.
-   */
   fromBufferAttribute(attribute, index) {
     this._x = attribute.getX(index);
     this._y = attribute.getY(index);
@@ -1933,12 +1072,6 @@ var Quaternion = class {
     this._onChangeCallback();
     return this;
   }
-  /**
-   * This methods defines the serialization result of this class. Returns the
-   * numerical elements of this quaternion in an array of format `[x, y, z, w]`.
-   *
-   * @return {Array<number>} The serialized quaternion.
-   */
   toJSON() {
     return this.toArray();
   }
@@ -1959,26 +1092,11 @@ var Vector3 = class _Vector3 {
   static {
     _Vector3.prototype.isVector3 = true;
   }
-  /**
-   * Constructs a new 3D vector.
-   *
-   * @param {number} [x=0] - The x value of this vector.
-   * @param {number} [y=0] - The y value of this vector.
-   * @param {number} [z=0] - The z value of this vector.
-   */
   constructor(x = 0, y = 0, z = 0) {
     this.x = x;
     this.y = y;
     this.z = z;
   }
-  /**
-   * Sets the vector components.
-   *
-   * @param {number} x - The value of the x component.
-   * @param {number} y - The value of the y component.
-   * @param {number} z - The value of the z component.
-   * @return {Vector3} A reference to this vector.
-   */
   set(x, y, z) {
     if (z === void 0) z = this.z;
     this.x = x;
@@ -1986,55 +1104,24 @@ var Vector3 = class _Vector3 {
     this.z = z;
     return this;
   }
-  /**
-   * Sets the vector components to the same value.
-   *
-   * @param {number} scalar - The value to set for all vector components.
-   * @return {Vector3} A reference to this vector.
-   */
   setScalar(scalar) {
     this.x = scalar;
     this.y = scalar;
     this.z = scalar;
     return this;
   }
-  /**
-   * Sets the vector's x component to the given value.
-   *
-   * @param {number} x - The value to set.
-   * @return {Vector3} A reference to this vector.
-   */
   setX(x) {
     this.x = x;
     return this;
   }
-  /**
-   * Sets the vector's y component to the given value.
-   *
-   * @param {number} y - The value to set.
-   * @return {Vector3} A reference to this vector.
-   */
   setY(y) {
     this.y = y;
     return this;
   }
-  /**
-   * Sets the vector's z component to the given value.
-   *
-   * @param {number} z - The value to set.
-   * @return {Vector3} A reference to this vector.
-   */
   setZ(z) {
     this.z = z;
     return this;
   }
-  /**
-   * Allows to set a vector component with an index.
-   *
-   * @param {number} index - The component index. `0` equals to x, `1` equals to y, `2` equals to z.
-   * @param {number} value - The value to set.
-   * @return {Vector3} A reference to this vector.
-   */
   setComponent(index, value) {
     switch (index) {
       case 0:
@@ -2051,12 +1138,6 @@ var Vector3 = class _Vector3 {
     }
     return this;
   }
-  /**
-   * Returns the value of the vector component which matches the given index.
-   *
-   * @param {number} index - The component index. `0` equals to x, `1` equals to y, `2` equals to z.
-   * @return {number} A vector component value.
-   */
   getComponent(index) {
     switch (index) {
       case 0:
@@ -2069,175 +1150,81 @@ var Vector3 = class _Vector3 {
         throw new Error("THREE.Vector3: index is out of range: " + index);
     }
   }
-  /**
-   * Returns a new vector with copied values from this instance.
-   *
-   * @return {Vector3} A clone of this instance.
-   */
   clone() {
     return new this.constructor(this.x, this.y, this.z);
   }
-  /**
-   * Copies the values of the given vector to this instance.
-   *
-   * @param {Vector3} v - The vector to copy.
-   * @return {Vector3} A reference to this vector.
-   */
   copy(v) {
     this.x = v.x;
     this.y = v.y;
     this.z = v.z;
     return this;
   }
-  /**
-   * Adds the given vector to this instance.
-   *
-   * @param {Vector3} v - The vector to add.
-   * @return {Vector3} A reference to this vector.
-   */
   add(v) {
     this.x += v.x;
     this.y += v.y;
     this.z += v.z;
     return this;
   }
-  /**
-   * Adds the given scalar value to all components of this instance.
-   *
-   * @param {number} s - The scalar to add.
-   * @return {Vector3} A reference to this vector.
-   */
   addScalar(s) {
     this.x += s;
     this.y += s;
     this.z += s;
     return this;
   }
-  /**
-   * Adds the given vectors and stores the result in this instance.
-   *
-   * @param {Vector3} a - The first vector.
-   * @param {Vector3} b - The second vector.
-   * @return {Vector3} A reference to this vector.
-   */
   addVectors(a, b) {
     this.x = a.x + b.x;
     this.y = a.y + b.y;
     this.z = a.z + b.z;
     return this;
   }
-  /**
-   * Adds the given vector scaled by the given factor to this instance.
-   *
-   * @param {Vector3|Vector4} v - The vector.
-   * @param {number} s - The factor that scales `v`.
-   * @return {Vector3} A reference to this vector.
-   */
   addScaledVector(v, s) {
     this.x += v.x * s;
     this.y += v.y * s;
     this.z += v.z * s;
     return this;
   }
-  /**
-   * Subtracts the given vector from this instance.
-   *
-   * @param {Vector3} v - The vector to subtract.
-   * @return {Vector3} A reference to this vector.
-   */
   sub(v) {
     this.x -= v.x;
     this.y -= v.y;
     this.z -= v.z;
     return this;
   }
-  /**
-   * Subtracts the given scalar value from all components of this instance.
-   *
-   * @param {number} s - The scalar to subtract.
-   * @return {Vector3} A reference to this vector.
-   */
   subScalar(s) {
     this.x -= s;
     this.y -= s;
     this.z -= s;
     return this;
   }
-  /**
-   * Subtracts the given vectors and stores the result in this instance.
-   *
-   * @param {Vector3} a - The first vector.
-   * @param {Vector3} b - The second vector.
-   * @return {Vector3} A reference to this vector.
-   */
   subVectors(a, b) {
     this.x = a.x - b.x;
     this.y = a.y - b.y;
     this.z = a.z - b.z;
     return this;
   }
-  /**
-   * Multiplies the given vector with this instance.
-   *
-   * @param {Vector3} v - The vector to multiply.
-   * @return {Vector3} A reference to this vector.
-   */
   multiply(v) {
     this.x *= v.x;
     this.y *= v.y;
     this.z *= v.z;
     return this;
   }
-  /**
-   * Multiplies the given scalar value with all components of this instance.
-   *
-   * @param {number} scalar - The scalar to multiply.
-   * @return {Vector3} A reference to this vector.
-   */
   multiplyScalar(scalar) {
     this.x *= scalar;
     this.y *= scalar;
     this.z *= scalar;
     return this;
   }
-  /**
-   * Multiplies the given vectors and stores the result in this instance.
-   *
-   * @param {Vector3} a - The first vector.
-   * @param {Vector3} b - The second vector.
-   * @return {Vector3} A reference to this vector.
-   */
   multiplyVectors(a, b) {
     this.x = a.x * b.x;
     this.y = a.y * b.y;
     this.z = a.z * b.z;
     return this;
   }
-  /**
-   * Applies the given Euler rotation to this vector.
-   *
-   * @param {Euler} euler - The Euler angles.
-   * @return {Vector3} A reference to this vector.
-   */
   applyEuler(euler) {
     return this.applyQuaternion(_quaternion$5.setFromEuler(euler));
   }
-  /**
-   * Applies a rotation specified by an axis and an angle to this vector.
-   *
-   * @param {Vector3} axis - A normalized vector representing the rotation axis.
-   * @param {number} angle - The angle in radians.
-   * @return {Vector3} A reference to this vector.
-   */
   applyAxisAngle(axis, angle) {
     return this.applyQuaternion(_quaternion$5.setFromAxisAngle(axis, angle));
   }
-  /**
-   * Multiplies this vector with the given 3x3 matrix.
-   *
-   * @param {Matrix3} m - The 3x3 matrix.
-   * @return {Vector3} A reference to this vector.
-   */
   applyMatrix3(m) {
     const x = this.x, y = this.y, z = this.z;
     const e = m.elements;
@@ -2246,23 +1233,9 @@ var Vector3 = class _Vector3 {
     this.z = e[2] * x + e[5] * y + e[8] * z;
     return this;
   }
-  /**
-   * Multiplies this vector by the given normal matrix and normalizes
-   * the result.
-   *
-   * @param {Matrix3} m - The normal matrix.
-   * @return {Vector3} A reference to this vector.
-   */
   applyNormalMatrix(m) {
     return this.applyMatrix3(m).normalize();
   }
-  /**
-   * Multiplies this vector (with an implicit 1 in the 4th dimension) by m, and
-   * divides by perspective.
-   *
-   * @param {Matrix4} m - The matrix to apply.
-   * @return {Vector3} A reference to this vector.
-   */
   applyMatrix4(m) {
     const x = this.x, y = this.y, z = this.z;
     const e = m.elements;
@@ -2272,12 +1245,6 @@ var Vector3 = class _Vector3 {
     this.z = (e[2] * x + e[6] * y + e[10] * z + e[14]) * w;
     return this;
   }
-  /**
-   * Applies the given Quaternion to this vector.
-   *
-   * @param {Quaternion} q - The Quaternion.
-   * @return {Vector3} A reference to this vector.
-   */
   applyQuaternion(q) {
     const vx = this.x, vy = this.y, vz = this.z;
     const qx = q.x, qy = q.y, qz = q.z, qw = q.w;
@@ -2289,33 +1256,12 @@ var Vector3 = class _Vector3 {
     this.z = vz + qw * tz + qx * ty - qy * tx;
     return this;
   }
-  /**
-   * Projects this vector from world space into the camera's normalized
-   * device coordinate (NDC) space.
-   *
-   * @param {Camera} camera - The camera.
-   * @return {Vector3} A reference to this vector.
-   */
   project(camera) {
     return this.applyMatrix4(camera.matrixWorldInverse).applyMatrix4(camera.projectionMatrix);
   }
-  /**
-   * Unprojects this vector from the camera's normalized device coordinate (NDC)
-   * space into world space.
-   *
-   * @param {Camera} camera - The camera.
-   * @return {Vector3} A reference to this vector.
-   */
   unproject(camera) {
     return this.applyMatrix4(camera.projectionMatrixInverse).applyMatrix4(camera.matrixWorld);
   }
-  /**
-   * Transforms this vector by the upper left 3x3 sub-matrix of the given 4x4 matrix,
-   * and normalizes the result.
-   *
-   * @param {Matrix4} m - The matrix.
-   * @return {Vector3} A reference to this vector.
-   */
   transformDirection(m) {
     const x = this.x, y = this.y, z = this.z;
     const e = m.elements;
@@ -2324,257 +1270,106 @@ var Vector3 = class _Vector3 {
     this.z = e[2] * x + e[6] * y + e[10] * z;
     return this.normalize();
   }
-  /**
-   * Divides this instance by the given vector.
-   *
-   * @param {Vector3} v - The vector to divide.
-   * @return {Vector3} A reference to this vector.
-   */
   divide(v) {
     this.x /= v.x;
     this.y /= v.y;
     this.z /= v.z;
     return this;
   }
-  /**
-   * Divides this vector by the given scalar.
-   *
-   * @param {number} scalar - The scalar to divide.
-   * @return {Vector3} A reference to this vector.
-   */
   divideScalar(scalar) {
     return this.multiplyScalar(1 / scalar);
   }
-  /**
-   * If this vector's x, y or z value is greater than the given vector's x, y or z
-   * value, replace that value with the corresponding min value.
-   *
-   * @param {Vector3} v - The vector.
-   * @return {Vector3} A reference to this vector.
-   */
   min(v) {
     this.x = Math.min(this.x, v.x);
     this.y = Math.min(this.y, v.y);
     this.z = Math.min(this.z, v.z);
     return this;
   }
-  /**
-   * If this vector's x, y or z value is less than the given vector's x, y or z
-   * value, replace that value with the corresponding max value.
-   *
-   * @param {Vector3} v - The vector.
-   * @return {Vector3} A reference to this vector.
-   */
   max(v) {
     this.x = Math.max(this.x, v.x);
     this.y = Math.max(this.y, v.y);
     this.z = Math.max(this.z, v.z);
     return this;
   }
-  /**
-   * If this vector's x, y or z value is greater than the max vector's x, y or z
-   * value, it is replaced by the corresponding value.
-   * If this vector's x, y or z value is less than the min vector's x, y or z value,
-   * it is replaced by the corresponding value.
-   *
-   * @param {Vector3} min - The minimum x, y and z values.
-   * @param {Vector3} max - The maximum x, y and z values in the desired range.
-   * @return {Vector3} A reference to this vector.
-   */
   clamp(min, max) {
     this.x = clamp(this.x, min.x, max.x);
     this.y = clamp(this.y, min.y, max.y);
     this.z = clamp(this.z, min.z, max.z);
     return this;
   }
-  /**
-   * If this vector's x, y or z values are greater than the max value, they are
-   * replaced by the max value.
-   * If this vector's x, y or z values are less than the min value, they are
-   * replaced by the min value.
-   *
-   * @param {number} minVal - The minimum value the components will be clamped to.
-   * @param {number} maxVal - The maximum value the components will be clamped to.
-   * @return {Vector3} A reference to this vector.
-   */
   clampScalar(minVal, maxVal) {
     this.x = clamp(this.x, minVal, maxVal);
     this.y = clamp(this.y, minVal, maxVal);
     this.z = clamp(this.z, minVal, maxVal);
     return this;
   }
-  /**
-   * If this vector's length is greater than the max value, it is replaced by
-   * the max value.
-   * If this vector's length is less than the min value, it is replaced by the
-   * min value.
-   *
-   * @param {number} min - The minimum value the vector length will be clamped to.
-   * @param {number} max - The maximum value the vector length will be clamped to.
-   * @return {Vector3} A reference to this vector.
-   */
   clampLength(min, max) {
     const length = this.length();
     return this.divideScalar(length || 1).multiplyScalar(clamp(length, min, max));
   }
-  /**
-   * The components of this vector are rounded down to the nearest integer value.
-   *
-   * @return {Vector3} A reference to this vector.
-   */
   floor() {
     this.x = Math.floor(this.x);
     this.y = Math.floor(this.y);
     this.z = Math.floor(this.z);
     return this;
   }
-  /**
-   * The components of this vector are rounded up to the nearest integer value.
-   *
-   * @return {Vector3} A reference to this vector.
-   */
   ceil() {
     this.x = Math.ceil(this.x);
     this.y = Math.ceil(this.y);
     this.z = Math.ceil(this.z);
     return this;
   }
-  /**
-   * The components of this vector are rounded to the nearest integer value
-   *
-   * @return {Vector3} A reference to this vector.
-   */
   round() {
     this.x = Math.round(this.x);
     this.y = Math.round(this.y);
     this.z = Math.round(this.z);
     return this;
   }
-  /**
-   * The components of this vector are rounded towards zero (up if negative,
-   * down if positive) to an integer value.
-   *
-   * @return {Vector3} A reference to this vector.
-   */
   roundToZero() {
     this.x = Math.trunc(this.x);
     this.y = Math.trunc(this.y);
     this.z = Math.trunc(this.z);
     return this;
   }
-  /**
-   * Inverts this vector - i.e. sets x = -x, y = -y and z = -z.
-   *
-   * @return {Vector3} A reference to this vector.
-   */
   negate() {
     this.x = -this.x;
     this.y = -this.y;
     this.z = -this.z;
     return this;
   }
-  /**
-   * Calculates the dot product of the given vector with this instance.
-   *
-   * @param {Vector3} v - The vector to compute the dot product with.
-   * @return {number} The result of the dot product.
-   */
   dot(v) {
     return this.x * v.x + this.y * v.y + this.z * v.z;
   }
-  /**
-   * Computes the square of the Euclidean length (straight-line length) from
-   * (0, 0, 0) to (x, y, z). If you are comparing the lengths of vectors, you should
-   * compare the length squared instead as it is slightly more efficient to calculate.
-   *
-   * @return {number} The square length of this vector.
-   */
   lengthSq() {
     return this.x * this.x + this.y * this.y + this.z * this.z;
   }
-  /**
-   * Computes the  Euclidean length (straight-line length) from (0, 0, 0) to (x, y, z).
-   *
-   * @return {number} The length of this vector.
-   */
   length() {
     return Math.sqrt(this.x * this.x + this.y * this.y + this.z * this.z);
   }
-  /**
-   * Computes the Manhattan length of this vector.
-   *
-   * @return {number} The length of this vector.
-   */
   manhattanLength() {
     return Math.abs(this.x) + Math.abs(this.y) + Math.abs(this.z);
   }
-  /**
-   * Converts this vector to a unit vector - that is, sets it equal to a vector
-   * with the same direction as this one, but with a vector length of `1`.
-   *
-   * @return {Vector3} A reference to this vector.
-   */
   normalize() {
     return this.divideScalar(this.length() || 1);
   }
-  /**
-   * Sets this vector to a vector with the same direction as this one, but
-   * with the specified length.
-   *
-   * @param {number} length - The new length of this vector.
-   * @return {Vector3} A reference to this vector.
-   */
   setLength(length) {
     return this.normalize().multiplyScalar(length);
   }
-  /**
-   * Linearly interpolates between the given vector and this instance, where
-   * alpha is the percent distance along the line - alpha = 0 will be this
-   * vector, and alpha = 1 will be the given one.
-   *
-   * @param {Vector3} v - The vector to interpolate towards.
-   * @param {number} alpha - The interpolation factor, typically in the closed interval `[0, 1]`.
-   * @return {Vector3} A reference to this vector.
-   */
   lerp(v, alpha) {
     this.x += (v.x - this.x) * alpha;
     this.y += (v.y - this.y) * alpha;
     this.z += (v.z - this.z) * alpha;
     return this;
   }
-  /**
-   * Linearly interpolates between the given vectors, where alpha is the percent
-   * distance along the line - alpha = 0 will be first vector, and alpha = 1 will
-   * be the second one. The result is stored in this instance.
-   *
-   * @param {Vector3} v1 - The first vector.
-   * @param {Vector3} v2 - The second vector.
-   * @param {number} alpha - The interpolation factor, typically in the closed interval `[0, 1]`.
-   * @return {Vector3} A reference to this vector.
-   */
   lerpVectors(v1, v2, alpha) {
     this.x = v1.x + (v2.x - v1.x) * alpha;
     this.y = v1.y + (v2.y - v1.y) * alpha;
     this.z = v1.z + (v2.z - v1.z) * alpha;
     return this;
   }
-  /**
-   * Calculates the cross product of the given vector with this instance.
-   *
-   * @param {Vector3} v - The vector to compute the cross product with.
-   * @return {Vector3} The result of the cross product.
-   */
   cross(v) {
     return this.crossVectors(this, v);
   }
-  /**
-   * Calculates the cross product of the given vectors and stores the result
-   * in this instance.
-   *
-   * @param {Vector3} a - The first vector.
-   * @param {Vector3} b - The second vector.
-   * @return {Vector3} A reference to this vector.
-   */
   crossVectors(a, b) {
     const ax = a.x, ay = a.y, az = a.z;
     const bx = b.x, by = b.y, bz = b.z;
@@ -2583,97 +1378,38 @@ var Vector3 = class _Vector3 {
     this.z = ax * by - ay * bx;
     return this;
   }
-  /**
-   * Projects this vector onto the given one.
-   *
-   * @param {Vector3} v - The vector to project to.
-   * @return {Vector3} A reference to this vector.
-   */
   projectOnVector(v) {
     const denominator = v.lengthSq();
     if (denominator === 0) return this.set(0, 0, 0);
     const scalar = v.dot(this) / denominator;
     return this.copy(v).multiplyScalar(scalar);
   }
-  /**
-   * Projects this vector onto a plane by subtracting this
-   * vector projected onto the plane's normal from this vector.
-   *
-   * @param {Vector3} planeNormal - The plane normal.
-   * @return {Vector3} A reference to this vector.
-   */
   projectOnPlane(planeNormal) {
     _vector$c.copy(this).projectOnVector(planeNormal);
     return this.sub(_vector$c);
   }
-  /**
-   * Reflects this vector off a plane orthogonal to the given normal vector.
-   *
-   * @param {Vector3} normal - The (normalized) normal vector.
-   * @return {Vector3} A reference to this vector.
-   */
   reflect(normal) {
     return this.sub(_vector$c.copy(normal).multiplyScalar(2 * this.dot(normal)));
   }
-  /**
-   * Returns the angle between the given vector and this instance in radians.
-   *
-   * @param {Vector3} v - The vector to compute the angle with.
-   * @return {number} The angle in radians.
-   */
   angleTo(v) {
     const denominator = Math.sqrt(this.lengthSq() * v.lengthSq());
     if (denominator === 0) return Math.PI / 2;
     const theta = this.dot(v) / denominator;
     return Math.acos(clamp(theta, -1, 1));
   }
-  /**
-   * Computes the distance from the given vector to this instance.
-   *
-   * @param {Vector3} v - The vector to compute the distance to.
-   * @return {number} The distance.
-   */
   distanceTo(v) {
     return Math.sqrt(this.distanceToSquared(v));
   }
-  /**
-   * Computes the squared distance from the given vector to this instance.
-   * If you are just comparing the distance with another distance, you should compare
-   * the distance squared instead as it is slightly more efficient to calculate.
-   *
-   * @param {Vector3} v - The vector to compute the squared distance to.
-   * @return {number} The squared distance.
-   */
   distanceToSquared(v) {
     const dx = this.x - v.x, dy = this.y - v.y, dz = this.z - v.z;
     return dx * dx + dy * dy + dz * dz;
   }
-  /**
-   * Computes the Manhattan distance from the given vector to this instance.
-   *
-   * @param {Vector3} v - The vector to compute the Manhattan distance to.
-   * @return {number} The Manhattan distance.
-   */
   manhattanDistanceTo(v) {
     return Math.abs(this.x - v.x) + Math.abs(this.y - v.y) + Math.abs(this.z - v.z);
   }
-  /**
-   * Sets the vector components from the given spherical coordinates.
-   *
-   * @param {Spherical} s - The spherical coordinates.
-   * @return {Vector3} A reference to this vector.
-   */
   setFromSpherical(s) {
     return this.setFromSphericalCoords(s.radius, s.phi, s.theta);
   }
-  /**
-   * Sets the vector components from the given spherical coordinates.
-   *
-   * @param {number} radius - The radius.
-   * @param {number} phi - The phi angle in radians.
-   * @param {number} theta - The theta angle in radians.
-   * @return {Vector3} A reference to this vector.
-   */
   setFromSphericalCoords(radius, phi, theta) {
     const sinPhiRadius = Math.sin(phi) * radius;
     this.x = sinPhiRadius * Math.sin(theta);
@@ -2681,36 +1417,15 @@ var Vector3 = class _Vector3 {
     this.z = sinPhiRadius * Math.cos(theta);
     return this;
   }
-  /**
-   * Sets the vector components from the given cylindrical coordinates.
-   *
-   * @param {Cylindrical} c - The cylindrical coordinates.
-   * @return {Vector3} A reference to this vector.
-   */
   setFromCylindrical(c) {
     return this.setFromCylindricalCoords(c.radius, c.theta, c.y);
   }
-  /**
-   * Sets the vector components from the given cylindrical coordinates.
-   *
-   * @param {number} radius - The radius.
-   * @param {number} theta - The theta angle in radians.
-   * @param {number} y - The y value.
-   * @return {Vector3} A reference to this vector.
-   */
   setFromCylindricalCoords(radius, theta, y) {
     this.x = radius * Math.sin(theta);
     this.y = y;
     this.z = radius * Math.cos(theta);
     return this;
   }
-  /**
-   * Sets the vector components to the position elements of the
-   * given transformation matrix.
-   *
-   * @param {Matrix4} m - The 4x4 matrix.
-   * @return {Vector3} A reference to this vector.
-   */
   setFromMatrixPosition(m) {
     const e = m.elements;
     this.x = e[12];
@@ -2718,13 +1433,6 @@ var Vector3 = class _Vector3 {
     this.z = e[14];
     return this;
   }
-  /**
-   * Sets the vector components to the scale elements of the
-   * given transformation matrix.
-   *
-   * @param {Matrix4} m - The 4x4 matrix.
-   * @return {Vector3} A reference to this vector.
-   */
   setFromMatrixScale(m) {
     const sx = this.setFromMatrixColumn(m, 0).length();
     const sy = this.setFromMatrixColumn(m, 1).length();
@@ -2734,118 +1442,51 @@ var Vector3 = class _Vector3 {
     this.z = sz;
     return this;
   }
-  /**
-   * Sets the vector components from the specified matrix column.
-   *
-   * @param {Matrix4} m - The 4x4 matrix.
-   * @param {number} index - The column index.
-   * @return {Vector3} A reference to this vector.
-   */
   setFromMatrixColumn(m, index) {
     return this.fromArray(m.elements, index * 4);
   }
-  /**
-   * Sets the vector components from the specified matrix column.
-   *
-   * @param {Matrix3} m - The 3x3 matrix.
-   * @param {number} index - The column index.
-   * @return {Vector3} A reference to this vector.
-   */
   setFromMatrix3Column(m, index) {
     return this.fromArray(m.elements, index * 3);
   }
-  /**
-   * Sets the vector components from the given Euler angles.
-   *
-   * @param {Euler} e - The Euler angles to set.
-   * @return {Vector3} A reference to this vector.
-   */
   setFromEuler(e) {
     this.x = e._x;
     this.y = e._y;
     this.z = e._z;
     return this;
   }
-  /**
-   * Sets the vector components from the RGB components of the
-   * given color.
-   *
-   * @param {Color} c - The color to set.
-   * @return {Vector3} A reference to this vector.
-   */
   setFromColor(c) {
     this.x = c.r;
     this.y = c.g;
     this.z = c.b;
     return this;
   }
-  /**
-   * Returns `true` if this vector is equal with the given one.
-   *
-   * @param {Vector3} v - The vector to test for equality.
-   * @return {boolean} Whether this vector is equal with the given one.
-   */
   equals(v) {
     return v.x === this.x && v.y === this.y && v.z === this.z;
   }
-  /**
-   * Sets this vector's x value to be `array[ offset ]`, y value to be `array[ offset + 1 ]`
-   * and z value to be `array[ offset + 2 ]`.
-   *
-   * @param {Array<number>} array - An array holding the vector component values.
-   * @param {number} [offset=0] - The offset into the array.
-   * @return {Vector3} A reference to this vector.
-   */
   fromArray(array, offset = 0) {
     this.x = array[offset];
     this.y = array[offset + 1];
     this.z = array[offset + 2];
     return this;
   }
-  /**
-   * Writes the components of this vector to the given array. If no array is provided,
-   * the method returns a new instance.
-   *
-   * @param {Array<number>} [array=[]] - The target array holding the vector components.
-   * @param {number} [offset=0] - Index of the first element in the array.
-   * @return {Array<number>} The vector components.
-   */
   toArray(array = [], offset = 0) {
     array[offset] = this.x;
     array[offset + 1] = this.y;
     array[offset + 2] = this.z;
     return array;
   }
-  /**
-   * Sets the components of this vector from the given buffer attribute.
-   *
-   * @param {BufferAttribute} attribute - The buffer attribute holding vector data.
-   * @param {number} index - The index into the attribute.
-   * @return {Vector3} A reference to this vector.
-   */
   fromBufferAttribute(attribute, index) {
     this.x = attribute.getX(index);
     this.y = attribute.getY(index);
     this.z = attribute.getZ(index);
     return this;
   }
-  /**
-   * Sets each component of this vector to a pseudo-random value between `0` and
-   * `1`, excluding `1`.
-   *
-   * @return {Vector3} A reference to this vector.
-   */
   random() {
     this.x = Math.random();
     this.y = Math.random();
     this.z = Math.random();
     return this;
   }
-  /**
-   * Sets this vector to a uniformly random point on a unit sphere.
-   *
-   * @return {Vector3} A reference to this vector.
-   */
   randomDirection() {
     const theta = Math.random() * Math.PI * 2;
     const u = Math.random() * 2 - 1;
@@ -2861,58 +1502,18 @@ var Vector3 = class _Vector3 {
     yield this.z;
   }
 };
-var _vector$c = /* @__PURE__ */ new Vector3();
-var _quaternion$5 = /* @__PURE__ */ new Quaternion();
+var _vector$c = new Vector3();
+var _quaternion$5 = new Quaternion();
 var Matrix3 = class _Matrix3 {
   static {
     _Matrix3.prototype.isMatrix3 = true;
   }
-  /**
-   * Constructs a new 3x3 matrix. The arguments are supposed to be
-   * in row-major order. If no arguments are provided, the constructor
-   * initializes the matrix as an identity matrix.
-   *
-   * @param {number} [n11] - 1-1 matrix element.
-   * @param {number} [n12] - 1-2 matrix element.
-   * @param {number} [n13] - 1-3 matrix element.
-   * @param {number} [n21] - 2-1 matrix element.
-   * @param {number} [n22] - 2-2 matrix element.
-   * @param {number} [n23] - 2-3 matrix element.
-   * @param {number} [n31] - 3-1 matrix element.
-   * @param {number} [n32] - 3-2 matrix element.
-   * @param {number} [n33] - 3-3 matrix element.
-   */
   constructor(n11, n12, n13, n21, n22, n23, n31, n32, n33) {
-    this.elements = [
-      1,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      1
-    ];
+    this.elements = [1, 0, 0, 0, 1, 0, 0, 0, 1];
     if (n11 !== void 0) {
       this.set(n11, n12, n13, n21, n22, n23, n31, n32, n33);
     }
   }
-  /**
-   * Sets the elements of the matrix.The arguments are supposed to be
-   * in row-major order.
-   *
-   * @param {number} [n11] - 1-1 matrix element.
-   * @param {number} [n12] - 1-2 matrix element.
-   * @param {number} [n13] - 1-3 matrix element.
-   * @param {number} [n21] - 2-1 matrix element.
-   * @param {number} [n22] - 2-2 matrix element.
-   * @param {number} [n23] - 2-3 matrix element.
-   * @param {number} [n31] - 3-1 matrix element.
-   * @param {number} [n32] - 3-2 matrix element.
-   * @param {number} [n33] - 3-3 matrix element.
-   * @return {Matrix3} A reference to this matrix.
-   */
   set(n11, n12, n13, n21, n22, n23, n31, n32, n33) {
     const te = this.elements;
     te[0] = n11;
@@ -2926,31 +1527,10 @@ var Matrix3 = class _Matrix3 {
     te[8] = n33;
     return this;
   }
-  /**
-   * Sets this matrix to the 3x3 identity matrix.
-   *
-   * @return {Matrix3} A reference to this matrix.
-   */
   identity() {
-    this.set(
-      1,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      1
-    );
+    this.set(1, 0, 0, 0, 1, 0, 0, 0, 1);
     return this;
   }
-  /**
-   * Copies the values of the given matrix to this instance.
-   *
-   * @param {Matrix3} m - The matrix to copy.
-   * @return {Matrix3} A reference to this matrix.
-   */
   copy(m) {
     const te = this.elements;
     const me = m.elements;
@@ -2965,67 +1545,23 @@ var Matrix3 = class _Matrix3 {
     te[8] = me[8];
     return this;
   }
-  /**
-   * Extracts the basis of this matrix into the three axis vectors provided.
-   *
-   * @param {Vector3} xAxis - The basis's x axis.
-   * @param {Vector3} yAxis - The basis's y axis.
-   * @param {Vector3} zAxis - The basis's z axis.
-   * @return {Matrix3} A reference to this matrix.
-   */
   extractBasis(xAxis, yAxis, zAxis) {
     xAxis.setFromMatrix3Column(this, 0);
     yAxis.setFromMatrix3Column(this, 1);
     zAxis.setFromMatrix3Column(this, 2);
     return this;
   }
-  /**
-   * Set this matrix to the upper 3x3 matrix of the given 4x4 matrix.
-   *
-   * @param {Matrix4} m - The 4x4 matrix.
-   * @return {Matrix3} A reference to this matrix.
-   */
   setFromMatrix4(m) {
     const me = m.elements;
-    this.set(
-      me[0],
-      me[4],
-      me[8],
-      me[1],
-      me[5],
-      me[9],
-      me[2],
-      me[6],
-      me[10]
-    );
+    this.set(me[0], me[4], me[8], me[1], me[5], me[9], me[2], me[6], me[10]);
     return this;
   }
-  /**
-   * Post-multiplies this matrix by the given 3x3 matrix.
-   *
-   * @param {Matrix3} m - The matrix to multiply with.
-   * @return {Matrix3} A reference to this matrix.
-   */
   multiply(m) {
     return this.multiplyMatrices(this, m);
   }
-  /**
-   * Pre-multiplies this matrix by the given 3x3 matrix.
-   *
-   * @param {Matrix3} m - The matrix to multiply with.
-   * @return {Matrix3} A reference to this matrix.
-   */
   premultiply(m) {
     return this.multiplyMatrices(m, this);
   }
-  /**
-   * Multiples the given 3x3 matrices and stores the result
-   * in this matrix.
-   *
-   * @param {Matrix3} a - The first matrix.
-   * @param {Matrix3} b - The second matrix.
-   * @return {Matrix3} A reference to this matrix.
-   */
   multiplyMatrices(a, b) {
     const ae = a.elements;
     const be = b.elements;
@@ -3047,12 +1583,6 @@ var Matrix3 = class _Matrix3 {
     te[8] = a31 * b13 + a32 * b23 + a33 * b33;
     return this;
   }
-  /**
-   * Multiplies every component of the matrix by the given scalar.
-   *
-   * @param {number} s - The scalar.
-   * @return {Matrix3} A reference to this matrix.
-   */
   multiplyScalar(s) {
     const te = this.elements;
     te[0] *= s;
@@ -3066,23 +1596,11 @@ var Matrix3 = class _Matrix3 {
     te[8] *= s;
     return this;
   }
-  /**
-   * Computes and returns the determinant of this matrix.
-   *
-   * @return {number} The determinant.
-   */
   determinant() {
     const te = this.elements;
     const a = te[0], b = te[1], c = te[2], d = te[3], e = te[4], f = te[5], g = te[6], h = te[7], i = te[8];
     return a * e * i - a * f * h - b * d * i + b * f * g + c * d * h - c * e * g;
   }
-  /**
-   * Inverts this matrix, using the [analytic method](https://en.wikipedia.org/wiki/Invertible_matrix#Analytic_solution).
-   * You can not invert with a determinant of zero. If you attempt this, the method produces
-   * a zero matrix instead.
-   *
-   * @return {Matrix3} A reference to this matrix.
-   */
   invert() {
     const te = this.elements, n11 = te[0], n21 = te[1], n31 = te[2], n12 = te[3], n22 = te[4], n32 = te[5], n13 = te[6], n23 = te[7], n33 = te[8], t11 = n33 * n22 - n32 * n23, t12 = n32 * n13 - n33 * n12, t13 = n23 * n12 - n22 * n13, det = n11 * t11 + n21 * t12 + n31 * t13;
     if (det === 0) return this.set(0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -3098,11 +1616,6 @@ var Matrix3 = class _Matrix3 {
     te[8] = (n22 * n11 - n21 * n12) * detInv;
     return this;
   }
-  /**
-   * Transposes this matrix in place.
-   *
-   * @return {Matrix3} A reference to this matrix.
-   */
   transpose() {
     let tmp;
     const m = this.elements;
@@ -3117,22 +1630,9 @@ var Matrix3 = class _Matrix3 {
     m[7] = tmp;
     return this;
   }
-  /**
-   * Computes the normal matrix which is the inverse transpose of the upper
-   * left 3x3 portion of the given 4x4 matrix.
-   *
-   * @param {Matrix4} matrix4 - The 4x4 matrix.
-   * @return {Matrix3} A reference to this matrix.
-   */
   getNormalMatrix(matrix4) {
     return this.setFromMatrix4(matrix4).invert().transpose();
   }
-  /**
-   * Transposes this matrix into the supplied array, and returns itself unchanged.
-   *
-   * @param {Array<number>} r - An array to store the transposed matrix elements.
-   * @return {Matrix3} A reference to this matrix.
-   */
   transposeIntoArray(r) {
     const m = this.elements;
     r[0] = m[0];
@@ -3146,157 +1646,45 @@ var Matrix3 = class _Matrix3 {
     r[8] = m[8];
     return this;
   }
-  /**
-   * Sets the UV transform matrix from offset, repeat, rotation, and center.
-   *
-   * @param {number} tx - Offset x.
-   * @param {number} ty - Offset y.
-   * @param {number} sx - Repeat x.
-   * @param {number} sy - Repeat y.
-   * @param {number} rotation - Rotation, in radians. Positive values rotate counterclockwise.
-   * @param {number} cx - Center x of rotation.
-   * @param {number} cy - Center y of rotation
-   * @return {Matrix3} A reference to this matrix.
-   */
   setUvTransform(tx, ty, sx, sy, rotation, cx, cy) {
     const c = Math.cos(rotation);
     const s = Math.sin(rotation);
-    this.set(
-      sx * c,
-      sx * s,
-      -sx * (c * cx + s * cy) + cx + tx,
-      -sy * s,
-      sy * c,
-      -sy * (-s * cx + c * cy) + cy + ty,
-      0,
-      0,
-      1
-    );
+    this.set(sx * c, sx * s, -sx * (c * cx + s * cy) + cx + tx, -sy * s, sy * c, -sy * (-s * cx + c * cy) + cy + ty, 0, 0, 1);
     return this;
   }
-  /**
-   * Scales this matrix with the given scalar values.
-   *
-   * @deprecated
-   * @param {number} sx - The amount to scale in the X axis.
-   * @param {number} sy - The amount to scale in the Y axis.
-   * @return {Matrix3} A reference to this matrix.
-   */
   scale(sx, sy) {
     warnOnce("Matrix3: .scale() is deprecated. Use .makeScale() instead.");
     this.premultiply(_m3.makeScale(sx, sy));
     return this;
   }
-  /**
-   * Rotates this matrix by the given angle.
-   *
-   * @deprecated
-   * @param {number} theta - The rotation in radians.
-   * @return {Matrix3} A reference to this matrix.
-   */
   rotate(theta) {
     warnOnce("Matrix3: .rotate() is deprecated. Use .makeRotation() instead.");
     this.premultiply(_m3.makeRotation(-theta));
     return this;
   }
-  /**
-   * Translates this matrix by the given scalar values.
-   *
-   * @deprecated
-   * @param {number} tx - The amount to translate in the X axis.
-   * @param {number} ty - The amount to translate in the Y axis.
-   * @return {Matrix3} A reference to this matrix.
-   */
   translate(tx, ty) {
     warnOnce("Matrix3: .translate() is deprecated. Use .makeTranslation() instead.");
     this.premultiply(_m3.makeTranslation(tx, ty));
     return this;
   }
-  // for 2D Transforms
-  /**
-   * Sets this matrix as a 2D translation transform.
-   *
-   * @param {number|Vector2} x - The amount to translate in the X axis or alternatively a translation vector.
-   * @param {number} y - The amount to translate in the Y axis.
-   * @return {Matrix3} A reference to this matrix.
-   */
   makeTranslation(x, y) {
     if (x.isVector2) {
-      this.set(
-        1,
-        0,
-        x.x,
-        0,
-        1,
-        x.y,
-        0,
-        0,
-        1
-      );
+      this.set(1, 0, x.x, 0, 1, x.y, 0, 0, 1);
     } else {
-      this.set(
-        1,
-        0,
-        x,
-        0,
-        1,
-        y,
-        0,
-        0,
-        1
-      );
+      this.set(1, 0, x, 0, 1, y, 0, 0, 1);
     }
     return this;
   }
-  /**
-   * Sets this matrix as a 2D rotational transformation.
-   *
-   * @param {number} theta - The rotation in radians.
-   * @return {Matrix3} A reference to this matrix.
-   */
   makeRotation(theta) {
     const c = Math.cos(theta);
     const s = Math.sin(theta);
-    this.set(
-      c,
-      -s,
-      0,
-      s,
-      c,
-      0,
-      0,
-      0,
-      1
-    );
+    this.set(c, -s, 0, s, c, 0, 0, 0, 1);
     return this;
   }
-  /**
-   * Sets this matrix as a 2D scale transform.
-   *
-   * @param {number} x - The amount to scale in the X axis.
-   * @param {number} y - The amount to scale in the Y axis.
-   * @return {Matrix3} A reference to this matrix.
-   */
   makeScale(x, y) {
-    this.set(
-      x,
-      0,
-      0,
-      0,
-      y,
-      0,
-      0,
-      0,
-      1
-    );
+    this.set(x, 0, 0, 0, y, 0, 0, 0, 1);
     return this;
   }
-  /**
-   * Returns `true` if this matrix is equal with the given one.
-   *
-   * @param {Matrix3} matrix - The matrix to test for equality.
-   * @return {boolean} Whether this matrix is equal with the given one.
-   */
   equals(matrix) {
     const te = this.elements;
     const me = matrix.elements;
@@ -3305,27 +1693,12 @@ var Matrix3 = class _Matrix3 {
     }
     return true;
   }
-  /**
-   * Sets the elements of the matrix from the given array.
-   *
-   * @param {Array<number>} array - The matrix elements in column-major order.
-   * @param {number} [offset=0] - Index of the first element in the array.
-   * @return {Matrix3} A reference to this matrix.
-   */
   fromArray(array, offset = 0) {
     for (let i = 0; i < 9; i++) {
       this.elements[i] = array[i + offset];
     }
     return this;
   }
-  /**
-   * Writes the elements of this matrix to the given array. If no array is provided,
-   * the method returns a new instance.
-   *
-   * @param {Array<number>} [array=[]] - The target array holding the matrix elements in column-major order.
-   * @param {number} [offset=0] - Index of the first element in the array.
-   * @return {Array<number>} The matrix elements in column-major order.
-   */
   toArray(array = [], offset = 0) {
     const te = this.elements;
     array[offset] = te[0];
@@ -3339,150 +1712,68 @@ var Matrix3 = class _Matrix3 {
     array[offset + 8] = te[8];
     return array;
   }
-  /**
-   * Returns a matrix with copied values from this instance.
-   *
-   * @return {Matrix3} A clone of this instance.
-   */
   clone() {
     return new this.constructor().fromArray(this.elements);
   }
 };
-var _m3 = /* @__PURE__ */ new Matrix3();
-var LINEAR_REC709_TO_XYZ = /* @__PURE__ */ new Matrix3().set(
-  0.4123908,
-  0.3575843,
-  0.1804808,
-  0.212639,
-  0.7151687,
-  0.0721923,
-  0.0193308,
-  0.1191948,
-  0.9505322
-);
-var XYZ_TO_LINEAR_REC709 = /* @__PURE__ */ new Matrix3().set(
-  3.2409699,
-  -1.5373832,
-  -0.4986108,
-  -0.9692436,
-  1.8759675,
-  0.0415551,
-  0.0556301,
-  -0.203977,
-  1.0569715
-);
+var _m3 = new Matrix3();
+var LINEAR_REC709_TO_XYZ = new Matrix3().set(0.4123908, 0.3575843, 0.1804808, 0.212639, 0.7151687, 0.0721923, 0.0193308, 0.1191948, 0.9505322);
+var XYZ_TO_LINEAR_REC709 = new Matrix3().set(3.2409699, -1.5373832, -0.4986108, -0.9692436, 1.8759675, 0.0415551, 0.0556301, -0.203977, 1.0569715);
 function createColorManagement() {
-  const ColorManagement2 = {
-    enabled: true,
-    workingColorSpace: LinearSRGBColorSpace,
-    /**
-     * Implementations of supported color spaces.
-     *
-     * Required:
-     *	- primaries: chromaticity coordinates [ rx ry gx gy bx by ]
-     *	- whitePoint: reference white [ x y ]
-     *	- transfer: transfer function (pre-defined)
-     *	- toXYZ: Matrix3 RGB to XYZ transform
-     *	- fromXYZ: Matrix3 XYZ to RGB transform
-     *	- luminanceCoefficients: RGB luminance coefficients
-     *
-     * Optional:
-     *  - outputColorSpaceConfig: { drawingBufferColorSpace: ColorSpace, toneMappingMode: 'extended' | 'standard' }
-     *  - workingColorSpaceConfig: { unpackColorSpace: ColorSpace }
-     *
-     * Reference:
-     * - https://www.russellcottrell.com/photo/matrixCalculator.htm
-     */
-    spaces: {},
-    convert: function(color, sourceColorSpace, targetColorSpace) {
-      if (this.enabled === false || sourceColorSpace === targetColorSpace || !sourceColorSpace || !targetColorSpace) {
-        return color;
-      }
-      if (this.spaces[sourceColorSpace].transfer === SRGBTransfer) {
-        color.r = SRGBToLinear(color.r);
-        color.g = SRGBToLinear(color.g);
-        color.b = SRGBToLinear(color.b);
-      }
-      if (this.spaces[sourceColorSpace].primaries !== this.spaces[targetColorSpace].primaries) {
-        color.applyMatrix3(this.spaces[sourceColorSpace].toXYZ);
-        color.applyMatrix3(this.spaces[targetColorSpace].fromXYZ);
-      }
-      if (this.spaces[targetColorSpace].transfer === SRGBTransfer) {
-        color.r = LinearToSRGB(color.r);
-        color.g = LinearToSRGB(color.g);
-        color.b = LinearToSRGB(color.b);
-      }
+  const ColorManagement2 = { enabled: true, workingColorSpace: LinearSRGBColorSpace, spaces: {}, convert: function(color, sourceColorSpace, targetColorSpace) {
+    if (this.enabled === false || sourceColorSpace === targetColorSpace || !sourceColorSpace || !targetColorSpace) {
       return color;
-    },
-    workingToColorSpace: function(color, targetColorSpace) {
-      return this.convert(color, this.workingColorSpace, targetColorSpace);
-    },
-    colorSpaceToWorking: function(color, sourceColorSpace) {
-      return this.convert(color, sourceColorSpace, this.workingColorSpace);
-    },
-    getPrimaries: function(colorSpace) {
-      return this.spaces[colorSpace].primaries;
-    },
-    getTransfer: function(colorSpace) {
-      if (colorSpace === NoColorSpace) return LinearTransfer;
-      return this.spaces[colorSpace].transfer;
-    },
-    getToneMappingMode: function(colorSpace) {
-      return this.spaces[colorSpace].outputColorSpaceConfig.toneMappingMode || "standard";
-    },
-    getLuminanceCoefficients: function(target, colorSpace = this.workingColorSpace) {
-      return target.fromArray(this.spaces[colorSpace].luminanceCoefficients);
-    },
-    define: function(colorSpaces) {
-      Object.assign(this.spaces, colorSpaces);
-    },
-    // Internal APIs
-    _getMatrix: function(targetMatrix, sourceColorSpace, targetColorSpace) {
-      return targetMatrix.copy(this.spaces[sourceColorSpace].toXYZ).multiply(this.spaces[targetColorSpace].fromXYZ);
-    },
-    _getDrawingBufferColorSpace: function(colorSpace) {
-      return this.spaces[colorSpace].outputColorSpaceConfig.drawingBufferColorSpace;
-    },
-    _getUnpackColorSpace: function(colorSpace = this.workingColorSpace) {
-      return this.spaces[colorSpace].workingColorSpaceConfig.unpackColorSpace;
-    },
-    // Deprecated
-    fromWorkingColorSpace: function(color, targetColorSpace) {
-      warnOnce("ColorManagement: .fromWorkingColorSpace() has been renamed to .workingToColorSpace().");
-      return ColorManagement2.workingToColorSpace(color, targetColorSpace);
-    },
-    toWorkingColorSpace: function(color, sourceColorSpace) {
-      warnOnce("ColorManagement: .toWorkingColorSpace() has been renamed to .colorSpaceToWorking().");
-      return ColorManagement2.colorSpaceToWorking(color, sourceColorSpace);
     }
-  };
+    if (this.spaces[sourceColorSpace].transfer === SRGBTransfer) {
+      color.r = SRGBToLinear(color.r);
+      color.g = SRGBToLinear(color.g);
+      color.b = SRGBToLinear(color.b);
+    }
+    if (this.spaces[sourceColorSpace].primaries !== this.spaces[targetColorSpace].primaries) {
+      color.applyMatrix3(this.spaces[sourceColorSpace].toXYZ);
+      color.applyMatrix3(this.spaces[targetColorSpace].fromXYZ);
+    }
+    if (this.spaces[targetColorSpace].transfer === SRGBTransfer) {
+      color.r = LinearToSRGB(color.r);
+      color.g = LinearToSRGB(color.g);
+      color.b = LinearToSRGB(color.b);
+    }
+    return color;
+  }, workingToColorSpace: function(color, targetColorSpace) {
+    return this.convert(color, this.workingColorSpace, targetColorSpace);
+  }, colorSpaceToWorking: function(color, sourceColorSpace) {
+    return this.convert(color, sourceColorSpace, this.workingColorSpace);
+  }, getPrimaries: function(colorSpace) {
+    return this.spaces[colorSpace].primaries;
+  }, getTransfer: function(colorSpace) {
+    if (colorSpace === NoColorSpace) return LinearTransfer;
+    return this.spaces[colorSpace].transfer;
+  }, getToneMappingMode: function(colorSpace) {
+    return this.spaces[colorSpace].outputColorSpaceConfig.toneMappingMode || "standard";
+  }, getLuminanceCoefficients: function(target, colorSpace = this.workingColorSpace) {
+    return target.fromArray(this.spaces[colorSpace].luminanceCoefficients);
+  }, define: function(colorSpaces) {
+    Object.assign(this.spaces, colorSpaces);
+  }, _getMatrix: function(targetMatrix, sourceColorSpace, targetColorSpace) {
+    return targetMatrix.copy(this.spaces[sourceColorSpace].toXYZ).multiply(this.spaces[targetColorSpace].fromXYZ);
+  }, _getDrawingBufferColorSpace: function(colorSpace) {
+    return this.spaces[colorSpace].outputColorSpaceConfig.drawingBufferColorSpace;
+  }, _getUnpackColorSpace: function(colorSpace = this.workingColorSpace) {
+    return this.spaces[colorSpace].workingColorSpaceConfig.unpackColorSpace;
+  }, fromWorkingColorSpace: function(color, targetColorSpace) {
+    warnOnce("ColorManagement: .fromWorkingColorSpace() has been renamed to .workingToColorSpace().");
+    return ColorManagement2.workingToColorSpace(color, targetColorSpace);
+  }, toWorkingColorSpace: function(color, sourceColorSpace) {
+    warnOnce("ColorManagement: .toWorkingColorSpace() has been renamed to .colorSpaceToWorking().");
+    return ColorManagement2.colorSpaceToWorking(color, sourceColorSpace);
+  } };
   const REC709_PRIMARIES = [0.64, 0.33, 0.3, 0.6, 0.15, 0.06];
   const REC709_LUMINANCE_COEFFICIENTS = [0.2126, 0.7152, 0.0722];
   const D65 = [0.3127, 0.329];
-  ColorManagement2.define({
-    [LinearSRGBColorSpace]: {
-      primaries: REC709_PRIMARIES,
-      whitePoint: D65,
-      transfer: LinearTransfer,
-      toXYZ: LINEAR_REC709_TO_XYZ,
-      fromXYZ: XYZ_TO_LINEAR_REC709,
-      luminanceCoefficients: REC709_LUMINANCE_COEFFICIENTS,
-      workingColorSpaceConfig: { unpackColorSpace: SRGBColorSpace },
-      outputColorSpaceConfig: { drawingBufferColorSpace: SRGBColorSpace }
-    },
-    [SRGBColorSpace]: {
-      primaries: REC709_PRIMARIES,
-      whitePoint: D65,
-      transfer: SRGBTransfer,
-      toXYZ: LINEAR_REC709_TO_XYZ,
-      fromXYZ: XYZ_TO_LINEAR_REC709,
-      luminanceCoefficients: REC709_LUMINANCE_COEFFICIENTS,
-      outputColorSpaceConfig: { drawingBufferColorSpace: SRGBColorSpace }
-    }
-  });
+  ColorManagement2.define({ [LinearSRGBColorSpace]: { primaries: REC709_PRIMARIES, whitePoint: D65, transfer: LinearTransfer, toXYZ: LINEAR_REC709_TO_XYZ, fromXYZ: XYZ_TO_LINEAR_REC709, luminanceCoefficients: REC709_LUMINANCE_COEFFICIENTS, workingColorSpaceConfig: { unpackColorSpace: SRGBColorSpace }, outputColorSpaceConfig: { drawingBufferColorSpace: SRGBColorSpace } }, [SRGBColorSpace]: { primaries: REC709_PRIMARIES, whitePoint: D65, transfer: SRGBTransfer, toXYZ: LINEAR_REC709_TO_XYZ, fromXYZ: XYZ_TO_LINEAR_REC709, luminanceCoefficients: REC709_LUMINANCE_COEFFICIENTS, outputColorSpaceConfig: { drawingBufferColorSpace: SRGBColorSpace } } });
   return ColorManagement2;
 }
-var ColorManagement = /* @__PURE__ */ createColorManagement();
+var ColorManagement = createColorManagement();
 function SRGBToLinear(c) {
   return c < 0.04045 ? c * 0.0773993808 : Math.pow(c * 0.9478672986 + 0.0521327014, 2.4);
 }
@@ -3491,13 +1782,6 @@ function LinearToSRGB(c) {
 }
 var _canvas;
 var ImageUtils = class {
-  /**
-   * Returns a data URI containing a representation of the given image.
-   *
-   * @param {(HTMLImageElement|HTMLCanvasElement)} image - The image object.
-   * @param {string} [type='image/png'] - Indicates the image format.
-   * @return {string} The data URI.
-   */
   static getDataURL(image, type = "image/png") {
     if (/^data:/i.test(image.src)) {
       return image.src;
@@ -3522,12 +1806,6 @@ var ImageUtils = class {
     }
     return canvas.toDataURL(type);
   }
-  /**
-   * Converts the given sRGB image data to linear color space.
-   *
-   * @param {(HTMLImageElement|HTMLCanvasElement|ImageBitmap|Object)} image - The image object.
-   * @return {HTMLCanvasElement|Object} The converted image.
-   */
   static sRGBToLinear(image) {
     if (typeof HTMLImageElement !== "undefined" && image instanceof HTMLImageElement || typeof HTMLCanvasElement !== "undefined" && image instanceof HTMLCanvasElement || typeof ImageBitmap !== "undefined" && image instanceof ImageBitmap) {
       const canvas = createElementNS("canvas");
@@ -3551,11 +1829,7 @@ var ImageUtils = class {
           data[i] = SRGBToLinear(data[i]);
         }
       }
-      return {
-        data,
-        width: image.width,
-        height: image.height
-      };
+      return { data, width: image.width, height: image.height };
     } else {
       warn("ImageUtils.sRGBToLinear(): Unsupported image type. No color space conversion applied.");
       return image;
@@ -3564,11 +1838,6 @@ var ImageUtils = class {
 };
 var _sourceId = 0;
 var TextureSource = class {
-  /**
-   * Constructs a new texture source.
-   *
-   * @param {any} [data=null] - The data definition of a texture.
-   */
   constructor(data = null) {
     this.isTextureSource = true;
     Object.defineProperty(this, "id", { value: _sourceId++ });
@@ -3577,12 +1846,6 @@ var TextureSource = class {
     this.dataReady = true;
     this.version = 0;
   }
-  /**
-   * Returns the dimensions of the source into the given target vector.
-   *
-   * @param {(Vector2|Vector3)} target - The target object the result is written into.
-   * @return {(Vector2|Vector3)} The dimensions of the source.
-   */
   getSize(target) {
     const data = this.data;
     if (typeof HTMLVideoElement !== "undefined" && data instanceof HTMLVideoElement) {
@@ -3596,34 +1859,15 @@ var TextureSource = class {
     }
     return target;
   }
-  /**
-   * When the property is set to `true`, the engine allocates the memory
-   * for the texture (if necessary) and triggers the actual texture upload
-   * to the GPU next time the source is used.
-   *
-   * @type {boolean}
-   * @default false
-   * @param {boolean} value
-   */
   set needsUpdate(value) {
     if (value === true) this.version++;
   }
-  /**
-   * Serializes the source into JSON.
-   *
-   * @param {?(Object|string)} meta - An optional value holding meta information about the serialization.
-   * @return {Object} A JSON object representing the serialized source.
-   * @see {@link ObjectLoader#parse}
-   */
   toJSON(meta) {
     const isRootObject = meta === void 0 || typeof meta === "string";
     if (!isRootObject && meta.images[this.uuid] !== void 0) {
       return meta.images[this.uuid];
     }
-    const output = {
-      uuid: this.uuid,
-      url: ""
-    };
+    const output = { uuid: this.uuid, url: "" };
     const data = this.data;
     if (data !== null) {
       let url;
@@ -3652,12 +1896,7 @@ function serializeImage(image) {
     return ImageUtils.getDataURL(image);
   } else {
     if (image.data) {
-      return {
-        data: Array.from(image.data),
-        width: image.width,
-        height: image.height,
-        type: image.data.constructor.name
-      };
+      return { data: Array.from(image.data), width: image.width, height: image.height, type: image.data.constructor.name };
     } else {
       warn("Texture: Unable to serialize Texture.");
       return {};
@@ -3665,22 +1904,8 @@ function serializeImage(image) {
   }
 }
 var _textureId = 0;
-var _tempVec3 = /* @__PURE__ */ new Vector3();
+var _tempVec3 = new Vector3();
 var Texture = class _Texture extends EventDispatcher {
-  /**
-   * Constructs a new texture.
-   *
-   * @param {?Object} [image=Texture.DEFAULT_IMAGE] - The image holding the texture data.
-   * @param {number} [mapping=Texture.DEFAULT_MAPPING] - The texture mapping.
-   * @param {number} [wrapS=ClampToEdgeWrapping] - The wrapS value.
-   * @param {number} [wrapT=ClampToEdgeWrapping] - The wrapT value.
-   * @param {number} [magFilter=LinearFilter] - The mag filter value.
-   * @param {number} [minFilter=LinearMipmapLinearFilter] - The min filter value.
-   * @param {number} [format=RGBAFormat] - The texture format.
-   * @param {number} [type=UnsignedByteType] - The texture type.
-   * @param {number} [anisotropy=Texture.DEFAULT_ANISOTROPY] - The anisotropy value.
-   * @param {string} [colorSpace=NoColorSpace] - The color space.
-   */
   constructor(image = _Texture.DEFAULT_IMAGE, mapping = _Texture.DEFAULT_MAPPING, wrapS = ClampToEdgeWrapping, wrapT = ClampToEdgeWrapping, magFilter = LinearFilter, minFilter = LinearMipmapLinearFilter, format = RGBAFormat, type = UnsignedByteType, anisotropy = _Texture.DEFAULT_ANISOTROPY, colorSpace = NoColorSpace) {
     super();
     this.isTexture = true;
@@ -3720,71 +1945,33 @@ var Texture = class _Texture extends EventDispatcher {
     this.pmremVersion = 0;
     this.normalized = false;
   }
-  /**
-   * The width of the texture in pixels.
-   */
   get width() {
     return this.source.getSize(_tempVec3).x;
   }
-  /**
-   * The height of the texture in pixels.
-   */
   get height() {
     return this.source.getSize(_tempVec3).y;
   }
-  /**
-   * The depth of the texture in pixels.
-   */
   get depth() {
     return this.source.getSize(_tempVec3).z;
   }
-  /**
-   * The image object holding the texture data.
-   *
-   * @type {?Object}
-   */
   get image() {
     return this.source.data;
   }
   set image(value) {
     this.source.data = value;
   }
-  /**
-   * Updates the texture transformation matrix from the properties {@link Texture#offset},
-   * {@link Texture#repeat}, {@link Texture#rotation}, and {@link Texture#center}.
-   */
   updateMatrix() {
     this.matrix.setUvTransform(this.offset.x, this.offset.y, this.repeat.x, this.repeat.y, this.rotation, this.center.x, this.center.y);
   }
-  /**
-   * Adds a range of data in the data texture to be updated on the GPU.
-   *
-   * @param {number} start - Position at which to start update.
-   * @param {number} count - The number of components to update.
-   */
   addUpdateRange(start, count) {
     this.updateRanges.push({ start, count });
   }
-  /**
-   * Clears the update ranges.
-   */
   clearUpdateRanges() {
     this.updateRanges.length = 0;
   }
-  /**
-   * Returns a new texture with copied values from this instance.
-   *
-   * @return {Texture} A clone of this instance.
-   */
   clone() {
     return new this.constructor().copy(this);
   }
-  /**
-   * Copies the values of the given texture to this instance.
-   *
-   * @param {Texture} source - The texture to copy.
-   * @return {Texture} A reference to this instance.
-   */
   copy(source) {
     this.name = source.name;
     this.source = source.source;
@@ -3818,10 +2005,6 @@ var Texture = class _Texture extends EventDispatcher {
     this.needsUpdate = true;
     return this;
   }
-  /**
-   * Sets this texture's properties based on `values`.
-   * @param {Object} values - A container with texture parameters.
-   */
   setValues(values) {
     for (const key in values) {
       const newValue = values[key];
@@ -3845,68 +2028,21 @@ var Texture = class _Texture extends EventDispatcher {
       }
     }
   }
-  /**
-   * Serializes the texture into JSON.
-   *
-   * @param {?(Object|string)} meta - An optional value holding meta information about the serialization.
-   * @return {Object} A JSON object representing the serialized texture.
-   * @see {@link ObjectLoader#parse}
-   */
   toJSON(meta) {
     const isRootObject = meta === void 0 || typeof meta === "string";
     if (!isRootObject && meta.textures[this.uuid] !== void 0) {
       return meta.textures[this.uuid];
     }
-    const output = {
-      metadata: {
-        version: 4.7,
-        type: "Texture",
-        generator: "Texture.toJSON"
-      },
-      uuid: this.uuid,
-      name: this.name,
-      image: this.source.toJSON(meta).uuid,
-      mapping: this.mapping,
-      channel: this.channel,
-      repeat: [this.repeat.x, this.repeat.y],
-      offset: [this.offset.x, this.offset.y],
-      center: [this.center.x, this.center.y],
-      rotation: this.rotation,
-      wrap: [this.wrapS, this.wrapT],
-      format: this.format,
-      internalFormat: this.internalFormat,
-      type: this.type,
-      normalized: this.normalized,
-      colorSpace: this.colorSpace,
-      minFilter: this.minFilter,
-      magFilter: this.magFilter,
-      anisotropy: this.anisotropy,
-      flipY: this.flipY,
-      generateMipmaps: this.generateMipmaps,
-      premultiplyAlpha: this.premultiplyAlpha,
-      unpackAlignment: this.unpackAlignment
-    };
+    const output = { metadata: { version: 4.7, type: "Texture", generator: "Texture.toJSON" }, uuid: this.uuid, name: this.name, image: this.source.toJSON(meta).uuid, mapping: this.mapping, channel: this.channel, repeat: [this.repeat.x, this.repeat.y], offset: [this.offset.x, this.offset.y], center: [this.center.x, this.center.y], rotation: this.rotation, wrap: [this.wrapS, this.wrapT], format: this.format, internalFormat: this.internalFormat, type: this.type, normalized: this.normalized, colorSpace: this.colorSpace, minFilter: this.minFilter, magFilter: this.magFilter, anisotropy: this.anisotropy, flipY: this.flipY, generateMipmaps: this.generateMipmaps, premultiplyAlpha: this.premultiplyAlpha, unpackAlignment: this.unpackAlignment };
     if (Object.keys(this.userData).length > 0) output.userData = this.userData;
     if (!isRootObject) {
       meta.textures[this.uuid] = output;
     }
     return output;
   }
-  /**
-   * Frees the GPU-related resources allocated by this instance. Call this
-   * method whenever this instance is no longer used in your app.
-   *
-   * @fires Texture#dispose
-   */
   dispose() {
     this.dispatchEvent({ type: "dispose" });
   }
-  /**
-   * Transforms the given uv vector with the textures uv transformation matrix.
-   *
-   * @param {Vector2} uv - The uv vector.
-   * @return {Vector2} The transformed uv vector.
-   */
   transformUv(uv) {
     if (this.mapping !== UVMapping) return uv;
     uv.applyMatrix3(this.matrix);
@@ -3949,29 +2085,12 @@ var Texture = class _Texture extends EventDispatcher {
     }
     return uv;
   }
-  /**
-   * Setting this property to `true` indicates the engine the texture
-   * must be updated in the next render. This triggers a texture upload
-   * to the GPU and ensures correct texture parameter configuration.
-   *
-   * @type {boolean}
-   * @default false
-   * @param {boolean} value
-   */
   set needsUpdate(value) {
     if (value === true) {
       this.version++;
       this.source.needsUpdate = true;
     }
   }
-  /**
-   * Setting this property to `true` indicates the engine the PMREM
-   * must be regenerated.
-   *
-   * @type {boolean}
-   * @default false
-   * @param {boolean} value
-   */
   set needsPMREMUpdate(value) {
     if (value === true) {
       this.pmremVersion++;
@@ -3985,51 +2104,24 @@ var Vector4 = class _Vector4 {
   static {
     _Vector4.prototype.isVector4 = true;
   }
-  /**
-   * Constructs a new 4D vector.
-   *
-   * @param {number} [x=0] - The x value of this vector.
-   * @param {number} [y=0] - The y value of this vector.
-   * @param {number} [z=0] - The z value of this vector.
-   * @param {number} [w=1] - The w value of this vector.
-   */
   constructor(x = 0, y = 0, z = 0, w = 1) {
     this.x = x;
     this.y = y;
     this.z = z;
     this.w = w;
   }
-  /**
-   * Alias for {@link Vector4#z}.
-   *
-   * @type {number}
-   */
   get width() {
     return this.z;
   }
   set width(value) {
     this.z = value;
   }
-  /**
-   * Alias for {@link Vector4#w}.
-   *
-   * @type {number}
-   */
   get height() {
     return this.w;
   }
   set height(value) {
     this.w = value;
   }
-  /**
-   * Sets the vector components.
-   *
-   * @param {number} x - The value of the x component.
-   * @param {number} y - The value of the y component.
-   * @param {number} z - The value of the z component.
-   * @param {number} w - The value of the w component.
-   * @return {Vector4} A reference to this vector.
-   */
   set(x, y, z, w) {
     this.x = x;
     this.y = y;
@@ -4037,12 +2129,6 @@ var Vector4 = class _Vector4 {
     this.w = w;
     return this;
   }
-  /**
-   * Sets the vector components to the same value.
-   *
-   * @param {number} scalar - The value to set for all vector components.
-   * @return {Vector4} A reference to this vector.
-   */
   setScalar(scalar) {
     this.x = scalar;
     this.y = scalar;
@@ -4050,54 +2136,22 @@ var Vector4 = class _Vector4 {
     this.w = scalar;
     return this;
   }
-  /**
-   * Sets the vector's x component to the given value
-   *
-   * @param {number} x - The value to set.
-   * @return {Vector4} A reference to this vector.
-   */
   setX(x) {
     this.x = x;
     return this;
   }
-  /**
-   * Sets the vector's y component to the given value
-   *
-   * @param {number} y - The value to set.
-   * @return {Vector4} A reference to this vector.
-   */
   setY(y) {
     this.y = y;
     return this;
   }
-  /**
-   * Sets the vector's z component to the given value
-   *
-   * @param {number} z - The value to set.
-   * @return {Vector4} A reference to this vector.
-   */
   setZ(z) {
     this.z = z;
     return this;
   }
-  /**
-   * Sets the vector's w component to the given value
-   *
-   * @param {number} w - The value to set.
-   * @return {Vector4} A reference to this vector.
-   */
   setW(w) {
     this.w = w;
     return this;
   }
-  /**
-   * Allows to set a vector component with an index.
-   *
-   * @param {number} index - The component index. `0` equals to x, `1` equals to y,
-   * `2` equals to z, `3` equals to w.
-   * @param {number} value - The value to set.
-   * @return {Vector4} A reference to this vector.
-   */
   setComponent(index, value) {
     switch (index) {
       case 0:
@@ -4117,13 +2171,6 @@ var Vector4 = class _Vector4 {
     }
     return this;
   }
-  /**
-   * Returns the value of the vector component which matches the given index.
-   *
-   * @param {number} index - The component index. `0` equals to x, `1` equals to y,
-   * `2` equals to z, `3` equals to w.
-   * @return {number} A vector component value.
-   */
   getComponent(index) {
     switch (index) {
       case 0:
@@ -4138,20 +2185,9 @@ var Vector4 = class _Vector4 {
         throw new Error("THREE.Vector4: index is out of range: " + index);
     }
   }
-  /**
-   * Returns a new vector with copied values from this instance.
-   *
-   * @return {Vector4} A clone of this instance.
-   */
   clone() {
     return new this.constructor(this.x, this.y, this.z, this.w);
   }
-  /**
-   * Copies the values of the given vector to this instance.
-   *
-   * @param {Vector3|Vector4} v - The vector to copy.
-   * @return {Vector4} A reference to this vector.
-   */
   copy(v) {
     this.x = v.x;
     this.y = v.y;
@@ -4159,12 +2195,6 @@ var Vector4 = class _Vector4 {
     this.w = v.w !== void 0 ? v.w : 1;
     return this;
   }
-  /**
-   * Adds the given vector to this instance.
-   *
-   * @param {Vector4} v - The vector to add.
-   * @return {Vector4} A reference to this vector.
-   */
   add(v) {
     this.x += v.x;
     this.y += v.y;
@@ -4172,12 +2202,6 @@ var Vector4 = class _Vector4 {
     this.w += v.w;
     return this;
   }
-  /**
-   * Adds the given scalar value to all components of this instance.
-   *
-   * @param {number} s - The scalar to add.
-   * @return {Vector4} A reference to this vector.
-   */
   addScalar(s) {
     this.x += s;
     this.y += s;
@@ -4185,13 +2209,6 @@ var Vector4 = class _Vector4 {
     this.w += s;
     return this;
   }
-  /**
-   * Adds the given vectors and stores the result in this instance.
-   *
-   * @param {Vector4} a - The first vector.
-   * @param {Vector4} b - The second vector.
-   * @return {Vector4} A reference to this vector.
-   */
   addVectors(a, b) {
     this.x = a.x + b.x;
     this.y = a.y + b.y;
@@ -4199,13 +2216,6 @@ var Vector4 = class _Vector4 {
     this.w = a.w + b.w;
     return this;
   }
-  /**
-   * Adds the given vector scaled by the given factor to this instance.
-   *
-   * @param {Vector4} v - The vector.
-   * @param {number} s - The factor that scales `v`.
-   * @return {Vector4} A reference to this vector.
-   */
   addScaledVector(v, s) {
     this.x += v.x * s;
     this.y += v.y * s;
@@ -4213,12 +2223,6 @@ var Vector4 = class _Vector4 {
     this.w += v.w * s;
     return this;
   }
-  /**
-   * Subtracts the given vector from this instance.
-   *
-   * @param {Vector4} v - The vector to subtract.
-   * @return {Vector4} A reference to this vector.
-   */
   sub(v) {
     this.x -= v.x;
     this.y -= v.y;
@@ -4226,12 +2230,6 @@ var Vector4 = class _Vector4 {
     this.w -= v.w;
     return this;
   }
-  /**
-   * Subtracts the given scalar value from all components of this instance.
-   *
-   * @param {number} s - The scalar to subtract.
-   * @return {Vector4} A reference to this vector.
-   */
   subScalar(s) {
     this.x -= s;
     this.y -= s;
@@ -4239,13 +2237,6 @@ var Vector4 = class _Vector4 {
     this.w -= s;
     return this;
   }
-  /**
-   * Subtracts the given vectors and stores the result in this instance.
-   *
-   * @param {Vector4} a - The first vector.
-   * @param {Vector4} b - The second vector.
-   * @return {Vector4} A reference to this vector.
-   */
   subVectors(a, b) {
     this.x = a.x - b.x;
     this.y = a.y - b.y;
@@ -4253,12 +2244,6 @@ var Vector4 = class _Vector4 {
     this.w = a.w - b.w;
     return this;
   }
-  /**
-   * Multiplies the given vector with this instance.
-   *
-   * @param {Vector4} v - The vector to multiply.
-   * @return {Vector4} A reference to this vector.
-   */
   multiply(v) {
     this.x *= v.x;
     this.y *= v.y;
@@ -4266,12 +2251,6 @@ var Vector4 = class _Vector4 {
     this.w *= v.w;
     return this;
   }
-  /**
-   * Multiplies the given scalar value with all components of this instance.
-   *
-   * @param {number} scalar - The scalar to multiply.
-   * @return {Vector4} A reference to this vector.
-   */
   multiplyScalar(scalar) {
     this.x *= scalar;
     this.y *= scalar;
@@ -4279,12 +2258,6 @@ var Vector4 = class _Vector4 {
     this.w *= scalar;
     return this;
   }
-  /**
-   * Multiplies this vector with the given 4x4 matrix.
-   *
-   * @param {Matrix4} m - The 4x4 matrix.
-   * @return {Vector4} A reference to this vector.
-   */
   applyMatrix4(m) {
     const x = this.x, y = this.y, z = this.z, w = this.w;
     const e = m.elements;
@@ -4294,12 +2267,6 @@ var Vector4 = class _Vector4 {
     this.w = e[3] * x + e[7] * y + e[11] * z + e[15] * w;
     return this;
   }
-  /**
-   * Divides this instance by the given vector.
-   *
-   * @param {Vector4} v - The vector to divide.
-   * @return {Vector4} A reference to this vector.
-   */
   divide(v) {
     this.x /= v.x;
     this.y /= v.y;
@@ -4307,22 +2274,9 @@ var Vector4 = class _Vector4 {
     this.w /= v.w;
     return this;
   }
-  /**
-   * Divides this vector by the given scalar.
-   *
-   * @param {number} scalar - The scalar to divide.
-   * @return {Vector4} A reference to this vector.
-   */
   divideScalar(scalar) {
     return this.multiplyScalar(1 / scalar);
   }
-  /**
-   * Sets the x, y and z components of this
-   * vector to the quaternion's axis and w to the angle.
-   *
-   * @param {Quaternion} q - The Quaternion to set.
-   * @return {Vector4} A reference to this vector.
-   */
   setAxisAngleFromQuaternion(q) {
     this.w = 2 * Math.acos(q.w);
     const s = Math.sqrt(1 - q.w * q.w);
@@ -4337,13 +2291,6 @@ var Vector4 = class _Vector4 {
     }
     return this;
   }
-  /**
-   * Sets the x, y and z components of this
-   * vector to the axis of rotation and w to the angle.
-   *
-   * @param {Matrix4} m - A 4x4 matrix of which the upper left 3x3 matrix is a pure rotation matrix.
-   * @return {Vector4} A reference to this vector.
-   */
   setAxisAngleFromRotationMatrix(m) {
     let angle, x, y, z;
     const epsilon = 0.01, epsilon2 = 0.1, te = m.elements, m11 = te[0], m12 = te[4], m13 = te[8], m21 = te[1], m22 = te[5], m23 = te[9], m31 = te[2], m32 = te[6], m33 = te[10];
@@ -4401,13 +2348,6 @@ var Vector4 = class _Vector4 {
     this.w = Math.acos((m11 + m22 + m33 - 1) / 2);
     return this;
   }
-  /**
-   * Sets the vector components to the position elements of the
-   * given transformation matrix.
-   *
-   * @param {Matrix4} m - The 4x4 matrix.
-   * @return {Vector4} A reference to this vector.
-   */
   setFromMatrixPosition(m) {
     const e = m.elements;
     this.x = e[12];
@@ -4416,13 +2356,6 @@ var Vector4 = class _Vector4 {
     this.w = e[15];
     return this;
   }
-  /**
-   * If this vector's x, y, z or w value is greater than the given vector's x, y, z or w
-   * value, replace that value with the corresponding min value.
-   *
-   * @param {Vector4} v - The vector.
-   * @return {Vector4} A reference to this vector.
-   */
   min(v) {
     this.x = Math.min(this.x, v.x);
     this.y = Math.min(this.y, v.y);
@@ -4430,13 +2363,6 @@ var Vector4 = class _Vector4 {
     this.w = Math.min(this.w, v.w);
     return this;
   }
-  /**
-   * If this vector's x, y, z or w value is less than the given vector's x, y, z or w
-   * value, replace that value with the corresponding max value.
-   *
-   * @param {Vector4} v - The vector.
-   * @return {Vector4} A reference to this vector.
-   */
   max(v) {
     this.x = Math.max(this.x, v.x);
     this.y = Math.max(this.y, v.y);
@@ -4444,16 +2370,6 @@ var Vector4 = class _Vector4 {
     this.w = Math.max(this.w, v.w);
     return this;
   }
-  /**
-   * If this vector's x, y, z or w value is greater than the max vector's x, y, z or w
-   * value, it is replaced by the corresponding value.
-   * If this vector's x, y, z or w value is less than the min vector's x, y, z or w value,
-   * it is replaced by the corresponding value.
-   *
-   * @param {Vector4} min - The minimum x, y and z values.
-   * @param {Vector4} max - The maximum x, y and z values in the desired range.
-   * @return {Vector4} A reference to this vector.
-   */
   clamp(min, max) {
     this.x = clamp(this.x, min.x, max.x);
     this.y = clamp(this.y, min.y, max.y);
@@ -4461,16 +2377,6 @@ var Vector4 = class _Vector4 {
     this.w = clamp(this.w, min.w, max.w);
     return this;
   }
-  /**
-   * If this vector's x, y, z or w values are greater than the max value, they are
-   * replaced by the max value.
-   * If this vector's x, y, z or w values are less than the min value, they are
-   * replaced by the min value.
-   *
-   * @param {number} minVal - The minimum value the components will be clamped to.
-   * @param {number} maxVal - The maximum value the components will be clamped to.
-   * @return {Vector4} A reference to this vector.
-   */
   clampScalar(minVal, maxVal) {
     this.x = clamp(this.x, minVal, maxVal);
     this.y = clamp(this.y, minVal, maxVal);
@@ -4478,25 +2384,10 @@ var Vector4 = class _Vector4 {
     this.w = clamp(this.w, minVal, maxVal);
     return this;
   }
-  /**
-   * If this vector's length is greater than the max value, it is replaced by
-   * the max value.
-   * If this vector's length is less than the min value, it is replaced by the
-   * min value.
-   *
-   * @param {number} min - The minimum value the vector length will be clamped to.
-   * @param {number} max - The maximum value the vector length will be clamped to.
-   * @return {Vector4} A reference to this vector.
-   */
   clampLength(min, max) {
     const length = this.length();
     return this.divideScalar(length || 1).multiplyScalar(clamp(length, min, max));
   }
-  /**
-   * The components of this vector are rounded down to the nearest integer value.
-   *
-   * @return {Vector4} A reference to this vector.
-   */
   floor() {
     this.x = Math.floor(this.x);
     this.y = Math.floor(this.y);
@@ -4504,11 +2395,6 @@ var Vector4 = class _Vector4 {
     this.w = Math.floor(this.w);
     return this;
   }
-  /**
-   * The components of this vector are rounded up to the nearest integer value.
-   *
-   * @return {Vector4} A reference to this vector.
-   */
   ceil() {
     this.x = Math.ceil(this.x);
     this.y = Math.ceil(this.y);
@@ -4516,11 +2402,6 @@ var Vector4 = class _Vector4 {
     this.w = Math.ceil(this.w);
     return this;
   }
-  /**
-   * The components of this vector are rounded to the nearest integer value
-   *
-   * @return {Vector4} A reference to this vector.
-   */
   round() {
     this.x = Math.round(this.x);
     this.y = Math.round(this.y);
@@ -4528,12 +2409,6 @@ var Vector4 = class _Vector4 {
     this.w = Math.round(this.w);
     return this;
   }
-  /**
-   * The components of this vector are rounded towards zero (up if negative,
-   * down if positive) to an integer value.
-   *
-   * @return {Vector4} A reference to this vector.
-   */
   roundToZero() {
     this.x = Math.trunc(this.x);
     this.y = Math.trunc(this.y);
@@ -4541,11 +2416,6 @@ var Vector4 = class _Vector4 {
     this.w = Math.trunc(this.w);
     return this;
   }
-  /**
-   * Inverts this vector - i.e. sets x = -x, y = -y, z = -z, w = -w.
-   *
-   * @return {Vector4} A reference to this vector.
-   */
   negate() {
     this.x = -this.x;
     this.y = -this.y;
@@ -4553,69 +2423,24 @@ var Vector4 = class _Vector4 {
     this.w = -this.w;
     return this;
   }
-  /**
-   * Calculates the dot product of the given vector with this instance.
-   *
-   * @param {Vector4} v - The vector to compute the dot product with.
-   * @return {number} The result of the dot product.
-   */
   dot(v) {
     return this.x * v.x + this.y * v.y + this.z * v.z + this.w * v.w;
   }
-  /**
-   * Computes the square of the Euclidean length (straight-line length) from
-   * (0, 0, 0, 0) to (x, y, z, w). If you are comparing the lengths of vectors, you should
-   * compare the length squared instead as it is slightly more efficient to calculate.
-   *
-   * @return {number} The square length of this vector.
-   */
   lengthSq() {
     return this.x * this.x + this.y * this.y + this.z * this.z + this.w * this.w;
   }
-  /**
-   * Computes the  Euclidean length (straight-line length) from (0, 0, 0, 0) to (x, y, z, w).
-   *
-   * @return {number} The length of this vector.
-   */
   length() {
     return Math.sqrt(this.x * this.x + this.y * this.y + this.z * this.z + this.w * this.w);
   }
-  /**
-   * Computes the Manhattan length of this vector.
-   *
-   * @return {number} The length of this vector.
-   */
   manhattanLength() {
     return Math.abs(this.x) + Math.abs(this.y) + Math.abs(this.z) + Math.abs(this.w);
   }
-  /**
-   * Converts this vector to a unit vector - that is, sets it equal to a vector
-   * with the same direction as this one, but with a vector length of `1`.
-   *
-   * @return {Vector4} A reference to this vector.
-   */
   normalize() {
     return this.divideScalar(this.length() || 1);
   }
-  /**
-   * Sets this vector to a vector with the same direction as this one, but
-   * with the specified length.
-   *
-   * @param {number} length - The new length of this vector.
-   * @return {Vector4} A reference to this vector.
-   */
   setLength(length) {
     return this.normalize().multiplyScalar(length);
   }
-  /**
-   * Linearly interpolates between the given vector and this instance, where
-   * alpha is the percent distance along the line - alpha = 0 will be this
-   * vector, and alpha = 1 will be the given one.
-   *
-   * @param {Vector4} v - The vector to interpolate towards.
-   * @param {number} alpha - The interpolation factor, typically in the closed interval `[0, 1]`.
-   * @return {Vector4} A reference to this vector.
-   */
   lerp(v, alpha) {
     this.x += (v.x - this.x) * alpha;
     this.y += (v.y - this.y) * alpha;
@@ -4623,16 +2448,6 @@ var Vector4 = class _Vector4 {
     this.w += (v.w - this.w) * alpha;
     return this;
   }
-  /**
-   * Linearly interpolates between the given vectors, where alpha is the percent
-   * distance along the line - alpha = 0 will be first vector, and alpha = 1 will
-   * be the second one. The result is stored in this instance.
-   *
-   * @param {Vector4} v1 - The first vector.
-   * @param {Vector4} v2 - The second vector.
-   * @param {number} alpha - The interpolation factor, typically in the closed interval `[0, 1]`.
-   * @return {Vector4} A reference to this vector.
-   */
   lerpVectors(v1, v2, alpha) {
     this.x = v1.x + (v2.x - v1.x) * alpha;
     this.y = v1.y + (v2.y - v1.y) * alpha;
@@ -4640,23 +2455,9 @@ var Vector4 = class _Vector4 {
     this.w = v1.w + (v2.w - v1.w) * alpha;
     return this;
   }
-  /**
-   * Returns `true` if this vector is equal with the given one.
-   *
-   * @param {Vector4} v - The vector to test for equality.
-   * @return {boolean} Whether this vector is equal with the given one.
-   */
   equals(v) {
     return v.x === this.x && v.y === this.y && v.z === this.z && v.w === this.w;
   }
-  /**
-   * Sets this vector's x value to be `array[ offset ]`, y value to be `array[ offset + 1 ]`,
-   * z value to be `array[ offset + 2 ]`, w value to be `array[ offset + 3 ]`.
-   *
-   * @param {Array<number>} array - An array holding the vector component values.
-   * @param {number} [offset=0] - The offset into the array.
-   * @return {Vector4} A reference to this vector.
-   */
   fromArray(array, offset = 0) {
     this.x = array[offset];
     this.y = array[offset + 1];
@@ -4664,14 +2465,6 @@ var Vector4 = class _Vector4 {
     this.w = array[offset + 3];
     return this;
   }
-  /**
-   * Writes the components of this vector to the given array. If no array is provided,
-   * the method returns a new instance.
-   *
-   * @param {Array<number>} [array=[]] - The target array holding the vector components.
-   * @param {number} [offset=0] - Index of the first element in the array.
-   * @return {Array<number>} The vector components.
-   */
   toArray(array = [], offset = 0) {
     array[offset] = this.x;
     array[offset + 1] = this.y;
@@ -4679,13 +2472,6 @@ var Vector4 = class _Vector4 {
     array[offset + 3] = this.w;
     return array;
   }
-  /**
-   * Sets the components of this vector from the given buffer attribute.
-   *
-   * @param {BufferAttribute} attribute - The buffer attribute holding vector data.
-   * @param {number} index - The index into the attribute.
-   * @return {Vector4} A reference to this vector.
-   */
   fromBufferAttribute(attribute, index) {
     this.x = attribute.getX(index);
     this.y = attribute.getY(index);
@@ -4693,12 +2479,6 @@ var Vector4 = class _Vector4 {
     this.w = attribute.getW(index);
     return this;
   }
-  /**
-   * Sets each component of this vector to a pseudo-random value between `0` and
-   * `1`, excluding `1`.
-   *
-   * @return {Vector4} A reference to this vector.
-   */
   random() {
     this.x = Math.random();
     this.y = Math.random();
@@ -4714,63 +2494,9 @@ var Vector4 = class _Vector4 {
   }
 };
 var RenderTarget = class extends EventDispatcher {
-  /**
-   * Render target options.
-   *
-   * @typedef {Object} RenderTarget~Options
-   * @property {boolean} [generateMipmaps=false] - Whether to generate mipmaps or not.
-   * @property {number} [magFilter=LinearFilter] - The mag filter.
-   * @property {number} [minFilter=LinearFilter] - The min filter.
-   * @property {number} [format=RGBAFormat] - The texture format.
-   * @property {number} [type=UnsignedByteType] - The texture type.
-   * @property {?string} [internalFormat=null] - The texture's internal format.
-   * @property {number} [wrapS=ClampToEdgeWrapping] - The texture's uv wrapping mode.
-   * @property {number} [wrapT=ClampToEdgeWrapping] - The texture's uv wrapping mode.
-   * @property {number} [anisotropy=1] - The texture's anisotropy value.
-   * @property {string} [colorSpace=NoColorSpace] - The texture's color space.
-   * @property {boolean} [depthBuffer=true] - Whether to allocate a depth buffer or not.
-   * @property {boolean} [stencilBuffer=false] - Whether to allocate a stencil buffer or not.
-   * @property {boolean} [resolveColorBuffer=true] - Whether to resolve the color buffer or not. Only relevant for multisampled render targets.
-   * @property {boolean} [resolveDepthBuffer=true] - Whether to resolve the depth buffer or not. Only relevant for multisampled render targets.
-   * @property {boolean} [resolveStencilBuffer=true] - Whether to resolve the stencil buffer or not. Only relevant for multisampled render targets.
-   * @property {boolean} [storeMultisampledColorBuffer=true] - Whether to store the multisampled color buffer or not. Setting to `false` saves memory bandwidth when the multisampled data are not needed after a render pass.
-   * @property {boolean} [storeMultisampledDepthBuffer=true] - Whether to store the multisampled depth buffer or not. Setting to `false` saves memory bandwidth when the multisampled data are not needed after a render pass.
-   * @property {boolean} [storeMultisampledStencilBuffer=true] - Whether to store the multisampled stencil buffer or not. Setting to `false` saves memory bandwidth when the multisampled data are not needed after a render pass.
-   * @property {?Texture} [depthTexture=null] - Reference to a depth texture.
-   * @property {number} [samples=0] - The MSAA samples count.
-   * @property {number} [count=1] - Defines the number of color attachments . Must be at least `1`.
-   * @property {number} [depth=1] - The texture depth.
-   * @property {boolean} [multiview=false] - Whether this target is used for multiview rendering (WebGL OVR_multiview2 extension).
-   * @property {boolean} [useArrayDepthTexture=false] - Whether to create the depth texture as an array texture for per-layer depth testing. This is separate from multiview so layered render targets can use array depth without the multiview extension.
-   */
-  /**
-   * Constructs a new render target.
-   *
-   * @param {number} [width=1] - The width of the render target.
-   * @param {number} [height=1] - The height of the render target.
-   * @param {RenderTarget~Options} [options] - The configuration object.
-   */
   constructor(width = 1, height = 1, options = {}) {
     super();
-    options = Object.assign({
-      generateMipmaps: false,
-      internalFormat: null,
-      minFilter: LinearFilter,
-      depthBuffer: true,
-      stencilBuffer: false,
-      resolveColorBuffer: true,
-      resolveDepthBuffer: true,
-      resolveStencilBuffer: true,
-      storeMultisampledColorBuffer: true,
-      storeMultisampledDepthBuffer: true,
-      storeMultisampledStencilBuffer: true,
-      depthTexture: null,
-      samples: 0,
-      count: 1,
-      depth: 1,
-      multiview: false,
-      useArrayDepthTexture: false
-    }, options);
+    options = Object.assign({ generateMipmaps: false, internalFormat: null, minFilter: LinearFilter, depthBuffer: true, stencilBuffer: false, resolveColorBuffer: true, resolveDepthBuffer: true, resolveStencilBuffer: true, storeMultisampledColorBuffer: true, storeMultisampledDepthBuffer: true, storeMultisampledStencilBuffer: true, depthTexture: null, samples: 0, count: 1, depth: 1, multiview: false, useArrayDepthTexture: false }, options);
     this.isRenderTarget = true;
     this.width = width;
     this.height = height;
@@ -4803,12 +2529,7 @@ var RenderTarget = class extends EventDispatcher {
     this.useArrayDepthTexture = options.useArrayDepthTexture;
   }
   _setTextureOptions(options = {}) {
-    const values = {
-      minFilter: LinearFilter,
-      generateMipmaps: false,
-      flipY: false,
-      internalFormat: null
-    };
+    const values = { minFilter: LinearFilter, generateMipmaps: false, flipY: false, internalFormat: null };
     if (options.mapping !== void 0) values.mapping = options.mapping;
     if (options.wrapS !== void 0) values.wrapS = options.wrapS;
     if (options.wrapT !== void 0) values.wrapT = options.wrapT;
@@ -4827,11 +2548,6 @@ var RenderTarget = class extends EventDispatcher {
       texture.setValues(values);
     }
   }
-  /**
-   * The texture representing the default color attachment.
-   *
-   * @type {Texture}
-   */
   get texture() {
     return this.textures[0];
   }
@@ -4843,24 +2559,9 @@ var RenderTarget = class extends EventDispatcher {
     if (current !== null && current.renderTarget === null) current.renderTarget = this;
     this._depthTexture = current;
   }
-  /**
-   * Instead of saving the depth in a renderbuffer, a texture
-   * can be used instead which is useful for further processing
-   * e.g. in context of post-processing.
-   *
-   * @type {?DepthTexture}
-   * @default null
-   */
   get depthTexture() {
     return this._depthTexture;
   }
-  /**
-   * Sets the size of this render target.
-   *
-   * @param {number} width - The width.
-   * @param {number} height - The height.
-   * @param {number} [depth=1] - The depth.
-   */
   setSize(width, height, depth = 1) {
     if (this.width !== width || this.height !== height || this.depth !== depth) {
       this.width = width;
@@ -4879,22 +2580,9 @@ var RenderTarget = class extends EventDispatcher {
     this.viewport.set(0, 0, width, height);
     this.scissor.set(0, 0, width, height);
   }
-  /**
-   * Returns a new render target with copied values from this instance.
-   *
-   * @return {RenderTarget} A clone of this instance.
-   */
   clone() {
     return new this.constructor().copy(this);
   }
-  /**
-   * Copies the settings of the given render target. This is a structural copy so
-   * no resources are shared between render targets after the copy. That includes
-   * all MRT textures and the depth texture.
-   *
-   * @param {RenderTarget} source - The render target to copy.
-   * @return {RenderTarget} A reference to this instance.
-   */
   copy(source) {
     this.width = source.width;
     this.height = source.height;
@@ -4932,38 +2620,17 @@ var RenderTarget = class extends EventDispatcher {
     this.useArrayDepthTexture = source.useArrayDepthTexture;
     return this;
   }
-  /**
-   * Frees the GPU-related resources allocated by this instance. Call this
-   * method whenever this instance is no longer used in your app.
-   *
-   * @fires RenderTarget#dispose
-   */
   dispose() {
     this.dispatchEvent({ type: "dispose" });
   }
 };
 var WebGLRenderTarget = class extends RenderTarget {
-  /**
-   * Constructs a new 3D render target.
-   *
-   * @param {number} [width=1] - The width of the render target.
-   * @param {number} [height=1] - The height of the render target.
-   * @param {RenderTarget~Options} [options] - The configuration object.
-   */
   constructor(width = 1, height = 1, options = {}) {
     super(width, height, options);
     this.isWebGLRenderTarget = true;
   }
 };
 var DataArrayTexture = class extends Texture {
-  /**
-   * Constructs a new data array texture.
-   *
-   * @param {?TypedArray} [data=null] - The buffer data.
-   * @param {number} [width=1] - The width of the texture.
-   * @param {number} [height=1] - The height of the texture.
-   * @param {number} [depth=1] - The depth of the texture.
-   */
   constructor(data = null, width = 1, height = 1, depth = 1) {
     super(null);
     this.isDataArrayTexture = true;
@@ -4976,45 +2643,19 @@ var DataArrayTexture = class extends Texture {
     this.unpackAlignment = 1;
     this.layerUpdates = /* @__PURE__ */ new Set();
   }
-  /**
-   * Copies the values of the given texture to this instance.
-   *
-   * @param {DataArrayTexture} source - The texture to copy.
-   * @return {DataArrayTexture} A reference to this instance.
-   */
   copy(source) {
     super.copy(source);
     this.wrapR = source.wrapR;
     return this;
   }
-  /**
-   * Describes that a specific layer of the texture needs to be updated.
-   * Normally when {@link Texture#needsUpdate} is set to `true`, the
-   * entire data texture array is sent to the GPU. Marking specific
-   * layers will only transmit subsets of all mipmaps associated with a
-   * specific depth in the array which is often much more performant.
-   *
-   * @param {number} layerIndex - The layer index that should be updated.
-   */
   addLayerUpdate(layerIndex) {
     this.layerUpdates.add(layerIndex);
   }
-  /**
-   * Resets the layer updates registry.
-   */
   clearLayerUpdates() {
     this.layerUpdates.clear();
   }
 };
 var Data3DTexture = class extends Texture {
-  /**
-   * Constructs a new data array texture.
-   *
-   * @param {?TypedArray} [data=null] - The buffer data.
-   * @param {number} [width=1] - The width of the texture.
-   * @param {number} [height=1] - The height of the texture.
-   * @param {number} [depth=1] - The depth of the texture.
-   */
   constructor(data = null, width = 1, height = 1, depth = 1) {
     super(null);
     this.isData3DTexture = true;
@@ -5026,12 +2667,6 @@ var Data3DTexture = class extends Texture {
     this.flipY = false;
     this.unpackAlignment = 1;
   }
-  /**
-   * Copies the values of the given texture to this instance.
-   *
-   * @param {Data3DTexture} source - The texture to copy.
-   * @return {Data3DTexture} A reference to this instance.
-   */
   copy(source) {
     super.copy(source);
     this.wrapR = source.wrapR;
@@ -5042,73 +2677,12 @@ var Matrix4 = class _Matrix4 {
   static {
     _Matrix4.prototype.isMatrix4 = true;
   }
-  /**
-   * Constructs a new 4x4 matrix. The arguments are supposed to be
-   * in row-major order. If no arguments are provided, the constructor
-   * initializes the matrix as an identity matrix.
-   *
-   * @param {number} [n11] - 1-1 matrix element.
-   * @param {number} [n12] - 1-2 matrix element.
-   * @param {number} [n13] - 1-3 matrix element.
-   * @param {number} [n14] - 1-4 matrix element.
-   * @param {number} [n21] - 2-1 matrix element.
-   * @param {number} [n22] - 2-2 matrix element.
-   * @param {number} [n23] - 2-3 matrix element.
-   * @param {number} [n24] - 2-4 matrix element.
-   * @param {number} [n31] - 3-1 matrix element.
-   * @param {number} [n32] - 3-2 matrix element.
-   * @param {number} [n33] - 3-3 matrix element.
-   * @param {number} [n34] - 3-4 matrix element.
-   * @param {number} [n41] - 4-1 matrix element.
-   * @param {number} [n42] - 4-2 matrix element.
-   * @param {number} [n43] - 4-3 matrix element.
-   * @param {number} [n44] - 4-4 matrix element.
-   */
   constructor(n11, n12, n13, n14, n21, n22, n23, n24, n31, n32, n33, n34, n41, n42, n43, n44) {
-    this.elements = [
-      1,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      1
-    ];
+    this.elements = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
     if (n11 !== void 0) {
       this.set(n11, n12, n13, n14, n21, n22, n23, n24, n31, n32, n33, n34, n41, n42, n43, n44);
     }
   }
-  /**
-   * Sets the elements of the matrix.The arguments are supposed to be
-   * in row-major order.
-   *
-   * @param {number} [n11] - 1-1 matrix element.
-   * @param {number} [n12] - 1-2 matrix element.
-   * @param {number} [n13] - 1-3 matrix element.
-   * @param {number} [n14] - 1-4 matrix element.
-   * @param {number} [n21] - 2-1 matrix element.
-   * @param {number} [n22] - 2-2 matrix element.
-   * @param {number} [n23] - 2-3 matrix element.
-   * @param {number} [n24] - 2-4 matrix element.
-   * @param {number} [n31] - 3-1 matrix element.
-   * @param {number} [n32] - 3-2 matrix element.
-   * @param {number} [n33] - 3-3 matrix element.
-   * @param {number} [n34] - 3-4 matrix element.
-   * @param {number} [n41] - 4-1 matrix element.
-   * @param {number} [n42] - 4-2 matrix element.
-   * @param {number} [n43] - 4-3 matrix element.
-   * @param {number} [n44] - 4-4 matrix element.
-   * @return {Matrix4} A reference to this matrix.
-   */
   set(n11, n12, n13, n14, n21, n22, n23, n24, n31, n32, n33, n34, n41, n42, n43, n44) {
     const te = this.elements;
     te[0] = n11;
@@ -5129,46 +2703,13 @@ var Matrix4 = class _Matrix4 {
     te[15] = n44;
     return this;
   }
-  /**
-   * Sets this matrix to the 4x4 identity matrix.
-   *
-   * @return {Matrix4} A reference to this matrix.
-   */
   identity() {
-    this.set(
-      1,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      1
-    );
+    this.set(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
     return this;
   }
-  /**
-   * Returns a matrix with copied values from this instance.
-   *
-   * @return {Matrix4} A clone of this instance.
-   */
   clone() {
     return new _Matrix4().fromArray(this.elements);
   }
-  /**
-   * Copies the values of the given matrix to this instance.
-   *
-   * @param {Matrix4} m - The matrix to copy.
-   * @return {Matrix4} A reference to this matrix.
-   */
   copy(m) {
     const te = this.elements;
     const me = m.elements;
@@ -5190,13 +2731,6 @@ var Matrix4 = class _Matrix4 {
     te[15] = me[15];
     return this;
   }
-  /**
-   * Copies the translation component of the given matrix
-   * into this matrix's translation component.
-   *
-   * @param {Matrix4} m - The matrix to copy the translation component.
-   * @return {Matrix4} A reference to this matrix.
-   */
   copyPosition(m) {
     const te = this.elements, me = m.elements;
     te[12] = me[12];
@@ -5204,42 +2738,11 @@ var Matrix4 = class _Matrix4 {
     te[14] = me[14];
     return this;
   }
-  /**
-   * Set the upper 3x3 elements of this matrix to the values of given 3x3 matrix.
-   *
-   * @param {Matrix3} m - The 3x3 matrix.
-   * @return {Matrix4} A reference to this matrix.
-   */
   setFromMatrix3(m) {
     const me = m.elements;
-    this.set(
-      me[0],
-      me[3],
-      me[6],
-      0,
-      me[1],
-      me[4],
-      me[7],
-      0,
-      me[2],
-      me[5],
-      me[8],
-      0,
-      0,
-      0,
-      0,
-      1
-    );
+    this.set(me[0], me[3], me[6], 0, me[1], me[4], me[7], 0, me[2], me[5], me[8], 0, 0, 0, 0, 1);
     return this;
   }
-  /**
-   * Extracts the basis vectors of this matrix into the three vectors provided.
-   *
-   * @param {Vector3} xAxis - The basis's x axis.
-   * @param {Vector3} yAxis - The basis's y axis.
-   * @param {Vector3} zAxis - The basis's z axis.
-   * @return {Matrix4} A reference to this matrix.
-   */
   extractBasis(xAxis, yAxis, zAxis) {
     if (this.determinantAffine() === 0) {
       xAxis.set(1, 0, 0);
@@ -5252,44 +2755,10 @@ var Matrix4 = class _Matrix4 {
     zAxis.setFromMatrixColumn(this, 2);
     return this;
   }
-  /**
-   * Sets the given basis vectors to this matrix.
-   *
-   * @param {Vector3} xAxis - The basis's x axis.
-   * @param {Vector3} yAxis - The basis's y axis.
-   * @param {Vector3} zAxis - The basis's z axis.
-   * @return {Matrix4} A reference to this matrix.
-   */
   makeBasis(xAxis, yAxis, zAxis) {
-    this.set(
-      xAxis.x,
-      yAxis.x,
-      zAxis.x,
-      0,
-      xAxis.y,
-      yAxis.y,
-      zAxis.y,
-      0,
-      xAxis.z,
-      yAxis.z,
-      zAxis.z,
-      0,
-      0,
-      0,
-      0,
-      1
-    );
+    this.set(xAxis.x, yAxis.x, zAxis.x, 0, xAxis.y, yAxis.y, zAxis.y, 0, xAxis.z, yAxis.z, zAxis.z, 0, 0, 0, 0, 1);
     return this;
   }
-  /**
-   * Extracts the rotation component of the given matrix
-   * into this matrix's rotation component.
-   *
-   * Note: This method does not support reflection matrices.
-   *
-   * @param {Matrix4} m - The matrix.
-   * @return {Matrix4} A reference to this matrix.
-   */
   extractRotation(m) {
     if (m.determinantAffine() === 0) {
       return this.identity();
@@ -5317,16 +2786,6 @@ var Matrix4 = class _Matrix4 {
     te[15] = 1;
     return this;
   }
-  /**
-   * Sets the rotation component (the upper left 3x3 matrix) of this matrix to
-   * the rotation specified by the given Euler angles. The rest of
-   * the matrix is set to the identity. Depending on the {@link Euler#order},
-   * there are six possible outcomes. See [this page](https://en.wikipedia.org/wiki/Euler_angles#Rotation_matrix)
-   * for a complete list.
-   *
-   * @param {Euler} euler - The Euler angles.
-   * @return {Matrix4} A reference to this matrix.
-   */
   makeRotationFromEuler(euler) {
     const te = this.elements;
     const x = euler.x, y = euler.y, z = euler.z;
@@ -5409,26 +2868,9 @@ var Matrix4 = class _Matrix4 {
     te[15] = 1;
     return this;
   }
-  /**
-   * Sets the rotation component of this matrix to the rotation specified by
-   * the given Quaternion as outlined [here](https://en.wikipedia.org/wiki/Rotation_matrix#Quaternion)
-   * The rest of the matrix is set to the identity.
-   *
-   * @param {Quaternion} q - The Quaternion.
-   * @return {Matrix4} A reference to this matrix.
-   */
   makeRotationFromQuaternion(q) {
     return this.compose(_zero, q, _one);
   }
-  /**
-   * Sets the rotation component of the transformation matrix, looking from `eye` towards
-   * `target`, and oriented by the up-direction.
-   *
-   * @param {Vector3} eye - The eye vector.
-   * @param {Vector3} target - The target vector.
-   * @param {Vector3} up - The up vector.
-   * @return {Matrix4} A reference to this matrix.
-   */
   lookAt(eye, target, up) {
     const te = this.elements;
     _z.subVectors(eye, target);
@@ -5459,32 +2901,12 @@ var Matrix4 = class _Matrix4 {
     te[10] = _z.z;
     return this;
   }
-  /**
-   * Post-multiplies this matrix by the given 4x4 matrix.
-   *
-   * @param {Matrix4} m - The matrix to multiply with.
-   * @return {Matrix4} A reference to this matrix.
-   */
   multiply(m) {
     return this.multiplyMatrices(this, m);
   }
-  /**
-   * Pre-multiplies this matrix by the given 4x4 matrix.
-   *
-   * @param {Matrix4} m - The matrix to multiply with.
-   * @return {Matrix4} A reference to this matrix.
-   */
   premultiply(m) {
     return this.multiplyMatrices(m, this);
   }
-  /**
-   * Multiples the given 4x4 matrices and stores the result
-   * in this matrix.
-   *
-   * @param {Matrix4} a - The first matrix.
-   * @param {Matrix4} b - The second matrix.
-   * @return {Matrix4} A reference to this matrix.
-   */
   multiplyMatrices(a, b) {
     const ae = a.elements;
     const be = b.elements;
@@ -5515,12 +2937,6 @@ var Matrix4 = class _Matrix4 {
     te[15] = a41 * b14 + a42 * b24 + a43 * b34 + a44 * b44;
     return this;
   }
-  /**
-   * Multiplies every component of the matrix by the given scalar.
-   *
-   * @param {number} s - The scalar.
-   * @return {Matrix4} A reference to this matrix.
-   */
   multiplyScalar(s) {
     const te = this.elements;
     te[0] *= s;
@@ -5541,11 +2957,6 @@ var Matrix4 = class _Matrix4 {
     te[15] *= s;
     return this;
   }
-  /**
-   * Computes and returns the determinant of this matrix.
-   *
-   * @return {number} The determinant.
-   */
   determinant() {
     const te = this.elements;
     const n11 = te[0], n12 = te[4], n13 = te[8], n14 = te[12];
@@ -5560,17 +2971,6 @@ var Matrix4 = class _Matrix4 {
     const t23 = n21 * n32 - n22 * n31;
     return n11 * (n42 * t11 - n43 * t12 + n44 * t13) - n12 * (n41 * t11 - n43 * t21 + n44 * t22) + n13 * (n41 * t12 - n42 * t21 + n44 * t23) - n14 * (n41 * t13 - n42 * t22 + n43 * t23);
   }
-  /**
-   * Computes and returns the determinant of the 4x4 matrix, but assumes the
-   * matrix is affine, saving some computations.
-   *
-   * For affine matrices (like an object's world matrix), this value equals the
-   * full 4x4 {@link Matrix4#determinant} but is cheaper to compute.
-   *
-   * Assumes the bottom row is [0, 0, 0, 1].
-   *
-   * @return {number} The determinant of the matrix.
-   */
   determinantAffine() {
     const te = this.elements;
     const n11 = te[0], n12 = te[4], n13 = te[8];
@@ -5578,11 +2978,6 @@ var Matrix4 = class _Matrix4 {
     const n31 = te[2], n32 = te[6], n33 = te[10];
     return n11 * (n22 * n33 - n23 * n32) - n12 * (n21 * n33 - n23 * n31) + n13 * (n21 * n32 - n22 * n31);
   }
-  /**
-   * Transposes this matrix in place.
-   *
-   * @return {Matrix4} A reference to this matrix.
-   */
   transpose() {
     const te = this.elements;
     let tmp;
@@ -5606,15 +3001,6 @@ var Matrix4 = class _Matrix4 {
     te[14] = tmp;
     return this;
   }
-  /**
-   * Sets the position component for this matrix from the given vector,
-   * without affecting the rest of the matrix.
-   *
-   * @param {number|Vector3} x - The x component of the vector or alternatively the vector object.
-   * @param {number} y - The y component of the vector.
-   * @param {number} z - The z component of the vector.
-   * @return {Matrix4} A reference to this matrix.
-   */
   setPosition(x, y, z) {
     const te = this.elements;
     if (x.isVector3) {
@@ -5628,13 +3014,6 @@ var Matrix4 = class _Matrix4 {
     }
     return this;
   }
-  /**
-   * Inverts this matrix, using the [analytic method](https://en.wikipedia.org/wiki/Invertible_matrix#Analytic_solution).
-   * You can not invert with a determinant of zero. If you attempt this, the method produces
-   * a zero matrix instead.
-   *
-   * @return {Matrix4} A reference to this matrix.
-   */
   invert() {
     const te = this.elements, n11 = te[0], n21 = te[1], n31 = te[2], n41 = te[3], n12 = te[4], n22 = te[5], n32 = te[6], n42 = te[7], n13 = te[8], n23 = te[9], n33 = te[10], n43 = te[11], n14 = te[12], n24 = te[13], n34 = te[14], n44 = te[15], t1 = n11 * n22 - n21 * n12, t2 = n11 * n32 - n31 * n12, t3 = n11 * n42 - n41 * n12, t4 = n21 * n32 - n31 * n22, t5 = n21 * n42 - n41 * n22, t6 = n31 * n42 - n41 * n32, t7 = n13 * n24 - n23 * n14, t8 = n13 * n34 - n33 * n14, t9 = n13 * n44 - n43 * n14, t10 = n23 * n34 - n33 * n24, t11 = n23 * n44 - n43 * n24, t12 = n33 * n44 - n43 * n34;
     const det = t1 * t12 - t2 * t11 + t3 * t10 + t4 * t9 - t5 * t8 + t6 * t7;
@@ -5658,12 +3037,6 @@ var Matrix4 = class _Matrix4 {
     te[15] = (n13 * t4 - n23 * t2 + n33 * t1) * detInv;
     return this;
   }
-  /**
-   * Scales each of the first three columns of this matrix by the corresponding component of the given vector.
-   *
-   * @param {Vector3} v - The scale vector.
-   * @return {Matrix4} A reference to this matrix.
-   */
   scale(v) {
     const te = this.elements;
     const x = v.x, y = v.y, z = v.z;
@@ -5681,11 +3054,6 @@ var Matrix4 = class _Matrix4 {
     te[11] *= z;
     return this;
   }
-  /**
-   * Gets the maximum scale value of the three axes.
-   *
-   * @return {number} The maximum scale.
-   */
   getMaxScaleOnAxis() {
     const te = this.elements;
     const scaleXSq = te[0] * te[0] + te[1] * te[1] + te[2] * te[2];
@@ -5693,247 +3061,46 @@ var Matrix4 = class _Matrix4 {
     const scaleZSq = te[8] * te[8] + te[9] * te[9] + te[10] * te[10];
     return Math.sqrt(Math.max(scaleXSq, scaleYSq, scaleZSq));
   }
-  /**
-   * Sets this matrix as a translation transform from the given vector.
-   *
-   * @param {number|Vector3} x - The amount to translate in the X axis or alternatively a translation vector.
-   * @param {number} y - The amount to translate in the Y axis.
-   * @param {number} z - The amount to translate in the z axis.
-   * @return {Matrix4} A reference to this matrix.
-   */
   makeTranslation(x, y, z) {
     if (x.isVector3) {
-      this.set(
-        1,
-        0,
-        0,
-        x.x,
-        0,
-        1,
-        0,
-        x.y,
-        0,
-        0,
-        1,
-        x.z,
-        0,
-        0,
-        0,
-        1
-      );
+      this.set(1, 0, 0, x.x, 0, 1, 0, x.y, 0, 0, 1, x.z, 0, 0, 0, 1);
     } else {
-      this.set(
-        1,
-        0,
-        0,
-        x,
-        0,
-        1,
-        0,
-        y,
-        0,
-        0,
-        1,
-        z,
-        0,
-        0,
-        0,
-        1
-      );
+      this.set(1, 0, 0, x, 0, 1, 0, y, 0, 0, 1, z, 0, 0, 0, 1);
     }
     return this;
   }
-  /**
-   * Sets this matrix as a rotational transformation around the X axis by
-   * the given angle.
-   *
-   * @param {number} theta - The rotation in radians.
-   * @return {Matrix4} A reference to this matrix.
-   */
   makeRotationX(theta) {
     const c = Math.cos(theta), s = Math.sin(theta);
-    this.set(
-      1,
-      0,
-      0,
-      0,
-      0,
-      c,
-      -s,
-      0,
-      0,
-      s,
-      c,
-      0,
-      0,
-      0,
-      0,
-      1
-    );
+    this.set(1, 0, 0, 0, 0, c, -s, 0, 0, s, c, 0, 0, 0, 0, 1);
     return this;
   }
-  /**
-   * Sets this matrix as a rotational transformation around the Y axis by
-   * the given angle.
-   *
-   * @param {number} theta - The rotation in radians.
-   * @return {Matrix4} A reference to this matrix.
-   */
   makeRotationY(theta) {
     const c = Math.cos(theta), s = Math.sin(theta);
-    this.set(
-      c,
-      0,
-      s,
-      0,
-      0,
-      1,
-      0,
-      0,
-      -s,
-      0,
-      c,
-      0,
-      0,
-      0,
-      0,
-      1
-    );
+    this.set(c, 0, s, 0, 0, 1, 0, 0, -s, 0, c, 0, 0, 0, 0, 1);
     return this;
   }
-  /**
-   * Sets this matrix as a rotational transformation around the Z axis by
-   * the given angle.
-   *
-   * @param {number} theta - The rotation in radians.
-   * @return {Matrix4} A reference to this matrix.
-   */
   makeRotationZ(theta) {
     const c = Math.cos(theta), s = Math.sin(theta);
-    this.set(
-      c,
-      -s,
-      0,
-      0,
-      s,
-      c,
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      1
-    );
+    this.set(c, -s, 0, 0, s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
     return this;
   }
-  /**
-   * Sets this matrix as a rotational transformation around the given axis by
-   * the given angle.
-   *
-   * @param {Vector3} axis - The normalized rotation axis.
-   * @param {number} angle - The rotation in radians.
-   * @return {Matrix4} A reference to this matrix.
-   */
   makeRotationAxis(axis, angle) {
     const c = Math.cos(angle);
     const s = Math.sin(angle);
     const t = 1 - c;
     const x = axis.x, y = axis.y, z = axis.z;
     const tx = t * x, ty = t * y;
-    this.set(
-      tx * x + c,
-      tx * y - s * z,
-      tx * z + s * y,
-      0,
-      tx * y + s * z,
-      ty * y + c,
-      ty * z - s * x,
-      0,
-      tx * z - s * y,
-      ty * z + s * x,
-      t * z * z + c,
-      0,
-      0,
-      0,
-      0,
-      1
-    );
+    this.set(tx * x + c, tx * y - s * z, tx * z + s * y, 0, tx * y + s * z, ty * y + c, ty * z - s * x, 0, tx * z - s * y, ty * z + s * x, t * z * z + c, 0, 0, 0, 0, 1);
     return this;
   }
-  /**
-   * Sets this matrix as a scale transformation.
-   *
-   * @param {number} x - The amount to scale in the X axis.
-   * @param {number} y - The amount to scale in the Y axis.
-   * @param {number} z - The amount to scale in the Z axis.
-   * @return {Matrix4} A reference to this matrix.
-   */
   makeScale(x, y, z) {
-    this.set(
-      x,
-      0,
-      0,
-      0,
-      0,
-      y,
-      0,
-      0,
-      0,
-      0,
-      z,
-      0,
-      0,
-      0,
-      0,
-      1
-    );
+    this.set(x, 0, 0, 0, 0, y, 0, 0, 0, 0, z, 0, 0, 0, 0, 1);
     return this;
   }
-  /**
-   * Sets this matrix as a shear transformation.
-   *
-   * @param {number} xy - The amount to shear X by Y.
-   * @param {number} xz - The amount to shear X by Z.
-   * @param {number} yx - The amount to shear Y by X.
-   * @param {number} yz - The amount to shear Y by Z.
-   * @param {number} zx - The amount to shear Z by X.
-   * @param {number} zy - The amount to shear Z by Y.
-   * @return {Matrix4} A reference to this matrix.
-   */
   makeShear(xy, xz, yx, yz, zx, zy) {
-    this.set(
-      1,
-      yx,
-      zx,
-      0,
-      xy,
-      1,
-      zy,
-      0,
-      xz,
-      yz,
-      1,
-      0,
-      0,
-      0,
-      0,
-      1
-    );
+    this.set(1, yx, zx, 0, xy, 1, zy, 0, xz, yz, 1, 0, 0, 0, 0, 1);
     return this;
   }
-  /**
-   * Sets this matrix to the transformation composed of the given position,
-   * rotation (Quaternion) and scale.
-   *
-   * @param {Vector3} position - The position vector.
-   * @param {Quaternion} quaternion - The rotation as a Quaternion.
-   * @param {Vector3} scale - The scale vector.
-   * @return {Matrix4} A reference to this matrix.
-   */
   compose(position, quaternion, scale) {
     const te = this.elements;
     const x = quaternion._x, y = quaternion._y, z = quaternion._z, w = quaternion._w;
@@ -5960,19 +3127,6 @@ var Matrix4 = class _Matrix4 {
     te[15] = 1;
     return this;
   }
-  /**
-   * Decomposes this matrix into its position, rotation and scale components
-   * and provides the result in the given objects.
-   *
-   * Note: Not all matrices are decomposable in this way. For example, if an
-   * object has a non-uniformly scaled parent, then the object's world matrix
-   * may not be decomposable, and this method may not be appropriate.
-   *
-   * @param {Vector3} position - The position vector.
-   * @param {Quaternion} quaternion - The rotation as a Quaternion.
-   * @param {Vector3} scale - The scale vector.
-   * @return {Matrix4} A reference to this matrix.
-   */
   decompose(position, quaternion, scale) {
     const te = this.elements;
     position.x = te[12];
@@ -6007,20 +3161,6 @@ var Matrix4 = class _Matrix4 {
     scale.z = sz;
     return this;
   }
-  /**
-  	 * Creates a perspective projection matrix. This is used internally by
-  	 * {@link PerspectiveCamera#updateProjectionMatrix}.
-  
-  	 * @param {number} left - Left boundary of the viewing frustum at the near plane.
-  	 * @param {number} right - Right boundary of the viewing frustum at the near plane.
-  	 * @param {number} top - Top boundary of the viewing frustum at the near plane.
-  	 * @param {number} bottom - Bottom boundary of the viewing frustum at the near plane.
-  	 * @param {number} near - The distance from the camera to the near plane.
-  	 * @param {number} far - The distance from the camera to the far plane.
-  	 * @param {(WebGLCoordinateSystem|WebGPUCoordinateSystem)} [coordinateSystem=WebGLCoordinateSystem] - The coordinate system.
-  	 * @param {boolean} [reversedDepth=false] - Whether to use a reversed depth.
-  	 * @return {Matrix4} A reference to this matrix.
-  	 */
   makePerspective(left, right, top, bottom, near, far, coordinateSystem = WebGLCoordinateSystem, reversedDepth = false) {
     const te = this.elements;
     const x = 2 * near / (right - left);
@@ -6060,20 +3200,6 @@ var Matrix4 = class _Matrix4 {
     te[15] = 0;
     return this;
   }
-  /**
-  	 * Creates a orthographic projection matrix. This is used internally by
-  	 * {@link OrthographicCamera#updateProjectionMatrix}.
-  
-  	 * @param {number} left - Left boundary of the viewing frustum at the near plane.
-  	 * @param {number} right - Right boundary of the viewing frustum at the near plane.
-  	 * @param {number} top - Top boundary of the viewing frustum at the near plane.
-  	 * @param {number} bottom - Bottom boundary of the viewing frustum at the near plane.
-  	 * @param {number} near - The distance from the camera to the near plane.
-  	 * @param {number} far - The distance from the camera to the far plane.
-  	 * @param {(WebGLCoordinateSystem|WebGPUCoordinateSystem)} [coordinateSystem=WebGLCoordinateSystem] - The coordinate system.
-  	 * @param {boolean} [reversedDepth=false] - Whether to use a reversed depth.
-  	 * @return {Matrix4} A reference to this matrix.
-  	 */
   makeOrthographic(left, right, top, bottom, near, far, coordinateSystem = WebGLCoordinateSystem, reversedDepth = false) {
     const te = this.elements;
     const x = 2 / (right - left);
@@ -6113,12 +3239,6 @@ var Matrix4 = class _Matrix4 {
     te[15] = 1;
     return this;
   }
-  /**
-   * Returns `true` if this matrix is equal with the given one.
-   *
-   * @param {Matrix4} matrix - The matrix to test for equality.
-   * @return {boolean} Whether this matrix is equal with the given one.
-   */
   equals(matrix) {
     const te = this.elements;
     const me = matrix.elements;
@@ -6127,27 +3247,12 @@ var Matrix4 = class _Matrix4 {
     }
     return true;
   }
-  /**
-   * Sets the elements of the matrix from the given array.
-   *
-   * @param {Array<number>} array - The matrix elements in column-major order.
-   * @param {number} [offset=0] - Index of the first element in the array.
-   * @return {Matrix4} A reference to this matrix.
-   */
   fromArray(array, offset = 0) {
     for (let i = 0; i < 16; i++) {
       this.elements[i] = array[i + offset];
     }
     return this;
   }
-  /**
-   * Writes the elements of this matrix to the given array. If no array is provided,
-   * the method returns a new instance.
-   *
-   * @param {Array<number>} [array=[]] - The target array holding the matrix elements in column-major order.
-   * @param {number} [offset=0] - Index of the first element in the array.
-   * @return {Array<number>} The matrix elements in column-major order.
-   */
   toArray(array = [], offset = 0) {
     const te = this.elements;
     array[offset] = te[0];
@@ -6169,24 +3274,16 @@ var Matrix4 = class _Matrix4 {
     return array;
   }
 };
-var _v1$7 = /* @__PURE__ */ new Vector3();
-var _m1$2 = /* @__PURE__ */ new Matrix4();
-var _zero = /* @__PURE__ */ new Vector3(0, 0, 0);
-var _one = /* @__PURE__ */ new Vector3(1, 1, 1);
-var _x = /* @__PURE__ */ new Vector3();
-var _y = /* @__PURE__ */ new Vector3();
-var _z = /* @__PURE__ */ new Vector3();
-var _matrix$2 = /* @__PURE__ */ new Matrix4();
-var _quaternion$4 = /* @__PURE__ */ new Quaternion();
+var _v1$7 = new Vector3();
+var _m1$2 = new Matrix4();
+var _zero = new Vector3(0, 0, 0);
+var _one = new Vector3(1, 1, 1);
+var _x = new Vector3();
+var _y = new Vector3();
+var _z = new Vector3();
+var _matrix$2 = new Matrix4();
+var _quaternion$4 = new Quaternion();
 var Euler = class _Euler {
-  /**
-   * Constructs a new euler instance.
-   *
-   * @param {number} [x=0] - The angle of the x axis in radians.
-   * @param {number} [y=0] - The angle of the y axis in radians.
-   * @param {number} [z=0] - The angle of the z axis in radians.
-   * @param {string} [order=Euler.DEFAULT_ORDER] - A string representing the order that the rotations are applied.
-   */
   constructor(x = 0, y = 0, z = 0, order = _Euler.DEFAULT_ORDER) {
     this.isEuler = true;
     this._x = x;
@@ -6194,12 +3291,6 @@ var Euler = class _Euler {
     this._z = z;
     this._order = order;
   }
-  /**
-   * The angle of the x axis in radians.
-   *
-   * @type {number}
-   * @default 0
-   */
   get x() {
     return this._x;
   }
@@ -6207,12 +3298,6 @@ var Euler = class _Euler {
     this._x = value;
     this._onChangeCallback();
   }
-  /**
-   * The angle of the y axis in radians.
-   *
-   * @type {number}
-   * @default 0
-   */
   get y() {
     return this._y;
   }
@@ -6220,12 +3305,6 @@ var Euler = class _Euler {
     this._y = value;
     this._onChangeCallback();
   }
-  /**
-   * The angle of the z axis in radians.
-   *
-   * @type {number}
-   * @default 0
-   */
   get z() {
     return this._z;
   }
@@ -6233,12 +3312,6 @@ var Euler = class _Euler {
     this._z = value;
     this._onChangeCallback();
   }
-  /**
-   * A string representing the order that the rotations are applied.
-   *
-   * @type {string}
-   * @default 'XYZ'
-   */
   get order() {
     return this._order;
   }
@@ -6246,15 +3319,6 @@ var Euler = class _Euler {
     this._order = value;
     this._onChangeCallback();
   }
-  /**
-   * Sets the Euler components.
-   *
-   * @param {number} x - The angle of the x axis in radians.
-   * @param {number} y - The angle of the y axis in radians.
-   * @param {number} z - The angle of the z axis in radians.
-   * @param {string} [order] - A string representing the order that the rotations are applied.
-   * @return {Euler} A reference to this Euler instance.
-   */
   set(x, y, z, order = this._order) {
     this._x = x;
     this._y = y;
@@ -6263,20 +3327,9 @@ var Euler = class _Euler {
     this._onChangeCallback();
     return this;
   }
-  /**
-   * Returns a new Euler instance with copied values from this instance.
-   *
-   * @return {Euler} A clone of this instance.
-   */
   clone() {
     return new this.constructor(this._x, this._y, this._z, this._order);
   }
-  /**
-   * Copies the values of the given Euler instance to this instance.
-   *
-   * @param {Euler} euler - The Euler instance to copy.
-   * @return {Euler} A reference to this Euler instance.
-   */
   copy(euler) {
     this._x = euler._x;
     this._y = euler._y;
@@ -6285,14 +3338,6 @@ var Euler = class _Euler {
     this._onChangeCallback();
     return this;
   }
-  /**
-   * Sets the angles of this Euler instance from a pure rotation matrix.
-   *
-   * @param {Matrix4} m - A 4x4 matrix of which the upper 3x3 of matrix is a pure rotation matrix (i.e. unscaled).
-   * @param {string} [order] - A string representing the order that the rotations are applied.
-   * @param {boolean} [update=true] - Whether the internal `onChange` callback should be executed or not.
-   * @return {Euler} A reference to this Euler instance.
-   */
   setFromRotationMatrix(m, order = this._order, update = true) {
     const te = m.elements;
     const m11 = te[0], m12 = te[4], m13 = te[8];
@@ -6366,59 +3411,20 @@ var Euler = class _Euler {
     if (update === true) this._onChangeCallback();
     return this;
   }
-  /**
-   * Sets the angles of this Euler instance from a normalized quaternion.
-   *
-   * @param {Quaternion} q - A normalized Quaternion.
-   * @param {string} [order] - A string representing the order that the rotations are applied.
-   * @param {boolean} [update=true] - Whether the internal `onChange` callback should be executed or not.
-   * @return {Euler} A reference to this Euler instance.
-   */
   setFromQuaternion(q, order, update) {
     _matrix$2.makeRotationFromQuaternion(q);
     return this.setFromRotationMatrix(_matrix$2, order, update);
   }
-  /**
-   * Sets the angles of this Euler instance from the given vector.
-   *
-   * @param {Vector3} v - The vector.
-   * @param {string} [order] - A string representing the order that the rotations are applied.
-   * @return {Euler} A reference to this Euler instance.
-   */
   setFromVector3(v, order = this._order) {
     return this.set(v.x, v.y, v.z, order);
   }
-  /**
-   * Resets the euler angle with a new order by creating a quaternion from this
-   * euler angle and then setting this euler angle with the quaternion and the
-   * new order.
-   *
-   * Warning: This discards revolution information.
-   *
-   * @param {string} [newOrder] - A string representing the new order that the rotations are applied.
-   * @return {Euler} A reference to this Euler instance.
-   */
   reorder(newOrder) {
     _quaternion$4.setFromEuler(this);
     return this.setFromQuaternion(_quaternion$4, newOrder);
   }
-  /**
-   * Returns `true` if this Euler instance is equal with the given one.
-   *
-   * @param {Euler} euler - The Euler instance to test for equality.
-   * @return {boolean} Whether this Euler instance is equal with the given one.
-   */
   equals(euler) {
     return euler._x === this._x && euler._y === this._y && euler._z === this._z && euler._order === this._order;
   }
-  /**
-   * Sets this Euler instance's components to values from the given array. The first three
-   * entries of the array are assign to the x,y and z components. An optional fourth entry
-   * defines the Euler order.
-   *
-   * @param {Array<number,number,number,?string>} array - An array holding the Euler component values.
-   * @return {Euler} A reference to this Euler instance.
-   */
   fromArray(array) {
     this._x = array[0];
     this._y = array[1];
@@ -6427,14 +3433,6 @@ var Euler = class _Euler {
     this._onChangeCallback();
     return this;
   }
-  /**
-   * Writes the components of this Euler instance to the given array. If no array is provided,
-   * the method returns a new instance.
-   *
-   * @param {Array<number,number,number,string>} [array=[]] - The target array holding the Euler components.
-   * @param {number} [offset=0] - Index of the first element in the array.
-   * @return {Array<number,number,number,string>} The Euler components.
-   */
   toArray(array = [], offset = 0) {
     array[offset] = this._x;
     array[offset + 1] = this._y;
@@ -6457,96 +3455,50 @@ var Euler = class _Euler {
 };
 Euler.DEFAULT_ORDER = "XYZ";
 var Layers = class {
-  /**
-   * Constructs a new layers instance, with membership
-   * initially set to layer `0`.
-   */
   constructor() {
     this.mask = 1 | 0;
   }
-  /**
-   * Sets membership to the given layer, and remove membership all other layers.
-   *
-   * @param {number} layer - The layer to set.
-   */
   set(layer) {
     this.mask = (1 << layer | 0) >>> 0;
   }
-  /**
-   * Adds membership of the given layer.
-   *
-   * @param {number} layer - The layer to enable.
-   */
   enable(layer) {
     this.mask |= 1 << layer | 0;
   }
-  /**
-   * Adds membership to all layers.
-   */
   enableAll() {
     this.mask = 4294967295 | 0;
   }
-  /**
-   * Toggles the membership of the given layer.
-   *
-   * @param {number} layer - The layer to toggle.
-   */
   toggle(layer) {
     this.mask ^= 1 << layer | 0;
   }
-  /**
-   * Removes membership of the given layer.
-   *
-   * @param {number} layer - The layer to enable.
-   */
   disable(layer) {
     this.mask &= ~(1 << layer | 0);
   }
-  /**
-   * Removes the membership from all layers.
-   */
   disableAll() {
     this.mask = 0;
   }
-  /**
-   * Returns `true` if this and the given layers object have at least one
-   * layer in common.
-   *
-   * @param {Layers} layers - The layers to test.
-   * @return {boolean } Whether this and the given layers object have at least one layer in common or not.
-   */
   test(layers) {
     return (this.mask & layers.mask) !== 0;
   }
-  /**
-   * Returns `true` if the given layer is enabled.
-   *
-   * @param {number} layer - The layer to test.
-   * @return {boolean } Whether the given layer is enabled or not.
-   */
   isEnabled(layer) {
     return (this.mask & (1 << layer | 0)) !== 0;
   }
 };
 var _object3DId = 0;
-var _v1$6 = /* @__PURE__ */ new Vector3();
-var _q1 = /* @__PURE__ */ new Quaternion();
-var _m1$1 = /* @__PURE__ */ new Matrix4();
-var _target = /* @__PURE__ */ new Vector3();
-var _position$4 = /* @__PURE__ */ new Vector3();
-var _scale$3 = /* @__PURE__ */ new Vector3();
-var _quaternion$3 = /* @__PURE__ */ new Quaternion();
-var _xAxis = /* @__PURE__ */ new Vector3(1, 0, 0);
-var _yAxis = /* @__PURE__ */ new Vector3(0, 1, 0);
-var _zAxis = /* @__PURE__ */ new Vector3(0, 0, 1);
+var _v1$6 = new Vector3();
+var _q1 = new Quaternion();
+var _m1$1 = new Matrix4();
+var _target = new Vector3();
+var _position$4 = new Vector3();
+var _scale$3 = new Vector3();
+var _quaternion$3 = new Quaternion();
+var _xAxis = new Vector3(1, 0, 0);
+var _yAxis = new Vector3(0, 1, 0);
+var _zAxis = new Vector3(0, 0, 1);
 var _addedEvent = { type: "added" };
 var _removedEvent = { type: "removed" };
 var _childaddedEvent = { type: "childadded", child: null };
 var _childremovedEvent = { type: "childremoved", child: null };
 var Object3D = class _Object3D extends EventDispatcher {
-  /**
-   * Constructs a new 3D object.
-   */
   constructor() {
     super();
     this.isObject3D = true;
@@ -6569,73 +3521,7 @@ var Object3D = class _Object3D extends EventDispatcher {
     }
     rotation._onChange(onRotationChange);
     quaternion._onChange(onQuaternionChange);
-    Object.defineProperties(this, {
-      /**
-       * Represents the object's local position.
-       *
-       * @name Object3D#position
-       * @type {Vector3}
-       * @default (0,0,0)
-       */
-      position: {
-        configurable: true,
-        enumerable: true,
-        value: position
-      },
-      /**
-       * Represents the object's local rotation as Euler angles, in radians.
-       *
-       * @name Object3D#rotation
-       * @type {Euler}
-       * @default (0,0,0)
-       */
-      rotation: {
-        configurable: true,
-        enumerable: true,
-        value: rotation
-      },
-      /**
-       * Represents the object's local rotation as Quaternions.
-       *
-       * @name Object3D#quaternion
-       * @type {Quaternion}
-       */
-      quaternion: {
-        configurable: true,
-        enumerable: true,
-        value: quaternion
-      },
-      /**
-       * Represents the object's local scale.
-       *
-       * @name Object3D#scale
-       * @type {Vector3}
-       * @default (1,1,1)
-       */
-      scale: {
-        configurable: true,
-        enumerable: true,
-        value: scale
-      },
-      /**
-       * Represents the object's model-view matrix.
-       *
-       * @name Object3D#modelViewMatrix
-       * @type {Matrix4}
-       */
-      modelViewMatrix: {
-        value: new Matrix4()
-      },
-      /**
-       * Represents the object's normal matrix.
-       *
-       * @name Object3D#normalMatrix
-       * @type {Matrix3}
-       */
-      normalMatrix: {
-        value: new Matrix3()
-      }
-    });
+    Object.defineProperties(this, { position: { configurable: true, enumerable: true, value: position }, rotation: { configurable: true, enumerable: true, value: rotation }, quaternion: { configurable: true, enumerable: true, value: quaternion }, scale: { configurable: true, enumerable: true, value: scale }, modelViewMatrix: { value: new Matrix4() }, normalMatrix: { value: new Matrix3() } });
     this.matrix = new Matrix4();
     this.matrixWorld = new Matrix4();
     this.matrixAutoUpdate = _Object3D.DEFAULT_MATRIX_AUTO_UPDATE;
@@ -6654,230 +3540,76 @@ var Object3D = class _Object3D extends EventDispatcher {
     this.userData = {};
     this.pivot = null;
   }
-  /**
-   * A callback that is executed immediately before a 3D object is rendered to a shadow map.
-   *
-   * @param {Renderer|WebGLRenderer} renderer - The renderer.
-   * @param {Object3D} object - The 3D object.
-   * @param {Camera} camera - The camera that is used to render the scene.
-   * @param {Camera} shadowCamera - The shadow camera.
-   * @param {BufferGeometry} geometry - The 3D object's geometry.
-   * @param {Material} depthMaterial - The depth material.
-   * @param {Object} group - The geometry group data.
-   */
   onBeforeShadow() {
   }
-  /**
-   * A callback that is executed immediately after a 3D object is rendered to a shadow map.
-   *
-   * @param {Renderer|WebGLRenderer} renderer - The renderer.
-   * @param {Object3D} object - The 3D object.
-   * @param {Camera} camera - The camera that is used to render the scene.
-   * @param {Camera} shadowCamera - The shadow camera.
-   * @param {BufferGeometry} geometry - The 3D object's geometry.
-   * @param {Material} depthMaterial - The depth material.
-   * @param {Object} group - The geometry group data.
-   */
   onAfterShadow() {
   }
-  /**
-   * A callback that is executed immediately before a 3D object is rendered.
-   *
-   * @param {Renderer|WebGLRenderer} renderer - The renderer.
-   * @param {Object3D} object - The 3D object.
-   * @param {Camera} camera - The camera that is used to render the scene.
-   * @param {BufferGeometry} geometry - The 3D object's geometry.
-   * @param {Material} material - The 3D object's material.
-   * @param {Object} group - The geometry group data.
-   */
   onBeforeRender() {
   }
-  /**
-   * A callback that is executed immediately after a 3D object is rendered.
-   *
-   * @param {Renderer|WebGLRenderer} renderer - The renderer.
-   * @param {Object3D} object - The 3D object.
-   * @param {Camera} camera - The camera that is used to render the scene.
-   * @param {BufferGeometry} geometry - The 3D object's geometry.
-   * @param {Material} material - The 3D object's material.
-   * @param {Object} group - The geometry group data.
-   */
   onAfterRender() {
   }
-  /**
-   * Applies the given transformation matrix to the object and updates the object's position,
-   * rotation and scale.
-   *
-   * @param {Matrix4} matrix - The transformation matrix.
-   */
   applyMatrix4(matrix) {
     if (this.matrixAutoUpdate) this.updateMatrix();
     this.matrix.premultiply(matrix);
     this.matrix.decompose(this.position, this.quaternion, this.scale);
   }
-  /**
-   * Applies a rotation represented by given the quaternion to the 3D object.
-   *
-   * @param {Quaternion} q - The quaternion.
-   * @return {Object3D} A reference to this instance.
-   */
   applyQuaternion(q) {
     this.quaternion.premultiply(q);
     return this;
   }
-  /**
-   * Sets the given rotation represented as an axis/angle couple to the 3D object.
-   *
-   * @param {Vector3} axis - The (normalized) axis vector.
-   * @param {number} angle - The angle in radians.
-   */
   setRotationFromAxisAngle(axis, angle) {
     this.quaternion.setFromAxisAngle(axis, angle);
   }
-  /**
-   * Sets the given rotation represented as Euler angles to the 3D object.
-   *
-   * @param {Euler} euler - The Euler angles.
-   */
   setRotationFromEuler(euler) {
     this.quaternion.setFromEuler(euler, true);
   }
-  /**
-   * Sets the given rotation represented as rotation matrix to the 3D object.
-   *
-   * @param {Matrix4} m - Although a 4x4 matrix is expected, the upper 3x3 portion must be
-   * a pure rotation matrix (i.e, unscaled).
-   */
   setRotationFromMatrix(m) {
     this.quaternion.setFromRotationMatrix(m);
   }
-  /**
-   * Sets the given rotation represented as a Quaternion to the 3D object.
-   *
-   * @param {Quaternion} q - The Quaternion
-   */
   setRotationFromQuaternion(q) {
     this.quaternion.copy(q);
   }
-  /**
-   * Rotates the 3D object along an axis in local space.
-   *
-   * @param {Vector3} axis - The (normalized) axis vector.
-   * @param {number} angle - The angle in radians.
-   * @return {Object3D} A reference to this instance.
-   */
   rotateOnAxis(axis, angle) {
     _q1.setFromAxisAngle(axis, angle);
     this.quaternion.multiply(_q1);
     return this;
   }
-  /**
-   * Rotates the 3D object along an axis in world space.
-   *
-   * @param {Vector3} axis - The (normalized) axis vector.
-   * @param {number} angle - The angle in radians.
-   * @return {Object3D} A reference to this instance.
-   */
   rotateOnWorldAxis(axis, angle) {
     _q1.setFromAxisAngle(axis, angle);
     this.quaternion.premultiply(_q1);
     return this;
   }
-  /**
-   * Rotates the 3D object around its X axis in local space.
-   *
-   * @param {number} angle - The angle in radians.
-   * @return {Object3D} A reference to this instance.
-   */
   rotateX(angle) {
     return this.rotateOnAxis(_xAxis, angle);
   }
-  /**
-   * Rotates the 3D object around its Y axis in local space.
-   *
-   * @param {number} angle - The angle in radians.
-   * @return {Object3D} A reference to this instance.
-   */
   rotateY(angle) {
     return this.rotateOnAxis(_yAxis, angle);
   }
-  /**
-   * Rotates the 3D object around its Z axis in local space.
-   *
-   * @param {number} angle - The angle in radians.
-   * @return {Object3D} A reference to this instance.
-   */
   rotateZ(angle) {
     return this.rotateOnAxis(_zAxis, angle);
   }
-  /**
-   * Translate the 3D object by a distance along the given axis in local space.
-   *
-   * @param {Vector3} axis - The (normalized) axis vector.
-   * @param {number} distance - The distance in world units.
-   * @return {Object3D} A reference to this instance.
-   */
   translateOnAxis(axis, distance) {
     _v1$6.copy(axis).applyQuaternion(this.quaternion);
     this.position.add(_v1$6.multiplyScalar(distance));
     return this;
   }
-  /**
-   * Translate the 3D object by a distance along its X-axis in local space.
-   *
-   * @param {number} distance - The distance in world units.
-   * @return {Object3D} A reference to this instance.
-   */
   translateX(distance) {
     return this.translateOnAxis(_xAxis, distance);
   }
-  /**
-   * Translate the 3D object by a distance along its Y-axis in local space.
-   *
-   * @param {number} distance - The distance in world units.
-   * @return {Object3D} A reference to this instance.
-   */
   translateY(distance) {
     return this.translateOnAxis(_yAxis, distance);
   }
-  /**
-   * Translate the 3D object by a distance along its Z-axis in local space.
-   *
-   * @param {number} distance - The distance in world units.
-   * @return {Object3D} A reference to this instance.
-   */
   translateZ(distance) {
     return this.translateOnAxis(_zAxis, distance);
   }
-  /**
-   * Converts the given vector from this 3D object's local space to world space.
-   *
-   * @param {Vector3} vector - The vector to convert.
-   * @return {Vector3} The converted vector.
-   */
   localToWorld(vector) {
     this.updateWorldMatrix(true, false);
     return vector.applyMatrix4(this.matrixWorld);
   }
-  /**
-   * Converts the given vector from this 3D object's world space to local space.
-   *
-   * @param {Vector3} vector - The vector to convert.
-   * @return {Vector3} The converted vector.
-   */
   worldToLocal(vector) {
     this.updateWorldMatrix(true, false);
     return vector.applyMatrix4(_m1$1.copy(this.matrixWorld).invert());
   }
-  /**
-   * Rotates the object to face a point in world space.
-   *
-   * This method does not support objects having non-uniformly-scaled parent(s).
-   *
-   * @param {number|Vector3} x - The x coordinate in world space. Alternatively, a vector representing a position in world space
-   * @param {number} [y] - The y coordinate in world space.
-   * @param {number} [z] - The z coordinate in world space.
-   */
   lookAt(x, y, z) {
     if (x.isVector3) {
       _target.copy(x);
@@ -6899,16 +3631,6 @@ var Object3D = class _Object3D extends EventDispatcher {
       this.quaternion.premultiply(_q1.invert());
     }
   }
-  /**
-   * Adds the given 3D object as a child to this 3D object. An arbitrary number of
-   * objects may be added. Any current parent on an object passed in here will be
-   * removed, since an object can have at most one parent.
-   *
-   * @fires Object3D#added
-   * @fires Object3D#childadded
-   * @param {Object3D} object - The 3D object to add.
-   * @return {Object3D} A reference to this instance.
-   */
   add(object) {
     if (arguments.length > 1) {
       for (let i = 0; i < arguments.length; i++) {
@@ -6933,15 +3655,6 @@ var Object3D = class _Object3D extends EventDispatcher {
     }
     return this;
   }
-  /**
-   * Removes the given 3D object as child from this 3D object.
-   * An arbitrary number of objects may be removed.
-   *
-   * @fires Object3D#removed
-   * @fires Object3D#childremoved
-   * @param {Object3D} object - The 3D object to remove.
-   * @return {Object3D} A reference to this instance.
-   */
   remove(object) {
     if (arguments.length > 1) {
       for (let i = 0; i < arguments.length; i++) {
@@ -6960,13 +3673,6 @@ var Object3D = class _Object3D extends EventDispatcher {
     }
     return this;
   }
-  /**
-   * Removes this 3D object from its current parent.
-   *
-   * @fires Object3D#removed
-   * @fires Object3D#childremoved
-   * @return {Object3D} A reference to this instance.
-   */
   removeFromParent() {
     const parent = this.parent;
     if (parent !== null) {
@@ -6974,25 +3680,9 @@ var Object3D = class _Object3D extends EventDispatcher {
     }
     return this;
   }
-  /**
-   * Removes all child objects.
-   *
-   * @fires Object3D#removed
-   * @fires Object3D#childremoved
-   * @return {Object3D} A reference to this instance.
-   */
   clear() {
     return this.remove(...this.children);
   }
-  /**
-   * Adds the given 3D object as a child of this 3D object, while maintaining the object's world
-   * transform. This method does not support scene graphs having non-uniformly-scaled nodes(s).
-   *
-   * @fires Object3D#added
-   * @fires Object3D#childadded
-   * @param {Object3D} object - The 3D object to attach.
-   * @return {Object3D} A reference to this instance.
-   */
   attach(object) {
     this.updateWorldMatrix(true, false);
     _m1$1.copy(this.matrixWorld).invert();
@@ -7011,34 +3701,12 @@ var Object3D = class _Object3D extends EventDispatcher {
     _childaddedEvent.child = null;
     return this;
   }
-  /**
-   * Searches through the 3D object and its children, starting with the 3D object
-   * itself, and returns the first with a matching ID.
-   *
-   * @param {number} id - The id.
-   * @return {Object3D|undefined} The found 3D object. Returns `undefined` if no 3D object has been found.
-   */
   getObjectById(id) {
     return this.getObjectByProperty("id", id);
   }
-  /**
-   * Searches through the 3D object and its children, starting with the 3D object
-   * itself, and returns the first with a matching name.
-   *
-   * @param {string} name - The name.
-   * @return {Object3D|undefined} The found 3D object. Returns `undefined` if no 3D object has been found.
-   */
   getObjectByName(name) {
     return this.getObjectByProperty("name", name);
   }
-  /**
-   * Searches through the 3D object and its children, starting with the 3D object
-   * itself, and returns the first with a matching property value.
-   *
-   * @param {string} name - The name of the property.
-   * @param {any} value - The value.
-   * @return {Object3D|undefined} The found 3D object. Returns `undefined` if no 3D object has been found.
-   */
   getObjectByProperty(name, value) {
     if (this[name] === value) return this;
     for (let i = 0, l = this.children.length; i < l; i++) {
@@ -7050,15 +3718,6 @@ var Object3D = class _Object3D extends EventDispatcher {
     }
     return void 0;
   }
-  /**
-   * Searches through the 3D object and its children, starting with the 3D object
-   * itself, and returns all 3D objects with a matching property value.
-   *
-   * @param {string} name - The name of the property.
-   * @param {any} value - The value.
-   * @param {Array<Object3D>} result - The method stores the result in this array.
-   * @return {Array<Object3D>} The found 3D objects.
-   */
   getObjectsByProperty(name, value, result = []) {
     if (this[name] === value) result.push(this);
     const children = this.children;
@@ -7067,78 +3726,29 @@ var Object3D = class _Object3D extends EventDispatcher {
     }
     return result;
   }
-  /**
-   * Returns a vector representing the position of the 3D object in world space.
-   *
-   * @param {Vector3} target - The target vector the result is stored to.
-   * @return {Vector3} The 3D object's position in world space.
-   */
   getWorldPosition(target) {
     this.updateWorldMatrix(true, false);
     return target.setFromMatrixPosition(this.matrixWorld);
   }
-  /**
-   * Returns a Quaternion representing the position of the 3D object in world space.
-   *
-   * @param {Quaternion} target - The target Quaternion the result is stored to.
-   * @return {Quaternion} The 3D object's rotation in world space.
-   */
   getWorldQuaternion(target) {
     this.updateWorldMatrix(true, false);
     this.matrixWorld.decompose(_position$4, target, _scale$3);
     return target;
   }
-  /**
-   * Returns a vector representing the scale of the 3D object in world space.
-   *
-   * @param {Vector3} target - The target vector the result is stored to.
-   * @return {Vector3} The 3D object's scale in world space.
-   */
   getWorldScale(target) {
     this.updateWorldMatrix(true, false);
     this.matrixWorld.decompose(_position$4, _quaternion$3, target);
     return target;
   }
-  /**
-   * Returns a vector representing the ("look") direction of the 3D object in world space.
-   *
-   * @param {Vector3} target - The target vector the result is stored to.
-   * @return {Vector3} The 3D object's direction in world space.
-   */
   getWorldDirection(target) {
     this.updateWorldMatrix(true, false);
     const e = this.matrixWorld.elements;
     return target.set(e[8], e[9], e[10]).normalize();
   }
-  /**
-   * Abstract method to get intersections between a casted ray and this
-   * 3D object. Renderable 3D objects such as {@link Mesh}, {@link Line} or {@link Points}
-   * implement this method in order to use raycasting.
-   *
-   * @abstract
-   * @param {Raycaster} raycaster - The raycaster.
-   * @param {Array<Object>} intersects - An array holding the result of the method.
-   */
   raycast() {
   }
-  /**
-   * Abstract method to test whether this 3D object intersects the given frustum.
-   * Renderable 3D objects such as {@link Mesh}, {@link Line} or {@link Points}
-   * implement this method in order to use frustum culling.
-   *
-   * @abstract
-   * @param {Frustum|FrustumArray} frustum - The frustum to test.
-   * @return {boolean|undefined} Whether this 3D object intersects the given frustum or not.
-   */
   intersectsFrustum() {
   }
-  /**
-   * Executes the callback on this 3D object and all descendants.
-   *
-   * Note: Modifying the scene graph inside the callback is discouraged.
-   *
-   * @param {Function} callback - A callback function that allows to process the current 3D object.
-   */
   traverse(callback) {
     callback(this);
     const children = this.children;
@@ -7146,14 +3756,6 @@ var Object3D = class _Object3D extends EventDispatcher {
       children[i].traverse(callback);
     }
   }
-  /**
-   * Like {@link Object3D#traverse}, but the callback will only be executed for visible 3D objects.
-   * Descendants of invisible 3D objects are not traversed.
-   *
-   * Note: Modifying the scene graph inside the callback is discouraged.
-   *
-   * @param {Function} callback - A callback function that allows to process the current 3D object.
-   */
   traverseVisible(callback) {
     if (this.visible === false) return;
     callback(this);
@@ -7162,13 +3764,6 @@ var Object3D = class _Object3D extends EventDispatcher {
       children[i].traverseVisible(callback);
     }
   }
-  /**
-   * Like {@link Object3D#traverse}, but the callback will only be executed for all ancestors.
-   *
-   * Note: Modifying the scene graph inside the callback is discouraged.
-   *
-   * @param {Function} callback - A callback function that allows to process the current 3D object.
-   */
   traverseAncestors(callback) {
     const parent = this.parent;
     if (parent !== null) {
@@ -7176,10 +3771,6 @@ var Object3D = class _Object3D extends EventDispatcher {
       parent.traverseAncestors(callback);
     }
   }
-  /**
-   * Updates the transformation matrix in local space by computing it from the current
-   * position, rotation and scale values.
-   */
   updateMatrix() {
     this.matrix.compose(this.position, this.quaternion, this.scale);
     const pivot = this.pivot;
@@ -7192,17 +3783,6 @@ var Object3D = class _Object3D extends EventDispatcher {
     }
     this.matrixWorldNeedsUpdate = true;
   }
-  /**
-   * Updates the transformation matrix in world space of this 3D objects and its descendants.
-   *
-   * To ensure correct results, this method also recomputes the 3D object's transformation matrix in
-   * local space. The computation of the local and world matrix can be controlled with the
-   * {@link Object3D#matrixAutoUpdate} and {@link Object3D#matrixWorldAutoUpdate} flags which are both
-   * `true` by default.  Set these flags to `false` if you need more control over the update matrix process.
-   *
-   * @param {boolean} [force=false] - When set to `true`, a recomputation of world matrices is forced even
-   * when {@link Object3D#matrixWorldNeedsUpdate} is `false`.
-   */
   updateMatrixWorld(force) {
     if (this.matrixAutoUpdate) this.updateMatrix();
     if (this.matrixWorldNeedsUpdate || force) {
@@ -7222,15 +3802,6 @@ var Object3D = class _Object3D extends EventDispatcher {
       child.updateMatrixWorld(force);
     }
   }
-  /**
-   * An alternative version of {@link Object3D#updateMatrixWorld} with more control over the
-   * update of ancestor and descendant nodes.
-   *
-   * @param {boolean} [updateParents=false] Whether ancestor nodes should be updated or not.
-   * @param {boolean} [updateChildren=false] Whether descendant nodes should be updated or not.
-   * @param {boolean} [force=false] - When set to `true`, a recomputation of world matrices is forced even
-   * when {@link Object3D#matrixWorldNeedsUpdate} is `false`.
-   */
   updateWorldMatrix(updateParents, updateChildren, force = false) {
     const parent = this.parent;
     if (updateParents === true && parent !== null) {
@@ -7256,32 +3827,12 @@ var Object3D = class _Object3D extends EventDispatcher {
       }
     }
   }
-  /**
-   * Serializes the 3D object into JSON.
-   *
-   * @param {?(Object|string)} meta - An optional value holding meta information about the serialization.
-   * @return {Object} A JSON object representing the serialized 3D object.
-   * @see {@link ObjectLoader#parse}
-   */
   toJSON(meta) {
     const isRootObject = meta === void 0 || typeof meta === "string";
     const output = {};
     if (isRootObject) {
-      meta = {
-        geometries: {},
-        materials: {},
-        textures: {},
-        images: {},
-        shapes: {},
-        skeletons: {},
-        animations: {},
-        nodes: {}
-      };
-      output.metadata = {
-        version: 4.7,
-        type: "Object",
-        generator: "Object3D.toJSON"
-      };
+      meta = { geometries: {}, materials: {}, textures: {}, images: {}, shapes: {}, skeletons: {}, animations: {}, nodes: {} };
+      output.metadata = { version: 4.7, type: "Object", generator: "Object3D.toJSON" };
     }
     const object = {};
     object.uuid = this.uuid;
@@ -7313,11 +3864,7 @@ var Object3D = class _Object3D extends EventDispatcher {
       object.sortObjects = this.sortObjects;
       object.drawRanges = this._drawRanges;
       object.reservedRanges = this._reservedRanges;
-      object.geometryInfo = this._geometryInfo.map((info) => ({
-        ...info,
-        boundingBox: info.boundingBox ? info.boundingBox.toJSON() : void 0,
-        boundingSphere: info.boundingSphere ? info.boundingSphere.toJSON() : void 0
-      }));
+      object.geometryInfo = this._geometryInfo.map((info) => ({ ...info, boundingBox: info.boundingBox ? info.boundingBox.toJSON() : void 0, boundingSphere: info.boundingSphere ? info.boundingSphere.toJSON() : void 0 }));
       object.instanceInfo = this._instanceInfo.map((info) => ({ ...info }));
       object.availableInstanceIds = this._availableInstanceIds.slice();
       object.availableGeometryIds = this._availableGeometryIds.slice();
@@ -7434,22 +3981,9 @@ var Object3D = class _Object3D extends EventDispatcher {
       return values;
     }
   }
-  /**
-   * Returns a new 3D object with copied values from this instance.
-   *
-   * @param {boolean} [recursive=true] - When set to `true`, descendants of the 3D object are also cloned.
-   * @return {Object3D} A clone of this instance.
-   */
   clone(recursive) {
     return new this.constructor().copy(this, recursive);
   }
-  /**
-   * Copies the values of the given 3D object to this instance.
-   *
-   * @param {Object3D} source - The 3D object to copy.
-   * @param {boolean} [recursive=true] - When set to `true`, descendants of the 3D object are cloned.
-   * @return {Object3D} A reference to this instance.
-   */
   copy(source, recursive = true) {
     this.name = source.name;
     this.up.copy(source.up);
@@ -7480,20 +4014,11 @@ var Object3D = class _Object3D extends EventDispatcher {
     }
     return this;
   }
-  /**
-   * Frees the GPU-related resources allocated by this instance. Call this
-   * method whenever this instance is no longer used in your app.
-   *
-   * Geometries, materials and textures are potentially shared with other
-   * 3D objects and must be disposed of separately.
-   *
-   * @fires Object3D#dispose
-   */
   dispose() {
     this.dispatchEvent({ type: "dispose" });
   }
 };
-Object3D.DEFAULT_UP = /* @__PURE__ */ new Vector3(0, 1, 0);
+Object3D.DEFAULT_UP = new Vector3(0, 1, 0);
 Object3D.DEFAULT_MATRIX_AUTO_UPDATE = true;
 Object3D.DEFAULT_MATRIX_WORLD_AUTO_UPDATE = true;
 var Group = class extends Object3D {
@@ -7505,19 +4030,11 @@ var Group = class extends Object3D {
 };
 var _moveEvent = { type: "move" };
 var WebXRController = class {
-  /**
-   * Constructs a new XR controller.
-   */
   constructor() {
     this._targetRay = null;
     this._grip = null;
     this._hand = null;
   }
-  /**
-   * Returns a group representing the hand space of the XR controller.
-   *
-   * @return {Group} A group representing the hand space of the XR controller.
-   */
   getHandSpace() {
     if (this._hand === null) {
       this._hand = new Group();
@@ -7528,11 +4045,6 @@ var WebXRController = class {
     }
     return this._hand;
   }
-  /**
-   * Returns a group representing the target ray space of the XR controller.
-   *
-   * @return {Group} A group representing the target ray space of the XR controller.
-   */
   getTargetRaySpace() {
     if (this._targetRay === null) {
       this._targetRay = new Group();
@@ -7545,11 +4057,6 @@ var WebXRController = class {
     }
     return this._targetRay;
   }
-  /**
-   * Returns a group representing the grip space of the XR controller.
-   *
-   * @return {Group} A group representing the grip space of the XR controller.
-   */
   getGripSpace() {
     if (this._grip === null) {
       this._grip = new Group();
@@ -7563,13 +4070,6 @@ var WebXRController = class {
     }
     return this._grip;
   }
-  /**
-   * Dispatches the given event to the groups representing
-   * the different coordinate spaces of the XR controller.
-   *
-   * @param {Object} event - The event to dispatch.
-   * @return {WebXRController} A reference to this instance.
-   */
   dispatchEvent(event) {
     if (this._targetRay !== null) {
       this._targetRay.dispatchEvent(event);
@@ -7582,12 +4082,6 @@ var WebXRController = class {
     }
     return this;
   }
-  /**
-   * Connects the controller with the given XR input source.
-   *
-   * @param {XRInputSource} inputSource - The input source.
-   * @return {WebXRController} A reference to this instance.
-   */
   connect(inputSource) {
     if (inputSource && inputSource.hand) {
       const hand = this._hand;
@@ -7600,12 +4094,6 @@ var WebXRController = class {
     this.dispatchEvent({ type: "connected", data: inputSource });
     return this;
   }
-  /**
-   * Disconnects the controller from the given XR input source.
-   *
-   * @param {XRInputSource} inputSource - The input source.
-   * @return {WebXRController} A reference to this instance.
-   */
   disconnect(inputSource) {
     this.dispatchEvent({ type: "disconnected", data: inputSource });
     if (this._targetRay !== null) {
@@ -7619,16 +4107,6 @@ var WebXRController = class {
     }
     return this;
   }
-  /**
-   * Updates the controller with the given input source, XR frame and reference space.
-   * This updates the transformations of the groups that represent the different
-   * coordinate systems of the controller.
-   *
-   * @param {XRInputSource} inputSource - The input source.
-   * @param {XRFrame} frame - The XR frame.
-   * @param {XRReferenceSpace} referenceSpace - The reference space.
-   * @return {WebXRController} A reference to this instance.
-   */
   update(inputSource, frame, referenceSpace) {
     let inputPose = null;
     let gripPose = null;
@@ -7657,18 +4135,10 @@ var WebXRController = class {
         const threshold = 5e-3;
         if (hand.inputState.pinching && distance > distanceToPinch + threshold) {
           hand.inputState.pinching = false;
-          this.dispatchEvent({
-            type: "pinchend",
-            handedness: inputSource.handedness,
-            target: this
-          });
+          this.dispatchEvent({ type: "pinchend", handedness: inputSource.handedness, target: this });
         } else if (!hand.inputState.pinching && distance <= distanceToPinch - threshold) {
           hand.inputState.pinching = true;
-          this.dispatchEvent({
-            type: "pinchstart",
-            handedness: inputSource.handedness,
-            target: this
-          });
+          this.dispatchEvent({ type: "pinchstart", handedness: inputSource.handedness, target: this });
         }
       } else {
         if (grip !== null && inputSource.gripSpace) {
@@ -7690,11 +4160,7 @@ var WebXRController = class {
               grip.hasAngularVelocity = false;
             }
             if (grip.eventsEnabled) {
-              grip.dispatchEvent({
-                type: "gripUpdated",
-                data: inputSource,
-                target: this
-              });
+              grip.dispatchEvent({ type: "gripUpdated", data: inputSource, target: this });
             }
           }
         }
@@ -7735,14 +4201,6 @@ var WebXRController = class {
     }
     return this;
   }
-  /**
-   * Returns a group representing the hand joint for the given input joint.
-   *
-   * @private
-   * @param {Group} hand - The group representing the hand space.
-   * @param {XRJointSpace} inputjoint - The hand joint data.
-   * @return {Group} A group representing the hand joint for the given input joint.
-   */
   _getHandJoint(hand, inputjoint) {
     if (hand.joints[inputjoint.jointName] === void 0) {
       const joint = new Group();
@@ -7754,156 +4212,7 @@ var WebXRController = class {
     return hand.joints[inputjoint.jointName];
   }
 };
-var _colorKeywords = {
-  "aliceblue": 15792383,
-  "antiquewhite": 16444375,
-  "aqua": 65535,
-  "aquamarine": 8388564,
-  "azure": 15794175,
-  "beige": 16119260,
-  "bisque": 16770244,
-  "black": 0,
-  "blanchedalmond": 16772045,
-  "blue": 255,
-  "blueviolet": 9055202,
-  "brown": 10824234,
-  "burlywood": 14596231,
-  "cadetblue": 6266528,
-  "chartreuse": 8388352,
-  "chocolate": 13789470,
-  "coral": 16744272,
-  "cornflowerblue": 6591981,
-  "cornsilk": 16775388,
-  "crimson": 14423100,
-  "cyan": 65535,
-  "darkblue": 139,
-  "darkcyan": 35723,
-  "darkgoldenrod": 12092939,
-  "darkgray": 11119017,
-  "darkgreen": 25600,
-  "darkgrey": 11119017,
-  "darkkhaki": 12433259,
-  "darkmagenta": 9109643,
-  "darkolivegreen": 5597999,
-  "darkorange": 16747520,
-  "darkorchid": 10040012,
-  "darkred": 9109504,
-  "darksalmon": 15308410,
-  "darkseagreen": 9419919,
-  "darkslateblue": 4734347,
-  "darkslategray": 3100495,
-  "darkslategrey": 3100495,
-  "darkturquoise": 52945,
-  "darkviolet": 9699539,
-  "deeppink": 16716947,
-  "deepskyblue": 49151,
-  "dimgray": 6908265,
-  "dimgrey": 6908265,
-  "dodgerblue": 2003199,
-  "firebrick": 11674146,
-  "floralwhite": 16775920,
-  "forestgreen": 2263842,
-  "fuchsia": 16711935,
-  "gainsboro": 14474460,
-  "ghostwhite": 16316671,
-  "gold": 16766720,
-  "goldenrod": 14329120,
-  "gray": 8421504,
-  "green": 32768,
-  "greenyellow": 11403055,
-  "grey": 8421504,
-  "honeydew": 15794160,
-  "hotpink": 16738740,
-  "indianred": 13458524,
-  "indigo": 4915330,
-  "ivory": 16777200,
-  "khaki": 15787660,
-  "lavender": 15132410,
-  "lavenderblush": 16773365,
-  "lawngreen": 8190976,
-  "lemonchiffon": 16775885,
-  "lightblue": 11393254,
-  "lightcoral": 15761536,
-  "lightcyan": 14745599,
-  "lightgoldenrodyellow": 16448210,
-  "lightgray": 13882323,
-  "lightgreen": 9498256,
-  "lightgrey": 13882323,
-  "lightpink": 16758465,
-  "lightsalmon": 16752762,
-  "lightseagreen": 2142890,
-  "lightskyblue": 8900346,
-  "lightslategray": 7833753,
-  "lightslategrey": 7833753,
-  "lightsteelblue": 11584734,
-  "lightyellow": 16777184,
-  "lime": 65280,
-  "limegreen": 3329330,
-  "linen": 16445670,
-  "magenta": 16711935,
-  "maroon": 8388608,
-  "mediumaquamarine": 6737322,
-  "mediumblue": 205,
-  "mediumorchid": 12211667,
-  "mediumpurple": 9662683,
-  "mediumseagreen": 3978097,
-  "mediumslateblue": 8087790,
-  "mediumspringgreen": 64154,
-  "mediumturquoise": 4772300,
-  "mediumvioletred": 13047173,
-  "midnightblue": 1644912,
-  "mintcream": 16121850,
-  "mistyrose": 16770273,
-  "moccasin": 16770229,
-  "navajowhite": 16768685,
-  "navy": 128,
-  "oldlace": 16643558,
-  "olive": 8421376,
-  "olivedrab": 7048739,
-  "orange": 16753920,
-  "orangered": 16729344,
-  "orchid": 14315734,
-  "palegoldenrod": 15657130,
-  "palegreen": 10025880,
-  "paleturquoise": 11529966,
-  "palevioletred": 14381203,
-  "papayawhip": 16773077,
-  "peachpuff": 16767673,
-  "peru": 13468991,
-  "pink": 16761035,
-  "plum": 14524637,
-  "powderblue": 11591910,
-  "purple": 8388736,
-  "rebeccapurple": 6697881,
-  "red": 16711680,
-  "rosybrown": 12357519,
-  "royalblue": 4286945,
-  "saddlebrown": 9127187,
-  "salmon": 16416882,
-  "sandybrown": 16032864,
-  "seagreen": 3050327,
-  "seashell": 16774638,
-  "sienna": 10506797,
-  "silver": 12632256,
-  "skyblue": 8900331,
-  "slateblue": 6970061,
-  "slategray": 7372944,
-  "slategrey": 7372944,
-  "snow": 16775930,
-  "springgreen": 65407,
-  "steelblue": 4620980,
-  "tan": 13808780,
-  "teal": 32896,
-  "thistle": 14204888,
-  "tomato": 16737095,
-  "turquoise": 4251856,
-  "violet": 15631086,
-  "wheat": 16113331,
-  "white": 16777215,
-  "whitesmoke": 16119285,
-  "yellow": 16776960,
-  "yellowgreen": 10145074
-};
+var _colorKeywords = { "aliceblue": 15792383, "antiquewhite": 16444375, "aqua": 65535, "aquamarine": 8388564, "azure": 15794175, "beige": 16119260, "bisque": 16770244, "black": 0, "blanchedalmond": 16772045, "blue": 255, "blueviolet": 9055202, "brown": 10824234, "burlywood": 14596231, "cadetblue": 6266528, "chartreuse": 8388352, "chocolate": 13789470, "coral": 16744272, "cornflowerblue": 6591981, "cornsilk": 16775388, "crimson": 14423100, "cyan": 65535, "darkblue": 139, "darkcyan": 35723, "darkgoldenrod": 12092939, "darkgray": 11119017, "darkgreen": 25600, "darkgrey": 11119017, "darkkhaki": 12433259, "darkmagenta": 9109643, "darkolivegreen": 5597999, "darkorange": 16747520, "darkorchid": 10040012, "darkred": 9109504, "darksalmon": 15308410, "darkseagreen": 9419919, "darkslateblue": 4734347, "darkslategray": 3100495, "darkslategrey": 3100495, "darkturquoise": 52945, "darkviolet": 9699539, "deeppink": 16716947, "deepskyblue": 49151, "dimgray": 6908265, "dimgrey": 6908265, "dodgerblue": 2003199, "firebrick": 11674146, "floralwhite": 16775920, "forestgreen": 2263842, "fuchsia": 16711935, "gainsboro": 14474460, "ghostwhite": 16316671, "gold": 16766720, "goldenrod": 14329120, "gray": 8421504, "green": 32768, "greenyellow": 11403055, "grey": 8421504, "honeydew": 15794160, "hotpink": 16738740, "indianred": 13458524, "indigo": 4915330, "ivory": 16777200, "khaki": 15787660, "lavender": 15132410, "lavenderblush": 16773365, "lawngreen": 8190976, "lemonchiffon": 16775885, "lightblue": 11393254, "lightcoral": 15761536, "lightcyan": 14745599, "lightgoldenrodyellow": 16448210, "lightgray": 13882323, "lightgreen": 9498256, "lightgrey": 13882323, "lightpink": 16758465, "lightsalmon": 16752762, "lightseagreen": 2142890, "lightskyblue": 8900346, "lightslategray": 7833753, "lightslategrey": 7833753, "lightsteelblue": 11584734, "lightyellow": 16777184, "lime": 65280, "limegreen": 3329330, "linen": 16445670, "magenta": 16711935, "maroon": 8388608, "mediumaquamarine": 6737322, "mediumblue": 205, "mediumorchid": 12211667, "mediumpurple": 9662683, "mediumseagreen": 3978097, "mediumslateblue": 8087790, "mediumspringgreen": 64154, "mediumturquoise": 4772300, "mediumvioletred": 13047173, "midnightblue": 1644912, "mintcream": 16121850, "mistyrose": 16770273, "moccasin": 16770229, "navajowhite": 16768685, "navy": 128, "oldlace": 16643558, "olive": 8421376, "olivedrab": 7048739, "orange": 16753920, "orangered": 16729344, "orchid": 14315734, "palegoldenrod": 15657130, "palegreen": 10025880, "paleturquoise": 11529966, "palevioletred": 14381203, "papayawhip": 16773077, "peachpuff": 16767673, "peru": 13468991, "pink": 16761035, "plum": 14524637, "powderblue": 11591910, "purple": 8388736, "rebeccapurple": 6697881, "red": 16711680, "rosybrown": 12357519, "royalblue": 4286945, "saddlebrown": 9127187, "salmon": 16416882, "sandybrown": 16032864, "seagreen": 3050327, "seashell": 16774638, "sienna": 10506797, "silver": 12632256, "skyblue": 8900331, "slateblue": 6970061, "slategray": 7372944, "slategrey": 7372944, "snow": 16775930, "springgreen": 65407, "steelblue": 4620980, "tan": 13808780, "teal": 32896, "thistle": 14204888, "tomato": 16737095, "turquoise": 4251856, "violet": 15631086, "wheat": 16113331, "white": 16777215, "whitesmoke": 16119285, "yellow": 16776960, "yellowgreen": 10145074 };
 var _hslA = { h: 0, s: 0, l: 0 };
 var _hslB = { h: 0, s: 0, l: 0 };
 function hue2rgb(p, q, t) {
@@ -7915,17 +4224,6 @@ function hue2rgb(p, q, t) {
   return p;
 }
 var Color = class {
-  /**
-   * Constructs a new color.
-   *
-   * Note that standard method of specifying color in three.js is with a hexadecimal triplet,
-   * and that method is used throughout the rest of the documentation.
-   *
-   * @param {(number|string|Color)} [r] - The red component of the color. If `g` and `b` are
-   * not provided, it can be hexadecimal triplet, a CSS-style string or another `Color` instance.
-   * @param {number} [g] - The green component.
-   * @param {number} [b] - The blue component.
-   */
   constructor(r, g, b) {
     this.isColor = true;
     this.r = 1;
@@ -7933,15 +4231,6 @@ var Color = class {
     this.b = 1;
     return this.set(r, g, b);
   }
-  /**
-   * Sets the colors's components from the given values.
-   *
-   * @param {(number|string|Color)} [r] - The red component of the color. If `g` and `b` are
-   * not provided, it can be hexadecimal triplet, a CSS-style string or another `Color` instance.
-   * @param {number} [g] - The green component.
-   * @param {number} [b] - The blue component.
-   * @return {Color} A reference to this color.
-   */
   set(r, g, b) {
     if (g === void 0 && b === void 0) {
       const value = r;
@@ -7957,25 +4246,12 @@ var Color = class {
     }
     return this;
   }
-  /**
-   * Sets the colors's components to the given scalar value.
-   *
-   * @param {number} scalar - The scalar value.
-   * @return {Color} A reference to this color.
-   */
   setScalar(scalar) {
     this.r = scalar;
     this.g = scalar;
     this.b = scalar;
     return this;
   }
-  /**
-   * Sets this color from a hexadecimal value.
-   *
-   * @param {number} hex - The hexadecimal value.
-   * @param {string} [colorSpace=SRGBColorSpace] - The color space.
-   * @return {Color} A reference to this color.
-   */
   setHex(hex, colorSpace = SRGBColorSpace) {
     hex = Math.floor(hex);
     this.r = (hex >> 16 & 255) / 255;
@@ -7984,15 +4260,6 @@ var Color = class {
     ColorManagement.colorSpaceToWorking(this, colorSpace);
     return this;
   }
-  /**
-   * Sets this color from RGB values.
-   *
-   * @param {number} r - Red channel value between `0.0` and `1.0`.
-   * @param {number} g - Green channel value between `0.0` and `1.0`.
-   * @param {number} b - Blue channel value between `0.0` and `1.0`.
-   * @param {string} [colorSpace=ColorManagement.workingColorSpace] - The color space.
-   * @return {Color} A reference to this color.
-   */
   setRGB(r, g, b, colorSpace = ColorManagement.workingColorSpace) {
     this.r = r;
     this.g = g;
@@ -8000,15 +4267,6 @@ var Color = class {
     ColorManagement.colorSpaceToWorking(this, colorSpace);
     return this;
   }
-  /**
-   * Sets this color from RGB values.
-   *
-   * @param {number} h - Hue value between `0.0` and `1.0`.
-   * @param {number} s - Saturation value between `0.0` and `1.0`.
-   * @param {number} l - Lightness value between `0.0` and `1.0`.
-   * @param {string} [colorSpace=ColorManagement.workingColorSpace] - The color space.
-   * @return {Color} A reference to this color.
-   */
   setHSL(h, s, l, colorSpace = ColorManagement.workingColorSpace) {
     h = euclideanModulo(h, 1);
     s = clamp(s, 0, 1);
@@ -8025,16 +4283,6 @@ var Color = class {
     ColorManagement.colorSpaceToWorking(this, colorSpace);
     return this;
   }
-  /**
-   * Sets this color from a CSS-style string. For example, `rgb(250, 0,0)`,
-   * `rgb(100%, 0%, 0%)`, `hsl(0, 100%, 50%)`, `#ff0000`, `#f00`, or `red` ( or
-   * any [X11 color name](https://en.wikipedia.org/wiki/X11_color_names#Color_name_chart) -
-   * all 140 color names are supported).
-   *
-   * @param {string} style - Color as a CSS-style string.
-   * @param {string} [colorSpace=SRGBColorSpace] - The color space.
-   * @return {Color} A reference to this color.
-   */
   setStyle(style, colorSpace = SRGBColorSpace) {
     function handleAlpha(string) {
       if (string === void 0) return;
@@ -8052,33 +4300,18 @@ var Color = class {
         case "rgba":
           if (color = /^\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*(\d*\.?\d+)\s*)?$/.exec(components)) {
             handleAlpha(color[4]);
-            return this.setRGB(
-              Math.min(255, parseInt(color[1], 10)) / 255,
-              Math.min(255, parseInt(color[2], 10)) / 255,
-              Math.min(255, parseInt(color[3], 10)) / 255,
-              colorSpace
-            );
+            return this.setRGB(Math.min(255, parseInt(color[1], 10)) / 255, Math.min(255, parseInt(color[2], 10)) / 255, Math.min(255, parseInt(color[3], 10)) / 255, colorSpace);
           }
           if (color = /^\s*(\d+)\%\s*,\s*(\d+)\%\s*,\s*(\d+)\%\s*(?:,\s*(\d*\.?\d+)\s*)?$/.exec(components)) {
             handleAlpha(color[4]);
-            return this.setRGB(
-              Math.min(100, parseInt(color[1], 10)) / 100,
-              Math.min(100, parseInt(color[2], 10)) / 100,
-              Math.min(100, parseInt(color[3], 10)) / 100,
-              colorSpace
-            );
+            return this.setRGB(Math.min(100, parseInt(color[1], 10)) / 100, Math.min(100, parseInt(color[2], 10)) / 100, Math.min(100, parseInt(color[3], 10)) / 100, colorSpace);
           }
           break;
         case "hsl":
         case "hsla":
           if (color = /^\s*(\d*\.?\d+)\s*,\s*(\d*\.?\d+)\%\s*,\s*(\d*\.?\d+)\%\s*(?:,\s*(\d*\.?\d+)\s*)?$/.exec(components)) {
             handleAlpha(color[4]);
-            return this.setHSL(
-              parseFloat(color[1]) / 360,
-              parseFloat(color[2]) / 100,
-              parseFloat(color[3]) / 100,
-              colorSpace
-            );
+            return this.setHSL(parseFloat(color[1]) / 360, parseFloat(color[2]) / 100, parseFloat(color[3]) / 100, colorSpace);
           }
           break;
         default:
@@ -8088,12 +4321,7 @@ var Color = class {
       const hex = m[1];
       const size = hex.length;
       if (size === 3) {
-        return this.setRGB(
-          parseInt(hex.charAt(0), 16) / 15,
-          parseInt(hex.charAt(1), 16) / 15,
-          parseInt(hex.charAt(2), 16) / 15,
-          colorSpace
-        );
+        return this.setRGB(parseInt(hex.charAt(0), 16) / 15, parseInt(hex.charAt(1), 16) / 15, parseInt(hex.charAt(2), 16) / 15, colorSpace);
       } else if (size === 6) {
         return this.setHex(parseInt(hex, 16), colorSpace);
       } else {
@@ -8104,19 +4332,6 @@ var Color = class {
     }
     return this;
   }
-  /**
-   * Sets this color from a color name. Faster than {@link Color#setStyle} if
-   * you don't need the other CSS-style formats.
-   *
-   * For convenience, the list of names is exposed in `Color.NAMES` as a hash.
-   * ```js
-   * Color.NAMES.aliceblue // returns 0xF0F8FF
-   * ```
-   *
-   * @param {string} style - The color name.
-   * @param {string} [colorSpace=SRGBColorSpace] - The color space.
-   * @return {Color} A reference to this color.
-   */
   setColorName(style, colorSpace = SRGBColorSpace) {
     const hex = _colorKeywords[style.toLowerCase()];
     if (hex !== void 0) {
@@ -8126,97 +4341,42 @@ var Color = class {
     }
     return this;
   }
-  /**
-   * Returns a new color with copied values from this instance.
-   *
-   * @return {Color} A clone of this instance.
-   */
   clone() {
     return new this.constructor(this.r, this.g, this.b);
   }
-  /**
-   * Copies the values of the given color to this instance.
-   *
-   * @param {Color} color - The color to copy.
-   * @return {Color} A reference to this color.
-   */
   copy(color) {
     this.r = color.r;
     this.g = color.g;
     this.b = color.b;
     return this;
   }
-  /**
-   * Copies the given color into this color, and then converts this color from
-   * `SRGBColorSpace` to `LinearSRGBColorSpace`.
-   *
-   * @param {Color} color - The color to copy/convert.
-   * @return {Color} A reference to this color.
-   */
   copySRGBToLinear(color) {
     this.r = SRGBToLinear(color.r);
     this.g = SRGBToLinear(color.g);
     this.b = SRGBToLinear(color.b);
     return this;
   }
-  /**
-   * Copies the given color into this color, and then converts this color from
-   * `LinearSRGBColorSpace` to `SRGBColorSpace`.
-   *
-   * @param {Color} color - The color to copy/convert.
-   * @return {Color} A reference to this color.
-   */
   copyLinearToSRGB(color) {
     this.r = LinearToSRGB(color.r);
     this.g = LinearToSRGB(color.g);
     this.b = LinearToSRGB(color.b);
     return this;
   }
-  /**
-   * Converts this color from `SRGBColorSpace` to `LinearSRGBColorSpace`.
-   *
-   * @return {Color} A reference to this color.
-   */
   convertSRGBToLinear() {
     this.copySRGBToLinear(this);
     return this;
   }
-  /**
-   * Converts this color from `LinearSRGBColorSpace` to `SRGBColorSpace`.
-   *
-   * @return {Color} A reference to this color.
-   */
   convertLinearToSRGB() {
     this.copyLinearToSRGB(this);
     return this;
   }
-  /**
-   * Returns the hexadecimal value of this color.
-   *
-   * @param {string} [colorSpace=SRGBColorSpace] - The color space.
-   * @return {number} The hexadecimal value.
-   */
   getHex(colorSpace = SRGBColorSpace) {
     ColorManagement.workingToColorSpace(_color.copy(this), colorSpace);
     return Math.round(clamp(_color.r * 255, 0, 255)) * 65536 + Math.round(clamp(_color.g * 255, 0, 255)) * 256 + Math.round(clamp(_color.b * 255, 0, 255));
   }
-  /**
-   * Returns the hexadecimal value of this color as a string (for example, 'FFFFFF').
-   *
-   * @param {string} [colorSpace=SRGBColorSpace] - The color space.
-   * @return {string} The hexadecimal value as a string.
-   */
   getHexString(colorSpace = SRGBColorSpace) {
     return ("000000" + this.getHex(colorSpace).toString(16)).slice(-6);
   }
-  /**
-   * Converts the colors RGB values into the HSL format and stores them into the
-   * given target object.
-   *
-   * @param {{h:number,s:number,l:number}} target - The target object that is used to store the method's result.
-   * @param {string} [colorSpace=ColorManagement.workingColorSpace] - The color space.
-   * @return {{h:number,s:number,l:number}} The HSL representation of this color.
-   */
   getHSL(target, colorSpace = ColorManagement.workingColorSpace) {
     ColorManagement.workingToColorSpace(_color.copy(this), colorSpace);
     const r = _color.r, g = _color.g, b = _color.b;
@@ -8248,13 +4408,6 @@ var Color = class {
     target.l = lightness;
     return target;
   }
-  /**
-   * Returns the RGB values of this color and stores them into the given target object.
-   *
-   * @param {Color} target - The target color that is used to store the method's result.
-   * @param {string} [colorSpace=ColorManagement.workingColorSpace] - The color space.
-   * @return {Color} The RGB representation of this color.
-   */
   getRGB(target, colorSpace = ColorManagement.workingColorSpace) {
     ColorManagement.workingToColorSpace(_color.copy(this), colorSpace);
     target.r = _color.r;
@@ -8262,12 +4415,6 @@ var Color = class {
     target.b = _color.b;
     return target;
   }
-  /**
-   * Returns the value of this color as a CSS style string. Example: `rgb(255,0,0)`.
-   *
-   * @param {string} [colorSpace=SRGBColorSpace] - The color space.
-   * @return {string} The CSS representation of this color.
-   */
   getStyle(colorSpace = SRGBColorSpace) {
     ColorManagement.workingToColorSpace(_color.copy(this), colorSpace);
     const r = _color.r, g = _color.g, b = _color.b;
@@ -8276,135 +4423,58 @@ var Color = class {
     }
     return `rgb(${Math.round(r * 255)},${Math.round(g * 255)},${Math.round(b * 255)})`;
   }
-  /**
-   * Adds the given HSL values to this color's values.
-   * Internally, this converts the color's RGB values to HSL, adds HSL
-   * and then converts the color back to RGB.
-   *
-   * @param {number} h - Hue value between `0.0` and `1.0`.
-   * @param {number} s - Saturation value between `0.0` and `1.0`.
-   * @param {number} l - Lightness value between `0.0` and `1.0`.
-   * @return {Color} A reference to this color.
-   */
   offsetHSL(h, s, l) {
     this.getHSL(_hslA);
     return this.setHSL(_hslA.h + h, _hslA.s + s, _hslA.l + l);
   }
-  /**
-   * Adds the RGB values of the given color to the RGB values of this color.
-   *
-   * @param {Color} color - The color to add.
-   * @return {Color} A reference to this color.
-   */
   add(color) {
     this.r += color.r;
     this.g += color.g;
     this.b += color.b;
     return this;
   }
-  /**
-   * Adds the RGB values of the given colors and stores the result in this instance.
-   *
-   * @param {Color} color1 - The first color.
-   * @param {Color} color2 - The second color.
-   * @return {Color} A reference to this color.
-   */
   addColors(color1, color2) {
     this.r = color1.r + color2.r;
     this.g = color1.g + color2.g;
     this.b = color1.b + color2.b;
     return this;
   }
-  /**
-   * Adds the given scalar value to the RGB values of this color.
-   *
-   * @param {number} s - The scalar to add.
-   * @return {Color} A reference to this color.
-   */
   addScalar(s) {
     this.r += s;
     this.g += s;
     this.b += s;
     return this;
   }
-  /**
-   * Subtracts the RGB values of the given color from the RGB values of this color.
-   *
-   * @param {Color} color - The color to subtract.
-   * @return {Color} A reference to this color.
-   */
   sub(color) {
     this.r = Math.max(0, this.r - color.r);
     this.g = Math.max(0, this.g - color.g);
     this.b = Math.max(0, this.b - color.b);
     return this;
   }
-  /**
-   * Multiplies the RGB values of the given color with the RGB values of this color.
-   *
-   * @param {Color} color - The color to multiply.
-   * @return {Color} A reference to this color.
-   */
   multiply(color) {
     this.r *= color.r;
     this.g *= color.g;
     this.b *= color.b;
     return this;
   }
-  /**
-   * Multiplies the given scalar value with the RGB values of this color.
-   *
-   * @param {number} s - The scalar to multiply.
-   * @return {Color} A reference to this color.
-   */
   multiplyScalar(s) {
     this.r *= s;
     this.g *= s;
     this.b *= s;
     return this;
   }
-  /**
-   * Linearly interpolates this color's RGB values toward the RGB values of the
-   * given color. The alpha argument can be thought of as the ratio between
-   * the two colors, where `0.0` is this color and `1.0` is the first argument.
-   *
-   * @param {Color} color - The color to converge on.
-   * @param {number} alpha - The interpolation factor in the closed interval `[0,1]`.
-   * @return {Color} A reference to this color.
-   */
   lerp(color, alpha) {
     this.r += (color.r - this.r) * alpha;
     this.g += (color.g - this.g) * alpha;
     this.b += (color.b - this.b) * alpha;
     return this;
   }
-  /**
-   * Linearly interpolates between the given colors and stores the result in this instance.
-   * The alpha argument can be thought of as the ratio between the two colors, where `0.0`
-   * is the first and `1.0` is the second color.
-   *
-   * @param {Color} color1 - The first color.
-   * @param {Color} color2 - The second color.
-   * @param {number} alpha - The interpolation factor in the closed interval `[0,1]`.
-   * @return {Color} A reference to this color.
-   */
   lerpColors(color1, color2, alpha) {
     this.r = color1.r + (color2.r - color1.r) * alpha;
     this.g = color1.g + (color2.g - color1.g) * alpha;
     this.b = color1.b + (color2.b - color1.b) * alpha;
     return this;
   }
-  /**
-   * Linearly interpolates this color's HSL values toward the HSL values of the
-   * given color. It differs from {@link Color#lerp} by not interpolating straight
-   * from one color to the other, but instead going through all the hues in between
-   * those two colors. The alpha argument can be thought of as the ratio between
-   * the two colors, where 0.0 is this color and 1.0 is the first argument.
-   *
-   * @param {Color} color - The color to converge on.
-   * @param {number} alpha - The interpolation factor in the closed interval `[0,1]`.
-   * @return {Color} A reference to this color.
-   */
   lerpHSL(color, alpha) {
     this.getHSL(_hslA);
     color.getHSL(_hslB);
@@ -8414,24 +4484,12 @@ var Color = class {
     this.setHSL(h, s, l);
     return this;
   }
-  /**
-   * Sets the color's RGB components from the given 3D vector.
-   *
-   * @param {Vector3} v - The vector to set.
-   * @return {Color} A reference to this color.
-   */
   setFromVector3(v) {
     this.r = v.x;
     this.g = v.y;
     this.b = v.z;
     return this;
   }
-  /**
-   * Transforms this color with the given 3x3 matrix.
-   *
-   * @param {Matrix3} m - The matrix.
-   * @return {Color} A reference to this color.
-   */
   applyMatrix3(m) {
     const r = this.r, g = this.g, b = this.b;
     const e = m.elements;
@@ -8440,61 +4498,27 @@ var Color = class {
     this.b = e[2] * r + e[5] * g + e[8] * b;
     return this;
   }
-  /**
-   * Returns `true` if this color is equal with the given one.
-   *
-   * @param {Color} c - The color to test for equality.
-   * @return {boolean} Whether this bounding color is equal with the given one.
-   */
   equals(c) {
     return c.r === this.r && c.g === this.g && c.b === this.b;
   }
-  /**
-   * Sets this color's RGB components from the given array.
-   *
-   * @param {Array<number>} array - An array holding the RGB values.
-   * @param {number} [offset=0] - The offset into the array.
-   * @return {Color} A reference to this color.
-   */
   fromArray(array, offset = 0) {
     this.r = array[offset];
     this.g = array[offset + 1];
     this.b = array[offset + 2];
     return this;
   }
-  /**
-   * Writes the RGB components of this color to the given array. If no array is provided,
-   * the method returns a new instance.
-   *
-   * @param {Array<number>} [array=[]] - The target array holding the color components.
-   * @param {number} [offset=0] - Index of the first element in the array.
-   * @return {Array<number>} The color components.
-   */
   toArray(array = [], offset = 0) {
     array[offset] = this.r;
     array[offset + 1] = this.g;
     array[offset + 2] = this.b;
     return array;
   }
-  /**
-   * Sets the components of this color from the given buffer attribute.
-   *
-   * @param {BufferAttribute} attribute - The buffer attribute holding color data.
-   * @param {number} index - The index into the attribute.
-   * @return {Color} A reference to this color.
-   */
   fromBufferAttribute(attribute, index) {
     this.r = attribute.getX(index);
     this.g = attribute.getY(index);
     this.b = attribute.getZ(index);
     return this;
   }
-  /**
-   * This methods defines the serialization result of this class. Returns the color
-   * as a hexadecimal value.
-   *
-   * @return {number} The hexadecimal value.
-   */
   toJSON() {
     return this.getHex();
   }
@@ -8504,16 +4528,9 @@ var Color = class {
     yield this.b;
   }
 };
-var _color = /* @__PURE__ */ new Color();
+var _color = new Color();
 Color.NAMES = _colorKeywords;
 var Fog = class _Fog {
-  /**
-   * Constructs a new fog.
-   *
-   * @param {number|Color} color - The fog's color.
-   * @param {number} [near=1] - The minimum distance to start applying fog.
-   * @param {number} [far=1000] - The maximum distance at which fog stops being calculated and applied.
-   */
   constructor(color, near = 1, far = 1e3) {
     this.isFog = true;
     this.name = "";
@@ -8521,34 +4538,14 @@ var Fog = class _Fog {
     this.near = near;
     this.far = far;
   }
-  /**
-   * Returns a new fog with copied values from this instance.
-   *
-   * @return {Fog} A clone of this instance.
-   */
   clone() {
     return new _Fog(this.color, this.near, this.far);
   }
-  /**
-   * Serializes the fog into JSON.
-   *
-   * @param {?(Object|string)} meta - An optional value holding meta information about the serialization.
-   * @return {Object} A JSON object representing the serialized fog
-   */
   toJSON() {
-    return {
-      type: "Fog",
-      name: this.name,
-      color: this.color.getHex(),
-      near: this.near,
-      far: this.far
-    };
+    return { type: "Fog", name: this.name, color: this.color.getHex(), near: this.near, far: this.far };
   }
 };
 var Scene = class extends Object3D {
-  /**
-   * Constructs a new scene.
-   */
   constructor() {
     super();
     this.isScene = true;
@@ -8591,41 +4588,25 @@ var Scene = class extends Object3D {
     return data;
   }
 };
-var _v0$2 = /* @__PURE__ */ new Vector3();
-var _v1$5 = /* @__PURE__ */ new Vector3();
-var _v2$4 = /* @__PURE__ */ new Vector3();
-var _v3$2 = /* @__PURE__ */ new Vector3();
-var _vab = /* @__PURE__ */ new Vector3();
-var _vac = /* @__PURE__ */ new Vector3();
-var _vbc = /* @__PURE__ */ new Vector3();
-var _vap = /* @__PURE__ */ new Vector3();
-var _vbp = /* @__PURE__ */ new Vector3();
-var _vcp = /* @__PURE__ */ new Vector3();
-var _v40 = /* @__PURE__ */ new Vector4();
-var _v41 = /* @__PURE__ */ new Vector4();
-var _v42 = /* @__PURE__ */ new Vector4();
+var _v0$2 = new Vector3();
+var _v1$5 = new Vector3();
+var _v2$4 = new Vector3();
+var _v3$2 = new Vector3();
+var _vab = new Vector3();
+var _vac = new Vector3();
+var _vbc = new Vector3();
+var _vap = new Vector3();
+var _vbp = new Vector3();
+var _vcp = new Vector3();
+var _v40 = new Vector4();
+var _v41 = new Vector4();
+var _v42 = new Vector4();
 var Triangle = class _Triangle {
-  /**
-   * Constructs a new triangle.
-   *
-   * @param {Vector3} [a=(0,0,0)] - The first corner of the triangle.
-   * @param {Vector3} [b=(0,0,0)] - The second corner of the triangle.
-   * @param {Vector3} [c=(0,0,0)] - The third corner of the triangle.
-   */
   constructor(a = new Vector3(), b = new Vector3(), c = new Vector3()) {
     this.a = a;
     this.b = b;
     this.c = c;
   }
-  /**
-   * Computes the normal vector of a triangle.
-   *
-   * @param {Vector3} a - The first corner of the triangle.
-   * @param {Vector3} b - The second corner of the triangle.
-   * @param {Vector3} c - The third corner of the triangle.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {Vector3} The triangle's normal.
-   */
   static getNormal(a, b, c, target) {
     target.subVectors(c, b);
     _v0$2.subVectors(a, b);
@@ -8636,17 +4617,6 @@ var Triangle = class _Triangle {
     }
     return target.set(0, 0, 0);
   }
-  /**
-   * Computes a barycentric coordinates from the given vector.
-   * Returns `null` if the triangle is degenerate.
-   *
-   * @param {Vector3} point - A point in 3D space.
-   * @param {Vector3} a - The first corner of the triangle.
-   * @param {Vector3} b - The second corner of the triangle.
-   * @param {Vector3} c - The third corner of the triangle.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {?Vector3} The barycentric coordinates for the given point
-   */
   static getBarycoord(point, a, b, c, target) {
     _v0$2.subVectors(c, a);
     _v1$5.subVectors(b, a);
@@ -8666,37 +4636,12 @@ var Triangle = class _Triangle {
     const v = (dot00 * dot12 - dot01 * dot02) * invDenom;
     return target.set(1 - u - v, v, u);
   }
-  /**
-   * Returns `true` if the given point, when projected onto the plane of the
-   * triangle, lies within the triangle.
-   *
-   * @param {Vector3} point - The point in 3D space to test.
-   * @param {Vector3} a - The first corner of the triangle.
-   * @param {Vector3} b - The second corner of the triangle.
-   * @param {Vector3} c - The third corner of the triangle.
-   * @return {boolean} Whether the given point, when projected onto the plane of the
-   * triangle, lies within the triangle or not.
-   */
   static containsPoint(point, a, b, c) {
     if (this.getBarycoord(point, a, b, c, _v3$2) === null) {
       return false;
     }
     return _v3$2.x >= 0 && _v3$2.y >= 0 && _v3$2.x + _v3$2.y <= 1;
   }
-  /**
-   * Computes the value barycentrically interpolated for the given point on the
-   * triangle. Returns `null` if the triangle is degenerate.
-   *
-   * @param {Vector3} point - Position of interpolated point.
-   * @param {Vector3} p1 - The first corner of the triangle.
-   * @param {Vector3} p2 - The second corner of the triangle.
-   * @param {Vector3} p3 - The third corner of the triangle.
-   * @param {Vector3} v1 - Value to interpolate of first vertex.
-   * @param {Vector3} v2 - Value to interpolate of second vertex.
-   * @param {Vector3} v3 - Value to interpolate of third vertex.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {?Vector3} The interpolated value.
-   */
   static getInterpolation(point, p1, p2, p3, v1, v2, v3, target) {
     if (this.getBarycoord(point, p1, p2, p3, _v3$2) === null) {
       target.x = 0;
@@ -8711,17 +4656,6 @@ var Triangle = class _Triangle {
     target.addScaledVector(v3, _v3$2.z);
     return target;
   }
-  /**
-   * Computes the value barycentrically interpolated for the given attribute and indices.
-   *
-   * @param {BufferAttribute} attr - The attribute to interpolate.
-   * @param {number} i1 - Index of first vertex.
-   * @param {number} i2 - Index of second vertex.
-   * @param {number} i3 - Index of third vertex.
-   * @param {Vector3} barycoord - The barycoordinate value to use to interpolate.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {Vector3} The interpolated attribute value.
-   */
   static getInterpolatedAttribute(attr, i1, i2, i3, barycoord, target) {
     _v40.setScalar(0);
     _v41.setScalar(0);
@@ -8735,182 +4669,67 @@ var Triangle = class _Triangle {
     target.addScaledVector(_v42, barycoord.z);
     return target;
   }
-  /**
-   * Returns `true` if the triangle is oriented towards the given direction.
-   *
-   * @param {Vector3} a - The first corner of the triangle.
-   * @param {Vector3} b - The second corner of the triangle.
-   * @param {Vector3} c - The third corner of the triangle.
-   * @param {Vector3} direction - The (normalized) direction vector.
-   * @return {boolean} Whether the triangle is oriented towards the given direction or not.
-   */
   static isFrontFacing(a, b, c, direction) {
     _v0$2.subVectors(c, b);
     _v1$5.subVectors(a, b);
     return _v0$2.cross(_v1$5).dot(direction) < 0;
   }
-  /**
-   * Sets the triangle's vertices by copying the given values.
-   *
-   * @param {Vector3} a - The first corner of the triangle.
-   * @param {Vector3} b - The second corner of the triangle.
-   * @param {Vector3} c - The third corner of the triangle.
-   * @return {Triangle} A reference to this triangle.
-   */
   set(a, b, c) {
     this.a.copy(a);
     this.b.copy(b);
     this.c.copy(c);
     return this;
   }
-  /**
-   * Sets the triangle's vertices by copying the given array values.
-   *
-   * @param {Array<Vector3>} points - An array with 3D points.
-   * @param {number} i0 - The array index representing the first corner of the triangle.
-   * @param {number} i1 - The array index representing the second corner of the triangle.
-   * @param {number} i2 - The array index representing the third corner of the triangle.
-   * @return {Triangle} A reference to this triangle.
-   */
   setFromPointsAndIndices(points, i0, i1, i2) {
     this.a.copy(points[i0]);
     this.b.copy(points[i1]);
     this.c.copy(points[i2]);
     return this;
   }
-  /**
-   * Sets the triangle's vertices by copying the given attribute values.
-   *
-   * @param {BufferAttribute} attribute - A buffer attribute with 3D points data.
-   * @param {number} i0 - The attribute index representing the first corner of the triangle.
-   * @param {number} i1 - The attribute index representing the second corner of the triangle.
-   * @param {number} i2 - The attribute index representing the third corner of the triangle.
-   * @return {Triangle} A reference to this triangle.
-   */
   setFromAttributeAndIndices(attribute, i0, i1, i2) {
     this.a.fromBufferAttribute(attribute, i0);
     this.b.fromBufferAttribute(attribute, i1);
     this.c.fromBufferAttribute(attribute, i2);
     return this;
   }
-  /**
-   * Returns a new triangle with copied values from this instance.
-   *
-   * @return {Triangle} A clone of this instance.
-   */
   clone() {
     return new this.constructor().copy(this);
   }
-  /**
-   * Copies the values of the given triangle to this instance.
-   *
-   * @param {Triangle} triangle - The triangle to copy.
-   * @return {Triangle} A reference to this triangle.
-   */
   copy(triangle) {
     this.a.copy(triangle.a);
     this.b.copy(triangle.b);
     this.c.copy(triangle.c);
     return this;
   }
-  /**
-   * Computes the area of the triangle.
-   *
-   * @return {number} The triangle's area.
-   */
   getArea() {
     _v0$2.subVectors(this.c, this.b);
     _v1$5.subVectors(this.a, this.b);
     return _v0$2.cross(_v1$5).length() * 0.5;
   }
-  /**
-   * Computes the midpoint of the triangle.
-   *
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {Vector3} The triangle's midpoint.
-   */
   getMidpoint(target) {
     return target.addVectors(this.a, this.b).add(this.c).multiplyScalar(1 / 3);
   }
-  /**
-   * Computes the normal of the triangle.
-   *
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {Vector3} The triangle's normal.
-   */
   getNormal(target) {
     return _Triangle.getNormal(this.a, this.b, this.c, target);
   }
-  /**
-   * Computes a plane the triangle lies within.
-   *
-   * @param {Plane} target - The target vector that is used to store the method's result.
-   * @return {Plane} The plane the triangle lies within.
-   */
   getPlane(target) {
     return target.setFromCoplanarPoints(this.a, this.b, this.c);
   }
-  /**
-   * Computes a barycentric coordinates from the given vector.
-   * Returns `null` if the triangle is degenerate.
-   *
-   * @param {Vector3} point - A point in 3D space.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {?Vector3} The barycentric coordinates for the given point
-   */
   getBarycoord(point, target) {
     return _Triangle.getBarycoord(point, this.a, this.b, this.c, target);
   }
-  /**
-   * Computes the value barycentrically interpolated for the given point on the
-   * triangle. Returns `null` if the triangle is degenerate.
-   *
-   * @param {Vector3} point - Position of interpolated point.
-   * @param {Vector3} v1 - Value to interpolate of first vertex.
-   * @param {Vector3} v2 - Value to interpolate of second vertex.
-   * @param {Vector3} v3 - Value to interpolate of third vertex.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {?Vector3} The interpolated value.
-   */
   getInterpolation(point, v1, v2, v3, target) {
     return _Triangle.getInterpolation(point, this.a, this.b, this.c, v1, v2, v3, target);
   }
-  /**
-   * Returns `true` if the given point, when projected onto the plane of the
-   * triangle, lies within the triangle.
-   *
-   * @param {Vector3} point - The point in 3D space to test.
-   * @return {boolean} Whether the given point, when projected onto the plane of the
-   * triangle, lies within the triangle or not.
-   */
   containsPoint(point) {
     return _Triangle.containsPoint(point, this.a, this.b, this.c);
   }
-  /**
-   * Returns `true` if the triangle is oriented towards the given direction.
-   *
-   * @param {Vector3} direction - The (normalized) direction vector.
-   * @return {boolean} Whether the triangle is oriented towards the given direction or not.
-   */
   isFrontFacing(direction) {
     return _Triangle.isFrontFacing(this.a, this.b, this.c, direction);
   }
-  /**
-   * Returns `true` if this triangle intersects with the given box.
-   *
-   * @param {Box3} box - The box to intersect.
-   * @return {boolean} Whether this triangle intersects with the given box or not.
-   */
   intersectsBox(box) {
     return box.intersectsTriangle(this);
   }
-  /**
-   * Returns the closest point on the triangle to the given point.
-   *
-   * @param {Vector3} p - The point to compute the closest point for.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {Vector3} The closest point on the triangle.
-   */
   closestPointToPoint(p, target) {
     const a = this.a, b = this.b, c = this.c;
     let v, w;
@@ -8955,48 +4774,21 @@ var Triangle = class _Triangle {
     w = vc * denom;
     return target.copy(a).addScaledVector(_vab, v).addScaledVector(_vac, w);
   }
-  /**
-   * Returns `true` if this triangle is equal with the given one.
-   *
-   * @param {Triangle} triangle - The triangle to test for equality.
-   * @return {boolean} Whether this triangle is equal with the given one.
-   */
   equals(triangle) {
     return triangle.a.equals(this.a) && triangle.b.equals(this.b) && triangle.c.equals(this.c);
   }
 };
 var Box3 = class {
-  /**
-   * Constructs a new bounding box.
-   *
-   * @param {Vector3} [min=(Infinity,Infinity,Infinity)] - A vector representing the lower boundary of the box.
-   * @param {Vector3} [max=(-Infinity,-Infinity,-Infinity)] - A vector representing the upper boundary of the box.
-   */
   constructor(min = new Vector3(Infinity, Infinity, Infinity), max = new Vector3(-Infinity, -Infinity, -Infinity)) {
     this.isBox3 = true;
     this.min = min;
     this.max = max;
   }
-  /**
-   * Sets the lower and upper boundaries of this box.
-   * Please note that this method only copies the values from the given objects.
-   *
-   * @param {Vector3} min - The lower boundary of the box.
-   * @param {Vector3} max - The upper boundary of the box.
-   * @return {Box3} A reference to this bounding box.
-   */
   set(min, max) {
     this.min.copy(min);
     this.max.copy(max);
     return this;
   }
-  /**
-   * Sets the upper and lower bounds of this box so it encloses the position data
-   * in the given array.
-   *
-   * @param {Array<number>} array - An array holding 3D position data.
-   * @return {Box3} A reference to this bounding box.
-   */
   setFromArray(array) {
     this.makeEmpty();
     for (let i = 0, il = array.length; i < il; i += 3) {
@@ -9004,13 +4796,6 @@ var Box3 = class {
     }
     return this;
   }
-  /**
-   * Sets the upper and lower bounds of this box so it encloses the position data
-   * in the given buffer attribute.
-   *
-   * @param {BufferAttribute} attribute - A buffer attribute holding 3D position data.
-   * @return {Box3} A reference to this bounding box.
-   */
   setFromBufferAttribute(attribute) {
     this.makeEmpty();
     for (let i = 0, il = attribute.count; i < il; i++) {
@@ -9018,13 +4803,6 @@ var Box3 = class {
     }
     return this;
   }
-  /**
-   * Sets the upper and lower bounds of this box so it encloses the position data
-   * in the given array.
-   *
-   * @param {Array<Vector3>} points - An array holding 3D position data as instances of {@link Vector3}.
-   * @return {Box3} A reference to this bounding box.
-   */
   setFromPoints(points) {
     this.makeEmpty();
     for (let i = 0, il = points.length; i < il; i++) {
@@ -9032,145 +4810,53 @@ var Box3 = class {
     }
     return this;
   }
-  /**
-   * Centers this box on the given center vector and sets this box's width, height and
-   * depth to the given size values.
-   *
-   * @param {Vector3} center - The center of the box.
-   * @param {Vector3} size - The x, y and z dimensions of the box.
-   * @return {Box3} A reference to this bounding box.
-   */
   setFromCenterAndSize(center, size) {
     const halfSize = _vector$b.copy(size).multiplyScalar(0.5);
     this.min.copy(center).sub(halfSize);
     this.max.copy(center).add(halfSize);
     return this;
   }
-  /**
-   * Computes the world-axis-aligned bounding box for the given 3D object
-   * (including its children), accounting for the object's, and children's,
-   * world transforms. The function may result in a larger box than strictly necessary.
-   *
-   * Note: To compute the correct bounding box, make sure the given 3D object
-   * has an up-to-date world matrix that reflects the current transformation of its
-   * ancestor nodes. Call `object.updateWorldMatrix( true, false )` beforehand if
-   * you're unsure.
-   *
-   * @param {Object3D} object - The 3D object to compute the bounding box for.
-   * @param {boolean} [precise=false] - If set to `true`, the method computes the smallest
-   * world-axis-aligned bounding box at the expense of more computation.
-   * @return {Box3} A reference to this bounding box.
-   */
   setFromObject(object, precise = false) {
     this.makeEmpty();
     return this.expandByObject(object, precise);
   }
-  /**
-   * Returns a new box with copied values from this instance.
-   *
-   * @return {Box3} A clone of this instance.
-   */
   clone() {
     return new this.constructor().copy(this);
   }
-  /**
-   * Copies the values of the given box to this instance.
-   *
-   * @param {Box3} box - The box to copy.
-   * @return {Box3} A reference to this bounding box.
-   */
   copy(box) {
     this.min.copy(box.min);
     this.max.copy(box.max);
     return this;
   }
-  /**
-   * Makes this box empty which means in encloses a zero space in 3D.
-   *
-   * @return {Box3} A reference to this bounding box.
-   */
   makeEmpty() {
     this.min.x = this.min.y = this.min.z = Infinity;
     this.max.x = this.max.y = this.max.z = -Infinity;
     return this;
   }
-  /**
-   * Returns true if this box includes zero points within its bounds.
-   * Note that a box with equal lower and upper bounds still includes one
-   * point, the one both bounds share.
-   *
-   * @return {boolean} Whether this box is empty or not.
-   */
   isEmpty() {
     return this.max.x < this.min.x || this.max.y < this.min.y || this.max.z < this.min.z;
   }
-  /**
-   * Returns the center point of this box.
-   *
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {Vector3} The center point.
-   */
   getCenter(target) {
     return this.isEmpty() ? target.set(0, 0, 0) : target.addVectors(this.min, this.max).multiplyScalar(0.5);
   }
-  /**
-   * Returns the dimensions of this box.
-   *
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {Vector3} The size.
-   */
   getSize(target) {
     return this.isEmpty() ? target.set(0, 0, 0) : target.subVectors(this.max, this.min);
   }
-  /**
-   * Expands the boundaries of this box to include the given point.
-   *
-   * @param {Vector3} point - The point that should be included by the bounding box.
-   * @return {Box3} A reference to this bounding box.
-   */
   expandByPoint(point) {
     this.min.min(point);
     this.max.max(point);
     return this;
   }
-  /**
-   * Expands this box equilaterally by the given vector. The width of this
-   * box will be expanded by the x component of the vector in both
-   * directions. The height of this box will be expanded by the y component of
-   * the vector in both directions. The depth of this box will be
-   * expanded by the z component of the vector in both directions.
-   *
-   * @param {Vector3} vector - The vector that should expand the bounding box.
-   * @return {Box3} A reference to this bounding box.
-   */
   expandByVector(vector) {
     this.min.sub(vector);
     this.max.add(vector);
     return this;
   }
-  /**
-   * Expands each dimension of the box by the given scalar. If negative, the
-   * dimensions of the box will be contracted.
-   *
-   * @param {number} scalar - The scalar value that should expand the bounding box.
-   * @return {Box3} A reference to this bounding box.
-   */
   expandByScalar(scalar) {
     this.min.addScalar(-scalar);
     this.max.addScalar(scalar);
     return this;
   }
-  /**
-   * Expands the boundaries of this box to include the given 3D object and
-   * its children, accounting for the object's, and children's, world
-   * transforms. The function may result in a larger box than strictly
-   * necessary (unless the precise parameter is set to true).
-   *
-   * @param {Object3D} object - The 3D object that should expand the bounding box.
-   * @param {boolean} precise - If set to `true`, the method expands the bounding box
-   * as little as necessary at the expense of more computation.
-   * @return {Box3} A reference to this bounding box.
-   */
   expandByObject(object, precise = false) {
     object.updateWorldMatrix(false, false);
     const geometry = object.geometry;
@@ -9208,64 +4894,22 @@ var Box3 = class {
     }
     return this;
   }
-  /**
-   * Returns `true` if the given point lies within or on the boundaries of this box.
-   *
-   * @param {Vector3} point - The point to test.
-   * @return {boolean} Whether the bounding box contains the given point or not.
-   */
   containsPoint(point) {
     return point.x >= this.min.x && point.x <= this.max.x && point.y >= this.min.y && point.y <= this.max.y && point.z >= this.min.z && point.z <= this.max.z;
   }
-  /**
-   * Returns `true` if this bounding box includes the entirety of the given bounding box.
-   * If this box and the given one are identical, this function also returns `true`.
-   *
-   * @param {Box3} box - The bounding box to test.
-   * @return {boolean} Whether the bounding box contains the given bounding box or not.
-   */
   containsBox(box) {
     return this.min.x <= box.min.x && box.max.x <= this.max.x && this.min.y <= box.min.y && box.max.y <= this.max.y && this.min.z <= box.min.z && box.max.z <= this.max.z;
   }
-  /**
-   * Returns a point as a proportion of this box's width, height and depth.
-   *
-   * @param {Vector3} point - A point in 3D space.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {Vector3} A point as a proportion of this box's width, height and depth.
-   */
   getParameter(point, target) {
-    return target.set(
-      (point.x - this.min.x) / (this.max.x - this.min.x),
-      (point.y - this.min.y) / (this.max.y - this.min.y),
-      (point.z - this.min.z) / (this.max.z - this.min.z)
-    );
+    return target.set((point.x - this.min.x) / (this.max.x - this.min.x), (point.y - this.min.y) / (this.max.y - this.min.y), (point.z - this.min.z) / (this.max.z - this.min.z));
   }
-  /**
-   * Returns `true` if the given bounding box intersects with this bounding box.
-   *
-   * @param {Box3} box - The bounding box to test.
-   * @return {boolean} Whether the given bounding box intersects with this bounding box.
-   */
   intersectsBox(box) {
     return box.max.x >= this.min.x && box.min.x <= this.max.x && box.max.y >= this.min.y && box.min.y <= this.max.y && box.max.z >= this.min.z && box.min.z <= this.max.z;
   }
-  /**
-   * Returns `true` if the given bounding sphere intersects with this bounding box.
-   *
-   * @param {Sphere} sphere - The bounding sphere to test.
-   * @return {boolean} Whether the given bounding sphere intersects with this bounding box.
-   */
   intersectsSphere(sphere) {
     this.clampPoint(sphere.center, _vector$b);
     return _vector$b.distanceToSquared(sphere.center) <= sphere.radius * sphere.radius;
   }
-  /**
-   * Returns `true` if the given plane intersects with this bounding box.
-   *
-   * @param {Plane} plane - The plane to test.
-   * @return {boolean} Whether the given plane intersects with this bounding box.
-   */
   intersectsPlane(plane) {
     let min, max;
     if (plane.normal.x > 0) {
@@ -9291,12 +4935,6 @@ var Box3 = class {
     }
     return min <= -plane.constant && max >= -plane.constant;
   }
-  /**
-   * Returns `true` if the given triangle intersects with this bounding box.
-   *
-   * @param {Triangle} triangle - The triangle to test.
-   * @return {boolean} Whether the given triangle intersects with this bounding box.
-   */
   intersectsTriangle(triangle) {
     if (this.isEmpty()) {
       return false;
@@ -9309,35 +4947,7 @@ var Box3 = class {
     _f0.subVectors(_v1$4, _v0$1);
     _f1.subVectors(_v2$3, _v1$4);
     _f2.subVectors(_v0$1, _v2$3);
-    let axes = [
-      0,
-      -_f0.z,
-      _f0.y,
-      0,
-      -_f1.z,
-      _f1.y,
-      0,
-      -_f2.z,
-      _f2.y,
-      _f0.z,
-      0,
-      -_f0.x,
-      _f1.z,
-      0,
-      -_f1.x,
-      _f2.z,
-      0,
-      -_f2.x,
-      -_f0.y,
-      _f0.x,
-      0,
-      -_f1.y,
-      _f1.x,
-      0,
-      -_f2.y,
-      _f2.x,
-      0
-    ];
+    let axes = [0, -_f0.z, _f0.y, 0, -_f1.z, _f1.y, 0, -_f2.z, _f2.y, _f0.z, 0, -_f0.x, _f1.z, 0, -_f1.x, _f2.z, 0, -_f2.x, -_f0.y, _f0.x, 0, -_f1.y, _f1.x, 0, -_f2.y, _f2.x, 0];
     if (!satForAxes(axes, _v0$1, _v1$4, _v2$3, _extents)) {
       return false;
     }
@@ -9349,32 +4959,12 @@ var Box3 = class {
     axes = [_triangleNormal.x, _triangleNormal.y, _triangleNormal.z];
     return satForAxes(axes, _v0$1, _v1$4, _v2$3, _extents);
   }
-  /**
-   * Clamps the given point within the bounds of this box.
-   *
-   * @param {Vector3} point - The point to clamp.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {Vector3} The clamped point.
-   */
   clampPoint(point, target) {
     return target.copy(point).clamp(this.min, this.max);
   }
-  /**
-   * Returns the euclidean distance from any edge of this box to the specified point. If
-   * the given point lies inside of this box, the distance will be `0`.
-   *
-   * @param {Vector3} point - The point to compute the distance to.
-   * @return {number} The euclidean distance.
-   */
   distanceToPoint(point) {
     return this.clampPoint(point, _vector$b).distanceTo(point);
   }
-  /**
-   * Returns a bounding sphere that encloses this bounding box.
-   *
-   * @param {Sphere} target - The target sphere that is used to store the method's result.
-   * @return {Sphere} The bounding sphere that encloses this bounding box.
-   */
   getBoundingSphere(target) {
     if (this.isEmpty()) {
       target.makeEmpty();
@@ -9384,40 +4974,17 @@ var Box3 = class {
     }
     return target;
   }
-  /**
-   * Computes the intersection of this bounding box and the given one, setting the upper
-   * bound of this box to the lesser of the two boxes' upper bounds and the
-   * lower bound of this box to the greater of the two boxes' lower bounds. If
-   * there's no overlap, makes this box empty.
-   *
-   * @param {Box3} box - The bounding box to intersect with.
-   * @return {Box3} A reference to this bounding box.
-   */
   intersect(box) {
     this.min.max(box.min);
     this.max.min(box.max);
     if (this.isEmpty()) this.makeEmpty();
     return this;
   }
-  /**
-   * Computes the union of this box and another and the given one, setting the upper
-   * bound of this box to the greater of the two boxes' upper bounds and the
-   * lower bound of this box to the lesser of the two boxes' lower bounds.
-   *
-   * @param {Box3} box - The bounding box that will be unioned with this instance.
-   * @return {Box3} A reference to this bounding box.
-   */
   union(box) {
     this.min.min(box.min);
     this.max.max(box.max);
     return this;
   }
-  /**
-   * Transforms this bounding box by the given 4x4 transformation matrix.
-   *
-   * @param {Matrix4} matrix - The transformation matrix.
-   * @return {Box3} A reference to this bounding box.
-   */
   applyMatrix4(matrix) {
     if (this.isEmpty()) return this;
     _points[0].set(this.min.x, this.min.y, this.min.z).applyMatrix4(matrix);
@@ -9431,72 +4998,36 @@ var Box3 = class {
     this.setFromPoints(_points);
     return this;
   }
-  /**
-   * Adds the given offset to both the upper and lower bounds of this bounding box,
-   * effectively moving it in 3D space.
-   *
-   * @param {Vector3} offset - The offset that should be used to translate the bounding box.
-   * @return {Box3} A reference to this bounding box.
-   */
   translate(offset) {
     this.min.add(offset);
     this.max.add(offset);
     return this;
   }
-  /**
-   * Returns `true` if this bounding box is equal with the given one.
-   *
-   * @param {Box3} box - The box to test for equality.
-   * @return {boolean} Whether this bounding box is equal with the given one.
-   */
   equals(box) {
     return box.min.equals(this.min) && box.max.equals(this.max);
   }
-  /**
-   * Returns a serialized structure of the bounding box.
-   *
-   * @return {Object} Serialized structure with fields representing the object state.
-   */
   toJSON() {
-    return {
-      min: this.min.toArray(),
-      max: this.max.toArray()
-    };
+    return { min: this.min.toArray(), max: this.max.toArray() };
   }
-  /**
-   * Returns a serialized structure of the bounding box.
-   *
-   * @param {Object} json - The serialized json to set the box from.
-   * @return {Box3} A reference to this bounding box.
-   */
   fromJSON(json) {
     this.min.fromArray(json.min);
     this.max.fromArray(json.max);
     return this;
   }
 };
-var _points = [
-  /* @__PURE__ */ new Vector3(),
-  /* @__PURE__ */ new Vector3(),
-  /* @__PURE__ */ new Vector3(),
-  /* @__PURE__ */ new Vector3(),
-  /* @__PURE__ */ new Vector3(),
-  /* @__PURE__ */ new Vector3(),
-  /* @__PURE__ */ new Vector3(),
-  /* @__PURE__ */ new Vector3()
-];
-var _vector$b = /* @__PURE__ */ new Vector3();
-var _box$4 = /* @__PURE__ */ new Box3();
-var _v0$1 = /* @__PURE__ */ new Vector3();
-var _v1$4 = /* @__PURE__ */ new Vector3();
-var _v2$3 = /* @__PURE__ */ new Vector3();
-var _f0 = /* @__PURE__ */ new Vector3();
-var _f1 = /* @__PURE__ */ new Vector3();
-var _f2 = /* @__PURE__ */ new Vector3();
-var _center = /* @__PURE__ */ new Vector3();
-var _extents = /* @__PURE__ */ new Vector3();
-var _triangleNormal = /* @__PURE__ */ new Vector3();
-var _testAxis = /* @__PURE__ */ new Vector3();
+var _points = [new Vector3(), new Vector3(), new Vector3(), new Vector3(), new Vector3(), new Vector3(), new Vector3(), new Vector3()];
+var _vector$b = new Vector3();
+var _box$4 = new Box3();
+var _v0$1 = new Vector3();
+var _v1$4 = new Vector3();
+var _v2$3 = new Vector3();
+var _f0 = new Vector3();
+var _f1 = new Vector3();
+var _f2 = new Vector3();
+var _center = new Vector3();
+var _extents = new Vector3();
+var _triangleNormal = new Vector3();
+var _testAxis = new Vector3();
 function satForAxes(axes, v0, v1, v2, extents) {
   for (let i = 0, j = axes.length - 3; i <= j; i += 3) {
     _testAxis.fromArray(axes, i);
@@ -9510,17 +5041,10 @@ function satForAxes(axes, v0, v1, v2, extents) {
   }
   return true;
 }
-var _vector$a = /* @__PURE__ */ new Vector3();
-var _vector2$1 = /* @__PURE__ */ new Vector2();
+var _vector$a = new Vector3();
+var _vector2$1 = new Vector2();
 var _id$2 = 0;
 var BufferAttribute = class extends EventDispatcher {
-  /**
-   * Constructs a new buffer attribute.
-   *
-   * @param {TypedArray} array - The array holding the attribute data.
-   * @param {number} itemSize - The item size.
-   * @param {boolean} [normalized=false] - Whether the data are normalized or not.
-   */
   constructor(array, itemSize, normalized = false) {
     super();
     if (Array.isArray(array)) {
@@ -9538,54 +5062,21 @@ var BufferAttribute = class extends EventDispatcher {
     this.gpuType = FloatType;
     this.version = 0;
   }
-  /**
-   * A callback function that is executed after the renderer has transferred the attribute
-   * array data to the GPU.
-   */
   onUploadCallback() {
   }
-  /**
-   * Flag to indicate that this attribute has changed and should be re-sent to
-   * the GPU. Set this to `true` when you modify the value of the array.
-   *
-   * @type {number}
-   * @default false
-   * @param {boolean} value
-   */
   set needsUpdate(value) {
     if (value === true) this.version++;
   }
-  /**
-   * Sets the usage of this buffer attribute.
-   *
-   * @param {(StaticDrawUsage|DynamicDrawUsage|StreamDrawUsage|StaticReadUsage|DynamicReadUsage|StreamReadUsage|StaticCopyUsage|DynamicCopyUsage|StreamCopyUsage)} value - The usage to set.
-   * @return {BufferAttribute} A reference to this buffer attribute.
-   */
   setUsage(value) {
     this.usage = value;
     return this;
   }
-  /**
-   * Adds a range of data in the data array to be updated on the GPU.
-   *
-   * @param {number} start - Position at which to start update.
-   * @param {number} count - The number of components to update.
-   */
   addUpdateRange(start, count) {
     this.updateRanges.push({ start, count });
   }
-  /**
-   * Clears the update ranges.
-   */
   clearUpdateRanges() {
     this.updateRanges.length = 0;
   }
-  /**
-   * Copies the values of the given buffer attribute to this instance.
-   *
-   * @param {BufferAttribute} source - The buffer attribute to copy.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   copy(source) {
     this.name = source.name;
     this.array = new source.array.constructor(source.array);
@@ -9596,16 +5087,6 @@ var BufferAttribute = class extends EventDispatcher {
     this.gpuType = source.gpuType;
     return this;
   }
-  /**
-   * Copies a vector from the given buffer attribute to this one. The start
-   * and destination position in the attribute buffers are represented by the
-   * given indices.
-   *
-   * @param {number} index1 - The destination index into this buffer attribute.
-   * @param {BufferAttribute} attribute - The buffer attribute to copy from.
-   * @param {number} index2 - The source index into the given buffer attribute.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   copyAt(index1, attribute, index2) {
     index1 *= this.itemSize;
     index2 *= attribute.itemSize;
@@ -9614,23 +5095,10 @@ var BufferAttribute = class extends EventDispatcher {
     }
     return this;
   }
-  /**
-   * Copies the given array data into this buffer attribute.
-   *
-   * @param {(TypedArray|Array)} array - The array to copy.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   copyArray(array) {
     this.array.set(array);
     return this;
   }
-  /**
-   * Applies the given 3x3 matrix to the given attribute. Works with
-   * item size `2` and `3`.
-   *
-   * @param {Matrix3} m - The matrix to apply.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   applyMatrix3(m) {
     if (this.itemSize === 2) {
       for (let i = 0, l = this.count; i < l; i++) {
@@ -9647,13 +5115,6 @@ var BufferAttribute = class extends EventDispatcher {
     }
     return this;
   }
-  /**
-   * Applies the given 4x4 matrix to the given attribute. Only works with
-   * item size `3`.
-   *
-   * @param {Matrix4} m - The matrix to apply.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   applyMatrix4(m) {
     for (let i = 0, l = this.count; i < l; i++) {
       _vector$a.fromBufferAttribute(this, i);
@@ -9662,13 +5123,6 @@ var BufferAttribute = class extends EventDispatcher {
     }
     return this;
   }
-  /**
-   * Applies the given 3x3 normal matrix to the given attribute. Only works with
-   * item size `3`.
-   *
-   * @param {Matrix3} m - The normal matrix to apply.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   applyNormalMatrix(m) {
     for (let i = 0, l = this.count; i < l; i++) {
       _vector$a.fromBufferAttribute(this, i);
@@ -9677,13 +5131,6 @@ var BufferAttribute = class extends EventDispatcher {
     }
     return this;
   }
-  /**
-   * Applies the given 4x4 matrix to the given attribute. Only works with
-   * item size `3` and with direction vectors.
-   *
-   * @param {Matrix4} m - The matrix to apply.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   transformDirection(m) {
     for (let i = 0, l = this.count; i < l; i++) {
       _vector$a.fromBufferAttribute(this, i);
@@ -9692,142 +5139,60 @@ var BufferAttribute = class extends EventDispatcher {
     }
     return this;
   }
-  /**
-   * Sets the given array data in the buffer attribute.
-   *
-   * @param {(TypedArray|Array)} value - The array data to set.
-   * @param {number} [offset=0] - The offset in this buffer attribute's array.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   set(value, offset = 0) {
     this.array.set(value, offset);
     return this;
   }
-  /**
-   * Returns the given component of the vector at the given index.
-   *
-   * @param {number} index - The index into the buffer attribute.
-   * @param {number} component - The component index.
-   * @return {number} The returned value.
-   */
   getComponent(index, component) {
     let value = this.array[index * this.itemSize + component];
     if (this.normalized) value = denormalize(value, this.array);
     return value;
   }
-  /**
-   * Sets the given value to the given component of the vector at the given index.
-   *
-   * @param {number} index - The index into the buffer attribute.
-   * @param {number} component - The component index.
-   * @param {number} value - The value to set.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   setComponent(index, component, value) {
     if (this.normalized) value = normalize(value, this.array);
     this.array[index * this.itemSize + component] = value;
     return this;
   }
-  /**
-   * Returns the x component of the vector at the given index.
-   *
-   * @param {number} index - The index into the buffer attribute.
-   * @return {number} The x component.
-   */
   getX(index) {
     let x = this.array[index * this.itemSize];
     if (this.normalized) x = denormalize(x, this.array);
     return x;
   }
-  /**
-   * Sets the x component of the vector at the given index.
-   *
-   * @param {number} index - The index into the buffer attribute.
-   * @param {number} x - The value to set.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   setX(index, x) {
     if (this.normalized) x = normalize(x, this.array);
     this.array[index * this.itemSize] = x;
     return this;
   }
-  /**
-   * Returns the y component of the vector at the given index.
-   *
-   * @param {number} index - The index into the buffer attribute.
-   * @return {number} The y component.
-   */
   getY(index) {
     let y = this.array[index * this.itemSize + 1];
     if (this.normalized) y = denormalize(y, this.array);
     return y;
   }
-  /**
-   * Sets the y component of the vector at the given index.
-   *
-   * @param {number} index - The index into the buffer attribute.
-   * @param {number} y - The value to set.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   setY(index, y) {
     if (this.normalized) y = normalize(y, this.array);
     this.array[index * this.itemSize + 1] = y;
     return this;
   }
-  /**
-   * Returns the z component of the vector at the given index.
-   *
-   * @param {number} index - The index into the buffer attribute.
-   * @return {number} The z component.
-   */
   getZ(index) {
     let z = this.array[index * this.itemSize + 2];
     if (this.normalized) z = denormalize(z, this.array);
     return z;
   }
-  /**
-   * Sets the z component of the vector at the given index.
-   *
-   * @param {number} index - The index into the buffer attribute.
-   * @param {number} z - The value to set.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   setZ(index, z) {
     if (this.normalized) z = normalize(z, this.array);
     this.array[index * this.itemSize + 2] = z;
     return this;
   }
-  /**
-   * Returns the w component of the vector at the given index.
-   *
-   * @param {number} index - The index into the buffer attribute.
-   * @return {number} The w component.
-   */
   getW(index) {
     let w = this.array[index * this.itemSize + 3];
     if (this.normalized) w = denormalize(w, this.array);
     return w;
   }
-  /**
-   * Sets the w component of the vector at the given index.
-   *
-   * @param {number} index - The index into the buffer attribute.
-   * @param {number} w - The value to set.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   setW(index, w) {
     if (this.normalized) w = normalize(w, this.array);
     this.array[index * this.itemSize + 3] = w;
     return this;
   }
-  /**
-   * Sets the x and y component of the vector at the given index.
-   *
-   * @param {number} index - The index into the buffer attribute.
-   * @param {number} x - The value for the x component to set.
-   * @param {number} y - The value for the y component to set.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   setXY(index, x, y) {
     index *= this.itemSize;
     if (this.normalized) {
@@ -9838,15 +5203,6 @@ var BufferAttribute = class extends EventDispatcher {
     this.array[index + 1] = y;
     return this;
   }
-  /**
-   * Sets the x, y and z component of the vector at the given index.
-   *
-   * @param {number} index - The index into the buffer attribute.
-   * @param {number} x - The value for the x component to set.
-   * @param {number} y - The value for the y component to set.
-   * @param {number} z - The value for the z component to set.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   setXYZ(index, x, y, z) {
     index *= this.itemSize;
     if (this.normalized) {
@@ -9859,16 +5215,6 @@ var BufferAttribute = class extends EventDispatcher {
     this.array[index + 2] = z;
     return this;
   }
-  /**
-   * Sets the x, y, z and w component of the vector at the given index.
-   *
-   * @param {number} index - The index into the buffer attribute.
-   * @param {number} x - The value for the x component to set.
-   * @param {number} y - The value for the y component to set.
-   * @param {number} z - The value for the z component to set.
-   * @param {number} w - The value for the w component to set.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   setXYZW(index, x, y, z, w) {
     index *= this.itemSize;
     if (this.normalized) {
@@ -9883,123 +5229,53 @@ var BufferAttribute = class extends EventDispatcher {
     this.array[index + 3] = w;
     return this;
   }
-  /**
-   * Sets the given callback function that is executed after the Renderer has transferred
-   * the attribute array data to the GPU. Can be used to perform clean-up operations after
-   * the upload when attribute data are not needed anymore on the CPU side.
-   *
-   * @param {Function} callback - The `onUpload()` callback.
-   * @return {BufferAttribute} A reference to this instance.
-   */
   onUpload(callback) {
     this.onUploadCallback = callback;
     return this;
   }
-  /**
-   * Returns a new buffer attribute with copied values from this instance.
-   *
-   * @return {BufferAttribute} A clone of this instance.
-   */
   clone() {
     return new this.constructor(this.array, this.itemSize).copy(this);
   }
-  /**
-   * Serializes the buffer attribute into JSON.
-   *
-   * @return {Object} A JSON object representing the serialized buffer attribute.
-   */
   toJSON() {
-    const data = {
-      itemSize: this.itemSize,
-      type: this.array.constructor.name,
-      array: Array.from(this.array),
-      normalized: this.normalized
-    };
+    const data = { itemSize: this.itemSize, type: this.array.constructor.name, array: Array.from(this.array), normalized: this.normalized };
     data.name = this.name;
     data.usage = this.usage;
     data.gpuType = this.gpuType;
     return data;
   }
-  /**
-   * Disposes of the buffer attribute. Available only in {@link WebGPURenderer}.
-   */
   dispose() {
     this.dispatchEvent({ type: "dispose" });
   }
 };
 var Uint16BufferAttribute = class extends BufferAttribute {
-  /**
-   * Constructs a new buffer attribute.
-   *
-   * @param {(Array<number>|Uint16Array)} array - The array holding the attribute data.
-   * @param {number} itemSize - The item size.
-   * @param {boolean} [normalized=false] - Whether the data are normalized or not.
-   */
   constructor(array, itemSize, normalized) {
     super(new Uint16Array(array), itemSize, normalized);
   }
 };
 var Uint32BufferAttribute = class extends BufferAttribute {
-  /**
-   * Constructs a new buffer attribute.
-   *
-   * @param {(Array<number>|Uint32Array)} array - The array holding the attribute data.
-   * @param {number} itemSize - The item size.
-   * @param {boolean} [normalized=false] - Whether the data are normalized or not.
-   */
   constructor(array, itemSize, normalized) {
     super(new Uint32Array(array), itemSize, normalized);
   }
 };
 var Float32BufferAttribute = class extends BufferAttribute {
-  /**
-   * Constructs a new buffer attribute.
-   *
-   * @param {(Array<number>|Float32Array)} array - The array holding the attribute data.
-   * @param {number} itemSize - The item size.
-   * @param {boolean} [normalized=false] - Whether the data are normalized or not.
-   */
   constructor(array, itemSize, normalized) {
     super(new Float32Array(array), itemSize, normalized);
   }
 };
-var _box$3 = /* @__PURE__ */ new Box3();
-var _v1$3 = /* @__PURE__ */ new Vector3();
-var _v2$2 = /* @__PURE__ */ new Vector3();
+var _box$3 = new Box3();
+var _v1$3 = new Vector3();
+var _v2$2 = new Vector3();
 var Sphere = class {
-  /**
-   * Constructs a new sphere.
-   *
-   * @param {Vector3} [center=(0,0,0)] - The center of the sphere
-   * @param {number} [radius=-1] - The radius of the sphere.
-   */
   constructor(center = new Vector3(), radius = -1) {
     this.isSphere = true;
     this.center = center;
     this.radius = radius;
   }
-  /**
-   * Sets the sphere's components by copying the given values.
-   *
-   * @param {Vector3} center - The center.
-   * @param {number} radius - The radius.
-   * @return {Sphere} A reference to this sphere.
-   */
   set(center, radius) {
     this.center.copy(center);
     this.radius = radius;
     return this;
   }
-  /**
-   * Computes the minimum bounding sphere for list of points.
-   * If the optional center point is given, it is used as the sphere's
-   * center. Otherwise, the center of the axis-aligned bounding box
-   * encompassing the points is calculated.
-   *
-   * @param {Array<Vector3>} points - A list of points in 3D space.
-   * @param {Vector3} [optionalCenter] - The center of the sphere.
-   * @return {Sphere} A reference to this sphere.
-   */
   setFromPoints(points, optionalCenter) {
     const center = this.center;
     if (optionalCenter !== void 0) {
@@ -10014,96 +5290,35 @@ var Sphere = class {
     this.radius = Math.sqrt(maxRadiusSq);
     return this;
   }
-  /**
-   * Copies the values of the given sphere to this instance.
-   *
-   * @param {Sphere} sphere - The sphere to copy.
-   * @return {Sphere} A reference to this sphere.
-   */
   copy(sphere) {
     this.center.copy(sphere.center);
     this.radius = sphere.radius;
     return this;
   }
-  /**
-   * Returns `true` if the sphere is empty (the radius set to a negative number).
-   *
-   * Spheres with a radius of `0` contain only their center point and are not
-   * considered to be empty.
-   *
-   * @return {boolean} Whether this sphere is empty or not.
-   */
   isEmpty() {
     return this.radius < 0;
   }
-  /**
-   * Makes this sphere empty which means in encloses a zero space in 3D.
-   *
-   * @return {Sphere} A reference to this sphere.
-   */
   makeEmpty() {
     this.center.set(0, 0, 0);
     this.radius = -1;
     return this;
   }
-  /**
-   * Returns `true` if this sphere contains the given point inclusive of
-   * the surface of the sphere.
-   *
-   * @param {Vector3} point - The point to check.
-   * @return {boolean} Whether this sphere contains the given point or not.
-   */
   containsPoint(point) {
     return point.distanceToSquared(this.center) <= this.radius * this.radius;
   }
-  /**
-   * Returns the closest distance from the boundary of the sphere to the
-   * given point. If the sphere contains the point, the distance will
-   * be negative.
-   *
-   * @param {Vector3} point - The point to compute the distance to.
-   * @return {number} The distance to the point.
-   */
   distanceToPoint(point) {
     return point.distanceTo(this.center) - this.radius;
   }
-  /**
-   * Returns `true` if this sphere intersects with the given one.
-   *
-   * @param {Sphere} sphere - The sphere to test.
-   * @return {boolean} Whether this sphere intersects with the given one or not.
-   */
   intersectsSphere(sphere) {
     const radiusSum = this.radius + sphere.radius;
     return sphere.center.distanceToSquared(this.center) <= radiusSum * radiusSum;
   }
-  /**
-   * Returns `true` if this sphere intersects with the given box.
-   *
-   * @param {Box3} box - The box to test.
-   * @return {boolean} Whether this sphere intersects with the given box or not.
-   */
   intersectsBox(box) {
     return box.intersectsSphere(this);
   }
-  /**
-   * Returns `true` if this sphere intersects with the given plane.
-   *
-   * @param {Plane} plane - The plane to test.
-   * @return {boolean} Whether this sphere intersects with the given plane or not.
-   */
   intersectsPlane(plane) {
     return Math.abs(plane.distanceToPoint(this.center)) <= this.radius;
   }
-  /**
-   * Clamps a point within the sphere. If the point is outside the sphere, it
-   * will clamp it to the closest point on the edge of the sphere. Points
-   * already inside the sphere will not be affected.
-   *
-   * @param {Vector3} point - The plane to clamp.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {Vector3} The clamped point.
-   */
   clampPoint(point, target) {
     const deltaLengthSq = this.center.distanceToSquared(point);
     target.copy(point);
@@ -10113,12 +5328,6 @@ var Sphere = class {
     }
     return target;
   }
-  /**
-   * Returns a bounding box that encloses this sphere.
-   *
-   * @param {Box3} target - The target box that is used to store the method's result.
-   * @return {Box3} The bounding box that encloses this sphere.
-   */
   getBoundingBox(target) {
     if (this.isEmpty()) {
       target.makeEmpty();
@@ -10128,33 +5337,15 @@ var Sphere = class {
     target.expandByScalar(this.radius);
     return target;
   }
-  /**
-   * Transforms this sphere with the given 4x4 transformation matrix.
-   *
-   * @param {Matrix4} matrix - The transformation matrix.
-   * @return {Sphere} A reference to this sphere.
-   */
   applyMatrix4(matrix) {
     this.center.applyMatrix4(matrix);
     this.radius = this.radius * matrix.getMaxScaleOnAxis();
     return this;
   }
-  /**
-   * Translates the sphere's center by the given offset.
-   *
-   * @param {Vector3} offset - The offset.
-   * @return {Sphere} A reference to this sphere.
-   */
   translate(offset) {
     this.center.add(offset);
     return this;
   }
-  /**
-   * Expands the boundaries of this sphere to include the given point.
-   *
-   * @param {Vector3} point - The point to include.
-   * @return {Sphere} A reference to this sphere.
-   */
   expandByPoint(point) {
     if (this.isEmpty()) {
       this.center.copy(point);
@@ -10171,12 +5362,6 @@ var Sphere = class {
     }
     return this;
   }
-  /**
-   * Expands this sphere to enclose both the original sphere and the given sphere.
-   *
-   * @param {Sphere} sphere - The sphere to include.
-   * @return {Sphere} A reference to this sphere.
-   */
   union(sphere) {
     if (sphere.isEmpty()) {
       return this;
@@ -10194,40 +5379,15 @@ var Sphere = class {
     }
     return this;
   }
-  /**
-   * Returns `true` if this sphere is equal with the given one.
-   *
-   * @param {Sphere} sphere - The sphere to test for equality.
-   * @return {boolean} Whether this bounding sphere is equal with the given one.
-   */
   equals(sphere) {
     return sphere.center.equals(this.center) && sphere.radius === this.radius;
   }
-  /**
-   * Returns a new sphere with copied values from this instance.
-   *
-   * @return {Sphere} A clone of this instance.
-   */
   clone() {
     return new this.constructor().copy(this);
   }
-  /**
-   * Returns a serialized structure of the bounding sphere.
-   *
-   * @return {Object} Serialized structure with fields representing the object state.
-   */
   toJSON() {
-    return {
-      radius: this.radius,
-      center: this.center.toArray()
-    };
+    return { radius: this.radius, center: this.center.toArray() };
   }
-  /**
-   * Returns a serialized structure of the bounding sphere.
-   *
-   * @param {Object} json - The serialized json to set the sphere from.
-   * @return {Sphere} A reference to this bounding sphere.
-   */
   fromJSON(json) {
     this.radius = json.radius;
     this.center.fromArray(json.center);
@@ -10235,16 +5395,13 @@ var Sphere = class {
   }
 };
 var _id$1 = 0;
-var _m1 = /* @__PURE__ */ new Matrix4();
-var _obj = /* @__PURE__ */ new Object3D();
-var _offset = /* @__PURE__ */ new Vector3();
-var _box$2 = /* @__PURE__ */ new Box3();
-var _boxMorphTargets = /* @__PURE__ */ new Box3();
-var _vector$9 = /* @__PURE__ */ new Vector3();
+var _m1 = new Matrix4();
+var _obj = new Object3D();
+var _offset = new Vector3();
+var _box$2 = new Box3();
+var _boxMorphTargets = new Box3();
+var _vector$9 = new Vector3();
 var BufferGeometry = class _BufferGeometry extends EventDispatcher {
-  /**
-   * Constructs a new geometry.
-   */
   constructor() {
     super();
     this.isBufferGeometry = true;
@@ -10265,20 +5422,9 @@ var BufferGeometry = class _BufferGeometry extends EventDispatcher {
     this.userData = {};
     this._transformed = false;
   }
-  /**
-   * Returns the index of this geometry.
-   *
-   * @return {?BufferAttribute} The index. Returns `null` if no index is defined.
-   */
   getIndex() {
     return this.index;
   }
-  /**
-   * Sets the given index to this geometry.
-   *
-   * @param {Array<number>|BufferAttribute} index - The index to set.
-   * @return {BufferGeometry} A reference to this instance.
-   */
   setIndex(index) {
     if (Array.isArray(index)) {
       this.index = new (arrayNeedsUint32(index) ? Uint32BufferAttribute : Uint16BufferAttribute)(index, 1);
@@ -10287,104 +5433,38 @@ var BufferGeometry = class _BufferGeometry extends EventDispatcher {
     }
     return this;
   }
-  /**
-   * Sets the given indirect attribute to this geometry.
-   *
-   * @param {BufferAttribute} indirect - The attribute holding indirect draw calls.
-   * @param {number|Array<number>} [indirectOffset=0] - The offset, in bytes, into the indirect drawing buffer where the value data begins. If an array is provided, multiple indirect draw calls will be made for each offset.
-   * @return {BufferGeometry} A reference to this instance.
-   */
   setIndirect(indirect, indirectOffset = 0) {
     this.indirect = indirect;
     this.indirectOffset = indirectOffset;
     return this;
   }
-  /**
-   * Returns the indirect attribute of this geometry.
-   *
-   * @return {?BufferAttribute} The indirect attribute. Returns `null` if no indirect attribute is defined.
-   */
   getIndirect() {
     return this.indirect;
   }
-  /**
-   * Returns the buffer attribute for the given name.
-   *
-   * @param {string} name - The attribute name.
-   * @return {BufferAttribute|InterleavedBufferAttribute|undefined} The buffer attribute.
-   * Returns `undefined` if not attribute has been found.
-   */
   getAttribute(name) {
     return this.attributes[name];
   }
-  /**
-   * Sets the given attribute for the given name.
-   *
-   * @param {string} name - The attribute name.
-   * @param {BufferAttribute|InterleavedBufferAttribute} attribute - The attribute to set.
-   * @return {BufferGeometry} A reference to this instance.
-   */
   setAttribute(name, attribute) {
     this.attributes[name] = attribute;
     return this;
   }
-  /**
-   * Deletes the attribute for the given name.
-   *
-   * @param {string} name - The attribute name to delete.
-   * @return {BufferGeometry} A reference to this instance.
-   */
   deleteAttribute(name) {
     delete this.attributes[name];
     return this;
   }
-  /**
-   * Returns `true` if this geometry has an attribute for the given name.
-   *
-   * @param {string} name - The attribute name.
-   * @return {boolean} Whether this geometry has an attribute for the given name or not.
-   */
   hasAttribute(name) {
     return this.attributes[name] !== void 0;
   }
-  /**
-   * Adds a group to this geometry.
-   *
-   * @param {number} start - The first element in this draw call. That is the first
-   * vertex for non-indexed geometry, otherwise the first triangle index.
-   * @param {number} count - Specifies how many vertices (or indices) are part of this group.
-   * @param {number} [materialIndex=0] - The material array index to use.
-   */
   addGroup(start, count, materialIndex = 0) {
-    this.groups.push({
-      start,
-      count,
-      materialIndex
-    });
+    this.groups.push({ start, count, materialIndex });
   }
-  /**
-   * Clears all groups.
-   */
   clearGroups() {
     this.groups = [];
   }
-  /**
-   * Sets the draw range for this geometry.
-   *
-   * @param {number} start - The first vertex for non-indexed geometry, otherwise the first triangle index.
-   * @param {number} count - For non-indexed BufferGeometry, `count` is the number of vertices to render.
-   * For indexed BufferGeometry, `count` is the number of indices to render.
-   */
   setDrawRange(start, count) {
     this.drawRange.start = start;
     this.drawRange.count = count;
   }
-  /**
-   * Applies the given 4x4 transformation matrix to the geometry.
-   *
-   * @param {Matrix4} matrix - The matrix to apply.
-   * @return {BufferGeometry} A reference to this instance.
-   */
   applyMatrix4(matrix) {
     const position = this.attributes.position;
     if (position !== void 0) {
@@ -10411,122 +5491,48 @@ var BufferGeometry = class _BufferGeometry extends EventDispatcher {
     this._transformed = true;
     return this;
   }
-  /**
-   * Applies the rotation represented by the Quaternion to the geometry.
-   *
-   * @param {Quaternion} q - The Quaternion to apply.
-   * @return {BufferGeometry} A reference to this instance.
-   */
   applyQuaternion(q) {
     _m1.makeRotationFromQuaternion(q);
     this.applyMatrix4(_m1);
     return this;
   }
-  /**
-   * Rotates the geometry about the X axis. This is typically done as a one time
-   * operation, and not during a loop. Use {@link Object3D#rotation} for typical
-   * real-time mesh rotation.
-   *
-   * @param {number} angle - The angle in radians.
-   * @return {BufferGeometry} A reference to this instance.
-   */
   rotateX(angle) {
     _m1.makeRotationX(angle);
     this.applyMatrix4(_m1);
     return this;
   }
-  /**
-   * Rotates the geometry about the Y axis. This is typically done as a one time
-   * operation, and not during a loop. Use {@link Object3D#rotation} for typical
-   * real-time mesh rotation.
-   *
-   * @param {number} angle - The angle in radians.
-   * @return {BufferGeometry} A reference to this instance.
-   */
   rotateY(angle) {
     _m1.makeRotationY(angle);
     this.applyMatrix4(_m1);
     return this;
   }
-  /**
-   * Rotates the geometry about the Z axis. This is typically done as a one time
-   * operation, and not during a loop. Use {@link Object3D#rotation} for typical
-   * real-time mesh rotation.
-   *
-   * @param {number} angle - The angle in radians.
-   * @return {BufferGeometry} A reference to this instance.
-   */
   rotateZ(angle) {
     _m1.makeRotationZ(angle);
     this.applyMatrix4(_m1);
     return this;
   }
-  /**
-   * Translates the geometry. This is typically done as a one time
-   * operation, and not during a loop. Use {@link Object3D#position} for typical
-   * real-time mesh rotation.
-   *
-   * @param {number} x - The x offset.
-   * @param {number} y - The y offset.
-   * @param {number} z - The z offset.
-   * @return {BufferGeometry} A reference to this instance.
-   */
   translate(x, y, z) {
     _m1.makeTranslation(x, y, z);
     this.applyMatrix4(_m1);
     return this;
   }
-  /**
-   * Scales the geometry. This is typically done as a one time
-   * operation, and not during a loop. Use {@link Object3D#scale} for typical
-   * real-time mesh rotation.
-   *
-   * @param {number} x - The x scale.
-   * @param {number} y - The y scale.
-   * @param {number} z - The z scale.
-   * @return {BufferGeometry} A reference to this instance.
-   */
   scale(x, y, z) {
     _m1.makeScale(x, y, z);
     this.applyMatrix4(_m1);
     return this;
   }
-  /**
-   * Rotates the geometry to face a point in 3D space. This is typically done as a one time
-   * operation, and not during a loop. Use {@link Object3D#lookAt} for typical
-   * real-time mesh rotation.
-   *
-   * @param {Vector3} vector - The target point.
-   * @return {BufferGeometry} A reference to this instance.
-   */
   lookAt(vector) {
     _obj.lookAt(vector);
     _obj.updateMatrix();
     this.applyMatrix4(_obj.matrix);
     return this;
   }
-  /**
-   * Center the geometry based on its bounding box.
-   *
-   * @return {BufferGeometry} A reference to this instance.
-   */
   center() {
     this.computeBoundingBox();
     this.boundingBox.getCenter(_offset).negate();
     this.translate(_offset.x, _offset.y, _offset.z);
     return this;
   }
-  /**
-   * Defines a geometry by creating a `position` attribute based on the given array of points. The array
-   * can hold 2D or 3D vectors. When using two-dimensional data, the `z` coordinate for all vertices is
-   * set to `0`.
-   *
-   * If the method is used with an existing `position` attribute, the vertex data are overwritten with the
-   * data from the array. The length of the array must match the vertex count.
-   *
-   * @param {Array<Vector2>|Array<Vector3>} points - The points.
-   * @return {BufferGeometry} A reference to this instance.
-   */
   setFromPoints(points) {
     const positionAttribute = this.getAttribute("position");
     if (positionAttribute === void 0) {
@@ -10549,11 +5555,6 @@ var BufferGeometry = class _BufferGeometry extends EventDispatcher {
     }
     return this;
   }
-  /**
-   * Computes the bounding box of the geometry, and updates the `boundingBox` member.
-   * The bounding box is not computed by the engine; it must be computed by your app.
-   * You may need to recompute the bounding box if the geometry vertices are modified.
-   */
   computeBoundingBox() {
     if (this.boundingBox === null) {
       this.boundingBox = new Box3();
@@ -10562,10 +5563,7 @@ var BufferGeometry = class _BufferGeometry extends EventDispatcher {
     const morphAttributesPosition = this.morphAttributes.position;
     if (position && position.isGLBufferAttribute) {
       error("BufferGeometry.computeBoundingBox(): GLBufferAttribute requires a manual bounding box.", this);
-      this.boundingBox.set(
-        new Vector3(-Infinity, -Infinity, -Infinity),
-        new Vector3(Infinity, Infinity, Infinity)
-      );
+      this.boundingBox.set(new Vector3(-Infinity, -Infinity, -Infinity), new Vector3(Infinity, Infinity, Infinity));
       return;
     }
     if (position !== void 0) {
@@ -10592,11 +5590,6 @@ var BufferGeometry = class _BufferGeometry extends EventDispatcher {
       error('BufferGeometry.computeBoundingBox(): Computed min/max have NaN values. The "position" attribute is likely to have NaN values.', this);
     }
   }
-  /**
-   * Computes the bounding sphere of the geometry, and updates the `boundingSphere` member.
-   * The engine automatically computes the bounding sphere when it is needed, e.g., for ray casting or view frustum culling.
-   * You may need to recompute the bounding sphere if the geometry vertices are modified.
-   */
   computeBoundingSphere() {
     if (this.boundingSphere === null) {
       this.boundingSphere = new Sphere();
@@ -10652,13 +5645,6 @@ var BufferGeometry = class _BufferGeometry extends EventDispatcher {
       }
     }
   }
-  /**
-   * Calculates and adds a tangent attribute to this geometry.
-   *
-   * The computation is only supported for indexed geometries and if position, normal, and uv attributes
-   * are defined. When using a tangent space normal map, prefer the MikkTSpace algorithm provided by
-   * {@link BufferGeometryUtils#computeMikkTSpaceTangents} instead.
-   */
   computeTangents() {
     const index = this.index;
     const attributes = this.attributes;
@@ -10704,21 +5690,14 @@ var BufferGeometry = class _BufferGeometry extends EventDispatcher {
     }
     let groups = this.groups;
     if (groups.length === 0) {
-      groups = [{
-        start: 0,
-        count: index.count
-      }];
+      groups = [{ start: 0, count: index.count }];
     }
     for (let i = 0, il = groups.length; i < il; ++i) {
       const group = groups[i];
       const start = group.start;
       const count = group.count;
       for (let j = start, jl = start + count; j < jl; j += 3) {
-        handleTriangle(
-          index.getX(j + 0),
-          index.getX(j + 1),
-          index.getX(j + 2)
-        );
+        handleTriangle(index.getX(j + 0), index.getX(j + 1), index.getX(j + 2));
       }
     }
     const tmp = new Vector3(), tmp2 = new Vector3();
@@ -10746,12 +5725,6 @@ var BufferGeometry = class _BufferGeometry extends EventDispatcher {
     }
     this._transformed = true;
   }
-  /**
-   * Computes vertex normals for the given vertex data. For indexed geometries, the method sets
-   * each vertex normal to be the average of the face normals of the faces that share that vertex.
-   * For non-indexed geometries, vertices are not shared, and the method sets each vertex normal
-   * to be the same as the face normal.
-   */
   computeVertexNormals() {
     const index = this.index;
     const positionAttribute = this.getAttribute("position");
@@ -10806,10 +5779,6 @@ var BufferGeometry = class _BufferGeometry extends EventDispatcher {
       normalAttribute.needsUpdate = true;
     }
   }
-  /**
-   * Ensures every normal vector in a geometry will have a magnitude of `1`. This will
-   * correct lighting on the geometry surfaces.
-   */
   normalizeNormals() {
     const normals = this.attributes.normal;
     for (let i = 0, il = normals.count; i < il; i++) {
@@ -10818,12 +5787,6 @@ var BufferGeometry = class _BufferGeometry extends EventDispatcher {
       normals.setXYZ(i, _vector$9.x, _vector$9.y, _vector$9.z);
     }
   }
-  /**
-   * Return a new non-index version of this indexed geometry. If the geometry
-   * is already non-indexed, the method is a NOOP.
-   *
-   * @return {BufferGeometry} The non-indexed version of this indexed geometry.
-   */
   toNonIndexed() {
     function convertBufferAttribute(attribute, indices2) {
       const array = attribute.array;
@@ -10874,19 +5837,8 @@ var BufferGeometry = class _BufferGeometry extends EventDispatcher {
     }
     return geometry2;
   }
-  /**
-   * Serializes the geometry into JSON.
-   *
-   * @return {Object} A JSON object representing the serialized geometry.
-   */
   toJSON() {
-    const data = {
-      metadata: {
-        version: 4.7,
-        type: "BufferGeometry",
-        generator: "BufferGeometry.toJSON"
-      }
-    };
+    const data = { metadata: { version: 4.7, type: "BufferGeometry", generator: "BufferGeometry.toJSON" } };
     data.uuid = this.uuid;
     data.type = this.parameters !== void 0 && this._transformed === true ? "BufferGeometry" : this.type;
     data.name = this.name;
@@ -10901,10 +5853,7 @@ var BufferGeometry = class _BufferGeometry extends EventDispatcher {
     data.data = { attributes: {} };
     const index = this.index;
     if (index !== null) {
-      data.data.index = {
-        type: index.array.constructor.name,
-        array: Array.prototype.slice.call(index.array)
-      };
+      data.data.index = { type: index.array.constructor.name, array: Array.prototype.slice.call(index.array) };
     }
     const attributes = this.attributes;
     for (const key in attributes) {
@@ -10939,20 +5888,9 @@ var BufferGeometry = class _BufferGeometry extends EventDispatcher {
     }
     return data;
   }
-  /**
-   * Returns a new geometry with copied values from this instance.
-   *
-   * @return {BufferGeometry} A clone of this instance.
-   */
   clone() {
     return new this.constructor().copy(this);
   }
-  /**
-   * Copies the values of the given geometry to this instance.
-   *
-   * @param {BufferGeometry} source - The geometry to copy.
-   * @return {BufferGeometry} A reference to this instance.
-   */
   copy(source) {
     this.index = null;
     this.attributes = {};
@@ -11000,156 +5938,64 @@ var BufferGeometry = class _BufferGeometry extends EventDispatcher {
     this._transformed = source._transformed;
     return this;
   }
-  /**
-   * Frees the GPU-related resources allocated by this instance. Call this
-   * method whenever this instance is no longer used in your app.
-   *
-   * @fires BufferGeometry#dispose
-   */
   dispose() {
     this.dispatchEvent({ type: "dispose" });
   }
 };
-var _vector1 = /* @__PURE__ */ new Vector3();
-var _vector2 = /* @__PURE__ */ new Vector3();
-var _normalMatrix = /* @__PURE__ */ new Matrix3();
+var _vector1 = new Vector3();
+var _vector2 = new Vector3();
+var _normalMatrix = new Matrix3();
 var Plane = class {
-  /**
-   * Constructs a new plane.
-   *
-   * @param {Vector3} [normal=(1,0,0)] - A unit length vector defining the normal of the plane.
-   * @param {number} [constant=0] - The signed distance from the origin to the plane.
-   */
   constructor(normal = new Vector3(1, 0, 0), constant = 0) {
     this.isPlane = true;
     this.normal = normal;
     this.constant = constant;
   }
-  /**
-   * Sets the plane components by copying the given values.
-   *
-   * @param {Vector3} normal - The normal.
-   * @param {number} constant - The constant.
-   * @return {Plane} A reference to this plane.
-   */
   set(normal, constant) {
     this.normal.copy(normal);
     this.constant = constant;
     return this;
   }
-  /**
-   * Sets the plane components by defining `x`, `y`, `z` as the
-   * plane normal and `w` as the constant.
-   *
-   * @param {number} x - The value for the normal's x component.
-   * @param {number} y - The value for the normal's y component.
-   * @param {number} z - The value for the normal's z component.
-   * @param {number} w - The constant value.
-   * @return {Plane} A reference to this plane.
-   */
   setComponents(x, y, z, w) {
     this.normal.set(x, y, z);
     this.constant = w;
     return this;
   }
-  /**
-   * Sets the plane from the given normal and coplanar point (that is a point
-   * that lies onto the plane).
-   *
-   * @param {Vector3} normal - The normal.
-   * @param {Vector3} point - A coplanar point.
-   * @return {Plane} A reference to this plane.
-   */
   setFromNormalAndCoplanarPoint(normal, point) {
     this.normal.copy(normal);
     this.constant = -point.dot(this.normal);
     return this;
   }
-  /**
-   * Sets the plane from three coplanar points. The winding order is
-   * assumed to be counter-clockwise, and determines the direction of
-   * the plane normal.
-   *
-   * @param {Vector3} a - The first coplanar point.
-   * @param {Vector3} b - The second coplanar point.
-   * @param {Vector3} c - The third coplanar point.
-   * @return {Plane} A reference to this plane.
-   */
   setFromCoplanarPoints(a, b, c) {
     const normal = _vector1.subVectors(c, b).cross(_vector2.subVectors(a, b)).normalize();
     this.setFromNormalAndCoplanarPoint(normal, a);
     return this;
   }
-  /**
-   * Copies the values of the given plane to this instance.
-   *
-   * @param {Plane} plane - The plane to copy.
-   * @return {Plane} A reference to this plane.
-   */
   copy(plane) {
     this.normal.copy(plane.normal);
     this.constant = plane.constant;
     return this;
   }
-  /**
-   * Normalizes the plane normal and adjusts the constant accordingly.
-   *
-   * @return {Plane} A reference to this plane.
-   */
   normalize() {
     const inverseNormalLength = 1 / this.normal.length();
     this.normal.multiplyScalar(inverseNormalLength);
     this.constant *= inverseNormalLength;
     return this;
   }
-  /**
-   * Negates both the plane normal and the constant.
-   *
-   * @return {Plane} A reference to this plane.
-   */
   negate() {
     this.constant *= -1;
     this.normal.negate();
     return this;
   }
-  /**
-   * Returns the signed distance from the given point to this plane.
-   *
-   * @param {Vector3} point - The point to compute the distance for.
-   * @return {number} The signed distance.
-   */
   distanceToPoint(point) {
     return this.normal.dot(point) + this.constant;
   }
-  /**
-   * Returns the signed distance from the given sphere to this plane.
-   *
-   * @param {Sphere} sphere - The sphere to compute the distance for.
-   * @return {number} The signed distance.
-   */
   distanceToSphere(sphere) {
     return this.distanceToPoint(sphere.center) - sphere.radius;
   }
-  /**
-   * Projects a the given point onto the plane.
-   *
-   * @param {Vector3} point - The point to project.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {Vector3} The projected point on the plane.
-   */
   projectPoint(point, target) {
     return target.copy(point).addScaledVector(this.normal, -this.distanceToPoint(point));
   }
-  /**
-   * Returns the intersection point of the passed line and the plane. Returns
-   * `null` if the line does not intersect. Returns the line's starting point if
-   * the line is coplanar with the plane.
-   *
-   * @param {Line3} line - The line to compute the intersection for.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @param {boolean} [clampToLine=true] - Whether to clamp the intersection to the line segment.
-   * @return {?Vector3} The intersection point. Returns `null` if no intersection is detected.
-   */
   intersectLine(line, target, clampToLine = true) {
     const direction = line.delta(_vector1);
     const denominator = this.normal.dot(direction);
@@ -11165,57 +6011,20 @@ var Plane = class {
     }
     return target.copy(line.start).addScaledVector(direction, t);
   }
-  /**
-   * Returns `true` if the given line segment intersects with (passes through) the plane.
-   *
-   * @param {Line3} line - The line to test.
-   * @return {boolean} Whether the given line segment intersects with the plane or not.
-   */
   intersectsLine(line) {
     const startSign = this.distanceToPoint(line.start);
     const endSign = this.distanceToPoint(line.end);
     return startSign < 0 && endSign > 0 || endSign < 0 && startSign > 0;
   }
-  /**
-   * Returns `true` if the given bounding box intersects with the plane.
-   *
-   * @param {Box3} box - The bounding box to test.
-   * @return {boolean} Whether the given bounding box intersects with the plane or not.
-   */
   intersectsBox(box) {
     return box.intersectsPlane(this);
   }
-  /**
-   * Returns `true` if the given bounding sphere intersects with the plane.
-   *
-   * @param {Sphere} sphere - The bounding sphere to test.
-   * @return {boolean} Whether the given bounding sphere intersects with the plane or not.
-   */
   intersectsSphere(sphere) {
     return sphere.intersectsPlane(this);
   }
-  /**
-   * Returns a coplanar vector to the plane, by calculating the
-   * projection of the normal at the origin onto the plane.
-   *
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {Vector3} The coplanar point.
-   */
   coplanarPoint(target) {
     return target.copy(this.normal).multiplyScalar(-this.constant);
   }
-  /**
-   * Apply a 4x4 matrix to the plane. The matrix must be an affine, homogeneous transform.
-   *
-   * The optional normal matrix can be pre-computed like so:
-   * ```js
-   * const optionalNormalMatrix = new THREE.Matrix3().getNormalMatrix( matrix );
-   * ```
-   *
-   * @param {Matrix4} matrix - The transformation matrix.
-   * @param {Matrix4} [optionalNormalMatrix] - A pre-computed normal matrix.
-   * @return {Plane} A reference to this plane.
-   */
   applyMatrix4(matrix, optionalNormalMatrix) {
     const normalMatrix = optionalNormalMatrix || _normalMatrix.getNormalMatrix(matrix);
     const referencePoint = this.coplanarPoint(_vector1).applyMatrix4(matrix);
@@ -11223,51 +6032,19 @@ var Plane = class {
     this.constant = -referencePoint.dot(normal);
     return this;
   }
-  /**
-   * Translates the plane by the distance defined by the given offset vector.
-   * Note that this only affects the plane constant and will not affect the normal vector.
-   *
-   * @param {Vector3} offset - The offset vector.
-   * @return {Plane} A reference to this plane.
-   */
   translate(offset) {
     this.constant -= offset.dot(this.normal);
     return this;
   }
-  /**
-   * Returns `true` if this plane is equal with the given one.
-   *
-   * @param {Plane} plane - The plane to test for equality.
-   * @return {boolean} Whether this plane is equal with the given one.
-   */
   equals(plane) {
     return plane.normal.equals(this.normal) && plane.constant === this.constant;
   }
-  /**
-   * Returns a new plane with copied values from this instance.
-   *
-   * @return {Plane} A clone of this instance.
-   */
   clone() {
     return new this.constructor().copy(this);
   }
-  /**
-   * Returns a serialized structure of the plane.
-   *
-   * @return {Object} Serialized structure with fields representing the object state.
-   */
   toJSON() {
-    return {
-      normal: this.normal.toArray(),
-      constant: this.constant
-    };
+    return { normal: this.normal.toArray(), constant: this.constant };
   }
-  /**
-   * Sets the plane properties from the given JSON.
-   *
-   * @param {Object} json - The serialized json to set the plane from.
-   * @return {Plane} A reference to this plane.
-   */
   fromJSON(json) {
     this.normal.fromArray(json.normal);
     this.constant = json.constant;
@@ -11276,9 +6053,6 @@ var Plane = class {
 };
 var _materialId = 0;
 var Material = class extends EventDispatcher {
-  /**
-   * Constructs a new material.
-   */
   constructor() {
     super();
     this.isMaterial = true;
@@ -11331,14 +6105,6 @@ var Material = class extends EventDispatcher {
     this.version = 0;
     this._alphaTest = 0;
   }
-  /**
-   * Sets the alpha value to be used when running an alpha test. The material
-   * will not be rendered if the opacity is lower than this value.
-   *
-   * @type {number}
-   * @readonly
-   * @default 0
-   */
   get alphaTest() {
     return this._alphaTest;
   }
@@ -11348,53 +6114,13 @@ var Material = class extends EventDispatcher {
     }
     this._alphaTest = value;
   }
-  /**
-   * An optional callback that is executed immediately before the material is used to render a 3D object.
-   *
-   * This method can only be used when rendering with {@link WebGLRenderer}.
-   *
-   * @param {WebGLRenderer} renderer - The renderer.
-   * @param {Scene} scene - The scene.
-   * @param {Camera} camera - The camera that is used to render the scene.
-   * @param {BufferGeometry} geometry - The 3D object's geometry.
-   * @param {Object3D} object - The 3D object.
-   * @param {Object} group - The geometry group data.
-   */
   onBeforeRender() {
   }
-  /**
-   * An optional callback that is executed immediately before the shader
-   * program is compiled. This function is called with the shader source code
-   * as a parameter. Useful for the modification of built-in materials.
-   *
-   * This method can only be used when rendering with {@link WebGLRenderer}. The
-   * recommended approach when customizing materials is to use `WebGPURenderer` with the new
-   * Node Material system and [TSL](https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language).
-   *
-   * @param {{vertexShader:string,fragmentShader:string,uniforms:Object}} shaderobject - The object holds the uniforms and the vertex and fragment shader source.
-   * @param {WebGLRenderer} renderer - A reference to the renderer.
-   */
   onBeforeCompile() {
   }
-  /**
-   * In case {@link Material#onBeforeCompile} is used, this callback can be used to identify
-   * values of settings used in `onBeforeCompile()`, so three.js can reuse a cached
-   * shader or recompile the shader for this material as needed.
-   *
-   * This method can only be used when rendering with {@link WebGLRenderer}.
-   *
-   * @return {string} The custom program cache key.
-   */
   customProgramCacheKey() {
     return this.onBeforeCompile.toString();
   }
-  /**
-   * This method can be used to set default values from parameter objects.
-   * It is a generic implementation so it can be used with different types
-   * of materials.
-   *
-   * @param {Object} [values] - The material values to set.
-   */
   setValues(values) {
     if (values === void 0) return;
     for (const key in values) {
@@ -11417,28 +6143,12 @@ var Material = class extends EventDispatcher {
       }
     }
   }
-  /**
-   * Serializes the material into JSON.
-   *
-   * @param {?(Object|string)} meta - An optional value holding meta information about the serialization.
-   * @return {Object} A JSON object representing the serialized material.
-   * @see {@link ObjectLoader#parse}
-   */
   toJSON(meta) {
     const isRootObject = meta === void 0 || typeof meta === "string";
     if (isRootObject) {
-      meta = {
-        textures: {},
-        images: {}
-      };
+      meta = { textures: {}, images: {} };
     }
-    const data = {
-      metadata: {
-        version: 4.7,
-        type: "Material",
-        generator: "Material.toJSON"
-      }
-    };
+    const data = { metadata: { version: 4.7, type: "Material", generator: "Material.toJSON" } };
     data.uuid = this.uuid;
     data.type = this.type;
     data.blending = this.blending;
@@ -11613,13 +6323,6 @@ var Material = class extends EventDispatcher {
     }
     return data;
   }
-  /**
-   * Deserializes the material from the given JSON.
-   *
-   * @param {Object} json - The JSON holding the serialized material.
-   * @param {Object<string,Texture>} textures - A dictionary holding textures referenced by the material.
-   * @return {Material} A reference to this material.
-   */
   fromJSON(json, textures) {
     if (json.uuid !== void 0) this.uuid = json.uuid;
     if (json.name !== void 0) this.name = json.name;
@@ -11759,20 +6462,9 @@ var Material = class extends EventDispatcher {
     if (json.sheenRoughnessMap !== void 0) this.sheenRoughnessMap = textures[json.sheenRoughnessMap] || null;
     return this;
   }
-  /**
-   * Returns a new material with copied values from this instance.
-   *
-   * @return {Material} A clone of this instance.
-   */
   clone() {
     return new this.constructor().copy(this);
   }
-  /**
-   * Copies the values of the given material to this instance.
-   *
-   * @param {Material} source - The material to copy.
-   * @return {Material} A reference to this instance.
-   */
   copy(source) {
     this.name = source.name;
     this.blending = source.blending;
@@ -11829,102 +6521,43 @@ var Material = class extends EventDispatcher {
     this.userData = JSON.parse(JSON.stringify(source.userData));
     return this;
   }
-  /**
-   * Frees the GPU-related resources allocated by this instance. Call this
-   * method whenever this instance is no longer used in your app.
-   *
-   * @fires Material#dispose
-   */
   dispose() {
     this.dispatchEvent({ type: "dispose" });
   }
-  /**
-   * Setting this property to `true` indicates the engine the material
-   * needs to be recompiled.
-   *
-   * @type {boolean}
-   * @default false
-   * @param {boolean} value
-   */
   set needsUpdate(value) {
     if (value === true) this.version++;
   }
 };
-var _vector$7 = /* @__PURE__ */ new Vector3();
-var _segCenter = /* @__PURE__ */ new Vector3();
-var _segDir = /* @__PURE__ */ new Vector3();
-var _diff = /* @__PURE__ */ new Vector3();
+var _vector$7 = new Vector3();
+var _segCenter = new Vector3();
+var _segDir = new Vector3();
+var _diff = new Vector3();
 var Ray = class {
-  /**
-   * Constructs a new ray.
-   *
-   * @param {Vector3} [origin=(0,0,0)] - The origin of the ray.
-   * @param {Vector3} [direction=(0,0,-1)] - The (normalized) direction of the ray.
-   */
   constructor(origin = new Vector3(), direction = new Vector3(0, 0, -1)) {
     this.origin = origin;
     this.direction = direction;
   }
-  /**
-   * Sets the ray's components by copying the given values.
-   *
-   * @param {Vector3} origin - The origin.
-   * @param {Vector3} direction - The direction.
-   * @return {Ray} A reference to this ray.
-   */
   set(origin, direction) {
     this.origin.copy(origin);
     this.direction.copy(direction);
     return this;
   }
-  /**
-   * Copies the values of the given ray to this instance.
-   *
-   * @param {Ray} ray - The ray to copy.
-   * @return {Ray} A reference to this ray.
-   */
   copy(ray) {
     this.origin.copy(ray.origin);
     this.direction.copy(ray.direction);
     return this;
   }
-  /**
-   * Returns a vector that is located at a given distance along this ray.
-   *
-   * @param {number} t - The distance along the ray to retrieve a position for.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {Vector3} A position on the ray.
-   */
   at(t, target) {
     return target.copy(this.origin).addScaledVector(this.direction, t);
   }
-  /**
-   * Adjusts the direction of the ray to point at the given vector in world space.
-   *
-   * @param {Vector3} v - The target position.
-   * @return {Ray} A reference to this ray.
-   */
   lookAt(v) {
     this.direction.copy(v).sub(this.origin).normalize();
     return this;
   }
-  /**
-   * Shift the origin of this ray along its direction by the given distance.
-   *
-   * @param {number} t - The distance along the ray to interpolate.
-   * @return {Ray} A reference to this ray.
-   */
   recast(t) {
     this.origin.copy(this.at(t, _vector$7));
     return this;
   }
-  /**
-   * Returns the point along this ray that is closest to the given point.
-   *
-   * @param {Vector3} point - A point in 3D space to get the closet location on the ray for.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {Vector3} The closest point on this ray.
-   */
   closestPointToPoint(point, target) {
     target.subVectors(point, this.origin);
     const directionDistance = target.dot(this.direction);
@@ -11933,21 +6566,9 @@ var Ray = class {
     }
     return target.copy(this.origin).addScaledVector(this.direction, directionDistance);
   }
-  /**
-   * Returns the distance of the closest approach between this ray and the given point.
-   *
-   * @param {Vector3} point - A point in 3D space to compute the distance to.
-   * @return {number} The distance.
-   */
   distanceToPoint(point) {
     return Math.sqrt(this.distanceSqToPoint(point));
   }
-  /**
-   * Returns the squared distance of the closest approach between this ray and the given point.
-   *
-   * @param {Vector3} point - A point in 3D space to compute the distance to.
-   * @return {number} The squared distance.
-   */
   distanceSqToPoint(point) {
     const directionDistance = _vector$7.subVectors(point, this.origin).dot(this.direction);
     if (directionDistance < 0) {
@@ -11956,15 +6577,6 @@ var Ray = class {
     _vector$7.copy(this.origin).addScaledVector(this.direction, directionDistance);
     return _vector$7.distanceToSquared(point);
   }
-  /**
-   * Returns the squared distance between this ray and the given line segment.
-   *
-   * @param {Vector3} v0 - The start point of the line segment.
-   * @param {Vector3} v1 - The end point of the line segment.
-   * @param {Vector3} [optionalPointOnRay] - When provided, it receives the point on this ray that is closest to the segment.
-   * @param {Vector3} [optionalPointOnSegment] - When provided, it receives the point on the line segment that is closest to this ray.
-   * @return {number} The squared distance.
-   */
   distanceSqToSegment(v0, v1, optionalPointOnRay, optionalPointOnSegment) {
     _segCenter.copy(v0).add(v1).multiplyScalar(0.5);
     _segDir.copy(v1).sub(v0).normalize();
@@ -12025,14 +6637,6 @@ var Ray = class {
     }
     return sqrDist;
   }
-  /**
-   * Intersects this ray with the given sphere, returning the intersection
-   * point or `null` if there is no intersection.
-   *
-   * @param {Sphere} sphere - The sphere to intersect.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {?Vector3} The intersection point.
-   */
   intersectSphere(sphere, target) {
     if (sphere.radius < 0) return null;
     _vector$7.subVectors(sphere.center, this.origin);
@@ -12047,23 +6651,10 @@ var Ray = class {
     if (t0 < 0) return this.at(t1, target);
     return this.at(t0, target);
   }
-  /**
-   * Returns `true` if this ray intersects with the given sphere.
-   *
-   * @param {Sphere} sphere - The sphere to intersect.
-   * @return {boolean} Whether this ray intersects with the given sphere or not.
-   */
   intersectsSphere(sphere) {
     if (sphere.radius < 0) return false;
     return this.distanceSqToPoint(sphere.center) <= sphere.radius * sphere.radius;
   }
-  /**
-   * Computes the distance from the ray's origin to the given plane. Returns `null` if the ray
-   * does not intersect with the plane.
-   *
-   * @param {Plane} plane - The plane to compute the distance to.
-   * @return {?number} Whether this ray intersects with the given sphere or not.
-   */
   distanceToPlane(plane) {
     const denominator = plane.normal.dot(this.direction);
     if (denominator === 0) {
@@ -12075,14 +6666,6 @@ var Ray = class {
     const t = -(this.origin.dot(plane.normal) + plane.constant) / denominator;
     return t >= 0 ? t : null;
   }
-  /**
-   * Intersects this ray with the given plane, returning the intersection
-   * point or `null` if there is no intersection.
-   *
-   * @param {Plane} plane - The plane to intersect.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {?Vector3} The intersection point.
-   */
   intersectPlane(plane, target) {
     const t = this.distanceToPlane(plane);
     if (t === null) {
@@ -12090,12 +6673,6 @@ var Ray = class {
     }
     return this.at(t, target);
   }
-  /**
-   * Returns `true` if this ray intersects with the given plane.
-   *
-   * @param {Plane} plane - The plane to intersect.
-   * @return {boolean} Whether this ray intersects with the given plane or not.
-   */
   intersectsPlane(plane) {
     const distToPoint = plane.distanceToPoint(this.origin);
     if (distToPoint === 0) {
@@ -12107,14 +6684,6 @@ var Ray = class {
     }
     return false;
   }
-  /**
-   * Intersects this ray with the given bounding box, returning the intersection
-   * point or `null` if there is no intersection.
-   *
-   * @param {Box3} box - The box to intersect.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {?Vector3} The intersection point.
-   */
   intersectBox(box, target) {
     let tmin, tmax, tymin, tymax, tzmin, tzmax;
     const invdirx = 1 / this.direction.x, invdiry = 1 / this.direction.y, invdirz = 1 / this.direction.z;
@@ -12149,26 +6718,9 @@ var Ray = class {
     if (tmax < 0) return null;
     return this.at(tmin >= 0 ? tmin : tmax, target);
   }
-  /**
-   * Returns `true` if this ray intersects with the given box.
-   *
-   * @param {Box3} box - The box to intersect.
-   * @return {boolean} Whether this ray intersects with the given box or not.
-   */
   intersectsBox(box) {
     return this.intersectBox(box, _vector$7) !== null;
   }
-  /**
-   * Intersects this ray with the given triangle, returning the intersection
-   * point or `null` if there is no intersection.
-   *
-   * @param {Vector3} a - The first vertex of the triangle.
-   * @param {Vector3} b - The second vertex of the triangle.
-   * @param {Vector3} c - The third vertex of the triangle.
-   * @param {boolean} backfaceCulling - Whether to use backface culling or not.
-   * @param {Vector3} target - The target vector that is used to store the method's result.
-   * @return {?Vector3} The intersection point.
-   */
   intersectTriangle(a, b, c, backfaceCulling, target) {
     const origin = this.origin;
     const direction = this.direction;
@@ -12273,45 +6825,19 @@ var Ray = class {
     if (det > 0 ? tScaled < 0 : tScaled > 0) return null;
     return this.at(tScaled / det, target);
   }
-  /**
-   * Transforms this ray with the given 4x4 transformation matrix.
-   *
-   * @param {Matrix4} matrix4 - The transformation matrix.
-   * @return {Ray} A reference to this ray.
-   */
   applyMatrix4(matrix4) {
     this.origin.applyMatrix4(matrix4);
     this.direction.transformDirection(matrix4);
     return this;
   }
-  /**
-   * Returns `true` if this ray is equal with the given one.
-   *
-   * @param {Ray} ray - The ray to test for equality.
-   * @return {boolean} Whether this ray is equal with the given one.
-   */
   equals(ray) {
     return ray.origin.equals(this.origin) && ray.direction.equals(this.direction);
   }
-  /**
-   * Returns a new ray with copied values from this instance.
-   *
-   * @return {Ray} A clone of this instance.
-   */
   clone() {
     return new this.constructor().copy(this);
   }
 };
 var MeshBasicMaterial = class extends Material {
-  /**
-   * Constructs a new mesh basic material.
-   *
-   * @param {Object} [parameters] - An object with one or more properties
-   * defining the material's appearance. Any property of the material
-   * (including any property from inherited materials) can be passed
-   * in here. Color values can be passed any type of value accepted
-   * by {@link Color#set}.
-   */
   constructor(parameters) {
     super();
     this.isMeshBasicMaterial = true;
@@ -12359,24 +6885,18 @@ var MeshBasicMaterial = class extends Material {
     return this;
   }
 };
-var _inverseMatrix$3 = /* @__PURE__ */ new Matrix4();
-var _ray$3 = /* @__PURE__ */ new Ray();
-var _sphere$6 = /* @__PURE__ */ new Sphere();
-var _sphereHitAt = /* @__PURE__ */ new Vector3();
-var _vA = /* @__PURE__ */ new Vector3();
-var _vB = /* @__PURE__ */ new Vector3();
-var _vC = /* @__PURE__ */ new Vector3();
-var _tempA = /* @__PURE__ */ new Vector3();
-var _morphA = /* @__PURE__ */ new Vector3();
-var _intersectionPoint = /* @__PURE__ */ new Vector3();
-var _intersectionPointWorld = /* @__PURE__ */ new Vector3();
+var _inverseMatrix$3 = new Matrix4();
+var _ray$3 = new Ray();
+var _sphere$6 = new Sphere();
+var _sphereHitAt = new Vector3();
+var _vA = new Vector3();
+var _vB = new Vector3();
+var _vC = new Vector3();
+var _tempA = new Vector3();
+var _morphA = new Vector3();
+var _intersectionPoint = new Vector3();
+var _intersectionPointWorld = new Vector3();
 var Mesh = class extends Object3D {
-  /**
-   * Constructs a new mesh.
-   *
-   * @param {BufferGeometry} [geometry] - The mesh geometry.
-   * @param {Material|Array<Material>} [material] - The mesh material.
-   */
   constructor(geometry = new BufferGeometry(), material = new MeshBasicMaterial()) {
     super();
     this.isMesh = true;
@@ -12400,10 +6920,6 @@ var Mesh = class extends Object3D {
     this.geometry = source.geometry;
     return this;
   }
-  /**
-   * Sets the values of {@link Mesh#morphTargetDictionary} and {@link Mesh#morphTargetInfluences}
-   * to make sure existing morph targets can influence this 3D object.
-   */
   updateMorphTargets() {
     const geometry = this.geometry;
     const morphAttributes = geometry.morphAttributes;
@@ -12421,14 +6937,6 @@ var Mesh = class extends Object3D {
       }
     }
   }
-  /**
-   * Returns the local-space position of the vertex at the given index, taking into
-   * account the current animation state of both morph targets and skinning.
-   *
-   * @param {number} index - The vertex index.
-   * @param {Vector3} target - The target object that is used to store the method's result.
-   * @return {Vector3} The vertex position in local space.
-   */
   getVertexPosition(index, target) {
     const geometry = this.geometry;
     const position = geometry.attributes.position;
@@ -12453,21 +6961,9 @@ var Mesh = class extends Object3D {
     }
     return target;
   }
-  /**
-   * Returns `true` if this mesh intersects the given frustum.
-   *
-   * @param {Frustum|FrustumArray} frustum - The frustum to test.
-   * @return {boolean} Whether this mesh intersects the given frustum or not.
-   */
   intersectsFrustum(frustum) {
     return frustum.intersectsObject(this);
   }
-  /**
-   * Computes intersection points between a casted ray and this line.
-   *
-   * @param {Raycaster} raycaster - The raycaster.
-   * @param {Array<Object>} intersects - The target array that holds the intersection points.
-   */
   raycast(raycaster, intersects) {
     const geometry = this.geometry;
     const material = this.material;
@@ -12580,11 +7076,7 @@ function checkIntersection$1(object, material, raycaster, ray, pA, pB, pC, point
   _intersectionPointWorld.applyMatrix4(object.matrixWorld);
   const distance = raycaster.ray.origin.distanceTo(_intersectionPointWorld);
   if (distance < raycaster.near || distance > raycaster.far) return null;
-  return {
-    distance,
-    point: _intersectionPointWorld.clone(),
-    object
-  };
+  return { distance, point: _intersectionPointWorld.clone(), object };
 }
 function checkGeometryIntersection(object, material, raycaster, ray, uv, uv1, normal, a, b, c) {
   object.getVertexPosition(a, _vA);
@@ -12606,13 +7098,7 @@ function checkGeometryIntersection(object, material, raycaster, ray, uv, uv1, no
         intersection.normal.multiplyScalar(-1);
       }
     }
-    const face = {
-      a,
-      b,
-      c,
-      normal: new Vector3(),
-      materialIndex: 0
-    };
+    const face = { a, b, c, normal: new Vector3(), materialIndex: 0 };
     Triangle.getNormal(_vA, _vB, _vC, face.normal);
     intersection.face = face;
     intersection.barycoord = barycoord;
@@ -12620,22 +7106,6 @@ function checkGeometryIntersection(object, material, raycaster, ray, uv, uv1, no
   return intersection;
 }
 var DataTexture = class extends Texture {
-  /**
-   * Constructs a new data texture.
-   *
-   * @param {?TypedArray} [data=null] - The buffer data.
-   * @param {number} [width=1] - The width of the texture.
-   * @param {number} [height=1] - The height of the texture.
-   * @param {number} [format=RGBAFormat] - The texture format.
-   * @param {number} [type=UnsignedByteType] - The texture type.
-   * @param {number} [mapping=Texture.DEFAULT_MAPPING] - The texture mapping.
-   * @param {number} [wrapS=ClampToEdgeWrapping] - The wrapS value.
-   * @param {number} [wrapT=ClampToEdgeWrapping] - The wrapT value.
-   * @param {number} [magFilter=NearestFilter] - The mag filter value.
-   * @param {number} [minFilter=NearestFilter] - The min filter value.
-   * @param {number} [anisotropy=Texture.DEFAULT_ANISOTROPY] - The anisotropy value.
-   * @param {string} [colorSpace=NoColorSpace] - The color space.
-   */
   constructor(data = null, width = 1, height = 1, format, type, mapping, wrapS, wrapT, magFilter = NearestFilter, minFilter = NearestFilter, anisotropy, colorSpace) {
     super(null, mapping, wrapS, wrapT, magFilter, minFilter, format, type, anisotropy, colorSpace);
     this.isDataTexture = true;
@@ -12646,14 +7116,6 @@ var DataTexture = class extends Texture {
   }
 };
 var InstancedBufferAttribute = class extends BufferAttribute {
-  /**
-   * Constructs a new instanced buffer attribute.
-   *
-   * @param {TypedArray} array - The array holding the attribute data.
-   * @param {number} itemSize - The item size.
-   * @param {boolean} [normalized=false] - Whether the data are normalized or not.
-   * @param {number} [meshPerAttribute=1] - How often a value of this buffer attribute should be repeated.
-   */
   constructor(array, itemSize, normalized, meshPerAttribute = 1) {
     super(array, itemSize, normalized);
     this.isInstancedBufferAttribute = true;
@@ -12671,21 +7133,14 @@ var InstancedBufferAttribute = class extends BufferAttribute {
     return data;
   }
 };
-var _instanceLocalMatrix = /* @__PURE__ */ new Matrix4();
-var _instanceWorldMatrix = /* @__PURE__ */ new Matrix4();
+var _instanceLocalMatrix = new Matrix4();
+var _instanceWorldMatrix = new Matrix4();
 var _instanceIntersects = [];
-var _box3 = /* @__PURE__ */ new Box3();
-var _identity = /* @__PURE__ */ new Matrix4();
-var _mesh$1 = /* @__PURE__ */ new Mesh();
-var _sphere$4 = /* @__PURE__ */ new Sphere();
+var _box3 = new Box3();
+var _identity = new Matrix4();
+var _mesh$1 = new Mesh();
+var _sphere$4 = new Sphere();
 var InstancedMesh = class extends Mesh {
-  /**
-   * Constructs a new instanced mesh.
-   *
-   * @param {BufferGeometry} [geometry] - The mesh geometry.
-   * @param {Material|Array<Material>} [material] - The mesh material.
-   * @param {number} count - The number of instances.
-   */
   constructor(geometry, material, count) {
     super(geometry, material);
     this.isInstancedMesh = true;
@@ -12699,11 +7154,6 @@ var InstancedMesh = class extends Mesh {
       this.setMatrixAt(i, _identity);
     }
   }
-  /**
-   * Computes the bounding box of the instanced mesh, and updates {@link InstancedMesh#boundingBox}.
-   * The bounding box is not automatically computed by the engine; this method must be called by your app.
-   * You may need to recompute the bounding box if an instance is transformed via {@link InstancedMesh#setMatrixAt}.
-   */
   computeBoundingBox() {
     const geometry = this.geometry;
     const count = this.count;
@@ -12720,11 +7170,6 @@ var InstancedMesh = class extends Mesh {
       this.boundingBox.union(_box3);
     }
   }
-  /**
-   * Computes the bounding sphere of the instanced mesh, and updates {@link InstancedMesh#boundingSphere}
-   * The engine automatically computes the bounding sphere when it is needed, e.g., for ray casting or view frustum culling.
-   * You may need to recompute the bounding sphere if an instance is transformed via {@link InstancedMesh#setMatrixAt}.
-   */
   computeBoundingSphere() {
     const geometry = this.geometry;
     const count = this.count;
@@ -12751,13 +7196,6 @@ var InstancedMesh = class extends Mesh {
     if (source.boundingSphere !== null) this.boundingSphere = source.boundingSphere.clone();
     return this;
   }
-  /**
-   * Gets the color of the defined instance.
-   *
-   * @param {number} index - The instance index.
-   * @param {Color} color - The target object that is used to store the method's result.
-   * @return {Color} A reference to the target color.
-   */
   getColorAt(index, color) {
     if (this.instanceColor === null) {
       return color.setRGB(1, 1, 1);
@@ -12765,22 +7203,9 @@ var InstancedMesh = class extends Mesh {
       return color.fromArray(this.instanceColor.array, index * 3);
     }
   }
-  /**
-   * Gets the local transformation matrix of the defined instance.
-   *
-   * @param {number} index - The instance index.
-   * @param {Matrix4} matrix - The target object that is used to store the method's result.
-   * @return {Matrix4} A reference to the target matrix.
-   */
   getMatrixAt(index, matrix) {
     return matrix.fromArray(this.instanceMatrix.array, index * 16);
   }
-  /**
-   * Gets the morph target weights of the defined instance.
-   *
-   * @param {number} index - The instance index.
-   * @param {Mesh} object - The target object that is used to store the method's result.
-   */
   getMorphAt(index, object) {
     const objectInfluences = object.morphTargetInfluences;
     const array = this.morphTexture.source.data.data;
@@ -12814,14 +7239,6 @@ var InstancedMesh = class extends Mesh {
       _instanceIntersects.length = 0;
     }
   }
-  /**
-   * Sets the given color to the defined instance. Make sure you set the `needsUpdate` flag of
-   * {@link InstancedMesh#instanceColor} to `true` after updating all the colors.
-   *
-   * @param {number} index - The instance index.
-   * @param {Color} color - The instance color.
-   * @return {InstancedMesh} A reference to this instanced mesh.
-   */
   setColorAt(index, color) {
     if (this.instanceColor === null) {
       this.instanceColor = new InstancedBufferAttribute(new Float32Array(this.instanceMatrix.count * 3).fill(1), 3);
@@ -12829,27 +7246,10 @@ var InstancedMesh = class extends Mesh {
     color.toArray(this.instanceColor.array, index * 3);
     return this;
   }
-  /**
-   * Sets the given local transformation matrix to the defined instance. Make sure you set the `needsUpdate` flag of
-   * {@link InstancedMesh#instanceMatrix} to `true` after updating all the matrices.
-   *
-   * @param {number} index - The instance index.
-   * @param {Matrix4} matrix - The local transformation.
-   * @return {InstancedMesh} A reference to this instanced mesh.
-   */
   setMatrixAt(index, matrix) {
     matrix.toArray(this.instanceMatrix.array, index * 16);
     return this;
   }
-  /**
-   * Sets the morph target weights to the defined instance. Make sure you set the `needsUpdate` flag of
-   * {@link InstancedMesh#morphTexture} to `true` after updating all the influences.
-   *
-   * @param {number} index - The instance index.
-   * @param {Mesh} object -  A mesh which `morphTargetInfluences` property containing the morph target weights
-   * of a single instance.
-   * @return {InstancedMesh} A reference to this instanced mesh.
-   */
   setMorphAt(index, object) {
     const objectInfluences = object.morphTargetInfluences;
     const len = objectInfluences.length + 1;
@@ -12869,10 +7269,6 @@ var InstancedMesh = class extends Mesh {
   }
   updateMorphTargets() {
   }
-  /**
-   * Frees the GPU-related resources allocated by this instance. Call this
-   * method whenever this instance is no longer used in your app.
-   */
   dispose() {
     super.dispose();
     if (this.morphTexture !== null) {
@@ -12881,34 +7277,13 @@ var InstancedMesh = class extends Mesh {
     }
   }
 };
-var _sphere$3 = /* @__PURE__ */ new Sphere();
-var _defaultSpriteCenter = /* @__PURE__ */ new Vector2(0.5, 0.5);
-var _vector$6 = /* @__PURE__ */ new Vector3();
+var _sphere$3 = new Sphere();
+var _defaultSpriteCenter = new Vector2(0.5, 0.5);
+var _vector$6 = new Vector3();
 var Frustum = class {
-  /**
-   * Constructs a new frustum.
-   *
-   * @param {Plane} [p0] - The first plane that encloses the frustum.
-   * @param {Plane} [p1] - The second plane that encloses the frustum.
-   * @param {Plane} [p2] - The third plane that encloses the frustum.
-   * @param {Plane} [p3] - The fourth plane that encloses the frustum.
-   * @param {Plane} [p4] - The fifth plane that encloses the frustum.
-   * @param {Plane} [p5] - The sixth plane that encloses the frustum.
-   */
   constructor(p0 = new Plane(), p1 = new Plane(), p2 = new Plane(), p3 = new Plane(), p4 = new Plane(), p5 = new Plane()) {
     this.planes = [p0, p1, p2, p3, p4, p5];
   }
-  /**
-   * Sets the frustum planes by copying the given planes.
-   *
-   * @param {Plane} [p0] - The first plane that encloses the frustum.
-   * @param {Plane} [p1] - The second plane that encloses the frustum.
-   * @param {Plane} [p2] - The third plane that encloses the frustum.
-   * @param {Plane} [p3] - The fourth plane that encloses the frustum.
-   * @param {Plane} [p4] - The fifth plane that encloses the frustum.
-   * @param {Plane} [p5] - The sixth plane that encloses the frustum.
-   * @return {Frustum} A reference to this frustum.
-   */
   set(p0, p1, p2, p3, p4, p5) {
     const planes = this.planes;
     planes[0].copy(p0);
@@ -12919,12 +7294,6 @@ var Frustum = class {
     planes[5].copy(p5);
     return this;
   }
-  /**
-   * Copies the values of the given frustum to this instance.
-   *
-   * @param {Frustum} frustum - The frustum to copy.
-   * @return {Frustum} A reference to this frustum.
-   */
   copy(frustum) {
     const planes = this.planes;
     for (let i = 0; i < 6; i++) {
@@ -12932,14 +7301,6 @@ var Frustum = class {
     }
     return this;
   }
-  /**
-   * Sets the frustum planes from the given projection matrix.
-   *
-   * @param {Matrix4} m - The projection matrix.
-   * @param {(WebGLCoordinateSystem|WebGPUCoordinateSystem)} coordinateSystem - The coordinate system.
-   * @param {boolean} [reversedDepth=false] - Whether to use a reversed depth.
-   * @return {Frustum} A reference to this frustum.
-   */
   setFromProjectionMatrix(m, coordinateSystem = WebGLCoordinateSystem, reversedDepth = false) {
     const planes = this.planes;
     const me = m.elements;
@@ -12966,14 +7327,6 @@ var Frustum = class {
     }
     return this;
   }
-  /**
-   * Returns `true` if the 3D object's bounding sphere is intersecting this frustum.
-   *
-   * Note that the 3D object must have a geometry so that the bounding sphere can be calculated.
-   *
-   * @param {Object3D} object - The 3D object to test.
-   * @return {boolean} Whether the 3D object's bounding sphere is intersecting this frustum or not.
-   */
   intersectsObject(object) {
     if (object.boundingSphere !== void 0) {
       if (object.boundingSphere === null) object.computeBoundingSphere();
@@ -12985,12 +7338,6 @@ var Frustum = class {
     }
     return this.intersectsSphere(_sphere$3);
   }
-  /**
-   * Returns `true` if the given sprite is intersecting this frustum.
-   *
-   * @param {Sprite} sprite - The sprite to test.
-   * @return {boolean} Whether the sprite is intersecting this frustum or not.
-   */
   intersectsSprite(sprite) {
     _sphere$3.center.set(0, 0, 0);
     const offset = _defaultSpriteCenter.distanceTo(sprite.center);
@@ -12998,16 +7345,6 @@ var Frustum = class {
     _sphere$3.applyMatrix4(sprite.matrixWorld);
     return this.intersectsSphere(_sphere$3);
   }
-  /**
-   * Returns `true` if the given bounding sphere is intersecting this frustum.
-   *
-   * This is a fast, conservative test that favors performance over precision. It can
-   * report false positives for spheres that lie outside the frustum but are not separated
-   * by a single frustum plane. It never reports false negatives, so it is safe for culling.
-   *
-   * @param {Sphere} sphere - The bounding sphere to test.
-   * @return {boolean} Whether the bounding sphere is intersecting this frustum or not.
-   */
   intersectsSphere(sphere) {
     const planes = this.planes;
     const center = sphere.center;
@@ -13020,17 +7357,6 @@ var Frustum = class {
     }
     return true;
   }
-  /**
-   * Returns `true` if the given bounding box is intersecting this frustum.
-   *
-   * This is a fast, conservative test that favors performance over precision. It can
-   * report false positives for large boxes that lie outside the frustum but are not
-   * separated by a single frustum plane. It never reports false negatives, so it is
-   * safe for culling.
-   *
-   * @param {Box3} box - The bounding box to test.
-   * @return {boolean} Whether the bounding box is intersecting this frustum or not.
-   */
   intersectsBox(box) {
     const planes = this.planes;
     for (let i = 0; i < 6; i++) {
@@ -13044,12 +7370,6 @@ var Frustum = class {
     }
     return true;
   }
-  /**
-   * Returns `true` if the given point lies within the frustum.
-   *
-   * @param {Vector3} point - The point to test.
-   * @return {boolean} Whether the point lies within this frustum or not.
-   */
   containsPoint(point) {
     const planes = this.planes;
     for (let i = 0; i < 6; i++) {
@@ -13059,25 +7379,11 @@ var Frustum = class {
     }
     return true;
   }
-  /**
-   * Returns a new frustum with copied values from this instance.
-   *
-   * @return {Frustum} A clone of this instance.
-   */
   clone() {
     return new this.constructor().copy(this);
   }
 };
 var LineBasicMaterial = class extends Material {
-  /**
-   * Constructs a new line basic material.
-   *
-   * @param {Object} [parameters] - An object with one or more properties
-   * defining the material's appearance. Any property of the material
-   * (including any property from inherited materials) can be passed
-   * in here. Color values can be passed any type of value accepted
-   * by {@link Color#set}.
-   */
   constructor(parameters) {
     super();
     this.isLineBasicMaterial = true;
@@ -13101,20 +7407,14 @@ var LineBasicMaterial = class extends Material {
     return this;
   }
 };
-var _vStart = /* @__PURE__ */ new Vector3();
-var _vEnd = /* @__PURE__ */ new Vector3();
-var _inverseMatrix$1 = /* @__PURE__ */ new Matrix4();
-var _ray$1 = /* @__PURE__ */ new Ray();
-var _sphere$1 = /* @__PURE__ */ new Sphere();
-var _intersectPointOnRay = /* @__PURE__ */ new Vector3();
-var _intersectPointOnSegment = /* @__PURE__ */ new Vector3();
+var _vStart = new Vector3();
+var _vEnd = new Vector3();
+var _inverseMatrix$1 = new Matrix4();
+var _ray$1 = new Ray();
+var _sphere$1 = new Sphere();
+var _intersectPointOnRay = new Vector3();
+var _intersectPointOnSegment = new Vector3();
 var Line = class extends Object3D {
-  /**
-   * Constructs a new line.
-   *
-   * @param {BufferGeometry} [geometry] - The line geometry.
-   * @param {Material|Array<Material>} [material] - The line material.
-   */
   constructor(geometry = new BufferGeometry(), material = new LineBasicMaterial()) {
     super();
     this.isLine = true;
@@ -13131,13 +7431,6 @@ var Line = class extends Object3D {
     this.geometry = source.geometry;
     return this;
   }
-  /**
-   * Computes an array of distance values which are necessary for rendering dashed lines.
-   * For each vertex in the geometry, the method calculates the cumulative length from the
-   * current point to the very beginning of the line.
-   *
-   * @return {Line} A reference to this line.
-   */
   computeLineDistances() {
     const geometry = this.geometry;
     if (geometry.index === null) {
@@ -13155,21 +7448,9 @@ var Line = class extends Object3D {
     }
     return this;
   }
-  /**
-   * Returns `true` if this line intersects the given frustum.
-   *
-   * @param {Frustum|FrustumArray} frustum - The frustum to test.
-   * @return {boolean} Whether this line intersects the given frustum or not.
-   */
   intersectsFrustum(frustum) {
     return frustum.intersectsObject(this);
   }
-  /**
-   * Computes intersection points between a casted ray and this line.
-   *
-   * @param {Raycaster} raycaster - The raycaster.
-   * @param {Array<Object>} intersects - The target array that holds the intersection points.
-   */
   raycast(raycaster, intersects) {
     const geometry = this.geometry;
     const matrixWorld = this.matrixWorld;
@@ -13224,10 +7505,6 @@ var Line = class extends Object3D {
       }
     }
   }
-  /**
-   * Sets the values of {@link Line#morphTargetDictionary} and {@link Line#morphTargetInfluences}
-   * to make sure existing morph targets can influence this 3D object.
-   */
   updateMorphTargets() {
     const geometry = this.geometry;
     const morphAttributes = geometry.morphAttributes;
@@ -13255,27 +7532,11 @@ function checkIntersection(object, raycaster, ray, thresholdSq, a, b, i) {
   _intersectPointOnRay.applyMatrix4(object.matrixWorld);
   const distance = raycaster.ray.origin.distanceTo(_intersectPointOnRay);
   if (distance < raycaster.near || distance > raycaster.far) return;
-  return {
-    distance,
-    // What do we want? intersection point on the ray or on the segment??
-    // point: raycaster.ray.at( distance ),
-    point: _intersectPointOnSegment.clone().applyMatrix4(object.matrixWorld),
-    index: i,
-    face: null,
-    faceIndex: null,
-    barycoord: null,
-    object
-  };
+  return { distance, point: _intersectPointOnSegment.clone().applyMatrix4(object.matrixWorld), index: i, face: null, faceIndex: null, barycoord: null, object };
 }
-var _start = /* @__PURE__ */ new Vector3();
-var _end = /* @__PURE__ */ new Vector3();
+var _start = new Vector3();
+var _end = new Vector3();
 var LineSegments = class extends Line {
-  /**
-   * Constructs a new line segments.
-   *
-   * @param {BufferGeometry} [geometry] - The line geometry.
-   * @param {Material|Array<Material>} [material] - The line material.
-   */
   constructor(geometry, material) {
     super(geometry, material);
     this.isLineSegments = true;
@@ -13300,15 +7561,6 @@ var LineSegments = class extends Line {
   }
 };
 var PointsMaterial = class extends Material {
-  /**
-   * Constructs a new points material.
-   *
-   * @param {Object} [parameters] - An object with one or more properties
-   * defining the material's appearance. Any property of the material
-   * (including any property from inherited materials) can be passed
-   * in here. Color values can be passed any type of value accepted
-   * by {@link Color#set}.
-   */
   constructor(parameters) {
     super();
     this.isPointsMaterial = true;
@@ -13332,17 +7584,11 @@ var PointsMaterial = class extends Material {
     return this;
   }
 };
-var _inverseMatrix = /* @__PURE__ */ new Matrix4();
-var _ray = /* @__PURE__ */ new Ray();
-var _sphere = /* @__PURE__ */ new Sphere();
-var _position$3 = /* @__PURE__ */ new Vector3();
+var _inverseMatrix = new Matrix4();
+var _ray = new Ray();
+var _sphere = new Sphere();
+var _position$3 = new Vector3();
 var Points = class extends Object3D {
-  /**
-   * Constructs a new point cloud.
-   *
-   * @param {BufferGeometry} [geometry] - The points geometry.
-   * @param {Material|Array<Material>} [material] - The points material.
-   */
   constructor(geometry = new BufferGeometry(), material = new PointsMaterial()) {
     super();
     this.isPoints = true;
@@ -13359,21 +7605,9 @@ var Points = class extends Object3D {
     this.geometry = source.geometry;
     return this;
   }
-  /**
-   * Returns `true` if this point cloud intersects the given frustum.
-   *
-   * @param {Frustum|FrustumArray} frustum - The frustum to test.
-   * @return {boolean} Whether this point cloud intersects the given frustum or not.
-   */
   intersectsFrustum(frustum) {
     return frustum.intersectsObject(this);
   }
-  /**
-   * Computes intersection points between a casted ray and this point cloud.
-   *
-   * @param {Raycaster} raycaster - The raycaster.
-   * @param {Array<Object>} intersects - The target array that holds the intersection points.
-   */
   raycast(raycaster, intersects) {
     const geometry = this.geometry;
     const matrixWorld = this.matrixWorld;
@@ -13408,10 +7642,6 @@ var Points = class extends Object3D {
       }
     }
   }
-  /**
-   * Sets the values of {@link Points#morphTargetDictionary} and {@link Points#morphTargetInfluences}
-   * to make sure existing morph targets can influence this 3D object.
-   */
   updateMorphTargets() {
     const geometry = this.geometry;
     const morphAttributes = geometry.morphAttributes;
@@ -13438,43 +7668,15 @@ function testPoint(point, index, localThresholdSq, matrixWorld, raycaster, inter
     intersectPoint.applyMatrix4(matrixWorld);
     const distance = raycaster.ray.origin.distanceTo(intersectPoint);
     if (distance < raycaster.near || distance > raycaster.far) return;
-    intersects.push({
-      distance,
-      distanceToRay: Math.sqrt(rayPointDistanceSq),
-      point: intersectPoint,
-      index,
-      face: null,
-      faceIndex: null,
-      barycoord: null,
-      object
-    });
+    intersects.push({ distance, distanceToRay: Math.sqrt(rayPointDistanceSq), point: intersectPoint, index, face: null, faceIndex: null, barycoord: null, object });
   }
 }
 var CubeTexture = class extends Texture {
-  /**
-   * Constructs a new cube texture.
-   *
-   * @param {Array<Image>} [images=[]] - An array holding a image for each side of a cube.
-   * @param {number} [mapping=CubeReflectionMapping] - The texture mapping.
-   * @param {number} [wrapS=ClampToEdgeWrapping] - The wrapS value.
-   * @param {number} [wrapT=ClampToEdgeWrapping] - The wrapT value.
-   * @param {number} [magFilter=LinearFilter] - The mag filter value.
-   * @param {number} [minFilter=LinearMipmapLinearFilter] - The min filter value.
-   * @param {number} [format=RGBAFormat] - The texture format.
-   * @param {number} [type=UnsignedByteType] - The texture type.
-   * @param {number} [anisotropy=Texture.DEFAULT_ANISOTROPY] - The anisotropy value.
-   * @param {string} [colorSpace=NoColorSpace] - The color space value.
-   */
   constructor(images = [], mapping = CubeReflectionMapping, wrapS, wrapT, magFilter, minFilter, format, type, anisotropy, colorSpace) {
     super(images, mapping, wrapS, wrapT, magFilter, minFilter, format, type, anisotropy, colorSpace);
     this.isCubeTexture = true;
     this.flipY = false;
   }
-  /**
-   * Alias for {@link CubeTexture#image}.
-   *
-   * @type {Array<Image>}
-   */
   get images() {
     return this.image;
   }
@@ -13483,19 +7685,6 @@ var CubeTexture = class extends Texture {
   }
 };
 var CanvasTexture = class extends Texture {
-  /**
-   * Constructs a new texture.
-   *
-   * @param {HTMLCanvasElement} [canvas] - The HTML canvas element.
-   * @param {number} [mapping=Texture.DEFAULT_MAPPING] - The texture mapping.
-   * @param {number} [wrapS=ClampToEdgeWrapping] - The wrapS value.
-   * @param {number} [wrapT=ClampToEdgeWrapping] - The wrapT value.
-   * @param {number} [magFilter=LinearFilter] - The mag filter value.
-   * @param {number} [minFilter=LinearMipmapLinearFilter] - The min filter value.
-   * @param {number} [format=RGBAFormat] - The texture format.
-   * @param {number} [type=UnsignedByteType] - The texture type.
-   * @param {number} [anisotropy=Texture.DEFAULT_ANISOTROPY] - The anisotropy value.
-   */
   constructor(canvas, mapping, wrapS, wrapT, magFilter, minFilter, format, type, anisotropy) {
     super(canvas, mapping, wrapS, wrapT, magFilter, minFilter, format, type, anisotropy);
     this.isCanvasTexture = true;
@@ -13503,21 +7692,6 @@ var CanvasTexture = class extends Texture {
   }
 };
 var DepthTexture = class extends Texture {
-  /**
-   * Constructs a new depth texture.
-   *
-   * @param {number} width - The width of the texture.
-   * @param {number} height - The height of the texture.
-   * @param {number} [type=UnsignedIntType] - The texture type.
-   * @param {number} [mapping=Texture.DEFAULT_MAPPING] - The texture mapping.
-   * @param {number} [wrapS=ClampToEdgeWrapping] - The wrapS value.
-   * @param {number} [wrapT=ClampToEdgeWrapping] - The wrapT value.
-   * @param {number} [magFilter=LinearFilter] - The mag filter value.
-   * @param {number} [minFilter=LinearFilter] - The min filter value.
-   * @param {number} [anisotropy=Texture.DEFAULT_ANISOTROPY] - The anisotropy value.
-   * @param {number} [format=DepthFormat] - The texture format.
-   * @param {number} [depth=1] - The depth of the texture.
-   */
   constructor(width, height, type = UnsignedIntType, mapping, wrapS, wrapT, magFilter = NearestFilter, minFilter = NearestFilter, anisotropy, format = DepthFormat, depth = 1) {
     if (format !== DepthFormat && format !== DepthStencilFormat) {
       throw new Error("THREE.DepthTexture: format must be either THREE.DepthFormat or THREE.DepthStencilFormat");
@@ -13542,19 +7716,6 @@ var DepthTexture = class extends Texture {
   }
 };
 var CubeDepthTexture = class extends DepthTexture {
-  /**
-   * Constructs a new cube depth texture.
-   *
-   * @param {number} size - The size (width and height) of each cube face.
-   * @param {number} [type=UnsignedIntType] - The texture type.
-   * @param {number} [mapping=CubeReflectionMapping] - The texture mapping.
-   * @param {number} [wrapS=ClampToEdgeWrapping] - The wrapS value.
-   * @param {number} [wrapT=ClampToEdgeWrapping] - The wrapT value.
-   * @param {number} [magFilter=NearestFilter] - The mag filter value.
-   * @param {number} [minFilter=NearestFilter] - The min filter value.
-   * @param {number} [anisotropy=Texture.DEFAULT_ANISOTROPY] - The anisotropy value.
-   * @param {number} [format=DepthFormat] - The texture format.
-   */
   constructor(size, type = UnsignedIntType, mapping = CubeReflectionMapping, wrapS, wrapT, magFilter = NearestFilter, minFilter = NearestFilter, anisotropy, format = DepthFormat) {
     const image = { width: size, height: size, depth: 1 };
     const images = [image, image, image, image, image, image];
@@ -13563,11 +7724,6 @@ var CubeDepthTexture = class extends DepthTexture {
     this.isCubeDepthTexture = true;
     this.isCubeTexture = true;
   }
-  /**
-   * Alias for {@link CubeDepthTexture#image}.
-   *
-   * @type {Array<Image>}
-   */
   get images() {
     return this.image;
   }
@@ -13576,11 +7732,6 @@ var CubeDepthTexture = class extends DepthTexture {
   }
 };
 var ExternalTexture = class extends Texture {
-  /**
-   * Creates a new raw texture.
-   *
-   * @param {?(WebGLTexture|GPUTexture)} [sourceTexture=null] - The external texture.
-   */
   constructor(sourceTexture = null) {
     super();
     this.sourceTexture = sourceTexture;
@@ -13593,27 +7744,10 @@ var ExternalTexture = class extends Texture {
   }
 };
 var BoxGeometry = class _BoxGeometry extends BufferGeometry {
-  /**
-   * Constructs a new box geometry.
-   *
-   * @param {number} [width=1] - The width. That is, the length of the edges parallel to the X axis.
-   * @param {number} [height=1] - The height. That is, the length of the edges parallel to the Y axis.
-   * @param {number} [depth=1] - The depth. That is, the length of the edges parallel to the Z axis.
-   * @param {number} [widthSegments=1] - Number of segmented rectangular faces along the width of the sides.
-   * @param {number} [heightSegments=1] - Number of segmented rectangular faces along the height of the sides.
-   * @param {number} [depthSegments=1] - Number of segmented rectangular faces along the depth of the sides.
-   */
   constructor(width = 1, height = 1, depth = 1, widthSegments = 1, heightSegments = 1, depthSegments = 1) {
     super();
     this.type = "BoxGeometry";
-    this.parameters = {
-      width,
-      height,
-      depth,
-      widthSegments,
-      heightSegments,
-      depthSegments
-    };
+    this.parameters = { width, height, depth, widthSegments, heightSegments, depthSegments };
     const scope = this;
     widthSegments = Math.floor(widthSegments);
     heightSegments = Math.floor(heightSegments);
@@ -13683,44 +7817,15 @@ var BoxGeometry = class _BoxGeometry extends BufferGeometry {
     this.parameters = Object.assign({}, source.parameters);
     return this;
   }
-  /**
-   * Factory method for creating an instance of this class from the given
-   * JSON object.
-   *
-   * @param {Object} data - A JSON object representing the serialized geometry.
-   * @return {BoxGeometry} A new instance.
-   */
   static fromJSON(data) {
     return new _BoxGeometry(data.width, data.height, data.depth, data.widthSegments, data.heightSegments, data.depthSegments);
   }
 };
 var CylinderGeometry = class _CylinderGeometry extends BufferGeometry {
-  /**
-   * Constructs a new cylinder geometry.
-   *
-   * @param {number} [radiusTop=1] - Radius of the cylinder at the top.
-   * @param {number} [radiusBottom=1] - Radius of the cylinder at the bottom.
-   * @param {number} [height=1] - Height of the cylinder.
-   * @param {number} [radialSegments=32] - Number of segmented faces around the circumference of the cylinder.
-   * @param {number} [heightSegments=1] - Number of rows of faces along the height of the cylinder.
-   * @param {boolean} [openEnded=false] - Whether the base of the cylinder is open or capped.
-   * @param {number} [thetaStart=0] - Start angle for first segment, in radians.
-   * @param {number} [thetaLength=Math.PI*2] - The central angle, often called theta, of the circular sector, in radians.
-   * The default value results in a complete cylinder.
-   */
   constructor(radiusTop = 1, radiusBottom = 1, height = 1, radialSegments = 32, heightSegments = 1, openEnded = false, thetaStart = 0, thetaLength = Math.PI * 2) {
     super();
     this.type = "CylinderGeometry";
-    this.parameters = {
-      radiusTop,
-      radiusBottom,
-      height,
-      radialSegments,
-      heightSegments,
-      openEnded,
-      thetaStart,
-      thetaLength
-    };
+    this.parameters = { radiusTop, radiusBottom, height, radialSegments, heightSegments, openEnded, thetaStart, thetaLength };
     const scope = this;
     radialSegments = Math.floor(radialSegments);
     heightSegments = Math.floor(heightSegments);
@@ -13833,35 +7938,15 @@ var CylinderGeometry = class _CylinderGeometry extends BufferGeometry {
     this.parameters = Object.assign({}, source.parameters);
     return this;
   }
-  /**
-   * Factory method for creating an instance of this class from the given
-   * JSON object.
-   *
-   * @param {Object} data - A JSON object representing the serialized geometry.
-   * @return {CylinderGeometry} A new instance.
-   */
   static fromJSON(data) {
     return new _CylinderGeometry(data.radiusTop, data.radiusBottom, data.height, data.radialSegments, data.heightSegments, data.openEnded, data.thetaStart, data.thetaLength);
   }
 };
 var PlaneGeometry = class _PlaneGeometry extends BufferGeometry {
-  /**
-   * Constructs a new plane geometry.
-   *
-   * @param {number} [width=1] - The width along the X axis.
-   * @param {number} [height=1] - The height along the Y axis
-   * @param {number} [widthSegments=1] - The number of segments along the X axis.
-   * @param {number} [heightSegments=1] - The number of segments along the Y axis.
-   */
   constructor(width = 1, height = 1, widthSegments = 1, heightSegments = 1) {
     super();
     this.type = "PlaneGeometry";
-    this.parameters = {
-      width,
-      height,
-      widthSegments,
-      heightSegments
-    };
+    this.parameters = { width, height, widthSegments, heightSegments };
     const width_half = width / 2;
     const height_half = height / 2;
     const gridX = Math.floor(widthSegments);
@@ -13904,41 +7989,15 @@ var PlaneGeometry = class _PlaneGeometry extends BufferGeometry {
     this.parameters = Object.assign({}, source.parameters);
     return this;
   }
-  /**
-   * Factory method for creating an instance of this class from the given
-   * JSON object.
-   *
-   * @param {Object} data - A JSON object representing the serialized geometry.
-   * @return {PlaneGeometry} A new instance.
-   */
   static fromJSON(data) {
     return new _PlaneGeometry(data.width, data.height, data.widthSegments, data.heightSegments);
   }
 };
 var SphereGeometry = class _SphereGeometry extends BufferGeometry {
-  /**
-   * Constructs a new sphere geometry.
-   *
-   * @param {number} [radius=1] - The sphere radius.
-   * @param {number} [widthSegments=32] - The number of horizontal segments. Minimum value is `3`.
-   * @param {number} [heightSegments=16] - The number of vertical segments. Minimum value is `2`.
-   * @param {number} [phiStart=0] - The horizontal starting angle in radians.
-   * @param {number} [phiLength=Math.PI*2] - The horizontal sweep angle size.
-   * @param {number} [thetaStart=0] - The vertical starting angle in radians.
-   * @param {number} [thetaLength=Math.PI] - The vertical sweep angle size.
-   */
   constructor(radius = 1, widthSegments = 32, heightSegments = 16, phiStart = 0, phiLength = Math.PI * 2, thetaStart = 0, thetaLength = Math.PI) {
     super();
     this.type = "SphereGeometry";
-    this.parameters = {
-      radius,
-      widthSegments,
-      heightSegments,
-      phiStart,
-      phiLength,
-      thetaStart,
-      thetaLength
-    };
+    this.parameters = { radius, widthSegments, heightSegments, phiStart, phiLength, thetaStart, thetaLength };
     widthSegments = Math.max(3, Math.floor(widthSegments));
     heightSegments = Math.max(2, Math.floor(heightSegments));
     const thetaEnd = Math.min(thetaStart + thetaLength, Math.PI);
@@ -13996,41 +8055,15 @@ var SphereGeometry = class _SphereGeometry extends BufferGeometry {
     this.parameters = Object.assign({}, source.parameters);
     return this;
   }
-  /**
-   * Factory method for creating an instance of this class from the given
-   * JSON object.
-   *
-   * @param {Object} data - A JSON object representing the serialized geometry.
-   * @return {SphereGeometry} A new instance.
-   */
   static fromJSON(data) {
     return new _SphereGeometry(data.radius, data.widthSegments, data.heightSegments, data.phiStart, data.phiLength, data.thetaStart, data.thetaLength);
   }
 };
 var TorusGeometry = class _TorusGeometry extends BufferGeometry {
-  /**
-   * Constructs a new torus geometry.
-   *
-   * @param {number} [radius=1] - Radius of the torus, from the center of the torus to the center of the tube.
-   * @param {number} [tube=0.4] - Radius of the tube. Must be smaller than `radius`.
-   * @param {number} [radialSegments=12] - The number of radial segments.
-   * @param {number} [tubularSegments=48] - The number of tubular segments.
-   * @param {number} [arc=Math.PI*2] - Central angle in radians.
-   * @param {number} [thetaStart=0] - Start of the tubular sweep in radians.
-   * @param {number} [thetaLength=Math.PI*2] - Length of the tubular sweep in radians.
-   */
   constructor(radius = 1, tube = 0.4, radialSegments = 12, tubularSegments = 48, arc = Math.PI * 2, thetaStart = 0, thetaLength = Math.PI * 2) {
     super();
     this.type = "TorusGeometry";
-    this.parameters = {
-      radius,
-      tube,
-      radialSegments,
-      tubularSegments,
-      arc,
-      thetaStart,
-      thetaLength
-    };
+    this.parameters = { radius, tube, radialSegments, tubularSegments, arc, thetaStart, thetaLength };
     radialSegments = Math.floor(radialSegments);
     tubularSegments = Math.floor(tubularSegments);
     const indices = [];
@@ -14076,27 +8109,11 @@ var TorusGeometry = class _TorusGeometry extends BufferGeometry {
     this.parameters = Object.assign({}, source.parameters);
     return this;
   }
-  /**
-   * Factory method for creating an instance of this class from the given
-   * JSON object.
-   *
-   * @param {Object} data - A JSON object representing the serialized geometry.
-   * @return {TorusGeometry} A new instance.
-   */
   static fromJSON(data) {
     return new _TorusGeometry(data.radius, data.tube, data.radialSegments, data.tubularSegments, data.arc, data.thetaStart, data.thetaLength);
   }
 };
 var ShadowMaterial = class extends Material {
-  /**
-   * Constructs a new shadow material.
-   *
-   * @param {Object} [parameters] - An object with one or more properties
-   * defining the material's appearance. Any property of the material
-   * (including any property from inherited materials) can be passed
-   * in here. Color values can be passed any type of value accepted
-   * by {@link Color#set}.
-   */
   constructor(parameters) {
     super();
     this.isShadowMaterial = true;
@@ -14177,15 +8194,6 @@ var UniformsUtils = { clone: cloneUniforms, merge: mergeUniforms };
 var default_vertex = "void main() {\n	gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );\n}";
 var default_fragment = "void main() {\n	gl_FragColor = vec4( 1.0, 0.0, 0.0, 1.0 );\n}";
 var ShaderMaterial = class extends Material {
-  /**
-   * Constructs a new shader material.
-   *
-   * @param {Object} [parameters] - An object with one or more properties
-   * defining the material's appearance. Any property of the material
-   * (including any property from inherited materials) can be passed
-   * in here. Color values can be passed any type of value accepted
-   * by {@link Color#set}.
-   */
   constructor(parameters) {
     super();
     this.isShaderMaterial = true;
@@ -14202,17 +8210,8 @@ var ShaderMaterial = class extends Material {
     this.lights = false;
     this.clipping = false;
     this.forceSinglePass = true;
-    this.extensions = {
-      clipCullDistance: false,
-      // set to use vertex shader clipping
-      multiDraw: false
-      // set to use vertex shader multi_draw / enable gl_DrawID
-    };
-    this.defaultAttributeValues = {
-      "color": [1, 1, 1],
-      "uv": [0, 0],
-      "uv1": [0, 0]
-    };
+    this.extensions = { clipCullDistance: false, multiDraw: false };
+    this.defaultAttributeValues = { "color": [1, 1, 1], "uv": [0, 0], "uv1": [0, 0] };
     this.index0AttributeName = void 0;
     this.uniformsNeedUpdate = false;
     this.glslVersion = null;
@@ -14247,44 +8246,21 @@ var ShaderMaterial = class extends Material {
       const uniform = this.uniforms[name];
       const value = uniform.value;
       if (value && value.isTexture) {
-        data.uniforms[name] = {
-          type: "t",
-          value: value.toJSON(meta).uuid
-        };
+        data.uniforms[name] = { type: "t", value: value.toJSON(meta).uuid };
       } else if (value && value.isColor) {
-        data.uniforms[name] = {
-          type: "c",
-          value: value.getHex()
-        };
+        data.uniforms[name] = { type: "c", value: value.getHex() };
       } else if (value && value.isVector2) {
-        data.uniforms[name] = {
-          type: "v2",
-          value: value.toArray()
-        };
+        data.uniforms[name] = { type: "v2", value: value.toArray() };
       } else if (value && value.isVector3) {
-        data.uniforms[name] = {
-          type: "v3",
-          value: value.toArray()
-        };
+        data.uniforms[name] = { type: "v3", value: value.toArray() };
       } else if (value && value.isVector4) {
-        data.uniforms[name] = {
-          type: "v4",
-          value: value.toArray()
-        };
+        data.uniforms[name] = { type: "v4", value: value.toArray() };
       } else if (value && value.isMatrix3) {
-        data.uniforms[name] = {
-          type: "m3",
-          value: value.toArray()
-        };
+        data.uniforms[name] = { type: "m3", value: value.toArray() };
       } else if (value && value.isMatrix4) {
-        data.uniforms[name] = {
-          type: "m4",
-          value: value.toArray()
-        };
+        data.uniforms[name] = { type: "m4", value: value.toArray() };
       } else {
-        data.uniforms[name] = {
-          value
-        };
+        data.uniforms[name] = { value };
       }
     }
     if (Object.keys(this.defines).length > 0) data.defines = this.defines;
@@ -14299,13 +8275,6 @@ var ShaderMaterial = class extends Material {
     if (Object.keys(extensions).length > 0) data.extensions = extensions;
     return data;
   }
-  /**
-   * Deserializes the material from the given JSON.
-   *
-   * @param {Object} json - The JSON holding the serialized material.
-   * @param {Object<string,Texture>} textures - A dictionary holding textures referenced by the material.
-   * @return {ShaderMaterial} A reference to this material.
-   */
   fromJSON(json, textures) {
     super.fromJSON(json, textures);
     if (json.uniforms !== void 0) {
@@ -14354,15 +8323,6 @@ var ShaderMaterial = class extends Material {
   }
 };
 var RawShaderMaterial = class extends ShaderMaterial {
-  /**
-   * Constructs a new raw shader material.
-   *
-   * @param {Object} [parameters] - An object with one or more properties
-   * defining the material's appearance. Any property of the material
-   * (including any property from inherited materials) can be passed
-   * in here. Color values can be passed any type of value accepted
-   * by {@link Color#set}.
-   */
   constructor(parameters) {
     super(parameters);
     this.isRawShaderMaterial = true;
@@ -14370,15 +8330,6 @@ var RawShaderMaterial = class extends ShaderMaterial {
   }
 };
 var MeshStandardMaterial = class extends Material {
-  /**
-   * Constructs a new mesh standard material.
-   *
-   * @param {Object} [parameters] - An object with one or more properties
-   * defining the material's appearance. Any property of the material
-   * (including any property from inherited materials) can be passed
-   * in here. Color values can be passed any type of value accepted
-   * by {@link Color#set}.
-   */
   constructor(parameters) {
     super();
     this.isMeshStandardMaterial = true;
@@ -14455,15 +8406,6 @@ var MeshStandardMaterial = class extends Material {
   }
 };
 var MeshPhongMaterial = class extends Material {
-  /**
-   * Constructs a new mesh phong material.
-   *
-   * @param {Object} [parameters] - An object with one or more properties
-   * defining the material's appearance. Any property of the material
-   * (including any property from inherited materials) can be passed
-   * in here. Color values can be passed any type of value accepted
-   * by {@link Color#set}.
-   */
   constructor(parameters) {
     super();
     this.isMeshPhongMaterial = true;
@@ -14542,15 +8484,6 @@ var MeshPhongMaterial = class extends Material {
   }
 };
 var MeshLambertMaterial = class extends Material {
-  /**
-   * Constructs a new mesh lambert material.
-   *
-   * @param {Object} [parameters] - An object with one or more properties
-   * defining the material's appearance. Any property of the material
-   * (including any property from inherited materials) can be passed
-   * in here. Color values can be passed any type of value accepted
-   * by {@link Color#set}.
-   */
   constructor(parameters) {
     super();
     this.isMeshLambertMaterial = true;
@@ -14625,15 +8558,6 @@ var MeshLambertMaterial = class extends Material {
   }
 };
 var MeshDepthMaterial = class extends Material {
-  /**
-   * Constructs a new mesh depth material.
-   *
-   * @param {Object} [parameters] - An object with one or more properties
-   * defining the material's appearance. Any property of the material
-   * (including any property from inherited materials) can be passed
-   * in here. Color values can be passed any type of value accepted
-   * by {@link Color#set}.
-   */
   constructor(parameters) {
     super();
     this.isMeshDepthMaterial = true;
@@ -14662,15 +8586,6 @@ var MeshDepthMaterial = class extends Material {
   }
 };
 var MeshDistanceMaterial = class extends Material {
-  /**
-   * Constructs a new mesh distance material.
-   *
-   * @param {Object} [parameters] - An object with one or more properties
-   * defining the material's appearance. Any property of the material
-   * (including any property from inherited materials) can be passed
-   * in here. Color values can be passed any type of value accepted
-   * by {@link Color#set}.
-   */
   constructor(parameters) {
     super();
     this.isMeshDistanceMaterial = true;
@@ -14703,14 +8618,6 @@ function hasTangents(settings) {
   return settings !== void 0 && settings.inTangents !== void 0 && settings.outTangents !== void 0;
 }
 var Interpolant = class {
-  /**
-   * Constructs a new interpolant.
-   *
-   * @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
-   * @param {TypedArray} sampleValues - The sample values.
-   * @param {number} sampleSize - The sample size
-   * @param {TypedArray} [resultBuffer] - The result buffer.
-   */
   constructor(parameterPositions, sampleValues, sampleSize, resultBuffer) {
     this.parameterPositions = parameterPositions;
     this._cachedIndex = 0;
@@ -14720,12 +8627,6 @@ var Interpolant = class {
     this.settings = null;
     this.DefaultSettings_ = {};
   }
-  /**
-   * Evaluate the interpolant at position `t`.
-   *
-   * @param {number} t - The interpolation factor.
-   * @return {TypedArray} The result buffer.
-   */
   evaluate(t) {
     const pp = this.parameterPositions;
     let i1 = this._cachedIndex, t1 = pp[i1], t0 = pp[i1 - 1];
@@ -14800,20 +8701,9 @@ var Interpolant = class {
     }
     return this.interpolate_(i1, t0, t, t1);
   }
-  /**
-   * Returns the interpolation settings.
-   *
-   * @return {Object} The interpolation settings.
-   */
   getSettings_() {
     return this.settings || this.DefaultSettings_;
   }
-  /**
-   * Copies a sample value to the result buffer.
-   *
-   * @param {number} index - An index into the sample value buffer.
-   * @return {TypedArray} The result buffer.
-   */
   copySampleValue_(index) {
     const result = this.resultBuffer, values = this.sampleValues, stride = this.valueSize, offset = index * stride;
     for (let i = 0; i !== stride; ++i) {
@@ -14821,48 +8711,20 @@ var Interpolant = class {
     }
     return result;
   }
-  /**
-   * Copies a sample value to the result buffer.
-   *
-   * @abstract
-   * @param {number} i1 - An index into the sample value buffer.
-   * @param {number} t0 - The previous interpolation factor.
-   * @param {number} t - The current interpolation factor.
-   * @param {number} t1 - The next interpolation factor.
-   * @return {TypedArray} The result buffer.
-   */
   interpolate_() {
     throw new Error("THREE.Interpolant: Call to abstract method.");
   }
-  /**
-   * Optional method that is executed when the interval has changed.
-   *
-   * @param {number} i1 - An index into the sample value buffer.
-   * @param {number} t0 - The previous interpolation factor.
-   * @param {number} t - The current interpolation factor.
-   */
   intervalChanged_() {
   }
 };
 var CubicInterpolant = class extends Interpolant {
-  /**
-   * Constructs a new cubic interpolant.
-   *
-   * @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
-   * @param {TypedArray} sampleValues - The sample values.
-   * @param {number} sampleSize - The sample size
-   * @param {TypedArray} [resultBuffer] - The result buffer.
-   */
   constructor(parameterPositions, sampleValues, sampleSize, resultBuffer) {
     super(parameterPositions, sampleValues, sampleSize, resultBuffer);
     this._weightPrev = -0;
     this._offsetPrev = -0;
     this._weightNext = -0;
     this._offsetNext = -0;
-    this.DefaultSettings_ = {
-      endingStart: ZeroCurvatureEnding,
-      endingEnd: ZeroCurvatureEnding
-    };
+    this.DefaultSettings_ = { endingStart: ZeroCurvatureEnding, endingEnd: ZeroCurvatureEnding };
   }
   intervalChanged_(i1, t0, t1) {
     const pp = this.parameterPositions;
@@ -14916,14 +8778,6 @@ var CubicInterpolant = class extends Interpolant {
   }
 };
 var LinearInterpolant = class extends Interpolant {
-  /**
-   * Constructs a new linear interpolant.
-   *
-   * @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
-   * @param {TypedArray} sampleValues - The sample values.
-   * @param {number} sampleSize - The sample size
-   * @param {TypedArray} [resultBuffer] - The result buffer.
-   */
   constructor(parameterPositions, sampleValues, sampleSize, resultBuffer) {
     super(parameterPositions, sampleValues, sampleSize, resultBuffer);
   }
@@ -14936,14 +8790,6 @@ var LinearInterpolant = class extends Interpolant {
   }
 };
 var DiscreteInterpolant = class extends Interpolant {
-  /**
-   * Constructs a new discrete interpolant.
-   *
-   * @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
-   * @param {TypedArray} sampleValues - The sample values.
-   * @param {number} sampleSize - The sample size
-   * @param {TypedArray} [resultBuffer] - The result buffer.
-   */
   constructor(parameterPositions, sampleValues, sampleSize, resultBuffer) {
     super(parameterPositions, sampleValues, sampleSize, resultBuffer);
   }
@@ -15005,14 +8851,6 @@ function solveBezierParameter(x, x0, x1, x2, x3) {
   return s;
 }
 var KeyframeTrack = class {
-  /**
-   * Constructs a new keyframe track.
-   *
-   * @param {string} name - The keyframe track's name.
-   * @param {Array<number>} times - A list of keyframe times.
-   * @param {Array<number|string|boolean>} values - A list of keyframe values.
-   * @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth|InterpolateBezier)} [interpolation] - The interpolation type.
-   */
   constructor(name, times, values, interpolation) {
     if (name === void 0) throw new Error("THREE.KeyframeTrack: track name is undefined");
     if (times === void 0 || times.length === 0) throw new Error("THREE.KeyframeTrack: no keyframes in track named " + name);
@@ -15021,80 +8859,33 @@ var KeyframeTrack = class {
     this.values = convertArray(values, this.ValueBufferType);
     this.setInterpolation(interpolation || this.DefaultInterpolation);
   }
-  /**
-   * Converts the keyframe track to JSON.
-   *
-   * @static
-   * @param {KeyframeTrack} track - The keyframe track to serialize.
-   * @return {Object} The serialized keyframe track as JSON.
-   */
   static toJSON(track) {
     const trackType = track.constructor;
     let json;
     if (trackType.toJSON !== this.toJSON) {
       json = trackType.toJSON(track);
     } else {
-      json = {
-        "name": track.name,
-        "times": convertArray(track.times, Array),
-        "values": convertArray(track.values, Array)
-      };
+      json = { "name": track.name, "times": convertArray(track.times, Array), "values": convertArray(track.values, Array) };
       const interpolation = track.getInterpolation();
       if (interpolation !== track.DefaultInterpolation) {
         json.interpolation = interpolation;
       }
       if (hasTangents(track.settings)) {
-        json.settings = {
-          inTangents: convertArray(track.settings.inTangents, Array),
-          outTangents: convertArray(track.settings.outTangents, Array)
-        };
+        json.settings = { inTangents: convertArray(track.settings.inTangents, Array), outTangents: convertArray(track.settings.outTangents, Array) };
       }
     }
     json.type = track.ValueTypeName;
     return json;
   }
-  /**
-   * Factory method for creating a new discrete interpolant.
-   *
-   * @static
-   * @param {TypedArray} [result] - The result buffer.
-   * @return {DiscreteInterpolant} The new interpolant.
-   */
   InterpolantFactoryMethodDiscrete(result) {
     return new DiscreteInterpolant(this.times, this.values, this.getValueSize(), result);
   }
-  /**
-   * Factory method for creating a new linear interpolant.
-   *
-   * @static
-   * @param {TypedArray} [result] - The result buffer.
-   * @return {LinearInterpolant} The new interpolant.
-   */
   InterpolantFactoryMethodLinear(result) {
     return new LinearInterpolant(this.times, this.values, this.getValueSize(), result);
   }
-  /**
-   * Factory method for creating a new smooth interpolant.
-   *
-   * @static
-   * @param {TypedArray} [result] - The result buffer.
-   * @return {CubicInterpolant} The new interpolant.
-   */
   InterpolantFactoryMethodSmooth(result) {
     return new CubicInterpolant(this.times, this.values, this.getValueSize(), result);
   }
-  /**
-   * Factory method for creating a new Bezier interpolant.
-   *
-   * The Bezier interpolant requires tangent data to be set via the `settings` property
-   * on the track before creating the interpolant. The settings should contain:
-   * - `inTangents`: Float32Array with [time, value] pairs per keyframe per component
-   * - `outTangents`: Float32Array with [time, value] pairs per keyframe per component
-   *
-   * @static
-   * @param {TypedArray} [result] - The result buffer.
-   * @return {BezierInterpolant} The new interpolant.
-   */
   InterpolantFactoryMethodBezier(result) {
     const interpolant = new BezierInterpolant(this.times, this.values, this.getValueSize(), result);
     if (this.settings) {
@@ -15103,12 +8894,6 @@ var KeyframeTrack = class {
     }
     return interpolant;
   }
-  /**
-   * Defines the interpolation factor method for this keyframe track.
-   *
-   * @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth|InterpolateBezier)} interpolation - The interpolation type.
-   * @return {KeyframeTrack} A reference to this keyframe track.
-   */
   setInterpolation(interpolation) {
     let factoryMethod;
     switch (interpolation) {
@@ -15140,11 +8925,6 @@ var KeyframeTrack = class {
     this.createInterpolant = factoryMethod;
     return this;
   }
-  /**
-   * Returns the current interpolation type.
-   *
-   * @return {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth|InterpolateBezier)} The interpolation type.
-   */
   getInterpolation() {
     switch (this.createInterpolant) {
       case this.InterpolantFactoryMethodDiscrete:
@@ -15157,20 +8937,9 @@ var KeyframeTrack = class {
         return InterpolateBezier;
     }
   }
-  /**
-   * Returns the value size.
-   *
-   * @return {number} The value size.
-   */
   getValueSize() {
     return this.values.length / this.times.length;
   }
-  /**
-   * Moves all keyframes either forward or backward in time.
-   *
-   * @param {number} timeOffset - The offset to move the time values.
-   * @return {KeyframeTrack} A reference to this keyframe track.
-   */
   shift(timeOffset) {
     if (timeOffset !== 0) {
       const times = this.times;
@@ -15180,12 +8949,6 @@ var KeyframeTrack = class {
     }
     return this;
   }
-  /**
-   * Scale all keyframe times by a factor (useful for frame - seconds conversions).
-   *
-   * @param {number} timeScale - The time scale.
-   * @return {KeyframeTrack} A reference to this keyframe track.
-   */
   scale(timeScale) {
     if (timeScale !== 1) {
       const times = this.times;
@@ -15199,16 +8962,6 @@ var KeyframeTrack = class {
     }
     return this;
   }
-  /**
-   * Removes keyframes before and after animation without changing any values within the defined time range.
-   *
-   * Note: The method does not shift around keys to the start of the track time, because for interpolated
-   * keys this will change their values
-   *
-   * @param {number} startTime - The start time.
-   * @param {number} endTime - The end time.
-   * @return {KeyframeTrack} A reference to this keyframe track.
-   */
   trim(startTime, endTime) {
     const times = this.times, nKeys = times.length;
     let from = 0, to = nKeys - 1;
@@ -15230,12 +8983,6 @@ var KeyframeTrack = class {
     }
     return this;
   }
-  /**
-   * Performs minimal validation on the keyframe track. Returns `true` if the values
-   * are valid.
-   *
-   * @return {boolean} Whether the keyframes are valid or not.
-   */
   validate() {
     let valid = true;
     const valueSize = this.getValueSize();
@@ -15277,12 +9024,6 @@ var KeyframeTrack = class {
     }
     return valid;
   }
-  /**
-   * Optimizes this keyframe track by removing equivalent sequential keys (which are
-   * common in morph target sequences).
-   *
-   * @return {KeyframeTrack} A reference to this keyframe track.
-   */
   optimize() {
     const times = this.times.slice(), values = this.values.slice(), stride = this.getValueSize(), smoothInterpolation = this.getInterpolation() === InterpolateSmooth, lastIndex = times.length - 1;
     let writeIndex = 1;
@@ -15331,11 +9072,6 @@ var KeyframeTrack = class {
     }
     return this;
   }
-  /**
-   * Returns a new keyframe track with copied values from this instance.
-   *
-   * @return {KeyframeTrack} A clone of this instance.
-   */
   clone() {
     const times = this.times.slice();
     const values = this.values.slice();
@@ -15343,10 +9079,7 @@ var KeyframeTrack = class {
     const track = new TypedKeyframeTrack(this.name, times, values);
     track.createInterpolant = this.createInterpolant;
     if (hasTangents(this.settings)) {
-      track.settings = {
-        inTangents: this.settings.inTangents.slice(),
-        outTangents: this.settings.outTangents.slice()
-      };
+      track.settings = { inTangents: this.settings.inTangents.slice(), outTangents: this.settings.outTangents.slice() };
     }
     return track;
   }
@@ -15361,16 +9094,6 @@ KeyframeTrack.prototype.TimeBufferType = Float32Array;
 KeyframeTrack.prototype.ValueBufferType = Float32Array;
 KeyframeTrack.prototype.DefaultInterpolation = InterpolateLinear;
 var BooleanKeyframeTrack = class extends KeyframeTrack {
-  /**
-   * Constructs a new boolean keyframe track.
-   *
-   * This keyframe track type has no `interpolation` parameter because the
-   * interpolation is always discrete.
-   *
-   * @param {string} name - The keyframe track's name.
-   * @param {Array<number>} times - A list of keyframe times.
-   * @param {Array<boolean>} values - A list of keyframe values.
-   */
   constructor(name, times, values) {
     super(name, times, values);
   }
@@ -15381,42 +9104,18 @@ BooleanKeyframeTrack.prototype.DefaultInterpolation = InterpolateDiscrete;
 BooleanKeyframeTrack.prototype.InterpolantFactoryMethodLinear = void 0;
 BooleanKeyframeTrack.prototype.InterpolantFactoryMethodSmooth = void 0;
 var ColorKeyframeTrack = class extends KeyframeTrack {
-  /**
-   * Constructs a new color keyframe track.
-   *
-   * @param {string} name - The keyframe track's name.
-   * @param {Array<number>} times - A list of keyframe times.
-   * @param {Array<number>} values - A list of keyframe values.
-   * @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth)} [interpolation] - The interpolation type.
-   */
   constructor(name, times, values, interpolation) {
     super(name, times, values, interpolation);
   }
 };
 ColorKeyframeTrack.prototype.ValueTypeName = "color";
 var NumberKeyframeTrack = class extends KeyframeTrack {
-  /**
-   * Constructs a new number keyframe track.
-   *
-   * @param {string} name - The keyframe track's name.
-   * @param {Array<number>} times - A list of keyframe times.
-   * @param {Array<number>} values - A list of keyframe values.
-   * @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth)} [interpolation] - The interpolation type.
-   */
   constructor(name, times, values, interpolation) {
     super(name, times, values, interpolation);
   }
 };
 NumberKeyframeTrack.prototype.ValueTypeName = "number";
 var QuaternionLinearInterpolant = class extends Interpolant {
-  /**
-   * Constructs a new SLERP interpolant.
-   *
-   * @param {TypedArray} parameterPositions - The parameter positions hold the interpolation factors.
-   * @param {TypedArray} sampleValues - The sample values.
-   * @param {number} sampleSize - The sample size
-   * @param {TypedArray} [resultBuffer] - The result buffer.
-   */
   constructor(parameterPositions, sampleValues, sampleSize, resultBuffer) {
     super(parameterPositions, sampleValues, sampleSize, resultBuffer);
   }
@@ -15430,24 +9129,9 @@ var QuaternionLinearInterpolant = class extends Interpolant {
   }
 };
 var QuaternionKeyframeTrack = class extends KeyframeTrack {
-  /**
-   * Constructs a new Quaternion keyframe track.
-   *
-   * @param {string} name - The keyframe track's name.
-   * @param {Array<number>} times - A list of keyframe times.
-   * @param {Array<number>} values - A list of keyframe values.
-   * @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth)} [interpolation] - The interpolation type.
-   */
   constructor(name, times, values, interpolation) {
     super(name, times, values, interpolation);
   }
-  /**
-   * Overwritten so the method returns Quaternion based interpolant.
-   *
-   * @static
-   * @param {TypedArray} [result] - The result buffer.
-   * @return {QuaternionLinearInterpolant} The new interpolant.
-   */
   InterpolantFactoryMethodLinear(result) {
     return new QuaternionLinearInterpolant(this.times, this.values, this.getValueSize(), result);
   }
@@ -15455,16 +9139,6 @@ var QuaternionKeyframeTrack = class extends KeyframeTrack {
 QuaternionKeyframeTrack.prototype.ValueTypeName = "quaternion";
 QuaternionKeyframeTrack.prototype.InterpolantFactoryMethodSmooth = void 0;
 var StringKeyframeTrack = class extends KeyframeTrack {
-  /**
-   * Constructs a new string keyframe track.
-   *
-   * This keyframe track type has no `interpolation` parameter because the
-   * interpolation is always discrete.
-   *
-   * @param {string} name - The keyframe track's name.
-   * @param {Array<number>} times - A list of keyframe times.
-   * @param {Array<string>} values - A list of keyframe values.
-   */
   constructor(name, times, values) {
     super(name, times, values);
   }
@@ -15475,78 +9149,24 @@ StringKeyframeTrack.prototype.DefaultInterpolation = InterpolateDiscrete;
 StringKeyframeTrack.prototype.InterpolantFactoryMethodLinear = void 0;
 StringKeyframeTrack.prototype.InterpolantFactoryMethodSmooth = void 0;
 var VectorKeyframeTrack = class extends KeyframeTrack {
-  /**
-   * Constructs a new vector keyframe track.
-   *
-   * @param {string} name - The keyframe track's name.
-   * @param {Array<number>} times - A list of keyframe times.
-   * @param {Array<number>} values - A list of keyframe values.
-   * @param {(InterpolateLinear|InterpolateDiscrete|InterpolateSmooth)} [interpolation] - The interpolation type.
-   */
   constructor(name, times, values, interpolation) {
     super(name, times, values, interpolation);
   }
 };
 VectorKeyframeTrack.prototype.ValueTypeName = "vector";
-var Cache = {
-  /**
-   * Whether caching is enabled or not.
-   *
-   * @static
-   * @type {boolean}
-   * @default false
-   */
-  enabled: false,
-  /**
-   * A dictionary that holds cached files.
-   *
-   * @static
-   * @type {Object<string,Object>}
-   */
-  files: {},
-  /**
-   * Adds a cache entry with a key to reference the file. If this key already
-   * holds a file, it is overwritten.
-   *
-   * @static
-   * @param {string} key - The key to reference the cached file.
-   * @param {Object} file -  The file to be cached.
-   */
-  add: function(key, file) {
-    if (this.enabled === false) return;
-    if (isBlobURL(key)) return;
-    this.files[key] = file;
-  },
-  /**
-   * Gets the cached value for the given key.
-   *
-   * @static
-   * @param {string} key - The key to reference the cached file.
-   * @return {Object|undefined} The cached file. If the key does not exist `undefined` is returned.
-   */
-  get: function(key) {
-    if (this.enabled === false) return;
-    if (isBlobURL(key)) return;
-    return this.files[key];
-  },
-  /**
-   * Removes the cached file associated with the given key.
-   *
-   * @static
-   * @param {string} key - The key to reference the cached file.
-   */
-  remove: function(key) {
-    delete this.files[key];
-  },
-  /**
-   * Remove all values from the cache.
-   *
-   * @static
-   */
-  clear: function() {
-    this.files = {};
-  }
-};
+var Cache = { enabled: false, files: {}, add: function(key, file) {
+  if (this.enabled === false) return;
+  if (isBlobURL(key)) return;
+  this.files[key] = file;
+}, get: function(key) {
+  if (this.enabled === false) return;
+  if (isBlobURL(key)) return;
+  return this.files[key];
+}, remove: function(key) {
+  delete this.files[key];
+}, clear: function() {
+  this.files = {};
+} };
 function isBlobURL(key) {
   try {
     const urlString = key.slice(key.indexOf(":") + 1);
@@ -15557,13 +9177,6 @@ function isBlobURL(key) {
   }
 }
 var LoadingManager = class {
-  /**
-   * Constructs a new loading manager.
-   *
-   * @param {Function} [onLoad] - Executes when all items have been loaded.
-   * @param {Function} [onProgress] - Executes when single items have been loaded.
-   * @param {Function} [onError] - Executes when an error occurs.
-   */
   constructor(onLoad, onProgress, onError) {
     const scope = this;
     let isLoading = false;
@@ -15641,13 +9254,6 @@ var LoadingManager = class {
       return this;
     };
   }
-  // TODO: Revert this back to a single member variable once this issue has been fixed
-  // https://github.com/cloudflare/workerd/issues/3657
-  /**
-   * Used for aborting ongoing requests in loaders using this manager.
-   *
-   * @type {AbortController}
-   */
   get abortController() {
     if (!this._abortController) {
       this._abortController = new AbortController();
@@ -15655,13 +9261,8 @@ var LoadingManager = class {
     return this._abortController;
   }
 };
-var DefaultLoadingManager = /* @__PURE__ */ new LoadingManager();
+var DefaultLoadingManager = new LoadingManager();
 var Loader = class {
-  /**
-   * Constructs a new loader.
-   *
-   * @param {LoadingManager} [manager] - The loading manager.
-   */
   constructor(manager) {
     this.manager = manager !== void 0 ? manager : DefaultLoadingManager;
     this.crossOrigin = "anonymous";
@@ -15673,101 +9274,36 @@ var Loader = class {
       __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("observe", { detail: this }));
     }
   }
-  /**
-   * This method needs to be implemented by all concrete loaders. It holds the
-   * logic for loading assets from the backend.
-   *
-   * @abstract
-   * @param {string} url - The path/URL of the file to be loaded.
-   * @param {Function} onLoad - Executed when the loading process has been finished.
-   * @param {onProgressCallback} [onProgress] - Executed while the loading is in progress.
-   * @param {onErrorCallback} [onError] - Executed when errors occur.
-   */
   load() {
   }
-  /**
-   * A async version of {@link Loader#load}.
-   *
-   * @param {string} url - The path/URL of the file to be loaded.
-   * @param {onProgressCallback} [onProgress] - Executed while the loading is in progress.
-   * @return {Promise} A Promise that resolves when the asset has been loaded.
-   */
   loadAsync(url, onProgress) {
     const scope = this;
     return new Promise(function(resolve, reject) {
       scope.load(url, resolve, onProgress, reject);
     });
   }
-  /**
-   * This method needs to be implemented by all concrete loaders. It holds the
-   * logic for parsing the asset into three.js entities.
-   *
-   * @abstract
-   * @param {any} data - The data to parse.
-   */
   parse() {
   }
-  /**
-   * Sets the `crossOrigin` String to implement CORS for loading the URL
-   * from a different domain that allows CORS.
-   *
-   * @param {string} crossOrigin - The `crossOrigin` value.
-   * @return {Loader} A reference to this instance.
-   */
   setCrossOrigin(crossOrigin) {
     this.crossOrigin = crossOrigin;
     return this;
   }
-  /**
-   * Whether the XMLHttpRequest uses credentials such as cookies, authorization
-   * headers or TLS client certificates, see [XMLHttpRequest.withCredentials](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/withCredentials).
-   *
-   * Note: This setting has no effect if you are loading files locally or from the same domain.
-   *
-   * @param {boolean} value - The `withCredentials` value.
-   * @return {Loader} A reference to this instance.
-   */
   setWithCredentials(value) {
     this.withCredentials = value;
     return this;
   }
-  /**
-   * Sets the base path for the asset.
-   *
-   * @param {string} path - The base path.
-   * @return {Loader} A reference to this instance.
-   */
   setPath(path) {
     this.path = path;
     return this;
   }
-  /**
-   * Sets the base path for dependent resources like textures.
-   *
-   * @param {string} resourcePath - The resource path.
-   * @return {Loader} A reference to this instance.
-   */
   setResourcePath(resourcePath) {
     this.resourcePath = resourcePath;
     return this;
   }
-  /**
-   * Sets the given request header.
-   *
-   * @param {Object} requestHeader - A [request header](https://developer.mozilla.org/en-US/docs/Glossary/Request_header)
-   * for configuring the HTTP request.
-   * @return {Loader} A reference to this instance.
-   */
   setRequestHeader(requestHeader) {
     this.requestHeader = requestHeader;
     return this;
   }
-  /**
-   * This method can be implemented in loaders for aborting ongoing requests.
-   *
-   * @abstract
-   * @return {Loader} A reference to this instance.
-   */
   abort() {
     return this;
   }
@@ -15781,25 +9317,12 @@ var HttpError = class extends Error {
   }
 };
 var FileLoader = class extends Loader {
-  /**
-   * Constructs a new file loader.
-   *
-   * @param {LoadingManager} [manager] - The loading manager.
-   */
   constructor(manager) {
     super(manager);
     this.mimeType = "";
     this.responseType = "";
     this._abortController = new AbortController();
   }
-  /**
-   * Starts loading from the given URL and pass the loaded response to the `onLoad()` callback.
-   *
-   * @param {string} url - The path/URL of the file to be loaded. This can also be a data URI.
-   * @param {function(any)} onLoad - Executed when the loading process has been finished.
-   * @param {onProgressCallback} [onProgress] - Executed while the loading is in progress.
-   * @param {onErrorCallback} [onError] - Executed when errors occur.
-   */
   load(url, onLoad, onProgress, onError) {
     if (url === void 0) url = "";
     if (this.path !== void 0) url = this.path + url;
@@ -15814,24 +9337,12 @@ var FileLoader = class extends Loader {
       return;
     }
     if (loading[url] !== void 0) {
-      loading[url].push({
-        onLoad,
-        onProgress,
-        onError
-      });
+      loading[url].push({ onLoad, onProgress, onError });
       return;
     }
     loading[url] = [];
-    loading[url].push({
-      onLoad,
-      onProgress,
-      onError
-    });
-    const req = new Request(url, {
-      headers: new Headers(this.requestHeader),
-      credentials: this.withCredentials ? "include" : "same-origin",
-      signal: typeof AbortSignal.any === "function" ? AbortSignal.any([this._abortController.signal, this.manager.abortController.signal]) : this._abortController.signal
-    });
+    loading[url].push({ onLoad, onProgress, onError });
+    const req = new Request(url, { headers: new Headers(this.requestHeader), credentials: this.withCredentials ? "include" : "same-origin", signal: typeof AbortSignal.any === "function" ? AbortSignal.any([this._abortController.signal, this.manager.abortController.signal]) : this._abortController.signal });
     const mimeType = this.mimeType;
     const responseType = this.responseType;
     fetch(req).then((response) => {
@@ -15848,29 +9359,27 @@ var FileLoader = class extends Loader {
         const total = contentLength ? parseInt(contentLength) : 0;
         const lengthComputable = total !== 0;
         let loaded = 0;
-        const stream = new ReadableStream({
-          start(controller) {
-            readData();
-            function readData() {
-              reader.read().then(({ done, value }) => {
-                if (done) {
-                  controller.close();
-                } else {
-                  loaded += value.byteLength;
-                  const event = new ProgressEvent("progress", { lengthComputable, loaded, total });
-                  for (let i = 0, il = callbacks.length; i < il; i++) {
-                    const callback = callbacks[i];
-                    if (callback.onProgress) callback.onProgress(event);
-                  }
-                  controller.enqueue(value);
-                  readData();
+        const stream = new ReadableStream({ start(controller) {
+          readData();
+          function readData() {
+            reader.read().then(({ done, value }) => {
+              if (done) {
+                controller.close();
+              } else {
+                loaded += value.byteLength;
+                const event = new ProgressEvent("progress", { lengthComputable, loaded, total });
+                for (let i = 0, il = callbacks.length; i < il; i++) {
+                  const callback = callbacks[i];
+                  if (callback.onProgress) callback.onProgress(event);
                 }
-              }, (e) => {
-                controller.error(e);
-              });
-            }
+                controller.enqueue(value);
+                readData();
+              }
+            }, (e) => {
+              controller.error(e);
+            });
           }
-        });
+        } });
         return new Response(stream);
       } else {
         throw new HttpError(`fetch for "${response.url}" responded with ${response.status}: ${response.statusText}`, response);
@@ -15924,31 +9433,14 @@ var FileLoader = class extends Loader {
     });
     this.manager.itemStart(url);
   }
-  /**
-   * Sets the expected response type.
-   *
-   * @param {('arraybuffer'|'blob'|'document'|'json'|'')} value - The response type.
-   * @return {FileLoader} A reference to this file loader.
-   */
   setResponseType(value) {
     this.responseType = value;
     return this;
   }
-  /**
-   * Sets the expected mime type of the loaded file.
-   *
-   * @param {string} value - The mime type.
-   * @return {FileLoader} A reference to this file loader.
-   */
   setMimeType(value) {
     this.mimeType = value;
     return this;
   }
-  /**
-   * Aborts ongoing fetch requests.
-   *
-   * @return {FileLoader} A reference to this instance.
-   */
   abort() {
     this._abortController.abort();
     this._abortController = new AbortController();
@@ -15956,12 +9448,6 @@ var FileLoader = class extends Loader {
   }
 };
 var Light = class extends Object3D {
-  /**
-   * Constructs a new light.
-   *
-   * @param {(number|Color|string)} [color=0xffffff] - The light's color.
-   * @param {number} [intensity=1] - The light's strength/intensity.
-   */
   constructor(color, intensity = 1) {
     super();
     this.isLight = true;
@@ -15983,13 +9469,6 @@ var Light = class extends Object3D {
   }
 };
 var HemisphereLight = class extends Light {
-  /**
-   * Constructs a new hemisphere light.
-   *
-   * @param {(number|Color|string)} [skyColor=0xffffff] - The light's sky color.
-   * @param {(number|Color|string)} [groundColor=0xffffff] - The light's ground color.
-   * @param {number} [intensity=1] - The light's strength/intensity.
-   */
   constructor(skyColor, groundColor, intensity) {
     super(skyColor, intensity);
     this.isHemisphereLight = true;
@@ -16009,15 +9488,10 @@ var HemisphereLight = class extends Light {
     return data;
   }
 };
-var _projScreenMatrix = /* @__PURE__ */ new Matrix4();
-var _lightPositionWorld = /* @__PURE__ */ new Vector3();
-var _lookTarget = /* @__PURE__ */ new Vector3();
+var _projScreenMatrix = new Matrix4();
+var _lightPositionWorld = new Vector3();
+var _lookTarget = new Vector3();
 var LightShadow = class {
-  /**
-   * Constructs a new light shadow.
-   *
-   * @param {Camera} camera - The light's view of the world.
-   */
   constructor(camera) {
     this.camera = camera;
     this.intensity = 1;
@@ -16036,41 +9510,17 @@ var LightShadow = class {
     this._frustum = new Frustum();
     this._frameExtents = new Vector2(1, 1);
     this._viewportCount = 1;
-    this._viewports = [
-      new Vector4(0, 0, 1, 1)
-    ];
+    this._viewports = [new Vector4(0, 0, 1, 1)];
   }
-  /**
-   * Used internally by the renderer to get the number of viewports that need
-   * to be rendered for this shadow.
-   *
-   * @return {number} The viewport count.
-   */
   getViewportCount() {
     return this._viewportCount;
   }
-  /**
-   * Used internally by the renderer to get the camera that renders the given viewport.
-   *
-   * @param {number} [viewportIndex=0] - The viewport index.
-   * @return {Camera} The shadow camera.
-   */
   getCamera() {
     return this.camera;
   }
-  /**
-   * Gets the shadow cameras frustum. Used internally by the renderer to cull objects.
-   *
-   * @return {Frustum} The shadow camera frustum.
-   */
   getFrustum() {
     return this._frustum;
   }
-  /**
-   * Update the matrices for the camera and shadow, used internally by the renderer.
-   *
-   * @param {Light} light - The light for which the shadow is being rendered.
-   */
   updateMatrices(light) {
     const shadowCamera = this.camera;
     _lightPositionWorld.setFromMatrixPosition(light.matrixWorld);
@@ -16080,15 +9530,6 @@ var LightShadow = class {
     shadowCamera.updateMatrixWorld();
     this._updateMatrix(shadowCamera, this.matrix, this._frustum);
   }
-  /**
-   * Updates a shadow projection matrix and its corresponding frustum.
-   *
-   * @private
-   * @param {Camera} shadowCamera - The shadow camera.
-   * @param {Matrix4} shadowMatrix - The target shadow matrix.
-   * @param {Frustum} frustum - The target frustum.
-   * @param {Vector4} [viewport] - The viewport within the shadow atlas.
-   */
   _updateMatrix(shadowCamera, shadowMatrix, frustum, viewport) {
     _projScreenMatrix.multiplyMatrices(shadowCamera.projectionMatrix, shadowCamera.matrixWorldInverse);
     frustum.setFromProjectionMatrix(_projScreenMatrix, shadowCamera.coordinateSystem, shadowCamera.reversedDepth);
@@ -16098,68 +9539,18 @@ var LightShadow = class {
     const offsetX = viewport ? viewport.x / frameExtents.x : 0;
     const offsetY = viewport ? viewport.y / frameExtents.y : 0;
     if (shadowCamera.coordinateSystem === WebGPUCoordinateSystem || shadowCamera.reversedDepth) {
-      shadowMatrix.set(
-        0.5 * scaleX,
-        0,
-        0,
-        0.5 * scaleX + offsetX,
-        0,
-        0.5 * scaleY,
-        0,
-        0.5 * scaleY + offsetY,
-        0,
-        0,
-        1,
-        0,
-        // Identity Z (preserving the correct [0, 1] range from the projection matrix)
-        0,
-        0,
-        0,
-        1
-      );
+      shadowMatrix.set(0.5 * scaleX, 0, 0, 0.5 * scaleX + offsetX, 0, 0.5 * scaleY, 0, 0.5 * scaleY + offsetY, 0, 0, 1, 0, 0, 0, 0, 1);
     } else {
-      shadowMatrix.set(
-        0.5 * scaleX,
-        0,
-        0,
-        0.5 * scaleX + offsetX,
-        0,
-        0.5 * scaleY,
-        0,
-        0.5 * scaleY + offsetY,
-        0,
-        0,
-        0.5,
-        0.5,
-        0,
-        0,
-        0,
-        1
-      );
+      shadowMatrix.set(0.5 * scaleX, 0, 0, 0.5 * scaleX + offsetX, 0, 0.5 * scaleY, 0, 0.5 * scaleY + offsetY, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
     }
     shadowMatrix.multiply(_projScreenMatrix);
   }
-  /**
-   * Returns a viewport definition for the given viewport index.
-   *
-   * @param {number} viewportIndex - The viewport index.
-   * @return {Vector4} The viewport.
-   */
   getViewport(viewportIndex) {
     return this._viewports[viewportIndex];
   }
-  /**
-   * Returns the frame extends.
-   *
-   * @return {Vector2} The frame extends.
-   */
   getFrameExtents() {
     return this._frameExtents;
   }
-  /**
-   * Frees the GPU-related resources allocated by this instance. Call this
-   * method whenever this instance is no longer used in your app.
-   */
   dispose() {
     if (this.map) {
       this.map.dispose();
@@ -16168,12 +9559,6 @@ var LightShadow = class {
       this.mapPass.dispose();
     }
   }
-  /**
-   * Copies the values of the given light shadow instance to this instance.
-   *
-   * @param {LightShadow} source - The light shadow to copy.
-   * @return {LightShadow} A reference to this light shadow instance.
-   */
   copy(source) {
     this.camera = source.camera.clone();
     this.intensity = source.intensity;
@@ -16187,20 +9572,9 @@ var LightShadow = class {
     this.biasNode = source.biasNode;
     return this;
   }
-  /**
-   * Returns a new light shadow instance with copied values from this instance.
-   *
-   * @return {LightShadow} A clone of this instance.
-   */
   clone() {
     return new this.constructor().copy(this);
   }
-  /**
-   * Serializes the light shadow into JSON.
-   *
-   * @return {Object} A JSON object representing the serialized light shadow.
-   * @see {@link ObjectLoader#parse}
-   */
   toJSON() {
     const object = {};
     object.intensity = this.intensity;
@@ -16214,13 +9588,10 @@ var LightShadow = class {
     return object;
   }
 };
-var _position$2 = /* @__PURE__ */ new Vector3();
-var _quaternion$2 = /* @__PURE__ */ new Quaternion();
-var _scale$2 = /* @__PURE__ */ new Vector3();
+var _position$2 = new Vector3();
+var _quaternion$2 = new Quaternion();
+var _scale$2 = new Vector3();
 var Camera = class extends Object3D {
-  /**
-   * Constructs a new camera.
-   */
   constructor() {
     super();
     this.isCamera = true;
@@ -16231,12 +9602,6 @@ var Camera = class extends Object3D {
     this.coordinateSystem = WebGLCoordinateSystem;
     this._reversedDepth = false;
   }
-  /**
-   * The flag that indicates whether the camera uses a reversed depth buffer.
-   *
-   * @type {boolean}
-   * @default false
-   */
   get reversedDepth() {
     return this._reversedDepth;
   }
@@ -16248,15 +9613,6 @@ var Camera = class extends Object3D {
     this.coordinateSystem = source.coordinateSystem;
     return this;
   }
-  /**
-   * Returns a vector representing the ("look") direction of the 3D object in world space.
-   *
-   * This method is overwritten since cameras have a different forward vector compared to other
-   * 3D objects. A camera looks down its local, negative z-axis by default.
-   *
-   * @param {Vector3} target - The target vector the result is stored to.
-   * @return {Vector3} The 3D object's direction in world space.
-   */
   getWorldDirection(target) {
     return super.getWorldDirection(target).negate();
   }
@@ -16282,18 +9638,10 @@ var Camera = class extends Object3D {
     return new this.constructor().copy(this);
   }
 };
-var _v3$1 = /* @__PURE__ */ new Vector3();
-var _minTarget = /* @__PURE__ */ new Vector2();
-var _maxTarget = /* @__PURE__ */ new Vector2();
+var _v3$1 = new Vector3();
+var _minTarget = new Vector2();
+var _maxTarget = new Vector2();
 var PerspectiveCamera = class extends Camera {
-  /**
-   * Constructs a new perspective camera.
-   *
-   * @param {number} [fov=50] - The vertical field of view.
-   * @param {number} [aspect=1] - The aspect ratio.
-   * @param {number} [near=0.1] - The camera's near plane.
-   * @param {number} [far=2000] - The camera's far plane.
-   */
   constructor(fov2 = 50, aspect2 = 1, near = 0.1, far = 2e3) {
     super();
     this.isPerspectiveCamera = true;
@@ -16322,137 +9670,38 @@ var PerspectiveCamera = class extends Camera {
     this.filmOffset = source.filmOffset;
     return this;
   }
-  /**
-   * Sets the FOV by focal length in respect to the current {@link PerspectiveCamera#filmGauge}.
-   *
-   * The default film gauge is 35, so that the focal length can be specified for
-   * a 35mm (full frame) camera.
-   *
-   * @param {number} focalLength - Values for focal length and film gauge must have the same unit.
-   */
   setFocalLength(focalLength) {
     const vExtentSlope = 0.5 * this.getFilmHeight() / focalLength;
     this.fov = RAD2DEG * 2 * Math.atan(vExtentSlope);
     this.updateProjectionMatrix();
   }
-  /**
-   * Returns the focal length from the current {@link PerspectiveCamera#fov} and
-   * {@link PerspectiveCamera#filmGauge}.
-   *
-   * @return {number} The computed focal length.
-   */
   getFocalLength() {
     const vExtentSlope = Math.tan(DEG2RAD * 0.5 * this.fov);
     return 0.5 * this.getFilmHeight() / vExtentSlope;
   }
-  /**
-   * Returns the current vertical field of view angle in degrees considering {@link PerspectiveCamera#zoom}.
-   *
-   * @return {number} The effective FOV.
-   */
   getEffectiveFOV() {
-    return RAD2DEG * 2 * Math.atan(
-      Math.tan(DEG2RAD * 0.5 * this.fov) / this.zoom
-    );
+    return RAD2DEG * 2 * Math.atan(Math.tan(DEG2RAD * 0.5 * this.fov) / this.zoom);
   }
-  /**
-   * Returns the width of the image on the film. If {@link PerspectiveCamera#aspect} is greater than or
-   * equal to one (landscape format), the result equals {@link PerspectiveCamera#filmGauge}.
-   *
-   * @return {number} The film width.
-   */
   getFilmWidth() {
     return this.filmGauge * Math.min(this.aspect, 1);
   }
-  /**
-   * Returns the height of the image on the film. If {@link PerspectiveCamera#aspect} is greater than or
-   * equal to one (landscape format), the result equals {@link PerspectiveCamera#filmGauge}.
-   *
-   * @return {number} The film width.
-   */
   getFilmHeight() {
     return this.filmGauge / Math.max(this.aspect, 1);
   }
-  /**
-   * Computes the 2D bounds of the camera's viewable rectangle at a given distance along the viewing direction.
-   * Sets `minTarget` and `maxTarget` to the coordinates of the lower-left and upper-right corners of the view rectangle.
-   *
-   * @param {number} distance - The viewing distance.
-   * @param {Vector2} minTarget - The lower-left corner of the view rectangle is written into this vector.
-   * @param {Vector2} maxTarget - The upper-right corner of the view rectangle is written into this vector.
-   */
   getViewBounds(distance, minTarget, maxTarget) {
     _v3$1.set(-1, -1, 0.5).applyMatrix4(this.projectionMatrixInverse);
     minTarget.set(_v3$1.x, _v3$1.y).multiplyScalar(-distance / _v3$1.z);
     _v3$1.set(1, 1, 0.5).applyMatrix4(this.projectionMatrixInverse);
     maxTarget.set(_v3$1.x, _v3$1.y).multiplyScalar(-distance / _v3$1.z);
   }
-  /**
-   * Computes the width and height of the camera's viewable rectangle at a given distance along the viewing direction.
-   *
-   * @param {number} distance - The viewing distance.
-   * @param {Vector2} target - The target vector that is used to store result where x is width and y is height.
-   * @returns {Vector2} The view size.
-   */
   getViewSize(distance, target) {
     this.getViewBounds(distance, _minTarget, _maxTarget);
     return target.subVectors(_maxTarget, _minTarget);
   }
-  /**
-   * Sets an offset in a larger frustum. This is useful for multi-window or
-   * multi-monitor/multi-machine setups.
-   *
-   * For example, if you have 3x2 monitors and each monitor is 1920x1080 and
-   * the monitors are in grid like this
-   *```
-   *   +---+---+---+
-   *   | A | B | C |
-   *   +---+---+---+
-   *   | D | E | F |
-   *   +---+---+---+
-   *```
-   * then for each monitor you would call it like this:
-   *```js
-   * const w = 1920;
-   * const h = 1080;
-   * const fullWidth = w * 3;
-   * const fullHeight = h * 2;
-   *
-   * // --A--
-   * camera.setViewOffset( fullWidth, fullHeight, w * 0, h * 0, w, h );
-   * // --B--
-   * camera.setViewOffset( fullWidth, fullHeight, w * 1, h * 0, w, h );
-   * // --C--
-   * camera.setViewOffset( fullWidth, fullHeight, w * 2, h * 0, w, h );
-   * // --D--
-   * camera.setViewOffset( fullWidth, fullHeight, w * 0, h * 1, w, h );
-   * // --E--
-   * camera.setViewOffset( fullWidth, fullHeight, w * 1, h * 1, w, h );
-   * // --F--
-   * camera.setViewOffset( fullWidth, fullHeight, w * 2, h * 1, w, h );
-   * ```
-   *
-   * Note there is no reason monitors have to be the same size or in a grid.
-   *
-   * @param {number} fullWidth - The full width of multiview setup.
-   * @param {number} fullHeight - The full height of multiview setup.
-   * @param {number} x - The horizontal offset of the subcamera.
-   * @param {number} y - The vertical offset of the subcamera.
-   * @param {number} width - The width of subcamera.
-   * @param {number} height - The height of subcamera.
-   */
   setViewOffset(fullWidth, fullHeight, x, y, width, height) {
     this.aspect = fullWidth / fullHeight;
     if (this.view === null) {
-      this.view = {
-        enabled: true,
-        fullWidth: 1,
-        fullHeight: 1,
-        offsetX: 0,
-        offsetY: 0,
-        width: 1,
-        height: 1
-      };
+      this.view = { enabled: true, fullWidth: 1, fullHeight: 1, offsetX: 0, offsetY: 0, width: 1, height: 1 };
     }
     this.view.enabled = true;
     this.view.fullWidth = fullWidth;
@@ -16463,19 +9712,12 @@ var PerspectiveCamera = class extends Camera {
     this.view.height = height;
     this.updateProjectionMatrix();
   }
-  /**
-   * Removes the view offset from the projection matrix.
-   */
   clearViewOffset() {
     if (this.view !== null) {
       this.view.enabled = false;
     }
     this.updateProjectionMatrix();
   }
-  /**
-   * Updates the camera's projection matrix. Must be called after any change of
-   * camera properties.
-   */
   updateProjectionMatrix() {
     const near = this.near;
     let top = near * Math.tan(DEG2RAD * 0.5 * this.fov) / this.zoom;
@@ -16510,9 +9752,6 @@ var PerspectiveCamera = class extends Camera {
   }
 };
 var SpotLightShadow = class extends LightShadow {
-  /**
-   * Constructs a new spot light shadow.
-   */
   constructor() {
     super(new PerspectiveCamera(50, 1, 0.5, 500));
     this.isSpotLightShadow = true;
@@ -16538,12 +9777,6 @@ var SpotLightShadow = class extends LightShadow {
     this.aspect = source.aspect;
     return this;
   }
-  /**
-   * Serializes the light shadow into JSON.
-   *
-   * @return {Object} A JSON object representing the serialized light shadow.
-   * @see {@link ObjectLoader#parse}
-   */
   toJSON() {
     const object = super.toJSON();
     object.focus = this.focus;
@@ -16552,16 +9785,6 @@ var SpotLightShadow = class extends LightShadow {
   }
 };
 var SpotLight = class extends Light {
-  /**
-   * Constructs a new spot light.
-   *
-   * @param {(number|Color|string)} [color=0xffffff] - The light's color.
-   * @param {number} [intensity=1] - The light's strength/intensity measured in candela (cd).
-   * @param {number} [distance=0] - Maximum range of the light. `0` means no limit.
-   * @param {number} [angle=Math.PI/3] - Maximum angle of light dispersion from its direction whose upper bound is `Math.PI/2`.
-   * @param {number} [penumbra=0] - Percent of the spotlight cone that is attenuated due to penumbra. Value range is `[0,1]`.
-   * @param {number} [decay=2] - The amount the light dims along the distance of the light.
-   */
   constructor(color, intensity, distance = 0, angle = Math.PI / 3, penumbra = 0, decay = 2) {
     super(color, intensity);
     this.isSpotLight = true;
@@ -16576,12 +9799,6 @@ var SpotLight = class extends Light {
     this.map = null;
     this.shadow = new SpotLightShadow();
   }
-  /**
-   * The light's power. Power is the luminous power of the light measured in lumens (lm).
-   *  Changing the power will also change the light's intensity.
-   *
-   * @type {number}
-   */
   get power() {
     return this.intensity * Math.PI;
   }
@@ -16616,23 +9833,12 @@ var SpotLight = class extends Light {
   }
 };
 var PointLightShadow = class extends LightShadow {
-  /**
-   * Constructs a new point light shadow.
-   */
   constructor() {
     super(new PerspectiveCamera(90, 1, 0.5, 500));
     this.isPointLightShadow = true;
   }
 };
 var PointLight = class extends Light {
-  /**
-   * Constructs a new point light.
-   *
-   * @param {(number|Color|string)} [color=0xffffff] - The light's color.
-   * @param {number} [intensity=1] - The light's strength/intensity measured in candela (cd).
-   * @param {number} [distance=0] - Maximum range of the light. `0` means no limit.
-   * @param {number} [decay=2] - The amount the light dims along the distance of the light.
-   */
   constructor(color, intensity, distance = 0, decay = 2) {
     super(color, intensity);
     this.isPointLight = true;
@@ -16641,12 +9847,6 @@ var PointLight = class extends Light {
     this.decay = decay;
     this.shadow = new PointLightShadow();
   }
-  /**
-   * The light's power. Power is the luminous power of the light measured in lumens (lm).
-   * Changing the power will also change the light's intensity.
-   *
-   * @type {number}
-   */
   get power() {
     return this.intensity * 4 * Math.PI;
   }
@@ -16673,16 +9873,6 @@ var PointLight = class extends Light {
   }
 };
 var OrthographicCamera = class extends Camera {
-  /**
-   * Constructs a new orthographic camera.
-   *
-   * @param {number} [left=-1] - The left plane of the camera's frustum.
-   * @param {number} [right=1] - The right plane of the camera's frustum.
-   * @param {number} [top=1] - The top plane of the camera's frustum.
-   * @param {number} [bottom=-1] - The bottom plane of the camera's frustum.
-   * @param {number} [near=0.1] - The camera's near plane.
-   * @param {number} [far=2000] - The camera's far plane.
-   */
   constructor(left = -1, right = 1, top = 1, bottom = -1, near = 0.1, far = 2e3) {
     super();
     this.isOrthographicCamera = true;
@@ -16709,29 +9899,9 @@ var OrthographicCamera = class extends Camera {
     this.view = source.view === null ? null : Object.assign({}, source.view);
     return this;
   }
-  /**
-   * Sets an offset in a larger frustum. This is useful for multi-window or
-   * multi-monitor/multi-machine setups.
-   *
-   * @param {number} fullWidth - The full width of multiview setup.
-   * @param {number} fullHeight - The full height of multiview setup.
-   * @param {number} x - The horizontal offset of the subcamera.
-   * @param {number} y - The vertical offset of the subcamera.
-   * @param {number} width - The width of subcamera.
-   * @param {number} height - The height of subcamera.
-   * @see {@link PerspectiveCamera#setViewOffset}
-   */
   setViewOffset(fullWidth, fullHeight, x, y, width, height) {
     if (this.view === null) {
-      this.view = {
-        enabled: true,
-        fullWidth: 1,
-        fullHeight: 1,
-        offsetX: 0,
-        offsetY: 0,
-        width: 1,
-        height: 1
-      };
+      this.view = { enabled: true, fullWidth: 1, fullHeight: 1, offsetX: 0, offsetY: 0, width: 1, height: 1 };
     }
     this.view.enabled = true;
     this.view.fullWidth = fullWidth;
@@ -16742,19 +9912,12 @@ var OrthographicCamera = class extends Camera {
     this.view.height = height;
     this.updateProjectionMatrix();
   }
-  /**
-   * Removes the view offset from the projection matrix.
-   */
   clearViewOffset() {
     if (this.view !== null) {
       this.view.enabled = false;
     }
     this.updateProjectionMatrix();
   }
-  /**
-   * Updates the camera's projection matrix. Must be called after any change of
-   * camera properties.
-   */
   updateProjectionMatrix() {
     const dx = (this.right - this.left) / (2 * this.zoom);
     const dy = (this.top - this.bottom) / (2 * this.zoom);
@@ -16789,21 +9952,12 @@ var OrthographicCamera = class extends Camera {
   }
 };
 var DirectionalLightShadow = class extends LightShadow {
-  /**
-   * Constructs a new directional light shadow.
-   */
   constructor() {
     super(new OrthographicCamera(-5, 5, 5, -5, 0.5, 500));
     this.isDirectionalLightShadow = true;
   }
 };
 var DirectionalLight = class extends Light {
-  /**
-   * Constructs a new directional light.
-   *
-   * @param {(number|Color|string)} [color=0xffffff] - The light's color.
-   * @param {number} [intensity=1] - The light's strength/intensity.
-   */
   constructor(color, intensity) {
     super(color, intensity);
     this.isDirectionalLight = true;
@@ -16831,12 +9985,6 @@ var DirectionalLight = class extends Light {
   }
 };
 var AmbientLight = class extends Light {
-  /**
-   * Constructs a new ambient light.
-   *
-   * @param {(number|Color|string)} [color=0xffffff] - The light's color.
-   * @param {number} [intensity=1] - The light's strength/intensity.
-   */
   constructor(color, intensity) {
     super(color, intensity);
     this.isAmbientLight = true;
@@ -16844,9 +9992,6 @@ var AmbientLight = class extends Light {
   }
 };
 var InstancedBufferGeometry = class extends BufferGeometry {
-  /**
-   * Constructs a new instanced buffer geometry.
-   */
   constructor() {
     super();
     this.isInstancedBufferGeometry = true;
@@ -16868,13 +10013,6 @@ var InstancedBufferGeometry = class extends BufferGeometry {
 var fov = -90;
 var aspect = 1;
 var CubeCamera = class extends Object3D {
-  /**
-   * Constructs a new cube camera.
-   *
-   * @param {number} near - The camera's near plane.
-   * @param {number} far - The camera's far plane.
-   * @param {WebGLCubeRenderTarget} renderTarget - The cube render target.
-   */
   constructor(near, far, renderTarget) {
     super();
     this.type = "CubeCamera";
@@ -16900,9 +10038,6 @@ var CubeCamera = class extends Object3D {
     cameraNZ.layers = this.layers;
     this.add(cameraNZ);
   }
-  /**
-   * Must be called when the coordinate system of the cube camera is changed.
-   */
   updateCoordinateSystem() {
     const coordinateSystem = this.coordinateSystem;
     const cameras = this.children.concat();
@@ -16942,13 +10077,6 @@ var CubeCamera = class extends Object3D {
       camera.updateMatrixWorld();
     }
   }
-  /**
-   * Calling this method will render the given scene with the given renderer
-   * into the cube render target of the camera.
-   *
-   * @param {(Renderer|WebGLRenderer)} renderer - The renderer.
-   * @param {Scene} scene - The scene to render.
-   */
   update(renderer, scene) {
     if (this.parent === null) this.updateMatrixWorld();
     const { renderTarget, activeMipmapLevel } = this;
@@ -16995,11 +10123,6 @@ var CubeCamera = class extends Object3D {
   }
 };
 var ArrayCamera = class extends PerspectiveCamera {
-  /**
-   * Constructs a new array camera.
-   *
-   * @param {Array<PerspectiveCamera>} [array=[]] - An array of perspective sub cameras.
-   */
   constructor(array = []) {
     super();
     this.isArrayCamera = true;
@@ -17008,9 +10131,6 @@ var ArrayCamera = class extends PerspectiveCamera {
   }
 };
 var Timer = class {
-  /**
-   * Constructs a new timer.
-   */
   constructor() {
     this._previousTime = 0;
     this._currentTime = 0;
@@ -17021,13 +10141,6 @@ var Timer = class {
     this._document = null;
     this._pageVisibilityHandler = null;
   }
-  /**
-   * Connect the timer to the given document.Calling this method is not mandatory to
-   * use the timer but enables the usage of the Page Visibility API to avoid large time
-   * delta values.
-   *
-   * @param {Document} document - The document.
-   */
   connect(document2) {
     this._document = document2;
     if (document2.hidden !== void 0) {
@@ -17035,9 +10148,6 @@ var Timer = class {
       document2.addEventListener("visibilitychange", this._pageVisibilityHandler, false);
     }
   }
-  /**
-   * Disconnects the timer from the DOM and also disables the usage of the Page Visibility API.
-   */
   disconnect() {
     if (this._pageVisibilityHandler !== null) {
       this._document.removeEventListener("visibilitychange", this._pageVisibilityHandler);
@@ -17045,67 +10155,26 @@ var Timer = class {
     }
     this._document = null;
   }
-  /**
-   * Returns the time delta in seconds.
-   *
-   * @return {number} The time delta in second.
-   */
   getDelta() {
     return this._delta / 1e3;
   }
-  /**
-   * Returns the elapsed time in seconds.
-   *
-   * @return {number} The elapsed time in second.
-   */
   getElapsed() {
     return this._elapsed / 1e3;
   }
-  /**
-   * Returns the timescale.
-   *
-   * @return {number} The timescale.
-   */
   getTimescale() {
     return this._timescale;
   }
-  /**
-   * Sets the given timescale which scale the time delta computation
-   * in `update()`.
-   *
-   * @param {number} timescale - The timescale to set.
-   * @return {Timer} A reference to this timer.
-   */
   setTimescale(timescale) {
     this._timescale = timescale;
     return this;
   }
-  /**
-   * Resets the time computation for the current simulation step.
-   *
-   * @return {Timer} A reference to this timer.
-   */
   reset() {
     this._currentTime = performance.now() - this._startTime;
     return this;
   }
-  /**
-   * Can be used to free all internal resources. Usually called when
-   * the timer instance isn't required anymore.
-   */
   dispose() {
     this.disconnect();
   }
-  /**
-   * Updates the internal state of the timer. This method should be called
-   * once per simulation step and before you perform queries against the timer
-   * (e.g. via `getDelta()`).
-   *
-   * @param {number} timestamp - The current time in milliseconds. Can be obtained
-   * from the `requestAnimationFrame` callback argument. If not provided, the current
-   * time will be determined with `performance.now`.
-   * @return {Timer} A reference to this timer.
-   */
   update(timestamp) {
     if (this._pageVisibilityHandler !== null && this._document.hidden === true) {
       this._delta = 0;
@@ -17125,13 +10194,11 @@ var _RESERVED_CHARS_RE = "\\[\\]\\.:\\/";
 var _reservedRe = new RegExp("[" + _RESERVED_CHARS_RE + "]", "g");
 var _wordChar = "[^" + _RESERVED_CHARS_RE + "]";
 var _wordCharOrDot = "[^" + _RESERVED_CHARS_RE.replace("\\.", "") + "]";
-var _directoryRe = /* @__PURE__ */ /((?:WC+[\/:])*)/.source.replace("WC", _wordChar);
-var _nodeRe = /* @__PURE__ */ /(WCOD+)?/.source.replace("WCOD", _wordCharOrDot);
-var _objectRe = /* @__PURE__ */ /(?:\.(WC+)(?:\[(.+)\])?)?/.source.replace("WC", _wordChar);
-var _propertyRe = /* @__PURE__ */ /\.(WC+)(?:\[(.+)\])?/.source.replace("WC", _wordChar);
-var _trackRe = new RegExp(
-  "^" + _directoryRe + _nodeRe + _objectRe + _propertyRe + "$"
-);
+var _directoryRe = /((?:WC+[\/:])*)/.source.replace("WC", _wordChar);
+var _nodeRe = /(WCOD+)?/.source.replace("WCOD", _wordCharOrDot);
+var _objectRe = /(?:\.(WC+)(?:\[(.+)\])?)?/.source.replace("WC", _wordChar);
+var _propertyRe = /\.(WC+)(?:\[(.+)\])?/.source.replace("WC", _wordChar);
+var _trackRe = new RegExp("^" + _directoryRe + _nodeRe + _objectRe + _propertyRe + "$");
 var _supportedObjectNames = ["material", "materials", "bones", "map"];
 var Composite = class {
   constructor(targetGroup, path, optionalParsedPath) {
@@ -17164,13 +10231,6 @@ var Composite = class {
   }
 };
 var PropertyBinding = class _PropertyBinding {
-  /**
-   * Constructs a new property binding.
-   *
-   * @param {Object} rootNode - The root node.
-   * @param {string} path - The path.
-   * @param {?Object} [parsedPath] - The parsed path.
-   */
   constructor(rootNode, path, parsedPath) {
     this.path = path;
     this.parsedPath = parsedPath || _PropertyBinding.parseTrackName(path);
@@ -17179,15 +10239,6 @@ var PropertyBinding = class _PropertyBinding {
     this.getValue = this._getValue_unbound;
     this.setValue = this._setValue_unbound;
   }
-  /**
-   * Factory method for creating a property binding from the given parameters.
-   *
-   * @static
-   * @param {Object} root - The root node.
-   * @param {string} path - The path.
-   * @param {?Object} [parsedPath] - The parsed path.
-   * @return {PropertyBinding|Composite} The created property binding or composite.
-   */
   static create(root, path, parsedPath) {
     if (!(root && root.isAnimationObjectGroup)) {
       return new _PropertyBinding(root, path, parsedPath);
@@ -17195,48 +10246,15 @@ var PropertyBinding = class _PropertyBinding {
       return new _PropertyBinding.Composite(root, path, parsedPath);
     }
   }
-  /**
-   * Replaces spaces with underscores and removes unsupported characters from
-   * node names, to ensure compatibility with parseTrackName().
-   *
-   * @param {string} name - Node name to be sanitized.
-   * @return {string} The sanitized node name.
-   */
   static sanitizeNodeName(name) {
     return name.replace(/\s/g, "_").replace(_reservedRe, "");
   }
-  /**
-   * Parses the given track name (an object path to an animated property) and
-   * returns an object with information about the path. Matches strings in the following forms:
-   *
-   * - nodeName.property
-   * - nodeName.property[accessor]
-   * - nodeName.material.property[accessor]
-   * - uuid.property[accessor]
-   * - uuid.objectName[objectIndex].propertyName[propertyIndex]
-   * - parentName/nodeName.property
-   * - parentName/parentName/nodeName.property[index]
-   * - .bone[Armature.DEF_cog].position
-   * - scene:helium_balloon_model:helium_balloon_model.position
-   *
-   * @static
-   * @param {string} trackName - The track name to parse.
-   * @return {Object} The parsed track name as an object.
-   */
   static parseTrackName(trackName) {
     const matches = _trackRe.exec(trackName);
     if (matches === null) {
       throw new Error("THREE.PropertyBinding: Cannot parse trackName: " + trackName);
     }
-    const results = {
-      // directoryName: matches[ 1 ], // (tschw) currently unused
-      nodeName: matches[2],
-      objectName: matches[3],
-      objectIndex: matches[4],
-      propertyName: matches[5],
-      // required
-      propertyIndex: matches[6]
-    };
+    const results = { nodeName: matches[2], objectName: matches[3], objectIndex: matches[4], propertyName: matches[5], propertyIndex: matches[6] };
     const lastDot = results.nodeName && results.nodeName.lastIndexOf(".");
     if (lastDot !== void 0 && lastDot !== -1) {
       const objectName = results.nodeName.substring(lastDot + 1);
@@ -17250,15 +10268,6 @@ var PropertyBinding = class _PropertyBinding {
     }
     return results;
   }
-  /**
-   * Searches for a node in the hierarchy of the given root object by the given
-   * node name.
-   *
-   * @static
-   * @param {Object} root - The root object.
-   * @param {string|number} nodeName - The name of the node.
-   * @return {?Object} The found node. Returns `null` if no object was found.
-   */
   static findNode(root, nodeName) {
     if (nodeName === void 0 || nodeName === "" || nodeName === "." || nodeName === -1 || nodeName === root.name || nodeName === root.uuid) {
       return root;
@@ -17288,12 +10297,10 @@ var PropertyBinding = class _PropertyBinding {
     }
     return null;
   }
-  // these are used to "bind" a nonexistent property
   _getValue_unavailable() {
   }
   _setValue_unavailable() {
   }
-  // Getters
   _getValue_direct(buffer, offset) {
     buffer[offset] = this.targetObject[this.propertyName];
   }
@@ -17309,7 +10316,6 @@ var PropertyBinding = class _PropertyBinding {
   _getValue_toArray(buffer, offset) {
     this.resolvedProperty.toArray(buffer, offset);
   }
-  // Direct
   _setValue_direct(buffer, offset) {
     this.targetObject[this.propertyName] = buffer[offset];
   }
@@ -17321,7 +10327,6 @@ var PropertyBinding = class _PropertyBinding {
     this.targetObject[this.propertyName] = buffer[offset];
     this.targetObject.matrixWorldNeedsUpdate = true;
   }
-  // EntireArray
   _setValue_array(buffer, offset) {
     const dest = this.resolvedProperty;
     for (let i = 0, n = dest.length; i !== n; ++i) {
@@ -17342,7 +10347,6 @@ var PropertyBinding = class _PropertyBinding {
     }
     this.targetObject.matrixWorldNeedsUpdate = true;
   }
-  // ArrayElement
   _setValue_arrayElement(buffer, offset) {
     this.resolvedProperty[this.propertyIndex] = buffer[offset];
   }
@@ -17354,7 +10358,6 @@ var PropertyBinding = class _PropertyBinding {
     this.resolvedProperty[this.propertyIndex] = buffer[offset];
     this.targetObject.matrixWorldNeedsUpdate = true;
   }
-  // HasToFromArray
   _setValue_fromArray(buffer, offset) {
     this.resolvedProperty.fromArray(buffer, offset);
   }
@@ -17374,9 +10377,6 @@ var PropertyBinding = class _PropertyBinding {
     this.bind();
     this.setValue(sourceArray, offset);
   }
-  /**
-   * Creates a getter / setter pair for the property tracked by this binding.
-   */
   bind() {
     let targetObject = this.node;
     const parsedPath = this.parsedPath;
@@ -17493,9 +10493,6 @@ var PropertyBinding = class _PropertyBinding {
     this.getValue = this.GetterByBindingType[bindingType];
     this.setValue = this.SetterByBindingTypeAndVersioning[bindingType][versioning];
   }
-  /**
-   * Unbinds the property.
-   */
   unbind() {
     this.node = null;
     this.getValue = this._getValue_unbound;
@@ -17503,90 +10500,24 @@ var PropertyBinding = class _PropertyBinding {
   }
 };
 PropertyBinding.Composite = Composite;
-PropertyBinding.prototype.BindingType = {
-  Direct: 0,
-  EntireArray: 1,
-  ArrayElement: 2,
-  HasFromToArray: 3
-};
-PropertyBinding.prototype.Versioning = {
-  None: 0,
-  NeedsUpdate: 1,
-  MatrixWorldNeedsUpdate: 2
-};
-PropertyBinding.prototype.GetterByBindingType = [
-  PropertyBinding.prototype._getValue_direct,
-  PropertyBinding.prototype._getValue_array,
-  PropertyBinding.prototype._getValue_arrayElement,
-  PropertyBinding.prototype._getValue_toArray
-];
-PropertyBinding.prototype.SetterByBindingTypeAndVersioning = [
-  [
-    // Direct
-    PropertyBinding.prototype._setValue_direct,
-    PropertyBinding.prototype._setValue_direct_setNeedsUpdate,
-    PropertyBinding.prototype._setValue_direct_setMatrixWorldNeedsUpdate
-  ],
-  [
-    // EntireArray
-    PropertyBinding.prototype._setValue_array,
-    PropertyBinding.prototype._setValue_array_setNeedsUpdate,
-    PropertyBinding.prototype._setValue_array_setMatrixWorldNeedsUpdate
-  ],
-  [
-    // ArrayElement
-    PropertyBinding.prototype._setValue_arrayElement,
-    PropertyBinding.prototype._setValue_arrayElement_setNeedsUpdate,
-    PropertyBinding.prototype._setValue_arrayElement_setMatrixWorldNeedsUpdate
-  ],
-  [
-    // HasToFromArray
-    PropertyBinding.prototype._setValue_fromArray,
-    PropertyBinding.prototype._setValue_fromArray_setNeedsUpdate,
-    PropertyBinding.prototype._setValue_fromArray_setMatrixWorldNeedsUpdate
-  ]
-];
+PropertyBinding.prototype.BindingType = { Direct: 0, EntireArray: 1, ArrayElement: 2, HasFromToArray: 3 };
+PropertyBinding.prototype.Versioning = { None: 0, NeedsUpdate: 1, MatrixWorldNeedsUpdate: 2 };
+PropertyBinding.prototype.GetterByBindingType = [PropertyBinding.prototype._getValue_direct, PropertyBinding.prototype._getValue_array, PropertyBinding.prototype._getValue_arrayElement, PropertyBinding.prototype._getValue_toArray];
+PropertyBinding.prototype.SetterByBindingTypeAndVersioning = [[PropertyBinding.prototype._setValue_direct, PropertyBinding.prototype._setValue_direct_setNeedsUpdate, PropertyBinding.prototype._setValue_direct_setMatrixWorldNeedsUpdate], [PropertyBinding.prototype._setValue_array, PropertyBinding.prototype._setValue_array_setNeedsUpdate, PropertyBinding.prototype._setValue_array_setMatrixWorldNeedsUpdate], [PropertyBinding.prototype._setValue_arrayElement, PropertyBinding.prototype._setValue_arrayElement_setNeedsUpdate, PropertyBinding.prototype._setValue_arrayElement_setMatrixWorldNeedsUpdate], [PropertyBinding.prototype._setValue_fromArray, PropertyBinding.prototype._setValue_fromArray_setNeedsUpdate, PropertyBinding.prototype._setValue_fromArray_setMatrixWorldNeedsUpdate]];
 var _controlInterpolantsResultBuffer = new Float32Array(1);
-var _matrix = /* @__PURE__ */ new Matrix4();
+var _matrix = new Matrix4();
 var Raycaster = class {
-  /**
-   * Constructs a new raycaster.
-   *
-   * @param {Vector3} origin - The origin vector where the ray casts from.
-   * @param {Vector3} direction - The (normalized) direction vector that gives direction to the ray.
-   * @param {number} [near=0] - All results returned are further away than near. Near can't be negative.
-   * @param {number} [far=Infinity] - All results returned are closer than far. Far can't be lower than near.
-   */
   constructor(origin, direction, near = 0, far = Infinity) {
     this.ray = new Ray(origin, direction);
     this.near = near;
     this.far = far;
     this.camera = null;
     this.layers = new Layers();
-    this.params = {
-      Mesh: {},
-      Line: { threshold: 1 },
-      LOD: {},
-      Points: { threshold: 1 },
-      Sprite: {}
-    };
+    this.params = { Mesh: {}, Line: { threshold: 1 }, LOD: {}, Points: { threshold: 1 }, Sprite: {} };
   }
-  /**
-   * Updates the ray with a new origin and direction by copying the values from the arguments.
-   *
-   * @param {Vector3} origin - The origin vector where the ray casts from.
-   * @param {Vector3} direction - The (normalized) direction vector that gives direction to the ray.
-   */
   set(origin, direction) {
     this.ray.set(origin, direction);
   }
-  /**
-   * Uses the given coordinates and camera to compute a new origin and direction for the internal ray.
-   *
-   * @param {Vector2} coords - 2D coordinates of the mouse, in normalized device coordinates (NDC).
-   * X and Y components should be between `-1` and `1`.
-   * @param {Camera} camera - The camera from which the ray should originate.
-   */
   setFromCamera(coords, camera) {
     if (camera.isPerspectiveCamera) {
       this.ray.origin.setFromMatrixPosition(camera.matrixWorld);
@@ -17600,72 +10531,17 @@ var Raycaster = class {
       error("Raycaster: Unsupported camera type: " + camera.type);
     }
   }
-  /**
-   * Uses the given WebXR controller to compute a new origin and direction for the internal ray.
-   *
-   * @param {WebXRController} controller - The controller to copy the position and direction from.
-   * @return {Raycaster} A reference to this raycaster.
-   */
   setFromXRController(controller) {
     _matrix.identity().extractRotation(controller.matrixWorld);
     this.ray.origin.setFromMatrixPosition(controller.matrixWorld);
     this.ray.direction.set(0, 0, -1).applyMatrix4(_matrix);
     return this;
   }
-  /**
-   * The intersection point of a raycaster intersection test.
-   * @typedef {Object} Raycaster~Intersection
-   * @property {number} distance - The distance from the ray's origin to the intersection point.
-   * @property {number} distanceToRay -  Some 3D objects e.g. {@link Points} provide the distance of the
-   * intersection to the nearest point on the ray. For other objects it will be `undefined`.
-   * @property {Vector3} point - The intersection point, in world coordinates.
-   * @property {Object} face - The face that has been intersected.
-   * @property {number} faceIndex - The face index.
-   * @property {Object3D} object - The 3D object that has been intersected.
-   * @property {Vector2} uv - U,V coordinates at point of intersection.
-   * @property {Vector2} uv1 - Second set of U,V coordinates at point of intersection.
-   * @property {Vector3} normal - Interpolated normal vector at point of intersection.
-   * @property {number} instanceId - The index number of the instance where the ray
-   * intersects the {@link InstancedMesh}.
-   */
-  /**
-   * Checks all intersection between the ray and the object with or without the
-   * descendants. Intersections are returned sorted by distance, closest first.
-   *
-   * `Raycaster` delegates to the `raycast()` method of the passed 3D object, when
-   * evaluating whether the ray intersects the object or not. This allows meshes to respond
-   * differently to ray casting than lines or points.
-   *
-   * Note that for meshes, faces must be pointed towards the origin of the ray in order
-   * to be detected; intersections of the ray passing through the back of a face will not
-   * be detected. To raycast against both faces of an object, you'll want to set  {@link Material#side}
-   * to `THREE.DoubleSide`.
-   *
-   * Note that a ray hitting a triangle mesh exactly along an edge shared by two faces may be
-   * reported by both faces, resulting in two coincident intersections (identical point and
-   * distance) in the returned array.
-   *
-   * @param {Object3D} object - The 3D object to check for intersection with the ray.
-   * @param {boolean} [recursive=true] - If set to `true`, it also checks all descendants.
-   * Otherwise it only checks intersection with the object.
-   * @param {Array<Raycaster~Intersection>} [intersects=[]] The target array that holds the result of the method.
-   * @return {Array<Raycaster~Intersection>} An array holding the intersection points.
-   */
   intersectObject(object, recursive = true, intersects = []) {
     intersect(object, this, intersects, recursive);
     intersects.sort(ascSort);
     return intersects;
   }
-  /**
-   * Checks all intersection between the ray and the objects with or without
-   * the descendants. Intersections are returned sorted by distance, closest first.
-   *
-   * @param {Array<Object3D>} objects - The 3D objects to check for intersection with the ray.
-   * @param {boolean} [recursive=true] - If set to `true`, it also checks all descendants.
-   * Otherwise it only checks intersection with the object.
-   * @param {Array<Raycaster~Intersection>} [intersects=[]] The target array that holds the result of the method.
-   * @return {Array<Raycaster~Intersection>} An array holding the intersection points.
-   */
   intersectObjects(objects, recursive = true, intersects = []) {
     for (let i = 0, l = objects.length; i < l; i++) {
       intersect(objects[i], this, intersects, recursive);
@@ -17694,64 +10570,22 @@ var Matrix2 = class _Matrix2 {
   static {
     _Matrix2.prototype.isMatrix2 = true;
   }
-  /**
-   * Constructs a new 2x2 matrix. The arguments are supposed to be
-   * in row-major order. If no arguments are provided, the constructor
-   * initializes the matrix as an identity matrix.
-   *
-   * @param {number} [n11] - 1-1 matrix element.
-   * @param {number} [n12] - 1-2 matrix element.
-   * @param {number} [n21] - 2-1 matrix element.
-   * @param {number} [n22] - 2-2 matrix element.
-   */
   constructor(n11, n12, n21, n22) {
-    this.elements = [
-      1,
-      0,
-      0,
-      1
-    ];
+    this.elements = [1, 0, 0, 1];
     if (n11 !== void 0) {
       this.set(n11, n12, n21, n22);
     }
   }
-  /**
-   * Sets this matrix to the 2x2 identity matrix.
-   *
-   * @return {Matrix2} A reference to this matrix.
-   */
   identity() {
-    this.set(
-      1,
-      0,
-      0,
-      1
-    );
+    this.set(1, 0, 0, 1);
     return this;
   }
-  /**
-   * Sets the elements of the matrix from the given array.
-   *
-   * @param {Array<number>} array - The matrix elements in column-major order.
-   * @param {number} [offset=0] - Index of the first element in the array.
-   * @return {Matrix2} A reference to this matrix.
-   */
   fromArray(array, offset = 0) {
     for (let i = 0; i < 4; i++) {
       this.elements[i] = array[i + offset];
     }
     return this;
   }
-  /**
-   * Sets the elements of the matrix.The arguments are supposed to be
-   * in row-major order.
-   *
-   * @param {number} n11 - 1-1 matrix element.
-   * @param {number} n12 - 1-2 matrix element.
-   * @param {number} n21 - 2-1 matrix element.
-   * @param {number} n22 - 2-2 matrix element.
-   * @return {Matrix2} A reference to this matrix.
-   */
   set(n11, n12, n21, n22) {
     const te = this.elements;
     te[0] = n11;
@@ -17764,7 +10598,6 @@ var Matrix2 = class _Matrix2 {
 function getByteLength(width, height, format, type) {
   const typeByteLength = getTextureTypeByteLength(type);
   switch (format) {
-    // https://registry.khronos.org/OpenGL-Refpages/es3.0/html/glTexImage2D.xhtml
     case AlphaFormat:
       return width * height;
     case RedFormat:
@@ -17781,21 +10614,18 @@ function getByteLength(width, height, format, type) {
       return width * height * 4 / typeByteLength.components * typeByteLength.byteLength;
     case RGBAIntegerFormat:
       return width * height * 4 / typeByteLength.components * typeByteLength.byteLength;
-    // https://registry.khronos.org/webgl/extensions/WEBGL_compressed_texture_s3tc_srgb/
     case RGB_S3TC_DXT1_Format:
     case RGBA_S3TC_DXT1_Format:
       return Math.floor((width + 3) / 4) * Math.floor((height + 3) / 4) * 8;
     case RGBA_S3TC_DXT3_Format:
     case RGBA_S3TC_DXT5_Format:
       return Math.floor((width + 3) / 4) * Math.floor((height + 3) / 4) * 16;
-    // https://registry.khronos.org/webgl/extensions/WEBGL_compressed_texture_pvrtc/
     case RGB_PVRTC_2BPPV1_Format:
     case RGBA_PVRTC_2BPPV1_Format:
       return Math.max(width, 16) * Math.max(height, 8) / 4;
     case RGB_PVRTC_4BPPV1_Format:
     case RGBA_PVRTC_4BPPV1_Format:
       return Math.max(width, 8) * Math.max(height, 8) / 2;
-    // https://registry.khronos.org/webgl/extensions/WEBGL_compressed_texture_etc/
     case RGB_ETC1_Format:
     case RGB_ETC2_Format:
     case R11_EAC_Format:
@@ -17805,7 +10635,6 @@ function getByteLength(width, height, format, type) {
     case RG11_EAC_Format:
     case SIGNED_RG11_EAC_Format:
       return Math.floor((width + 3) / 4) * Math.floor((height + 3) / 4) * 16;
-    // https://registry.khronos.org/webgl/extensions/WEBGL_compressed_texture_astc/
     case RGBA_ASTC_4x4_Format:
       return Math.floor((width + 3) / 4) * Math.floor((height + 3) / 4) * 16;
     case RGBA_ASTC_5x4_Format:
@@ -17834,12 +10663,10 @@ function getByteLength(width, height, format, type) {
       return Math.floor((width + 11) / 12) * Math.floor((height + 9) / 10) * 16;
     case RGBA_ASTC_12x12_Format:
       return Math.floor((width + 11) / 12) * Math.floor((height + 11) / 12) * 16;
-    // https://registry.khronos.org/webgl/extensions/EXT_texture_compression_bptc/
     case RGBA_BPTC_Format:
     case RGB_BPTC_SIGNED_Format:
     case RGB_BPTC_UNSIGNED_Format:
       return Math.ceil(width / 4) * Math.ceil(height / 4) * 16;
-    // https://registry.khronos.org/webgl/extensions/EXT_texture_compression_rgtc/
     case RED_RGTC1_Format:
     case SIGNED_RED_RGTC1_Format:
       return Math.ceil(width / 4) * Math.ceil(height / 4) * 8;
@@ -17847,9 +10674,7 @@ function getByteLength(width, height, format, type) {
     case SIGNED_RED_GREEN_RGTC2_Format:
       return Math.ceil(width / 4) * Math.ceil(height / 4) * 16;
   }
-  throw new Error(
-    `Unable to determine texture byte length for ${format} format.`
-  );
+  throw new Error(`Unable to determine texture byte length for ${format} format.`);
 }
 function getTextureTypeByteLength(type) {
   switch (type) {
@@ -17874,9 +10699,7 @@ function getTextureTypeByteLength(type) {
   throw new Error(`THREE.TextureUtils: Unknown texture type ${type}.`);
 }
 if (typeof __THREE_DEVTOOLS__ !== "undefined") {
-  __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("register", { detail: {
-    revision: REVISION
-  } }));
+  __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("register", { detail: { revision: REVISION } }));
 }
 if (typeof window !== "undefined") {
   if (window.__THREE__) {
@@ -17885,13 +10708,11 @@ if (typeof window !== "undefined") {
     window.__THREE__ = REVISION;
   }
 }
-
-// node_modules/three/build/three.module.js
 /**
- * @license
- * Copyright 2010-2026 Three.js Authors
- * SPDX-License-Identifier: MIT
- */
+* @license
+* Copyright 2010-2026 Three.js Authors
+* SPDX-License-Identifier: MIT
+*/
 function WebGLAnimation() {
   let context = null;
   let isAnimating = false;
@@ -17901,25 +10722,20 @@ function WebGLAnimation() {
     requestId = context.requestAnimationFrame(onAnimationFrame);
     animationLoop(time, frame);
   }
-  return {
-    start: function() {
-      if (isAnimating === true) return;
-      if (animationLoop === null) return;
-      if (context === null) return;
-      requestId = context.requestAnimationFrame(onAnimationFrame);
-      isAnimating = true;
-    },
-    stop: function() {
-      if (context !== null) context.cancelAnimationFrame(requestId);
-      isAnimating = false;
-    },
-    setAnimationLoop: function(callback) {
-      animationLoop = callback;
-    },
-    setContext: function(value) {
-      context = value;
-    }
-  };
+  return { start: function() {
+    if (isAnimating === true) return;
+    if (animationLoop === null) return;
+    if (context === null) return;
+    requestId = context.requestAnimationFrame(onAnimationFrame);
+    isAnimating = true;
+  }, stop: function() {
+    if (context !== null) context.cancelAnimationFrame(requestId);
+    isAnimating = false;
+  }, setAnimationLoop: function(callback) {
+    animationLoop = callback;
+  }, setContext: function(value) {
+    context = value;
+  } };
 }
 function WebGLAttributes(gl) {
   const buffers = /* @__PURE__ */ new WeakMap();
@@ -17957,13 +10773,7 @@ function WebGLAttributes(gl) {
     } else {
       throw new Error("THREE.WebGLAttributes: Unsupported buffer data format: " + array);
     }
-    return {
-      buffer,
-      type,
-      bytesPerElement: array.BYTES_PER_ELEMENT,
-      version: attribute.version,
-      size
-    };
+    return { buffer, type, bytesPerElement: array.BYTES_PER_ELEMENT, version: attribute.version, size };
   }
   function updateBuffer(buffer, attribute, bufferType) {
     const array = attribute.array;
@@ -17978,10 +10788,7 @@ function WebGLAttributes(gl) {
         const previousRange = updateRanges[mergeIndex];
         const range = updateRanges[i];
         if (range.start <= previousRange.start + previousRange.count + 1) {
-          previousRange.count = Math.max(
-            previousRange.count,
-            range.start + range.count - previousRange.start
-          );
+          previousRange.count = Math.max(previousRange.count, range.start + range.count - previousRange.start);
         } else {
           ++mergeIndex;
           updateRanges[mergeIndex] = range;
@@ -17990,13 +10797,7 @@ function WebGLAttributes(gl) {
       updateRanges.length = mergeIndex + 1;
       for (let i = 0, l = updateRanges.length; i < l; i++) {
         const range = updateRanges[i];
-        gl.bufferSubData(
-          bufferType,
-          range.start * array.BYTES_PER_ELEMENT,
-          array,
-          range.start,
-          range.count
-        );
+        gl.bufferSubData(bufferType, range.start * array.BYTES_PER_ELEMENT, array, range.start, range.count);
       }
       attribute.clearUpdateRanges();
     }
@@ -18019,12 +10820,7 @@ function WebGLAttributes(gl) {
     if (attribute.isGLBufferAttribute) {
       const cached = buffers.get(attribute);
       if (!cached || cached.version < attribute.version) {
-        buffers.set(attribute, {
-          buffer: attribute.buffer,
-          type: attribute.type,
-          bytesPerElement: attribute.elementSize,
-          version: attribute.version
-        });
+        buffers.set(attribute, { buffer: attribute.buffer, type: attribute.type, bytesPerElement: attribute.elementSize, version: attribute.version });
       }
       return;
     }
@@ -18039,11 +10835,7 @@ function WebGLAttributes(gl) {
       data.version = attribute.version;
     }
   }
-  return {
-    get,
-    remove,
-    update
-  };
+  return { get, remove, update };
 }
 var alphahash_fragment = "#ifdef USE_ALPHAHASH\n	if ( diffuseColor.a < getAlphaHashThreshold( vPosition ) ) discard;\n#endif";
 var alphahash_pars_fragment = "#ifdef USE_ALPHAHASH\n	const float ALPHA_HASH_SCALE = 0.05;\n	float hash2D( vec2 value ) {\n		return fract( 1.0e4 * sin( 17.0 * value.x + 0.1 * value.y ) * ( 0.1 + abs( sin( 13.0 * value.y + value.x ) ) ) );\n	}\n	float hash3D( vec3 value ) {\n		return hash2D( vec2( hash2D( value.xy ), value.z ) );\n	}\n	float getAlphaHashThreshold( vec3 position ) {\n		float maxDeriv = max(\n			length( dFdx( position.xyz ) ),\n			length( dFdy( position.xyz ) )\n		);\n		float pixScale = 1.0 / ( ALPHA_HASH_SCALE * maxDeriv );\n		vec2 pixScales = vec2(\n			exp2( floor( log2( pixScale ) ) ),\n			exp2( ceil( log2( pixScale ) ) )\n		);\n		vec2 alpha = vec2(\n			hash3D( floor( pixScales.x * position.xyz ) ),\n			hash3D( floor( pixScales.y * position.xyz ) )\n		);\n		float lerpFactor = fract( log2( pixScale ) );\n		float x = ( 1.0 - lerpFactor ) * alpha.x + lerpFactor * alpha.y;\n		float a = min( lerpFactor, 1.0 - lerpFactor );\n		vec3 cases = vec3(\n			x * x / ( 2.0 * a * ( 1.0 - a ) ),\n			( x - 0.5 * a ) / ( 1.0 - a ),\n			1.0 - ( ( 1.0 - x ) * ( 1.0 - x ) / ( 2.0 * a * ( 1.0 - a ) ) )\n		);\n		float threshold = ( x < ( 1.0 - a ) )\n			? ( ( x < a ) ? cases.x : cases.y )\n			: cases.z;\n		return clamp( threshold , 1.0e-6, 1.0 );\n	}\n#endif";
@@ -18187,609 +10979,13 @@ var vertex$2 = "#include <common>\n#include <batching_pars_vertex>\n#include <fo
 var fragment$2 = "uniform vec3 color;\nuniform float opacity;\n#include <common>\n#include <fog_pars_fragment>\n#include <bsdfs>\n#include <lights_pars_begin>\n#include <logdepthbuf_pars_fragment>\n#include <shadowmap_pars_fragment>\n#include <shadowmask_pars_fragment>\nvoid main() {\n	#include <logdepthbuf_fragment>\n	gl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() ) );\n	#include <tonemapping_fragment>\n	#include <colorspace_fragment>\n	#include <fog_fragment>\n	#include <premultiplied_alpha_fragment>\n}";
 var vertex$1 = "uniform float rotation;\nuniform vec2 center;\n#include <common>\n#include <uv_pars_vertex>\n#include <fog_pars_vertex>\n#include <logdepthbuf_pars_vertex>\n#include <clipping_planes_pars_vertex>\nvoid main() {\n	#include <uv_vertex>\n	vec4 mvPosition = modelViewMatrix[ 3 ];\n	vec2 scale = vec2( length( modelMatrix[ 0 ].xyz ), length( modelMatrix[ 1 ].xyz ) );\n	#ifndef USE_SIZEATTENUATION\n		bool isPerspective = isPerspectiveMatrix( projectionMatrix );\n		if ( isPerspective ) scale *= - mvPosition.z;\n	#endif\n	vec2 alignedPosition = ( position.xy - ( center - vec2( 0.5 ) ) ) * scale;\n	vec2 rotatedPosition;\n	rotatedPosition.x = cos( rotation ) * alignedPosition.x - sin( rotation ) * alignedPosition.y;\n	rotatedPosition.y = sin( rotation ) * alignedPosition.x + cos( rotation ) * alignedPosition.y;\n	mvPosition.xy += rotatedPosition;\n	gl_Position = projectionMatrix * mvPosition;\n	#include <logdepthbuf_vertex>\n	#include <clipping_planes_vertex>\n	#include <fog_vertex>\n}";
 var fragment$1 = "uniform vec3 diffuse;\nuniform float opacity;\n#include <common>\n#include <uv_pars_fragment>\n#include <map_pars_fragment>\n#include <alphamap_pars_fragment>\n#include <alphatest_pars_fragment>\n#include <alphahash_pars_fragment>\n#include <fog_pars_fragment>\n#include <logdepthbuf_pars_fragment>\n#include <clipping_planes_pars_fragment>\nvoid main() {\n	vec4 diffuseColor = vec4( diffuse, opacity );\n	#include <clipping_planes_fragment>\n	vec3 outgoingLight = vec3( 0.0 );\n	#include <logdepthbuf_fragment>\n	#include <map_fragment>\n	#include <alphamap_fragment>\n	#include <alphatest_fragment>\n	#include <alphahash_fragment>\n	outgoingLight = diffuseColor.rgb;\n	#include <opaque_fragment>\n	#include <tonemapping_fragment>\n	#include <colorspace_fragment>\n	#include <fog_fragment>\n}";
-var ShaderChunk = {
-  alphahash_fragment,
-  alphahash_pars_fragment,
-  alphamap_fragment,
-  alphamap_pars_fragment,
-  alphatest_fragment,
-  alphatest_pars_fragment,
-  aomap_fragment,
-  aomap_pars_fragment,
-  batching_pars_vertex,
-  batching_vertex,
-  begin_vertex,
-  beginnormal_vertex,
-  bsdfs,
-  iridescence_fragment,
-  bumpmap_pars_fragment,
-  clipping_planes_fragment,
-  clipping_planes_pars_fragment,
-  clipping_planes_pars_vertex,
-  clipping_planes_vertex,
-  color_fragment,
-  color_pars_fragment,
-  color_pars_vertex,
-  color_vertex,
-  common,
-  cube_uv_reflection_fragment,
-  defaultnormal_vertex,
-  displacementmap_pars_vertex,
-  displacementmap_vertex,
-  emissivemap_fragment,
-  emissivemap_pars_fragment,
-  colorspace_fragment,
-  colorspace_pars_fragment,
-  envmap_fragment,
-  envmap_common_pars_fragment,
-  envmap_pars_fragment,
-  envmap_pars_vertex,
-  envmap_physical_pars_fragment,
-  envmap_vertex,
-  fog_vertex,
-  fog_pars_vertex,
-  fog_fragment,
-  fog_pars_fragment,
-  gradientmap_pars_fragment,
-  lightmap_pars_fragment,
-  lights_lambert_fragment,
-  lights_lambert_pars_fragment,
-  lights_pars_begin,
-  lights_toon_fragment,
-  lights_toon_pars_fragment,
-  lights_phong_fragment,
-  lights_phong_pars_fragment,
-  lights_physical_fragment,
-  lights_physical_pars_fragment,
-  lights_fragment_begin,
-  lights_fragment_maps,
-  lights_fragment_end,
-  lightprobes_pars_fragment,
-  logdepthbuf_fragment,
-  logdepthbuf_pars_fragment,
-  logdepthbuf_pars_vertex,
-  logdepthbuf_vertex,
-  map_fragment,
-  map_pars_fragment,
-  map_particle_fragment,
-  map_particle_pars_fragment,
-  metalnessmap_fragment,
-  metalnessmap_pars_fragment,
-  morphinstance_vertex,
-  morphcolor_vertex,
-  morphnormal_vertex,
-  morphtarget_pars_vertex,
-  morphtarget_vertex,
-  normal_fragment_begin,
-  normal_fragment_maps,
-  normal_pars_fragment,
-  normal_pars_vertex,
-  normal_vertex,
-  normalmap_pars_fragment,
-  clearcoat_normal_fragment_begin,
-  clearcoat_normal_fragment_maps,
-  clearcoat_pars_fragment,
-  iridescence_pars_fragment,
-  opaque_fragment,
-  packing,
-  premultiplied_alpha_fragment,
-  project_vertex,
-  dithering_fragment,
-  dithering_pars_fragment,
-  roughnessmap_fragment,
-  roughnessmap_pars_fragment,
-  shadowmap_pars_fragment,
-  shadowmap_pars_vertex,
-  shadowmap_vertex,
-  shadowmask_pars_fragment,
-  skinbase_vertex,
-  skinning_pars_vertex,
-  skinning_vertex,
-  skinnormal_vertex,
-  specularmap_fragment,
-  specularmap_pars_fragment,
-  tonemapping_fragment,
-  tonemapping_pars_fragment,
-  transmission_fragment,
-  transmission_pars_fragment,
-  uv_pars_fragment,
-  uv_pars_vertex,
-  uv_vertex,
-  worldpos_vertex,
-  background_vert: vertex$h,
-  background_frag: fragment$h,
-  backgroundCube_vert: vertex$g,
-  backgroundCube_frag: fragment$g,
-  cube_vert: vertex$f,
-  cube_frag: fragment$f,
-  depth_vert: vertex$e,
-  depth_frag: fragment$e,
-  distance_vert: vertex$d,
-  distance_frag: fragment$d,
-  equirect_vert: vertex$c,
-  equirect_frag: fragment$c,
-  linedashed_vert: vertex$b,
-  linedashed_frag: fragment$b,
-  meshbasic_vert: vertex$a,
-  meshbasic_frag: fragment$a,
-  meshlambert_vert: vertex$9,
-  meshlambert_frag: fragment$9,
-  meshmatcap_vert: vertex$8,
-  meshmatcap_frag: fragment$8,
-  meshnormal_vert: vertex$7,
-  meshnormal_frag: fragment$7,
-  meshphong_vert: vertex$6,
-  meshphong_frag: fragment$6,
-  meshphysical_vert: vertex$5,
-  meshphysical_frag: fragment$5,
-  meshtoon_vert: vertex$4,
-  meshtoon_frag: fragment$4,
-  points_vert: vertex$3,
-  points_frag: fragment$3,
-  shadow_vert: vertex$2,
-  shadow_frag: fragment$2,
-  sprite_vert: vertex$1,
-  sprite_frag: fragment$1
-};
-var UniformsLib = {
-  common: {
-    diffuse: { value: /* @__PURE__ */ new Color(16777215) },
-    opacity: { value: 1 },
-    map: { value: null },
-    mapTransform: { value: /* @__PURE__ */ new Matrix3() },
-    alphaMap: { value: null },
-    alphaMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-    alphaTest: { value: 0 }
-  },
-  specularmap: {
-    specularMap: { value: null },
-    specularMapTransform: { value: /* @__PURE__ */ new Matrix3() }
-  },
-  envmap: {
-    envMap: { value: null },
-    envMapRotation: { value: /* @__PURE__ */ new Matrix3() },
-    reflectivity: { value: 1 },
-    // basic, lambert, phong
-    ior: { value: 1.5 },
-    // physical
-    refractionRatio: { value: 0.98 },
-    // basic, lambert, phong
-    dfgLUT: { value: null }
-    // DFG LUT for physically-based rendering
-  },
-  aomap: {
-    aoMap: { value: null },
-    aoMapIntensity: { value: 1 },
-    aoMapTransform: { value: /* @__PURE__ */ new Matrix3() }
-  },
-  lightmap: {
-    lightMap: { value: null },
-    lightMapIntensity: { value: 1 },
-    lightMapTransform: { value: /* @__PURE__ */ new Matrix3() }
-  },
-  bumpmap: {
-    bumpMap: { value: null },
-    bumpMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-    bumpScale: { value: 1 }
-  },
-  normalmap: {
-    normalMap: { value: null },
-    normalMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-    normalScale: { value: /* @__PURE__ */ new Vector2(1, 1) }
-  },
-  displacementmap: {
-    displacementMap: { value: null },
-    displacementMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-    displacementScale: { value: 1 },
-    displacementBias: { value: 0 }
-  },
-  emissivemap: {
-    emissiveMap: { value: null },
-    emissiveMapTransform: { value: /* @__PURE__ */ new Matrix3() }
-  },
-  metalnessmap: {
-    metalnessMap: { value: null },
-    metalnessMapTransform: { value: /* @__PURE__ */ new Matrix3() }
-  },
-  roughnessmap: {
-    roughnessMap: { value: null },
-    roughnessMapTransform: { value: /* @__PURE__ */ new Matrix3() }
-  },
-  gradientmap: {
-    gradientMap: { value: null }
-  },
-  fog: {
-    fogDensity: { value: 25e-5 },
-    fogNear: { value: 1 },
-    fogFar: { value: 2e3 },
-    fogColor: { value: /* @__PURE__ */ new Color(16777215) }
-  },
-  lights: {
-    ambientLightColor: { value: [] },
-    lightProbe: { value: [] },
-    sunLights: { value: [], properties: {
-      direction: {},
-      color: {}
-    } },
-    sunLightShadows: { value: [], properties: {
-      shadowIntensity: 1,
-      shadowBias: {},
-      shadowNormalBias: {},
-      shadowRadius: {},
-      shadowMapSize: {}
-    } },
-    sunShadowMatrix: { value: [] },
-    sunShadowCascade: { value: [] },
-    directionalLights: { value: [], properties: {
-      direction: {},
-      color: {}
-    } },
-    directionalLightShadows: { value: [], properties: {
-      shadowIntensity: 1,
-      shadowBias: {},
-      shadowNormalBias: {},
-      shadowRadius: {},
-      shadowMapSize: {}
-    } },
-    directionalShadowMatrix: { value: [] },
-    spotLights: { value: [], properties: {
-      color: {},
-      position: {},
-      direction: {},
-      distance: {},
-      coneCos: {},
-      penumbraCos: {},
-      decay: {}
-    } },
-    spotLightShadows: { value: [], properties: {
-      shadowIntensity: 1,
-      shadowBias: {},
-      shadowNormalBias: {},
-      shadowRadius: {},
-      shadowMapSize: {}
-    } },
-    spotLightMap: { value: [] },
-    spotLightMatrix: { value: [] },
-    pointLights: { value: [], properties: {
-      color: {},
-      position: {},
-      decay: {},
-      distance: {}
-    } },
-    pointLightShadows: { value: [], properties: {
-      shadowIntensity: 1,
-      shadowBias: {},
-      shadowNormalBias: {},
-      shadowRadius: {},
-      shadowMapSize: {},
-      shadowCameraNear: {},
-      shadowCameraFar: {}
-    } },
-    pointShadowMatrix: { value: [] },
-    hemisphereLights: { value: [], properties: {
-      direction: {},
-      skyColor: {},
-      groundColor: {}
-    } },
-    // TODO (abelnation): RectAreaLight BRDF data needs to be moved from example to main src
-    rectAreaLights: { value: [], properties: {
-      color: {},
-      position: {},
-      width: {},
-      height: {}
-    } },
-    ltc_1: { value: null },
-    ltc_2: { value: null },
-    probesSH: { value: null },
-    probesMin: { value: /* @__PURE__ */ new Vector3() },
-    probesMax: { value: /* @__PURE__ */ new Vector3() },
-    probesResolution: { value: /* @__PURE__ */ new Vector3() }
-  },
-  points: {
-    diffuse: { value: /* @__PURE__ */ new Color(16777215) },
-    opacity: { value: 1 },
-    size: { value: 1 },
-    scale: { value: 1 },
-    map: { value: null },
-    alphaMap: { value: null },
-    alphaMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-    alphaTest: { value: 0 },
-    uvTransform: { value: /* @__PURE__ */ new Matrix3() }
-  },
-  sprite: {
-    diffuse: { value: /* @__PURE__ */ new Color(16777215) },
-    opacity: { value: 1 },
-    center: { value: /* @__PURE__ */ new Vector2(0.5, 0.5) },
-    rotation: { value: 0 },
-    map: { value: null },
-    mapTransform: { value: /* @__PURE__ */ new Matrix3() },
-    alphaMap: { value: null },
-    alphaMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-    alphaTest: { value: 0 }
-  }
-};
-var ShaderLib = {
-  basic: {
-    uniforms: /* @__PURE__ */ mergeUniforms([
-      UniformsLib.common,
-      UniformsLib.specularmap,
-      UniformsLib.envmap,
-      UniformsLib.aomap,
-      UniformsLib.lightmap,
-      UniformsLib.fog
-    ]),
-    vertexShader: ShaderChunk.meshbasic_vert,
-    fragmentShader: ShaderChunk.meshbasic_frag
-  },
-  lambert: {
-    uniforms: /* @__PURE__ */ mergeUniforms([
-      UniformsLib.common,
-      UniformsLib.specularmap,
-      UniformsLib.envmap,
-      UniformsLib.aomap,
-      UniformsLib.lightmap,
-      UniformsLib.emissivemap,
-      UniformsLib.bumpmap,
-      UniformsLib.normalmap,
-      UniformsLib.displacementmap,
-      UniformsLib.fog,
-      UniformsLib.lights,
-      {
-        emissive: { value: /* @__PURE__ */ new Color(0) },
-        envMapIntensity: { value: 1 }
-      }
-    ]),
-    vertexShader: ShaderChunk.meshlambert_vert,
-    fragmentShader: ShaderChunk.meshlambert_frag
-  },
-  phong: {
-    uniforms: /* @__PURE__ */ mergeUniforms([
-      UniformsLib.common,
-      UniformsLib.specularmap,
-      UniformsLib.envmap,
-      UniformsLib.aomap,
-      UniformsLib.lightmap,
-      UniformsLib.emissivemap,
-      UniformsLib.bumpmap,
-      UniformsLib.normalmap,
-      UniformsLib.displacementmap,
-      UniformsLib.fog,
-      UniformsLib.lights,
-      {
-        emissive: { value: /* @__PURE__ */ new Color(0) },
-        specular: { value: /* @__PURE__ */ new Color(1118481) },
-        shininess: { value: 30 },
-        envMapIntensity: { value: 1 }
-      }
-    ]),
-    vertexShader: ShaderChunk.meshphong_vert,
-    fragmentShader: ShaderChunk.meshphong_frag
-  },
-  standard: {
-    uniforms: /* @__PURE__ */ mergeUniforms([
-      UniformsLib.common,
-      UniformsLib.envmap,
-      UniformsLib.aomap,
-      UniformsLib.lightmap,
-      UniformsLib.emissivemap,
-      UniformsLib.bumpmap,
-      UniformsLib.normalmap,
-      UniformsLib.displacementmap,
-      UniformsLib.roughnessmap,
-      UniformsLib.metalnessmap,
-      UniformsLib.fog,
-      UniformsLib.lights,
-      {
-        emissive: { value: /* @__PURE__ */ new Color(0) },
-        roughness: { value: 1 },
-        metalness: { value: 0 },
-        envMapIntensity: { value: 1 }
-      }
-    ]),
-    vertexShader: ShaderChunk.meshphysical_vert,
-    fragmentShader: ShaderChunk.meshphysical_frag
-  },
-  toon: {
-    uniforms: /* @__PURE__ */ mergeUniforms([
-      UniformsLib.common,
-      UniformsLib.aomap,
-      UniformsLib.lightmap,
-      UniformsLib.emissivemap,
-      UniformsLib.bumpmap,
-      UniformsLib.normalmap,
-      UniformsLib.displacementmap,
-      UniformsLib.gradientmap,
-      UniformsLib.fog,
-      UniformsLib.lights,
-      {
-        emissive: { value: /* @__PURE__ */ new Color(0) }
-      }
-    ]),
-    vertexShader: ShaderChunk.meshtoon_vert,
-    fragmentShader: ShaderChunk.meshtoon_frag
-  },
-  matcap: {
-    uniforms: /* @__PURE__ */ mergeUniforms([
-      UniformsLib.common,
-      UniformsLib.bumpmap,
-      UniformsLib.normalmap,
-      UniformsLib.displacementmap,
-      UniformsLib.fog,
-      {
-        matcap: { value: null }
-      }
-    ]),
-    vertexShader: ShaderChunk.meshmatcap_vert,
-    fragmentShader: ShaderChunk.meshmatcap_frag
-  },
-  points: {
-    uniforms: /* @__PURE__ */ mergeUniforms([
-      UniformsLib.points,
-      UniformsLib.fog
-    ]),
-    vertexShader: ShaderChunk.points_vert,
-    fragmentShader: ShaderChunk.points_frag
-  },
-  dashed: {
-    uniforms: /* @__PURE__ */ mergeUniforms([
-      UniformsLib.common,
-      UniformsLib.fog,
-      {
-        scale: { value: 1 },
-        dashSize: { value: 1 },
-        totalSize: { value: 2 }
-      }
-    ]),
-    vertexShader: ShaderChunk.linedashed_vert,
-    fragmentShader: ShaderChunk.linedashed_frag
-  },
-  depth: {
-    uniforms: /* @__PURE__ */ mergeUniforms([
-      UniformsLib.common,
-      UniformsLib.displacementmap
-    ]),
-    vertexShader: ShaderChunk.depth_vert,
-    fragmentShader: ShaderChunk.depth_frag
-  },
-  normal: {
-    uniforms: /* @__PURE__ */ mergeUniforms([
-      UniformsLib.common,
-      UniformsLib.bumpmap,
-      UniformsLib.normalmap,
-      UniformsLib.displacementmap,
-      {
-        opacity: { value: 1 }
-      }
-    ]),
-    vertexShader: ShaderChunk.meshnormal_vert,
-    fragmentShader: ShaderChunk.meshnormal_frag
-  },
-  sprite: {
-    uniforms: /* @__PURE__ */ mergeUniforms([
-      UniformsLib.sprite,
-      UniformsLib.fog
-    ]),
-    vertexShader: ShaderChunk.sprite_vert,
-    fragmentShader: ShaderChunk.sprite_frag
-  },
-  background: {
-    uniforms: {
-      uvTransform: { value: /* @__PURE__ */ new Matrix3() },
-      t2D: { value: null },
-      backgroundIntensity: { value: 1 }
-    },
-    vertexShader: ShaderChunk.background_vert,
-    fragmentShader: ShaderChunk.background_frag
-  },
-  backgroundCube: {
-    uniforms: {
-      envMap: { value: null },
-      backgroundBlurriness: { value: 0 },
-      backgroundIntensity: { value: 1 },
-      backgroundRotation: { value: /* @__PURE__ */ new Matrix3() }
-    },
-    vertexShader: ShaderChunk.backgroundCube_vert,
-    fragmentShader: ShaderChunk.backgroundCube_frag
-  },
-  cube: {
-    uniforms: {
-      tCube: { value: null },
-      tFlip: { value: -1 },
-      opacity: { value: 1 }
-    },
-    vertexShader: ShaderChunk.cube_vert,
-    fragmentShader: ShaderChunk.cube_frag
-  },
-  equirect: {
-    uniforms: {
-      tEquirect: { value: null }
-    },
-    vertexShader: ShaderChunk.equirect_vert,
-    fragmentShader: ShaderChunk.equirect_frag
-  },
-  distance: {
-    uniforms: /* @__PURE__ */ mergeUniforms([
-      UniformsLib.common,
-      UniformsLib.displacementmap,
-      {
-        referencePosition: { value: /* @__PURE__ */ new Vector3() },
-        nearDistance: { value: 1 },
-        farDistance: { value: 1e3 }
-      }
-    ]),
-    vertexShader: ShaderChunk.distance_vert,
-    fragmentShader: ShaderChunk.distance_frag
-  },
-  shadow: {
-    uniforms: /* @__PURE__ */ mergeUniforms([
-      UniformsLib.lights,
-      UniformsLib.fog,
-      {
-        color: { value: /* @__PURE__ */ new Color(0) },
-        opacity: { value: 1 }
-      }
-    ]),
-    vertexShader: ShaderChunk.shadow_vert,
-    fragmentShader: ShaderChunk.shadow_frag
-  }
-};
-ShaderLib.physical = {
-  uniforms: /* @__PURE__ */ mergeUniforms([
-    ShaderLib.standard.uniforms,
-    {
-      clearcoat: { value: 0 },
-      clearcoatMap: { value: null },
-      clearcoatMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-      clearcoatNormalMap: { value: null },
-      clearcoatNormalMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-      clearcoatNormalScale: { value: /* @__PURE__ */ new Vector2(1, 1) },
-      clearcoatRoughness: { value: 0 },
-      clearcoatRoughnessMap: { value: null },
-      clearcoatRoughnessMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-      dispersion: { value: 0 },
-      retroreflectivity: { value: 0 },
-      iridescence: { value: 0 },
-      iridescenceMap: { value: null },
-      iridescenceMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-      iridescenceIOR: { value: 1.3 },
-      iridescenceThicknessMinimum: { value: 100 },
-      iridescenceThicknessMaximum: { value: 400 },
-      iridescenceThicknessMap: { value: null },
-      iridescenceThicknessMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-      sheen: { value: 0 },
-      sheenColor: { value: /* @__PURE__ */ new Color(0) },
-      sheenColorMap: { value: null },
-      sheenColorMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-      sheenRoughness: { value: 1 },
-      sheenRoughnessMap: { value: null },
-      sheenRoughnessMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-      transmission: { value: 0 },
-      transmissionMap: { value: null },
-      transmissionMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-      transmissionSamplerSize: { value: /* @__PURE__ */ new Vector2() },
-      transmissionSamplerMap: { value: null },
-      thickness: { value: 0 },
-      thicknessMap: { value: null },
-      thicknessMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-      attenuationDistance: { value: 0 },
-      attenuationColor: { value: /* @__PURE__ */ new Color(0) },
-      specularColor: { value: /* @__PURE__ */ new Color(1, 1, 1) },
-      specularColorMap: { value: null },
-      specularColorMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-      specularIntensity: { value: 1 },
-      specularIntensityMap: { value: null },
-      specularIntensityMapTransform: { value: /* @__PURE__ */ new Matrix3() },
-      anisotropyVector: { value: /* @__PURE__ */ new Vector2() },
-      anisotropyMap: { value: null },
-      anisotropyMapTransform: { value: /* @__PURE__ */ new Matrix3() }
-    }
-  ]),
-  vertexShader: ShaderChunk.meshphysical_vert,
-  fragmentShader: ShaderChunk.meshphysical_frag
-};
+var ShaderChunk = { alphahash_fragment, alphahash_pars_fragment, alphamap_fragment, alphamap_pars_fragment, alphatest_fragment, alphatest_pars_fragment, aomap_fragment, aomap_pars_fragment, batching_pars_vertex, batching_vertex, begin_vertex, beginnormal_vertex, bsdfs, iridescence_fragment, bumpmap_pars_fragment, clipping_planes_fragment, clipping_planes_pars_fragment, clipping_planes_pars_vertex, clipping_planes_vertex, color_fragment, color_pars_fragment, color_pars_vertex, color_vertex, common, cube_uv_reflection_fragment, defaultnormal_vertex, displacementmap_pars_vertex, displacementmap_vertex, emissivemap_fragment, emissivemap_pars_fragment, colorspace_fragment, colorspace_pars_fragment, envmap_fragment, envmap_common_pars_fragment, envmap_pars_fragment, envmap_pars_vertex, envmap_physical_pars_fragment, envmap_vertex, fog_vertex, fog_pars_vertex, fog_fragment, fog_pars_fragment, gradientmap_pars_fragment, lightmap_pars_fragment, lights_lambert_fragment, lights_lambert_pars_fragment, lights_pars_begin, lights_toon_fragment, lights_toon_pars_fragment, lights_phong_fragment, lights_phong_pars_fragment, lights_physical_fragment, lights_physical_pars_fragment, lights_fragment_begin, lights_fragment_maps, lights_fragment_end, lightprobes_pars_fragment, logdepthbuf_fragment, logdepthbuf_pars_fragment, logdepthbuf_pars_vertex, logdepthbuf_vertex, map_fragment, map_pars_fragment, map_particle_fragment, map_particle_pars_fragment, metalnessmap_fragment, metalnessmap_pars_fragment, morphinstance_vertex, morphcolor_vertex, morphnormal_vertex, morphtarget_pars_vertex, morphtarget_vertex, normal_fragment_begin, normal_fragment_maps, normal_pars_fragment, normal_pars_vertex, normal_vertex, normalmap_pars_fragment, clearcoat_normal_fragment_begin, clearcoat_normal_fragment_maps, clearcoat_pars_fragment, iridescence_pars_fragment, opaque_fragment, packing, premultiplied_alpha_fragment, project_vertex, dithering_fragment, dithering_pars_fragment, roughnessmap_fragment, roughnessmap_pars_fragment, shadowmap_pars_fragment, shadowmap_pars_vertex, shadowmap_vertex, shadowmask_pars_fragment, skinbase_vertex, skinning_pars_vertex, skinning_vertex, skinnormal_vertex, specularmap_fragment, specularmap_pars_fragment, tonemapping_fragment, tonemapping_pars_fragment, transmission_fragment, transmission_pars_fragment, uv_pars_fragment, uv_pars_vertex, uv_vertex, worldpos_vertex, background_vert: vertex$h, background_frag: fragment$h, backgroundCube_vert: vertex$g, backgroundCube_frag: fragment$g, cube_vert: vertex$f, cube_frag: fragment$f, depth_vert: vertex$e, depth_frag: fragment$e, distance_vert: vertex$d, distance_frag: fragment$d, equirect_vert: vertex$c, equirect_frag: fragment$c, linedashed_vert: vertex$b, linedashed_frag: fragment$b, meshbasic_vert: vertex$a, meshbasic_frag: fragment$a, meshlambert_vert: vertex$9, meshlambert_frag: fragment$9, meshmatcap_vert: vertex$8, meshmatcap_frag: fragment$8, meshnormal_vert: vertex$7, meshnormal_frag: fragment$7, meshphong_vert: vertex$6, meshphong_frag: fragment$6, meshphysical_vert: vertex$5, meshphysical_frag: fragment$5, meshtoon_vert: vertex$4, meshtoon_frag: fragment$4, points_vert: vertex$3, points_frag: fragment$3, shadow_vert: vertex$2, shadow_frag: fragment$2, sprite_vert: vertex$1, sprite_frag: fragment$1 };
+var UniformsLib = { common: { diffuse: { value: new Color(16777215) }, opacity: { value: 1 }, map: { value: null }, mapTransform: { value: new Matrix3() }, alphaMap: { value: null }, alphaMapTransform: { value: new Matrix3() }, alphaTest: { value: 0 } }, specularmap: { specularMap: { value: null }, specularMapTransform: { value: new Matrix3() } }, envmap: { envMap: { value: null }, envMapRotation: { value: new Matrix3() }, reflectivity: { value: 1 }, ior: { value: 1.5 }, refractionRatio: { value: 0.98 }, dfgLUT: { value: null } }, aomap: { aoMap: { value: null }, aoMapIntensity: { value: 1 }, aoMapTransform: { value: new Matrix3() } }, lightmap: { lightMap: { value: null }, lightMapIntensity: { value: 1 }, lightMapTransform: { value: new Matrix3() } }, bumpmap: { bumpMap: { value: null }, bumpMapTransform: { value: new Matrix3() }, bumpScale: { value: 1 } }, normalmap: { normalMap: { value: null }, normalMapTransform: { value: new Matrix3() }, normalScale: { value: new Vector2(1, 1) } }, displacementmap: { displacementMap: { value: null }, displacementMapTransform: { value: new Matrix3() }, displacementScale: { value: 1 }, displacementBias: { value: 0 } }, emissivemap: { emissiveMap: { value: null }, emissiveMapTransform: { value: new Matrix3() } }, metalnessmap: { metalnessMap: { value: null }, metalnessMapTransform: { value: new Matrix3() } }, roughnessmap: { roughnessMap: { value: null }, roughnessMapTransform: { value: new Matrix3() } }, gradientmap: { gradientMap: { value: null } }, fog: { fogDensity: { value: 25e-5 }, fogNear: { value: 1 }, fogFar: { value: 2e3 }, fogColor: { value: new Color(16777215) } }, lights: { ambientLightColor: { value: [] }, lightProbe: { value: [] }, sunLights: { value: [], properties: { direction: {}, color: {} } }, sunLightShadows: { value: [], properties: { shadowIntensity: 1, shadowBias: {}, shadowNormalBias: {}, shadowRadius: {}, shadowMapSize: {} } }, sunShadowMatrix: { value: [] }, sunShadowCascade: { value: [] }, directionalLights: { value: [], properties: { direction: {}, color: {} } }, directionalLightShadows: { value: [], properties: { shadowIntensity: 1, shadowBias: {}, shadowNormalBias: {}, shadowRadius: {}, shadowMapSize: {} } }, directionalShadowMatrix: { value: [] }, spotLights: { value: [], properties: { color: {}, position: {}, direction: {}, distance: {}, coneCos: {}, penumbraCos: {}, decay: {} } }, spotLightShadows: { value: [], properties: { shadowIntensity: 1, shadowBias: {}, shadowNormalBias: {}, shadowRadius: {}, shadowMapSize: {} } }, spotLightMap: { value: [] }, spotLightMatrix: { value: [] }, pointLights: { value: [], properties: { color: {}, position: {}, decay: {}, distance: {} } }, pointLightShadows: { value: [], properties: { shadowIntensity: 1, shadowBias: {}, shadowNormalBias: {}, shadowRadius: {}, shadowMapSize: {}, shadowCameraNear: {}, shadowCameraFar: {} } }, pointShadowMatrix: { value: [] }, hemisphereLights: { value: [], properties: { direction: {}, skyColor: {}, groundColor: {} } }, rectAreaLights: { value: [], properties: { color: {}, position: {}, width: {}, height: {} } }, ltc_1: { value: null }, ltc_2: { value: null }, probesSH: { value: null }, probesMin: { value: new Vector3() }, probesMax: { value: new Vector3() }, probesResolution: { value: new Vector3() } }, points: { diffuse: { value: new Color(16777215) }, opacity: { value: 1 }, size: { value: 1 }, scale: { value: 1 }, map: { value: null }, alphaMap: { value: null }, alphaMapTransform: { value: new Matrix3() }, alphaTest: { value: 0 }, uvTransform: { value: new Matrix3() } }, sprite: { diffuse: { value: new Color(16777215) }, opacity: { value: 1 }, center: { value: new Vector2(0.5, 0.5) }, rotation: { value: 0 }, map: { value: null }, mapTransform: { value: new Matrix3() }, alphaMap: { value: null }, alphaMapTransform: { value: new Matrix3() }, alphaTest: { value: 0 } } };
+var ShaderLib = { basic: { uniforms: mergeUniforms([UniformsLib.common, UniformsLib.specularmap, UniformsLib.envmap, UniformsLib.aomap, UniformsLib.lightmap, UniformsLib.fog]), vertexShader: ShaderChunk.meshbasic_vert, fragmentShader: ShaderChunk.meshbasic_frag }, lambert: { uniforms: mergeUniforms([UniformsLib.common, UniformsLib.specularmap, UniformsLib.envmap, UniformsLib.aomap, UniformsLib.lightmap, UniformsLib.emissivemap, UniformsLib.bumpmap, UniformsLib.normalmap, UniformsLib.displacementmap, UniformsLib.fog, UniformsLib.lights, { emissive: { value: new Color(0) }, envMapIntensity: { value: 1 } }]), vertexShader: ShaderChunk.meshlambert_vert, fragmentShader: ShaderChunk.meshlambert_frag }, phong: { uniforms: mergeUniforms([UniformsLib.common, UniformsLib.specularmap, UniformsLib.envmap, UniformsLib.aomap, UniformsLib.lightmap, UniformsLib.emissivemap, UniformsLib.bumpmap, UniformsLib.normalmap, UniformsLib.displacementmap, UniformsLib.fog, UniformsLib.lights, { emissive: { value: new Color(0) }, specular: { value: new Color(1118481) }, shininess: { value: 30 }, envMapIntensity: { value: 1 } }]), vertexShader: ShaderChunk.meshphong_vert, fragmentShader: ShaderChunk.meshphong_frag }, standard: { uniforms: mergeUniforms([UniformsLib.common, UniformsLib.envmap, UniformsLib.aomap, UniformsLib.lightmap, UniformsLib.emissivemap, UniformsLib.bumpmap, UniformsLib.normalmap, UniformsLib.displacementmap, UniformsLib.roughnessmap, UniformsLib.metalnessmap, UniformsLib.fog, UniformsLib.lights, { emissive: { value: new Color(0) }, roughness: { value: 1 }, metalness: { value: 0 }, envMapIntensity: { value: 1 } }]), vertexShader: ShaderChunk.meshphysical_vert, fragmentShader: ShaderChunk.meshphysical_frag }, toon: { uniforms: mergeUniforms([UniformsLib.common, UniformsLib.aomap, UniformsLib.lightmap, UniformsLib.emissivemap, UniformsLib.bumpmap, UniformsLib.normalmap, UniformsLib.displacementmap, UniformsLib.gradientmap, UniformsLib.fog, UniformsLib.lights, { emissive: { value: new Color(0) } }]), vertexShader: ShaderChunk.meshtoon_vert, fragmentShader: ShaderChunk.meshtoon_frag }, matcap: { uniforms: mergeUniforms([UniformsLib.common, UniformsLib.bumpmap, UniformsLib.normalmap, UniformsLib.displacementmap, UniformsLib.fog, { matcap: { value: null } }]), vertexShader: ShaderChunk.meshmatcap_vert, fragmentShader: ShaderChunk.meshmatcap_frag }, points: { uniforms: mergeUniforms([UniformsLib.points, UniformsLib.fog]), vertexShader: ShaderChunk.points_vert, fragmentShader: ShaderChunk.points_frag }, dashed: { uniforms: mergeUniforms([UniformsLib.common, UniformsLib.fog, { scale: { value: 1 }, dashSize: { value: 1 }, totalSize: { value: 2 } }]), vertexShader: ShaderChunk.linedashed_vert, fragmentShader: ShaderChunk.linedashed_frag }, depth: { uniforms: mergeUniforms([UniformsLib.common, UniformsLib.displacementmap]), vertexShader: ShaderChunk.depth_vert, fragmentShader: ShaderChunk.depth_frag }, normal: { uniforms: mergeUniforms([UniformsLib.common, UniformsLib.bumpmap, UniformsLib.normalmap, UniformsLib.displacementmap, { opacity: { value: 1 } }]), vertexShader: ShaderChunk.meshnormal_vert, fragmentShader: ShaderChunk.meshnormal_frag }, sprite: { uniforms: mergeUniforms([UniformsLib.sprite, UniformsLib.fog]), vertexShader: ShaderChunk.sprite_vert, fragmentShader: ShaderChunk.sprite_frag }, background: { uniforms: { uvTransform: { value: new Matrix3() }, t2D: { value: null }, backgroundIntensity: { value: 1 } }, vertexShader: ShaderChunk.background_vert, fragmentShader: ShaderChunk.background_frag }, backgroundCube: { uniforms: { envMap: { value: null }, backgroundBlurriness: { value: 0 }, backgroundIntensity: { value: 1 }, backgroundRotation: { value: new Matrix3() } }, vertexShader: ShaderChunk.backgroundCube_vert, fragmentShader: ShaderChunk.backgroundCube_frag }, cube: { uniforms: { tCube: { value: null }, tFlip: { value: -1 }, opacity: { value: 1 } }, vertexShader: ShaderChunk.cube_vert, fragmentShader: ShaderChunk.cube_frag }, equirect: { uniforms: { tEquirect: { value: null } }, vertexShader: ShaderChunk.equirect_vert, fragmentShader: ShaderChunk.equirect_frag }, distance: { uniforms: mergeUniforms([UniformsLib.common, UniformsLib.displacementmap, { referencePosition: { value: new Vector3() }, nearDistance: { value: 1 }, farDistance: { value: 1e3 } }]), vertexShader: ShaderChunk.distance_vert, fragmentShader: ShaderChunk.distance_frag }, shadow: { uniforms: mergeUniforms([UniformsLib.lights, UniformsLib.fog, { color: { value: new Color(0) }, opacity: { value: 1 } }]), vertexShader: ShaderChunk.shadow_vert, fragmentShader: ShaderChunk.shadow_frag } };
+ShaderLib.physical = { uniforms: mergeUniforms([ShaderLib.standard.uniforms, { clearcoat: { value: 0 }, clearcoatMap: { value: null }, clearcoatMapTransform: { value: new Matrix3() }, clearcoatNormalMap: { value: null }, clearcoatNormalMapTransform: { value: new Matrix3() }, clearcoatNormalScale: { value: new Vector2(1, 1) }, clearcoatRoughness: { value: 0 }, clearcoatRoughnessMap: { value: null }, clearcoatRoughnessMapTransform: { value: new Matrix3() }, dispersion: { value: 0 }, retroreflectivity: { value: 0 }, iridescence: { value: 0 }, iridescenceMap: { value: null }, iridescenceMapTransform: { value: new Matrix3() }, iridescenceIOR: { value: 1.3 }, iridescenceThicknessMinimum: { value: 100 }, iridescenceThicknessMaximum: { value: 400 }, iridescenceThicknessMap: { value: null }, iridescenceThicknessMapTransform: { value: new Matrix3() }, sheen: { value: 0 }, sheenColor: { value: new Color(0) }, sheenColorMap: { value: null }, sheenColorMapTransform: { value: new Matrix3() }, sheenRoughness: { value: 1 }, sheenRoughnessMap: { value: null }, sheenRoughnessMapTransform: { value: new Matrix3() }, transmission: { value: 0 }, transmissionMap: { value: null }, transmissionMapTransform: { value: new Matrix3() }, transmissionSamplerSize: { value: new Vector2() }, transmissionSamplerMap: { value: null }, thickness: { value: 0 }, thicknessMap: { value: null }, thicknessMapTransform: { value: new Matrix3() }, attenuationDistance: { value: 0 }, attenuationColor: { value: new Color(0) }, specularColor: { value: new Color(1, 1, 1) }, specularColorMap: { value: null }, specularColorMapTransform: { value: new Matrix3() }, specularIntensity: { value: 1 }, specularIntensityMap: { value: null }, specularIntensityMapTransform: { value: new Matrix3() }, anisotropyVector: { value: new Vector2() }, anisotropyMap: { value: null }, anisotropyMapTransform: { value: new Matrix3() } }]), vertexShader: ShaderChunk.meshphysical_vert, fragmentShader: ShaderChunk.meshphysical_frag };
 var _rgb = { r: 0, b: 0, g: 0 };
-var _m1$12 = /* @__PURE__ */ new Matrix4();
-var _m$1 = /* @__PURE__ */ new Matrix3();
+var _m1$12 = new Matrix4();
+var _m$1 = new Matrix3();
 _m$1.set(-1, 0, 0, 0, 1, 0, 0, 0, 1);
 function WebGLBackground(renderer, environments, state, objects, alpha, premultipliedAlpha) {
   const clearColor = new Color(0);
@@ -18833,30 +11029,15 @@ function WebGLBackground(renderer, environments, state, objects, alpha, premulti
     const background = getBackground(scene);
     if (background && (background.isCubeTexture || background.mapping === CubeUVReflectionMapping)) {
       if (boxMesh === void 0) {
-        boxMesh = new Mesh(
-          new BoxGeometry(1, 1, 1),
-          new ShaderMaterial({
-            name: "BackgroundCubeMaterial",
-            uniforms: cloneUniforms(ShaderLib.backgroundCube.uniforms),
-            vertexShader: ShaderLib.backgroundCube.vertexShader,
-            fragmentShader: ShaderLib.backgroundCube.fragmentShader,
-            side: BackSide,
-            depthTest: false,
-            depthWrite: false,
-            fog: false,
-            allowOverride: false
-          })
-        );
+        boxMesh = new Mesh(new BoxGeometry(1, 1, 1), new ShaderMaterial({ name: "BackgroundCubeMaterial", uniforms: cloneUniforms(ShaderLib.backgroundCube.uniforms), vertexShader: ShaderLib.backgroundCube.vertexShader, fragmentShader: ShaderLib.backgroundCube.fragmentShader, side: BackSide, depthTest: false, depthWrite: false, fog: false, allowOverride: false }));
         boxMesh.geometry.deleteAttribute("normal");
         boxMesh.geometry.deleteAttribute("uv");
         boxMesh.onBeforeRender = function(renderer2, scene2, camera) {
           this.matrixWorld.copyPosition(camera.matrixWorld);
         };
-        Object.defineProperty(boxMesh.material, "envMap", {
-          get: function() {
-            return this.uniforms.envMap.value;
-          }
-        });
+        Object.defineProperty(boxMesh.material, "envMap", { get: function() {
+          return this.uniforms.envMap.value;
+        } });
         objects.update(boxMesh);
       }
       boxMesh.material.uniforms.envMap.value = background;
@@ -18877,26 +11058,11 @@ function WebGLBackground(renderer, environments, state, objects, alpha, premulti
       renderList.unshift(boxMesh, boxMesh.geometry, boxMesh.material, 0, 0, null);
     } else if (background && background.isTexture) {
       if (planeMesh === void 0) {
-        planeMesh = new Mesh(
-          new PlaneGeometry(2, 2),
-          new ShaderMaterial({
-            name: "BackgroundMaterial",
-            uniforms: cloneUniforms(ShaderLib.background.uniforms),
-            vertexShader: ShaderLib.background.vertexShader,
-            fragmentShader: ShaderLib.background.fragmentShader,
-            side: FrontSide,
-            depthTest: false,
-            depthWrite: false,
-            fog: false,
-            allowOverride: false
-          })
-        );
+        planeMesh = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({ name: "BackgroundMaterial", uniforms: cloneUniforms(ShaderLib.background.uniforms), vertexShader: ShaderLib.background.vertexShader, fragmentShader: ShaderLib.background.fragmentShader, side: FrontSide, depthTest: false, depthWrite: false, fog: false, allowOverride: false }));
         planeMesh.geometry.deleteAttribute("normal");
-        Object.defineProperty(planeMesh.material, "map", {
-          get: function() {
-            return this.uniforms.t2D.value;
-          }
-        });
+        Object.defineProperty(planeMesh.material, "map", { get: function() {
+          return this.uniforms.t2D.value;
+        } });
         objects.update(planeMesh);
       }
       planeMesh.material.uniforms.t2D.value = background;
@@ -18932,26 +11098,18 @@ function WebGLBackground(renderer, environments, state, objects, alpha, premulti
       planeMesh = void 0;
     }
   }
-  return {
-    getClearColor: function() {
-      return clearColor;
-    },
-    setClearColor: function(color, alpha2 = 1) {
-      clearColor.set(color);
-      clearAlpha = alpha2;
-      setClear(clearColor, clearAlpha);
-    },
-    getClearAlpha: function() {
-      return clearAlpha;
-    },
-    setClearAlpha: function(alpha2) {
-      clearAlpha = alpha2;
-      setClear(clearColor, clearAlpha);
-    },
-    render,
-    addToRenderList,
-    dispose
-  };
+  return { getClearColor: function() {
+    return clearColor;
+  }, setClearColor: function(color, alpha2 = 1) {
+    clearColor.set(color);
+    clearAlpha = alpha2;
+    setClear(clearColor, clearAlpha);
+  }, getClearAlpha: function() {
+    return clearAlpha;
+  }, setClearAlpha: function(alpha2) {
+    clearAlpha = alpha2;
+    setClear(clearColor, clearAlpha);
+  }, render, addToRenderList, dispose };
 }
 function WebGLBindingStates(gl, attributes) {
   const maxVertexAttributes = gl.getParameter(gl.MAX_VERTEX_ATTRIBS);
@@ -19022,18 +11180,7 @@ function WebGLBindingStates(gl, attributes) {
       enabledAttributes[i] = 0;
       attributeDivisors[i] = 0;
     }
-    return {
-      // for backward compatibility on non-VAO support browser
-      geometry: null,
-      program: null,
-      wireframe: false,
-      newAttributes,
-      enabledAttributes,
-      attributeDivisors,
-      object: vao,
-      attributes: {},
-      index: null
-    };
+    return { geometry: null, program: null, wireframe: false, newAttributes, enabledAttributes, attributeDivisors, object: vao, attributes: {}, index: null };
   }
   function needsUpdate(object, geometry, program, index) {
     const cachedAttributes = currentState.attributes;
@@ -19165,15 +11312,7 @@ function WebGLBindingStates(gl, attributes) {
             }
             gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
             for (let i = 0; i < programAttribute.locationSize; i++) {
-              vertexAttribPointer(
-                programAttribute.location + i,
-                size / programAttribute.locationSize,
-                type,
-                normalized,
-                stride * bytesPerElement,
-                (offset + size / programAttribute.locationSize * i) * bytesPerElement,
-                integer
-              );
+              vertexAttribPointer(programAttribute.location + i, size / programAttribute.locationSize, type, normalized, stride * bytesPerElement, (offset + size / programAttribute.locationSize * i) * bytesPerElement, integer);
             }
           } else {
             if (geometryAttribute.isInstancedBufferAttribute) {
@@ -19190,15 +11329,7 @@ function WebGLBindingStates(gl, attributes) {
             }
             gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
             for (let i = 0; i < programAttribute.locationSize; i++) {
-              vertexAttribPointer(
-                programAttribute.location + i,
-                size / programAttribute.locationSize,
-                type,
-                normalized,
-                size * bytesPerElement,
-                size / programAttribute.locationSize * i * bytesPerElement,
-                integer
-              );
+              vertexAttribPointer(programAttribute.location + i, size / programAttribute.locationSize, type, normalized, size * bytesPerElement, size / programAttribute.locationSize * i * bytesPerElement, integer);
             }
           }
         } else if (materialDefaultAttributeValues !== void 0) {
@@ -19304,18 +11435,7 @@ function WebGLBindingStates(gl, attributes) {
     defaultState.program = null;
     defaultState.wireframe = false;
   }
-  return {
-    setup,
-    reset,
-    resetDefaultState,
-    dispose,
-    releaseStatesOfGeometry,
-    releaseStatesOfObject,
-    releaseStatesOfProgram,
-    initAttributes,
-    enableAttribute,
-    disableUnusedAttributes
-  };
+  return { setup, reset, resetDefaultState, dispose, releaseStatesOfGeometry, releaseStatesOfObject, releaseStatesOfProgram, initAttributes, enableAttribute, disableUnusedAttributes };
 }
 function WebGLBufferRenderer(gl, extensions, info) {
   let mode;
@@ -19406,27 +11526,7 @@ function WebGLCapabilities(gl, extensions, parameters, utils) {
   const maxFragmentUniforms = gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS);
   const maxSamples = gl.getParameter(gl.MAX_SAMPLES);
   const samples = gl.getParameter(gl.SAMPLES);
-  return {
-    isWebGL2: true,
-    // keeping this for backwards compatibility
-    getMaxAnisotropy,
-    getMaxPrecision,
-    textureFormatReadable,
-    textureTypeReadable,
-    precision,
-    logarithmicDepthBuffer,
-    reversedDepthBuffer,
-    maxTextures,
-    maxVertexTextures,
-    maxTextureSize,
-    maxCubemapSize,
-    maxAttributes,
-    maxVertexUniforms,
-    maxVaryings,
-    maxFragmentUniforms,
-    maxSamples,
-    samples
-  };
+  return { isWebGL2: true, getMaxAnisotropy, getMaxPrecision, textureFormatReadable, textureTypeReadable, precision, logarithmicDepthBuffer, reversedDepthBuffer, maxTextures, maxVertexTextures, maxTextureSize, maxCubemapSize, maxAttributes, maxVertexUniforms, maxVaryings, maxFragmentUniforms, maxSamples, samples };
 }
 function WebGLClipping(properties) {
   const scope = this;
@@ -19436,9 +11536,7 @@ function WebGLClipping(properties) {
   this.numPlanes = 0;
   this.numIntersection = 0;
   this.init = function(planes, enableLocalClipping) {
-    const enabled = planes.length !== 0 || enableLocalClipping || // enable state of previous frame - the clipping code has to
-    // run another frame in order to reset the state:
-    numGlobalPlanes !== 0 || localClippingEnabled;
+    const enabled = planes.length !== 0 || enableLocalClipping || numGlobalPlanes !== 0 || localClippingEnabled;
     localClippingEnabled = enableLocalClipping;
     numGlobalPlanes = planes.length;
     return enabled;
@@ -19512,20 +11610,15 @@ var LOD_MIN = 4;
 var EXTRA_LODS = 6;
 var BLUR_SAMPLES = 20;
 var GGX_SAMPLES = 256;
-var _flatCamera = /* @__PURE__ */ new OrthographicCamera();
-var _clearColor = /* @__PURE__ */ new Color();
+var _flatCamera = new OrthographicCamera();
+var _clearColor = new Color();
 var _oldTarget = null;
 var _oldActiveCubeFace = 0;
 var _oldActiveMipmapLevel = 0;
 var _oldXrEnabled = false;
-var _origin = /* @__PURE__ */ new Vector3();
-var _direction = /* @__PURE__ */ new Vector3();
+var _origin = new Vector3();
+var _direction = new Vector3();
 var PMREMGenerator = class {
-  /**
-   * Constructs a new PMREM generator.
-   *
-   * @param {WebGLRenderer} renderer - The renderer.
-   */
   constructor(renderer) {
     this._renderer = renderer;
     this._pingPongRenderTarget = null;
@@ -19539,26 +11632,8 @@ var PMREMGenerator = class {
     this._blurMaterial = null;
     this._ggxMaterial = null;
   }
-  /**
-   * Generates a PMREM from a supplied Scene, which can be faster than using an
-   * image if networking bandwidth is low. Optional sigma specifies a blur radius
-   * in radians to be applied to the scene before PMREM generation. Optional near
-   * and far planes ensure the scene is rendered in its entirety.
-   *
-   * @param {Scene} scene - The scene to be captured.
-   * @param {number} [sigma=0] - The blur radius in radians.
-   * @param {number} [near=0.1] - The near plane distance.
-   * @param {number} [far=100] - The far plane distance.
-   * @param {Object} [options={}] - The configuration options.
-   * @param {number} [options.size=256] - The texture size of the PMREM.
-   * @param {Vector3} [options.position=origin] - The position of the internal cube camera that renders the scene.
-   * @return {WebGLRenderTarget} The resulting PMREM.
-   */
   fromScene(scene, sigma = 0, near = 0.1, far = 100, options = {}) {
-    const {
-      size = 256,
-      position = _origin
-    } = options;
+    const { size = 256, position = _origin } = options;
     _oldTarget = this._renderer.getRenderTarget();
     _oldActiveCubeFace = this._renderer.getActiveCubeFace();
     _oldActiveMipmapLevel = this._renderer.getActiveMipmapLevel();
@@ -19575,57 +11650,24 @@ var PMREMGenerator = class {
     this._cleanup(cubeUVRenderTarget);
     return cubeUVRenderTarget;
   }
-  /**
-   * Generates a PMREM from an equirectangular texture, which can be either LDR
-   * or HDR. The ideal input image size is 1k (1024 x 512), as this matches best
-   * with the 256 x 256 cubemap output. The minimum supported input image size
-   * is 64 x 32.
-   *
-   * @param {Texture} equirectangular - The equirectangular texture to be converted.
-   * @param {?WebGLRenderTarget} [renderTarget=null] - The render target to use.
-   * @return {WebGLRenderTarget} The resulting PMREM.
-   */
   fromEquirectangular(equirectangular, renderTarget = null) {
     return this._fromTexture(equirectangular, renderTarget);
   }
-  /**
-   * Generates a PMREM from an cubemap texture, which can be either LDR
-   * or HDR. The ideal input cube size is 256 x 256, as this matches best
-   * with the 256 x 256 cubemap output. The minimum supported input cube
-   * size is 16 x 16 per face.
-   *
-   * @param {Texture} cubemap - The cubemap texture to be converted.
-   * @param {?WebGLRenderTarget} [renderTarget=null] - The render target to use.
-   * @return {WebGLRenderTarget} The resulting PMREM.
-   */
   fromCubemap(cubemap, renderTarget = null) {
     return this._fromTexture(cubemap, renderTarget);
   }
-  /**
-   * Pre-compiles the cubemap shader. You can get faster start-up by invoking this method during
-   * your texture's network fetch for increased concurrency.
-   */
   compileCubemapShader() {
     if (this._cubemapMaterial === null) {
       this._cubemapMaterial = _getCubemapMaterial();
       this._compileMaterial(this._cubemapMaterial);
     }
   }
-  /**
-   * Pre-compiles the equirectangular shader. You can get faster start-up by invoking this method during
-   * your texture's network fetch for increased concurrency.
-   */
   compileEquirectangularShader() {
     if (this._equirectMaterial === null) {
       this._equirectMaterial = _getEquirectMaterial();
       this._compileMaterial(this._equirectMaterial);
     }
   }
-  /**
-   * Disposes of the PMREMGenerator's internal memory. Note that PMREMGenerator is a static class,
-   * so you should not need more than one PMREMGenerator object. If you do, calling dispose() on
-   * one of them will cause any others to also become unusable.
-   */
   dispose() {
     this._dispose();
     if (this._cubemapMaterial !== null) this._cubemapMaterial.dispose();
@@ -19635,7 +11677,6 @@ var PMREMGenerator = class {
       this._backgroundBox.material.dispose();
     }
   }
-  // private interface
   _setSize(cubeSize) {
     this._lodMax = Math.floor(Math.log2(cubeSize));
     this._cubeSize = Math.pow(2, this._lodMax);
@@ -19674,15 +11715,7 @@ var PMREMGenerator = class {
   _allocateTargets() {
     const width = 3 * Math.max(this._cubeSize, 16 * 7);
     const height = 4 * this._cubeSize;
-    const params = {
-      magFilter: LinearFilter,
-      minFilter: LinearFilter,
-      generateMipmaps: false,
-      type: HalfFloatType,
-      format: RGBAFormat,
-      colorSpace: LinearSRGBColorSpace,
-      depthBuffer: false
-    };
+    const params = { magFilter: LinearFilter, minFilter: LinearFilter, generateMipmaps: false, type: HalfFloatType, format: RGBAFormat, colorSpace: LinearSRGBColorSpace, depthBuffer: false };
     const cubeUVRenderTarget = _createRenderTarget(width, height, params);
     if (this._pingPongRenderTarget === null || this._pingPongRenderTarget.width !== width || this._pingPongRenderTarget.height !== height) {
       if (this._pingPongRenderTarget !== null) {
@@ -19719,15 +11752,7 @@ var PMREMGenerator = class {
       renderer.setRenderTarget(null);
     }
     if (this._backgroundBox === null) {
-      this._backgroundBox = new Mesh(
-        new BoxGeometry(),
-        new MeshBasicMaterial({
-          name: "PMREM.Background",
-          side: BackSide,
-          depthWrite: false,
-          depthTest: false
-        })
-      );
+      this._backgroundBox = new Mesh(new BoxGeometry(), new MeshBasicMaterial({ name: "PMREM.Background", side: BackSide, depthWrite: false, depthTest: false }));
     }
     const backgroundBox = this._backgroundBox;
     const backgroundMaterial = backgroundBox.material;
@@ -19803,17 +11828,6 @@ var PMREMGenerator = class {
     }
     renderer.autoClear = autoClear;
   }
-  /**
-   * Applies GGX VNDF importance sampling filter to generate a prefiltered environment map.
-   * Uses Monte Carlo integration with VNDF importance sampling to accurately represent the
-   * GGX BRDF for physically-based rendering. Reads from the previous LOD level and
-   * applies incremental roughness filtering to avoid over-blurring.
-   *
-   * @private
-   * @param {WebGLRenderTarget} cubeUVRenderTarget
-   * @param {number} lodIn - Source LOD level to read from
-   * @param {number} lodOut - Target LOD level to write to
-   */
   _applyGGXFilter(cubeUVRenderTarget, lodIn, lodOut) {
     const renderer = this._renderer;
     const pingPongRenderTarget = this._pingPongRenderTarget;
@@ -19843,19 +11857,6 @@ var PMREMGenerator = class {
     renderer.setRenderTarget(cubeUVRenderTarget);
     renderer.render(ggxMesh, _flatCamera);
   }
-  /**
-   * This is a two-pass Gaussian blur for a cubemap. Each pass importance-samples
-   * the Gaussian along a spiral kernel (Golden Angle), which distributes samples
-   * isotropically on the sphere (no pole artifacts).
-   *
-   * Used for initial scene blur in fromScene() method when sigma > 0.
-   *
-   * @private
-   * @param {WebGLRenderTarget} cubeUVRenderTarget
-   * @param {number} lodIn
-   * @param {number} lodOut
-   * @param {number} sigma
-   */
   _blur(cubeUVRenderTarget, lodIn, lodOut, sigma) {
     const pingPongRenderTarget = this._pingPongRenderTarget;
     const blurSigma = Math.min(sigma, Math.PI) / Math.SQRT2;
@@ -19899,26 +11900,7 @@ function _createPlanes(lodMax) {
     for (let face = 0; face < cubeFaces; face++) {
       const x = face % 3 * 2 / 3 - 1;
       const y = face > 2 ? 0 : -1;
-      const coordinates = [
-        x,
-        y,
-        0,
-        x + 2 / 3,
-        y,
-        0,
-        x + 2 / 3,
-        y + 1,
-        0,
-        x,
-        y,
-        0,
-        x + 2 / 3,
-        y + 1,
-        0,
-        x,
-        y + 1,
-        0
-      ];
+      const coordinates = [x, y, 0, x + 2 / 3, y, 0, x + 2 / 3, y + 1, 0, x, y, 0, x + 2 / 3, y + 1, 0, x, y + 1, 0];
       position.set(coordinates, positionSize * vertices * face);
       for (let vertex2 = 0; vertex2 < vertices; vertex2++) {
         const u = uv1[vertex2 * 2] * 2 - 1;
@@ -19961,23 +11943,7 @@ function _setViewport(target, x, y, width, height) {
   target.scissor.set(x, y, width, height);
 }
 function _getGGXShader(lodMax, width, height) {
-  const shaderMaterial = new ShaderMaterial({
-    name: "PMREMGGXConvolution",
-    defines: {
-      "GGX_SAMPLES": GGX_SAMPLES,
-      "CUBEUV_TEXEL_WIDTH": 1 / width,
-      "CUBEUV_TEXEL_HEIGHT": 1 / height,
-      "CUBEUV_MAX_MIP": `${lodMax}.0`
-    },
-    uniforms: {
-      "envMap": { value: null },
-      "roughness": { value: 0 },
-      "mipInt": { value: 0 }
-    },
-    vertexShader: _getCommonVertexShader(),
-    fragmentShader: (
-      /* glsl */
-      `
+  const shaderMaterial = new ShaderMaterial({ name: "PMREMGGXConvolution", defines: { "GGX_SAMPLES": GGX_SAMPLES, "CUBEUV_TEXEL_WIDTH": 1 / width, "CUBEUV_TEXEL_HEIGHT": 1 / height, "CUBEUV_MAX_MIP": `${lodMax}.0` }, uniforms: { "envMap": { value: null }, "roughness": { value: 0 }, "mipInt": { value: 0 } }, vertexShader: _getCommonVertexShader(), fragmentShader: `
 
 			precision highp float;
 			precision highp int;
@@ -20081,32 +12047,11 @@ function _getGGXShader(lodMax, width, height) {
 
 				gl_FragColor = vec4(prefilteredColor, 1.0);
 			}
-		`
-    ),
-    blending: NoBlending,
-    depthTest: false,
-    depthWrite: false
-  });
+		`, blending: NoBlending, depthTest: false, depthWrite: false });
   return shaderMaterial;
 }
 function _getBlurShader(lodMax, width, height) {
-  const shaderMaterial = new ShaderMaterial({
-    name: "SphericalGaussianBlur",
-    defines: {
-      "SAMPLES": BLUR_SAMPLES,
-      "CUBEUV_TEXEL_WIDTH": 1 / width,
-      "CUBEUV_TEXEL_HEIGHT": 1 / height,
-      "CUBEUV_MAX_MIP": `${lodMax}.0`
-    },
-    uniforms: {
-      "envMap": { value: null },
-      "sigma": { value: 0 },
-      "mipInt": { value: 0 }
-    },
-    vertexShader: _getCommonVertexShader(),
-    fragmentShader: (
-      /* glsl */
-      `
+  const shaderMaterial = new ShaderMaterial({ name: "SphericalGaussianBlur", defines: { "SAMPLES": BLUR_SAMPLES, "CUBEUV_TEXEL_WIDTH": 1 / width, "CUBEUV_TEXEL_HEIGHT": 1 / height, "CUBEUV_MAX_MIP": `${lodMax}.0` }, uniforms: { "envMap": { value: null }, "sigma": { value: 0 }, "mipInt": { value: 0 } }, vertexShader: _getCommonVertexShader(), fragmentShader: `
 
 			precision highp float;
 			precision highp int;
@@ -20166,24 +12111,11 @@ function _getBlurShader(lodMax, width, height) {
 				gl_FragColor = vec4( accumColor / accumWeight, 1.0 );
 
 			}
-		`
-    ),
-    blending: NoBlending,
-    depthTest: false,
-    depthWrite: false
-  });
+		`, blending: NoBlending, depthTest: false, depthWrite: false });
   return shaderMaterial;
 }
 function _getEquirectMaterial() {
-  return new ShaderMaterial({
-    name: "EquirectangularToCubeUV",
-    uniforms: {
-      "envMap": { value: null }
-    },
-    vertexShader: _getCommonVertexShader(),
-    fragmentShader: (
-      /* glsl */
-      `
+  return new ShaderMaterial({ name: "EquirectangularToCubeUV", uniforms: { "envMap": { value: null } }, vertexShader: _getCommonVertexShader(), fragmentShader: `
 
 			precision mediump float;
 			precision mediump int;
@@ -20202,24 +12134,10 @@ function _getEquirectMaterial() {
 				gl_FragColor = vec4( texture2D ( envMap, uv ).rgb, 1.0 );
 
 			}
-		`
-    ),
-    blending: NoBlending,
-    depthTest: false,
-    depthWrite: false
-  });
+		`, blending: NoBlending, depthTest: false, depthWrite: false });
 }
 function _getCubemapMaterial() {
-  return new ShaderMaterial({
-    name: "CubemapToCubeUV",
-    uniforms: {
-      "envMap": { value: null },
-      "flipEnvMap": { value: -1 }
-    },
-    vertexShader: _getCommonVertexShader(),
-    fragmentShader: (
-      /* glsl */
-      `
+  return new ShaderMaterial({ name: "CubemapToCubeUV", uniforms: { "envMap": { value: null }, "flipEnvMap": { value: -1 } }, vertexShader: _getCommonVertexShader(), fragmentShader: `
 
 			precision mediump float;
 			precision mediump int;
@@ -20235,17 +12153,10 @@ function _getCubemapMaterial() {
 				gl_FragColor = textureCube( envMap, vec3( flipEnvMap * vOutputDirection.x, vOutputDirection.yz ) );
 
 			}
-		`
-    ),
-    blending: NoBlending,
-    depthTest: false,
-    depthWrite: false
-  });
+		`, blending: NoBlending, depthTest: false, depthWrite: false });
 }
 function _getCommonVertexShader() {
-  return (
-    /* glsl */
-    `
+  return `
 
 		precision mediump float;
 		precision mediump int;
@@ -20260,16 +12171,9 @@ function _getCommonVertexShader() {
 			gl_Position = vec4( position, 1.0 );
 
 		}
-	`
-  );
+	`;
 }
 var WebGLCubeRenderTarget = class extends WebGLRenderTarget {
-  /**
-   * Constructs a new cube render target.
-   *
-   * @param {number} [size=1] - The size of the render target.
-   * @param {RenderTarget~Options} [options] - The configuration object.
-   */
   constructor(size = 1, options = {}) {
     super(size, size, options);
     this.isWebGLCubeRenderTarget = true;
@@ -20279,26 +12183,13 @@ var WebGLCubeRenderTarget = class extends WebGLRenderTarget {
     this._setTextureOptions(options);
     this.texture.isRenderTargetTexture = true;
   }
-  /**
-   * Converts the given equirectangular texture to a cube map.
-   *
-   * @param {WebGLRenderer} renderer - The renderer.
-   * @param {Texture} texture - The equirectangular texture.
-   * @return {WebGLCubeRenderTarget} A reference to this cube render target.
-   */
   fromEquirectangularTexture(renderer, texture) {
     this.texture.type = texture.type;
     this.texture.colorSpace = texture.colorSpace;
     this.texture.generateMipmaps = texture.generateMipmaps;
     this.texture.minFilter = texture.minFilter;
     this.texture.magFilter = texture.magFilter;
-    const shader = {
-      uniforms: {
-        tEquirect: { value: null }
-      },
-      vertexShader: (
-        /* glsl */
-        `
+    const shader = { uniforms: { tEquirect: { value: null } }, vertexShader: `
 
 				varying vec3 vWorldDirection;
 
@@ -20316,11 +12207,7 @@ var WebGLCubeRenderTarget = class extends WebGLRenderTarget {
 					#include <project_vertex>
 
 				}
-			`
-      ),
-      fragmentShader: (
-        /* glsl */
-        `
+			`, fragmentShader: `
 
 				uniform sampler2D tEquirect;
 
@@ -20337,18 +12224,9 @@ var WebGLCubeRenderTarget = class extends WebGLRenderTarget {
 					gl_FragColor = texture2D( tEquirect, sampleUV );
 
 				}
-			`
-      )
-    };
+			` };
     const geometry = new BoxGeometry(5, 5, 5);
-    const material = new ShaderMaterial({
-      name: "CubemapFromEquirect",
-      uniforms: cloneUniforms(shader.uniforms),
-      vertexShader: shader.vertexShader,
-      fragmentShader: shader.fragmentShader,
-      side: BackSide,
-      blending: NoBlending
-    });
+    const material = new ShaderMaterial({ name: "CubemapFromEquirect", uniforms: cloneUniforms(shader.uniforms), vertexShader: shader.vertexShader, fragmentShader: shader.fragmentShader, side: BackSide, blending: NoBlending });
     material.uniforms.tEquirect.value = texture;
     const mesh = new Mesh(geometry, material);
     const currentMinFilter = texture.minFilter;
@@ -20360,14 +12238,6 @@ var WebGLCubeRenderTarget = class extends WebGLRenderTarget {
     mesh.material.dispose();
     return this;
   }
-  /**
-   * Clears this cube render target.
-   *
-   * @param {WebGLRenderer} renderer - The renderer.
-   * @param {boolean} [color=true] - Whether the color buffer should be cleared or not.
-   * @param {boolean} [depth=true] - Whether the depth buffer should be cleared or not.
-   * @param {boolean} [stencil=true] - Whether the stencil buffer should be cleared or not.
-   */
   clear(renderer, color = true, depth = true, stencil = true) {
     const currentRenderTarget = renderer.getRenderTarget();
     for (let i = 0; i < 6; i++) {
@@ -20488,10 +12358,7 @@ function WebGLEnvironments(renderer) {
       pmremGenerator = null;
     }
   }
-  return {
-    get,
-    dispose
-  };
+  return { get, dispose };
 }
 function WebGLExtensions(gl) {
   const extensions = {};
@@ -20503,26 +12370,22 @@ function WebGLExtensions(gl) {
     extensions[name] = extension;
     return extension;
   }
-  return {
-    has: function(name) {
-      return getExtension(name) !== null;
-    },
-    init: function() {
-      getExtension("EXT_color_buffer_float");
-      getExtension("WEBGL_clip_cull_distance");
-      getExtension("OES_texture_float_linear");
-      getExtension("EXT_color_buffer_half_float");
-      getExtension("WEBGL_multisampled_render_to_texture");
-      getExtension("WEBGL_render_shared_exponent");
-    },
-    get: function(name) {
-      const extension = getExtension(name);
-      if (extension === null) {
-        warnOnce("WebGLRenderer: " + name + " extension not supported.");
-      }
-      return extension;
+  return { has: function(name) {
+    return getExtension(name) !== null;
+  }, init: function() {
+    getExtension("EXT_color_buffer_float");
+    getExtension("WEBGL_clip_cull_distance");
+    getExtension("OES_texture_float_linear");
+    getExtension("EXT_color_buffer_half_float");
+    getExtension("WEBGL_multisampled_render_to_texture");
+    getExtension("WEBGL_render_shared_exponent");
+  }, get: function(name) {
+    const extension = getExtension(name);
+    if (extension === null) {
+      warnOnce("WebGLRenderer: " + name + " extension not supported.");
     }
-  };
+    return extension;
+  } };
 }
 function WebGLGeometries(gl, attributes, info, bindingStates) {
   const geometries = {};
@@ -20608,11 +12471,7 @@ function WebGLGeometries(gl, attributes, info, bindingStates) {
     }
     return wireframeAttributes.get(geometry);
   }
-  return {
-    get,
-    update,
-    getWireframeAttribute
-  };
+  return { get, update, getWireframeAttribute };
 }
 function WebGLIndexedBufferRenderer(gl, extensions, info) {
   let mode;
@@ -20650,17 +12509,8 @@ function WebGLIndexedBufferRenderer(gl, extensions, info) {
   this.renderMultiDraw = renderMultiDraw;
 }
 function WebGLInfo(gl) {
-  const memory = {
-    geometries: 0,
-    textures: 0
-  };
-  const render = {
-    frame: 0,
-    calls: 0,
-    triangles: 0,
-    points: 0,
-    lines: 0
-  };
+  const memory = { geometries: 0, textures: 0 };
+  const render = { frame: 0, calls: 0, triangles: 0, points: 0, lines: 0 };
   function update(count, mode, instanceCount) {
     render.calls++;
     switch (mode) {
@@ -20690,14 +12540,7 @@ function WebGLInfo(gl) {
     render.points = 0;
     render.lines = 0;
   }
-  return {
-    memory,
-    render,
-    programs: null,
-    autoReset: true,
-    reset,
-    update
-  };
+  return { memory, render, programs: null, autoReset: true, reset, update };
 }
 function WebGLMorphtargets(gl, capabilities, textures) {
   const morphTextures = /* @__PURE__ */ new WeakMap();
@@ -20765,11 +12608,7 @@ function WebGLMorphtargets(gl, capabilities, textures) {
           }
         }
       }
-      entry = {
-        count: morphTargetsCount,
-        texture,
-        size: new Vector2(width, height)
-      };
+      entry = { count: morphTargetsCount, texture, size: new Vector2(width, height) };
       morphTextures.set(geometry, entry);
       geometry.addEventListener("dispose", disposeTexture);
     }
@@ -20787,9 +12626,7 @@ function WebGLMorphtargets(gl, capabilities, textures) {
     program.getUniforms().setValue(gl, "morphTargetsTexture", entry.texture, textures);
     program.getUniforms().setValue(gl, "morphTargetsTextureSize", entry.size);
   }
-  return {
-    update
-  };
+  return { update };
 }
 function WebGLObjects(gl, geometries, attributes, bindingStates, info) {
   let updateMap = /* @__PURE__ */ new WeakMap();
@@ -20832,43 +12669,17 @@ function WebGLObjects(gl, geometries, attributes, bindingStates, info) {
     attributes.remove(instancedMesh.instanceMatrix);
     if (instancedMesh.instanceColor !== null) attributes.remove(instancedMesh.instanceColor);
   }
-  return {
-    update,
-    dispose
-  };
+  return { update, dispose };
 }
-var toneMappingMap = {
-  [LinearToneMapping]: "LINEAR_TONE_MAPPING",
-  [ReinhardToneMapping]: "REINHARD_TONE_MAPPING",
-  [CineonToneMapping]: "CINEON_TONE_MAPPING",
-  [ACESFilmicToneMapping]: "ACES_FILMIC_TONE_MAPPING",
-  [AgXToneMapping]: "AGX_TONE_MAPPING",
-  [NeutralToneMapping]: "NEUTRAL_TONE_MAPPING",
-  [CustomToneMapping]: "CUSTOM_TONE_MAPPING"
-};
+var toneMappingMap = { [LinearToneMapping]: "LINEAR_TONE_MAPPING", [ReinhardToneMapping]: "REINHARD_TONE_MAPPING", [CineonToneMapping]: "CINEON_TONE_MAPPING", [ACESFilmicToneMapping]: "ACES_FILMIC_TONE_MAPPING", [AgXToneMapping]: "AGX_TONE_MAPPING", [NeutralToneMapping]: "NEUTRAL_TONE_MAPPING", [CustomToneMapping]: "CUSTOM_TONE_MAPPING" };
 function WebGLOutput(type, width, height, antialias, depth, stencil) {
-  const targetScene = new WebGLRenderTarget(width, height, {
-    type,
-    depthBuffer: depth,
-    stencilBuffer: stencil,
-    samples: antialias ? 4 : 0,
-    storeMultisampledDepthBuffer: false,
-    storeMultisampledStencilBuffer: false,
-    resolveDepthBuffer: false,
-    resolveStencilBuffer: false
-  });
+  const targetScene = new WebGLRenderTarget(width, height, { type, depthBuffer: depth, stencilBuffer: stencil, samples: antialias ? 4 : 0, storeMultisampledDepthBuffer: false, storeMultisampledStencilBuffer: false, resolveDepthBuffer: false, resolveStencilBuffer: false });
   let targetA = null;
   let targetB = null;
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute([-1, 3, 0, -1, -1, 0, 3, -1, 0], 3));
   geometry.setAttribute("uv", new Float32BufferAttribute([0, 2, 0, 0, 2, 0], 2));
-  const material = new RawShaderMaterial({
-    uniforms: {
-      tDiffuse: { value: null }
-    },
-    vertexShader: (
-      /* glsl */
-      `
+  const material = new RawShaderMaterial({ uniforms: { tDiffuse: { value: null } }, vertexShader: `
 			precision highp float;
 
 			uniform mat4 modelViewMatrix;
@@ -20882,11 +12693,7 @@ function WebGLOutput(type, width, height, antialias, depth, stencil) {
 			void main() {
 				vUv = uv;
 				gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
-			}`
-    ),
-    fragmentShader: (
-      /* glsl */
-      `
+			}`, fragmentShader: `
 			precision highp float;
 
 			uniform sampler2D tDiffuse;
@@ -20918,11 +12725,7 @@ function WebGLOutput(type, width, height, antialias, depth, stencil) {
 				#ifdef SRGB_TRANSFER
 					gl_FragColor = sRGBTransferOETF( gl_FragColor );
 				#endif
-			}`
-    ),
-    depthTest: false,
-    depthWrite: false
-  });
+			}`, depthTest: false, depthWrite: false });
   const mesh = new Mesh(geometry, material);
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
   let _outputColorSpace = null;
@@ -21016,11 +12819,11 @@ function WebGLOutput(type, width, height, antialias, depth, stencil) {
     material.dispose();
   };
 }
-var emptyTexture = /* @__PURE__ */ new Texture();
-var emptyShadowTexture = /* @__PURE__ */ new DepthTexture(1, 1);
-var emptyArrayTexture = /* @__PURE__ */ new DataArrayTexture();
-var empty3dTexture = /* @__PURE__ */ new Data3DTexture();
-var emptyCubeTexture = /* @__PURE__ */ new CubeTexture();
+var emptyTexture = new Texture();
+var emptyShadowTexture = new DepthTexture(1, 1);
+var emptyArrayTexture = new DataArrayTexture();
+var empty3dTexture = new Data3DTexture();
+var emptyCubeTexture = new CubeTexture();
 var arrayCacheF32 = [];
 var arrayCacheI32 = [];
 var mat4array = new Float32Array(16);
@@ -21316,83 +13119,56 @@ function getSingularSetter(type) {
   switch (type) {
     case 5126:
       return setValueV1f;
-    // FLOAT
     case 35664:
       return setValueV2f;
-    // _VEC2
     case 35665:
       return setValueV3f;
-    // _VEC3
     case 35666:
       return setValueV4f;
-    // _VEC4
     case 35674:
       return setValueM2;
-    // _MAT2
     case 35675:
       return setValueM3;
-    // _MAT3
     case 35676:
       return setValueM4;
-    // _MAT4
     case 5124:
     case 35670:
       return setValueV1i;
-    // INT, BOOL
     case 35667:
     case 35671:
       return setValueV2i;
-    // _VEC2
     case 35668:
     case 35672:
       return setValueV3i;
-    // _VEC3
     case 35669:
     case 35673:
       return setValueV4i;
-    // _VEC4
     case 5125:
       return setValueV1ui;
-    // UINT
     case 36294:
       return setValueV2ui;
-    // _VEC2
     case 36295:
       return setValueV3ui;
-    // _VEC3
     case 36296:
       return setValueV4ui;
-    // _VEC4
     case 35678:
-    // SAMPLER_2D
     case 36198:
-    // SAMPLER_EXTERNAL_OES
     case 36298:
-    // INT_SAMPLER_2D
     case 36306:
-    // UNSIGNED_INT_SAMPLER_2D
     case 35682:
       return setValueT1;
     case 35679:
-    // SAMPLER_3D
     case 36299:
-    // INT_SAMPLER_3D
     case 36307:
       return setValueT3D1;
     case 35680:
-    // SAMPLER_CUBE
     case 36300:
-    // INT_SAMPLER_CUBE
     case 36308:
-    // UNSIGNED_INT_SAMPLER_CUBE
     case 36293:
       return setValueT6;
     case 36289:
-    // SAMPLER_2D_ARRAY
     case 36303:
-    // INT_SAMPLER_2D_ARRAY
     case 36311:
-    // UNSIGNED_INT_SAMPLER_2D_ARRAY
     case 36292:
       return setValueT2DArray1;
   }
@@ -21506,83 +13282,56 @@ function getPureArraySetter(type) {
   switch (type) {
     case 5126:
       return setValueV1fArray;
-    // FLOAT
     case 35664:
       return setValueV2fArray;
-    // _VEC2
     case 35665:
       return setValueV3fArray;
-    // _VEC3
     case 35666:
       return setValueV4fArray;
-    // _VEC4
     case 35674:
       return setValueM2Array;
-    // _MAT2
     case 35675:
       return setValueM3Array;
-    // _MAT3
     case 35676:
       return setValueM4Array;
-    // _MAT4
     case 5124:
     case 35670:
       return setValueV1iArray;
-    // INT, BOOL
     case 35667:
     case 35671:
       return setValueV2iArray;
-    // _VEC2
     case 35668:
     case 35672:
       return setValueV3iArray;
-    // _VEC3
     case 35669:
     case 35673:
       return setValueV4iArray;
-    // _VEC4
     case 5125:
       return setValueV1uiArray;
-    // UINT
     case 36294:
       return setValueV2uiArray;
-    // _VEC2
     case 36295:
       return setValueV3uiArray;
-    // _VEC3
     case 36296:
       return setValueV4uiArray;
-    // _VEC4
     case 35678:
-    // SAMPLER_2D
     case 36198:
-    // SAMPLER_EXTERNAL_OES
     case 36298:
-    // INT_SAMPLER_2D
     case 36306:
-    // UNSIGNED_INT_SAMPLER_2D
     case 35682:
       return setValueT1Array;
     case 35679:
-    // SAMPLER_3D
     case 36299:
-    // INT_SAMPLER_3D
     case 36307:
       return setValueT3DArray;
     case 35680:
-    // SAMPLER_CUBE
     case 36300:
-    // INT_SAMPLER_CUBE
     case 36308:
-    // UNSIGNED_INT_SAMPLER_CUBE
     case 36293:
       return setValueT6Array;
     case 36289:
-    // SAMPLER_2D_ARRAY
     case 36303:
-    // INT_SAMPLER_2D_ARRAY
     case 36311:
-    // UNSIGNED_INT_SAMPLER_2D_ARRAY
     case 36292:
       return setValueT2DArrayArray;
   }
@@ -21713,7 +13462,7 @@ function handleSource(string, errorLine) {
   }
   return lines2.join("\n");
 }
-var _m0 = /* @__PURE__ */ new Matrix3();
+var _m0 = new Matrix3();
 function getEncodingComponents(colorSpace) {
   ColorManagement._getMatrix(_m0, ColorManagement.workingColorSpace, colorSpace);
   const encodingMatrix = `mat3( ${_m0.elements.map((v) => v.toFixed(4))} )`;
@@ -21742,21 +13491,9 @@ function getShaderErrors(gl, shader, type) {
 }
 function getTexelEncodingFunction(functionName, colorSpace) {
   const components = getEncodingComponents(colorSpace);
-  return [
-    `vec4 ${functionName}( vec4 value ) {`,
-    `	return ${components[1]}( vec4( value.rgb * ${components[0]}, value.a ) );`,
-    "}"
-  ].join("\n");
+  return [`vec4 ${functionName}( vec4 value ) {`, `	return ${components[1]}( vec4( value.rgb * ${components[0]}, value.a ) );`, "}"].join("\n");
 }
-var toneMappingFunctions = {
-  [LinearToneMapping]: "Linear",
-  [ReinhardToneMapping]: "Reinhard",
-  [CineonToneMapping]: "Cineon",
-  [ACESFilmicToneMapping]: "ACESFilmic",
-  [AgXToneMapping]: "AgX",
-  [NeutralToneMapping]: "Neutral",
-  [CustomToneMapping]: "Custom"
-};
+var toneMappingFunctions = { [LinearToneMapping]: "Linear", [ReinhardToneMapping]: "Reinhard", [CineonToneMapping]: "Cineon", [ACESFilmicToneMapping]: "ACESFilmic", [AgXToneMapping]: "AgX", [NeutralToneMapping]: "Neutral", [CustomToneMapping]: "Custom" };
 function getToneMappingFunction(functionName, toneMapping) {
   const toneMappingName = toneMappingFunctions[toneMapping];
   if (toneMappingName === void 0) {
@@ -21765,24 +13502,16 @@ function getToneMappingFunction(functionName, toneMapping) {
   }
   return "vec3 " + functionName + "( vec3 color ) { return " + toneMappingName + "ToneMapping( color ); }";
 }
-var _v0 = /* @__PURE__ */ new Vector3();
+var _v0 = new Vector3();
 function getLuminanceFunction() {
   ColorManagement.getLuminanceCoefficients(_v0);
   const r = _v0.x.toFixed(4);
   const g = _v0.y.toFixed(4);
   const b = _v0.z.toFixed(4);
-  return [
-    "float luminance( const in vec3 rgb ) {",
-    `	const vec3 weights = vec3( ${r}, ${g}, ${b} );`,
-    "	return dot( weights, rgb );",
-    "}"
-  ].join("\n");
+  return ["float luminance( const in vec3 rgb ) {", `	const vec3 weights = vec3( ${r}, ${g}, ${b} );`, "	return dot( weights, rgb );", "}"].join("\n");
 }
 function generateVertexExtensions(parameters) {
-  const chunks = [
-    parameters.extensionClipCullDistance ? "#extension GL_ANGLE_clip_cull_distance : require" : "",
-    parameters.extensionMultiDraw ? "#extension GL_ANGLE_multi_draw : require" : ""
-  ];
+  const chunks = [parameters.extensionClipCullDistance ? "#extension GL_ANGLE_clip_cull_distance : require" : "", parameters.extensionMultiDraw ? "#extension GL_ANGLE_multi_draw : require" : ""];
   return chunks.filter(filterEmptyLine).join("\n");
 }
 function generateDefines(defines) {
@@ -21804,11 +13533,7 @@ function fetchAttributeLocations(gl, program) {
     if (info.type === gl.FLOAT_MAT2) locationSize = 2;
     if (info.type === gl.FLOAT_MAT3) locationSize = 3;
     if (info.type === gl.FLOAT_MAT4) locationSize = 4;
-    attributes[name] = {
-      type: info.type,
-      location: gl.getAttribLocation(program, name),
-      locationSize
-    };
+    attributes[name] = { type: info.type, location: gl.getAttribLocation(program, name), locationSize };
   }
   return attributes;
 }
@@ -21879,34 +13604,21 @@ function generatePrecision(parameters) {
   }
   return precisionstring;
 }
-var shadowMapTypeDefines = {
-  [PCFShadowMap]: "SHADOWMAP_TYPE_PCF",
-  [VSMShadowMap]: "SHADOWMAP_TYPE_VSM"
-};
+var shadowMapTypeDefines = { [PCFShadowMap]: "SHADOWMAP_TYPE_PCF", [VSMShadowMap]: "SHADOWMAP_TYPE_VSM" };
 function generateShadowMapTypeDefine(parameters) {
   return shadowMapTypeDefines[parameters.shadowMapType] || "SHADOWMAP_TYPE_BASIC";
 }
-var envMapTypeDefines = {
-  [CubeReflectionMapping]: "ENVMAP_TYPE_CUBE",
-  [CubeRefractionMapping]: "ENVMAP_TYPE_CUBE",
-  [CubeUVReflectionMapping]: "ENVMAP_TYPE_CUBE_UV"
-};
+var envMapTypeDefines = { [CubeReflectionMapping]: "ENVMAP_TYPE_CUBE", [CubeRefractionMapping]: "ENVMAP_TYPE_CUBE", [CubeUVReflectionMapping]: "ENVMAP_TYPE_CUBE_UV" };
 function generateEnvMapTypeDefine(parameters) {
   if (parameters.envMap === false) return "ENVMAP_TYPE_CUBE";
   return envMapTypeDefines[parameters.envMapMode] || "ENVMAP_TYPE_CUBE";
 }
-var envMapModeDefines = {
-  [CubeRefractionMapping]: "ENVMAP_MODE_REFRACTION"
-};
+var envMapModeDefines = { [CubeRefractionMapping]: "ENVMAP_MODE_REFRACTION" };
 function generateEnvMapModeDefine(parameters) {
   if (parameters.envMap === false) return "ENVMAP_MODE_REFLECTION";
   return envMapModeDefines[parameters.envMapMode] || "ENVMAP_MODE_REFLECTION";
 }
-var envMapBlendingDefines = {
-  [MultiplyOperation]: "ENVMAP_BLENDING_MULTIPLY",
-  [MixOperation]: "ENVMAP_BLENDING_MIX",
-  [AddOperation]: "ENVMAP_BLENDING_ADD"
-};
+var envMapBlendingDefines = { [MultiplyOperation]: "ENVMAP_BLENDING_MULTIPLY", [MixOperation]: "ENVMAP_BLENDING_MIX", [AddOperation]: "ENVMAP_BLENDING_ADD" };
 function generateEnvMapBlendingDefine(parameters) {
   if (parameters.envMap === false) return "ENVMAP_BLENDING_NONE";
   return envMapBlendingDefines[parameters.combine] || "ENVMAP_BLENDING_NONE";
@@ -21935,242 +13647,17 @@ function WebGLProgram(renderer, cacheKey, parameters, bindingStates) {
   let prefixVertex, prefixFragment;
   let versionString = parameters.glslVersion ? "#version " + parameters.glslVersion + "\n" : "";
   if (parameters.isRawShaderMaterial) {
-    prefixVertex = [
-      "#define SHADER_TYPE " + parameters.shaderType,
-      "#define SHADER_NAME " + parameters.shaderName,
-      customDefines
-    ].filter(filterEmptyLine).join("\n");
+    prefixVertex = ["#define SHADER_TYPE " + parameters.shaderType, "#define SHADER_NAME " + parameters.shaderName, customDefines].filter(filterEmptyLine).join("\n");
     if (prefixVertex.length > 0) {
       prefixVertex += "\n";
     }
-    prefixFragment = [
-      "#define SHADER_TYPE " + parameters.shaderType,
-      "#define SHADER_NAME " + parameters.shaderName,
-      customDefines
-    ].filter(filterEmptyLine).join("\n");
+    prefixFragment = ["#define SHADER_TYPE " + parameters.shaderType, "#define SHADER_NAME " + parameters.shaderName, customDefines].filter(filterEmptyLine).join("\n");
     if (prefixFragment.length > 0) {
       prefixFragment += "\n";
     }
   } else {
-    prefixVertex = [
-      generatePrecision(parameters),
-      "#define SHADER_TYPE " + parameters.shaderType,
-      "#define SHADER_NAME " + parameters.shaderName,
-      customDefines,
-      parameters.extensionClipCullDistance ? "#define USE_CLIP_DISTANCE" : "",
-      parameters.batching ? "#define USE_BATCHING" : "",
-      parameters.batchingColor ? "#define USE_BATCHING_COLOR" : "",
-      parameters.instancing ? "#define USE_INSTANCING" : "",
-      parameters.instancingColor ? "#define USE_INSTANCING_COLOR" : "",
-      parameters.instancingMorph ? "#define USE_INSTANCING_MORPH" : "",
-      parameters.useFog && parameters.fog ? "#define USE_FOG" : "",
-      parameters.useFog && parameters.fogExp2 ? "#define FOG_EXP2" : "",
-      parameters.map ? "#define USE_MAP" : "",
-      parameters.envMap ? "#define USE_ENVMAP" : "",
-      parameters.envMap ? "#define " + envMapModeDefine : "",
-      parameters.lightMap ? "#define USE_LIGHTMAP" : "",
-      parameters.aoMap ? "#define USE_AOMAP" : "",
-      parameters.bumpMap ? "#define USE_BUMPMAP" : "",
-      parameters.normalMap ? "#define USE_NORMALMAP" : "",
-      parameters.normalMapObjectSpace ? "#define USE_NORMALMAP_OBJECTSPACE" : "",
-      parameters.normalMapTangentSpace ? "#define USE_NORMALMAP_TANGENTSPACE" : "",
-      parameters.displacementMap ? "#define USE_DISPLACEMENTMAP" : "",
-      parameters.emissiveMap ? "#define USE_EMISSIVEMAP" : "",
-      parameters.anisotropy ? "#define USE_ANISOTROPY" : "",
-      parameters.anisotropyMap ? "#define USE_ANISOTROPYMAP" : "",
-      parameters.clearcoatMap ? "#define USE_CLEARCOATMAP" : "",
-      parameters.clearcoatRoughnessMap ? "#define USE_CLEARCOAT_ROUGHNESSMAP" : "",
-      parameters.clearcoatNormalMap ? "#define USE_CLEARCOAT_NORMALMAP" : "",
-      parameters.iridescenceMap ? "#define USE_IRIDESCENCEMAP" : "",
-      parameters.iridescenceThicknessMap ? "#define USE_IRIDESCENCE_THICKNESSMAP" : "",
-      parameters.specularMap ? "#define USE_SPECULARMAP" : "",
-      parameters.specularColorMap ? "#define USE_SPECULAR_COLORMAP" : "",
-      parameters.specularIntensityMap ? "#define USE_SPECULAR_INTENSITYMAP" : "",
-      parameters.roughnessMap ? "#define USE_ROUGHNESSMAP" : "",
-      parameters.metalnessMap ? "#define USE_METALNESSMAP" : "",
-      parameters.alphaMap ? "#define USE_ALPHAMAP" : "",
-      parameters.alphaHash ? "#define USE_ALPHAHASH" : "",
-      parameters.transmission ? "#define USE_TRANSMISSION" : "",
-      parameters.transmissionMap ? "#define USE_TRANSMISSIONMAP" : "",
-      parameters.thicknessMap ? "#define USE_THICKNESSMAP" : "",
-      parameters.sheenColorMap ? "#define USE_SHEEN_COLORMAP" : "",
-      parameters.sheenRoughnessMap ? "#define USE_SHEEN_ROUGHNESSMAP" : "",
-      //
-      parameters.mapUv ? "#define MAP_UV " + parameters.mapUv : "",
-      parameters.alphaMapUv ? "#define ALPHAMAP_UV " + parameters.alphaMapUv : "",
-      parameters.lightMapUv ? "#define LIGHTMAP_UV " + parameters.lightMapUv : "",
-      parameters.aoMapUv ? "#define AOMAP_UV " + parameters.aoMapUv : "",
-      parameters.emissiveMapUv ? "#define EMISSIVEMAP_UV " + parameters.emissiveMapUv : "",
-      parameters.bumpMapUv ? "#define BUMPMAP_UV " + parameters.bumpMapUv : "",
-      parameters.normalMapUv ? "#define NORMALMAP_UV " + parameters.normalMapUv : "",
-      parameters.displacementMapUv ? "#define DISPLACEMENTMAP_UV " + parameters.displacementMapUv : "",
-      parameters.metalnessMapUv ? "#define METALNESSMAP_UV " + parameters.metalnessMapUv : "",
-      parameters.roughnessMapUv ? "#define ROUGHNESSMAP_UV " + parameters.roughnessMapUv : "",
-      parameters.anisotropyMapUv ? "#define ANISOTROPYMAP_UV " + parameters.anisotropyMapUv : "",
-      parameters.clearcoatMapUv ? "#define CLEARCOATMAP_UV " + parameters.clearcoatMapUv : "",
-      parameters.clearcoatNormalMapUv ? "#define CLEARCOAT_NORMALMAP_UV " + parameters.clearcoatNormalMapUv : "",
-      parameters.clearcoatRoughnessMapUv ? "#define CLEARCOAT_ROUGHNESSMAP_UV " + parameters.clearcoatRoughnessMapUv : "",
-      parameters.iridescenceMapUv ? "#define IRIDESCENCEMAP_UV " + parameters.iridescenceMapUv : "",
-      parameters.iridescenceThicknessMapUv ? "#define IRIDESCENCE_THICKNESSMAP_UV " + parameters.iridescenceThicknessMapUv : "",
-      parameters.sheenColorMapUv ? "#define SHEEN_COLORMAP_UV " + parameters.sheenColorMapUv : "",
-      parameters.sheenRoughnessMapUv ? "#define SHEEN_ROUGHNESSMAP_UV " + parameters.sheenRoughnessMapUv : "",
-      parameters.specularMapUv ? "#define SPECULARMAP_UV " + parameters.specularMapUv : "",
-      parameters.specularColorMapUv ? "#define SPECULAR_COLORMAP_UV " + parameters.specularColorMapUv : "",
-      parameters.specularIntensityMapUv ? "#define SPECULAR_INTENSITYMAP_UV " + parameters.specularIntensityMapUv : "",
-      parameters.transmissionMapUv ? "#define TRANSMISSIONMAP_UV " + parameters.transmissionMapUv : "",
-      parameters.thicknessMapUv ? "#define THICKNESSMAP_UV " + parameters.thicknessMapUv : "",
-      //
-      parameters.vertexTangents && parameters.flatShading === false ? "#define USE_TANGENT" : "",
-      parameters.vertexNormals ? "#define HAS_NORMAL" : "",
-      parameters.vertexColors ? "#define USE_COLOR" : "",
-      parameters.vertexAlphas ? "#define USE_COLOR_ALPHA" : "",
-      parameters.vertexUv1s ? "#define USE_UV1" : "",
-      parameters.vertexUv2s ? "#define USE_UV2" : "",
-      parameters.vertexUv3s ? "#define USE_UV3" : "",
-      parameters.pointsUvs ? "#define USE_POINTS_UV" : "",
-      parameters.flatShading ? "#define FLAT_SHADED" : "",
-      parameters.skinning ? "#define USE_SKINNING" : "",
-      parameters.morphTargets ? "#define USE_MORPHTARGETS" : "",
-      parameters.morphNormals && parameters.flatShading === false ? "#define USE_MORPHNORMALS" : "",
-      parameters.morphColors ? "#define USE_MORPHCOLORS" : "",
-      parameters.morphTargetsCount > 0 ? "#define MORPHTARGETS_TEXTURE_STRIDE " + parameters.morphTextureStride : "",
-      parameters.morphTargetsCount > 0 ? "#define MORPHTARGETS_COUNT " + parameters.morphTargetsCount : "",
-      parameters.doubleSided ? "#define DOUBLE_SIDED" : "",
-      parameters.flipSided ? "#define FLIP_SIDED" : "",
-      parameters.shadowMapEnabled ? "#define USE_SHADOWMAP" : "",
-      parameters.shadowMapEnabled ? "#define " + shadowMapTypeDefine : "",
-      parameters.sizeAttenuation ? "#define USE_SIZEATTENUATION" : "",
-      parameters.numLightProbes > 0 ? "#define USE_LIGHT_PROBES" : "",
-      parameters.logarithmicDepthBuffer ? "#define USE_LOGARITHMIC_DEPTH_BUFFER" : "",
-      parameters.reversedDepthBuffer ? "#define USE_REVERSED_DEPTH_BUFFER" : "",
-      "uniform mat4 modelMatrix;",
-      "uniform mat4 modelViewMatrix;",
-      "uniform mat4 projectionMatrix;",
-      "uniform mat4 viewMatrix;",
-      "uniform mat3 normalMatrix;",
-      "uniform vec3 cameraPosition;",
-      "uniform bool isOrthographic;",
-      "#ifdef USE_INSTANCING",
-      "	attribute mat4 instanceMatrix;",
-      "#endif",
-      "#ifdef USE_INSTANCING_COLOR",
-      "	attribute vec3 instanceColor;",
-      "#endif",
-      "#ifdef USE_INSTANCING_MORPH",
-      "	uniform sampler2D morphTexture;",
-      "#endif",
-      "attribute vec3 position;",
-      "attribute vec3 normal;",
-      "attribute vec2 uv;",
-      "#ifdef USE_UV1",
-      "	attribute vec2 uv1;",
-      "#endif",
-      "#ifdef USE_UV2",
-      "	attribute vec2 uv2;",
-      "#endif",
-      "#ifdef USE_UV3",
-      "	attribute vec2 uv3;",
-      "#endif",
-      "#ifdef USE_TANGENT",
-      "	attribute vec4 tangent;",
-      "#endif",
-      "#if defined( USE_COLOR_ALPHA )",
-      "	attribute vec4 color;",
-      "#elif defined( USE_COLOR )",
-      "	attribute vec3 color;",
-      "#endif",
-      "#ifdef USE_SKINNING",
-      "	attribute vec4 skinIndex;",
-      "	attribute vec4 skinWeight;",
-      "#endif",
-      "\n"
-    ].filter(filterEmptyLine).join("\n");
-    prefixFragment = [
-      generatePrecision(parameters),
-      "#define SHADER_TYPE " + parameters.shaderType,
-      "#define SHADER_NAME " + parameters.shaderName,
-      customDefines,
-      parameters.useFog && parameters.fog ? "#define USE_FOG" : "",
-      parameters.useFog && parameters.fogExp2 ? "#define FOG_EXP2" : "",
-      parameters.alphaToCoverage ? "#define ALPHA_TO_COVERAGE" : "",
-      parameters.map ? "#define USE_MAP" : "",
-      parameters.matcap ? "#define USE_MATCAP" : "",
-      parameters.envMap ? "#define USE_ENVMAP" : "",
-      parameters.envMap ? "#define " + envMapTypeDefine : "",
-      parameters.envMap ? "#define " + envMapModeDefine : "",
-      parameters.envMap ? "#define " + envMapBlendingDefine : "",
-      envMapCubeUVSize ? "#define CUBEUV_TEXEL_WIDTH " + envMapCubeUVSize.texelWidth : "",
-      envMapCubeUVSize ? "#define CUBEUV_TEXEL_HEIGHT " + envMapCubeUVSize.texelHeight : "",
-      envMapCubeUVSize ? "#define CUBEUV_MAX_MIP " + envMapCubeUVSize.maxMip + ".0" : "",
-      parameters.lightMap ? "#define USE_LIGHTMAP" : "",
-      parameters.aoMap ? "#define USE_AOMAP" : "",
-      parameters.bumpMap ? "#define USE_BUMPMAP" : "",
-      parameters.normalMap ? "#define USE_NORMALMAP" : "",
-      parameters.normalMapObjectSpace ? "#define USE_NORMALMAP_OBJECTSPACE" : "",
-      parameters.normalMapTangentSpace ? "#define USE_NORMALMAP_TANGENTSPACE" : "",
-      parameters.packedNormalMap ? "#define USE_PACKED_NORMALMAP" : "",
-      parameters.emissiveMap ? "#define USE_EMISSIVEMAP" : "",
-      parameters.anisotropy ? "#define USE_ANISOTROPY" : "",
-      parameters.anisotropyMap ? "#define USE_ANISOTROPYMAP" : "",
-      parameters.clearcoat ? "#define USE_CLEARCOAT" : "",
-      parameters.clearcoatMap ? "#define USE_CLEARCOATMAP" : "",
-      parameters.clearcoatRoughnessMap ? "#define USE_CLEARCOAT_ROUGHNESSMAP" : "",
-      parameters.clearcoatNormalMap ? "#define USE_CLEARCOAT_NORMALMAP" : "",
-      parameters.dispersion ? "#define USE_DISPERSION" : "",
-      parameters.retroreflection ? "#define USE_RETROREFLECTION" : "",
-      parameters.iridescence ? "#define USE_IRIDESCENCE" : "",
-      parameters.iridescenceMap ? "#define USE_IRIDESCENCEMAP" : "",
-      parameters.iridescenceThicknessMap ? "#define USE_IRIDESCENCE_THICKNESSMAP" : "",
-      parameters.specularMap ? "#define USE_SPECULARMAP" : "",
-      parameters.specularColorMap ? "#define USE_SPECULAR_COLORMAP" : "",
-      parameters.specularIntensityMap ? "#define USE_SPECULAR_INTENSITYMAP" : "",
-      parameters.roughnessMap ? "#define USE_ROUGHNESSMAP" : "",
-      parameters.metalnessMap ? "#define USE_METALNESSMAP" : "",
-      parameters.alphaMap ? "#define USE_ALPHAMAP" : "",
-      parameters.alphaTest ? "#define USE_ALPHATEST" : "",
-      parameters.alphaHash ? "#define USE_ALPHAHASH" : "",
-      parameters.sheen ? "#define USE_SHEEN" : "",
-      parameters.sheenColorMap ? "#define USE_SHEEN_COLORMAP" : "",
-      parameters.sheenRoughnessMap ? "#define USE_SHEEN_ROUGHNESSMAP" : "",
-      parameters.transmission ? "#define USE_TRANSMISSION" : "",
-      parameters.transmissionMap ? "#define USE_TRANSMISSIONMAP" : "",
-      parameters.thicknessMap ? "#define USE_THICKNESSMAP" : "",
-      parameters.vertexTangents && parameters.flatShading === false ? "#define USE_TANGENT" : "",
-      parameters.vertexColors || parameters.instancingColor ? "#define USE_COLOR" : "",
-      parameters.vertexAlphas || parameters.batchingColor ? "#define USE_COLOR_ALPHA" : "",
-      parameters.vertexUv1s ? "#define USE_UV1" : "",
-      parameters.vertexUv2s ? "#define USE_UV2" : "",
-      parameters.vertexUv3s ? "#define USE_UV3" : "",
-      parameters.pointsUvs ? "#define USE_POINTS_UV" : "",
-      parameters.gradientMap ? "#define USE_GRADIENTMAP" : "",
-      parameters.flatShading ? "#define FLAT_SHADED" : "",
-      parameters.doubleSided ? "#define DOUBLE_SIDED" : "",
-      parameters.flipSided ? "#define FLIP_SIDED" : "",
-      parameters.shadowMapEnabled ? "#define USE_SHADOWMAP" : "",
-      parameters.shadowMapEnabled ? "#define " + shadowMapTypeDefine : "",
-      parameters.premultipliedAlpha ? "#define PREMULTIPLIED_ALPHA" : "",
-      parameters.numLightProbes > 0 ? "#define USE_LIGHT_PROBES" : "",
-      parameters.numLightProbeGrids > 0 ? "#define USE_LIGHT_PROBES_GRID" : "",
-      parameters.decodeVideoTexture ? "#define DECODE_VIDEO_TEXTURE" : "",
-      parameters.decodeVideoTextureEmissive ? "#define DECODE_VIDEO_TEXTURE_EMISSIVE" : "",
-      parameters.logarithmicDepthBuffer ? "#define USE_LOGARITHMIC_DEPTH_BUFFER" : "",
-      parameters.reversedDepthBuffer ? "#define USE_REVERSED_DEPTH_BUFFER" : "",
-      "uniform mat4 viewMatrix;",
-      "uniform vec3 cameraPosition;",
-      "uniform bool isOrthographic;",
-      parameters.toneMapping !== NoToneMapping ? "#define TONE_MAPPING" : "",
-      parameters.toneMapping !== NoToneMapping ? ShaderChunk["tonemapping_pars_fragment"] : "",
-      // this code is required here because it is used by the toneMapping() function defined below
-      parameters.toneMapping !== NoToneMapping ? getToneMappingFunction("toneMapping", parameters.toneMapping) : "",
-      parameters.dithering ? "#define DITHERING" : "",
-      parameters.opaque ? "#define OPAQUE" : "",
-      ShaderChunk["colorspace_pars_fragment"],
-      // this code is required here because it is used by the various encoding/decoding function defined below
-      getTexelEncodingFunction("linearToOutputTexel", parameters.outputColorSpace),
-      getLuminanceFunction(),
-      parameters.useDepthPacking ? "#define DEPTH_PACKING " + parameters.depthPacking : "",
-      "\n"
-    ].filter(filterEmptyLine).join("\n");
+    prefixVertex = [generatePrecision(parameters), "#define SHADER_TYPE " + parameters.shaderType, "#define SHADER_NAME " + parameters.shaderName, customDefines, parameters.extensionClipCullDistance ? "#define USE_CLIP_DISTANCE" : "", parameters.batching ? "#define USE_BATCHING" : "", parameters.batchingColor ? "#define USE_BATCHING_COLOR" : "", parameters.instancing ? "#define USE_INSTANCING" : "", parameters.instancingColor ? "#define USE_INSTANCING_COLOR" : "", parameters.instancingMorph ? "#define USE_INSTANCING_MORPH" : "", parameters.useFog && parameters.fog ? "#define USE_FOG" : "", parameters.useFog && parameters.fogExp2 ? "#define FOG_EXP2" : "", parameters.map ? "#define USE_MAP" : "", parameters.envMap ? "#define USE_ENVMAP" : "", parameters.envMap ? "#define " + envMapModeDefine : "", parameters.lightMap ? "#define USE_LIGHTMAP" : "", parameters.aoMap ? "#define USE_AOMAP" : "", parameters.bumpMap ? "#define USE_BUMPMAP" : "", parameters.normalMap ? "#define USE_NORMALMAP" : "", parameters.normalMapObjectSpace ? "#define USE_NORMALMAP_OBJECTSPACE" : "", parameters.normalMapTangentSpace ? "#define USE_NORMALMAP_TANGENTSPACE" : "", parameters.displacementMap ? "#define USE_DISPLACEMENTMAP" : "", parameters.emissiveMap ? "#define USE_EMISSIVEMAP" : "", parameters.anisotropy ? "#define USE_ANISOTROPY" : "", parameters.anisotropyMap ? "#define USE_ANISOTROPYMAP" : "", parameters.clearcoatMap ? "#define USE_CLEARCOATMAP" : "", parameters.clearcoatRoughnessMap ? "#define USE_CLEARCOAT_ROUGHNESSMAP" : "", parameters.clearcoatNormalMap ? "#define USE_CLEARCOAT_NORMALMAP" : "", parameters.iridescenceMap ? "#define USE_IRIDESCENCEMAP" : "", parameters.iridescenceThicknessMap ? "#define USE_IRIDESCENCE_THICKNESSMAP" : "", parameters.specularMap ? "#define USE_SPECULARMAP" : "", parameters.specularColorMap ? "#define USE_SPECULAR_COLORMAP" : "", parameters.specularIntensityMap ? "#define USE_SPECULAR_INTENSITYMAP" : "", parameters.roughnessMap ? "#define USE_ROUGHNESSMAP" : "", parameters.metalnessMap ? "#define USE_METALNESSMAP" : "", parameters.alphaMap ? "#define USE_ALPHAMAP" : "", parameters.alphaHash ? "#define USE_ALPHAHASH" : "", parameters.transmission ? "#define USE_TRANSMISSION" : "", parameters.transmissionMap ? "#define USE_TRANSMISSIONMAP" : "", parameters.thicknessMap ? "#define USE_THICKNESSMAP" : "", parameters.sheenColorMap ? "#define USE_SHEEN_COLORMAP" : "", parameters.sheenRoughnessMap ? "#define USE_SHEEN_ROUGHNESSMAP" : "", parameters.mapUv ? "#define MAP_UV " + parameters.mapUv : "", parameters.alphaMapUv ? "#define ALPHAMAP_UV " + parameters.alphaMapUv : "", parameters.lightMapUv ? "#define LIGHTMAP_UV " + parameters.lightMapUv : "", parameters.aoMapUv ? "#define AOMAP_UV " + parameters.aoMapUv : "", parameters.emissiveMapUv ? "#define EMISSIVEMAP_UV " + parameters.emissiveMapUv : "", parameters.bumpMapUv ? "#define BUMPMAP_UV " + parameters.bumpMapUv : "", parameters.normalMapUv ? "#define NORMALMAP_UV " + parameters.normalMapUv : "", parameters.displacementMapUv ? "#define DISPLACEMENTMAP_UV " + parameters.displacementMapUv : "", parameters.metalnessMapUv ? "#define METALNESSMAP_UV " + parameters.metalnessMapUv : "", parameters.roughnessMapUv ? "#define ROUGHNESSMAP_UV " + parameters.roughnessMapUv : "", parameters.anisotropyMapUv ? "#define ANISOTROPYMAP_UV " + parameters.anisotropyMapUv : "", parameters.clearcoatMapUv ? "#define CLEARCOATMAP_UV " + parameters.clearcoatMapUv : "", parameters.clearcoatNormalMapUv ? "#define CLEARCOAT_NORMALMAP_UV " + parameters.clearcoatNormalMapUv : "", parameters.clearcoatRoughnessMapUv ? "#define CLEARCOAT_ROUGHNESSMAP_UV " + parameters.clearcoatRoughnessMapUv : "", parameters.iridescenceMapUv ? "#define IRIDESCENCEMAP_UV " + parameters.iridescenceMapUv : "", parameters.iridescenceThicknessMapUv ? "#define IRIDESCENCE_THICKNESSMAP_UV " + parameters.iridescenceThicknessMapUv : "", parameters.sheenColorMapUv ? "#define SHEEN_COLORMAP_UV " + parameters.sheenColorMapUv : "", parameters.sheenRoughnessMapUv ? "#define SHEEN_ROUGHNESSMAP_UV " + parameters.sheenRoughnessMapUv : "", parameters.specularMapUv ? "#define SPECULARMAP_UV " + parameters.specularMapUv : "", parameters.specularColorMapUv ? "#define SPECULAR_COLORMAP_UV " + parameters.specularColorMapUv : "", parameters.specularIntensityMapUv ? "#define SPECULAR_INTENSITYMAP_UV " + parameters.specularIntensityMapUv : "", parameters.transmissionMapUv ? "#define TRANSMISSIONMAP_UV " + parameters.transmissionMapUv : "", parameters.thicknessMapUv ? "#define THICKNESSMAP_UV " + parameters.thicknessMapUv : "", parameters.vertexTangents && parameters.flatShading === false ? "#define USE_TANGENT" : "", parameters.vertexNormals ? "#define HAS_NORMAL" : "", parameters.vertexColors ? "#define USE_COLOR" : "", parameters.vertexAlphas ? "#define USE_COLOR_ALPHA" : "", parameters.vertexUv1s ? "#define USE_UV1" : "", parameters.vertexUv2s ? "#define USE_UV2" : "", parameters.vertexUv3s ? "#define USE_UV3" : "", parameters.pointsUvs ? "#define USE_POINTS_UV" : "", parameters.flatShading ? "#define FLAT_SHADED" : "", parameters.skinning ? "#define USE_SKINNING" : "", parameters.morphTargets ? "#define USE_MORPHTARGETS" : "", parameters.morphNormals && parameters.flatShading === false ? "#define USE_MORPHNORMALS" : "", parameters.morphColors ? "#define USE_MORPHCOLORS" : "", parameters.morphTargetsCount > 0 ? "#define MORPHTARGETS_TEXTURE_STRIDE " + parameters.morphTextureStride : "", parameters.morphTargetsCount > 0 ? "#define MORPHTARGETS_COUNT " + parameters.morphTargetsCount : "", parameters.doubleSided ? "#define DOUBLE_SIDED" : "", parameters.flipSided ? "#define FLIP_SIDED" : "", parameters.shadowMapEnabled ? "#define USE_SHADOWMAP" : "", parameters.shadowMapEnabled ? "#define " + shadowMapTypeDefine : "", parameters.sizeAttenuation ? "#define USE_SIZEATTENUATION" : "", parameters.numLightProbes > 0 ? "#define USE_LIGHT_PROBES" : "", parameters.logarithmicDepthBuffer ? "#define USE_LOGARITHMIC_DEPTH_BUFFER" : "", parameters.reversedDepthBuffer ? "#define USE_REVERSED_DEPTH_BUFFER" : "", "uniform mat4 modelMatrix;", "uniform mat4 modelViewMatrix;", "uniform mat4 projectionMatrix;", "uniform mat4 viewMatrix;", "uniform mat3 normalMatrix;", "uniform vec3 cameraPosition;", "uniform bool isOrthographic;", "#ifdef USE_INSTANCING", "	attribute mat4 instanceMatrix;", "#endif", "#ifdef USE_INSTANCING_COLOR", "	attribute vec3 instanceColor;", "#endif", "#ifdef USE_INSTANCING_MORPH", "	uniform sampler2D morphTexture;", "#endif", "attribute vec3 position;", "attribute vec3 normal;", "attribute vec2 uv;", "#ifdef USE_UV1", "	attribute vec2 uv1;", "#endif", "#ifdef USE_UV2", "	attribute vec2 uv2;", "#endif", "#ifdef USE_UV3", "	attribute vec2 uv3;", "#endif", "#ifdef USE_TANGENT", "	attribute vec4 tangent;", "#endif", "#if defined( USE_COLOR_ALPHA )", "	attribute vec4 color;", "#elif defined( USE_COLOR )", "	attribute vec3 color;", "#endif", "#ifdef USE_SKINNING", "	attribute vec4 skinIndex;", "	attribute vec4 skinWeight;", "#endif", "\n"].filter(filterEmptyLine).join("\n");
+    prefixFragment = [generatePrecision(parameters), "#define SHADER_TYPE " + parameters.shaderType, "#define SHADER_NAME " + parameters.shaderName, customDefines, parameters.useFog && parameters.fog ? "#define USE_FOG" : "", parameters.useFog && parameters.fogExp2 ? "#define FOG_EXP2" : "", parameters.alphaToCoverage ? "#define ALPHA_TO_COVERAGE" : "", parameters.map ? "#define USE_MAP" : "", parameters.matcap ? "#define USE_MATCAP" : "", parameters.envMap ? "#define USE_ENVMAP" : "", parameters.envMap ? "#define " + envMapTypeDefine : "", parameters.envMap ? "#define " + envMapModeDefine : "", parameters.envMap ? "#define " + envMapBlendingDefine : "", envMapCubeUVSize ? "#define CUBEUV_TEXEL_WIDTH " + envMapCubeUVSize.texelWidth : "", envMapCubeUVSize ? "#define CUBEUV_TEXEL_HEIGHT " + envMapCubeUVSize.texelHeight : "", envMapCubeUVSize ? "#define CUBEUV_MAX_MIP " + envMapCubeUVSize.maxMip + ".0" : "", parameters.lightMap ? "#define USE_LIGHTMAP" : "", parameters.aoMap ? "#define USE_AOMAP" : "", parameters.bumpMap ? "#define USE_BUMPMAP" : "", parameters.normalMap ? "#define USE_NORMALMAP" : "", parameters.normalMapObjectSpace ? "#define USE_NORMALMAP_OBJECTSPACE" : "", parameters.normalMapTangentSpace ? "#define USE_NORMALMAP_TANGENTSPACE" : "", parameters.packedNormalMap ? "#define USE_PACKED_NORMALMAP" : "", parameters.emissiveMap ? "#define USE_EMISSIVEMAP" : "", parameters.anisotropy ? "#define USE_ANISOTROPY" : "", parameters.anisotropyMap ? "#define USE_ANISOTROPYMAP" : "", parameters.clearcoat ? "#define USE_CLEARCOAT" : "", parameters.clearcoatMap ? "#define USE_CLEARCOATMAP" : "", parameters.clearcoatRoughnessMap ? "#define USE_CLEARCOAT_ROUGHNESSMAP" : "", parameters.clearcoatNormalMap ? "#define USE_CLEARCOAT_NORMALMAP" : "", parameters.dispersion ? "#define USE_DISPERSION" : "", parameters.retroreflection ? "#define USE_RETROREFLECTION" : "", parameters.iridescence ? "#define USE_IRIDESCENCE" : "", parameters.iridescenceMap ? "#define USE_IRIDESCENCEMAP" : "", parameters.iridescenceThicknessMap ? "#define USE_IRIDESCENCE_THICKNESSMAP" : "", parameters.specularMap ? "#define USE_SPECULARMAP" : "", parameters.specularColorMap ? "#define USE_SPECULAR_COLORMAP" : "", parameters.specularIntensityMap ? "#define USE_SPECULAR_INTENSITYMAP" : "", parameters.roughnessMap ? "#define USE_ROUGHNESSMAP" : "", parameters.metalnessMap ? "#define USE_METALNESSMAP" : "", parameters.alphaMap ? "#define USE_ALPHAMAP" : "", parameters.alphaTest ? "#define USE_ALPHATEST" : "", parameters.alphaHash ? "#define USE_ALPHAHASH" : "", parameters.sheen ? "#define USE_SHEEN" : "", parameters.sheenColorMap ? "#define USE_SHEEN_COLORMAP" : "", parameters.sheenRoughnessMap ? "#define USE_SHEEN_ROUGHNESSMAP" : "", parameters.transmission ? "#define USE_TRANSMISSION" : "", parameters.transmissionMap ? "#define USE_TRANSMISSIONMAP" : "", parameters.thicknessMap ? "#define USE_THICKNESSMAP" : "", parameters.vertexTangents && parameters.flatShading === false ? "#define USE_TANGENT" : "", parameters.vertexColors || parameters.instancingColor ? "#define USE_COLOR" : "", parameters.vertexAlphas || parameters.batchingColor ? "#define USE_COLOR_ALPHA" : "", parameters.vertexUv1s ? "#define USE_UV1" : "", parameters.vertexUv2s ? "#define USE_UV2" : "", parameters.vertexUv3s ? "#define USE_UV3" : "", parameters.pointsUvs ? "#define USE_POINTS_UV" : "", parameters.gradientMap ? "#define USE_GRADIENTMAP" : "", parameters.flatShading ? "#define FLAT_SHADED" : "", parameters.doubleSided ? "#define DOUBLE_SIDED" : "", parameters.flipSided ? "#define FLIP_SIDED" : "", parameters.shadowMapEnabled ? "#define USE_SHADOWMAP" : "", parameters.shadowMapEnabled ? "#define " + shadowMapTypeDefine : "", parameters.premultipliedAlpha ? "#define PREMULTIPLIED_ALPHA" : "", parameters.numLightProbes > 0 ? "#define USE_LIGHT_PROBES" : "", parameters.numLightProbeGrids > 0 ? "#define USE_LIGHT_PROBES_GRID" : "", parameters.decodeVideoTexture ? "#define DECODE_VIDEO_TEXTURE" : "", parameters.decodeVideoTextureEmissive ? "#define DECODE_VIDEO_TEXTURE_EMISSIVE" : "", parameters.logarithmicDepthBuffer ? "#define USE_LOGARITHMIC_DEPTH_BUFFER" : "", parameters.reversedDepthBuffer ? "#define USE_REVERSED_DEPTH_BUFFER" : "", "uniform mat4 viewMatrix;", "uniform vec3 cameraPosition;", "uniform bool isOrthographic;", parameters.toneMapping !== NoToneMapping ? "#define TONE_MAPPING" : "", parameters.toneMapping !== NoToneMapping ? ShaderChunk["tonemapping_pars_fragment"] : "", parameters.toneMapping !== NoToneMapping ? getToneMappingFunction("toneMapping", parameters.toneMapping) : "", parameters.dithering ? "#define DITHERING" : "", parameters.opaque ? "#define OPAQUE" : "", ShaderChunk["colorspace_pars_fragment"], getTexelEncodingFunction("linearToOutputTexel", parameters.outputColorSpace), getLuminanceFunction(), parameters.useDepthPacking ? "#define DEPTH_PACKING " + parameters.depthPacking : "", "\n"].filter(filterEmptyLine).join("\n");
   }
   vertexShader = resolveIncludes(vertexShader);
   vertexShader = replaceLightNums(vertexShader, parameters);
@@ -22182,27 +13669,8 @@ function WebGLProgram(renderer, cacheKey, parameters, bindingStates) {
   fragmentShader = unrollLoops(fragmentShader);
   if (parameters.isRawShaderMaterial !== true) {
     versionString = "#version 300 es\n";
-    prefixVertex = [
-      customVertexExtensions,
-      "#define attribute in",
-      "#define varying out",
-      "#define texture2D texture"
-    ].join("\n") + "\n" + prefixVertex;
-    prefixFragment = [
-      "#define varying in",
-      parameters.glslVersion === GLSL3 ? "" : "layout(location = 0) out highp vec4 pc_fragColor;",
-      parameters.glslVersion === GLSL3 ? "" : "#define gl_FragColor pc_fragColor",
-      "#define gl_FragDepthEXT gl_FragDepth",
-      "#define texture2D texture",
-      "#define textureCube texture",
-      "#define texture2DProj textureProj",
-      "#define texture2DLodEXT textureLod",
-      "#define texture2DProjLodEXT textureProjLod",
-      "#define textureCubeLodEXT textureLod",
-      "#define texture2DGradEXT textureGrad",
-      "#define texture2DProjGradEXT textureProjGrad",
-      "#define textureCubeGradEXT textureGrad"
-    ].join("\n") + "\n" + prefixFragment;
+    prefixVertex = [customVertexExtensions, "#define attribute in", "#define varying out", "#define texture2D texture"].join("\n") + "\n" + prefixVertex;
+    prefixFragment = ["#define varying in", parameters.glslVersion === GLSL3 ? "" : "layout(location = 0) out highp vec4 pc_fragColor;", parameters.glslVersion === GLSL3 ? "" : "#define gl_FragColor pc_fragColor", "#define gl_FragDepthEXT gl_FragDepth", "#define texture2D texture", "#define textureCube texture", "#define texture2DProj textureProj", "#define texture2DLodEXT textureLod", "#define texture2DProjLodEXT textureProjLod", "#define textureCubeLodEXT textureLod", "#define texture2DGradEXT textureGrad", "#define texture2DProjGradEXT textureProjGrad", "#define textureCubeGradEXT textureGrad"].join("\n") + "\n" + prefixFragment;
   }
   const vertexGlsl = versionString + prefixVertex + vertexShader;
   const fragmentGlsl = versionString + prefixFragment + fragmentShader;
@@ -22233,9 +13701,7 @@ function WebGLProgram(renderer, cacheKey, parameters, bindingStates) {
         } else {
           const vertexErrors = getShaderErrors(gl, glVertexShader, "vertex");
           const fragmentErrors = getShaderErrors(gl, glFragmentShader, "fragment");
-          error(
-            "WebGLProgram: Shader Error " + gl.getError() + " - VALIDATE_STATUS " + gl.getProgramParameter(program, gl.VALIDATE_STATUS) + "\n\nMaterial Name: " + self2.name + "\nMaterial Type: " + self2.type + "\n\nProgram Info Log: " + programLog + "\n" + vertexErrors + "\n" + fragmentErrors
-          );
+          error("WebGLProgram: Shader Error " + gl.getError() + " - VALIDATE_STATUS " + gl.getProgramParameter(program, gl.VALIDATE_STATUS) + "\n\nMaterial Name: " + self2.name + "\nMaterial Type: " + self2.type + "\n\nProgram Info Log: " + programLog + "\n" + vertexErrors + "\n" + fragmentErrors);
         }
       } else if (programLog !== "") {
         warn("WebGLProgram: Program Info Log:", programLog);
@@ -22243,18 +13709,7 @@ function WebGLProgram(renderer, cacheKey, parameters, bindingStates) {
         haveDiagnostics = false;
       }
       if (haveDiagnostics) {
-        self2.diagnostics = {
-          runnable,
-          programLog,
-          vertexShader: {
-            log: vertexLog,
-            prefix: prefixVertex
-          },
-          fragmentShader: {
-            log: fragmentLog,
-            prefix: prefixFragment
-          }
-        };
+        self2.diagnostics = { runnable, programLog, vertexShader: { log: vertexLog, prefix: prefixVertex }, fragmentShader: { log: fragmentLog, prefix: prefixFragment } };
       }
     }
     gl.deleteShader(glVertexShader);
@@ -22372,23 +13827,7 @@ function WebGLPrograms(renderer, environments, extensions, capabilities, binding
   const programsMap = /* @__PURE__ */ new Map();
   const logarithmicDepthBuffer = capabilities.logarithmicDepthBuffer;
   let precision = capabilities.precision;
-  const shaderIDs = {
-    MeshDepthMaterial: "depth",
-    MeshDistanceMaterial: "distance",
-    MeshNormalMaterial: "normal",
-    MeshBasicMaterial: "basic",
-    MeshLambertMaterial: "lambert",
-    MeshPhongMaterial: "phong",
-    MeshToonMaterial: "toon",
-    MeshStandardMaterial: "physical",
-    MeshPhysicalMaterial: "physical",
-    MeshMatcapMaterial: "matcap",
-    LineBasicMaterial: "basic",
-    LineDashedMaterial: "dashed",
-    PointsMaterial: "points",
-    ShadowMaterial: "shadow",
-    SpriteMaterial: "sprite"
-  };
+  const shaderIDs = { MeshDepthMaterial: "depth", MeshDistanceMaterial: "distance", MeshNormalMaterial: "normal", MeshBasicMaterial: "basic", MeshLambertMaterial: "lambert", MeshPhongMaterial: "phong", MeshToonMaterial: "toon", MeshStandardMaterial: "physical", MeshPhysicalMaterial: "physical", MeshMatcapMaterial: "matcap", LineBasicMaterial: "basic", LineDashedMaterial: "dashed", PointsMaterial: "points", ShadowMaterial: "shadow", SpriteMaterial: "sprite" };
   function getChannel(value) {
     _activeChannels.add(value);
     if (value === 0) return "uv";
@@ -22475,144 +13914,7 @@ function WebGLPrograms(renderer, environments, extensions, capabilities, binding
         toneMapping = renderer.toneMapping;
       }
     }
-    const parameters = {
-      shaderID,
-      shaderType: material.type,
-      shaderName: material.name,
-      vertexShader,
-      fragmentShader,
-      defines: material.defines,
-      customVertexShaderID,
-      customFragmentShaderID,
-      isRawShaderMaterial: material.isRawShaderMaterial === true,
-      glslVersion: material.glslVersion,
-      precision,
-      batching: IS_BATCHEDMESH,
-      batchingColor: IS_BATCHEDMESH && object._colorsTexture !== null,
-      instancing: IS_INSTANCEDMESH,
-      instancingColor: IS_INSTANCEDMESH && object.instanceColor !== null,
-      instancingMorph: IS_INSTANCEDMESH && object.morphTexture !== null,
-      outputColorSpace: currentRenderTarget === null ? renderer.outputColorSpace : currentRenderTarget.isXRRenderTarget === true ? currentRenderTarget.texture.colorSpace : ColorManagement.workingColorSpace,
-      alphaToCoverage: !!material.alphaToCoverage,
-      map: HAS_MAP,
-      matcap: HAS_MATCAP,
-      envMap: HAS_ENVMAP,
-      envMapMode: HAS_ENVMAP && envMap.mapping,
-      envMapCubeUVHeight,
-      aoMap: HAS_AOMAP,
-      lightMap: HAS_LIGHTMAP,
-      bumpMap: HAS_BUMPMAP,
-      normalMap: HAS_NORMALMAP,
-      displacementMap: HAS_DISPLACEMENTMAP,
-      emissiveMap: HAS_EMISSIVEMAP,
-      normalMapObjectSpace: HAS_NORMALMAP && material.normalMapType === ObjectSpaceNormalMap,
-      normalMapTangentSpace: HAS_NORMALMAP && material.normalMapType === TangentSpaceNormalMap,
-      packedNormalMap: HAS_NORMALMAP && material.normalMapType === TangentSpaceNormalMap && isPackedRGFormat(material.normalMap.format),
-      metalnessMap: HAS_METALNESSMAP,
-      roughnessMap: HAS_ROUGHNESSMAP,
-      anisotropy: HAS_ANISOTROPY,
-      anisotropyMap: HAS_ANISOTROPYMAP,
-      clearcoat: HAS_CLEARCOAT,
-      clearcoatMap: HAS_CLEARCOATMAP,
-      clearcoatNormalMap: HAS_CLEARCOAT_NORMALMAP,
-      clearcoatRoughnessMap: HAS_CLEARCOAT_ROUGHNESSMAP,
-      dispersion: HAS_DISPERSION,
-      retroreflection: HAS_RETROREFLECTION,
-      iridescence: HAS_IRIDESCENCE,
-      iridescenceMap: HAS_IRIDESCENCEMAP,
-      iridescenceThicknessMap: HAS_IRIDESCENCE_THICKNESSMAP,
-      sheen: HAS_SHEEN,
-      sheenColorMap: HAS_SHEEN_COLORMAP,
-      sheenRoughnessMap: HAS_SHEEN_ROUGHNESSMAP,
-      specularMap: HAS_SPECULARMAP,
-      specularColorMap: HAS_SPECULAR_COLORMAP,
-      specularIntensityMap: HAS_SPECULAR_INTENSITYMAP,
-      transmission: HAS_TRANSMISSION,
-      transmissionMap: HAS_TRANSMISSIONMAP,
-      thicknessMap: HAS_THICKNESSMAP,
-      gradientMap: HAS_GRADIENTMAP,
-      opaque: material.transparent === false && material.blending === NormalBlending && material.alphaToCoverage === false,
-      alphaMap: HAS_ALPHAMAP,
-      alphaTest: HAS_ALPHATEST,
-      alphaHash: HAS_ALPHAHASH,
-      combine: material.combine,
-      //
-      mapUv: HAS_MAP && getChannel(material.map.channel),
-      aoMapUv: HAS_AOMAP && getChannel(material.aoMap.channel),
-      lightMapUv: HAS_LIGHTMAP && getChannel(material.lightMap.channel),
-      bumpMapUv: HAS_BUMPMAP && getChannel(material.bumpMap.channel),
-      normalMapUv: HAS_NORMALMAP && getChannel(material.normalMap.channel),
-      displacementMapUv: HAS_DISPLACEMENTMAP && getChannel(material.displacementMap.channel),
-      emissiveMapUv: HAS_EMISSIVEMAP && getChannel(material.emissiveMap.channel),
-      metalnessMapUv: HAS_METALNESSMAP && getChannel(material.metalnessMap.channel),
-      roughnessMapUv: HAS_ROUGHNESSMAP && getChannel(material.roughnessMap.channel),
-      anisotropyMapUv: HAS_ANISOTROPYMAP && getChannel(material.anisotropyMap.channel),
-      clearcoatMapUv: HAS_CLEARCOATMAP && getChannel(material.clearcoatMap.channel),
-      clearcoatNormalMapUv: HAS_CLEARCOAT_NORMALMAP && getChannel(material.clearcoatNormalMap.channel),
-      clearcoatRoughnessMapUv: HAS_CLEARCOAT_ROUGHNESSMAP && getChannel(material.clearcoatRoughnessMap.channel),
-      iridescenceMapUv: HAS_IRIDESCENCEMAP && getChannel(material.iridescenceMap.channel),
-      iridescenceThicknessMapUv: HAS_IRIDESCENCE_THICKNESSMAP && getChannel(material.iridescenceThicknessMap.channel),
-      sheenColorMapUv: HAS_SHEEN_COLORMAP && getChannel(material.sheenColorMap.channel),
-      sheenRoughnessMapUv: HAS_SHEEN_ROUGHNESSMAP && getChannel(material.sheenRoughnessMap.channel),
-      specularMapUv: HAS_SPECULARMAP && getChannel(material.specularMap.channel),
-      specularColorMapUv: HAS_SPECULAR_COLORMAP && getChannel(material.specularColorMap.channel),
-      specularIntensityMapUv: HAS_SPECULAR_INTENSITYMAP && getChannel(material.specularIntensityMap.channel),
-      transmissionMapUv: HAS_TRANSMISSIONMAP && getChannel(material.transmissionMap.channel),
-      thicknessMapUv: HAS_THICKNESSMAP && getChannel(material.thicknessMap.channel),
-      alphaMapUv: HAS_ALPHAMAP && getChannel(material.alphaMap.channel),
-      //
-      vertexTangents: !!geometry.attributes.tangent && (HAS_NORMALMAP || HAS_ANISOTROPY),
-      vertexNormals: !!geometry.attributes.normal,
-      vertexColors: material.vertexColors,
-      vertexAlphas: material.vertexColors === true && !!geometry.attributes.color && geometry.attributes.color.itemSize === 4,
-      pointsUvs: object.isPoints === true && !!geometry.attributes.uv && (HAS_MAP || HAS_ALPHAMAP),
-      fog: !!fog,
-      useFog: material.fog === true,
-      fogExp2: !!fog && fog.isFogExp2,
-      flatShading: material.wireframe === false && (material.flatShading === true || geometry.attributes.normal === void 0 && HAS_NORMALMAP === false && (material.isMeshLambertMaterial || material.isMeshPhongMaterial || material.isMeshStandardMaterial || material.isMeshPhysicalMaterial)),
-      sizeAttenuation: material.sizeAttenuation === true,
-      logarithmicDepthBuffer,
-      reversedDepthBuffer,
-      skinning: object.isSkinnedMesh === true,
-      hasPositionAttribute: geometry.attributes.position !== void 0,
-      morphTargets: geometry.morphAttributes.position !== void 0,
-      morphNormals: geometry.morphAttributes.normal !== void 0,
-      morphColors: geometry.morphAttributes.color !== void 0,
-      morphTargetsCount,
-      morphTextureStride,
-      numSunLights: lights.sun.length,
-      numDirLights: lights.directional.length,
-      numPointLights: lights.point.length,
-      numSpotLights: lights.spot.length,
-      numSpotLightMaps: lights.spotLightMap.length,
-      numRectAreaLights: lights.rectArea.length,
-      numHemiLights: lights.hemi.length,
-      numSunLightShadows: lights.sunShadowMap.length,
-      numDirLightShadows: lights.directionalShadowMap.length,
-      numPointLightShadows: lights.pointShadowMap.length,
-      numSpotLightShadows: lights.spotShadowMap.length,
-      numSpotLightShadowsWithMaps: lights.numSpotLightShadowsWithMaps,
-      numLightProbes: lights.numLightProbes,
-      numLightProbeGrids: lightProbeGrids.length,
-      numClippingPlanes: clipping.numPlanes,
-      numClipIntersection: clipping.numIntersection,
-      dithering: material.dithering,
-      shadowMapEnabled: renderer.shadowMap.enabled && shadows.length > 0,
-      shadowMapType: renderer.shadowMap.type,
-      toneMapping,
-      decodeVideoTexture: HAS_MAP && material.map.isVideoTexture === true && ColorManagement.getTransfer(material.map.colorSpace) === SRGBTransfer,
-      decodeVideoTextureEmissive: HAS_EMISSIVEMAP && material.emissiveMap.isVideoTexture === true && ColorManagement.getTransfer(material.emissiveMap.colorSpace) === SRGBTransfer,
-      premultipliedAlpha: material.premultipliedAlpha,
-      doubleSided: material.side === DoubleSide,
-      flipSided: material.side === BackSide,
-      useDepthPacking: material.depthPacking >= 0,
-      depthPacking: material.depthPacking || 0,
-      index0AttributeName: material.index0AttributeName,
-      extensionClipCullDistance: HAS_EXTENSIONS && material.extensions.clipCullDistance === true && extensions.has("WEBGL_clip_cull_distance"),
-      extensionMultiDraw: (HAS_EXTENSIONS && material.extensions.multiDraw === true || IS_BATCHEDMESH) && extensions.has("WEBGL_multi_draw"),
-      rendererExtensionParallelShaderCompile: extensions.has("KHR_parallel_shader_compile"),
-      customProgramCacheKey: material.customProgramCacheKey()
-    };
+    const parameters = { shaderID, shaderType: material.type, shaderName: material.name, vertexShader, fragmentShader, defines: material.defines, customVertexShaderID, customFragmentShaderID, isRawShaderMaterial: material.isRawShaderMaterial === true, glslVersion: material.glslVersion, precision, batching: IS_BATCHEDMESH, batchingColor: IS_BATCHEDMESH && object._colorsTexture !== null, instancing: IS_INSTANCEDMESH, instancingColor: IS_INSTANCEDMESH && object.instanceColor !== null, instancingMorph: IS_INSTANCEDMESH && object.morphTexture !== null, outputColorSpace: currentRenderTarget === null ? renderer.outputColorSpace : currentRenderTarget.isXRRenderTarget === true ? currentRenderTarget.texture.colorSpace : ColorManagement.workingColorSpace, alphaToCoverage: !!material.alphaToCoverage, map: HAS_MAP, matcap: HAS_MATCAP, envMap: HAS_ENVMAP, envMapMode: HAS_ENVMAP && envMap.mapping, envMapCubeUVHeight, aoMap: HAS_AOMAP, lightMap: HAS_LIGHTMAP, bumpMap: HAS_BUMPMAP, normalMap: HAS_NORMALMAP, displacementMap: HAS_DISPLACEMENTMAP, emissiveMap: HAS_EMISSIVEMAP, normalMapObjectSpace: HAS_NORMALMAP && material.normalMapType === ObjectSpaceNormalMap, normalMapTangentSpace: HAS_NORMALMAP && material.normalMapType === TangentSpaceNormalMap, packedNormalMap: HAS_NORMALMAP && material.normalMapType === TangentSpaceNormalMap && isPackedRGFormat(material.normalMap.format), metalnessMap: HAS_METALNESSMAP, roughnessMap: HAS_ROUGHNESSMAP, anisotropy: HAS_ANISOTROPY, anisotropyMap: HAS_ANISOTROPYMAP, clearcoat: HAS_CLEARCOAT, clearcoatMap: HAS_CLEARCOATMAP, clearcoatNormalMap: HAS_CLEARCOAT_NORMALMAP, clearcoatRoughnessMap: HAS_CLEARCOAT_ROUGHNESSMAP, dispersion: HAS_DISPERSION, retroreflection: HAS_RETROREFLECTION, iridescence: HAS_IRIDESCENCE, iridescenceMap: HAS_IRIDESCENCEMAP, iridescenceThicknessMap: HAS_IRIDESCENCE_THICKNESSMAP, sheen: HAS_SHEEN, sheenColorMap: HAS_SHEEN_COLORMAP, sheenRoughnessMap: HAS_SHEEN_ROUGHNESSMAP, specularMap: HAS_SPECULARMAP, specularColorMap: HAS_SPECULAR_COLORMAP, specularIntensityMap: HAS_SPECULAR_INTENSITYMAP, transmission: HAS_TRANSMISSION, transmissionMap: HAS_TRANSMISSIONMAP, thicknessMap: HAS_THICKNESSMAP, gradientMap: HAS_GRADIENTMAP, opaque: material.transparent === false && material.blending === NormalBlending && material.alphaToCoverage === false, alphaMap: HAS_ALPHAMAP, alphaTest: HAS_ALPHATEST, alphaHash: HAS_ALPHAHASH, combine: material.combine, mapUv: HAS_MAP && getChannel(material.map.channel), aoMapUv: HAS_AOMAP && getChannel(material.aoMap.channel), lightMapUv: HAS_LIGHTMAP && getChannel(material.lightMap.channel), bumpMapUv: HAS_BUMPMAP && getChannel(material.bumpMap.channel), normalMapUv: HAS_NORMALMAP && getChannel(material.normalMap.channel), displacementMapUv: HAS_DISPLACEMENTMAP && getChannel(material.displacementMap.channel), emissiveMapUv: HAS_EMISSIVEMAP && getChannel(material.emissiveMap.channel), metalnessMapUv: HAS_METALNESSMAP && getChannel(material.metalnessMap.channel), roughnessMapUv: HAS_ROUGHNESSMAP && getChannel(material.roughnessMap.channel), anisotropyMapUv: HAS_ANISOTROPYMAP && getChannel(material.anisotropyMap.channel), clearcoatMapUv: HAS_CLEARCOATMAP && getChannel(material.clearcoatMap.channel), clearcoatNormalMapUv: HAS_CLEARCOAT_NORMALMAP && getChannel(material.clearcoatNormalMap.channel), clearcoatRoughnessMapUv: HAS_CLEARCOAT_ROUGHNESSMAP && getChannel(material.clearcoatRoughnessMap.channel), iridescenceMapUv: HAS_IRIDESCENCEMAP && getChannel(material.iridescenceMap.channel), iridescenceThicknessMapUv: HAS_IRIDESCENCE_THICKNESSMAP && getChannel(material.iridescenceThicknessMap.channel), sheenColorMapUv: HAS_SHEEN_COLORMAP && getChannel(material.sheenColorMap.channel), sheenRoughnessMapUv: HAS_SHEEN_ROUGHNESSMAP && getChannel(material.sheenRoughnessMap.channel), specularMapUv: HAS_SPECULARMAP && getChannel(material.specularMap.channel), specularColorMapUv: HAS_SPECULAR_COLORMAP && getChannel(material.specularColorMap.channel), specularIntensityMapUv: HAS_SPECULAR_INTENSITYMAP && getChannel(material.specularIntensityMap.channel), transmissionMapUv: HAS_TRANSMISSIONMAP && getChannel(material.transmissionMap.channel), thicknessMapUv: HAS_THICKNESSMAP && getChannel(material.thicknessMap.channel), alphaMapUv: HAS_ALPHAMAP && getChannel(material.alphaMap.channel), vertexTangents: !!geometry.attributes.tangent && (HAS_NORMALMAP || HAS_ANISOTROPY), vertexNormals: !!geometry.attributes.normal, vertexColors: material.vertexColors, vertexAlphas: material.vertexColors === true && !!geometry.attributes.color && geometry.attributes.color.itemSize === 4, pointsUvs: object.isPoints === true && !!geometry.attributes.uv && (HAS_MAP || HAS_ALPHAMAP), fog: !!fog, useFog: material.fog === true, fogExp2: !!fog && fog.isFogExp2, flatShading: material.wireframe === false && (material.flatShading === true || geometry.attributes.normal === void 0 && HAS_NORMALMAP === false && (material.isMeshLambertMaterial || material.isMeshPhongMaterial || material.isMeshStandardMaterial || material.isMeshPhysicalMaterial)), sizeAttenuation: material.sizeAttenuation === true, logarithmicDepthBuffer, reversedDepthBuffer, skinning: object.isSkinnedMesh === true, hasPositionAttribute: geometry.attributes.position !== void 0, morphTargets: geometry.morphAttributes.position !== void 0, morphNormals: geometry.morphAttributes.normal !== void 0, morphColors: geometry.morphAttributes.color !== void 0, morphTargetsCount, morphTextureStride, numSunLights: lights.sun.length, numDirLights: lights.directional.length, numPointLights: lights.point.length, numSpotLights: lights.spot.length, numSpotLightMaps: lights.spotLightMap.length, numRectAreaLights: lights.rectArea.length, numHemiLights: lights.hemi.length, numSunLightShadows: lights.sunShadowMap.length, numDirLightShadows: lights.directionalShadowMap.length, numPointLightShadows: lights.pointShadowMap.length, numSpotLightShadows: lights.spotShadowMap.length, numSpotLightShadowsWithMaps: lights.numSpotLightShadowsWithMaps, numLightProbes: lights.numLightProbes, numLightProbeGrids: lightProbeGrids.length, numClippingPlanes: clipping.numPlanes, numClipIntersection: clipping.numIntersection, dithering: material.dithering, shadowMapEnabled: renderer.shadowMap.enabled && shadows.length > 0, shadowMapType: renderer.shadowMap.type, toneMapping, decodeVideoTexture: HAS_MAP && material.map.isVideoTexture === true && ColorManagement.getTransfer(material.map.colorSpace) === SRGBTransfer, decodeVideoTextureEmissive: HAS_EMISSIVEMAP && material.emissiveMap.isVideoTexture === true && ColorManagement.getTransfer(material.emissiveMap.colorSpace) === SRGBTransfer, premultipliedAlpha: material.premultipliedAlpha, doubleSided: material.side === DoubleSide, flipSided: material.side === BackSide, useDepthPacking: material.depthPacking >= 0, depthPacking: material.depthPacking || 0, index0AttributeName: material.index0AttributeName, extensionClipCullDistance: HAS_EXTENSIONS && material.extensions.clipCullDistance === true && extensions.has("WEBGL_clip_cull_distance"), extensionMultiDraw: (HAS_EXTENSIONS && material.extensions.multiDraw === true || IS_BATCHEDMESH) && extensions.has("WEBGL_multi_draw"), rendererExtensionParallelShaderCompile: extensions.has("KHR_parallel_shader_compile"), customProgramCacheKey: material.customProgramCacheKey() };
     parameters.vertexUv1s = _activeChannels.has(1);
     parameters.vertexUv2s = _activeChannels.has(2);
     parameters.vertexUv3s = _activeChannels.has(3);
@@ -22695,106 +13997,57 @@ function WebGLPrograms(renderer, environments, extensions, capabilities, binding
   }
   function getProgramCacheKeyBooleans(array, parameters) {
     _programLayers.disableAll();
-    if (parameters.instancing)
-      _programLayers.enable(0);
-    if (parameters.instancingColor)
-      _programLayers.enable(1);
-    if (parameters.instancingMorph)
-      _programLayers.enable(2);
-    if (parameters.matcap)
-      _programLayers.enable(3);
-    if (parameters.envMap)
-      _programLayers.enable(4);
-    if (parameters.normalMapObjectSpace)
-      _programLayers.enable(5);
-    if (parameters.normalMapTangentSpace)
-      _programLayers.enable(6);
-    if (parameters.clearcoat)
-      _programLayers.enable(7);
-    if (parameters.iridescence)
-      _programLayers.enable(8);
-    if (parameters.alphaTest)
-      _programLayers.enable(9);
-    if (parameters.vertexColors)
-      _programLayers.enable(10);
-    if (parameters.vertexAlphas)
-      _programLayers.enable(11);
-    if (parameters.vertexUv1s)
-      _programLayers.enable(12);
-    if (parameters.vertexUv2s)
-      _programLayers.enable(13);
-    if (parameters.vertexUv3s)
-      _programLayers.enable(14);
-    if (parameters.vertexTangents)
-      _programLayers.enable(15);
-    if (parameters.anisotropy)
-      _programLayers.enable(16);
-    if (parameters.alphaHash)
-      _programLayers.enable(17);
-    if (parameters.batching)
-      _programLayers.enable(18);
-    if (parameters.dispersion)
-      _programLayers.enable(19);
-    if (parameters.retroreflection)
-      _programLayers.enable(24);
-    if (parameters.batchingColor)
-      _programLayers.enable(20);
-    if (parameters.gradientMap)
-      _programLayers.enable(21);
-    if (parameters.packedNormalMap)
-      _programLayers.enable(22);
-    if (parameters.vertexNormals)
-      _programLayers.enable(23);
+    if (parameters.instancing) _programLayers.enable(0);
+    if (parameters.instancingColor) _programLayers.enable(1);
+    if (parameters.instancingMorph) _programLayers.enable(2);
+    if (parameters.matcap) _programLayers.enable(3);
+    if (parameters.envMap) _programLayers.enable(4);
+    if (parameters.normalMapObjectSpace) _programLayers.enable(5);
+    if (parameters.normalMapTangentSpace) _programLayers.enable(6);
+    if (parameters.clearcoat) _programLayers.enable(7);
+    if (parameters.iridescence) _programLayers.enable(8);
+    if (parameters.alphaTest) _programLayers.enable(9);
+    if (parameters.vertexColors) _programLayers.enable(10);
+    if (parameters.vertexAlphas) _programLayers.enable(11);
+    if (parameters.vertexUv1s) _programLayers.enable(12);
+    if (parameters.vertexUv2s) _programLayers.enable(13);
+    if (parameters.vertexUv3s) _programLayers.enable(14);
+    if (parameters.vertexTangents) _programLayers.enable(15);
+    if (parameters.anisotropy) _programLayers.enable(16);
+    if (parameters.alphaHash) _programLayers.enable(17);
+    if (parameters.batching) _programLayers.enable(18);
+    if (parameters.dispersion) _programLayers.enable(19);
+    if (parameters.retroreflection) _programLayers.enable(24);
+    if (parameters.batchingColor) _programLayers.enable(20);
+    if (parameters.gradientMap) _programLayers.enable(21);
+    if (parameters.packedNormalMap) _programLayers.enable(22);
+    if (parameters.vertexNormals) _programLayers.enable(23);
     array.push(_programLayers.mask);
     _programLayers.disableAll();
-    if (parameters.fog)
-      _programLayers.enable(0);
-    if (parameters.useFog)
-      _programLayers.enable(1);
-    if (parameters.flatShading)
-      _programLayers.enable(2);
-    if (parameters.logarithmicDepthBuffer)
-      _programLayers.enable(3);
-    if (parameters.reversedDepthBuffer)
-      _programLayers.enable(4);
-    if (parameters.skinning)
-      _programLayers.enable(5);
-    if (parameters.morphTargets)
-      _programLayers.enable(6);
-    if (parameters.morphNormals)
-      _programLayers.enable(7);
-    if (parameters.morphColors)
-      _programLayers.enable(8);
-    if (parameters.premultipliedAlpha)
-      _programLayers.enable(9);
-    if (parameters.shadowMapEnabled)
-      _programLayers.enable(10);
-    if (parameters.doubleSided)
-      _programLayers.enable(11);
-    if (parameters.flipSided)
-      _programLayers.enable(12);
-    if (parameters.useDepthPacking)
-      _programLayers.enable(13);
-    if (parameters.dithering)
-      _programLayers.enable(14);
-    if (parameters.transmission)
-      _programLayers.enable(15);
-    if (parameters.sheen)
-      _programLayers.enable(16);
-    if (parameters.opaque)
-      _programLayers.enable(17);
-    if (parameters.pointsUvs)
-      _programLayers.enable(18);
-    if (parameters.decodeVideoTexture)
-      _programLayers.enable(19);
-    if (parameters.decodeVideoTextureEmissive)
-      _programLayers.enable(20);
-    if (parameters.alphaToCoverage)
-      _programLayers.enable(21);
-    if (parameters.numLightProbeGrids > 0)
-      _programLayers.enable(22);
-    if (parameters.hasPositionAttribute)
-      _programLayers.enable(23);
+    if (parameters.fog) _programLayers.enable(0);
+    if (parameters.useFog) _programLayers.enable(1);
+    if (parameters.flatShading) _programLayers.enable(2);
+    if (parameters.logarithmicDepthBuffer) _programLayers.enable(3);
+    if (parameters.reversedDepthBuffer) _programLayers.enable(4);
+    if (parameters.skinning) _programLayers.enable(5);
+    if (parameters.morphTargets) _programLayers.enable(6);
+    if (parameters.morphNormals) _programLayers.enable(7);
+    if (parameters.morphColors) _programLayers.enable(8);
+    if (parameters.premultipliedAlpha) _programLayers.enable(9);
+    if (parameters.shadowMapEnabled) _programLayers.enable(10);
+    if (parameters.doubleSided) _programLayers.enable(11);
+    if (parameters.flipSided) _programLayers.enable(12);
+    if (parameters.useDepthPacking) _programLayers.enable(13);
+    if (parameters.dithering) _programLayers.enable(14);
+    if (parameters.transmission) _programLayers.enable(15);
+    if (parameters.sheen) _programLayers.enable(16);
+    if (parameters.opaque) _programLayers.enable(17);
+    if (parameters.pointsUvs) _programLayers.enable(18);
+    if (parameters.decodeVideoTexture) _programLayers.enable(19);
+    if (parameters.decodeVideoTextureEmissive) _programLayers.enable(20);
+    if (parameters.alphaToCoverage) _programLayers.enable(21);
+    if (parameters.numLightProbeGrids > 0) _programLayers.enable(22);
+    if (parameters.hasPositionAttribute) _programLayers.enable(23);
     array.push(_programLayers.mask);
   }
   function getUniforms(material) {
@@ -22834,17 +14087,7 @@ function WebGLPrograms(renderer, environments, extensions, capabilities, binding
   function dispose() {
     _customShaders.dispose();
   }
-  return {
-    getParameters,
-    getProgramCacheKey,
-    getUniforms,
-    acquireProgram,
-    releaseProgram,
-    releaseShaderCache,
-    // Exposed for resource monitoring & error feedback via renderer.info:
-    programs,
-    dispose
-  };
+  return { getParameters, getProgramCacheKey, getUniforms, acquireProgram, releaseProgram, releaseShaderCache, programs, dispose };
 }
 function WebGLProperties() {
   let properties = /* @__PURE__ */ new WeakMap();
@@ -22868,13 +14111,7 @@ function WebGLProperties() {
   function dispose() {
     properties = /* @__PURE__ */ new WeakMap();
   }
-  return {
-    has,
-    get,
-    remove,
-    update,
-    dispose
-  };
+  return { has, get, remove, update, dispose };
 }
 function painterSortStable(a, b) {
   if (a.groupOrder !== b.groupOrder) {
@@ -22923,17 +14160,7 @@ function WebGLRenderList() {
   function getNextRenderItem(object, geometry, material, groupOrder, z, group) {
     let renderItem = renderItems[renderItemsIndex];
     if (renderItem === void 0) {
-      renderItem = {
-        id: object.id,
-        object,
-        geometry,
-        material,
-        materialVariant: materialVariant(object),
-        groupOrder,
-        renderOrder: object.renderOrder,
-        z,
-        group
-      };
+      renderItem = { id: object.id, object, geometry, material, materialVariant: materialVariant(object), groupOrder, renderOrder: object.renderOrder, z, group };
       renderItems[renderItemsIndex] = renderItem;
     } else {
       renderItem.id = object.id;
@@ -22986,16 +14213,7 @@ function WebGLRenderList() {
       renderItem.group = null;
     }
   }
-  return {
-    opaque,
-    transmissive,
-    transparent,
-    init,
-    push,
-    unshift,
-    finish,
-    sort
-  };
+  return { opaque, transmissive, transparent, init, push, unshift, finish, sort };
 }
 function WebGLRenderLists() {
   let lists = /* @__PURE__ */ new WeakMap();
@@ -23018,111 +14236,59 @@ function WebGLRenderLists() {
   function dispose() {
     lists = /* @__PURE__ */ new WeakMap();
   }
-  return {
-    get,
-    dispose
-  };
+  return { get, dispose };
 }
 function UniformsCache() {
   const lights = {};
-  return {
-    get: function(light) {
-      if (lights[light.id] !== void 0) {
-        return lights[light.id];
-      }
-      let uniforms;
-      switch (light.type) {
-        case "SunLight":
-        case "DirectionalLight":
-          uniforms = {
-            direction: new Vector3(),
-            color: new Color()
-          };
-          break;
-        case "SpotLight":
-          uniforms = {
-            position: new Vector3(),
-            direction: new Vector3(),
-            color: new Color(),
-            distance: 0,
-            coneCos: 0,
-            penumbraCos: 0,
-            decay: 0
-          };
-          break;
-        case "PointLight":
-          uniforms = {
-            position: new Vector3(),
-            color: new Color(),
-            distance: 0,
-            decay: 0
-          };
-          break;
-        case "HemisphereLight":
-          uniforms = {
-            direction: new Vector3(),
-            skyColor: new Color(),
-            groundColor: new Color()
-          };
-          break;
-        case "RectAreaLight":
-          uniforms = {
-            color: new Color(),
-            position: new Vector3(),
-            halfWidth: new Vector3(),
-            halfHeight: new Vector3()
-          };
-          break;
-      }
-      lights[light.id] = uniforms;
-      return uniforms;
+  return { get: function(light) {
+    if (lights[light.id] !== void 0) {
+      return lights[light.id];
     }
-  };
+    let uniforms;
+    switch (light.type) {
+      case "SunLight":
+      case "DirectionalLight":
+        uniforms = { direction: new Vector3(), color: new Color() };
+        break;
+      case "SpotLight":
+        uniforms = { position: new Vector3(), direction: new Vector3(), color: new Color(), distance: 0, coneCos: 0, penumbraCos: 0, decay: 0 };
+        break;
+      case "PointLight":
+        uniforms = { position: new Vector3(), color: new Color(), distance: 0, decay: 0 };
+        break;
+      case "HemisphereLight":
+        uniforms = { direction: new Vector3(), skyColor: new Color(), groundColor: new Color() };
+        break;
+      case "RectAreaLight":
+        uniforms = { color: new Color(), position: new Vector3(), halfWidth: new Vector3(), halfHeight: new Vector3() };
+        break;
+    }
+    lights[light.id] = uniforms;
+    return uniforms;
+  } };
 }
 function ShadowUniformsCache() {
   const lights = {};
-  return {
-    get: function(light) {
-      if (lights[light.id] !== void 0) {
-        return lights[light.id];
-      }
-      let uniforms;
-      switch (light.type) {
-        case "SunLight":
-        case "DirectionalLight":
-          uniforms = {
-            shadowIntensity: 1,
-            shadowBias: 0,
-            shadowNormalBias: 0,
-            shadowRadius: 1,
-            shadowMapSize: new Vector2()
-          };
-          break;
-        case "SpotLight":
-          uniforms = {
-            shadowIntensity: 1,
-            shadowBias: 0,
-            shadowNormalBias: 0,
-            shadowRadius: 1,
-            shadowMapSize: new Vector2()
-          };
-          break;
-        case "PointLight":
-          uniforms = {
-            shadowIntensity: 1,
-            shadowBias: 0,
-            shadowNormalBias: 0,
-            shadowRadius: 1,
-            shadowMapSize: new Vector2(),
-            shadowCameraNear: 1,
-            shadowCameraFar: 1e3
-          };
-          break;
-      }
-      lights[light.id] = uniforms;
-      return uniforms;
+  return { get: function(light) {
+    if (lights[light.id] !== void 0) {
+      return lights[light.id];
     }
-  };
+    let uniforms;
+    switch (light.type) {
+      case "SunLight":
+      case "DirectionalLight":
+        uniforms = { shadowIntensity: 1, shadowBias: 0, shadowNormalBias: 0, shadowRadius: 1, shadowMapSize: new Vector2() };
+        break;
+      case "SpotLight":
+        uniforms = { shadowIntensity: 1, shadowBias: 0, shadowNormalBias: 0, shadowRadius: 1, shadowMapSize: new Vector2() };
+        break;
+      case "PointLight":
+        uniforms = { shadowIntensity: 1, shadowBias: 0, shadowNormalBias: 0, shadowRadius: 1, shadowMapSize: new Vector2(), shadowCameraNear: 1, shadowCameraFar: 1e3 };
+        break;
+    }
+    lights[light.id] = uniforms;
+    return uniforms;
+  } };
 }
 var nextVersion = 0;
 function shadowCastingAndTexturingLightsFirst(lightA, lightB) {
@@ -23131,49 +14297,7 @@ function shadowCastingAndTexturingLightsFirst(lightA, lightB) {
 function WebGLLights(extensions) {
   const cache = new UniformsCache();
   const shadowCache = ShadowUniformsCache();
-  const state = {
-    version: 0,
-    hash: {
-      sunLength: -1,
-      directionalLength: -1,
-      pointLength: -1,
-      spotLength: -1,
-      rectAreaLength: -1,
-      hemiLength: -1,
-      numSunShadows: -1,
-      numDirectionalShadows: -1,
-      numPointShadows: -1,
-      numSpotShadows: -1,
-      numSpotMaps: -1,
-      numLightProbes: -1
-    },
-    ambient: [0, 0, 0],
-    probe: [],
-    sun: [],
-    sunShadow: [],
-    sunShadowMap: [],
-    sunShadowMatrix: [],
-    sunShadowCascade: [],
-    directional: [],
-    directionalShadow: [],
-    directionalShadowMap: [],
-    directionalShadowMatrix: [],
-    spot: [],
-    spotLightMap: [],
-    spotShadow: [],
-    spotShadowMap: [],
-    spotLightMatrix: [],
-    rectArea: [],
-    rectAreaLTC1: null,
-    rectAreaLTC2: null,
-    point: [],
-    pointShadow: [],
-    pointShadowMap: [],
-    pointShadowMatrix: [],
-    hemi: [],
-    numSpotLightShadowsWithMaps: 0,
-    numLightProbes: 0
-  };
+  const state = { version: 0, hash: { sunLength: -1, directionalLength: -1, pointLength: -1, spotLength: -1, rectAreaLength: -1, hemiLength: -1, numSunShadows: -1, numDirectionalShadows: -1, numPointShadows: -1, numSpotShadows: -1, numSpotMaps: -1, numLightProbes: -1 }, ambient: [0, 0, 0], probe: [], sun: [], sunShadow: [], sunShadowMap: [], sunShadowMatrix: [], sunShadowCascade: [], directional: [], directionalShadow: [], directionalShadowMap: [], directionalShadowMatrix: [], spot: [], spotLightMap: [], spotShadow: [], spotShadowMap: [], spotLightMatrix: [], rectArea: [], rectAreaLTC1: null, rectAreaLTC2: null, point: [], pointShadow: [], pointShadowMap: [], pointShadowMatrix: [], hemi: [], numSpotLightShadowsWithMaps: 0, numLightProbes: 0 };
   for (let i = 0; i < 9; i++) state.probe.push(new Vector3());
   const vector3 = new Vector3();
   const matrix4 = new Matrix4();
@@ -23433,11 +14557,7 @@ function WebGLLights(extensions) {
       }
     }
   }
-  return {
-    setup,
-    setupView,
-    state
-  };
+  return { setup, setupView, state };
 }
 function WebGLRenderState(extensions) {
   const lights = new WebGLLights(extensions);
@@ -23465,24 +14585,8 @@ function WebGLRenderState(extensions) {
   function setupLightsView(camera) {
     lights.setupView(lightsArray, camera);
   }
-  const state = {
-    lightsArray,
-    shadowsArray,
-    lightProbeGridArray,
-    camera: null,
-    lights,
-    transmissionRenderTarget: {},
-    textureUnits: 0
-  };
-  return {
-    init,
-    state,
-    setupLights,
-    setupLightsView,
-    pushLight,
-    pushShadow,
-    pushLightProbeGrid
-  };
+  const state = { lightsArray, shadowsArray, lightProbeGridArray, camera: null, lights, transmissionRenderTarget: {}, textureUnits: 0 };
+  return { init, state, setupLights, setupLightsView, pushLight, pushShadow, pushLightProbeGrid };
 }
 function WebGLRenderStates(extensions) {
   let renderStates = /* @__PURE__ */ new WeakMap();
@@ -23505,58 +14609,24 @@ function WebGLRenderStates(extensions) {
   function dispose() {
     renderStates = /* @__PURE__ */ new WeakMap();
   }
-  return {
-    get,
-    dispose
-  };
+  return { get, dispose };
 }
 var vertex = "void main() {\n	gl_Position = vec4( position, 1.0 );\n}";
 var fragment = "uniform sampler2D shadow_pass;\nuniform vec2 resolution;\nuniform float radius;\nvoid main() {\n	const float samples = float( VSM_SAMPLES );\n	float mean = 0.0;\n	float squared_mean = 0.0;\n	float uvStride = samples <= 1.0 ? 0.0 : 2.0 / ( samples - 1.0 );\n	float uvStart = samples <= 1.0 ? 0.0 : - 1.0;\n	for ( float i = 0.0; i < samples; i ++ ) {\n		float uvOffset = uvStart + i * uvStride;\n		#ifdef HORIZONTAL_PASS\n			vec2 distribution = texture2D( shadow_pass, ( gl_FragCoord.xy + vec2( uvOffset, 0.0 ) * radius ) / resolution ).rg;\n			mean += distribution.x;\n			squared_mean += distribution.y * distribution.y + distribution.x * distribution.x;\n		#else\n			float depth = texture2D( shadow_pass, ( gl_FragCoord.xy + vec2( 0.0, uvOffset ) * radius ) / resolution ).r;\n			mean += depth;\n			squared_mean += depth * depth;\n		#endif\n	}\n	mean = mean / samples;\n	squared_mean = squared_mean / samples;\n	float std_dev = sqrt( max( 0.0, squared_mean - mean * mean ) );\n	gl_FragColor = vec4( mean, std_dev, 0.0, 1.0 );\n}";
-var _cubeDirections = [
-  /* @__PURE__ */ new Vector3(1, 0, 0),
-  /* @__PURE__ */ new Vector3(-1, 0, 0),
-  /* @__PURE__ */ new Vector3(0, 1, 0),
-  /* @__PURE__ */ new Vector3(0, -1, 0),
-  /* @__PURE__ */ new Vector3(0, 0, 1),
-  /* @__PURE__ */ new Vector3(0, 0, -1)
-];
-var _cubeUps = [
-  /* @__PURE__ */ new Vector3(0, -1, 0),
-  /* @__PURE__ */ new Vector3(0, -1, 0),
-  /* @__PURE__ */ new Vector3(0, 0, 1),
-  /* @__PURE__ */ new Vector3(0, 0, -1),
-  /* @__PURE__ */ new Vector3(0, -1, 0),
-  /* @__PURE__ */ new Vector3(0, -1, 0)
-];
-var _projScreenMatrix2 = /* @__PURE__ */ new Matrix4();
-var _lightPositionWorld2 = /* @__PURE__ */ new Vector3();
-var _lookTarget2 = /* @__PURE__ */ new Vector3();
+var _cubeDirections = [new Vector3(1, 0, 0), new Vector3(-1, 0, 0), new Vector3(0, 1, 0), new Vector3(0, -1, 0), new Vector3(0, 0, 1), new Vector3(0, 0, -1)];
+var _cubeUps = [new Vector3(0, -1, 0), new Vector3(0, -1, 0), new Vector3(0, 0, 1), new Vector3(0, 0, -1), new Vector3(0, -1, 0), new Vector3(0, -1, 0)];
+var _projScreenMatrix2 = new Matrix4();
+var _lightPositionWorld2 = new Vector3();
+var _lookTarget2 = new Vector3();
 function WebGLShadowMap(renderer, objects, capabilities) {
   let _frustum = new Frustum();
   const _shadowMapSize = new Vector2(), _viewportSize = new Vector2(), _viewport = new Vector4(), _depthMaterial = new MeshDepthMaterial(), _distanceMaterial = new MeshDistanceMaterial(), _materialCache = {}, _maxTextureSize = capabilities.maxTextureSize;
   const shadowSide = { [FrontSide]: BackSide, [BackSide]: FrontSide, [DoubleSide]: DoubleSide };
-  const shadowMaterialVertical = new ShaderMaterial({
-    defines: {
-      VSM_SAMPLES: 8
-    },
-    uniforms: {
-      shadow_pass: { value: null },
-      resolution: { value: new Vector2() },
-      radius: { value: 4 }
-    },
-    vertexShader: vertex,
-    fragmentShader: fragment
-  });
+  const shadowMaterialVertical = new ShaderMaterial({ defines: { VSM_SAMPLES: 8 }, uniforms: { shadow_pass: { value: null }, resolution: { value: new Vector2() }, radius: { value: 4 } }, vertexShader: vertex, fragmentShader: fragment });
   const shadowMaterialHorizontal = shadowMaterialVertical.clone();
   shadowMaterialHorizontal.defines.HORIZONTAL_PASS = 1;
   const fullScreenTri = new BufferGeometry();
-  fullScreenTri.setAttribute(
-    "position",
-    new BufferAttribute(
-      new Float32Array([-1, -1, 0.5, 3, -1, 0.5, -1, 3, 0.5]),
-      3
-    )
-  );
+  fullScreenTri.setAttribute("position", new BufferAttribute(new Float32Array([-1, -1, 0.5, 3, -1, 0.5, -1, 3, 0.5]), 3));
   const fullScreenMesh = new Mesh(fullScreenTri, shadowMaterialVertical);
   const scope = this;
   this.enabled = false;
@@ -23635,13 +14705,7 @@ function WebGLShadowMap(renderer, objects, capabilities) {
             warn("WebGLShadowMap: VSM shadow maps are not supported for PointLights. Use PCF or BasicShadowMap instead.");
             continue;
           }
-          shadow.map = new WebGLRenderTarget(_shadowMapSize.x, _shadowMapSize.y, {
-            format: RGFormat,
-            type: HalfFloatType,
-            minFilter: LinearFilter,
-            magFilter: LinearFilter,
-            generateMipmaps: false
-          });
+          shadow.map = new WebGLRenderTarget(_shadowMapSize.x, _shadowMapSize.y, { format: RGFormat, type: HalfFloatType, minFilter: LinearFilter, magFilter: LinearFilter, generateMipmaps: false });
           shadow.map.texture.name = light.name + ".shadowMap";
           shadow.map.depthTexture = new DepthTexture(_shadowMapSize.x, _shadowMapSize.y, FloatType);
           shadow.map.depthTexture.name = light.name + ".shadowMapDepth";
@@ -23706,12 +14770,7 @@ function WebGLShadowMap(renderer, objects, capabilities) {
             renderer.clear();
           }
           const viewport = shadow.getViewport(face);
-          _viewport.set(
-            _viewportSize.x * viewport.x,
-            _viewportSize.y * viewport.y,
-            _viewportSize.x * viewport.z,
-            _viewportSize.y * viewport.w
-          );
+          _viewport.set(_viewportSize.x * viewport.x, _viewportSize.y * viewport.y, _viewportSize.x * viewport.z, _viewportSize.y * viewport.w);
           _state.viewport(_viewport);
         }
         _frustum = shadow.getFrustum(face);
@@ -23735,10 +14794,7 @@ function WebGLShadowMap(renderer, objects, capabilities) {
       shadowMaterialHorizontal.needsUpdate = true;
     }
     if (shadow.mapPass === null) {
-      shadow.mapPass = new WebGLRenderTarget(_shadowMapSize.x, _shadowMapSize.y, {
-        format: RGFormat,
-        type: HalfFloatType
-      });
+      shadow.mapPass = new WebGLRenderTarget(_shadowMapSize.x, _shadowMapSize.y, { format: RGFormat, type: HalfFloatType });
     } else if (shadow.mapPass.width !== shadow.map.width || shadow.mapPass.height !== shadow.map.height) {
       shadow.mapPass.setSize(shadow.map.width, shadow.map.height);
     }
@@ -23855,34 +14911,29 @@ function WebGLState(gl, extensions) {
     const color = new Vector4();
     let currentColorMask = null;
     const currentColorClear = new Vector4(0, 0, 0, 0);
-    return {
-      setMask: function(colorMask) {
-        if (currentColorMask !== colorMask && !locked) {
-          gl.colorMask(colorMask, colorMask, colorMask, colorMask);
-          currentColorMask = colorMask;
-        }
-      },
-      setLocked: function(lock) {
-        locked = lock;
-      },
-      setClear: function(r, g, b, a, premultipliedAlpha) {
-        if (premultipliedAlpha === true) {
-          r *= a;
-          g *= a;
-          b *= a;
-        }
-        color.set(r, g, b, a);
-        if (currentColorClear.equals(color) === false) {
-          gl.clearColor(r, g, b, a);
-          currentColorClear.copy(color);
-        }
-      },
-      reset: function() {
-        locked = false;
-        currentColorMask = null;
-        currentColorClear.set(-1, 0, 0, 0);
+    return { setMask: function(colorMask) {
+      if (currentColorMask !== colorMask && !locked) {
+        gl.colorMask(colorMask, colorMask, colorMask, colorMask);
+        currentColorMask = colorMask;
       }
-    };
+    }, setLocked: function(lock) {
+      locked = lock;
+    }, setClear: function(r, g, b, a, premultipliedAlpha) {
+      if (premultipliedAlpha === true) {
+        r *= a;
+        g *= a;
+        b *= a;
+      }
+      color.set(r, g, b, a);
+      if (currentColorClear.equals(color) === false) {
+        gl.clearColor(r, g, b, a);
+        currentColorClear.copy(color);
+      }
+    }, reset: function() {
+      locked = false;
+      currentColorMask = null;
+      currentColorClear.set(-1, 0, 0, 0);
+    } };
   }
   function DepthBuffer() {
     let locked = false;
@@ -23890,91 +14941,82 @@ function WebGLState(gl, extensions) {
     let currentDepthMask = null;
     let currentDepthFunc = null;
     let currentDepthClear = null;
-    return {
-      setReversed: function(reversed) {
-        if (currentReversed !== reversed) {
-          const ext = extensions.get("EXT_clip_control");
-          if (reversed) {
-            ext.clipControlEXT(ext.LOWER_LEFT_EXT, ext.ZERO_TO_ONE_EXT);
-          } else {
-            ext.clipControlEXT(ext.LOWER_LEFT_EXT, ext.NEGATIVE_ONE_TO_ONE_EXT);
-          }
-          currentReversed = reversed;
-          const oldDepth = currentDepthClear;
-          currentDepthClear = null;
-          this.setClear(oldDepth);
-        }
-      },
-      getReversed: function() {
-        return currentReversed;
-      },
-      setTest: function(depthTest) {
-        if (depthTest) {
-          enable(gl.DEPTH_TEST);
+    return { setReversed: function(reversed) {
+      if (currentReversed !== reversed) {
+        const ext = extensions.get("EXT_clip_control");
+        if (reversed) {
+          ext.clipControlEXT(ext.LOWER_LEFT_EXT, ext.ZERO_TO_ONE_EXT);
         } else {
-          disable(gl.DEPTH_TEST);
+          ext.clipControlEXT(ext.LOWER_LEFT_EXT, ext.NEGATIVE_ONE_TO_ONE_EXT);
         }
-      },
-      setMask: function(depthMask) {
-        if (currentDepthMask !== depthMask && !locked) {
-          gl.depthMask(depthMask);
-          currentDepthMask = depthMask;
-        }
-      },
-      setFunc: function(depthFunc) {
-        if (currentReversed) depthFunc = ReversedDepthFuncs[depthFunc];
-        if (currentDepthFunc !== depthFunc) {
-          switch (depthFunc) {
-            case NeverDepth:
-              gl.depthFunc(gl.NEVER);
-              break;
-            case AlwaysDepth:
-              gl.depthFunc(gl.ALWAYS);
-              break;
-            case LessDepth:
-              gl.depthFunc(gl.LESS);
-              break;
-            case LessEqualDepth:
-              gl.depthFunc(gl.LEQUAL);
-              break;
-            case EqualDepth:
-              gl.depthFunc(gl.EQUAL);
-              break;
-            case GreaterEqualDepth:
-              gl.depthFunc(gl.GEQUAL);
-              break;
-            case GreaterDepth:
-              gl.depthFunc(gl.GREATER);
-              break;
-            case NotEqualDepth:
-              gl.depthFunc(gl.NOTEQUAL);
-              break;
-            default:
-              gl.depthFunc(gl.LEQUAL);
-          }
-          currentDepthFunc = depthFunc;
-        }
-      },
-      setLocked: function(lock) {
-        locked = lock;
-      },
-      setClear: function(depth) {
-        if (currentDepthClear !== depth) {
-          currentDepthClear = depth;
-          if (currentReversed) {
-            depth = 1 - depth;
-          }
-          gl.clearDepth(depth);
-        }
-      },
-      reset: function() {
-        locked = false;
-        currentDepthMask = null;
-        currentDepthFunc = null;
+        currentReversed = reversed;
+        const oldDepth = currentDepthClear;
         currentDepthClear = null;
-        currentReversed = false;
+        this.setClear(oldDepth);
       }
-    };
+    }, getReversed: function() {
+      return currentReversed;
+    }, setTest: function(depthTest) {
+      if (depthTest) {
+        enable(gl.DEPTH_TEST);
+      } else {
+        disable(gl.DEPTH_TEST);
+      }
+    }, setMask: function(depthMask) {
+      if (currentDepthMask !== depthMask && !locked) {
+        gl.depthMask(depthMask);
+        currentDepthMask = depthMask;
+      }
+    }, setFunc: function(depthFunc) {
+      if (currentReversed) depthFunc = ReversedDepthFuncs[depthFunc];
+      if (currentDepthFunc !== depthFunc) {
+        switch (depthFunc) {
+          case NeverDepth:
+            gl.depthFunc(gl.NEVER);
+            break;
+          case AlwaysDepth:
+            gl.depthFunc(gl.ALWAYS);
+            break;
+          case LessDepth:
+            gl.depthFunc(gl.LESS);
+            break;
+          case LessEqualDepth:
+            gl.depthFunc(gl.LEQUAL);
+            break;
+          case EqualDepth:
+            gl.depthFunc(gl.EQUAL);
+            break;
+          case GreaterEqualDepth:
+            gl.depthFunc(gl.GEQUAL);
+            break;
+          case GreaterDepth:
+            gl.depthFunc(gl.GREATER);
+            break;
+          case NotEqualDepth:
+            gl.depthFunc(gl.NOTEQUAL);
+            break;
+          default:
+            gl.depthFunc(gl.LEQUAL);
+        }
+        currentDepthFunc = depthFunc;
+      }
+    }, setLocked: function(lock) {
+      locked = lock;
+    }, setClear: function(depth) {
+      if (currentDepthClear !== depth) {
+        currentDepthClear = depth;
+        if (currentReversed) {
+          depth = 1 - depth;
+        }
+        gl.clearDepth(depth);
+      }
+    }, reset: function() {
+      locked = false;
+      currentDepthMask = null;
+      currentDepthFunc = null;
+      currentDepthClear = null;
+      currentReversed = false;
+    } };
   }
   function StencilBuffer() {
     let locked = false;
@@ -23986,59 +15028,51 @@ function WebGLState(gl, extensions) {
     let currentStencilZFail = null;
     let currentStencilZPass = null;
     let currentStencilClear = null;
-    return {
-      setTest: function(stencilTest) {
-        if (!locked) {
-          if (stencilTest) {
-            enable(gl.STENCIL_TEST);
-          } else {
-            disable(gl.STENCIL_TEST);
-          }
+    return { setTest: function(stencilTest) {
+      if (!locked) {
+        if (stencilTest) {
+          enable(gl.STENCIL_TEST);
+        } else {
+          disable(gl.STENCIL_TEST);
         }
-      },
-      setMask: function(stencilMask) {
-        if (currentStencilMask !== stencilMask && !locked) {
-          gl.stencilMask(stencilMask);
-          currentStencilMask = stencilMask;
-        }
-      },
-      setFunc: function(stencilFunc, stencilRef, stencilMask) {
-        if (currentStencilFunc !== stencilFunc || currentStencilRef !== stencilRef || currentStencilFuncMask !== stencilMask) {
-          gl.stencilFunc(stencilFunc, stencilRef, stencilMask);
-          currentStencilFunc = stencilFunc;
-          currentStencilRef = stencilRef;
-          currentStencilFuncMask = stencilMask;
-        }
-      },
-      setOp: function(stencilFail, stencilZFail, stencilZPass) {
-        if (currentStencilFail !== stencilFail || currentStencilZFail !== stencilZFail || currentStencilZPass !== stencilZPass) {
-          gl.stencilOp(stencilFail, stencilZFail, stencilZPass);
-          currentStencilFail = stencilFail;
-          currentStencilZFail = stencilZFail;
-          currentStencilZPass = stencilZPass;
-        }
-      },
-      setLocked: function(lock) {
-        locked = lock;
-      },
-      setClear: function(stencil) {
-        if (currentStencilClear !== stencil) {
-          gl.clearStencil(stencil);
-          currentStencilClear = stencil;
-        }
-      },
-      reset: function() {
-        locked = false;
-        currentStencilMask = null;
-        currentStencilFunc = null;
-        currentStencilRef = null;
-        currentStencilFuncMask = null;
-        currentStencilFail = null;
-        currentStencilZFail = null;
-        currentStencilZPass = null;
-        currentStencilClear = null;
       }
-    };
+    }, setMask: function(stencilMask) {
+      if (currentStencilMask !== stencilMask && !locked) {
+        gl.stencilMask(stencilMask);
+        currentStencilMask = stencilMask;
+      }
+    }, setFunc: function(stencilFunc, stencilRef, stencilMask) {
+      if (currentStencilFunc !== stencilFunc || currentStencilRef !== stencilRef || currentStencilFuncMask !== stencilMask) {
+        gl.stencilFunc(stencilFunc, stencilRef, stencilMask);
+        currentStencilFunc = stencilFunc;
+        currentStencilRef = stencilRef;
+        currentStencilFuncMask = stencilMask;
+      }
+    }, setOp: function(stencilFail, stencilZFail, stencilZPass) {
+      if (currentStencilFail !== stencilFail || currentStencilZFail !== stencilZFail || currentStencilZPass !== stencilZPass) {
+        gl.stencilOp(stencilFail, stencilZFail, stencilZPass);
+        currentStencilFail = stencilFail;
+        currentStencilZFail = stencilZFail;
+        currentStencilZPass = stencilZPass;
+      }
+    }, setLocked: function(lock) {
+      locked = lock;
+    }, setClear: function(stencil) {
+      if (currentStencilClear !== stencil) {
+        gl.clearStencil(stencil);
+        currentStencilClear = stencil;
+      }
+    }, reset: function() {
+      locked = false;
+      currentStencilMask = null;
+      currentStencilFunc = null;
+      currentStencilRef = null;
+      currentStencilFuncMask = null;
+      currentStencilFail = null;
+      currentStencilZFail = null;
+      currentStencilZPass = null;
+      currentStencilClear = null;
+    } };
   }
   const colorBuffer = new ColorBuffer();
   const depthBuffer = new DepthBuffer();
@@ -24174,30 +15208,10 @@ function WebGLState(gl, extensions) {
     }
     return false;
   }
-  const equationToGL = {
-    [AddEquation]: gl.FUNC_ADD,
-    [SubtractEquation]: gl.FUNC_SUBTRACT,
-    [ReverseSubtractEquation]: gl.FUNC_REVERSE_SUBTRACT
-  };
+  const equationToGL = { [AddEquation]: gl.FUNC_ADD, [SubtractEquation]: gl.FUNC_SUBTRACT, [ReverseSubtractEquation]: gl.FUNC_REVERSE_SUBTRACT };
   equationToGL[MinEquation] = gl.MIN;
   equationToGL[MaxEquation] = gl.MAX;
-  const factorToGL = {
-    [ZeroFactor]: gl.ZERO,
-    [OneFactor]: gl.ONE,
-    [SrcColorFactor]: gl.SRC_COLOR,
-    [SrcAlphaFactor]: gl.SRC_ALPHA,
-    [SrcAlphaSaturateFactor]: gl.SRC_ALPHA_SATURATE,
-    [DstColorFactor]: gl.DST_COLOR,
-    [DstAlphaFactor]: gl.DST_ALPHA,
-    [OneMinusSrcColorFactor]: gl.ONE_MINUS_SRC_COLOR,
-    [OneMinusSrcAlphaFactor]: gl.ONE_MINUS_SRC_ALPHA,
-    [OneMinusDstColorFactor]: gl.ONE_MINUS_DST_COLOR,
-    [OneMinusDstAlphaFactor]: gl.ONE_MINUS_DST_ALPHA,
-    [ConstantColorFactor]: gl.CONSTANT_COLOR,
-    [OneMinusConstantColorFactor]: gl.ONE_MINUS_CONSTANT_COLOR,
-    [ConstantAlphaFactor]: gl.CONSTANT_ALPHA,
-    [OneMinusConstantAlphaFactor]: gl.ONE_MINUS_CONSTANT_ALPHA
-  };
+  const factorToGL = { [ZeroFactor]: gl.ZERO, [OneFactor]: gl.ONE, [SrcColorFactor]: gl.SRC_COLOR, [SrcAlphaFactor]: gl.SRC_ALPHA, [SrcAlphaSaturateFactor]: gl.SRC_ALPHA_SATURATE, [DstColorFactor]: gl.DST_COLOR, [DstAlphaFactor]: gl.DST_ALPHA, [OneMinusSrcColorFactor]: gl.ONE_MINUS_SRC_COLOR, [OneMinusSrcAlphaFactor]: gl.ONE_MINUS_SRC_ALPHA, [OneMinusDstColorFactor]: gl.ONE_MINUS_DST_COLOR, [OneMinusDstAlphaFactor]: gl.ONE_MINUS_DST_ALPHA, [ConstantColorFactor]: gl.CONSTANT_COLOR, [OneMinusConstantColorFactor]: gl.ONE_MINUS_CONSTANT_COLOR, [ConstantAlphaFactor]: gl.CONSTANT_ALPHA, [OneMinusConstantAlphaFactor]: gl.ONE_MINUS_CONSTANT_ALPHA };
   function setBlending(blending, blendEquation, blendSrc, blendDst, blendEquationAlpha, blendSrcAlpha, blendDstAlpha, blendColor, blendAlpha, premultipliedAlpha) {
     if (blending === NoBlending) {
       if (currentBlendingEnabled === true) {
@@ -24592,45 +15606,7 @@ function WebGLState(gl, extensions) {
     depthBuffer.reset();
     stencilBuffer.reset();
   }
-  return {
-    buffers: {
-      color: colorBuffer,
-      depth: depthBuffer,
-      stencil: stencilBuffer
-    },
-    enable,
-    disable,
-    bindFramebuffer,
-    drawBuffers,
-    useProgram,
-    setBlending,
-    setMaterial,
-    setFlipSided,
-    setCullFace,
-    setLineWidth,
-    setPolygonOffset,
-    setScissorTest,
-    activeTexture,
-    bindTexture,
-    unbindTexture,
-    compressedTexImage2D,
-    compressedTexImage3D,
-    texImage2D,
-    texImage3D,
-    pixelStorei,
-    getParameter,
-    updateUBOMapping,
-    uniformBlockBinding,
-    texStorage2D,
-    texStorage3D,
-    texSubImage2D,
-    texSubImage3D,
-    compressedTexSubImage2D,
-    compressedTexSubImage3D,
-    scissor,
-    viewport,
-    reset
-  };
+  return { buffers: { color: colorBuffer, depth: depthBuffer, stencil: stencilBuffer }, enable, disable, bindFramebuffer, drawBuffers, useProgram, setBlending, setMaterial, setFlipSided, setCullFace, setLineWidth, setPolygonOffset, setScissorTest, activeTexture, bindTexture, unbindTexture, compressedTexImage2D, compressedTexImage3D, texImage2D, texImage3D, pixelStorei, getParameter, updateUBOMapping, uniformBlockBinding, texStorage2D, texStorage3D, texSubImage2D, texSubImage3D, compressedTexSubImage2D, compressedTexSubImage3D, scissor, viewport, reset };
 }
 function WebGLTextures(_gl, extensions, state, properties, capabilities, utils, info) {
   const multisampledRTTExt = extensions.has("WEBGL_multisampled_render_to_texture") ? extensions.get("WEBGL_multisampled_render_to_texture") : null;
@@ -24962,29 +15938,9 @@ function WebGLTextures(_gl, extensions, state, properties, capabilities, utils, 
     }
     state.bindTexture(_gl.TEXTURE_CUBE_MAP, textureProperties.__webglTexture, _gl.TEXTURE0 + slot);
   }
-  const wrappingToGL = {
-    [RepeatWrapping]: _gl.REPEAT,
-    [ClampToEdgeWrapping]: _gl.CLAMP_TO_EDGE,
-    [MirroredRepeatWrapping]: _gl.MIRRORED_REPEAT
-  };
-  const filterToGL = {
-    [NearestFilter]: _gl.NEAREST,
-    [NearestMipmapNearestFilter]: _gl.NEAREST_MIPMAP_NEAREST,
-    [NearestMipmapLinearFilter]: _gl.NEAREST_MIPMAP_LINEAR,
-    [LinearFilter]: _gl.LINEAR,
-    [LinearMipmapNearestFilter]: _gl.LINEAR_MIPMAP_NEAREST,
-    [LinearMipmapLinearFilter]: _gl.LINEAR_MIPMAP_LINEAR
-  };
-  const compareToGL = {
-    [NeverCompare]: _gl.NEVER,
-    [AlwaysCompare]: _gl.ALWAYS,
-    [LessCompare]: _gl.LESS,
-    [LessEqualCompare]: _gl.LEQUAL,
-    [EqualCompare]: _gl.EQUAL,
-    [GreaterEqualCompare]: _gl.GEQUAL,
-    [GreaterCompare]: _gl.GREATER,
-    [NotEqualCompare]: _gl.NOTEQUAL
-  };
+  const wrappingToGL = { [RepeatWrapping]: _gl.REPEAT, [ClampToEdgeWrapping]: _gl.CLAMP_TO_EDGE, [MirroredRepeatWrapping]: _gl.MIRRORED_REPEAT };
+  const filterToGL = { [NearestFilter]: _gl.NEAREST, [NearestMipmapNearestFilter]: _gl.NEAREST_MIPMAP_NEAREST, [NearestMipmapLinearFilter]: _gl.NEAREST_MIPMAP_LINEAR, [LinearFilter]: _gl.LINEAR, [LinearMipmapNearestFilter]: _gl.LINEAR_MIPMAP_NEAREST, [LinearMipmapLinearFilter]: _gl.LINEAR_MIPMAP_LINEAR };
+  const compareToGL = { [NeverCompare]: _gl.NEVER, [AlwaysCompare]: _gl.ALWAYS, [LessCompare]: _gl.LESS, [LessEqualCompare]: _gl.LEQUAL, [EqualCompare]: _gl.EQUAL, [GreaterEqualCompare]: _gl.GEQUAL, [GreaterCompare]: _gl.GREATER, [NotEqualCompare]: _gl.NOTEQUAL };
   function setTextureParameters(textureType, texture) {
     if (texture.type === FloatType && extensions.has("OES_texture_float_linear") === false && (texture.magFilter === LinearFilter || texture.magFilter === LinearMipmapNearestFilter || texture.magFilter === NearestMipmapLinearFilter || texture.magFilter === LinearMipmapLinearFilter || texture.minFilter === LinearFilter || texture.minFilter === LinearMipmapNearestFilter || texture.minFilter === NearestMipmapLinearFilter || texture.minFilter === LinearMipmapLinearFilter)) {
       warn("WebGLRenderer: Unable to use linear filtering with floating point textures. OES_texture_float_linear not supported on this device.");
@@ -25026,10 +15982,7 @@ function WebGLTextures(_gl, extensions, state, properties, capabilities, utils, 
     const textureCacheKey = getTextureCacheKey(texture);
     if (textureCacheKey !== textureProperties.__cacheKey) {
       if (webglTextures[textureCacheKey] === void 0) {
-        webglTextures[textureCacheKey] = {
-          texture: _gl.createTexture(),
-          usedTimes: 0
-        };
+        webglTextures[textureCacheKey] = { texture: _gl.createTexture(), usedTimes: 0 };
         info.memory.textures++;
         forceUpload = true;
       }
@@ -25064,10 +16017,7 @@ function WebGLTextures(_gl, extensions, state, properties, capabilities, utils, 
         const currentRow = getRow(range.start, image.width, componentStride);
         const previousRow = getRow(previousRange.start, image.width, componentStride);
         if (range.start <= previousEnd + 1 && currentRow === previousRow && getRow(range.start + range.count - 1, image.width, componentStride) === currentRow) {
-          previousRange.count = Math.max(
-            previousRange.count,
-            range.start + range.count - previousRange.start
-          );
+          previousRange.count = Math.max(previousRange.count, range.start + range.count - previousRange.start);
         } else {
           ++mergeIndex;
           updateRanges[mergeIndex] = range;
@@ -25179,10 +16129,7 @@ function WebGLTextures(_gl, extensions, state, properties, capabilities, utils, 
                     if (texture.layerUpdates.size > 0) {
                       const layerByteLength = getByteLength(mipmap.width, mipmap.height, texture.format, texture.type);
                       for (const layerIndex of texture.layerUpdates) {
-                        const layerData = mipmap.data.subarray(
-                          layerIndex * layerByteLength / mipmap.data.BYTES_PER_ELEMENT,
-                          (layerIndex + 1) * layerByteLength / mipmap.data.BYTES_PER_ELEMENT
-                        );
+                        const layerData = mipmap.data.subarray(layerIndex * layerByteLength / mipmap.data.BYTES_PER_ELEMENT, (layerIndex + 1) * layerByteLength / mipmap.data.BYTES_PER_ELEMENT);
                         state.compressedTexSubImage3D(_gl.TEXTURE_2D_ARRAY, i, 0, 0, layerIndex, mipmap.width, mipmap.height, 1, glFormat, layerData);
                       }
                     } else {
@@ -25244,10 +16191,7 @@ function WebGLTextures(_gl, extensions, state, properties, capabilities, utils, 
             if (texture.layerUpdates.size > 0) {
               const layerByteLength = getByteLength(image.width, image.height, texture.format, texture.type);
               for (const layerIndex of texture.layerUpdates) {
-                const layerData = image.data.subarray(
-                  layerIndex * layerByteLength / image.data.BYTES_PER_ELEMENT,
-                  (layerIndex + 1) * layerByteLength / image.data.BYTES_PER_ELEMENT
-                );
+                const layerData = image.data.subarray(layerIndex * layerByteLength / image.data.BYTES_PER_ELEMENT, (layerIndex + 1) * layerByteLength / image.data.BYTES_PER_ELEMENT);
                 state.texSubImage3D(_gl.TEXTURE_2D_ARRAY, 0, 0, 0, layerIndex, image.width, image.height, 1, glFormat, glType, layerData);
               }
               texture.clearLayerUpdates();
@@ -26079,21 +17023,12 @@ void main() {
 
 }`;
 var WebXRDepthSensing = class {
-  /**
-   * Constructs a new depth sensing module.
-   */
   constructor() {
     this.texture = null;
     this.mesh = null;
     this.depthNear = 0;
     this.depthFar = 0;
   }
-  /**
-   * Inits the depth sensing module
-   *
-   * @param {XRWebGLDepthInformation} depthData - The XR depth data.
-   * @param {XRRenderState} renderState - The XR render state.
-   */
   init(depthData, renderState) {
     if (this.texture === null) {
       const texture = new ExternalTexture(depthData.texture);
@@ -26104,53 +17039,25 @@ var WebXRDepthSensing = class {
       this.texture = texture;
     }
   }
-  /**
-   * Returns a plane mesh that visualizes the depth texture.
-   *
-   * @param {ArrayCamera} cameraXR - The XR camera.
-   * @return {?Mesh} The plane mesh.
-   */
   getMesh(cameraXR) {
     if (this.texture !== null) {
       if (this.mesh === null) {
         const viewport = cameraXR.cameras[0].viewport;
-        const material = new ShaderMaterial({
-          vertexShader: _occlusion_vertex,
-          fragmentShader: _occlusion_fragment,
-          uniforms: {
-            depthColor: { value: this.texture },
-            depthWidth: { value: viewport.z },
-            depthHeight: { value: viewport.w }
-          }
-        });
+        const material = new ShaderMaterial({ vertexShader: _occlusion_vertex, fragmentShader: _occlusion_fragment, uniforms: { depthColor: { value: this.texture }, depthWidth: { value: viewport.z }, depthHeight: { value: viewport.w } } });
         this.mesh = new Mesh(new PlaneGeometry(20, 20), material);
       }
     }
     return this.mesh;
   }
-  /**
-   * Resets the module
-   */
   reset() {
     this.texture = null;
     this.mesh = null;
   }
-  /**
-   * Returns a texture representing the depth of the user's environment.
-   *
-   * @return {?ExternalTexture} The depth texture.
-   */
   getDepthTexture() {
     return this.texture;
   }
 };
 var WebXRManager = class extends EventDispatcher {
-  /**
-   * Constructs a new WebGL renderer.
-   *
-   * @param {WebGLRenderer} renderer - The renderer.
-   * @param {WebGL2RenderingContext} gl - The rendering context.
-   */
   constructor(renderer, gl) {
     super();
     const scope = this;
@@ -26314,31 +17221,12 @@ var WebXRManager = class extends EventDispatcher {
         renderer.getSize(currentSize);
         const supportsLayers = supportsGlBinding && "createProjectionLayer" in XRWebGLBinding.prototype;
         if (!supportsLayers) {
-          const layerInit = {
-            antialias: attributes.antialias,
-            alpha: true,
-            depth: attributes.depth,
-            stencil: attributes.stencil,
-            framebufferScaleFactor
-          };
+          const layerInit = { antialias: attributes.antialias, alpha: true, depth: attributes.depth, stencil: attributes.stencil, framebufferScaleFactor };
           glBaseLayer = new XRWebGLLayer(session, gl, layerInit);
           session.updateRenderState({ baseLayer: glBaseLayer });
           renderer.setPixelRatio(1);
           renderer.setSize(glBaseLayer.framebufferWidth, glBaseLayer.framebufferHeight, false);
-          newRenderTarget = new WebGLRenderTarget(
-            glBaseLayer.framebufferWidth,
-            glBaseLayer.framebufferHeight,
-            {
-              format: RGBAFormat,
-              type: UnsignedByteType,
-              colorSpace: renderer.outputColorSpace,
-              stencilBuffer: attributes.stencil,
-              resolveDepthBuffer: glBaseLayer.ignoreDepthValues === false,
-              resolveStencilBuffer: glBaseLayer.ignoreDepthValues === false,
-              storeMultisampledDepthBuffer: glBaseLayer.ignoreDepthValues === false,
-              storeMultisampledStencilBuffer: glBaseLayer.ignoreDepthValues === false
-            }
-          );
+          newRenderTarget = new WebGLRenderTarget(glBaseLayer.framebufferWidth, glBaseLayer.framebufferHeight, { format: RGBAFormat, type: UnsignedByteType, colorSpace: renderer.outputColorSpace, stencilBuffer: attributes.stencil, resolveDepthBuffer: glBaseLayer.ignoreDepthValues === false, resolveStencilBuffer: glBaseLayer.ignoreDepthValues === false, storeMultisampledDepthBuffer: glBaseLayer.ignoreDepthValues === false, storeMultisampledStencilBuffer: glBaseLayer.ignoreDepthValues === false });
         } else {
           let depthFormat = null;
           let depthType = null;
@@ -26348,32 +17236,13 @@ var WebXRManager = class extends EventDispatcher {
             depthFormat = attributes.stencil ? DepthStencilFormat : DepthFormat;
             depthType = attributes.stencil ? UnsignedInt248Type : UnsignedIntType;
           }
-          const projectionlayerInit = {
-            colorFormat: gl.RGBA8,
-            depthFormat: glDepthFormat,
-            scaleFactor: framebufferScaleFactor
-          };
+          const projectionlayerInit = { colorFormat: gl.RGBA8, depthFormat: glDepthFormat, scaleFactor: framebufferScaleFactor };
           glBinding = this.getBinding();
           glProjLayer = glBinding.createProjectionLayer(projectionlayerInit);
           session.updateRenderState({ layers: [glProjLayer] });
           renderer.setPixelRatio(1);
           renderer.setSize(glProjLayer.textureWidth, glProjLayer.textureHeight, false);
-          newRenderTarget = new WebGLRenderTarget(
-            glProjLayer.textureWidth,
-            glProjLayer.textureHeight,
-            {
-              format: RGBAFormat,
-              type: UnsignedByteType,
-              depthTexture: new DepthTexture(glProjLayer.textureWidth, glProjLayer.textureHeight, depthType, void 0, void 0, void 0, void 0, void 0, void 0, depthFormat),
-              stencilBuffer: attributes.stencil,
-              colorSpace: renderer.outputColorSpace,
-              samples: attributes.antialias ? 4 : 0,
-              resolveDepthBuffer: glProjLayer.ignoreDepthValues === false,
-              resolveStencilBuffer: glProjLayer.ignoreDepthValues === false,
-              storeMultisampledDepthBuffer: glProjLayer.ignoreDepthValues === false,
-              storeMultisampledStencilBuffer: glProjLayer.ignoreDepthValues === false
-            }
-          );
+          newRenderTarget = new WebGLRenderTarget(glProjLayer.textureWidth, glProjLayer.textureHeight, { format: RGBAFormat, type: UnsignedByteType, depthTexture: new DepthTexture(glProjLayer.textureWidth, glProjLayer.textureHeight, depthType, void 0, void 0, void 0, void 0, void 0, void 0, depthFormat), stencilBuffer: attributes.stencil, colorSpace: renderer.outputColorSpace, samples: attributes.antialias ? 4 : 0, resolveDepthBuffer: glProjLayer.ignoreDepthValues === false, resolveStencilBuffer: glProjLayer.ignoreDepthValues === false, storeMultisampledDepthBuffer: glProjLayer.ignoreDepthValues === false, storeMultisampledStencilBuffer: glProjLayer.ignoreDepthValues === false });
         }
         newRenderTarget.isXRRenderTarget = true;
         this.setFoveation(foveation);
@@ -26481,10 +17350,7 @@ var WebXRManager = class extends EventDispatcher {
       cameraXR.near = cameraR.near = cameraL.near = depthNear;
       cameraXR.far = cameraR.far = cameraL.far = depthFar;
       if (_currentDepthNear !== cameraXR.near || _currentDepthFar !== cameraXR.far) {
-        session.updateRenderState({
-          depthNear: cameraXR.near,
-          depthFar: cameraXR.far
-        });
+        session.updateRenderState({ depthNear: cameraXR.near, depthFar: cameraXR.far });
         _currentDepthNear = cameraXR.near;
         _currentDepthFar = cameraXR.far;
       }
@@ -26575,11 +17441,7 @@ var WebXRManager = class extends EventDispatcher {
             const glSubImage = glBinding.getViewSubImage(glProjLayer, view);
             viewport = glSubImage.viewport;
             if (i === 0) {
-              renderer.setRenderTargetTextures(
-                newRenderTarget,
-                glSubImage.colorTexture,
-                glSubImage.depthStencilTexture
-              );
+              renderer.setRenderTargetTextures(newRenderTarget, glSubImage.colorTexture, glSubImage.depthStencilTexture);
               renderer.setRenderTarget(newRenderTarget);
             }
           }
@@ -26652,8 +17514,8 @@ var WebXRManager = class extends EventDispatcher {
     };
   }
 };
-var _m12 = /* @__PURE__ */ new Matrix4();
-var _m = /* @__PURE__ */ new Matrix3();
+var _m12 = new Matrix4();
+var _m = new Matrix3();
 _m.set(-1, 0, 0, 0, 1, 0, 0, 0, 1);
 function WebGLMaterials(renderer, properties) {
   function refreshTransformUniform(map, uniform) {
@@ -26964,10 +17826,7 @@ function WebGLMaterials(renderer, properties) {
     uniforms.nearDistance.value = light.shadow.camera.near;
     uniforms.farDistance.value = light.shadow.camera.far;
   }
-  return {
-    refreshFogUniforms,
-    refreshMaterialUniforms
-  };
+  return { refreshFogUniforms, refreshMaterialUniforms };
 }
 function WebGLUniformsGroups(gl, info, capabilities, state) {
   let buffers = {};
@@ -27137,12 +17996,7 @@ function WebGLUniformsGroups(gl, info, capabilities, state) {
     return this;
   }
   function getUniformSize(value) {
-    const info2 = {
-      boundary: 0,
-      // bytes
-      storage: 0
-      // bytes
-    };
+    const info2 = { boundary: 0, storage: 0 };
     if (typeof value === "number" || typeof value === "boolean") {
       info2.boundary = 4;
       info2.storage = 4;
@@ -27188,526 +18042,9 @@ function WebGLUniformsGroups(gl, info, capabilities, state) {
     buffers = {};
     updateList = {};
   }
-  return {
-    bind,
-    update,
-    dispose
-  };
+  return { bind, update, dispose };
 }
-var DATA = new Uint16Array([
-  12469,
-  15057,
-  12620,
-  14925,
-  13266,
-  14620,
-  13807,
-  14376,
-  14323,
-  13990,
-  14545,
-  13625,
-  14713,
-  13328,
-  14840,
-  12882,
-  14931,
-  12528,
-  14996,
-  12233,
-  15039,
-  11829,
-  15066,
-  11525,
-  15080,
-  11295,
-  15085,
-  10976,
-  15082,
-  10705,
-  15073,
-  10495,
-  13880,
-  14564,
-  13898,
-  14542,
-  13977,
-  14430,
-  14158,
-  14124,
-  14393,
-  13732,
-  14556,
-  13410,
-  14702,
-  12996,
-  14814,
-  12596,
-  14891,
-  12291,
-  14937,
-  11834,
-  14957,
-  11489,
-  14958,
-  11194,
-  14943,
-  10803,
-  14921,
-  10506,
-  14893,
-  10278,
-  14858,
-  9960,
-  14484,
-  14039,
-  14487,
-  14025,
-  14499,
-  13941,
-  14524,
-  13740,
-  14574,
-  13468,
-  14654,
-  13106,
-  14743,
-  12678,
-  14818,
-  12344,
-  14867,
-  11893,
-  14889,
-  11509,
-  14893,
-  11180,
-  14881,
-  10751,
-  14852,
-  10428,
-  14812,
-  10128,
-  14765,
-  9754,
-  14712,
-  9466,
-  14764,
-  13480,
-  14764,
-  13475,
-  14766,
-  13440,
-  14766,
-  13347,
-  14769,
-  13070,
-  14786,
-  12713,
-  14816,
-  12387,
-  14844,
-  11957,
-  14860,
-  11549,
-  14868,
-  11215,
-  14855,
-  10751,
-  14825,
-  10403,
-  14782,
-  10044,
-  14729,
-  9651,
-  14666,
-  9352,
-  14599,
-  9029,
-  14967,
-  12835,
-  14966,
-  12831,
-  14963,
-  12804,
-  14954,
-  12723,
-  14936,
-  12564,
-  14917,
-  12347,
-  14900,
-  11958,
-  14886,
-  11569,
-  14878,
-  11247,
-  14859,
-  10765,
-  14828,
-  10401,
-  14784,
-  10011,
-  14727,
-  9600,
-  14660,
-  9289,
-  14586,
-  8893,
-  14508,
-  8533,
-  15111,
-  12234,
-  15110,
-  12234,
-  15104,
-  12216,
-  15092,
-  12156,
-  15067,
-  12010,
-  15028,
-  11776,
-  14981,
-  11500,
-  14942,
-  11205,
-  14902,
-  10752,
-  14861,
-  10393,
-  14812,
-  9991,
-  14752,
-  9570,
-  14682,
-  9252,
-  14603,
-  8808,
-  14519,
-  8445,
-  14431,
-  8145,
-  15209,
-  11449,
-  15208,
-  11451,
-  15202,
-  11451,
-  15190,
-  11438,
-  15163,
-  11384,
-  15117,
-  11274,
-  15055,
-  10979,
-  14994,
-  10648,
-  14932,
-  10343,
-  14871,
-  9936,
-  14803,
-  9532,
-  14729,
-  9218,
-  14645,
-  8742,
-  14556,
-  8381,
-  14461,
-  8020,
-  14365,
-  7603,
-  15273,
-  10603,
-  15272,
-  10607,
-  15267,
-  10619,
-  15256,
-  10631,
-  15231,
-  10614,
-  15182,
-  10535,
-  15118,
-  10389,
-  15042,
-  10167,
-  14963,
-  9787,
-  14883,
-  9447,
-  14800,
-  9115,
-  14710,
-  8665,
-  14615,
-  8318,
-  14514,
-  7911,
-  14411,
-  7507,
-  14279,
-  7198,
-  15314,
-  9675,
-  15313,
-  9683,
-  15309,
-  9712,
-  15298,
-  9759,
-  15277,
-  9797,
-  15229,
-  9773,
-  15166,
-  9668,
-  15084,
-  9487,
-  14995,
-  9274,
-  14898,
-  8910,
-  14800,
-  8539,
-  14697,
-  8234,
-  14590,
-  7790,
-  14479,
-  7409,
-  14367,
-  7067,
-  14178,
-  6621,
-  15337,
-  8619,
-  15337,
-  8631,
-  15333,
-  8677,
-  15325,
-  8769,
-  15305,
-  8871,
-  15264,
-  8940,
-  15202,
-  8909,
-  15119,
-  8775,
-  15022,
-  8565,
-  14916,
-  8328,
-  14804,
-  8009,
-  14688,
-  7614,
-  14569,
-  7287,
-  14448,
-  6888,
-  14321,
-  6483,
-  14088,
-  6171,
-  15350,
-  7402,
-  15350,
-  7419,
-  15347,
-  7480,
-  15340,
-  7613,
-  15322,
-  7804,
-  15287,
-  7973,
-  15229,
-  8057,
-  15148,
-  8012,
-  15046,
-  7846,
-  14933,
-  7611,
-  14810,
-  7357,
-  14682,
-  7069,
-  14552,
-  6656,
-  14421,
-  6316,
-  14251,
-  5948,
-  14007,
-  5528,
-  15356,
-  5942,
-  15356,
-  5977,
-  15353,
-  6119,
-  15348,
-  6294,
-  15332,
-  6551,
-  15302,
-  6824,
-  15249,
-  7044,
-  15171,
-  7122,
-  15070,
-  7050,
-  14949,
-  6861,
-  14818,
-  6611,
-  14679,
-  6349,
-  14538,
-  6067,
-  14398,
-  5651,
-  14189,
-  5311,
-  13935,
-  4958,
-  15359,
-  4123,
-  15359,
-  4153,
-  15356,
-  4296,
-  15353,
-  4646,
-  15338,
-  5160,
-  15311,
-  5508,
-  15263,
-  5829,
-  15188,
-  6042,
-  15088,
-  6094,
-  14966,
-  6001,
-  14826,
-  5796,
-  14678,
-  5543,
-  14527,
-  5287,
-  14377,
-  4985,
-  14133,
-  4586,
-  13869,
-  4257,
-  15360,
-  1563,
-  15360,
-  1642,
-  15358,
-  2076,
-  15354,
-  2636,
-  15341,
-  3350,
-  15317,
-  4019,
-  15273,
-  4429,
-  15203,
-  4732,
-  15105,
-  4911,
-  14981,
-  4932,
-  14836,
-  4818,
-  14679,
-  4621,
-  14517,
-  4386,
-  14359,
-  4156,
-  14083,
-  3795,
-  13808,
-  3437,
-  15360,
-  122,
-  15360,
-  137,
-  15358,
-  285,
-  15355,
-  636,
-  15344,
-  1274,
-  15322,
-  2177,
-  15281,
-  2765,
-  15215,
-  3223,
-  15120,
-  3451,
-  14995,
-  3569,
-  14846,
-  3567,
-  14681,
-  3466,
-  14511,
-  3305,
-  14344,
-  3121,
-  14037,
-  2800,
-  13753,
-  2467,
-  15360,
-  0,
-  15360,
-  1,
-  15359,
-  21,
-  15355,
-  89,
-  15346,
-  253,
-  15325,
-  479,
-  15287,
-  796,
-  15225,
-  1148,
-  15133,
-  1492,
-  15008,
-  1749,
-  14856,
-  1882,
-  14685,
-  1886,
-  14506,
-  1783,
-  14324,
-  1608,
-  13996,
-  1398,
-  13702,
-  1183
-]);
+var DATA = new Uint16Array([12469, 15057, 12620, 14925, 13266, 14620, 13807, 14376, 14323, 13990, 14545, 13625, 14713, 13328, 14840, 12882, 14931, 12528, 14996, 12233, 15039, 11829, 15066, 11525, 15080, 11295, 15085, 10976, 15082, 10705, 15073, 10495, 13880, 14564, 13898, 14542, 13977, 14430, 14158, 14124, 14393, 13732, 14556, 13410, 14702, 12996, 14814, 12596, 14891, 12291, 14937, 11834, 14957, 11489, 14958, 11194, 14943, 10803, 14921, 10506, 14893, 10278, 14858, 9960, 14484, 14039, 14487, 14025, 14499, 13941, 14524, 13740, 14574, 13468, 14654, 13106, 14743, 12678, 14818, 12344, 14867, 11893, 14889, 11509, 14893, 11180, 14881, 10751, 14852, 10428, 14812, 10128, 14765, 9754, 14712, 9466, 14764, 13480, 14764, 13475, 14766, 13440, 14766, 13347, 14769, 13070, 14786, 12713, 14816, 12387, 14844, 11957, 14860, 11549, 14868, 11215, 14855, 10751, 14825, 10403, 14782, 10044, 14729, 9651, 14666, 9352, 14599, 9029, 14967, 12835, 14966, 12831, 14963, 12804, 14954, 12723, 14936, 12564, 14917, 12347, 14900, 11958, 14886, 11569, 14878, 11247, 14859, 10765, 14828, 10401, 14784, 10011, 14727, 9600, 14660, 9289, 14586, 8893, 14508, 8533, 15111, 12234, 15110, 12234, 15104, 12216, 15092, 12156, 15067, 12010, 15028, 11776, 14981, 11500, 14942, 11205, 14902, 10752, 14861, 10393, 14812, 9991, 14752, 9570, 14682, 9252, 14603, 8808, 14519, 8445, 14431, 8145, 15209, 11449, 15208, 11451, 15202, 11451, 15190, 11438, 15163, 11384, 15117, 11274, 15055, 10979, 14994, 10648, 14932, 10343, 14871, 9936, 14803, 9532, 14729, 9218, 14645, 8742, 14556, 8381, 14461, 8020, 14365, 7603, 15273, 10603, 15272, 10607, 15267, 10619, 15256, 10631, 15231, 10614, 15182, 10535, 15118, 10389, 15042, 10167, 14963, 9787, 14883, 9447, 14800, 9115, 14710, 8665, 14615, 8318, 14514, 7911, 14411, 7507, 14279, 7198, 15314, 9675, 15313, 9683, 15309, 9712, 15298, 9759, 15277, 9797, 15229, 9773, 15166, 9668, 15084, 9487, 14995, 9274, 14898, 8910, 14800, 8539, 14697, 8234, 14590, 7790, 14479, 7409, 14367, 7067, 14178, 6621, 15337, 8619, 15337, 8631, 15333, 8677, 15325, 8769, 15305, 8871, 15264, 8940, 15202, 8909, 15119, 8775, 15022, 8565, 14916, 8328, 14804, 8009, 14688, 7614, 14569, 7287, 14448, 6888, 14321, 6483, 14088, 6171, 15350, 7402, 15350, 7419, 15347, 7480, 15340, 7613, 15322, 7804, 15287, 7973, 15229, 8057, 15148, 8012, 15046, 7846, 14933, 7611, 14810, 7357, 14682, 7069, 14552, 6656, 14421, 6316, 14251, 5948, 14007, 5528, 15356, 5942, 15356, 5977, 15353, 6119, 15348, 6294, 15332, 6551, 15302, 6824, 15249, 7044, 15171, 7122, 15070, 7050, 14949, 6861, 14818, 6611, 14679, 6349, 14538, 6067, 14398, 5651, 14189, 5311, 13935, 4958, 15359, 4123, 15359, 4153, 15356, 4296, 15353, 4646, 15338, 5160, 15311, 5508, 15263, 5829, 15188, 6042, 15088, 6094, 14966, 6001, 14826, 5796, 14678, 5543, 14527, 5287, 14377, 4985, 14133, 4586, 13869, 4257, 15360, 1563, 15360, 1642, 15358, 2076, 15354, 2636, 15341, 3350, 15317, 4019, 15273, 4429, 15203, 4732, 15105, 4911, 14981, 4932, 14836, 4818, 14679, 4621, 14517, 4386, 14359, 4156, 14083, 3795, 13808, 3437, 15360, 122, 15360, 137, 15358, 285, 15355, 636, 15344, 1274, 15322, 2177, 15281, 2765, 15215, 3223, 15120, 3451, 14995, 3569, 14846, 3567, 14681, 3466, 14511, 3305, 14344, 3121, 14037, 2800, 13753, 2467, 15360, 0, 15360, 1, 15359, 21, 15355, 89, 15346, 253, 15325, 479, 15287, 796, 15225, 1148, 15133, 1492, 15008, 1749, 14856, 1882, 14685, 1886, 14506, 1783, 14324, 1608, 13996, 1398, 13702, 1183]);
 var lut = null;
 function getDFGLUT() {
   if (lut === null) {
@@ -27723,26 +18060,8 @@ function getDFGLUT() {
   return lut;
 }
 var WebGLRenderer = class {
-  /**
-   * Constructs a new WebGL renderer.
-   *
-   * @param {WebGLRenderer~Options} [parameters] - The configuration parameter.
-   */
   constructor(parameters = {}) {
-    const {
-      canvas = createCanvasElement(),
-      context = null,
-      depth = true,
-      stencil = false,
-      alpha = false,
-      antialias = false,
-      premultipliedAlpha = true,
-      preserveDrawingBuffer = false,
-      powerPreference = "default",
-      failIfMajorPerformanceCaveat = false,
-      reversedDepthBuffer = false,
-      outputBufferType = UnsignedByteType
-    } = parameters;
+    const { canvas = createCanvasElement(), context = null, depth = true, stencil = false, alpha = false, antialias = false, premultipliedAlpha = true, preserveDrawingBuffer = false, powerPreference = "default", failIfMajorPerformanceCaveat = false, reversedDepthBuffer = false, outputBufferType = UnsignedByteType } = parameters;
     this.isWebGLRenderer = true;
     let _alpha;
     if (context !== null) {
@@ -27754,19 +18073,8 @@ var WebGLRenderer = class {
       _alpha = alpha;
     }
     const _outputBufferType = outputBufferType;
-    const INTEGER_FORMATS = /* @__PURE__ */ new Set([
-      RGBAIntegerFormat,
-      RGIntegerFormat,
-      RedIntegerFormat
-    ]);
-    const UNSIGNED_TYPES = /* @__PURE__ */ new Set([
-      UnsignedByteType,
-      UnsignedIntType,
-      UnsignedShortType,
-      UnsignedInt248Type,
-      UnsignedShort4444Type,
-      UnsignedShort5551Type
-    ]);
+    const INTEGER_FORMATS = /* @__PURE__ */ new Set([RGBAIntegerFormat, RGIntegerFormat, RedIntegerFormat]);
+    const UNSIGNED_TYPES = /* @__PURE__ */ new Set([UnsignedByteType, UnsignedIntType, UnsignedShortType, UnsignedInt248Type, UnsignedShort4444Type, UnsignedShort5551Type]);
     const uintClearColor = new Uint32Array(4);
     const intClearColor = new Int32Array(4);
     const objectPosition = new Vector3();
@@ -27776,26 +18084,7 @@ var WebGLRenderer = class {
     const renderStateStack = [];
     let output = null;
     this.domElement = canvas;
-    this.debug = {
-      /**
-       * Enables error checking and reporting when shader programs are being compiled.
-       * @type {boolean}
-       */
-      checkShaderErrors: true,
-      /**
-       * Diagnostics configuration for the shader generation. Only relevant for TSL.
-       * @type {Object}
-       * @property {boolean} keywords - Whether declaration names that collide with reserved keywords of the shading language should be renamed or not.
-       */
-      diagnostics: {
-        keywords: false
-      },
-      /**
-       * Callback for custom error reporting.
-       * @type {?Function}
-       */
-      onShaderError: null
-    };
+    this.debug = { checkShaderErrors: true, diagnostics: { keywords: false }, onShaderError: null };
     this.autoClear = true;
     this.autoClearColor = true;
     this.autoClearDepth = true;
@@ -27852,16 +18141,7 @@ var WebGLRenderer = class {
     let background, morphtargets, bufferRenderer, indexedBufferRenderer;
     let utils, bindingStates, uniformsGroups;
     try {
-      const contextAttributes = {
-        alpha: true,
-        depth,
-        stencil,
-        antialias,
-        premultipliedAlpha,
-        preserveDrawingBuffer,
-        powerPreference,
-        failIfMajorPerformanceCaveat
-      };
+      const contextAttributes = { alpha: true, depth, stencil, antialias, premultipliedAlpha, preserveDrawingBuffer, powerPreference, failIfMajorPerformanceCaveat };
       if ("setAttribute" in canvas) canvas.setAttribute("data-engine", `three.js r${REVISION}`);
       canvas.addEventListener("webglcontextlost", onContextLost, false);
       canvas.addEventListener("webglcontextrestored", onContextRestore, false);
@@ -28547,19 +18827,7 @@ var WebGLRenderer = class {
       }
       if (currentRenderState.state.transmissionRenderTarget[camera.id] === void 0) {
         const hasHalfFloatSupport = extensions.has("EXT_color_buffer_half_float") || extensions.has("EXT_color_buffer_float");
-        currentRenderState.state.transmissionRenderTarget[camera.id] = new WebGLRenderTarget(1, 1, {
-          generateMipmaps: true,
-          type: hasHalfFloatSupport ? HalfFloatType : UnsignedByteType,
-          minFilter: LinearMipmapLinearFilter,
-          samples: Math.max(4, capabilities.samples),
-          // to avoid feedback loops, the transmission render target requires a resolve, see #26177
-          stencilBuffer: stencil,
-          resolveDepthBuffer: false,
-          resolveStencilBuffer: false,
-          storeMultisampledDepthBuffer: false,
-          storeMultisampledStencilBuffer: false,
-          colorSpace: ColorManagement.workingColorSpace
-        });
+        currentRenderState.state.transmissionRenderTarget[camera.id] = new WebGLRenderTarget(1, 1, { generateMipmaps: true, type: hasHalfFloatSupport ? HalfFloatType : UnsignedByteType, minFilter: LinearMipmapLinearFilter, samples: Math.max(4, capabilities.samples), stencilBuffer: stencil, resolveDepthBuffer: false, resolveStencilBuffer: false, storeMultisampledDepthBuffer: false, storeMultisampledStencilBuffer: false, colorSpace: ColorManagement.workingColorSpace });
       }
       const transmissionRenderTarget = currentRenderState.state.transmissionRenderTarget[camera.id];
       const activeViewport = camera.viewport || _currentViewport;
@@ -28873,11 +19141,7 @@ var WebGLRenderer = class {
           uCamPos.setValue(_gl, _vector3.setFromMatrixPosition(camera.matrixWorld));
         }
         if (capabilities.logarithmicDepthBuffer) {
-          p_uniforms.setValue(
-            _gl,
-            "logDepthBufFC",
-            2 / (Math.log(camera.far + 1) / Math.LN2)
-          );
+          p_uniforms.setValue(_gl, "logDepthBufFC", 2 / (Math.log(camera.far + 1) / Math.LN2));
         }
         if (material.isMeshPhongMaterial || material.isMeshToonMaterial || material.isMeshLambertMaterial || material.isMeshBasicMaterial || material.isMeshStandardMaterial || material.isShaderMaterial) {
           p_uniforms.setValue(_gl, "isOrthographic", camera.isOrthographicCamera === true);
@@ -29360,24 +19624,9 @@ var WebGLRenderer = class {
       __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("observe", { detail: this }));
     }
   }
-  /**
-   * Defines the coordinate system of the renderer.
-   *
-   * In `WebGLRenderer`, the value is always `WebGLCoordinateSystem`.
-   *
-   * @type {WebGLCoordinateSystem|WebGPUCoordinateSystem}
-   * @default WebGLCoordinateSystem
-   * @readonly
-   */
   get coordinateSystem() {
     return WebGLCoordinateSystem;
   }
-  /**
-   * Defines the output color space of the renderer.
-   *
-   * @type {SRGBColorSpace|LinearSRGBColorSpace}
-   * @default SRGBColorSpace
-   */
   get outputColorSpace() {
     return this._outputColorSpace;
   }
@@ -29388,8 +19637,6 @@ var WebGLRenderer = class {
     gl.unpackColorSpace = ColorManagement._getUnpackColorSpace();
   }
 };
-
-// node_modules/three/examples/jsm/loaders/OBJLoader.js
 var _object_pattern = /^[og]\s*(.+)?/;
 var _material_library_pattern = /^mtllib /;
 var _material_use_pattern = /^usemtl /;
@@ -29402,255 +19649,178 @@ var _ab = new Vector3();
 var _cb = new Vector3();
 var _color2 = new Color();
 function ParserState() {
-  const state = {
-    objects: [],
-    object: {},
-    vertices: [],
-    normals: [],
-    colors: [],
-    uvs: [],
-    materials: {},
-    materialLibraries: [],
-    startObject: function(name, fromDeclaration) {
-      if (this.object && this.object.fromDeclaration === false) {
-        this.object.name = name;
-        this.object.fromDeclaration = fromDeclaration !== false;
-        return;
-      }
-      const previousMaterial = this.object && typeof this.object.currentMaterial === "function" ? this.object.currentMaterial() : void 0;
-      if (this.object && typeof this.object._finalize === "function") {
-        this.object._finalize(true);
-      }
-      this.object = {
-        name: name || "",
-        fromDeclaration: fromDeclaration !== false,
-        geometry: {
-          vertices: [],
-          normals: [],
-          colors: [],
-          uvs: [],
-          hasUVIndices: false
-        },
-        materials: [],
-        smooth: true,
-        startMaterial: function(name2, libraries) {
-          const previous = this._finalize(false);
-          if (previous && (previous.inherited || previous.groupCount <= 0)) {
-            this.materials.splice(previous.index, 1);
-          }
-          const material = {
-            index: this.materials.length,
-            name: name2 || "",
-            mtllib: Array.isArray(libraries) && libraries.length > 0 ? libraries[libraries.length - 1] : "",
-            smooth: previous !== void 0 ? previous.smooth : this.smooth,
-            groupStart: previous !== void 0 ? previous.groupEnd : 0,
-            groupEnd: -1,
-            groupCount: -1,
-            inherited: false,
-            clone: function(index) {
-              const cloned = {
-                index: typeof index === "number" ? index : this.index,
-                name: this.name,
-                mtllib: this.mtllib,
-                smooth: this.smooth,
-                groupStart: 0,
-                groupEnd: -1,
-                groupCount: -1,
-                inherited: false
-              };
-              cloned.clone = this.clone.bind(cloned);
-              return cloned;
-            }
-          };
-          this.materials.push(material);
-          return material;
-        },
-        currentMaterial: function() {
-          if (this.materials.length > 0) {
-            return this.materials[this.materials.length - 1];
-          }
-          return void 0;
-        },
-        _finalize: function(end) {
-          const lastMultiMaterial = this.currentMaterial();
-          if (lastMultiMaterial && lastMultiMaterial.groupEnd === -1) {
-            lastMultiMaterial.groupEnd = this.geometry.vertices.length / 3;
-            lastMultiMaterial.groupCount = lastMultiMaterial.groupEnd - lastMultiMaterial.groupStart;
-            lastMultiMaterial.inherited = false;
-          }
-          if (end && this.materials.length > 1) {
-            for (let mi = this.materials.length - 1; mi >= 0; mi--) {
-              if (this.materials[mi].groupCount <= 0) {
-                this.materials.splice(mi, 1);
-              }
-            }
-          }
-          if (end && this.materials.length === 0) {
-            this.materials.push({
-              name: "",
-              smooth: this.smooth
-            });
-          }
-          return lastMultiMaterial;
-        }
-      };
-      if (previousMaterial && previousMaterial.name && typeof previousMaterial.clone === "function") {
-        const declared = previousMaterial.clone(0);
-        declared.inherited = true;
-        this.object.materials.push(declared);
-      }
-      this.objects.push(this.object);
-    },
-    finalize: function() {
-      if (this.object && typeof this.object._finalize === "function") {
-        this.object._finalize(true);
-      }
-    },
-    parseVertexIndex: function(value, len) {
-      const index = parseInt(value, 10);
-      return (index >= 0 ? index - 1 : index + len / 3) * 3;
-    },
-    parseNormalIndex: function(value, len) {
-      const index = parseInt(value, 10);
-      return (index >= 0 ? index - 1 : index + len / 3) * 3;
-    },
-    parseUVIndex: function(value, len) {
-      const index = parseInt(value, 10);
-      return (index >= 0 ? index - 1 : index + len / 2) * 2;
-    },
-    addVertex: function(a, b, c) {
-      const src = this.vertices;
-      const dst = this.object.geometry.vertices;
-      dst.push(src[a + 0], src[a + 1], src[a + 2]);
-      dst.push(src[b + 0], src[b + 1], src[b + 2]);
-      dst.push(src[c + 0], src[c + 1], src[c + 2]);
-    },
-    addVertexPoint: function(a) {
-      const src = this.vertices;
-      const dst = this.object.geometry.vertices;
-      dst.push(src[a + 0], src[a + 1], src[a + 2]);
-    },
-    addVertexLine: function(a) {
-      const src = this.vertices;
-      const dst = this.object.geometry.vertices;
-      dst.push(src[a + 0], src[a + 1], src[a + 2]);
-    },
-    addNormal: function(a, b, c) {
-      const src = this.normals;
-      const dst = this.object.geometry.normals;
-      dst.push(src[a + 0], src[a + 1], src[a + 2]);
-      dst.push(src[b + 0], src[b + 1], src[b + 2]);
-      dst.push(src[c + 0], src[c + 1], src[c + 2]);
-    },
-    addFaceNormal: function(a, b, c) {
-      const src = this.vertices;
-      const dst = this.object.geometry.normals;
-      _vA2.fromArray(src, a);
-      _vB2.fromArray(src, b);
-      _vC2.fromArray(src, c);
-      _cb.subVectors(_vC2, _vB2);
-      _ab.subVectors(_vA2, _vB2);
-      _cb.cross(_ab);
-      _cb.normalize();
-      dst.push(_cb.x, _cb.y, _cb.z);
-      dst.push(_cb.x, _cb.y, _cb.z);
-      dst.push(_cb.x, _cb.y, _cb.z);
-    },
-    addColor: function(a, b, c) {
-      const src = this.colors;
-      const dst = this.object.geometry.colors;
-      if (src[a] !== void 0) dst.push(src[a + 0], src[a + 1], src[a + 2]);
-      if (src[b] !== void 0) dst.push(src[b + 0], src[b + 1], src[b + 2]);
-      if (src[c] !== void 0) dst.push(src[c + 0], src[c + 1], src[c + 2]);
-    },
-    addUV: function(a, b, c) {
-      const src = this.uvs;
-      const dst = this.object.geometry.uvs;
-      dst.push(src[a + 0], src[a + 1]);
-      dst.push(src[b + 0], src[b + 1]);
-      dst.push(src[c + 0], src[c + 1]);
-    },
-    addDefaultUV: function() {
-      const dst = this.object.geometry.uvs;
-      dst.push(0, 0);
-      dst.push(0, 0);
-      dst.push(0, 0);
-    },
-    addUVLine: function(a) {
-      const src = this.uvs;
-      const dst = this.object.geometry.uvs;
-      dst.push(src[a + 0], src[a + 1]);
-    },
-    addFace: function(a, b, c, ua, ub, uc, na, nb, nc) {
-      const vLen = this.vertices.length;
-      let ia = this.parseVertexIndex(a, vLen);
-      let ib = this.parseVertexIndex(b, vLen);
-      let ic = this.parseVertexIndex(c, vLen);
-      this.addVertex(ia, ib, ic);
-      this.addColor(ia, ib, ic);
-      if (na !== void 0 && na !== "") {
-        const nLen = this.normals.length;
-        ia = this.parseNormalIndex(na, nLen);
-        ib = this.parseNormalIndex(nb, nLen);
-        ic = this.parseNormalIndex(nc, nLen);
-        this.addNormal(ia, ib, ic);
-      } else {
-        this.addFaceNormal(ia, ib, ic);
-      }
-      if (ua !== void 0 && ua !== "") {
-        const uvLen = this.uvs.length;
-        ia = this.parseUVIndex(ua, uvLen);
-        ib = this.parseUVIndex(ub, uvLen);
-        ic = this.parseUVIndex(uc, uvLen);
-        this.addUV(ia, ib, ic);
-        this.object.geometry.hasUVIndices = true;
-      } else {
-        this.addDefaultUV();
-      }
-    },
-    addPointGeometry: function(vertices) {
-      this.object.geometry.type = "Points";
-      const vLen = this.vertices.length;
-      for (let vi = 0, l = vertices.length; vi < l; vi++) {
-        const index = this.parseVertexIndex(vertices[vi], vLen);
-        this.addVertexPoint(index);
-        this.addColor(index);
-      }
-    },
-    addLineGeometry: function(vertices, uvs) {
-      this.object.geometry.type = "Line";
-      const vLen = this.vertices.length;
-      const uvLen = this.uvs.length;
-      for (let vi = 0, l = vertices.length; vi < l; vi++) {
-        this.addVertexLine(this.parseVertexIndex(vertices[vi], vLen));
-      }
-      for (let uvi = 0, l = uvs.length; uvi < l; uvi++) {
-        this.addUVLine(this.parseUVIndex(uvs[uvi], uvLen));
-      }
+  const state = { objects: [], object: {}, vertices: [], normals: [], colors: [], uvs: [], materials: {}, materialLibraries: [], startObject: function(name, fromDeclaration) {
+    if (this.object && this.object.fromDeclaration === false) {
+      this.object.name = name;
+      this.object.fromDeclaration = fromDeclaration !== false;
+      return;
     }
-  };
+    const previousMaterial = this.object && typeof this.object.currentMaterial === "function" ? this.object.currentMaterial() : void 0;
+    if (this.object && typeof this.object._finalize === "function") {
+      this.object._finalize(true);
+    }
+    this.object = { name: name || "", fromDeclaration: fromDeclaration !== false, geometry: { vertices: [], normals: [], colors: [], uvs: [], hasUVIndices: false }, materials: [], smooth: true, startMaterial: function(name2, libraries) {
+      const previous = this._finalize(false);
+      if (previous && (previous.inherited || previous.groupCount <= 0)) {
+        this.materials.splice(previous.index, 1);
+      }
+      const material = { index: this.materials.length, name: name2 || "", mtllib: Array.isArray(libraries) && libraries.length > 0 ? libraries[libraries.length - 1] : "", smooth: previous !== void 0 ? previous.smooth : this.smooth, groupStart: previous !== void 0 ? previous.groupEnd : 0, groupEnd: -1, groupCount: -1, inherited: false, clone: function(index) {
+        const cloned = { index: typeof index === "number" ? index : this.index, name: this.name, mtllib: this.mtllib, smooth: this.smooth, groupStart: 0, groupEnd: -1, groupCount: -1, inherited: false };
+        cloned.clone = this.clone.bind(cloned);
+        return cloned;
+      } };
+      this.materials.push(material);
+      return material;
+    }, currentMaterial: function() {
+      if (this.materials.length > 0) {
+        return this.materials[this.materials.length - 1];
+      }
+      return void 0;
+    }, _finalize: function(end) {
+      const lastMultiMaterial = this.currentMaterial();
+      if (lastMultiMaterial && lastMultiMaterial.groupEnd === -1) {
+        lastMultiMaterial.groupEnd = this.geometry.vertices.length / 3;
+        lastMultiMaterial.groupCount = lastMultiMaterial.groupEnd - lastMultiMaterial.groupStart;
+        lastMultiMaterial.inherited = false;
+      }
+      if (end && this.materials.length > 1) {
+        for (let mi = this.materials.length - 1; mi >= 0; mi--) {
+          if (this.materials[mi].groupCount <= 0) {
+            this.materials.splice(mi, 1);
+          }
+        }
+      }
+      if (end && this.materials.length === 0) {
+        this.materials.push({ name: "", smooth: this.smooth });
+      }
+      return lastMultiMaterial;
+    } };
+    if (previousMaterial && previousMaterial.name && typeof previousMaterial.clone === "function") {
+      const declared = previousMaterial.clone(0);
+      declared.inherited = true;
+      this.object.materials.push(declared);
+    }
+    this.objects.push(this.object);
+  }, finalize: function() {
+    if (this.object && typeof this.object._finalize === "function") {
+      this.object._finalize(true);
+    }
+  }, parseVertexIndex: function(value, len) {
+    const index = parseInt(value, 10);
+    return (index >= 0 ? index - 1 : index + len / 3) * 3;
+  }, parseNormalIndex: function(value, len) {
+    const index = parseInt(value, 10);
+    return (index >= 0 ? index - 1 : index + len / 3) * 3;
+  }, parseUVIndex: function(value, len) {
+    const index = parseInt(value, 10);
+    return (index >= 0 ? index - 1 : index + len / 2) * 2;
+  }, addVertex: function(a, b, c) {
+    const src = this.vertices;
+    const dst = this.object.geometry.vertices;
+    dst.push(src[a + 0], src[a + 1], src[a + 2]);
+    dst.push(src[b + 0], src[b + 1], src[b + 2]);
+    dst.push(src[c + 0], src[c + 1], src[c + 2]);
+  }, addVertexPoint: function(a) {
+    const src = this.vertices;
+    const dst = this.object.geometry.vertices;
+    dst.push(src[a + 0], src[a + 1], src[a + 2]);
+  }, addVertexLine: function(a) {
+    const src = this.vertices;
+    const dst = this.object.geometry.vertices;
+    dst.push(src[a + 0], src[a + 1], src[a + 2]);
+  }, addNormal: function(a, b, c) {
+    const src = this.normals;
+    const dst = this.object.geometry.normals;
+    dst.push(src[a + 0], src[a + 1], src[a + 2]);
+    dst.push(src[b + 0], src[b + 1], src[b + 2]);
+    dst.push(src[c + 0], src[c + 1], src[c + 2]);
+  }, addFaceNormal: function(a, b, c) {
+    const src = this.vertices;
+    const dst = this.object.geometry.normals;
+    _vA2.fromArray(src, a);
+    _vB2.fromArray(src, b);
+    _vC2.fromArray(src, c);
+    _cb.subVectors(_vC2, _vB2);
+    _ab.subVectors(_vA2, _vB2);
+    _cb.cross(_ab);
+    _cb.normalize();
+    dst.push(_cb.x, _cb.y, _cb.z);
+    dst.push(_cb.x, _cb.y, _cb.z);
+    dst.push(_cb.x, _cb.y, _cb.z);
+  }, addColor: function(a, b, c) {
+    const src = this.colors;
+    const dst = this.object.geometry.colors;
+    if (src[a] !== void 0) dst.push(src[a + 0], src[a + 1], src[a + 2]);
+    if (src[b] !== void 0) dst.push(src[b + 0], src[b + 1], src[b + 2]);
+    if (src[c] !== void 0) dst.push(src[c + 0], src[c + 1], src[c + 2]);
+  }, addUV: function(a, b, c) {
+    const src = this.uvs;
+    const dst = this.object.geometry.uvs;
+    dst.push(src[a + 0], src[a + 1]);
+    dst.push(src[b + 0], src[b + 1]);
+    dst.push(src[c + 0], src[c + 1]);
+  }, addDefaultUV: function() {
+    const dst = this.object.geometry.uvs;
+    dst.push(0, 0);
+    dst.push(0, 0);
+    dst.push(0, 0);
+  }, addUVLine: function(a) {
+    const src = this.uvs;
+    const dst = this.object.geometry.uvs;
+    dst.push(src[a + 0], src[a + 1]);
+  }, addFace: function(a, b, c, ua, ub, uc, na, nb, nc) {
+    const vLen = this.vertices.length;
+    let ia = this.parseVertexIndex(a, vLen);
+    let ib = this.parseVertexIndex(b, vLen);
+    let ic = this.parseVertexIndex(c, vLen);
+    this.addVertex(ia, ib, ic);
+    this.addColor(ia, ib, ic);
+    if (na !== void 0 && na !== "") {
+      const nLen = this.normals.length;
+      ia = this.parseNormalIndex(na, nLen);
+      ib = this.parseNormalIndex(nb, nLen);
+      ic = this.parseNormalIndex(nc, nLen);
+      this.addNormal(ia, ib, ic);
+    } else {
+      this.addFaceNormal(ia, ib, ic);
+    }
+    if (ua !== void 0 && ua !== "") {
+      const uvLen = this.uvs.length;
+      ia = this.parseUVIndex(ua, uvLen);
+      ib = this.parseUVIndex(ub, uvLen);
+      ic = this.parseUVIndex(uc, uvLen);
+      this.addUV(ia, ib, ic);
+      this.object.geometry.hasUVIndices = true;
+    } else {
+      this.addDefaultUV();
+    }
+  }, addPointGeometry: function(vertices) {
+    this.object.geometry.type = "Points";
+    const vLen = this.vertices.length;
+    for (let vi = 0, l = vertices.length; vi < l; vi++) {
+      const index = this.parseVertexIndex(vertices[vi], vLen);
+      this.addVertexPoint(index);
+      this.addColor(index);
+    }
+  }, addLineGeometry: function(vertices, uvs) {
+    this.object.geometry.type = "Line";
+    const vLen = this.vertices.length;
+    const uvLen = this.uvs.length;
+    for (let vi = 0, l = vertices.length; vi < l; vi++) {
+      this.addVertexLine(this.parseVertexIndex(vertices[vi], vLen));
+    }
+    for (let uvi = 0, l = uvs.length; uvi < l; uvi++) {
+      this.addUVLine(this.parseUVIndex(uvs[uvi], uvLen));
+    }
+  } };
   state.startObject("", false);
   return state;
 }
 var OBJLoader = class extends Loader {
-  /**
-   * Constructs a new OBJ loader.
-   *
-   * @param {LoadingManager} [manager] - The loading manager.
-   */
   constructor(manager) {
     super(manager);
     this.materials = null;
   }
-  /**
-   * Starts loading from the given URL and passes the loaded OBJ asset
-   * to the `onLoad()` callback.
-   *
-   * @param {string} url - The path/URL of the file to be loaded. This can also be a data URI.
-   * @param {function(Group)} onLoad - Executed when the loading process has been finished.
-   * @param {onProgressCallback} onProgress - Executed while the loading is in progress.
-   * @param {onErrorCallback} onError - Executed when errors occur.
-   */
   load(url, onLoad, onProgress, onError) {
     const scope = this;
     const loader = new FileLoader(this.manager);
@@ -29670,22 +19840,10 @@ var OBJLoader = class extends Loader {
       }
     }, onProgress, onError);
   }
-  /**
-   * Sets the material creator for this OBJ. This object is loaded via {@link MTLLoader}.
-   *
-   * @param {MaterialCreator} materials - An object that creates the materials for this OBJ.
-   * @return {OBJLoader} A reference to this loader.
-   */
   setMaterials(materials) {
     this.materials = materials;
     return this;
   }
-  /**
-   * Parses the given OBJ data and returns the resulting group.
-   *
-   * @param {string} text - The raw OBJ data as a string.
-   * @return {Group} The parsed OBJ.
-   */
   parse(text) {
     const state = new ParserState();
     if (text.indexOf("\r\n") !== -1) {
@@ -29705,35 +19863,19 @@ var OBJLoader = class extends Loader {
         const data = line.split(_face_vertex_data_separator_pattern);
         switch (data[0]) {
           case "v":
-            state.vertices.push(
-              parseFloat(data[1]),
-              parseFloat(data[2]),
-              parseFloat(data[3])
-            );
+            state.vertices.push(parseFloat(data[1]), parseFloat(data[2]), parseFloat(data[3]));
             if (data.length >= 7) {
-              _color2.setRGB(
-                parseFloat(data[4]),
-                parseFloat(data[5]),
-                parseFloat(data[6]),
-                SRGBColorSpace
-              );
+              _color2.setRGB(parseFloat(data[4]), parseFloat(data[5]), parseFloat(data[6]), SRGBColorSpace);
               state.colors.push(_color2.r, _color2.g, _color2.b);
             } else {
               state.colors.push(void 0, void 0, void 0);
             }
             break;
           case "vn":
-            state.normals.push(
-              parseFloat(data[1]),
-              parseFloat(data[2]),
-              parseFloat(data[3])
-            );
+            state.normals.push(parseFloat(data[1]), parseFloat(data[2]), parseFloat(data[3]));
             break;
           case "vt":
-            state.uvs.push(
-              parseFloat(data[1]),
-              parseFloat(data[2])
-            );
+            state.uvs.push(parseFloat(data[1]), parseFloat(data[2]));
             break;
         }
       } else if (lineFirstChar === "f") {
@@ -29751,17 +19893,7 @@ var OBJLoader = class extends Loader {
         for (let j = 1, jl = faceVertices.length - 1; j < jl; j++) {
           const v2 = faceVertices[j];
           const v3 = faceVertices[j + 1];
-          state.addFace(
-            v1[0],
-            v2[0],
-            v3[0],
-            v1[1],
-            v2[1],
-            v3[1],
-            v1[2],
-            v2[2],
-            v3[2]
-          );
+          state.addFace(v1[0], v2[0], v3[0], v1[1], v2[1], v3[1], v1[2], v2[2], v3[2]);
         }
       } else if (lineFirstChar === "l") {
         const lineParts = line.substring(1).trim().split(" ");
@@ -29906,15 +20038,7 @@ var OBJLoader = class extends Loader {
     return container;
   }
 };
-
-// node_modules/three/examples/jsm/objects/Reflector.js
 var Reflector = class _Reflector extends Mesh {
-  /**
-   * Constructs a new reflector.
-   *
-   * @param {BufferGeometry} geometry - The reflector's geometry.
-   * @param {Reflector~Options} [options] - The configuration options.
-   */
   constructor(geometry, options = {}) {
     super(geometry);
     this.isReflector = true;
@@ -29940,12 +20064,7 @@ var Reflector = class _Reflector extends Mesh {
     const q = new Vector4();
     const textureMatrix = new Matrix4();
     const renderTarget = new WebGLRenderTarget(textureWidth, textureHeight, { samples: multisample, type: HalfFloatType });
-    const material = new ShaderMaterial({
-      name: shader.name !== void 0 ? shader.name : "unspecified",
-      uniforms: UniformsUtils.clone(shader.uniforms),
-      fragmentShader: shader.fragmentShader,
-      vertexShader: shader.vertexShader
-    });
+    const material = new ShaderMaterial({ name: shader.name !== void 0 ? shader.name : "unspecified", uniforms: UniformsUtils.clone(shader.uniforms), fragmentShader: shader.fragmentShader, vertexShader: shader.vertexShader });
     material.uniforms["tDiffuse"].value = renderTarget.texture;
     material.uniforms["color"].value = color;
     material.uniforms["textureMatrix"].value = textureMatrix;
@@ -29977,24 +20096,7 @@ var Reflector = class _Reflector extends Mesh {
       reflectionCamera.far = camera.far;
       reflectionCamera.updateMatrixWorld();
       reflectionCamera.projectionMatrix.copy(camera.projectionMatrix);
-      textureMatrix.set(
-        0.5,
-        0,
-        0,
-        0.5,
-        0,
-        0.5,
-        0,
-        0.5,
-        0,
-        0,
-        0.5,
-        0.5,
-        0,
-        0,
-        0,
-        1
-      );
+      textureMatrix.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
       textureMatrix.multiply(reflectionCamera.projectionMatrix);
       textureMatrix.multiply(reflectionCamera.matrixWorldInverse);
       textureMatrix.multiply(scope.matrixWorld);
@@ -30060,22 +20162,7 @@ var Reflector = class _Reflector extends Mesh {
     };
   }
 };
-Reflector.ReflectorShader = {
-  name: "ReflectorShader",
-  uniforms: {
-    "color": {
-      value: null
-    },
-    "tDiffuse": {
-      value: null
-    },
-    "textureMatrix": {
-      value: null
-    }
-  },
-  vertexShader: (
-    /* glsl */
-    `
+Reflector.ReflectorShader = { name: "ReflectorShader", uniforms: { "color": { value: null }, "tDiffuse": { value: null }, "textureMatrix": { value: null } }, vertexShader: `
 		uniform mat4 textureMatrix;
 		varying vec4 vUv;
 
@@ -30090,11 +20177,7 @@ Reflector.ReflectorShader = {
 
 			#include <logdepthbuf_vertex>
 
-		}`
-  ),
-  fragmentShader: (
-    /* glsl */
-    `
+		}`, fragmentShader: `
 		uniform vec3 color;
 		uniform sampler2D tDiffuse;
 		varying vec4 vUv;
@@ -30123,11 +20206,7 @@ Reflector.ReflectorShader = {
 			#include <tonemapping_fragment>
 			#include <colorspace_fragment>
 
-		}`
-  )
-};
-
-// node_modules/three/examples/jsm/environments/RoomEnvironment.js
+		}` };
 var RoomEnvironment = class extends Scene {
   constructor() {
     super();
@@ -30202,10 +20281,6 @@ var RoomEnvironment = class extends Scene {
     light6.scale.set(1, 0.1, 1);
     this.add(light6);
   }
-  /**
-   * Frees internal resources. This method should be called
-   * when the environment is no longer required.
-   */
   dispose() {
     const resources = /* @__PURE__ */ new Set();
     this.traverse((object) => {
@@ -30220,15 +20295,9 @@ var RoomEnvironment = class extends Scene {
   }
 };
 function createAreaLightMaterial(intensity) {
-  const material = new MeshLambertMaterial({
-    color: 0,
-    emissive: 16777215,
-    emissiveIntensity: intensity
-  });
+  const material = new MeshLambertMaterial({ color: 0, emissive: 16777215, emissiveIntensity: intensity });
   return material;
 }
-
-// node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js
 var _tempNormal = new Vector3();
 function getUv(faceDirVector, normal, uvAxis, projectionAxis, radius, sideLength) {
   const totArcLength = 2 * Math.PI * radius / 4;
@@ -30247,27 +20316,12 @@ function getUv(faceDirVector, normal, uvAxis, projectionAxis, radius, sideLength
   }
 }
 var RoundedBoxGeometry = class _RoundedBoxGeometry extends BoxGeometry {
-  /**
-   * Constructs a new rounded box geometry.
-   *
-   * @param {number} [width=1] - The width. That is, the length of the edges parallel to the X axis.
-   * @param {number} [height=1] - The height. That is, the length of the edges parallel to the Y axis.
-   * @param {number} [depth=1] - The depth. That is, the length of the edges parallel to the Z axis.
-   * @param {number} [segments=2] - Number of segments that form the rounded corners.
-   * @param {number} [radius=0.1] - The radius of the rounded corners.
-   */
   constructor(width = 1, height = 1, depth = 1, segments = 2, radius = 0.1) {
     const totalSegments = segments * 2 + 1;
     radius = Math.min(width / 2, height / 2, depth / 2, radius);
     super(1, 1, 1, totalSegments, totalSegments, totalSegments);
     this.type = "RoundedBoxGeometry";
-    this.parameters = {
-      width,
-      height,
-      depth,
-      segments,
-      radius
-    };
+    this.parameters = { width, height, depth, segments, radius };
     if (totalSegments === 1) return;
     const geometry2 = this.toNonIndexed();
     this.index = null;
@@ -30331,21 +20385,8 @@ var RoundedBoxGeometry = class _RoundedBoxGeometry extends BoxGeometry {
       }
     }
   }
-  /**
-   * Factory method for creating an instance of this class from the given
-   * JSON object.
-   *
-   * @param {Object} data - A JSON object representing the serialized geometry.
-   * @returns {RoundedBoxGeometry} A new instance.
-   */
   static fromJSON(data) {
-    return new _RoundedBoxGeometry(
-      data.width,
-      data.height,
-      data.depth,
-      data.segments,
-      data.radius
-    );
+    return new _RoundedBoxGeometry(data.width, data.height, data.depth, data.segments, data.radius);
   }
 };
 export {

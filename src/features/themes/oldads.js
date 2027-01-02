@@ -3,8 +3,8 @@
 
   if (location.hostname !== 'www.roblox.com') return;
   const { lt } = window.RoUtilityI18n;
-  const BANNERS = ['wide-1.jpg', 'wide-2.jpg', 'wide-3.jpg', 'wide-4.jpg'];
-  const TALL = ['tall-1.jpg', 'tall-2.jpg', 'tall-3.jpg'];
+  const BANNERS = ['wide-1.webp', 'wide-2.webp', 'wide-3.webp', 'wide-4.webp'];
+  const TALL = ['tall-1.webp', 'tall-2.webp', 'tall-3.webp'];
   const WIDE_PAGES = /^\/(charts|games|discover|catalog|bundles|communities|groups)(\/|$)/i;
   const TALL_PAGES = /^\/(home|charts|games|discover|catalog|bundles|communities|groups)(\/|$)/i;
   const TALL_ROOM = 184;
