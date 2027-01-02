@@ -25,6 +25,7 @@ Mass Send’s worth limit understands k and m, Play stays out of blocked servers
 **Fixed**
 
 ```diff
+- RoUtility bot: it no longer opens by itself on every page for new users, it waits as an unread message in your chat
 - Mass Send: amounts like 25k or 1.5m in Skip people worth over are read correctly, so it no longer skips almost everyone
 - Mass Send: Continue checks people again after you change a limit, and a Test Run no longer removes the Continue button
 - Mass Send: the queue no longer gets stuck on Starting when you don’t have an item anymore
