@@ -1187,8 +1187,13 @@ html.routility-hide-makeup .avatar-tabs-scroller > .scroller-new {
 }
 
 .routility-av-crumb-row > .breadcrumb-container {
+  order: -1;
   margin: 0;
   min-width: 0;
+}
+
+.routility-av-crumb-row > .routility-av-count:empty {
+  display: none;
 }
 
 .routility-av-count {

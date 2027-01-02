@@ -573,6 +573,7 @@
       list = el('ul', 'hlist item-cards-stackable routility-injected routility-av-lim-list');
       holder.prepend(list);
       list.append(...(LIM.cards && LIM.shown ? LIM.cards : Array.from({ length: 14 }, limSkeleton)));
+      if (LIM.shown) window.RoUtilityInventory?.refresh();
     }
     const row = document.querySelector('#avatar-web-app .tab-pane.active .routility-av-crumb-row') || document.querySelector('#avatar-web-app .breadcrumb-container:not(.routility-av-lim-crumb)')?.parentElement;
     if (row && !row.querySelector('.routility-av-lim-crumb')) {
@@ -581,7 +582,9 @@
       const first = el('li');
       first.appendChild(el('span', null, lt('Accessories')));
       const sep = el('li');
-      sep.appendChild(el('span', 'icon-right-16x16'));
+      const arrow = el('span', 'grow-0 shrink-0 basis-auto icon icon-regular-chevron-small-right size-[var(--icon-size-small)]');
+      arrow.setAttribute('aria-hidden', 'true');
+      sep.appendChild(arrow);
       const last = el('li');
       last.appendChild(el('span', null, lt('Limiteds')));
       crumb.append(first, sep, last);
@@ -605,6 +608,7 @@
     LIM.shown = true;
     document.querySelectorAll('.routility-av-lim-list').forEach(n => n.replaceChildren(...LIM.cards));
     limEnsure();
+    window.RoUtilityInventory?.refresh();
     if (state) {
       state.lastGrowth = Date.now();
       schedule();
