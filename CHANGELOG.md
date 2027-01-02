@@ -7,6 +7,17 @@ Every RoUtility update, what changed and who helped. The same log is in the exte
 - Code: [@Scripzy](https://github.com/Scripzy), [@primary999](https://github.com/primary999), [@reqonn](https://github.com/reqonn), [@awkward222](https://github.com/awkward222)
 - Bug reports and ideas: [@reqonn](https://github.com/reqonn), api_cats
 
+## 1.9.6 (January 2, 2027)
+
+The Limiteds tab on the avatar page no longer goes blank.
+
+**Fixed**
+
+```diff
+- Avatar: the Limiteds tab no longer stays empty when you open it from another Accessories tab
+- Avatar: the arrow between Accessories and Limiteds is back
+```
+
 ## 1.9.5 (January 2, 2027)
 
 Mass Send’s worth limit understands k and m, Play stays out of blocked servers, and the extension is a smaller download.
