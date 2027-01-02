@@ -1405,9 +1405,16 @@
     [...list.children].forEach((x, i) => x.classList.toggle('routility-page-off', i >= rows * 6));
     const perPage = () => {
       const sample = [...list.children].slice(0, 30);
+      const firstRow = () => {
+        const on = sample.filter(x => !x.classList.contains('routility-page-off'));
+        const top = on.length ? on[0].offsetTop : 0;
+        const n = on.filter(x => x.offsetTop === top).length;
+        return { n, whole: n < on.length || on.length === sample.length };
+      };
+      const quick = page === 0 ? firstRow() : null;
+      if (quick && quick.whole) return Math.max(1, quick.n) * rows;
       sample.forEach(x => x.classList.remove('routility-page-off'));
-      const top = sample.length ? sample[0].offsetTop : 0;
-      return Math.max(1, sample.filter(x => x.offsetTop === top).length) * rows;
+      return Math.max(1, firstRow().n) * rows;
     };
     const paint = () => {
       if (!holder.isConnected) return;
@@ -1433,8 +1440,12 @@
       timer = setTimeout(paint, 150);
     };
     window.addEventListener('resize', onResize);
-    requestAnimationFrame(paint);
-    holder.repaint = paint;
+    const first = new ResizeObserver(() => {
+      if (!holder.isConnected) return;
+      first.disconnect();
+      paint();
+    });
+    first.observe(holder);
     return holder;
   }
 

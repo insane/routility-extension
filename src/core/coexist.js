@@ -45,7 +45,8 @@
         const items = [...host.querySelectorAll(itemSel)].filter(n => !n.matches('.routility-sb-nav, [data-ropro-sidebar-item="sandbox"]'));
         const ours = items.filter(n => n.classList.contains('routility-injected'));
         if (!ours.length) continue;
-        const theirs = new Set(items.filter(n => !n.classList.contains('routility-injected') && shown(n)).map(n => label(n, labelSel)).filter(Boolean));
+        const names = new Set(ours.map(n => label(n, labelSel)).filter(Boolean));
+        const theirs = new Set(items.filter(n => !n.classList.contains('routility-injected') && names.has(label(n, labelSel)) && shown(n)).map(n => label(n, labelSel)));
         for (const n of ours) {
           const dup = theirs.has(label(n, labelSel));
           if (n.classList.contains(YIELD) !== dup) n.classList.toggle(YIELD, dup);

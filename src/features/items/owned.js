@@ -111,9 +111,10 @@
     return Number.isFinite(d.getTime()) ? d.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : '';
   }
 
+  const SHORT = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
   function shortDate(iso) {
     const d = new Date(iso);
-    return Number.isFinite(d.getTime()) ? d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+    return Number.isFinite(d.getTime()) ? SHORT.format(d) : '';
   }
 
   function line(card) {

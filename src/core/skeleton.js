@@ -432,8 +432,11 @@
 
   let sponsoredObserver = null;
   const SPONSORED_LIST = '.game-grid, .game-carousel, ul.hlist';
+  const sponsoredLabels = document.getElementsByClassName('sponsored-ad-label');
+  const sponsoredSections = document.getElementsByClassName('routility-sponsored-section');
   function sweepSponsored() {
     if (!root.classList.contains('routility-hide-sponsored')) return;
+    if (!sponsoredLabels.length && !sponsoredSections.length) return;
     for (const list of document.querySelectorAll(SPONSORED_LIST)) {
       const items = list.querySelectorAll(':scope > li');
       if (!items.length) continue;

@@ -8,8 +8,13 @@
   const HYDRATING = 4096;
   const HOST_ROOT = 3;
 
-  let next = false;
-  const isNext = () => next || (next = !!(window.__next_f || document.querySelector('script[src*="/_next/"]')));
+  let next = null;
+  const isNext = () => {
+    if (next !== null) return next;
+    const found = !!(window.__next_f || document.querySelector('script[src*="/_next/"]'));
+    if (found || document.readyState === 'complete') next = found;
+    return found;
+  };
 
   const mounted = (fiber) => {
     let node = fiber;
