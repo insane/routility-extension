@@ -1534,7 +1534,7 @@
       if (peekCsrf) headers['x-csrf-token'] = peekCsrf;
       const token = await boundToken(url, 'POST', body).catch(() => null);
       if (token) headers['x-bound-auth-token'] = token;
-      return fetch(url, { method: 'POST', credentials: 'include', headers, body });
+      return fetch(url, { method: 'POST', credentials: 'include', headers, body, signal: AbortSignal.timeout(10000) });
     };
     try {
       let res = await send();
@@ -1924,7 +1924,7 @@
     return api;
   }
 
-  function toastModal() {
+  function toastModal(done) {
     let last = '';
     return {
       open: true,
@@ -1936,8 +1936,9 @@
       loading() {},
       offer() {},
       choices(list) {
-        const first = list.find(c => c.emphasis) || list[0];
+        const first = list.find(c => c.emphasis);
         if (first) setTimeout(first.onClick, 600);
+        else done();
       },
       close() { document.querySelector('.routility-play-toast')?.remove(); },
     };
@@ -2166,7 +2167,7 @@
       let cancelled = false;
       let launched = false;
       let settling = false;
-      const modal = settings.launchDetails === false ? toastModal() : launchModal(() => { cancelled = true; release(); });
+      const modal = settings.launchDetails === false ? toastModal(release) : launchModal(() => { cancelled = true; release(); });
       const wait = (ms) => new Promise(r => setTimeout(r, ms));
       const normal = () => {
         if (launched) return;
