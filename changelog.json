@@ -18,6 +18,10 @@
         {
           "type": "fixed",
           "text": "Avatar: the arrow between Accessories and Limiteds is back"
+        },
+        {
+          "type": "fixed",
+          "text": "Avatar: clicking a head or face in Wearing takes it off, like Headless Head"
         }
       ]
     },
